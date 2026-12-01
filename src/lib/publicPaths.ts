@@ -9,6 +9,7 @@ import { FEATURED_KING_SLUGS, isFeaturedKing } from '../data/featured/slugs'
 import { librarySitemapPaths } from '../data/library'
 import { places } from '../data/places'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
+import { eraNames } from './format'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -19,6 +20,8 @@ export function kingPaths(): string[] {
 export function publicPaths(): string[] {
   const all = [
     ...STATIC_PATHS,
+    ...Object.keys(eraNames).map((era) => `/era/${era}`),
+    '/en/kings',
     ...librarySitemapPaths(),
     ...shahnamehSitemapPaths(),
     ...dynasties.map((d) => `/dynasty/${d.slug}`),

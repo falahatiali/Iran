@@ -73,7 +73,7 @@ function DynastyPage() {
       <header className="relative overflow-hidden girih-bg border-b border-gold/15">
         <div className="absolute inset-0" style={{ background: `radial-gradient(800px 400px at 70% 0%, ${d.accent}55, transparent 70%)` }} />
         <div className="relative mx-auto max-w-7xl px-4 py-14 md:py-20">
-          <Breadcrumbs items={[{ label: eraNames[d.era] }, { label: d.name }]} />
+          <Breadcrumbs items={[{ label: eraNames[d.era], to: '/era/$slug', params: { slug: d.era } }, { label: d.name }]} />
           <p className="text-turquoise-soft">{eraNames[d.era]}</p>
           <h1 className="text-5xl md:text-7xl font-black mt-2 text-gilded leading-tight">{d.name}</h1>
           <p dir="ltr" className="text-right text-ivory/50 mt-2">{d.latin}</p>

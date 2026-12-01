@@ -16,6 +16,12 @@ import { PoemReader } from './PoemReader'
 import { ShahnamehShell } from './ShahnamehShell'
 import { TazhibFrame } from './ornament'
 
+/** Epic pages whose name matches a historical ruler page. The note keeps the poem and the evidence apart. */
+const STORY_HISTORY: Record<string, { id: string; name: string }> = {
+  anushirvan: { id: 'khosrow-i', name: 'خسرو یکم' },
+  'bahram-gur': { id: 'bahram-v', name: 'بهرام پنجم' },
+}
+
 function ShahnamehTransition({ children }: { children: ReactNode }) {
   return (
     <motion.div
@@ -313,6 +319,13 @@ export function StoryPage({ story }: { story: Story }) {
                 <h1 className="mt-3 text-4xl md:text-6xl font-black text-gilded leading-tight">{story.title}</h1>
                 <p className="mt-2 text-lg text-gold">{story.epithet}</p>
                 <p className="read read-lede mt-6 text-ivory/90">{story.lede}</p>
+                {STORY_HISTORY[story.slug] && (
+                  <p className="mt-4 text-sm leading-7 text-ivory/70">
+                    این صفحه روایت شاهنامه است، جدا از شواهد تاریخی.
+                    {' '}
+                    <Link to="/king/$slug" params={{ slug: STORY_HISTORY[story.slug].id }} className="text-gold hover:underline">صفحهٔ تاریخی {STORY_HISTORY[story.slug].name}</Link>
+                  </p>
+                )}
               </div>
             </header>
             {photo ? <FolioLightbox photo={photo} open={open} onClose={() => setOpen(false)} /> : null}

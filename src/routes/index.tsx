@@ -118,7 +118,7 @@ function Home() {
             return (
               <Reveal key={era} delay={i * 0.08}>
                 <div className="glass rounded-2xl p-5 h-full hover:-translate-y-1 transition-transform">
-                  <h3 className="font-bold text-gold">{eraNames[era]}</h3>
+                  <h3 className="font-bold text-gold"><Link to="/era/$slug" params={{ slug: era }} className="hover:text-gold-bright">{eraNames[era]}</Link></h3>
                   <p className="text-xs text-ivory/50 mt-1">{range(ds[0].start, ds[ds.length - 1].end)}</p>
                   <ul className="mt-3 space-y-1 text-sm">
                     {ds.map((d) => <li key={d.slug}><Link to="/dynasty/$slug" params={{ slug: d.slug }} className="text-ivory/80 hover:text-turquoise-soft inline-block py-2 pl-2 min-h-11 min-w-11">• {d.name}</Link></li>)}

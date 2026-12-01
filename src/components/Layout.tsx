@@ -32,6 +32,7 @@ export function Header() {
         { to: '/en/cylinder', label: 'Cyrus Cylinder' },
         { to: '/en/archives', label: 'Persepolis archives', compact: true },
         { to: '/en/king/$slug', params: { slug: 'darius-i' }, label: 'Darius the Great', compact: true },
+        { to: '/en/kings', label: 'Rulers' },
         { to: '/timeline', label: 'Timeline' },
         { to: '/en/about', label: 'About' },
       ] as const
@@ -147,6 +148,7 @@ export function Footer() {
         { href: '/en/shahnameh', label: 'Shahnameh' },
         { href: '/en/cylinder', label: 'Cyrus Cylinder' },
         { href: '/en/archives', label: 'Persepolis archives' },
+        { href: '/en/kings', label: 'English ruler pages' },
         { href: '/timeline', label: 'Timeline' },
         { href: '/kings', label: 'Rulers at a glance' },
         { href: '/en/property', label: 'Property rights' },
