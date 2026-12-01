@@ -154,6 +154,7 @@ export function Footer() {
       ]
     : [
         { href: '/library', label: 'کتابخانهٔ ادبیات' },
+        { href: '/civilizations', label: 'تمدن‌های کهن' },
         { href: '/shahnameh', label: 'شاهنامه' },
         { href: '/cylinder', label: 'استوانهٔ کوروش' },
         { href: '/archives', label: 'بایگانی تخت‌جمشید' },

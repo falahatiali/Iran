@@ -12,6 +12,28 @@ import { SITE_URL, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { ERA_LINKS } from '../../data/library/eraLinks'
 
+/** Pages that already exist for this dynasty. Labels match those pages' titles. */
+const DYNASTY_READING: Record<string, { href: string; label: string }[]> = {
+  elam: [
+    { href: '/civilizations/susa', label: 'شوش' },
+    { href: '/civilizations/anshan', label: 'انشان' },
+    { href: '/civilizations/chogha-zanbil', label: 'چغازنبیل' },
+    { href: '/civilizations/haft-tepe', label: 'هفت‌تپه' },
+  ],
+  medes: [{ href: '/civilizations/hegmataneh', label: 'هگمتانه و مادها' }],
+  achaemenids: [
+    { href: '/cylinder', label: 'استوانهٔ کوروش' },
+    { href: '/archives', label: 'بایگانی تخت‌جمشید' },
+    { href: '/property', label: 'حقوق مالکیت' },
+  ],
+  parthians: [{ href: '/battle/carrhae', label: 'نبرد حران' }],
+  qajars: [{ href: '/event/mashruteh', label: 'انقلاب مشروطه' }],
+  pahlavis: [
+    { href: '/event/28-mordad', label: '۲۸ مرداد ۱۳۳۲' },
+    { href: '/event/jashn-2500', label: 'جشن‌های ۲۵۰۰ ساله' },
+  ],
+}
+
 export const Route = createFileRoute('/dynasty/$slug')({
   loader: ({ params }) => getDynasty({ data: params.slug }),
   head: ({ loaderData, params }) => {
@@ -62,6 +84,13 @@ function DynastyPage() {
             <span className="glass rounded-full px-4 py-1.5">📜 {fa(events.length)} رویداد</span>
           </div>
           <p className="read mt-6 max-w-3xl text-ivory/85 read-lede">{d.summary}</p>
+          {DYNASTY_READING[d.slug] && (
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {DYNASTY_READING[d.slug].map((item) => (
+                <li key={item.href}><a href={item.href} className="glass rounded-full px-5 py-2 min-h-11 inline-flex items-center hover:border-gold">{item.label}</a></li>
+              ))}
+            </ul>
+          )}
           {d.slug === 'achaemenids' && (
             <p className="mt-6 flex flex-wrap gap-3">
               <Link to="/cylinder" className="glass rounded-full px-5 py-2 min-h-11 inline-flex items-center hover:border-gold">استوانهٔ کوروش</Link>

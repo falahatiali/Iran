@@ -11,6 +11,14 @@ import { CivMap } from './CivMap'
 
 const KIND: Record<CivSource['kind'], string> = { encyclopedia: 'دانشنامه', museum: 'موزه', journal: 'مقالهٔ علمی', unesco: 'یونسکو', magazine: 'مجله', book: 'کتاب', report: 'گزارش' }
 
+const CIV_DYNASTY: Record<string, { slug: string; label: string }> = {
+  susa: { slug: 'elam', label: 'ایلام' },
+  anshan: { slug: 'elam', label: 'ایلام' },
+  'chogha-zanbil': { slug: 'elam', label: 'ایلام' },
+  'haft-tepe': { slug: 'elam', label: 'ایلام' },
+  hegmataneh: { slug: 'medes', label: 'ماد' },
+}
+
 /** The page's bibliography: every source cited in a section or milestone, numbered by first citation. */
 export function citedSources(civ: Civilization): CivSource[] {
   const ids = [...new Set([...civ.sections.flatMap((s) => s.sources), ...civ.timeline.flatMap((m) => m.sources)])]
@@ -160,6 +168,12 @@ export function CivPage({ civ, all }: { civ: Civilization; all: readonly CivSumm
                 <h2 id="our-view-h" className="mt-1 text-2xl font-black text-ivory">نگاه ما</h2>
                 <div className="mt-3 grid gap-3">{civ.view.map((p, i) => <p key={i} className="read text-ivory/80">{p}</p>)}</div>
               </aside>
+            )}
+
+            {CIV_DYNASTY[civ.slug] && (
+              <p className="mt-10">
+                <a href={`/dynasty/${CIV_DYNASTY[civ.slug].slug}`} className="glass rounded-full px-5 py-2 min-h-11 inline-flex items-center hover:border-gold">دودمان {CIV_DYNASTY[civ.slug].label}</a>
+              </p>
             )}
 
             <section id="sources" aria-labelledby="sources-h" className="scroll-mt-32 mt-16">

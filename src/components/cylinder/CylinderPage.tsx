@@ -462,6 +462,9 @@ export function CylinderPage({ locale, data }: { locale: Locale; data: CylinderP
             <p><Link to="/dynasty/$slug" params={{ slug: 'achaemenids' }} className="text-gold hover:underline min-h-11 inline-flex items-center">{isFa ? 'دودمان هخامنشی' : 'The Achaemenid dynasty'}</Link></p>
             <p><Link to="/king/$slug" params={{ slug: 'cyrus-ii' }} className="text-gold hover:underline min-h-11 inline-flex items-center">{isFa ? 'کوروش دوم' : 'Cyrus II'}</Link></p>
             <p><Link to="/about" className="text-gold hover:underline min-h-11 inline-flex items-center">{isFa ? 'روش‌شناسی' : 'Methodology'}</Link></p>
+            {isFa
+              ? <p><Link to="/property" className="text-gold hover:underline min-h-11 inline-flex items-center">حقوق مالکیت در تاریخ ایران</Link></p>
+              : <p><Link to="/en/property" className="text-gold hover:underline min-h-11 inline-flex items-center">Property rights in the history of Iran</Link></p>}
             <p><a href="https://github.com/falahatiali/Iran/blob/main/docs/FOUNDATIONAL_PHILOSOPHY.md" className="text-gold hover:underline min-h-11 inline-flex items-center">{isFa ? 'اصل فلسفهٔ پروژه' : 'Project philosophy directive'}</a></p>
           </section>
         </Reveal>
