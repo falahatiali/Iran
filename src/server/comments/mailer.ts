@@ -46,7 +46,9 @@ export function createMailer(cfg: CommentsConfig['mail']): Mailer {
               socketTimeout: 20_000,
             })
           }
-          await transporter.sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html })
+          const smtp = transporter
+          if (!smtp) throw new MailUnavailableError('SMTP transport was not created')
+          await smtp.sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html })
         },
       }
     }

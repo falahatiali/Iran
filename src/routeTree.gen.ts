@@ -26,8 +26,10 @@ import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as EnArchivesRouteImport } from './routes/en/archives'
 import { Route as EnCylinderRouteImport } from './routes/en/cylinder'
 import { Route as EnDariusRouteImport } from './routes/en/darius'
+import { Route as EnKingsRouteImport } from './routes/en/kings'
 import { Route as EnPropertyRouteImport } from './routes/en/property'
 import { Route as EnShahnamehRouteImport } from './routes/en/shahnameh'
+import { Route as EraSlugRouteImport } from './routes/era/$slug'
 import { Route as Event28MordadRouteImport } from './routes/event/28-mordad'
 import { Route as EventJashn2500RouteImport } from './routes/event/jashn-2500'
 import { Route as EventMashrutehRouteImport } from './routes/event/mashruteh'
@@ -159,6 +161,11 @@ const EnDariusRoute = EnDariusRouteImport.update({
   path: '/en/darius',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnKingsRoute = EnKingsRouteImport.update({
+  id: '/en/kings',
+  path: '/en/kings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnPropertyRoute = EnPropertyRouteImport.update({
   id: '/en/property',
   path: '/en/property',
@@ -167,6 +174,11 @@ const EnPropertyRoute = EnPropertyRouteImport.update({
 const EnShahnamehRoute = EnShahnamehRouteImport.update({
   id: '/en/shahnameh',
   path: '/en/shahnameh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EraSlugRoute = EraSlugRouteImport.update({
+  id: '/era/$slug',
+  path: '/era/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Event28MordadRoute = Event28MordadRouteImport.update({
@@ -420,8 +432,10 @@ export interface FileRoutesByFullPath {
   '/en/archives': typeof EnArchivesRoute
   '/en/cylinder': typeof EnCylinderRoute
   '/en/darius': typeof EnDariusRoute
+  '/en/kings': typeof EnKingsRoute
   '/en/property': typeof EnPropertyRoute
   '/en/shahnameh': typeof EnShahnamehRoute
+  '/era/$slug': typeof EraSlugRoute
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
@@ -486,8 +500,10 @@ export interface FileRoutesByTo {
   '/en/archives': typeof EnArchivesRoute
   '/en/cylinder': typeof EnCylinderRoute
   '/en/darius': typeof EnDariusRoute
+  '/en/kings': typeof EnKingsRoute
   '/en/property': typeof EnPropertyRoute
   '/en/shahnameh': typeof EnShahnamehRoute
+  '/era/$slug': typeof EraSlugRoute
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
@@ -553,8 +569,10 @@ export interface FileRoutesById {
   '/en/archives': typeof EnArchivesRoute
   '/en/cylinder': typeof EnCylinderRoute
   '/en/darius': typeof EnDariusRoute
+  '/en/kings': typeof EnKingsRoute
   '/en/property': typeof EnPropertyRoute
   '/en/shahnameh': typeof EnShahnamehRoute
+  '/era/$slug': typeof EraSlugRoute
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
@@ -621,8 +639,10 @@ export interface FileRouteTypes {
     | '/en/archives'
     | '/en/cylinder'
     | '/en/darius'
+    | '/en/kings'
     | '/en/property'
     | '/en/shahnameh'
+    | '/era/$slug'
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
@@ -687,8 +707,10 @@ export interface FileRouteTypes {
     | '/en/archives'
     | '/en/cylinder'
     | '/en/darius'
+    | '/en/kings'
     | '/en/property'
     | '/en/shahnameh'
+    | '/era/$slug'
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
@@ -753,8 +775,10 @@ export interface FileRouteTypes {
     | '/en/archives'
     | '/en/cylinder'
     | '/en/darius'
+    | '/en/kings'
     | '/en/property'
     | '/en/shahnameh'
+    | '/era/$slug'
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
@@ -820,8 +844,10 @@ export interface RootRouteChildren {
   EnArchivesRoute: typeof EnArchivesRoute
   EnCylinderRoute: typeof EnCylinderRoute
   EnDariusRoute: typeof EnDariusRoute
+  EnKingsRoute: typeof EnKingsRoute
   EnPropertyRoute: typeof EnPropertyRoute
   EnShahnamehRoute: typeof EnShahnamehRoute
+  EraSlugRoute: typeof EraSlugRoute
   Event28MordadRoute: typeof Event28MordadRoute
   EventJashn2500Route: typeof EventJashn2500Route
   EventMashrutehRoute: typeof EventMashrutehRoute
@@ -991,6 +1017,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnDariusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/kings': {
+      id: '/en/kings'
+      path: '/en/kings'
+      fullPath: '/en/kings'
+      preLoaderRoute: typeof EnKingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/property': {
       id: '/en/property'
       path: '/en/property'
@@ -1003,6 +1036,13 @@ declare module '@tanstack/react-router' {
       path: '/en/shahnameh'
       fullPath: '/en/shahnameh'
       preLoaderRoute: typeof EnShahnamehRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/era/$slug': {
+      id: '/era/$slug'
+      path: '/era/$slug'
+      fullPath: '/era/$slug'
+      preLoaderRoute: typeof EraSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/event/28-mordad': {
@@ -1340,8 +1380,10 @@ const rootRouteChildren: RootRouteChildren = {
   EnArchivesRoute: EnArchivesRoute,
   EnCylinderRoute: EnCylinderRoute,
   EnDariusRoute: EnDariusRoute,
+  EnKingsRoute: EnKingsRoute,
   EnPropertyRoute: EnPropertyRoute,
   EnShahnamehRoute: EnShahnamehRoute,
+  EraSlugRoute: EraSlugRoute,
   Event28MordadRoute: Event28MordadRoute,
   EventJashn2500Route: EventJashn2500Route,
   EventMashrutehRoute: EventMashrutehRoute,
@@ -1392,12 +1434,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
