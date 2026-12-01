@@ -8,12 +8,39 @@ import { Sources } from '../../components/Sources'
 import { Reveal, PageTransition } from '../../components/Reveal'
 import { Divider } from '../../components/Ornament'
 import { eraNames, fa, range } from '../../lib/format'
-import { seo } from '../../lib/seo'
+import { SITE_URL, seo } from '../../lib/seo'
+import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { ERA_LINKS } from '../../data/library/eraLinks'
 
 export const Route = createFileRoute('/dynasty/$slug')({
   loader: ({ params }) => getDynasty({ data: params.slug }),
-  head: ({ loaderData, params }) => loaderData ? seo({ title: loaderData.dynasty.name, description: loaderData.dynasty.summary, path: `/dynasty/${params.slug}` }) : {},
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return {}
+    const path = `/dynasty/${params.slug}`
+    const base = seo({ title: loaderData.dynasty.name, description: loaderData.dynasty.summary, path })
+    const { prev, next } = loaderData
+    return {
+      ...base,
+      links: [
+        ...base.links,
+        ...(prev ? [{ rel: 'prev', href: `${SITE_URL}/dynasty/${prev.slug}` }] : []),
+        ...(next ? [{ rel: 'next', href: `${SITE_URL}/dynasty/${next.slug}` }] : []),
+      ],
+      scripts: [ldScript([
+        breadcrumbList([{ name: 'خانه', path: '/' }, { name: loaderData.dynasty.name, path }]),
+        {
+          '@type': 'Article',
+          headline: loaderData.dynasty.name,
+          description: loaderData.dynasty.summary,
+          inLanguage: 'fa',
+          url: `${SITE_URL}${path}`,
+          image: `${SITE_URL}/media/cyrus-cylinder-daderot-cc0.jpg`,
+          author: { '@type': 'Organization', name: 'تاریخ ایران', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: 'تاریخ ایران', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.svg` } },
+        },
+      ])],
+    }
+  },
   component: DynastyPage,
 })
 

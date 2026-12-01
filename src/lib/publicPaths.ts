@@ -1,15 +1,20 @@
 /** Every public, indexable URL path on the site, built from the data modules.
- * The sitemap is written from this list, and the link test checks every internal link against it. */
+ * The sitemap is written from this list. Short ruler pages stay linkable but out of this list. */
 import { civPath } from '../data/civilizations/catalog'
 import { civilizations } from '../data/civilizations/repository'
 import { NAMED_PROVINCES } from '../data/dey1404'
 import { provinceHref } from '../data/dey1404/people'
 import { dynasties } from '../data/dynasties'
-import { FEATURED_KING_SLUGS } from '../data/featured/slugs'
+import { FEATURED_KING_SLUGS, isFeaturedKing } from '../data/featured/slugs'
 import { librarySitemapPaths } from '../data/library'
 import { places } from '../data/places'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
-import { STATIC_PATHS } from './sitePages'
+import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
+
+/** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
+export function kingPaths(): string[] {
+  return dynasties.flatMap((d) => d.rulers.map((r) => `/king/${r.id}`))
+}
 
 export function publicPaths(): string[] {
   const all = [
@@ -17,13 +22,33 @@ export function publicPaths(): string[] {
     ...librarySitemapPaths(),
     ...shahnamehSitemapPaths(),
     ...dynasties.map((d) => `/dynasty/${d.slug}`),
-    ...dynasties.flatMap((d) => d.rulers.map((r) => `/king/${r.id}`)),
+    ...kingPaths().filter((p) => isFeaturedKing(p.slice('/king/'.length))),
     ...FEATURED_KING_SLUGS.map((s) => `/en/king/${s}`),
     ...Object.keys(places).flatMap((s) => [`/place/${s}`, `/en/place/${s}`]),
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
   ]
   return [...new Set(all)]
+}
+
+export interface HrefLangAlternate { hrefLang: string; path: string }
+
+/** fa / en / x-default for every URL that has a translated mirror. Both paths of a pair share the same set. */
+export function languageAlternates(): Record<string, readonly HrefLangAlternate[]> {
+  const map: Record<string, readonly HrefLangAlternate[]> = {}
+  const add = (fa: string, en: string) => {
+    const set: HrefLangAlternate[] = [
+      { hrefLang: 'fa', path: fa },
+      { hrefLang: 'en', path: en },
+      { hrefLang: 'x-default', path: fa },
+    ]
+    map[fa] = set
+    map[en] = set
+  }
+  for (const [fa, en] of PAGE_PAIRS) add(fa, en)
+  for (const slug of FEATURED_KING_SLUGS) add(`/king/${slug}`, `/en/king/${slug}`)
+  for (const slug of Object.keys(places)) add(`/place/${slug}`, `/en/place/${slug}`)
+  return map
 }
 
 /** Legacy paths that answer with a redirect: valid link targets, but not listed in the sitemap. */

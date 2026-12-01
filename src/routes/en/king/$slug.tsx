@@ -6,6 +6,7 @@ import { PageTransition } from '../../../components/Reveal'
 import { Shamseh } from '../../../components/Ornament'
 import { Epithets } from '../../../components/Epithets'
 import { kingAlternates, kingJsonLd, seo } from '../../../lib/seo'
+import { breadcrumbList, ldScript } from '../../../lib/structuredData'
 
 /** English mirror of a king page. Only featured kings have English content; others go to the Persian page. */
 export const Route = createFileRoute('/en/king/$slug')({
@@ -18,7 +19,14 @@ export const Route = createFileRoute('/en/king/$slug')({
     if (!fk) return {}
     return {
       ...seo({ title: fk.title.en, description: fk.lede.en.slice(0, 300), path: `/en/king/${params.slug}`, locale: 'en_GB', alternates: kingAlternates(params.slug), image: fk.shareImage }),
-      scripts: [kingJsonLd({ locale: 'en', slug: params.slug, headline: fk.title.en, name: fk.name.en, sameAs: fk.wikipedia })],
+      scripts: [
+        kingJsonLd({ locale: 'en', slug: params.slug, headline: fk.title.en, name: fk.name.en, sameAs: fk.wikipedia, image: fk.shareImage }),
+        ldScript([breadcrumbList([
+          { name: 'Home', path: '/' },
+          { name: fk.dynastyName.en, path: `/dynasty/${loaderData.dynasty.slug}` },
+          { name: fk.name.en, path: `/en/king/${params.slug}` },
+        ])]),
+      ],
     }
   },
   component: KingPageEn,

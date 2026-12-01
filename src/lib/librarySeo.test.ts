@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { libraryHead } from '../components/library/head'
-import { publicPaths } from './publicPaths'
+import { languageAlternates, publicPaths } from './publicPaths'
 import { SITE_URL, seo } from './seo'
 import { SECTIONS, buildSitemaps, sectionOf } from './sitemap'
 import { AUTHORS } from './structuredData'
@@ -44,6 +44,9 @@ test('every library sitemap path lands in one section sitemap, and the index lis
   assert.equal(sectionOf('/en/king/cyrus'), 'history')
   const hafez = files['sitemap-library-hafez.xml']
   assert.ok(hafez.includes('<loc>https://iiraan.com/library/hafez/ghazal/495</loc>'))
+  const withLang = buildSitemaps('https://iiraan.com', paths, lastmod, languageAlternates())
+  assert.match(withLang.files['sitemap-pages.xml'], /hreflang="en" href="https:\/\/iiraan.com\/en\/cylinder"/)
+  assert.match(withLang.files['sitemap-history.xml'], /hreflang="fa" href="https:\/\/iiraan.com\/king\//)
 })
 
 test('related ghazals share the theme map and never include the ghazal itself', () => {

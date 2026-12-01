@@ -54,7 +54,7 @@ test('every dynasty, ruler and place has a non-empty description for its page', 
 })
 
 test('the home page WebSite JSON-LD points its search at the timeline', () => {
-  const ld = JSON.parse(websiteJsonLd().children)
+  const ld = JSON.parse(websiteJsonLd().children)['@graph'][0]
   assert.equal(ld['@type'], 'WebSite')
   assert.equal(ld.url, SITE_URL)
   assert.equal(ld.potentialAction.target.urlTemplate, `${SITE_URL}/timeline?q={search_term_string}`)

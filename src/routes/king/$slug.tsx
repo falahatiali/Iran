@@ -9,6 +9,7 @@ import { Epithets } from '../../components/Epithets'
 import { EventIcon } from '../../components/EventIcon'
 import { eventTypeNames, fa, range, shRange, year } from '../../lib/format'
 import { kingAlternates, kingJsonLd, seo } from '../../lib/seo'
+import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
 
@@ -23,10 +24,18 @@ export const Route = createFileRoute('/king/$slug')({
       path: `/king/${params.slug}`,
       alternates: fk ? kingAlternates(params.slug) : undefined,
       image: fk?.shareImage,
+      noindex: !fk,
     })
     return {
       ...base,
-      scripts: [kingJsonLd({ locale: 'fa', slug: params.slug, headline: fk ? fk.title.fa : loaderData.ruler.name, name: loaderData.ruler.name, sameAs: fk?.wikipedia })],
+      scripts: [
+        kingJsonLd({ locale: 'fa', slug: params.slug, headline: fk ? fk.title.fa : loaderData.ruler.name, name: loaderData.ruler.name, sameAs: fk?.wikipedia, image: fk?.shareImage }),
+        ldScript([breadcrumbList([
+          { name: 'خانه', path: '/' },
+          { name: loaderData.dynasty.name, path: `/dynasty/${loaderData.dynasty.slug}` },
+          { name: loaderData.ruler.name, path: `/king/${params.slug}` },
+        ])]),
+      ],
     }
   },
   component: KingPage,

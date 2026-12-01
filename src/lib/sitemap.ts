@@ -29,9 +29,16 @@ export function sectionOf(path: string): Section {
   return 'pages'
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 
-export function buildSitemaps(host: string, paths: readonly string[], lastmod: Partial<Record<Section, string>>) {
+export interface SitemapAlternate { hrefLang: string; path: string }
+
+export function buildSitemaps(
+  host: string,
+  paths: readonly string[],
+  lastmod: Partial<Record<Section, string>>,
+  alternates: Readonly<Record<string, readonly SitemapAlternate[]>> = {},
+) {
   const by = new Map<Section, string[]>()
   for (const p of paths) {
     const s = sectionOf(p)
@@ -42,9 +49,15 @@ export function buildSitemaps(host: string, paths: readonly string[], lastmod: P
   for (const s of SECTIONS) {
     const ps = by.get(s)
     if (!ps?.length) continue
-    const mod = lastmod[s] ? `<lastmod>${lastmod[s]}</lastmod>` : ''
+    const mod = lastmod[s] ? `<lastmod>${esc(lastmod[s])}</lastmod>` : ''
+    const xhtml = ps.some((p) => alternates[p]?.length)
+    const ns = xhtml ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''
     const name = `sitemap-${s}.xml`
-    files[name] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ps.map((p) => `  <url><loc>${esc(host + p)}</loc>${mod}</url>`).join('\n')}\n</urlset>\n`
+    const urls = ps.map((p) => {
+      const links = (alternates[p] ?? []).map((a) => `    <xhtml:link rel="alternate" hreflang="${esc(a.hrefLang)}" href="${esc(host + a.path)}"/>`).join('\n')
+      return `  <url>\n    <loc>${esc(host + p)}</loc>${mod ? `\n    ${mod}` : ''}${links ? `\n${links}` : ''}\n  </url>`
+    }).join('\n')
+    files[name] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${ns}>\n${urls}\n</urlset>\n`
     index.push(`  <sitemap><loc>${host}/${name}</loc>${mod}</sitemap>`)
   }
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${index.join('\n')}\n</sitemapindex>\n`

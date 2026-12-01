@@ -54,6 +54,16 @@ export function seo({
   const img = src.startsWith('http') ? src : SITE_URL + src
   const full = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`
   description = clampDescription(description)
+  const lang = locale.startsWith('en') ? 'en' : 'fa'
+  const org = {
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: SITE_URL + '/favicon.svg' },
+  }
+  const crumbs = path === '/'
+    ? [{ name: SITE_NAME, path: '/' }]
+    : [{ name: SITE_NAME, path: '/' }, { name: title, path }]
   return {
     meta: [
       { title: full },
@@ -65,14 +75,47 @@ export function seo({
       { property: 'og:url', content: SITE_URL + path },
       { property: 'og:site_name', content: SITE_NAME },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: full },
+      { name: 'twitter:description', content: description },
       { property: 'og:image', content: img },
+      { property: 'og:image:alt', content: full },
       { name: 'twitter:image', content: img },
+      { name: 'twitter:image:alt', content: full },
       ...(noindex ? [{ name: 'robots', content: 'noindex, follow' }] : []),
     ],
     links: [
       { rel: 'canonical', href: SITE_URL + path },
       ...(alternates ?? []).map((a) => ({ rel: 'alternate', hrefLang: a.hrefLang, href: SITE_URL + a.path })),
     ],
+    ...(noindex ? {} : {
+      scripts: [{
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: title,
+              description,
+              inLanguage: lang,
+              url: SITE_URL + path,
+              image: img,
+              author: org,
+              publisher: org,
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: crumbs.map((c, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: c.name,
+                item: SITE_URL + c.path,
+              })),
+            },
+          ],
+        }),
+      }],
+    }),
   }
 }
 
@@ -90,7 +133,7 @@ export function kingAlternates(slug: string) {
 }
 
 /** schema.org JSON-LD (Article about Person) for a king page. */
-export function kingJsonLd(opts: { locale: 'fa' | 'en'; slug: string; headline: string; name: string; sameAs?: string }) {
+export function kingJsonLd(opts: { locale: 'fa' | 'en'; slug: string; headline: string; name: string; sameAs?: string; image?: string }) {
   const path = opts.locale === 'fa' ? `/king/${opts.slug}` : `/en/king/${opts.slug}`
   return {
     type: 'application/ld+json',
@@ -100,7 +143,14 @@ export function kingJsonLd(opts: { locale: 'fa' | 'en'; slug: string; headline: 
       inLanguage: opts.locale,
       headline: opts.headline,
       url: SITE_URL + path,
-      publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      image: opts.image ? (opts.image.startsWith('http') ? opts.image : SITE_URL + opts.image) : SITE_URL + DEFAULT_OG_IMAGE,
+      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: { '@type': 'ImageObject', url: SITE_URL + '/favicon.svg' },
+      },
       about: { '@type': 'Person', name: opts.name, ...(opts.sameAs ? { sameAs: opts.sameAs } : {}) },
     }),
   }
@@ -149,16 +199,28 @@ export function websiteJsonLd() {
     type: 'application/ld+json',
     children: JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE_NAME,
-      alternateName: 'Iran History',
-      url: SITE_URL,
-      inLanguage: 'fa',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/timeline?q={search_term_string}` },
-        'query-input': 'required name=search_term_string',
-      },
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          alternateName: 'Iran History',
+          url: SITE_URL,
+          inLanguage: 'fa',
+          publisher: { '@id': `${SITE_URL}/#organization` },
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/timeline?q={search_term_string}` },
+            'query-input': 'required name=search_term_string',
+          },
+        },
+        {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: SITE_NAME,
+          url: SITE_URL,
+          logo: { '@type': 'ImageObject', url: SITE_URL + '/favicon.svg' },
+        },
+      ],
     }),
   }
 }

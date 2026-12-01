@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { PAGE_PAIRS, SITE_PAGES, STATIC_PATHS, pageAlternates } from './sitePages'
-import { PRIVATE_PATHS, REDIRECT_PATHS, publicPaths } from './publicPaths'
+import { PRIVATE_PATHS, REDIRECT_PATHS, kingPaths, publicPaths } from './publicPaths'
 import { siblingLocalePath } from './i18n'
 
 const root = path.resolve(import.meta.dirname, '../..')
@@ -72,7 +72,7 @@ test('the Carrhae battle pages are in the sitemap', () => {
 const LINK = /(?<![\w.:/-])\/(?:en\/)?(?:king|dynasty|place|event|battle|shahnameh|library|cylinder|archives|timeline|kings|about|property|darius)(?:\/[a-z0-9-]+)?(?=[#?'"`)\s\]]|$)/g
 
 test('no broken internal links in source or data', () => {
-  const valid = new Set([...paths, ...REDIRECT_PATHS])
+  const valid = new Set([...paths, ...kingPaths(), ...REDIRECT_PATHS])
   const broken: string[] = []
   for (const f of walk(path.join(root, 'src'), /\.(tsx?|json|md)$/)) {
     if (f.endsWith('routeTree.gen.ts') || /\.test\.tsx?$/.test(f)) continue

@@ -1,0 +1,33 @@
+# تاریخ ایران
+
+> مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. English mirrors exist for selected pages.
+
+## Pages
+
+- [خانه](https://iiraan.com/): تاریخ ایران
+- [کتابخانهٔ ادبیات](https://iiraan.com/library): گنجینهٔ ادب پارسی، قفسه به قفسه
+- [تمدن‌های کهن ایران](https://iiraan.com/civilizations): دانشنامهٔ مصور، از گنج‌دره تا چغازنبیل
+- [شاهنامه](https://iiraan.com/shahnameh): فردوسی · Shahnameh
+- [استوانهٔ کوروش](https://iiraan.com/cylinder): BM 90920 · Cyrus Cylinder
+- [بایگانی بارو و خزانهٔ تخت‌جمشید](https://iiraan.com/archives): Persepolis Fortification · Treasury
+- [نبرد حران (۵۳ پ.م.)](https://iiraan.com/battle/carrhae): اشکانیان · ارد دوم · سورنا
+- [۲۸ مرداد ۱۳۳۲](https://iiraan.com/event/28-mordad): کودتای ۱۹۵۳
+- [جشن‌های ۲۵۰۰ ساله](https://iiraan.com/event/jashn-2500): مهر ۱۳۵۰
+- [انقلاب مشروطه](https://iiraan.com/event/mashruteh): ۱۲۸۴ تا ۱۲۹۰ خورشیدی
+- [جاویدنامان ۱۸ و ۱۹ دی ۱۴۰۴](https://iiraan.com/event/dey-1404): یادنامهٔ خیزش دی‌ماه
+- [حقوق مالکیت در تاریخ ایران](https://iiraan.com/property): لوح‌ها، قراردادها، هزار داوری
+- [گاه‌شمار سراسری](https://iiraan.com/timeline): همهٔ رویدادها از ایلام تا امروز
+- [فرمانروایان در یک نگاه](https://iiraan.com/kings): نوار زمانی همهٔ فرمانروایان
+- [درباره و روش‌شناسی](https://iiraan.com/about): روش کار این سایت
+
+## English
+
+- [Shahnameh](https://iiraan.com/en/shahnameh): Ferdowsi’s Book of Kings
+- [The Cyrus Cylinder](https://iiraan.com/en/cylinder): BM 90920 · Cyrus Cylinder
+- [Persepolis Fortification and Treasury archives](https://iiraan.com/en/archives): Persepolis Fortification · Treasury
+- [The Battle of Carrhae (53 BCE)](https://iiraan.com/en/battle/carrhae): Arsacids · Orodes II · Surena
+- [28 Mordad 1332 / 19 August 1953](https://iiraan.com/en/event/28-mordad): The 1953 coup
+- [The 2,500-year celebrations](https://iiraan.com/en/event/jashn-2500): October 1971
+- [The Constitutional Revolution](https://iiraan.com/en/event/mashruteh): 1905–1911
+- [Property rights in the history of Iran](https://iiraan.com/en/property): Tablets, contracts, Mādayān ī hazār dādestān
+- [About and methodology](https://iiraan.com/en/about): How this site works
