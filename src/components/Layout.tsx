@@ -5,6 +5,7 @@ import { isLocaleEnabled } from '../lib/locales'
 import { ScrollProgress } from './ScrollProgress'
 import { openConsent } from './ConsentBanner'
 import { gaEnabled } from '../lib/analytics'
+import { clarityEnabled } from '../lib/clarity'
 import { Shamseh } from './Ornament'
 
 // The search dialog and its index (all dynasties, rulers, events and places) load on first use, not with every page.
@@ -220,7 +221,7 @@ export function Footer() {
           <div>
             <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.about}</p>
             <p className="leading-8">{t.license}</p>
-            {gaEnabled() && (
+            {(gaEnabled() || clarityEnabled()) && (
               <button type="button" onClick={openConsent} className="hover:text-gold mt-4 py-2 min-h-11 text-start">
                 {t.cookies}
               </button>

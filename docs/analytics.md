@@ -1,9 +1,11 @@
-# Analytics (GA4)
+# Analytics (GA4 and Microsoft Clarity)
 
 GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (default `G-8VDDV8ZLFD` in `src/lib/analytics.ts`; a measurement ID is public by nature, it ships in every page). An empty `VITE_GA_ID` turns analytics off.
 
 - `public/ga-init.js` loads gtag.js only after the page is idle, with Consent Mode v2: everything is denied until the reader accepts the banner. Ad signals are never granted.
 - Browsers that send **Do Not Track** or **Global Privacy Control** get no analytics at all.
+- Microsoft Clarity is on in production builds, with the same consent banner. The project ID comes from `VITE_CLARITY_ID` (default `zn09shucfm` in `src/lib/clarity.ts`; it is public by nature). An empty `VITE_CLARITY_ID` turns Clarity off. `public/clarity-init.js` installs a queue stub and fetches `https://www.clarity.ms/tag/<id>` only after the reader accepts, and only once the page is idle (or immediately if they accept later). It talks to Clarity through consentv2: `analytics_Storage` follows the banner, `ad_Storage` is never granted. Withdrawing consent also calls `clarity('consent', false)` to erase Clarity cookies. For EEA/UK/CH visitors, enable Consent Mode in the Clarity project settings as well.
+
 - Engagement events go through `src/lib/engagement.ts` (`track()`, `trackSearch()`, `installEngagement()`). It does nothing when gtag is absent (dev, tests, SSR), under DNT/GPC, or when the reader declined the banner. Pages never call gtag directly.
 
 ## Events

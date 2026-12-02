@@ -8,6 +8,7 @@ import { ReadingTool } from '../components/ReadingTool'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
 import { VERSE_BOOT_SCRIPT } from '../lib/verseReader'
 import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
+import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
@@ -94,16 +95,17 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: READING_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: VERSE_BOOT_SCRIPT }} />
-        {gaEnabled() && <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />}
+        {(gaEnabled() || clarityEnabled()) && <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />}
         <HeadContent />
         {/* the Latin serif leads only on English pages; Persian pages fetch it lazily if a Latin run appears */}
         {isEn && <link rel="preload" href="/fonts/GentiumBookPlus-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />}
-        {/* ga-init.js queues the config at once and fetches gtag.js (~180 KB) only once the page has loaded and gone idle */}
+        {/* ga-init.js / clarity-init.js queue config at once and fetch the vendor tag only once the page has loaded and gone idle */}
         {gaEnabled() && <script defer src="/ga-init.js" data-ga-id={GA_ID} />}
+        {clarityEnabled() && <script defer src="/clarity-init.js" data-clarity-id={CLARITY_ID} />}
       </head>
       <body>
         {children}
-        {gaEnabled() && <ConsentBanner locale={isEn ? 'en' : 'fa'} />}
+        {(gaEnabled() || clarityEnabled()) && <ConsentBanner locale={isEn ? 'en' : 'fa'} />}
         <Scripts />
       </body>
     </html>

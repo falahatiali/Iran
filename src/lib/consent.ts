@@ -1,4 +1,6 @@
-/** Analytics consent (Google Consent Mode v2). Only analytics_storage is ever granted; ad signals stay denied. */
+import { applyClarityConsent } from './clarity'
+
+/** Analytics consent (Google Consent Mode v2 and Clarity consentv2). Only analytics storage is ever granted; ad signals stay denied. */
 export const CONSENT_KEY = 'iiraan-consent'
 export const CONSENT_OPEN_EVENT = 'iiraan-consent-open'
 export type Choice = 'granted' | 'denied'
@@ -34,8 +36,9 @@ export function saveConsent(s: Store, choice: Choice, now = new Date()): StoredC
   return v
 }
 
-/** Tell gtag about a choice; never touches ad_* signals. */
+/** Tell gtag and Clarity about a choice; never grants ad signals. */
 export function applyConsent(choice: Choice) {
   const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag
   gtag?.('consent', 'update', { analytics_storage: choice })
+  applyClarityConsent(choice)
 }

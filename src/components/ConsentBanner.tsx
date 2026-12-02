@@ -3,12 +3,12 @@ import { CONSENT_OPEN_EVENT, applyConsent, askForConsent, saveConsent, type Choi
 import type { Locale } from '../lib/i18n'
 
 const text = {
-  fa: { h: 'کوکی‌ها', body: 'ما از Google Analytics فقط برای این استفاده می‌کنیم که بدانیم کدام صفحه‌ها خوانده می‌شوند. هیچ تبلیغی در کار نیست. انتخاب با شماست.', yes: 'قبول', no: 'نه، ممنون', more: 'بیشتر بخوانید' },
-  en: { h: 'Cookies', body: 'We use Google Analytics only to understand which pages are read. No ads. The choice is yours.', yes: 'Accept', no: 'No, thanks', more: 'Read more' },
+  fa: { h: 'کوکی‌ها', body: 'ما از Google Analytics و Microsoft Clarity فقط برای این استفاده می‌کنیم که بدانیم کدام صفحه‌ها خوانده می‌شوند و کار با سایت چطور پیش می‌رود. هیچ تبلیغی در کار نیست. انتخاب با شماست.', yes: 'قبول', no: 'نه، ممنون', more: 'بیشتر بخوانید' },
+  en: { h: 'Cookies', body: 'We use Google Analytics and Microsoft Clarity only to understand which pages are read and how the site is used. No ads. The choice is yours.', yes: 'Accept', no: 'No, thanks', more: 'Read more' },
 }
 
 /**
- * Server-rendered (only when GA is enabled) and shown purely by CSS while `<html data-consent-ask>` is set:
+ * Server-rendered (only when GA or Clarity is enabled) and shown purely by CSS while `<html data-consent-ask>` is set:
  * CONSENT_BOOT_SCRIPT sets it before first paint when no choice is stored, so the banner never waits for hydration.
  */
 export function ConsentBanner({ locale }: { locale: Locale }) {
