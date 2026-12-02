@@ -339,8 +339,9 @@ jobs:
           fi
           echo "✅ /cylinder verified"
 
-          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/en/cylinder').then(async r=>{if(r.status!==200)throw new Error(r.status);const t=await r.text();if(!t.includes('BM 90920')||!t.includes('Historical evidence'))throw new Error('missing EN cylinder markers');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
-            echo "❌ /en/cylinder failed content check!"
+          # English is temporarily off: /en/* should 302 to the Persian page. When re-enabled, the 200 + markers check still applies.
+          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/en/cylinder',{redirect:'manual'}).then(async r=>{const loc=r.headers.get('location')||'';if(r.status===302||r.status===307){if(!/\/cylinder\/?$/.test(loc))throw new Error('bad redirect '+r.status+' '+loc);process.exit(0)}if(r.status!==200)throw new Error(r.status);const t=await r.text();if(!t.includes('BM 90920')||!t.includes('Historical evidence'))throw new Error('missing EN cylinder markers');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
+            echo "❌ /en/cylinder failed content or redirect check!"
             docker logs "$CONTAINER_ID" --tail 80
             exit 1
           fi
@@ -353,8 +354,8 @@ jobs:
           fi
           echo "✅ /archives verified"
 
-          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/en/archives').then(async r=>{if(r.status!==200)throw new Error(r.status);const t=await r.text();if(!t.includes('Hallock')||!t.includes('Ration explorer')||t.includes('Something went wrong'))throw new Error('missing EN archives markers');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
-            echo "❌ /en/archives failed content check!"
+          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/en/archives',{redirect:'manual'}).then(async r=>{const loc=r.headers.get('location')||'';if(r.status===302||r.status===307){if(!/\/archives\/?$/.test(loc))throw new Error('bad redirect '+r.status+' '+loc);process.exit(0)}if(r.status!==200)throw new Error(r.status);const t=await r.text();if(!t.includes('Hallock')||!t.includes('Ration explorer')||t.includes('Something went wrong'))throw new Error('missing EN archives markers');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
+            echo "❌ /en/archives failed content or redirect check!"
             docker logs "$CONTAINER_ID" --tail 80
             exit 1
           fi
@@ -535,10 +536,18 @@ jobs:
             echo "  ❌ /cylinder missing expected markers"
             FAILED=$((FAILED + 1))
           fi
-          if echo "$EN_BODY" | grep -q 'BM 90920' && echo "$EN_BODY" | grep -q 'Historical evidence'; then
+          EN_CYL_HDR=$(curl -sSI --max-redirs 0 "$PRODUCTION_URL/en/cylinder" | tr -d '\r')
+          EN_CYL_CODE=$(printf '%s\n' "$EN_CYL_HDR" | awk 'BEGIN{c="000"} /^HTTP/{c=$2} END{print c}')
+          EN_CYL_LOC=$(printf '%s\n' "$EN_CYL_HDR" | awk 'tolower($1)=="location:"{print $2}')
+          if [ "$EN_CYL_CODE" = "302" ] || [ "$EN_CYL_CODE" = "307" ]; then
+            case "$EN_CYL_LOC" in
+              */cylinder|*/cylinder/) echo "  ✅ /en/cylinder → $EN_CYL_CODE $EN_CYL_LOC" ;;
+              *) echo "  ❌ /en/cylinder redirected to $EN_CYL_LOC (expected /cylinder)"; FAILED=$((FAILED + 1)) ;;
+            esac
+          elif echo "$EN_BODY" | grep -q 'BM 90920' && echo "$EN_BODY" | grep -q 'Historical evidence'; then
             echo "  ✅ /en/cylinder content"
           else
-            echo "  ❌ /en/cylinder missing expected markers"
+            echo "  ❌ /en/cylinder missing expected markers (HTTP $EN_CYL_CODE)"
             FAILED=$((FAILED + 1))
           fi
           if echo "$ARC_BODY" | grep -q 'Hallock' && echo "$ARC_BODY" | grep -q 'بایگانی بارو' && ! echo "$ARC_BODY" | grep -q 'Something went wrong'; then
@@ -547,10 +556,18 @@ jobs:
             echo "  ❌ /archives missing expected markers"
             FAILED=$((FAILED + 1))
           fi
-          if echo "$EN_ARC_BODY" | grep -q 'Hallock' && echo "$EN_ARC_BODY" | grep -q 'Ration explorer' && ! echo "$EN_ARC_BODY" | grep -q 'Something went wrong'; then
+          EN_ARC_HDR=$(curl -sSI --max-redirs 0 "$PRODUCTION_URL/en/archives" | tr -d '\r')
+          EN_ARC_CODE=$(printf '%s\n' "$EN_ARC_HDR" | awk 'BEGIN{c="000"} /^HTTP/{c=$2} END{print c}')
+          EN_ARC_LOC=$(printf '%s\n' "$EN_ARC_HDR" | awk 'tolower($1)=="location:"{print $2}')
+          if [ "$EN_ARC_CODE" = "302" ] || [ "$EN_ARC_CODE" = "307" ]; then
+            case "$EN_ARC_LOC" in
+              */archives|*/archives/) echo "  ✅ /en/archives → $EN_ARC_CODE $EN_ARC_LOC" ;;
+              *) echo "  ❌ /en/archives redirected to $EN_ARC_LOC (expected /archives)"; FAILED=$((FAILED + 1)) ;;
+            esac
+          elif echo "$EN_ARC_BODY" | grep -q 'Hallock' && echo "$EN_ARC_BODY" | grep -q 'Ration explorer' && ! echo "$EN_ARC_BODY" | grep -q 'Something went wrong'; then
             echo "  ✅ /en/archives content"
           else
-            echo "  ❌ /en/archives missing expected markers"
+            echo "  ❌ /en/archives missing expected markers (HTTP $EN_ARC_CODE)"
             FAILED=$((FAILED + 1))
           fi
           if echo "$HOME_BODY" | grep -q 'تاریخ ایران' && ! echo "$HOME_BODY" | grep -q 'Something went wrong'; then
