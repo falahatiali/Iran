@@ -702,3 +702,9 @@ ancient civilizations of Iran (/civilizations; local webp in public/media/civ/{s
 - civ/hegmataneh/nushijan.webp ← Nooshijan.jpg — Mortezagr — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Nooshijan.jpg
 - civ/hegmataneh/met-jar.webp ← Met 326149: Spouted jar — The Metropolitan Museum of Art — CC0 (Met Open Access) — https://www.metmuseum.org/art/collection/search/326149
 - civ/hegmataneh/met-horse.webp ← Met 325974: Horse figurine — The Metropolitan Museum of Art — CC0 (Met Open Access) — https://www.metmuseum.org/art/collection/search/325974
+
+## Cyrus flagship header and homepage picks (2026-12-02) — reuse of files already listed above, no new files
+- cyrus/tomb.webp — header of /king/cyrus-ii and the homepage "Cyrus the Great" card (Diego Delso, CC BY-SA 4.0, as above)
+- cyrus-cylinder-daderot-cc0.jpg — Cylinder pull quotes on /king/cyrus-ii and the homepage "Cyrus Cylinder" card (Daderot, CC0, as above)
+- persepolis/gate-640.webp — homepage "Persepolis and its archives" card (Skot, CC BY-SA 4.0, as above)
+- library/cover-shahnameh.webp — homepage "Library" card (original artwork for this site, as above)

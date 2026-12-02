@@ -12,6 +12,7 @@ import { kingAlternates, kingJsonLd, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
+import { FlagshipIntro } from '../../components/featured/FlagshipIntro'
 import { isLocaleEnabled } from '../../lib/locales'
 
 export const Route = createFileRoute('/king/$slug')({
@@ -79,6 +80,8 @@ function KingPage() {
           </div>
         </header>
         )}
+
+        {featured && <FlagshipIntro king={featured} locale="fa" accent={d.accent} />}
 
         <div className="mx-auto max-w-5xl px-4 py-14 space-y-14">
           <Reveal>

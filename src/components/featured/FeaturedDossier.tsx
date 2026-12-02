@@ -119,6 +119,24 @@ function PersonCard({ p, photo, author, locale }: { p: Person; photo?: CommonsPh
 /** Full-width page header for a featured king with a `hero` portrait: replaces the standard king header. */
 export function FeaturedHero({ king, locale, crumbs, facts, accent, name, kicker }: { king: FeaturedKing; locale: Locale; crumbs: ReactNode; facts: ReactNode; accent: string; name: string; kicker: string }) {
   const ph = king.hero ? king.photos?.find((p) => p.id === king.hero) : undefined
+  const subtitle = king.title[locale].split(/[؛:]/).slice(1).join(':').trim() || king.title[locale]
+  if (ph && king.heroStyle === 'cinematic') return (
+    <header lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'} className="relative isolate overflow-hidden border-b border-gold/20">
+      <img src={ph.src} alt="" aria-hidden="true" decoding="async" fetchPriority="high" width={1200} height={777} className="hero-photo absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: `linear-gradient(180deg, rgb(7 13 31 / 0.55) 0%, rgb(7 13 31 / 0.35) 30%, rgb(7 13 31 / 0.88) 72%, var(--color-night) 100%), linear-gradient(${locale === 'fa' ? 'to left' : 'to right'}, rgb(7 13 31 / 0.85), rgb(7 13 31 / 0.2) 60%, transparent), radial-gradient(900px 500px at 50% 0%, ${accent}40, transparent 70%)` }} />
+      <div className="relative mx-auto max-w-6xl px-4 pt-8 pb-10 md:pt-12 md:pb-14">
+        {crumbs}
+        <div className="mt-[30vh] md:mt-[26vh] max-w-3xl">
+          <p className="hero-kicker inline-flex items-center gap-2 rounded-full border border-gold/40 bg-night/50 px-4 py-1.5 text-sm text-turquoise-soft backdrop-blur">{kicker}</p>
+          <h1 className="hero-in text-6xl md:text-8xl font-black mt-5 text-gilded leading-[1.15] drop-shadow-[0_6px_30px_rgb(0_0_0/0.6)]">{name}</h1>
+          <p className="hero-in text-2xl md:text-3xl font-bold text-gold-bright mt-4 leading-[1.5]">{subtitle}</p>
+          <p className="hero-in read mt-6 text-ivory/90 read-lede max-w-2xl">{king.lede[locale]}</p>
+        </div>
+        {facts}
+        <p className="mt-6 text-xs text-ivory/55 leading-6">{ph.caption[locale]} · <Credit ph={ph} /></p>
+      </div>
+    </header>
+  )
   return (
     <header lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'} className="relative overflow-hidden border-b border-gold/20">
       <div className="absolute inset-0" style={{ background: `radial-gradient(900px 520px at 75% 20%, ${accent}55, transparent 70%), linear-gradient(180deg, transparent 60%, rgb(5 8 20 / 0.9))` }} />
@@ -128,7 +146,7 @@ export function FeaturedHero({ king, locale, crumbs, facts, accent, name, kicker
           <div className="order-2 md:order-1">
             <p className="text-turquoise-soft tracking-wide">{kicker}</p>
             <h1 className="text-5xl md:text-7xl font-black mt-3 text-gilded leading-[1.25]">{name}</h1>
-            <p className="text-2xl md:text-3xl font-bold text-gold-bright/90 mt-4 leading-[1.5] first-letter:uppercase">{king.title[locale].split(/[؛:]/).slice(1).join(':').trim() || king.title[locale]}</p>
+            <p className="text-2xl md:text-3xl font-bold text-gold-bright/90 mt-4 leading-[1.5] first-letter:uppercase">{subtitle}</p>
             <p className="read mt-6 text-ivory/85 read-lede">{king.lede[locale]}</p>
           </div>
           {ph && (

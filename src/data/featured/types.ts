@@ -100,6 +100,13 @@ export interface FeaturedKing {
   campaign?: Campaign
   /** a large portrait set beside the dossier title; an id into photos */
   hero?: string
+  /** portrait: a framed 4:5 picture beside the title; cinematic: the photo fills the header behind the title */
+  heroStyle?: 'portrait' | 'cinematic'
+  /** short sourced facts shown as cards under the header */
+  keyFacts?: KeyFact[]
+  /** verbatim passages from a public-domain translation, set as large pull quotes under the header */
+  pullQuotes?: { title: Bi; intro?: Bi; quotes: DossierQuote[]; image?: CommonsPhoto }
   /** og:image path for social cards */
   shareImage?: string
 }
+export interface KeyFact { label: Bi; value: Bi; sources: string[] }

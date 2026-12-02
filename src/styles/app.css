@@ -270,3 +270,22 @@ html:not([data-consent-ask]) .consent-banner { display: none; }
 .civ-map-dot { cursor: pointer; }
 .civ-map-dot:hover text, .civ-map-dot:focus-visible text { fill: #f2d68b; }
 @media (prefers-reduced-motion: reduce) { .civ-dust, .civ-zig { animation: none; } .civ-card, .civ-card-img { transition: none; } }
+
+/* Flagship king pages: a life path that is a column on phones and a scrolling row on wide screens. */
+.life-path { position: relative; }
+.life-track { position: relative; display: grid; gap: 1rem; padding-inline-start: 1.5rem; }
+.life-track::before { content: ''; position: absolute; inset-block: .5rem; inset-inline-start: .35rem; width: 2px; background: linear-gradient(var(--color-gold), rgb(217 180 90 / .15)); }
+.life-step { position: relative; }
+.life-dot { position: absolute; top: 1.15rem; inset-inline-start: -1.5rem; width: .9rem; height: .9rem; border-radius: 999px; box-shadow: 0 0 0 4px var(--color-night), 0 0 18px rgb(217 180 90 / .5); }
+@media (min-width: 768px) {
+  .life-path { overflow-x: auto; scroll-snap-type: inline mandatory; scrollbar-width: thin; scrollbar-color: rgb(217 180 90 / .4) transparent; padding-bottom: 1rem; mask-image: linear-gradient(to left, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent); }
+  .life-track { grid-auto-flow: column; grid-auto-columns: minmax(16rem, 18rem); padding-inline: 2.5rem; padding-top: 2rem; }
+  .life-track::before { inset-block: auto; top: .45rem; inset-inline: 2.5rem; width: auto; height: 2px; background: linear-gradient(to left, var(--color-gold), rgb(217 180 90 / .2)); }
+  .life-step { scroll-snap-align: start; }
+  .life-dot { top: -2rem; inset-inline-start: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: hero-drift 30s ease-out both; }
+}
+@keyframes hero-drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+

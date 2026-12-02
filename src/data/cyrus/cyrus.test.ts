@@ -53,3 +53,30 @@ test('the English style of Cyrus II is “the Great”, not a typo', () => {
   assert.equal(row?.latin, 'Cyrus II the Great')
   assert.doesNotMatch(row?.latin ?? '', /Greet/)
 })
+
+test('the flagship header: key facts are sourced, pull quotes are verbatim Cylinder lines', async () => {
+  const { cylinderLines } = await import('../research/cylinderLines')
+  assert.ok((king.keyFacts?.length ?? 0) >= 6)
+  for (const f of king.keyFacts ?? []) {
+    assert.ok(filled(f.value.fa) && filled(f.value.en) && f.sources.length, f.label.en)
+    for (const s of f.sources) assert.ok(cyrusSourceIds.has(s), `${f.label.en} → ${s}`)
+  }
+  const quotes = [...(king.pullQuotes?.quotes ?? []), ...dossier.flatMap((s) => s.quotes ?? []).filter((q) => q.source === 'rogers')]
+  assert.ok(quotes.length >= 4)
+  for (const q of quotes) {
+    const ns = [...q.ref.matchAll(/\d+/g)].map(Number).filter((n) => n < 50)
+    const first = cylinderLines.find((l) => l.n === ns[0])!
+    // each quote opens with its first line's printed text, word for word
+    assert.ok(q.text.startsWith(first.en!.replace(/[,;]?\s*(and)?\s*$/, '').slice(0, 40)), q.ref)
+    assert.ok(q.fa.startsWith(first.fa!.slice(0, 20)), q.ref)
+  }
+  assert.equal(king.hero, 'tomb')
+  assert.ok(cyrusPhotos.some((p) => p.id === king.hero))
+})
+
+test('the dossier covers the Cylinder text and Cyrus’ legacy, with layers kept apart', () => {
+  const sec = (id: string) => dossier.find((s) => s.id === id)!
+  assert.ok(sec('cylinder') && sec('legacy'))
+  assert.match(sec('legacy').interpretation.en.join(' '), /In our view/)
+  assert.match(sec('cylinder').modern.en.join(' '), /twentieth century/)
+})
