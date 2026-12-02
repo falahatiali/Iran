@@ -289,3 +289,31 @@ html:not([data-consent-ask]) .consent-banner { display: none; }
 }
 @keyframes hero-drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
+/* Homepage river of dynasties (components/home/DynastyRiver.tsx) */
+.river { --lane-h: 2.5rem; }
+.river-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgb(217 180 90 / .35) transparent; border-radius: 1.5rem; }
+.river-canvas { position: relative; min-width: 64rem; height: calc(var(--lanes) * var(--lane-h) + 5.5rem); padding: 0; }
+@media (min-width: 1280px) { .river-canvas { min-width: 0; } }
+.river-band { position: absolute; top: 0; bottom: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, transparent), color-mix(in srgb, var(--c) 4%, transparent)); border-inline-start: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.river-band-label { position: absolute; top: .5rem; inset-inline-start: .6rem; font-size: .75rem; font-weight: 700; color: var(--c); white-space: nowrap; pointer-events: auto; }
+.river-lanes { position: absolute; inset-inline: 0; top: 2.25rem; height: calc(var(--lanes) * var(--lane-h)); }
+.river-bar { position: absolute; height: calc(var(--lane-h) - .5rem); display: flex; align-items: center; overflow: hidden; border-radius: 999px; padding-inline: .6rem; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, #000), var(--c)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 4px 14px -6px var(--c); color: #fff; font-size: .74rem; font-weight: 700; text-shadow: 0 1px 2px rgb(0 0 0 / .7); transform-origin: right center; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; min-width: 6px; }
+.river-bar:hover, .river-bar:focus-visible, .river-bar[aria-current="true"] { filter: brightness(1.15); box-shadow: inset 0 0 0 2px var(--color-gold-bright), 0 0 22px -2px var(--c); z-index: 2; }
+.river-bar:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
+.river-bar { container-type: inline-size; }
+.river-bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@container (max-width: 1.9rem) { .river-bar-name { visibility: hidden; } }
+.river-axis { position: absolute; inset-inline: 0; bottom: 0; height: 2.25rem; border-top: 1px solid rgb(217 180 90 / .25); }
+.river-tick { position: absolute; top: .55rem; transform: translateX(50%); font-size: .7rem; color: rgb(246 239 225 / .6); white-space: nowrap; }
+.river-tick::before { content: ''; position: absolute; top: -.6rem; right: 50%; width: 1px; height: .4rem; background: rgb(217 180 90 / .5); }
+.river-preview { border-inline-start: 4px solid var(--c); }
+@media (prefers-reduced-motion: no-preference) {
+  .river[data-armed]:not([data-inview]) .river-bar { transform: scaleX(0); }
+  .river[data-armed][data-inview] .river-bar { animation: river-grow .7s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 18ms) both; }
+  .river-preview { transition: border-color .3s ease; }
+}
+@keyframes river-grow { from { transform: scaleX(0); opacity: 0; } }
+.dyn-card { position: relative; overflow: hidden; }
+.dyn-card::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: linear-gradient(var(--c), transparent); }
+.dyn-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 220px at 100% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); }
+.dyn-card > * { position: relative; z-index: 1; }

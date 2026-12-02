@@ -1,7 +1,7 @@
 import { Link, createFileRoute, stripSearchParams, useNavigate } from '@tanstack/react-router'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { Shamseh, Divider } from '../components/Ornament'
+import { Shamseh } from '../components/Ornament'
 import { Reveal } from '../components/Reveal'
 import { DariusPrayerTeaser } from '../components/darius/DariusPrayer'
 import { CivBanner } from '../components/civilizations/CivBanner'
@@ -13,6 +13,8 @@ import { seo, websiteJsonLd } from '../lib/seo'
 import { HOME_DEFAULTS, filterByQuery, hasNonDefaultSearch, homeSearchSchema, type HomeSearch } from '../lib/searchSchema'
 import { useDraftQuery } from '../lib/useDraftQuery'
 import { getOverview } from '../server/api'
+import { DynastyRiver } from '../components/home/DynastyRiver'
+import { FeaturedPicks } from '../components/home/FeaturedPicks'
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): HomeSearch => homeSearchSchema.parse(search),
@@ -55,12 +57,13 @@ function Hero({ totals }: { totals: { dynasties: number; rulers: number; events:
           ))}
         </dl>
         <div className="hero-in mt-10 flex flex-wrap justify-center gap-3" style={{ '--hero-delay': '.7s', '--hero-dur': '.6s' } as CSSProperties}>
-          <a href="#eras" className="rounded-full bg-gradient-to-l from-gold to-[#b8862f] text-night font-bold px-7 py-3 min-h-11 inline-flex items-center hover:shadow-[0_0_30px_#d9b45a80] transition-shadow">آغاز سفر</a>
-          <Link to="/cylinder" className="glass rounded-full px-7 py-3 min-h-11 inline-flex items-center hover:border-gold">استوانهٔ کوروش</Link>
-          <Link to="/king/$slug" params={{ slug: 'darius-i' }} className="glass rounded-full px-7 py-3 min-h-11 inline-flex items-center hover:border-gold">داریوش بزرگ</Link>
-          <Link to="/archives" className="glass rounded-full px-7 py-3 min-h-11 inline-flex items-center hover:border-gold">بایگانی تخت‌جمشید</Link>
-          <Link to="/timeline" className="glass rounded-full px-7 py-3 min-h-11 inline-flex items-center hover:border-gold">گاه‌شمار سراسری</Link>
+          <a href="#river" className="rounded-full bg-gradient-to-l from-gold to-[#b8862f] text-night font-bold px-8 py-3 min-h-12 inline-flex items-center gap-2 text-lg hover:shadow-[0_0_30px_#d9b45a80] transition-shadow">سفر در زمان <span aria-hidden="true">↓</span></a>
+          <Link to="/king/$slug" params={{ slug: 'cyrus-ii' }} className="glass rounded-full px-7 py-3 min-h-12 inline-flex items-center hover:border-gold">کوروش بزرگ</Link>
+          <Link to="/timeline" className="glass rounded-full px-7 py-3 min-h-12 inline-flex items-center hover:border-gold">گاه‌شمار سراسری</Link>
         </div>
+        <p className="hero-in mt-6 text-sm text-ivory/60" style={{ '--hero-delay': '.85s', '--hero-dur': '.6s' } as CSSProperties}>
+          هر ادعا با منبع؛ روایت تاریخی، تفسیر و معنای امروز جدا از هم.
+        </p>
       </motion.div>
       <span aria-hidden="true" className="hero-bob absolute bottom-8 text-gold/60 text-2xl">⌄</span>
     </section>
@@ -101,36 +104,29 @@ function Home() {
     if (nav && chip) nav.scrollTo({ left: chip.offsetLeft - nav.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
   }, [active])
 
-  const eras = Object.keys(eraNames)
   return (
     <>
       <Hero totals={data.totals} />
       <DeyBanner />
-      <DariusPrayerTeaser />
-      <CivBanner />
-      <section id="eras" aria-labelledby="eras-h" className="mx-auto max-w-7xl px-4 pt-16">
-        <Reveal><h2 id="eras-h" className="text-3xl md:text-4xl font-black text-center">نمایه‌ی دوران‌ها</h2></Reveal>
-        <Divider />
-        <div className="grid gap-4 md:grid-cols-5">
-          {eras.map((era, i) => {
-            const ds = data.dynasties.filter((d) => d.era === era)
-            if (ds.length === 0) return null
-            return (
-              <Reveal key={era} delay={i * 0.08}>
-                <div className="glass rounded-2xl p-5 h-full hover:-translate-y-1 transition-transform">
-                  <h3 className="font-bold text-gold"><Link to="/era/$slug" params={{ slug: era }} className="hover:text-gold-bright">{eraNames[era]}</Link></h3>
-                  <p className="text-xs text-ivory/50 mt-1">{range(ds[0].start, ds[ds.length - 1].end)}</p>
-                  <ul className="mt-3 space-y-1 text-sm">
-                    {ds.map((d) => <li key={d.slug}><Link to="/dynasty/$slug" params={{ slug: d.slug }} className="text-ivory/80 hover:text-turquoise-soft inline-block py-2 pl-2 min-h-11 min-w-11">• {d.name}</Link></li>)}
-                  </ul>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
+      <section id="river" aria-labelledby="river-h" className="scroll-mt-20 mx-auto max-w-7xl px-4 pt-20">
+        <Reveal>
+          <p className="text-center text-sm font-bold tracking-[0.2em] text-turquoise-soft">پنج هزار سال در یک نگاه</p>
+          <h2 id="river-h" className="mt-2 text-center text-3xl md:text-5xl font-black text-gilded leading-[1.4]">رود دودمان‌ها</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-ivory/70 leading-8">هر نوار یک دودمان است و درازای آن، مدت فرمانروایی‌اش. نوارهای هم‌زمان روی هم چیده شده‌اند. نشانگر را روی نواری ببرید یا با کلیدهای جهت میان دودمان‌ها بروید.</p>
+        </Reveal>
+        <div className="mt-8"><DynastyRiver dynasties={data.dynasties} /></div>
       </section>
 
-      <div className="sticky top-16 z-30 mt-16 border-y border-gold/15 bg-night/80 backdrop-blur-xl">
+      <FeaturedPicks />
+      <DariusPrayerTeaser />
+      <CivBanner />
+
+      <section aria-labelledby="all-h" className="mx-auto max-w-7xl px-4 pt-20">
+        <h2 id="all-h" className="text-center text-3xl md:text-4xl font-black">همهٔ دودمان‌ها و فرمانروایان</h2>
+        <p className="mt-2 text-center text-sm text-ivory/60">{fa(data.totals.dynasties)} دودمان و {fa(data.totals.rulers)} فرمانروا، به ترتیب زمان. نام پادشاهی را جست‌وجو کنید.</p>
+      </section>
+
+      <div className="sticky top-16 z-30 mt-8 border-y border-gold/15 bg-night/80 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4 flex items-center gap-3 py-2">
           <label className="shrink-0">
             <span className="sr-only">فیلتر پادشاهان</span>
@@ -153,37 +149,38 @@ function Home() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4">
+      <div className="mx-auto max-w-7xl px-4 pb-10">
         {filtered.length === 0 && <p className="text-center py-20 text-ivory/70">نتیجه‌ای برای «{q}» یافت نشد.</p>}
         {filtered.map((d, i) => (
-          <section key={d.slug} id={`d-${d.slug}`} data-dyn aria-labelledby={`h-${d.slug}`} className="scroll-mt-32 py-16 border-b border-gold/10">
-            <Reveal>
-              <div className="grid md:grid-cols-[1fr_auto] gap-6 items-end">
-                <div>
-                  <p className="text-sm text-turquoise-soft">{eraNames[d.era]} · {fa(i + 1)}</p>
-                  <h2 id={`h-${d.slug}`} className="text-4xl md:text-5xl font-black mt-2" style={{ textShadow: `0 0 40px ${d.accent}` }}>{d.name}</h2>
-                  <p dir="ltr" className="text-right text-sm text-ivory/50 mt-1">{d.latin}</p>
-                  <p className="read mt-4 max-w-3xl text-ivory/80">{d.summary}</p>
-                </div>
-                <div className="text-left">
-                  <p className="text-2xl font-bold text-gold-bright">{range(d.start, d.end)}</p>
-                  <p className="text-sm text-ivory/55">{fa(d.rulers.length)} فرمانروا · {fa(d.eventCount)} رویداد</p>
-                </div>
+          <section key={d.slug} id={`d-${d.slug}`} data-dyn aria-labelledby={`h-${d.slug}`} className="dyn-card scroll-mt-32 my-6 rounded-3xl border border-gold/15 bg-ivory/[.02] p-6 md:p-8" style={{ '--c': d.accent } as CSSProperties}>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+              <div>
+                <p className="flex items-center gap-2 text-sm">
+                  <span className="inline-flex size-7 items-center justify-center rounded-full bg-ivory/[.06] text-xs font-bold text-ivory/70">{fa(i + 1)}</span>
+                  <Link to="/era/$slug" params={{ slug: d.era }} className="text-turquoise-soft hover:underline">{eraNames[d.era]}</Link>
+                </p>
+                <h2 id={`h-${d.slug}`} className="mt-3 text-3xl md:text-4xl font-black leading-[1.35]">{d.name}</h2>
+                <p dir="ltr" className="text-right text-sm text-ivory/50 mt-1">{d.latin}</p>
+                <p className="mt-3 text-xl font-bold text-gold-bright">{range(d.start, d.end)}</p>
+                <p className="text-sm text-ivory/55">{fa(d.rulers.length)} فرمانروا · {fa(d.eventCount)} رویداد</p>
+                <Link to="/dynasty/$slug" params={{ slug: d.slug }} className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-night hover:gap-4 transition-all min-h-11" style={{ background: `linear-gradient(90deg, #d9b45a, ${d.accent})` }}>
+                  صفحهٔ کامل {d.name} <span aria-hidden="true">←</span>
+                </Link>
               </div>
-            </Reveal>
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {d.rulers.map((r, j) => (
-                <motion.li key={r.id} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: Math.min(j * 0.03, 0.6) }}>
-                  <Link to="/king/$slug" params={{ slug: r.id }} className="group inline-flex flex-col rounded-xl border border-gold/20 bg-ivory/[.03] px-4 py-2 hover:border-gold hover:bg-gold/10 hover:-translate-y-0.5 transition-all">
-                    <span className="font-medium group-hover:text-gold-bright">{r.name}</span>
-                    <span className="text-[0.7rem] text-ivory/50">{range(r.start, r.end)}</span>
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-            <Link to="/dynasty/$slug" params={{ slug: d.slug }} className="mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-night hover:gap-4 transition-all min-h-11" style={{ background: `linear-gradient(90deg, #d9b45a, ${d.accent})` }}>
-              صفحه‌ی کامل {d.name}: کارت‌ها، گاه‌شمار و نقشه <span aria-hidden="true">←</span>
-            </Link>
+              <div className="min-w-0">
+                <p className="read text-ivory/80">{d.summary}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {d.rulers.map((r) => (
+                    <li key={r.id}>
+                      <Link to="/king/$slug" params={{ slug: r.id }} className="group inline-flex flex-col rounded-xl border border-gold/20 bg-ivory/[.03] px-3.5 py-1.5 hover:border-gold hover:bg-gold/10 transition-colors">
+                        <span className="text-sm font-medium group-hover:text-gold-bright">{r.name}</span>
+                        <span className="text-[0.68rem] text-ivory/50">{range(r.start, r.end)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
         ))}
       </div>
