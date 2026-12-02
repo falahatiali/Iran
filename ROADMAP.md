@@ -1,3 +1,5 @@
+> برای نقشهٔ راه جاری و دعوت به مشارکت، [docs/ROADMAP.md](./docs/ROADMAP.md) را ببینید.
+
 # نقشه‌ی راه — به سوی «مرجع ملی تاریخ ایران»
 
 اصل دائم مالک پروژه: [docs/FOUNDATIONAL_PHILOSOPHY.md](./docs/FOUNDATIONAL_PHILOSOPHY.md). سیاهه‌ی بهبود: [docs/IMPROVEMENT_LOG.md](./docs/IMPROVEMENT_LOG.md). پژوهش این مرحله: [docs/RESEARCH_LOG.md](./docs/RESEARCH_LOG.md).

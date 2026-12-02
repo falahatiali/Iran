@@ -15,11 +15,16 @@ The project's founding brief is in [docs/FOUNDATIONAL_PHILOSOPHY.md](./docs/FOUN
   - [6. Security and privacy](#6-security-and-privacy)
   - [7. Commits](#7-commits)
   - [8. Conduct](#8-conduct)
+- [Roadmap and help wanted](#roadmap-and-help-wanted)
 - [English translation](#english-translation-temporarily-disabled)
 - [How to contribute](#how-to-contribute)
 - [Reporting a factual error](#reporting-a-factual-error)
 - [Proposing a new page](#proposing-a-new-page)
 - [Pull request checklist](#pull-request-checklist)
+
+## Roadmap and help wanted
+
+A Persian roadmap — current status, phases, and an invitation to contribute — is in [docs/ROADMAP.md](./docs/ROADMAP.md). Please read it before starting a large piece of work or proposing a new page. Smaller, well-scoped tasks are also listed as GitHub issues with the `help wanted` and `good first issue` labels.
 
 ## Rules
 
@@ -149,7 +154,7 @@ Corrections backed by a good source are prioritised.
 
 ## Proposing a new page
 
-Open an issue titled `Proposal: <place / topic / dossier>` with a short outline, the key sources, and any licensed images you have found (with links to their Commons pages). Check the [README roadmap](./README.md#-roadmap) first.
+Open an issue titled `Proposal: <place / topic / dossier>` with a short outline, the key sources, and any licensed images you have found (with links to their Commons pages). Check the [Persian roadmap](./docs/ROADMAP.md) first.
 
 ## Pull request checklist
 
