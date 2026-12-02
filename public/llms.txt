@@ -1,6 +1,6 @@
 # تاریخ ایران
 
-> مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. English mirrors exist for selected pages.
+> مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. The English translation is in the repository but is temporarily disabled; see CONTRIBUTING.md to help complete it and re-enable it.
 
 ## Pages
 
@@ -19,15 +19,3 @@
 - [گاه‌شمار سراسری](https://iiraan.com/timeline): همهٔ رویدادها از ایلام تا امروز
 - [فرمانروایان در یک نگاه](https://iiraan.com/kings): نوار زمانی همهٔ فرمانروایان
 - [درباره و روش‌شناسی](https://iiraan.com/about): روش کار این سایت
-
-## English
-
-- [Shahnameh](https://iiraan.com/en/shahnameh): Ferdowsi’s Book of Kings
-- [The Cyrus Cylinder](https://iiraan.com/en/cylinder): BM 90920 · Cyrus Cylinder
-- [Persepolis Fortification and Treasury archives](https://iiraan.com/en/archives): Persepolis Fortification · Treasury
-- [The Battle of Carrhae (53 BCE)](https://iiraan.com/en/battle/carrhae): Arsacids · Orodes II · Surena
-- [28 Mordad 1332 / 19 August 1953](https://iiraan.com/en/event/28-mordad): The 1953 coup
-- [The 2,500-year celebrations](https://iiraan.com/en/event/jashn-2500): October 1971
-- [The Constitutional Revolution](https://iiraan.com/en/event/mashruteh): 1905–1911
-- [Property rights in the history of Iran](https://iiraan.com/en/property): Tablets, contracts, Mādayān ī hazār dādestān
-- [About and methodology](https://iiraan.com/en/about): How this site works

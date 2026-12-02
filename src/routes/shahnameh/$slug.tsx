@@ -2,6 +2,7 @@ import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-ro
 import { ComingSoonPage, StoryPage } from '../../components/shahnameh/StoryPage'
 import { getEntry, isStory, photoById } from '../../data/shahnameh'
 import { parseStoryViewSearch } from '../../data/shahnameh/storyView'
+import { localeAlternates } from '../../lib/locales'
 import { seo } from '../../lib/seo'
 
 export const Route = createFileRoute('/shahnameh/$slug')({
@@ -23,11 +24,7 @@ export const Route = createFileRoute('/shahnameh/$slug')({
         description: loaderData.summary,
         path: `/shahnameh/${loaderData.slug}`,
         image,
-        alternates: [
-          { hrefLang: 'fa', path: `/shahnameh/${loaderData.slug}` },
-          { hrefLang: 'en', path: '/en/shahnameh' },
-          { hrefLang: 'x-default', path: `/shahnameh/${loaderData.slug}` },
-        ],
+        alternates: localeAlternates(`/shahnameh/${loaderData.slug}`, '/en/shahnameh'),
       })
     }
     return seo({

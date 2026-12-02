@@ -12,6 +12,7 @@ import { kingAlternates, kingJsonLd, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
+import { isLocaleEnabled } from '../../lib/locales'
 
 export const Route = createFileRoute('/king/$slug')({
   loader: ({ params }) => getRuler({ data: params.slug }),
@@ -97,7 +98,7 @@ function KingPage() {
               {featured && (
                 <p className="mt-4 flex flex-wrap gap-2">
                   <a href="#fk-h" className="text-gold hover:underline min-h-11 inline-flex items-center">پروندهٔ ویژه: نقشهٔ متحرک و تحلیل مالکیت ↓</a>
-                  <a href={`/en/king/${r.id}`} hrefLang="en" className="glass rounded-full px-4 min-h-11 inline-flex items-center hover:border-gold">English</a>
+                  {isLocaleEnabled('en') && (<a href={`/en/king/${r.id}`} hrefLang="en" className="glass rounded-full px-4 min-h-11 inline-flex items-center hover:border-gold">English</a>)}
                 </p>
               )}
               <p className="read mt-4 text-ivory/60">

@@ -3,6 +3,7 @@ import type { Place } from '../../data/places'
 import { EvidenceBadge } from '../cylinder/EvidenceBadge'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
+import { isLocaleEnabled } from '../../lib/locales'
 
 const fmt = (n: number) => n.toFixed(4)
 
@@ -35,7 +36,7 @@ export function PlacePage({ place, locale, kings }: { place: Place; locale: Loca
             <dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
               {place.facts.map((f) => <div key={f.label.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{f.label[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{f.value[locale]}</dd></div>)}
             </dl>
-            <p className="mt-6"><a href={isFa ? `/en/place/${place.slug}` : `/place/${place.slug}`} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a></p>
+            {isLocaleEnabled('en') && <p className="mt-6"><a href={isFa ? `/en/place/${place.slug}` : `/place/${place.slug}`} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a></p>}
           </div>
         </header>
         <div className="mx-auto max-w-5xl px-4 py-12 grid gap-12">

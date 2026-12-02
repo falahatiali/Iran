@@ -1,9 +1,17 @@
 import { defineConfig } from 'nitro/config'
+import { isLocaleEnabled } from './src/lib/locales'
 
 const MONTH = 60 * 60 * 24 * 30
 
 export default defineConfig({
   routeRules: {
+    // Temporary: English is off. 302 (not 301) so the URLs can come back later.
+    ...(!isLocaleEnabled('en')
+      ? {
+          '/en': { redirect: { to: '/', status: 302 } },
+          '/en/**': { redirect: { to: '/**', status: 302 } },
+        }
+      : {}),
     // HTML and routes: always revalidate, but without `no-store`, which bars the back/forward cache
     '/**': {
       headers: {

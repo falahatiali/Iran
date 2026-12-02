@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { localeFromPath, siblingLocalePath } from '../lib/i18n'
+import { isLocaleEnabled } from '../lib/locales'
 import { ScrollProgress } from './ScrollProgress'
 import { openConsent } from './ConsentBanner'
 import { gaEnabled } from '../lib/analytics'
@@ -72,14 +73,16 @@ export function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a
-              href={siblingLocalePath(pathname)}
-              className="inline-flex glass rounded-full px-3 sm:px-4 py-2 text-sm hover:border-gold min-h-11 items-center"
-              hrefLang={pathname.startsWith('/en') ? 'fa' : 'en'}
-              title={pathname.startsWith('/en') ? 'نسخهٔ فارسی' : 'English'}
-            >
-              {locale === 'en' ? 'فا' : 'EN'}
-            </a>
+            {isLocaleEnabled('en') && (
+              <a
+                href={siblingLocalePath(pathname)}
+                className="inline-flex glass rounded-full px-3 sm:px-4 py-2 text-sm hover:border-gold min-h-11 items-center"
+                hrefLang={pathname.startsWith('/en') ? 'fa' : 'en'}
+                title={pathname.startsWith('/en') ? 'نسخهٔ فارسی' : 'English'}
+              >
+                {locale === 'en' ? 'فا' : 'EN'}
+              </a>
+            )}
             <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className="glass rounded-full px-5 py-2.5 text-sm flex items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11" aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
               <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>

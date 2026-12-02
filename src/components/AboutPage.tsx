@@ -3,6 +3,7 @@ import { aboutHero, aboutRefs, methodology, purpose, type AboutBlock } from '../
 import { PageTransition, Reveal } from './Reveal'
 import { Divider, Shamseh } from './Ornament'
 import { SectionNav } from './SectionNav'
+import { isLocaleEnabled } from '../lib/locales'
 
 function Block({ b, locale }: { b: AboutBlock; locale: Locale }) {
   return (
@@ -32,7 +33,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <p className="text-turquoise-soft">{aboutHero.kicker[locale]}</p>
             <h1 className="mt-3 text-4xl md:text-6xl font-black text-gilded leading-[1.3]">{aboutHero.title[locale]}</h1>
             <p className="read read-lede mt-8 text-ivory/85">{aboutHero.lede[locale]}</p>
-            <p className="mt-6"><a href={isFa ? '/en/about' : '/about'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{isFa ? 'English' : 'فارسی'}</a></p>
+            {isLocaleEnabled('en') && <p className="mt-6"><a href={isFa ? '/en/about' : '/about'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{isFa ? 'English' : 'فارسی'}</a></p>}
           </div>
         </header>
         <SectionNav

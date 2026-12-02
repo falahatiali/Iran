@@ -1,4 +1,4 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouter, useRouterState } from '@tanstack/react-router'
+import { HeadContent, Link, Outlet, Scripts, createRootRoute, redirect, useRouter, useRouterState } from '@tanstack/react-router'
 import { MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import appCss from '../styles/app.css?url'
@@ -10,11 +10,17 @@ import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
+import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
 
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
 
 export const Route = createRootRoute({
+  beforeLoad: ({ location }) => {
+    if (!isLocaleEnabled('en') && isEnglishPath(location.pathname)) {
+      throw redirect({ href: `${toFarsiPath(location.pathname)}${location.searchStr}`, statusCode: 302 })
+    }
+  },
   head: () => ({
     meta: [
       { charSet: 'utf-8' },

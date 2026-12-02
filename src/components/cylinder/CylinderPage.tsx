@@ -13,6 +13,7 @@ import { CiteButton, ShareHashButton } from '../CiteButton'
 import { CylinderViewer } from './CylinderViewer'
 import { CylinderReader } from './CylinderReader'
 import { EvidenceBadge } from './EvidenceBadge'
+import { isLocaleEnabled } from '../../lib/locales'
 
 const TIMELINE = [
   { y: -539, fa: 'فتح بابل به‌دست کوروش؛ کتیبه پس از این رویداد نوشته و در پی دیوار نهاده شده است (کاتالوگ موزه: ۵۳۹ پ.م. به بعد).', en: 'Cyrus captures Babylon; the inscription is written afterwards and deposited in the wall (BM: 539 BC after).' },
@@ -138,9 +139,9 @@ export function CylinderPage({ locale, data }: { locale: Locale; data: CylinderP
         <h1 className="text-4xl md:text-5xl font-black text-gilded leading-[1.25] mt-3">{t.title}</h1>
         <p className="read mt-6 text-ivory/80 read-lede">{t.lede}</p>
         <p className="mt-4 flex flex-wrap gap-2">
-          <a href={altCylinderPath(locale)} className="glass rounded-full px-5 py-2 inline-block min-h-11 hover:border-gold" hrefLang={locale === 'fa' ? 'en' : 'fa'}>
+          {isLocaleEnabled('en') && (<a href={altCylinderPath(locale)} className="glass rounded-full px-5 py-2 inline-block min-h-11 hover:border-gold" hrefLang={locale === 'fa' ? 'en' : 'fa'}>
             {t.alt}
-          </a>
+          </a>)}
           <CiteButton text={pageCite} label={t.citePage} copiedLabel={t.copied} />
         </p>
         <Divider />

@@ -10,6 +10,7 @@ import { librarySitemapPaths } from '../data/library'
 import { places } from '../data/places'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
 import { eraNames } from './format'
+import { isEnglishPath, isLocaleEnabled } from './locales'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -17,8 +18,8 @@ export function kingPaths(): string[] {
   return dynasties.flatMap((d) => d.rulers.map((r) => `/king/${r.id}`))
 }
 
-export function publicPaths(): string[] {
-  const all = [
+function allIndexablePaths(): string[] {
+  return [...new Set([
     ...STATIC_PATHS,
     ...Object.keys(eraNames).map((era) => `/era/${era}`),
     '/en/kings',
@@ -30,14 +31,19 @@ export function publicPaths(): string[] {
     ...Object.keys(places).flatMap((s) => [`/place/${s}`, `/en/place/${s}`]),
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
-  ]
-  return [...new Set(all)]
+  ])]
+}
+
+export function publicPaths(): string[] {
+  const all = allIndexablePaths()
+  return isLocaleEnabled('en') ? all : all.filter((p) => !isEnglishPath(p))
 }
 
 export interface HrefLangAlternate { hrefLang: string; path: string }
 
 /** fa / en / x-default for every URL that has a translated mirror. Both paths of a pair share the same set. */
 export function languageAlternates(): Record<string, readonly HrefLangAlternate[]> {
+  if (!isLocaleEnabled('en')) return {}
   const map: Record<string, readonly HrefLangAlternate[]> = {}
   const add = (fa: string, en: string) => {
     const set: HrefLangAlternate[] = [
@@ -55,7 +61,12 @@ export function languageAlternates(): Record<string, readonly HrefLangAlternate[
 }
 
 /** Legacy paths that answer with a redirect: valid link targets, but not listed in the sitemap. */
-export const REDIRECT_PATHS: readonly string[] = ['/darius', '/en/darius']
+const LEGACY_REDIRECTS = ['/darius', '/en/darius'] as const
+
+/** Legacy redirects, plus every English URL when that locale is temporarily off. */
+export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
+  ? LEGACY_REDIRECTS
+  : [...new Set([...LEGACY_REDIRECTS, ...allIndexablePaths().filter(isEnglishPath)])]
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = ['/admin/comments']

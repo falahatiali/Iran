@@ -15,6 +15,7 @@ The project's founding brief is in [docs/FOUNDATIONAL_PHILOSOPHY.md](./docs/FOUN
   - [6. Security and privacy](#6-security-and-privacy)
   - [7. Commits](#7-commits)
   - [8. Conduct](#8-conduct)
+- [English translation](#english-translation-temporarily-disabled)
 - [How to contribute](#how-to-contribute)
 - [Reporting a factual error](#reporting-a-factual-error)
 - [Proposing a new page](#proposing-a-new-page)
@@ -87,6 +88,20 @@ The repository is **public**:
 - Be respectful and assume good faith. Debate sources and arguments, not people.
 - No harassment, insults, or ethnic, religious or political attacks. Iran's history belongs to all of its peoples.
 - Maintainers may edit, close or lock contributions that break these rules.
+
+
+## English translation (temporarily disabled)
+
+The English version of the site is **incomplete** and is **temporarily turned off**. Visitors are served the Persian pages only. The English routes, translations and content are still in the repository and have not been removed.
+
+**To re-enable English:** add `'en'` to `ENABLED_LOCALES` in [`src/lib/locales.ts`](./src/lib/locales.ts), so the list reads `['fa', 'en']`. That single flag also restores the language switcher, `/en` URLs (they currently 302 to the Persian equivalent), sitemap entries and hreflang tags.
+
+**To contribute a translation:**
+
+- Translate faithfully. Do not invent, embroider or drop historical claims.
+- Every fact must stay sourced, as in the [Rules](#1-sourcing) above.
+- Keep the evidence, interpretation and modern-meaning layers (including «نگاه ما») separate, as they are in the Persian text. See [§3](#3-evidence-interpretation-and-modern-meaning).
+- Open a pull request against `main`. Please mention which pages or strings you translated, and link any open "Help wanted: English translation" issue.
 
 ## How to contribute
 

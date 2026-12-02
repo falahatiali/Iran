@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { resolvePublicSiteUrl } from '../src/lib/siteUrl'
+import { isLocaleEnabled } from '../src/lib/locales'
 import { languageAlternates, publicPaths } from '../src/lib/publicPaths'
 import { SITE_NAME } from '../src/lib/seo'
 import { SITE_PAGES } from '../src/lib/sitePages'
@@ -18,8 +19,14 @@ export function robotsTxt(host: string) {
 
 export function llmsTxt(host: string) {
   const lines = SITE_PAGES.map((p) => `- [${p.fa.label}](${host}${p.fa.path}): ${p.fa.sub}`)
+  const intro = isLocaleEnabled('en')
+    ? 'مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. English mirrors exist for selected pages.'
+    : 'مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. The English translation is in the repository but is temporarily disabled; see CONTRIBUTING.md to help complete it and re-enable it.'
+  if (!isLocaleEnabled('en')) {
+    return `# ${SITE_NAME}\n\n> ${intro}\n\n## Pages\n\n${lines.join('\n')}\n`
+  }
   const en = SITE_PAGES.filter((p) => p.en).map((p) => `- [${p.en!.label}](${host}${p.en!.path}): ${p.en!.sub}`)
-  return `# ${SITE_NAME}\n\n> مرجع فارسی تاریخ ایران: دودمان‌ها، فرمانروایان، رویدادها، کتابخانهٔ ادب پارسی، و منابع. English mirrors exist for selected pages.\n\n## Pages\n\n${lines.join('\n')}\n\n## English\n\n${en.join('\n')}\n`
+  return `# ${SITE_NAME}\n\n> ${intro}\n\n## Pages\n\n${lines.join('\n')}\n\n## English\n\n${en.join('\n')}\n`
 }
 
 /** Local `.env` files (Vite loads these; `tsx` does not). Never invent a placeholder. */

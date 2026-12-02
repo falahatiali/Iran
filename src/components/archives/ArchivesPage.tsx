@@ -11,6 +11,7 @@ import { EvidenceBadge } from '../cylinder/EvidenceBadge'
 import { CiteButton } from '../CiteButton'
 import { RationExplorer } from './RationExplorer'
 import { PersepolisSite, persepolisNav } from './PersepolisSite'
+import { isLocaleEnabled } from '../../lib/locales'
 
 export function ArchivesPage({ locale, data }: { locale: Locale; data: ArchivesProject }) {
   const isFa = locale === 'fa'
@@ -86,9 +87,9 @@ export function ArchivesPage({ locale, data }: { locale: Locale; data: ArchivesP
         <h1 className="text-4xl md:text-5xl font-black text-gilded leading-[1.25] mt-3">{t.title}</h1>
         <p className="read mt-6 text-ivory/80 read-lede">{t.lede}</p>
         <p className="mt-4 flex flex-wrap gap-2">
-          <a href={altArchivesPath(locale)} className="glass rounded-full px-5 py-2 inline-block min-h-11 hover:border-gold" hrefLang={locale === 'fa' ? 'en' : 'fa'}>
+          {isLocaleEnabled('en') && (<a href={altArchivesPath(locale)} className="glass rounded-full px-5 py-2 inline-block min-h-11 hover:border-gold" hrefLang={locale === 'fa' ? 'en' : 'fa'}>
             {t.alt}
-          </a>
+          </a>)}
           <CiteButton text={pageCite} label={t.citePage} copiedLabel={t.copied} />
         </p>
         <Divider />

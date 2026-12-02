@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { libraryHead } from '../components/library/head'
+import { isLocaleEnabled } from './locales'
 import { languageAlternates, publicPaths } from './publicPaths'
 import { SITE_URL, seo } from './seo'
 import { SECTIONS, buildSitemaps, sectionOf } from './sitemap'
@@ -45,8 +46,13 @@ test('every library sitemap path lands in one section sitemap, and the index lis
   const hafez = files['sitemap-library-hafez.xml']
   assert.ok(hafez.includes('<loc>https://iiraan.com/library/hafez/ghazal/495</loc>'))
   const withLang = buildSitemaps('https://iiraan.com', paths, lastmod, languageAlternates())
-  assert.match(withLang.files['sitemap-pages.xml'], /hreflang="en" href="https:\/\/iiraan.com\/en\/cylinder"/)
-  assert.match(withLang.files['sitemap-history.xml'], /hreflang="fa" href="https:\/\/iiraan.com\/king\//)
+  if (isLocaleEnabled('en')) {
+    assert.match(withLang.files['sitemap-pages.xml'], /hreflang="en" href="https:\/\/iiraan.com\/en\/cylinder"/)
+    assert.match(withLang.files['sitemap-history.xml'], /hreflang="fa" href="https:\/\/iiraan.com\/king\//)
+  } else {
+    assert.equal(/hreflang="en"/.test(withLang.files['sitemap-pages.xml'] ?? ''), false)
+    assert.equal(paths.some((p) => p === '/en' || p.startsWith('/en/')), false)
+  }
 })
 
 test('related ghazals share the theme map and never include the ghazal itself', () => {

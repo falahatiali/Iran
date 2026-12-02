@@ -4,6 +4,7 @@ import type { Locale } from '../../lib/i18n'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { SectionNav } from '../SectionNav'
+import { isLocaleEnabled } from '../../lib/locales'
 
 export function JashnPage({ locale }: { locale: Locale }) {
   const isFa = locale === 'fa'
@@ -52,7 +53,7 @@ export function JashnPage({ locale }: { locale: Locale }) {
               {facts.map(([k, v]) => <div key={k.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{k[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{v[locale]}</dd></div>)}
             </dl>
             <p className="mt-6 flex flex-wrap gap-3">
-              <a href={isFa ? '/en/event/jashn-2500' : '/event/jashn-2500'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a>
+              {isLocaleEnabled('en') && (<a href={isFa ? '/en/event/jashn-2500' : '/event/jashn-2500'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a>)}
               <a href="#pasargadae" className="rounded-full px-5 py-2 inline-flex items-center min-h-11 bg-gold text-night font-bold hover:bg-gold-bright">{isFa ? 'سخن پاسارگاد ↓' : 'The Pasargadae speech ↓'}</a>
             </p>
           </div>

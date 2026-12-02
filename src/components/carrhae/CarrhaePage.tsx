@@ -7,6 +7,7 @@ import { CampaignMap } from '../featured/CampaignMap'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { CarrhaeBattle } from './CarrhaeBattle'
+import { isLocaleEnabled } from '../../lib/locales'
 
 export function CarrhaePage({ locale }: { locale: Locale }) {
   const isFa = locale === 'fa'
@@ -50,7 +51,7 @@ export function CarrhaePage({ locale }: { locale: Locale }) {
                   <div key={k} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{k}</dt><dd className="font-bold text-gold-bright mt-1">{v}</dd></div>
                 ))}
               </dl>
-              <p className="mt-6"><a href={isFa ? '/en/battle/carrhae' : '/battle/carrhae'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a></p>
+              {isLocaleEnabled('en') && <p className="mt-6"><a href={isFa ? '/en/battle/carrhae' : '/battle/carrhae'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a></p>}
             </div>
             <figure className="glass rounded-3xl overflow-hidden hidden md:block">
               <img src={crassus.src} alt={crassus.caption[locale]} className="w-full h-80 object-cover object-top" decoding="async" loading="lazy" />

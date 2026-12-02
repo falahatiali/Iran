@@ -7,6 +7,7 @@ import type { Locale } from '../../lib/i18n'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { SectionNav } from '../SectionNav'
+import { isLocaleEnabled } from '../../lib/locales'
 
 type T = { ourReading: string; listen: string; ep: string; khadem: string }
 type ChipsT = ({ ids }: { ids: string[] }) => ReactNode
@@ -67,7 +68,7 @@ export function MashrutehPage({ locale }: { locale: Locale }) {
               {facts.map(([k, v]) => <div key={k.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{k[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{v[locale]}</dd></div>)}
             </dl>
             <p className="mt-6 flex flex-wrap gap-3">
-              <a href={isFa ? '/en/event/mashruteh' : '/event/mashruteh'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a>
+              {isLocaleEnabled('en') && (<a href={isFa ? '/en/event/mashruteh' : '/event/mashruteh'} hrefLang={isFa ? 'en' : 'fa'} className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.other}</a>)}
               <a href="#farman" className="rounded-full px-5 py-2 inline-flex items-center min-h-11 bg-gold text-night font-bold hover:bg-gold-bright">{isFa ? 'فرمان مشروطیت ↓' : 'The rescript ↓'}</a>
               <a href="#podcast" className="glass rounded-full px-5 py-2 inline-flex items-center min-h-11 hover:border-gold">{t.listenMore}</a>
             </p>

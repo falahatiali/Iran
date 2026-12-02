@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { PAGE_PAIRS, SITE_PAGES, STATIC_PATHS, pageAlternates } from './sitePages'
 import { PRIVATE_PATHS, REDIRECT_PATHS, kingPaths, publicPaths } from './publicPaths'
 import { siblingLocalePath } from './i18n'
+import { isLocaleEnabled } from './locales'
 
 const root = path.resolve(import.meta.dirname, '../..')
 const routesDir = path.join(root, 'src/routes')
@@ -32,10 +33,11 @@ test('site page keys and paths are unique', () => {
 })
 
 test('every route file is reachable from the sitemap (or is a legacy redirect)', () => {
+  const reachable = new Set([...paths, ...REDIRECT_PATHS])
   for (const { route } of routeFiles) {
     if (route.includes('$')) {
       const prefix = route.slice(0, route.indexOf('$'))
-      assert.ok([...paths].some((p) => p.startsWith(prefix) && p.length > prefix.length), `no sitemap path for ${route}`)
+      assert.ok([...reachable].some((p) => p.startsWith(prefix) && p.length > prefix.length), `no sitemap path for ${route}`)
     } else {
       assert.ok(paths.has(route) || REDIRECT_PATHS.includes(route) || PRIVATE_PATHS.includes(route), `route ${route} is missing from SITE_PAGES / the sitemap`)
     }
@@ -59,13 +61,20 @@ test('the language switch maps each mirrored page to its twin and back', () => {
   for (const [fa, en] of PAGE_PAIRS) {
     assert.equal(siblingLocalePath(fa), en)
     assert.equal(siblingLocalePath(en), fa)
-    assert.deepEqual(pageAlternates(SITE_PAGES.find((p) => p.fa.path === fa)!.key).map((a) => a.path), [fa, en, fa])
+    const alts = pageAlternates(SITE_PAGES.find((p) => p.fa.path === fa)!.key)
+    if (isLocaleEnabled('en')) {
+      assert.deepEqual(alts.map((a) => a.path), [fa, en, fa])
+    } else {
+      assert.deepEqual(alts.map((a) => a.hrefLang), ['fa', 'x-default'])
+      assert.ok(alts.every((a) => a.path === fa))
+    }
   }
 })
 
 test('the Carrhae battle pages are in the sitemap', () => {
   assert.ok(paths.has('/battle/carrhae'))
-  assert.ok(paths.has('/en/battle/carrhae'))
+  if (isLocaleEnabled('en')) assert.ok(paths.has('/en/battle/carrhae'))
+  else assert.equal(paths.has('/en/battle/carrhae'), false)
 })
 
 /** Internal links written as string literals anywhere in src (components, routes and data prose). */

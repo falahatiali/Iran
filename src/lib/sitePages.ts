@@ -3,6 +3,8 @@
  * the language switch and the search dialog all read from here, so a new page is added once.
  * Kept free of data-module imports: the header bundles it on every page. */
 
+import { localeAlternates } from './locales'
+
 export interface SitePage {
   key: string
   fa: { path: string; label: string; sub: string }
@@ -103,15 +105,11 @@ export function sitePage(key: string): SitePage {
   return p
 }
 
-/** hreflang alternates (fa, en, x-default) for a fixed page with an English mirror. */
+/** hreflang alternates for a fixed page with an English mirror. English is omitted when that locale is off. */
 export function pageAlternates(key: string) {
   const p = sitePage(key)
   if (!p.en) throw new Error(`site page has no English mirror: ${key}`)
-  return [
-    { hrefLang: 'fa', path: p.fa.path },
-    { hrefLang: 'en', path: p.en.path },
-    { hrefLang: 'x-default', path: p.fa.path },
-  ] as const
+  return localeAlternates(p.fa.path, p.en.path)
 }
 
 /** [fa, en] path pairs for every fixed page with a mirror. */

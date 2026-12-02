@@ -1,4 +1,5 @@
 import { resolvePublicSiteUrl } from './siteUrl'
+import { localeAlternates } from './locales'
 import { pageAlternates } from './sitePages'
 
 const viteEnv = (import.meta.env ?? {}) as { VITE_SITE_URL?: string; MODE?: string }
@@ -125,11 +126,7 @@ export const ARCHIVES_ALTERNATES = pageAlternates('archives')
 
 /** fa/en/x-default alternates for a king that has an English mirror (featured kings). */
 export function kingAlternates(slug: string) {
-  return [
-    { hrefLang: 'fa', path: `/king/${slug}` },
-    { hrefLang: 'en', path: `/en/king/${slug}` },
-    { hrefLang: 'x-default', path: `/king/${slug}` },
-  ]
+  return localeAlternates(`/king/${slug}`, `/en/king/${slug}`)
 }
 
 /** schema.org JSON-LD (Article about Person) for a king page. */
@@ -160,11 +157,7 @@ export const ABOUT_ALTERNATES = pageAlternates('about')
 
 export const PROPERTY_ALTERNATES = pageAlternates('property')
 
-export const placeAlternates = (slug: string) => [
-  { hrefLang: 'fa', path: `/place/${slug}` },
-  { hrefLang: 'en', path: `/en/place/${slug}` },
-  { hrefLang: 'x-default', path: `/place/${slug}` },
-]
+export const placeAlternates = (slug: string) => localeAlternates(`/place/${slug}`, `/en/place/${slug}`)
 
 export function placeJsonLd(opts: { locale: 'fa' | 'en'; slug: string; name: string; description: string; lat: number; lon: number; sameAs?: string }) {
   const path = opts.locale === 'fa' ? `/place/${opts.slug}` : `/en/place/${opts.slug}`
