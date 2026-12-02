@@ -491,11 +491,36 @@ jobs:
           for URL in $ALL_URLS; do
             TOTAL=$((TOTAL + 1))
             FULL_URL="$PRODUCTION_URL$URL"
-            STATUS=$(curl -sf -o /dev/null -w "%{http_code}" "$FULL_URL" || echo "000")
-            
+            HDR=$(curl -sSI --max-redirs 0 "$FULL_URL" | tr -d '\r')
+            STATUS=$(printf '%s\n' "$HDR" | awk 'BEGIN{c="000"} /^HTTP/{c=$2} END{print c}')
+            LOC=$(printf '%s\n' "$HDR" | awk 'tolower($1)=="location:"{print $2}')
+
             if [ "$STATUS" = "200" ]; then
               SUCCESS=$((SUCCESS + 1))
               echo "  ✅ $URL → $STATUS"
+            elif [ "$STATUS" = "302" ] || [ "$STATUS" = "307" ]; then
+              case "$URL" in
+                /en|/en/*)
+                  WANT="${URL#/en}"
+                  WANT="${WANT%/}"
+                  WANT="${WANT:-/}"
+                  LOC_PATH=$(printf '%s\n' "$LOC" | sed -E 's#https?://[^/]+##; s#\?.*##')
+                  if [ "$LOC_PATH" != "/" ]; then
+                    LOC_PATH="${LOC_PATH%/}"
+                  fi
+                  if [ "$LOC_PATH" = "$WANT" ]; then
+                    SUCCESS=$((SUCCESS + 1))
+                    echo "  ✅ $URL → $STATUS $LOC"
+                  else
+                    FAILED=$((FAILED + 1))
+                    echo "  ❌ $URL → $STATUS $LOC (expected $WANT)"
+                  fi
+                  ;;
+                *)
+                  FAILED=$((FAILED + 1))
+                  echo "  ❌ $URL → $STATUS $LOC"
+                  ;;
+              esac
             else
               FAILED=$((FAILED + 1))
               echo "  ❌ $URL → $STATUS"
