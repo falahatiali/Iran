@@ -425,7 +425,7 @@ export function StoryPage({ story }: { story: Story }) {
               </div>
             ) : poem && commentary?.slug === story.slug ? (
               <div id="panel-poem" role="tabpanel" aria-labelledby="tab-poem" className="mt-10">
-                <PoemReader slug={story.slug} poem={poem} commentary={commentary} onVisibleKeys={setVisibleKeys} />
+                <PoemReader slug={story.slug} title={story.title} poem={poem} commentary={commentary} onVisibleKeys={setVisibleKeys} />
               </div>
             ) : (
               <p id="panel-poem" role="tabpanel" aria-labelledby="tab-poem" className="read mt-10 text-ivory/70">در حال آوردن متن کامل از گنجور…</p>

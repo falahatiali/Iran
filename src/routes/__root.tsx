@@ -6,6 +6,7 @@ import { BackToTop, Footer, Header } from '../components/Layout'
 import { Shamseh } from '../components/Ornament'
 import { ReadingTool } from '../components/ReadingTool'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
+import { VERSE_BOOT_SCRIPT } from '../lib/verseReader'
 import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
@@ -92,6 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang={isEn ? 'en' : 'fa'} dir={isEn ? 'ltr' : 'rtl'} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: READING_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: VERSE_BOOT_SCRIPT }} />
         {gaEnabled() && <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />}
         <HeadContent />
         {/* the Latin serif leads only on English pages; Persian pages fetch it lazily if a Latin run appears */}

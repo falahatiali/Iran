@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { GHAZAL_COUNT } from '../../../data/library/hafez/paths'
 import type { Ghazal, Sharh } from '../../../data/library/hafez/types'
 import { FalButton } from './Fal'
-import { BaytLines, Crumb, Source, fa } from './parts'
+import { Crumb, Source, fa } from './parts'
+import { VerseReader } from '../../verse/VerseReader'
+import { Bayt } from '../../verse/Bayt'
 import '../naskh.css'
 import './hafez.css'
 import { track } from '../../../lib/engagement'
@@ -11,7 +13,7 @@ import { track } from '../../../lib/engagement'
 export interface RelatedList { theme?: string; items: readonly { n: number; first: string }[] }
 
 export function GhazalPage({ g, commit, fal, sharh, related }: { g: Ghazal; commit: string; fal: boolean; sharh?: Sharh; related?: RelatedList }) {
-  const [meanings, setMeanings] = useState(true)
+  const [meanings, setMeanings] = useState(false)
   const prev = g.n > 1 ? g.n - 1 : null
   const next = g.n < GHAZAL_COUNT ? g.n + 1 : null
   return (
@@ -29,28 +31,33 @@ export function GhazalPage({ g, commit, fal, sharh, related }: { g: Ghazal; comm
           {g.metre && <p className="sub">وزن: {g.metre}</p>}
           {sharh && <p className="hfs-badge"><a href="#sharh" onClick={() => track('commentary_open', { book: 'hafez', section: `ghazal-${g.n}`, via: 'badge' })}>با «شرح این سایت»: {fa(sharh.points.length)} نکته از شارحان</a></p>}
           <button type="button" className="hf-toggle" aria-pressed={meanings} onClick={() => { track(meanings ? 'meaning_hide' : 'meaning_open', { book: 'hafez', section: `ghazal-${g.n}`, bayt: 'all' }); setMeanings((v) => !v) }}>
-            {meanings ? 'پنهان کردن معنی‌ها' : 'نمایش معنی‌ها'}
+            {meanings ? 'بستن همهٔ معنی‌ها' : 'نمایش همهٔ معنی‌ها'}
           </button>
         </header>
 
-        {g.summary && meanings && (
+        {g.summary && (
           <section className="hfg-summary" aria-labelledby="hfg-sum-h">
             <h2 id="hfg-sum-h">خلاصهٔ غزل <Source m={g.summary} /></h2>
             <p className="read">{g.summary.text}</p>
           </section>
         )}
 
-        <ol className={`hfg-bayts${meanings ? '' : ' is-bare'}`}>
-          {g.bayts.map((b, i) => (
-            <li key={i} id={`b-${i + 1}`} data-bayt={i + 1}>
-              <a className="hfg-n" href={`#b-${i + 1}`} aria-label={`بیت ${fa(i + 1)}`}>{fa(i + 1)}</a>
-              <BaytLines b={b} />
-              {meanings && b.m && (
-                <p className="hfg-m">{b.m.text} <Source m={b.m} /></p>
-              )}
-            </li>
-          ))}
-        </ol>
+        <div className="hfr-reader">
+          <VerseReader cite={`حافظ، غزل ${fa(g.n)}`} path={`/library/hafez/ghazal/${g.n}`} book="hafez" extra={<FalButton className="" />}>
+            <ol className="vr-list">
+              {g.bayts.map((b, i) => (
+                <Bayt
+                  key={i}
+                  id={`b-${i + 1}`}
+                  n={i + 1}
+                  lines={b.l}
+                  open={meanings}
+                  note={b.m && <p>{b.m.text} <Source m={b.m} /></p>}
+                />
+              ))}
+            </ol>
+          </VerseReader>
+        </div>
 
         {sharh && <SharhSection s={sharh} />}
 

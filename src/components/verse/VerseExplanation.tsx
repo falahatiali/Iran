@@ -6,6 +6,10 @@ const TONES = {
     summary: 'text-gold', rule: 'border-gold/15', meaning: 'text-ivory/88', word: 'text-gold-bright', gloss: 'text-ivory/75',
     art: 'text-ivory/75', artLabel: 'text-turquoise-soft',
   },
+  reader: {
+    summary: 'text-[var(--vr-accent)]', rule: 'border-[var(--vr-line)]', meaning: 'text-[var(--vr-soft)]', word: 'text-[var(--vr-accent)]', gloss: 'text-[var(--vr-soft)]',
+    art: 'text-[var(--vr-soft)]', artLabel: 'text-[var(--vr-accent2)]',
+  },
   parchment: {
     summary: 'text-[#0e6b6b]', rule: 'border-[#b8862f]/30', meaning: 'text-[#2a1a0a]', word: 'text-[#7a4a10]', gloss: 'text-[#3a2a14]/85',
     art: 'text-[#3a2a14]/85', artLabel: 'text-[#0e6b6b]',
@@ -21,18 +25,20 @@ export function VerseExplanation({
   tone = 'night',
   label = 'توضیح ما',
   artLabel = 'هنر بیت.',
+  bare = false,
 }: {
   note: VerseNote
-  open: boolean
+  open?: boolean
+  /** Inside a reader's own fold: render just the note, without the details/summary wrapper. */
+  bare?: boolean
   tone?: VerseTone
   label?: string
   artLabel?: string
 }) {
-  const t = TONES[tone]
-  return (
-    <details className="mt-3" open={open || undefined} data-ev="commentary_open">
-      <summary className={`cursor-pointer text-sm ${t.summary} min-h-11 inline-flex items-center`}>{label}</summary>
-      <div className={`mt-3 border-t ${t.rule} pt-3`}>
+  const t = TONES[bare ? 'reader' : tone]
+  const body = (
+      <div className={bare ? '' : `mt-3 border-t ${t.rule} pt-3`}>
+        {bare && <p className={`text-xs font-bold ${t.summary}`}>{label}</p>}
         <p className={`read ${t.meaning}`}>{note.meaning}</p>
         {note.glossary && note.glossary.length > 0 && (
           <dl className="mt-3 space-y-1.5 text-sm">
@@ -48,6 +54,12 @@ export function VerseExplanation({
           <p className={`read mt-3 text-sm ${t.art}`}><span className={`${t.artLabel} font-bold`}>{artLabel} </span>{note.artistry}</p>
         )}
       </div>
+  )
+  if (bare) return body
+  return (
+    <details className="mt-3" open={open || undefined} data-ev="commentary_open">
+      <summary className={`cursor-pointer text-sm ${t.summary} min-h-11 inline-flex items-center`}>{label}</summary>
+      {body}
     </details>
   )
 }

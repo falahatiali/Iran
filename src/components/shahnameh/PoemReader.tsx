@@ -2,29 +2,30 @@ import { useEffect, useMemo, useState } from 'react'
 import type { StoryPoemCommentary } from '../../data/shahnameh/commentary'
 import { noteKey, verseAnchor } from '../../data/shahnameh/poems/load'
 import type { StoryPoemText } from '../../data/shahnameh/poems/types'
-import { lineLinkUrl } from '../../lib/lineLink'
-import { SITE_URL } from '../../lib/seo'
 import { VerseExplanation } from '../verse/VerseExplanation'
-import { track, trackSearch } from '../../lib/engagement'
+import { VerseReader } from '../verse/VerseReader'
+import { Bayt } from '../verse/Bayt'
+import { trackSearch } from '../../lib/engagement'
 
 function sceneTitle(title: string) {
-  return title.replace(/^بخش\s+\d+\s*[-–]\s*/, '').replace(/^بخش\s+\d+\s*/, '')
+  return title.replace(/^بخش\s+[\d۰-۹]+\s*[-–]\s*/, '').replace(/^بخش\s+[\d۰-۹]+\s*/, '')
 }
 
 export function PoemReader({
   slug,
+  title,
   poem,
   commentary,
   onVisibleKeys,
 }: {
   slug: string
+  title: string
   poem: StoryPoemText
   commentary: StoryPoemCommentary
   onVisibleKeys?: (keys: string[]) => void
 }) {
   const [q, setQ] = useState('')
   const [showAll, setShowAll] = useState(false)
-  const [copied, setCopied] = useState<string | null>(null)
   const complete = commentary.status === 'complete'
   const query = q.trim()
 
@@ -58,19 +59,6 @@ export function PoemReader({
     return () => io.disconnect()
   }, [onVisibleKeys, scenes])
 
-  const share = async (ganjoorId: number, n: number) => {
-    const id = verseAnchor(ganjoorId, n)
-    const url = lineLinkUrl(SITE_URL, `/shahnameh/${slug}`, id)
-    try {
-      await navigator.clipboard.writeText(url)
-      track('share', { method: 'copy_link', content_type: 'bayt' })
-      setCopied(id)
-      window.setTimeout(() => setCopied((c) => (c === id ? null : c)), 1600)
-    } catch {
-      window.location.hash = id
-    }
-  }
-
   return (
     <div>
       <header className="rounded-[1.6rem] border border-gold/25 bg-night/30 px-5 py-5 md:px-7">
@@ -100,42 +88,36 @@ export function PoemReader({
         <p className="read mt-8 text-ivory/70">در این داستان بیتی با این جست‌وجو پیدا نشد.</p>
       )}
 
-      <div className="mt-8 space-y-12">
-        {scenes.map(({ section, couplets, title }) => (
-          <section key={section.ganjoorId} id={`scene-${section.ganjoorId}`} className="shn-scene" aria-labelledby={`scene-h-${section.ganjoorId}`}>
-            <h3 id={`scene-h-${section.ganjoorId}`} className="text-2xl font-black text-gold-bright">{title}</h3>
-            <p className="mt-2 text-xs text-ivory/55">
-              <a href={section.url} className="underline decoration-gold/30 hover:text-gold" target="_blank" rel="noopener noreferrer">{section.title}</a>
-              {' · '}بیت {section.range.from.toLocaleString('fa-IR')} تا {section.range.to.toLocaleString('fa-IR')}
-            </p>
-            <ol className="mt-5 space-y-3">
-              {couplets.map((c) => {
-                const key = noteKey(section.ganjoorId, c.n)
-                const note = commentary.notes[key]
-                const id = verseAnchor(section.ganjoorId, c.n)
-                return (
-                  <li key={id} id={id} data-note-key={key} className="shn-beyt">
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="text-xs text-gold/80 font-bold">بیت {c.n.toLocaleString('fa-IR')}</p>
-                      <button type="button" onClick={() => void share(section.ganjoorId, c.n)} className="text-xs text-ivory/50 hover:text-gold min-h-11 px-2">
-                        {copied === id ? 'پیوند کپی شد' : 'رونوشت پیوند'}
-                      </button>
-                    </div>
-                    <blockquote className="shn-beyt-lines mt-2">
-                      <p>{c.a}</p>
-                      <p>{c.b}</p>
-                    </blockquote>
-                    {note ? (
-                      <VerseExplanation note={note} open={showAll} />
-                    ) : (
-                      <p className="mt-3 text-sm text-ivory/50">توضیح این بیت به‌زودی می‌آید.</p>
-                    )}
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-        ))}
+      <div className="mt-8">
+        <VerseReader cite={`فردوسی، شاهنامه، ${title}`} path={`/shahnameh/${slug}`} book="shahnameh" native="night">
+          {scenes.map(({ section, couplets, title: sceneName }) => (
+            <section key={section.ganjoorId} id={`scene-${section.ganjoorId}`} className="vr-scene" aria-labelledby={`scene-h-${section.ganjoorId}`}>
+              <h3 id={`scene-h-${section.ganjoorId}`} className="vr-scene-h">{sceneName}</h3>
+              <p className="vr-scene-src">
+                <a href={section.url} target="_blank" rel="noopener noreferrer">{section.title}</a>
+                {' · '}بیت {section.range.from.toLocaleString('fa-IR')} تا {section.range.to.toLocaleString('fa-IR')}
+              </p>
+              <ol className="vr-list">
+                {couplets.map((c) => {
+                  const key = noteKey(section.ganjoorId, c.n)
+                  const note = commentary.notes[key]
+                  const id = verseAnchor(section.ganjoorId, c.n)
+                  return (
+                    <Bayt
+                      key={id}
+                      id={id}
+                      n={c.n}
+                      noteKey={key}
+                      lines={[c.a, c.b]}
+                      open={showAll}
+                      note={note && <VerseExplanation note={note} bare />}
+                    />
+                  )
+                })}
+              </ol>
+            </section>
+          ))}
+        </VerseReader>
       </div>
     </div>
   )

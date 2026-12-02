@@ -409,3 +409,7 @@
   border-inline-end: 1px solid rgb(228 195 106 / .28);
   padding: 1.25rem;
 }
+
+/* the poem reader's toolbar parks just under the story's own tab bar */
+#panel-poem .vr-bar { top: 9rem; }
+@media (max-width: 640px) { #panel-poem .vr-bar { top: 8.6rem; } }

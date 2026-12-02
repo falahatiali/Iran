@@ -50,7 +50,7 @@ export function Header() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] glass rounded-lg px-6 py-3 min-w-11 min-h-11">{locale === 'en' ? 'Skip to content' : 'پرش به محتوا'}</a>
-      <header className="sticky top-0 z-40 border-b border-gold/15 bg-night/70 backdrop-blur-xl">
+      <header className="site-header sticky top-0 z-40 border-b border-gold/15 bg-night/70 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4 px-4 h-16">
           <Link to="/" className="flex items-center gap-2 font-black text-lg min-h-11"><Shamseh className="size-8" /><span className="text-gilded">{locale === 'en' ? 'Iran History' : 'تاریخ ایران'}</span></Link>
           <nav aria-label={locale === 'en' ? 'Main navigation' : 'ناوبری اصلی'} className="hidden md:flex items-center gap-1">
@@ -183,7 +183,7 @@ export function Footer() {
         { href: '/battle/carrhae', title: 'نبرد حران', kicker: '۵۳ پیش از میلاد' },
       ]
   return (
-    <footer className="mt-24 relative border-t border-gold/20 bg-gradient-to-b from-lapis/25 via-[#0a1733] to-[#070f24]">
+    <footer className="site-footer mt-24 relative border-t border-gold/20 bg-gradient-to-b from-lapis/25 via-[#0a1733] to-[#070f24]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-gold/60 to-transparent" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm text-ivory/65">

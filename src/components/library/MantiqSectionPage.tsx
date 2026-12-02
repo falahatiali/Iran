@@ -6,6 +6,8 @@ import {
 } from '../../data/library/mantiq/sections'
 import type { Meaning, MantiqNotes, MantiqSectionMeta, MantiqText } from '../../data/library/mantiq/types'
 import { VerseExplanation } from '../verse/VerseExplanation'
+import { VerseReader } from '../verse/VerseReader'
+import { Bayt } from '../verse/Bayt'
 import { SananArc } from './mantiq/SananArc'
 import { SimorghMirror } from './mantiq/SimorghMirror'
 import { HoopoeCall } from './mantiq/HoopoeCall'
@@ -88,7 +90,7 @@ function Pager({ slug }: { slug: string }) {
 }
 
 export function MantiqSectionPage({ meta, text, notes }: { meta: MantiqSectionMeta; text: MantiqText; notes: MantiqNotes }) {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const ours = notes.status !== 'none'
   useEffect(() => {
     // bayts use content-visibility, so the browser's own jump to #b-… lands on estimated heights; settle it on the real one
@@ -124,8 +126,8 @@ export function MantiqSectionPage({ meta, text, notes }: { meta: MantiqSectionMe
               {fa(meta.coupletCount)} بیت{meta.parts.length > 1 ? ` در ${fa(meta.parts.length)} پاره` : ''} · زیر هر بیت معنی آن
               {ours ? '، و شرح این سایت با واژه‌های دشوار و نکتهٔ عرفانی' : ''}
             </p>
-            <button type="button" className="mqr-toggle" onClick={() => { track(open ? 'meaning_hide' : 'meaning_open', { book: 'mantiq-al-tayr', section: meta.slug, bayt: 'all' }); setOpen((v) => !v) }} aria-pressed={!open}>
-              {open ? 'فقط متن' : 'نمایش معنی بیت‌ها'}
+            <button type="button" className="mqr-toggle" onClick={() => { track(open ? 'meaning_hide' : 'meaning_open', { book: 'mantiq-al-tayr', section: meta.slug, bayt: 'all' }); setOpen((v) => !v) }} aria-pressed={open}>
+              {open ? 'بستن همهٔ معنی‌ها' : 'نمایش همهٔ معنی‌ها'}
             </button>
           </header>
 
@@ -140,10 +142,11 @@ export function MantiqSectionPage({ meta, text, notes }: { meta: MantiqSectionMe
             <MantiqToc current={meta.slug} />
           </details>
 
+          <VerseReader cite={`عطار، منطق‌الطیر، ${meta.title}`} path={`/library/mantiq-al-tayr/${meta.slug}`} book="mantiq-al-tayr">
           {text.parts.map((p) => (
-            <section key={`${p.id}-${p.from}`} id={`p-${p.id}`} className="mqr-part" aria-labelledby={`p-h-${p.id}`}>
-              <h2 id={`p-h-${p.id}`}>{p.title}</h2>
-              <p className="mqr-part-src">
+            <section key={`${p.id}-${p.from}`} id={`p-${p.id}`} className="mqr-part vr-scene" aria-labelledby={`p-h-${p.id}`}>
+              <h2 id={`p-h-${p.id}`} className="vr-scene-h">{p.title}</h2>
+              <p className="mqr-part-src vr-scene-src">
                 <a href={`https://ganjoor.net${p.ganjoor}`} target="_blank" rel="noopener noreferrer">
                   {p.from === 1 && p.to === p.of ? `گنجور، ${fa(p.of)} بیت` : `گنجور، بیت‌های ${fa(p.from)} تا ${fa(p.to)} از ${fa(p.of)}`}
                 </a>
@@ -153,26 +156,26 @@ export function MantiqSectionPage({ meta, text, notes }: { meta: MantiqSectionMe
                   <p className="read"><b>چکیده </b>{p.summary.text} <MeaningSource m={p.summary} /></p>
                 </div>
               )}
-              <ol className="mqr-bayts">
+              <ol className="vr-list">
                 {p.couplets.map((c) => {
                   const note = notes.notes[noteKey(p.id, c.n)]
                   const id = baytAnchor(p.id, c.n)
-                  return (
-                    <li key={id} id={id} data-bayt={id} className={note ? 'mqr-bayt has-note' : 'mqr-bayt'}>
-                      <a href={`#${id}`} className="mqr-n" aria-label={`بیت ${fa(c.n)}`}>{fa(c.n)}</a>
-                      <p className="mqr-lines"><span>{c.a}</span><span>{c.b}</span></p>
-                      {note && <VerseExplanation note={note} open={open} tone="parchment" label="شرح این سایت" artLabel="نکتهٔ عرفانی." />}
+                  const body = (note || c.m) && (
+                    <>
+                      {note && <VerseExplanation note={note} bare label="شرح این سایت" artLabel="نکتهٔ عرفانی." />}
                       {c.m && (
-                        <p className="read mqr-m">
+                        <p className="read">
                           {note && <b>معنی گنجور: </b>}{c.m.text} <MeaningSource m={c.m} />
                         </p>
                       )}
-                    </li>
+                    </>
                   )
+                  return <Bayt key={id} id={id} n={c.n} lines={[c.a, c.b]} open={open} note={body} />
                 })}
               </ol>
             </section>
           ))}
+          </VerseReader>
 
           <p className="mqr-end" data-track-view="story_complete" aria-hidden="true" />
           <Pager slug={meta.slug} />

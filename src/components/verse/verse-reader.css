@@ -1,0 +1,236 @@
+/* The poetry reader: one surface for Hafez, Saadi, Attar and Ferdowsi. Colours come only from the --vr-* variables. */
+
+/* Noto Nastaliq Urdu (OFL 1.1), weight 500, subset to Persian; fetched only when a reader picks «نستعلیق». */
+@font-face {
+  font-family: 'Verse Nastaliq';
+  src: url('/fonts/NotoNastaliqUrdu-Medium-fa.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-0021, U+0028-0029, U+002C-002E, U+003A, U+00AB, U+00BB, U+060C, U+061B, U+061F, U+0621-063A, U+0640-0655, U+0660-0669, U+0670, U+067E, U+0686, U+0698, U+06A9, U+06AF, U+06C0, U+06CC, U+06F0-06F9, U+200C-200D, U+2013-2014;
+}
+
+.vr {
+  --vr-font: var(--naskh, Vazirmatn, serif);
+  --vr-lh: 2.15;
+  --vr-fs: clamp(19px, 2.1vw, 22px);
+  --vr-ease: cubic-bezier(.2, .8, .2, 1);
+  /* paper (default for the library) */
+  --vr-bg: #fcf6e7; --vr-bg2: #f3e4c3; --vr-ink: #1d1a12; --vr-soft: #3d2f1b; --vr-faint: #7a5a2a;
+  --vr-accent: #a97a26; --vr-accent2: #122c58; --vr-line: rgb(169 122 38 / .32);
+  --vr-glow: rgb(184 134 47 / .1); --vr-card: rgb(255 251 240 / .9); --vr-bar: rgb(252 246 231 / .94);
+  position: relative;
+  color: var(--vr-ink);
+}
+.vr[data-vr-native='night'] {
+  --vr-bg: #0e1734; --vr-bg2: #0a1029; --vr-ink: #f4ead4; --vr-soft: #ddd2bb; --vr-faint: #b3a588;
+  --vr-accent: #e4c36a; --vr-accent2: #7fd1c7; --vr-line: rgb(228 195 106 / .26);
+  --vr-glow: rgb(228 195 106 / .08); --vr-card: rgb(255 255 255 / .045); --vr-bar: rgb(10 16 41 / .92);
+}
+html[data-vr-theme='paper'] .vr {
+  --vr-bg: #fcf6e7; --vr-bg2: #f3e4c3; --vr-ink: #1d1a12; --vr-soft: #3d2f1b; --vr-faint: #7a5a2a;
+  --vr-accent: #a97a26; --vr-accent2: #122c58; --vr-line: rgb(169 122 38 / .32);
+  --vr-glow: rgb(184 134 47 / .1); --vr-card: rgb(255 251 240 / .9); --vr-bar: rgb(252 246 231 / .94);
+}
+html[data-vr-theme='sepia'] .vr {
+  --vr-bg: #f1dfb9; --vr-bg2: #e2c690; --vr-ink: #3a240f; --vr-soft: #4c3318; --vr-faint: #7b5626;
+  --vr-accent: #8f5a17; --vr-accent2: #6e2a1a; --vr-line: rgb(143 90 23 / .34);
+  --vr-glow: rgb(143 90 23 / .1); --vr-card: rgb(248 233 200 / .9); --vr-bar: rgb(241 223 185 / .95);
+}
+html[data-vr-theme='night'] .vr {
+  --vr-bg: #0e1734; --vr-bg2: #0a1029; --vr-ink: #f4ead4; --vr-soft: #ddd2bb; --vr-faint: #b3a588;
+  --vr-accent: #e4c36a; --vr-accent2: #7fd1c7; --vr-line: rgb(228 195 106 / .26);
+  --vr-glow: rgb(228 195 106 / .08); --vr-card: rgb(255 255 255 / .045); --vr-bar: rgb(10 16 41 / .92);
+}
+html[data-vr-font='nastaliq'] .vr { --vr-font: 'Verse Nastaliq', var(--naskh, serif); --vr-lh: 2.75; --vr-fs: clamp(20px, 2.4vw, 25px); }
+
+/* ---- toolbar ---- */
+.vr-bar {
+  position: sticky; top: 4.6rem; z-index: 25; margin-bottom: 14px;
+  border: 1px solid var(--vr-line); border-radius: 18px; background: var(--vr-bar); color: var(--vr-soft);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45); overflow: hidden;
+}
+.vr-bar-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; padding-inline-start: 16px; }
+.vr-pos { margin: 0; font-size: 13.5px; color: var(--vr-faint); white-space: nowrap; }
+.vr-pos b { color: var(--vr-accent); font-weight: 800; }
+.vr-tools { margin-inline-start: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.vr-tool, .vr-tools > a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; min-width: 40px;
+  padding: 4px 10px; border-radius: 99px; border: 1px solid transparent; background: none; color: var(--vr-soft);
+  font-size: 13.5px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.vr-tools > a { border-color: var(--vr-line); color: var(--vr-accent) !important; }
+.vr-tool small { font-size: 11px; opacity: .8; }
+.vr-tool big { font-size: 17px; }
+.vr-tool:hover, .vr-tools > a:hover { background: var(--vr-glow); border-color: var(--vr-line); }
+.vr-tool[aria-pressed='true'], .vr-tool[aria-expanded='true'] { background: var(--vr-accent); color: var(--vr-bg); }
+.vr-tool:disabled { opacity: .35; cursor: default; }
+.vr-tool:focus-visible, .vr-chip:focus-visible, .vr-act:focus-visible, .vr-n:focus-visible, .vr-tools > a:focus-visible { outline: 2px solid var(--vr-accent); outline-offset: 2px; }
+.vr-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px 14px; border-top: 1px solid var(--vr-line); }
+.vr-panel[hidden] { display: none; }
+.vr-panel fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; }
+.vr-panel legend { float: inline-start; margin-inline-end: 6px; font-size: 12.5px; font-weight: 700; color: var(--vr-faint); }
+.vr-chip {
+  min-height: 36px; padding: 2px 14px; border-radius: 99px; border: 1px solid var(--vr-line); background: var(--vr-card);
+  color: var(--vr-soft); font-size: 13.5px; cursor: pointer;
+}
+.vr-chip[aria-pressed='true'] { border-color: var(--vr-accent); box-shadow: inset 0 0 0 1px var(--vr-accent); color: var(--vr-accent); font-weight: 800; }
+.vr-sw-paper::before, .vr-sw-sepia::before, .vr-sw-night::before, .vr-sw-auto::before {
+  content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 6px; border-radius: 50%; vertical-align: -1px;
+  border: 1px solid rgb(0 0 0 / .25); background: conic-gradient(#fcf6e7 0 50%, #0e1734 0);
+}
+.vr-sw-paper::before { background: #fcf6e7; }
+.vr-sw-sepia::before { background: #e2c690; }
+.vr-sw-night::before { background: #0e1734; }
+.vr-font-nastaliq { font-family: 'Verse Nastaliq', serif; font-size: 15px; }
+.vr-font-naskh { font-family: var(--naskh, serif); }
+.vr-hint { flex: 1 1 100%; margin: 0; font-size: 12.5px; line-height: 1.9; color: var(--vr-faint); }
+.vr-hint kbd { font-family: ui-monospace, monospace; font-size: 11px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--vr-line); }
+.vr-progress { height: 3px; background: var(--vr-line); }
+.vr-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--vr-accent), var(--vr-accent2)); transform-origin: right; transition: transform .35s var(--vr-ease); }
+
+/* ---- the illuminated page ---- */
+.vr-surface {
+  position: relative; padding: clamp(26px, 4.5vw, 54px) clamp(10px, 3.6vw, 44px) clamp(30px, 4vw, 48px);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .35), transparent 60%),
+    radial-gradient(90% 60% at 50% 100%, var(--vr-bg2), transparent 75%),
+    var(--vr-bg);
+  box-shadow: inset 0 0 0 1px var(--vr-line), inset 0 0 0 7px var(--vr-bg), inset 0 0 0 8px var(--vr-line), 0 24px 50px -30px rgb(0 0 0 / .55);
+}
+html[data-vr-theme='night'] .vr-surface, .vr[data-vr-native='night'] .vr-surface { background: radial-gradient(110% 60% at 50% 0%, rgb(228 195 106 / .07), transparent 60%), var(--vr-bg); }
+html[data-vr-theme='paper'] .vr[data-vr-native='night'] .vr-surface, html[data-vr-theme='sepia'] .vr[data-vr-native='night'] .vr-surface {
+  background: radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / .35), transparent 60%), radial-gradient(90% 60% at 50% 100%, var(--vr-bg2), transparent 75%), var(--vr-bg);
+}
+/* sarlowh: a band of interlaced lozenges with a central rosette (drawn here, original) */
+.vr-sarlowh, .vr-finis { display: block; margin: 0 auto; background: var(--vr-accent); }
+.vr-sarlowh {
+  width: min(86%, 520px); height: 22px; margin-bottom: clamp(14px, 2.5vw, 26px); opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 22'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M0 11h214M306 11h214'/%3E%3Cpath d='M20 11l9-7 9 7-9 7zM56 11l9-7 9 7-9 7zM92 11l9-7 9 7-9 7zM128 11l9-7 9 7-9 7zM164 11l9-7 9 7-9 7zM482 11l-9-7-9 7 9 7zM446 11l-9-7-9 7 9 7zM410 11l-9-7-9 7 9 7zM374 11l-9-7-9 7 9 7zM338 11l-9-7-9 7 9 7z'/%3E%3Ccircle cx='260' cy='11' r='9.5'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M260 3l2.4 5.6L268 11l-5.6 2.4L260 19l-2.4-5.6L252 11l5.6-2.4z'/%3E%3Ccircle cx='226' cy='11' r='2.2'/%3E%3Ccircle cx='294' cy='11' r='2.2'/%3E%3Ccircle cx='238' cy='11' r='1.4'/%3E%3Ccircle cx='282' cy='11' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 22'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M0 11h214M306 11h214'/%3E%3Cpath d='M20 11l9-7 9 7-9 7zM56 11l9-7 9 7-9 7zM92 11l9-7 9 7-9 7zM128 11l9-7 9 7-9 7zM164 11l9-7 9 7-9 7zM482 11l-9-7-9 7 9 7zM446 11l-9-7-9 7 9 7zM410 11l-9-7-9 7 9 7zM374 11l-9-7-9 7 9 7zM338 11l-9-7-9 7 9 7z'/%3E%3Ccircle cx='260' cy='11' r='9.5'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M260 3l2.4 5.6L268 11l-5.6 2.4L260 19l-2.4-5.6L252 11l5.6-2.4z'/%3E%3Ccircle cx='226' cy='11' r='2.2'/%3E%3Ccircle cx='294' cy='11' r='2.2'/%3E%3Ccircle cx='238' cy='11' r='1.4'/%3E%3Ccircle cx='282' cy='11' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.vr-finis {
+  width: 64px; height: 20px; margin-top: clamp(16px, 3vw, 30px); opacity: .8;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'%3E%3Cpath d='M32 1l4 9-4 9-4-9z'/%3E%3Ccircle cx='18' cy='10' r='2.6'/%3E%3Ccircle cx='46' cy='10' r='2.6'/%3E%3Ccircle cx='7' cy='10' r='1.6'/%3E%3Ccircle cx='57' cy='10' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'%3E%3Cpath d='M32 1l4 9-4 9-4-9z'/%3E%3Ccircle cx='18' cy='10' r='2.6'/%3E%3Ccircle cx='46' cy='10' r='2.6'/%3E%3Ccircle cx='7' cy='10' r='1.6'/%3E%3Ccircle cx='57' cy='10' r='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---- bayts ---- */
+.vr-list { list-style: none; margin: 0 auto; padding: 0; max-width: 960px; }
+.vr-scene + .vr-scene { margin-top: clamp(28px, 4vw, 44px); }
+.vr-scene-h { margin: 0 0 4px; text-align: center; font-family: var(--naskh, serif); font-weight: 700; font-size: clamp(22px, 3vw, 28px); line-height: 1.7; color: var(--vr-accent); }
+.vr-scene-src { margin: 0 0 14px; text-align: center; font-size: 12.5px; color: var(--vr-faint); }
+.vr-scene-src a { color: inherit; text-decoration: underline; text-decoration-color: var(--vr-line); }
+.vr-bayt {
+  position: relative; padding: 14px 14px 26px; padding-inline-start: 54px; border-radius: 16px;
+  scroll-margin-top: 140px; outline: none;
+  content-visibility: auto; contain-intrinsic-size: auto 7.5rem;
+  transition: background-color .45s var(--vr-ease), opacity .45s var(--vr-ease), box-shadow .45s var(--vr-ease);
+}
+.vr-bayt + .vr-bayt::before {
+  content: ''; position: absolute; top: 0; inset-inline: 18% 18%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--vr-line), transparent);
+}
+.vr-bayt[data-vr-current] { background: var(--vr-glow); }
+.vr-bayt[data-vr-current]::before, .vr-bayt[data-vr-current] + .vr-bayt::before { opacity: 0; }
+.vr-bayt:target, .vr-bayt:focus-visible { box-shadow: 0 0 0 1.5px var(--vr-accent); }
+.vr-n {
+  position: absolute; inset-inline-start: 8px; top: 16px; width: 34px; height: 34px;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--vr-faint); text-decoration: none; isolation: isolate;
+}
+.vr-n::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--vr-accent); opacity: .16;
+  clip-path: polygon(50% 0, 61% 15%, 79% 9%, 79% 28%, 98% 32%, 88% 50%, 98% 68%, 79% 72%, 79% 91%, 61% 85%, 50% 100%, 39% 85%, 21% 91%, 21% 72%, 2% 68%, 12% 50%, 2% 32%, 21% 28%, 21% 9%, 39% 15%);
+  transition: opacity .3s, transform .6s var(--vr-ease);
+}
+.vr-bayt[data-vr-current] .vr-n { color: var(--vr-accent); }
+.vr-bayt[data-vr-current] .vr-n::before { opacity: .3; transform: rotate(22.5deg); }
+.vr-text { -webkit-tap-highlight-color: transparent; }
+.has-note > .vr-text { cursor: pointer; }
+.vr-mesras {
+  margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, var(--vr-col, 1fr))); justify-content: center; column-gap: 2.2em;
+  font-family: var(--vr-font); font-weight: 700; font-size: calc(var(--vr-fs) * var(--vr-scale, 1)); line-height: var(--vr-lh); color: var(--vr-ink);
+}
+.vr-m { text-align: center; }
+.vr-m[data-fit] { text-align: justify; text-align-last: justify; }
+.vr-prose {
+  margin: 0; font-family: var(--vr-font); font-weight: 700; font-size: calc(var(--vr-fs) * .86 * var(--vr-scale, 1)); line-height: calc(var(--vr-lh) + .05);
+  color: var(--vr-soft); text-align: justify;
+}
+html[data-vr-font='nastaliq'] .vr-prose { font-family: var(--naskh, serif); line-height: 2.2; }
+.vr-bayt.is-prose { padding-top: 18px; max-width: 48em; margin-inline: auto; }
+
+/* actions: quiet until the bayt is the current one, hovered, or focused */
+.vr-acts {
+  position: absolute; inset-inline-end: 12px; bottom: 2px; display: flex; gap: 2px;
+  opacity: 0; transform: translateY(3px); transition: opacity .3s, transform .3s var(--vr-ease); pointer-events: none;
+}
+.vr-bayt[data-vr-current] .vr-acts, .vr-bayt:hover .vr-acts, .vr-bayt:focus-within .vr-acts, .vr-bayt[data-open] .vr-acts { opacity: 1; transform: none; pointer-events: auto; }
+.vr-act {
+  min-height: 28px; padding: 0 9px; border: 0; border-radius: 99px; background: none; cursor: pointer;
+  font-size: 12px; color: var(--vr-faint); transition: color .2s, background .2s;
+}
+.vr-act:hover { color: var(--vr-accent); background: var(--vr-glow); }
+.vr-act.is-meaning { color: var(--vr-accent); font-weight: 700; }
+.vr-act.is-meaning::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--vr-ease); }
+[data-open] > .vr-acts .vr-act.is-meaning::after { transform: translateY(1px) rotate(-135deg); }
+
+/* the meaning opens in place */
+.vr-note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .42s var(--vr-ease); }
+.vr-bayt[data-open] .vr-note { grid-template-rows: 1fr; }
+.vr-note-in { min-height: 0; overflow: hidden; }
+.vr-note-in > * { margin-top: 10px; }
+.vr-note-in > :first-child {
+  margin-top: 12px; padding: 12px 16px; border-radius: 14px; border-inline-start: 3px solid var(--vr-accent); background: var(--vr-card);
+}
+.vr-note-in, .vr-note-in .read, .vr-note-in p { color: var(--vr-soft); font-size: calc(15.5px * var(--vr-scale, 1)); line-height: 2.05; text-align: justify; }
+.vr-note-in b, .vr-note-in strong { color: var(--vr-accent2); }
+html[data-vr-theme='night'] .vr-note-in :is(.hf-src, .sd-src, .mqr-src), .vr[data-vr-native='night'] .vr-note-in :is(.hf-src, .sd-src, .mqr-src) { filter: brightness(2.2) saturate(.7); }
+
+/* focus mode: the site chrome steps away and the other bayts dim */
+html[data-vr-focus]:has(.vr) .site-header, html[data-vr-focus]:has(.vr) .site-footer { display: none; }
+html[data-vr-focus] .vr-bar { top: 8px; }
+html[data-vr-focus] .vr-bayt:not([data-vr-current]):not(:hover):not(:focus-within):not([data-open]) { opacity: .34; }
+
+/* reading pages give the poem a wider page than the surrounding prose */
+@media (min-width: 900px) {
+  .hfr-reader, .sdr-reader { margin-inline: calc(50% - min(540px, 50vw - 16px)); }
+}
+@media (max-width: 1000px) {
+  .vr-m, .vr-m[data-fit] { text-align: start; text-align-last: auto; }
+  .vr-m + .vr-m, .vr-m[data-fit] + .vr-m[data-fit] { text-align: end; }
+}
+@media (hover: none) {
+  .vr-acts { position: static; justify-content: flex-end; margin-top: 4px; }
+  .vr-bayt { padding-bottom: 12px; }
+  .vr-bayt:not([data-vr-current]):not([data-open]) .vr-acts { display: none; }
+}
+@media (max-width: 640px) {
+  .vr-bar { top: 4.2rem; border-radius: 14px; }
+  .vr-bar-row { padding-inline-start: 12px; }
+  .vr-tool-l { display: none; }
+  .vr { --vr-fs: clamp(16px, 4.4vw, 19px); }
+  html[data-vr-font='nastaliq'] .vr { --vr-fs: clamp(17px, 4.7vw, 20px); }
+  .vr-surface { border-radius: 18px; margin-inline: -8px; padding-inline: 6px; }
+  .vr-bayt { padding: 12px 4px 24px; padding-inline-start: 36px; }
+  .vr-n { inset-inline-start: 0; top: 14px; width: 30px; height: 30px; font-size: 11px; }
+  .vr-mesras { grid-template-columns: 1fr; row-gap: 0; }
+  .vr-m + .vr-m, .vr-m[data-fit] + .vr-m[data-fit] { padding-inline-start: .8em; }
+  .vr-bayt + .vr-bayt::before { inset-inline: 10% 10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vr-bayt, .vr-note, .vr-acts, .vr-n::before, .vr-progress span, .vr-act.is-meaning::after { transition: none; }
+}
+@media print {
+  .vr-bar, .vr-acts { display: none; }
+  .vr-bayt { opacity: 1 !important; }
+}
+
+/* page parts that sit inside the surface (part titles, summaries, sources) take the reader's colours */
+.vr .vr-surface section > h2, .vr .vr-surface section > h3, .vr .vr-surface .vr-scene-h { color: var(--vr-accent); text-align: center; font-family: var(--naskh, serif); }
+.vr .vr-surface section > h2 a, .vr .vr-surface section > h3 a { color: inherit; text-decoration: none; }
+.vr .vr-surface section > p, .vr .vr-surface section > div, .vr .vr-surface section > div .read { color: var(--vr-soft); background: none; border-color: var(--vr-line); }
+.vr .vr-surface section > p a { color: var(--vr-faint); }

@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { BOOKS, type SaadiBook } from '../../../data/library/saadi'
 import type { Section } from '../../../data/library/saadi/types'
-import { BaytLines, ChapterLink, Crumb, SectionLink, Source, fa, shortTitle } from './parts'
+import { ChapterLink, Crumb, SectionLink, Source, fa, shortTitle } from './parts'
 import '../naskh.css'
 import './saadi.css'
+import { VerseReader } from '../../verse/VerseReader'
+import { Bayt } from '../../verse/Bayt'
 import { track } from '../../../lib/engagement'
 
 export interface Neighbour {
@@ -12,7 +14,7 @@ export interface Neighbour {
 }
 
 export function SectionPage({ s, chapterTitle, commit, prev, next }: { s: Section; chapterTitle: string; commit: string; prev?: Neighbour; next?: Neighbour }) {
-  const [meanings, setMeanings] = useState(true)
+  const [meanings, setMeanings] = useState(false)
   const book: SaadiBook = s.book
   const c = BOOKS[book]
   return (
@@ -23,26 +25,29 @@ export function SectionPage({ s, chapterTitle, commit, prev, next }: { s: Sectio
           <p className="k">{c.title} · {chapterTitle}</p>
           <h1>{s.title}</h1>
           <button type="button" className="sd-toggle" aria-pressed={meanings} onClick={() => { track(meanings ? 'meaning_hide' : 'meaning_open', { book, section: `${s.chapter}-${s.n}`, bayt: 'all' }); setMeanings((v) => !v) }}>
-            {meanings ? 'پنهان کردن معنی‌ها' : 'نمایش معنی‌ها'}
+            {meanings ? 'بستن همهٔ معنی‌ها' : 'نمایش همهٔ معنی‌ها'}
           </button>
         </header>
 
-        {s.summary && meanings && (
+        {s.summary && (
           <section className="sdg-summary" aria-labelledby="sdg-sum-h">
             <h2 id="sdg-sum-h">خلاصه <Source m={s.summary} /></h2>
             <p className="read">{s.summary.text}</p>
           </section>
         )}
 
-        <ol className={`sdg-bayts${meanings ? '' : ' is-bare'}`}>
-          {s.blocks.map((b, i) => (
-            <li key={i} id={`b-${i + 1}`} className={'p' in b ? 'is-prose' : undefined}>
-              <a className="sdg-n" href={`#b-${i + 1}`} aria-label={`${'p' in b ? 'بند' : 'بیت'} ${fa(i + 1)}`}>{fa(i + 1)}</a>
-              {'p' in b ? <p className="sd-prose">{b.p}</p> : <BaytLines l={b.l} />}
-              {meanings && b.m && <p className="sdg-m read">{b.m.text} <Source m={b.m} /></p>}
-            </li>
-          ))}
-        </ol>
+        <div className="sdr-reader">
+          <VerseReader cite={`سعدی، ${c.title}، ${shortTitle(chapterTitle)}، ${c.unit} ${fa(s.n)}`} path={`/library/${book}/${s.chapter}/${s.n}`} book={book}>
+            <ol className="vr-list">
+              {s.blocks.map((b, i) => {
+                const note = b.m && <p>{b.m.text} <Source m={b.m} /></p>
+                return 'p' in b
+                  ? <Bayt key={i} id={`b-${i + 1}`} n={i + 1} prose={b.p} open={meanings} note={note} />
+                  : <Bayt key={i} id={`b-${i + 1}`} n={i + 1} lines={b.l} open={meanings} note={note} />
+              })}
+            </ol>
+          </VerseReader>
+        </div>
 
         <p className="sdg-end" data-track-view="story_complete" aria-hidden="true" />
         <nav className="sdg-nav" aria-label={`${c.unit}های دیگر`}>
