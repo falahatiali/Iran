@@ -111,7 +111,7 @@ function Home() {
       <section id="river" aria-labelledby="river-h" className="scroll-mt-20 mx-auto max-w-7xl px-4 pt-20">
         <Reveal>
           <p className="text-center text-sm font-bold tracking-[0.2em] text-turquoise-soft">پنج هزار سال در یک نگاه</p>
-          <h2 id="river-h" className="mt-2 text-center text-3xl md:text-5xl font-black text-gilded leading-[1.4]">رود دودمان‌ها</h2>
+          <h2 id="river-h" className="mt-2 text-center text-3xl md:text-5xl font-black text-gilded leading-[1.4]">دودمان‌ها در گذر زمان</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-ivory/70 leading-8">هر نوار یک دودمان است و درازای آن، مدت فرمانروایی‌اش. نوارهای هم‌زمان روی هم چیده شده‌اند. نشانگر را روی نواری ببرید یا با کلیدهای جهت میان دودمان‌ها بروید.</p>
         </Reveal>
         <div className="mt-8"><DynastyRiver dynasties={data.dynasties} /></div>

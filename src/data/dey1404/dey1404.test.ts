@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { closing, deySources, NAME_SOURCES, NAMED_PROVINCES, PROVINCE_COUNTS, PROVINCE_SLUGS, provinceBySlug, stats, story, tolls, UNKNOWN_PROVINCE, type NameRow } from '.'
+import { closing, deySources, manifesto, NAME_SOURCES, NAMED_PROVINCES, PROVINCE_COUNTS, PROVINCE_SLUGS, provinceBySlug, stats, story, tolls, UNKNOWN_PROVINCE, type NameRow } from '.'
 import names from './names.json'
 import { byCity, personHref, toPerson } from './people'
 
@@ -71,4 +71,19 @@ test('every factual claim cites sources from the bibliography', () => {
   for (const s of stats) assert.ok(ids.has(s.source), s.label)
   for (const s of deySources) assert.ok(s.url.startsWith('https://'), s.id)
   assert.ok(closing.paras.length > 0)
+})
+
+test('the memorial names Prince Reza Pahlavi and records the nationwide response to his call', () => {
+  const body = story.map((s) => s.text).join('\n')
+  assert.match(body, /مردم در هر ۳۱ استان به فراخوان شاهزاده رضا پهلوی به خیابان آمدند/)
+  assert.equal(body.includes('رضا پهلوی'), true)
+  assert.doesNotMatch(body, /(?<!شاهزاده )رضا پهلوی/)
+  const titles = story.map((s) => s.title).join('\n')
+  assert.match(titles, /فراخوان شاهزاده رضا پهلوی/)
+  assert.ok(story.some((s) => s.id === 'call' && s.sources.includes('rp-call')))
+  assert.ok(story.some((s) => s.id === 'massacre' && s.sources.includes('amnesty-massacre')))
+  const view = manifesto.paras.join('\n')
+  assert.match(view, /میلیون‌ها ایرانی/)
+  assert.match(view, /شاهزاده رضا پهلوی/)
+  assert.match(view, /قتل‌عام شدند/)
 })

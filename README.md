@@ -247,7 +247,7 @@ This project relies on the following, each credited on the pages where it is use
 - **[Natural Earth](https://www.naturalearthdata.com/):** public-domain coastlines for the maps.
 - **[OpenStreetMap](https://www.openstreetmap.org/) contributors:** map embeds on place pages.
 - **[@artfletch on Sketchfab](https://sketchfab.com/3d-models/the-cyrus-cylinder-f8d0a48f63f44bb49323b623853f6592):** the Cyrus Cylinder photogrammetry model (CC BY 4.0).
-- **Saber Rastikerdar:** the [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font (OFL).
+- **Saber Rastikerdar (صابر راستی‌کردار، روحش شاد):** the [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font (OFL).
 - **Google Fonts:** [Noto Naskh Arabic](https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic) (OFL), subset for the titles of the literature library.
 - **[Ganjoor](https://ganjoor.net):** the text of the verses quoted in the literature library, each linked to its page.
 

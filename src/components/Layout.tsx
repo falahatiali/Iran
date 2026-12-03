@@ -131,7 +131,8 @@ export function Footer() {
         explore: 'Explore',
         events: 'Key events',
         about: 'About this site',
-        license: 'Text under the MIT licence. Map lines from Natural Earth (public domain). Vazirmatn typeface by Saber Rastikerdar (OFL).',
+        license: 'Text under the MIT licence. Map lines from Natural Earth (public domain). Vazirmatn typeface by Saber Rastikerdar (rest in peace; OFL).',
+        opensource: 'This project is open source. If you have ideas to improve it, please raise them on GitHub:',
         cookies: 'Cookie settings',
         exploreAria: 'Footer links',
         eventsAria: 'Key events',
@@ -142,7 +143,8 @@ export function Footer() {
         explore: 'گشت‌وگذار',
         events: 'رویدادهای کلیدی',
         about: 'دربارهٔ سایت',
-        license: 'متن تحت مجوز MIT. خطوط نقشه از Natural Earth (مالکیت عمومی). قلم وزیرمتن از صابر راستی‌کردار (OFL).',
+        license: 'متن تحت مجوز MIT. خطوط نقشه از Natural Earth (مالکیت عمومی). قلم وزیرمتن از صابر راستی‌کردار (روحش شاد؛ مجوز OFL).',
+        opensource: 'این پروژه متن‌باز است. اگر ایده‌هایی برای بهبودش دارید، حتماً در گیت‌هاب مطرح کنید:',
         cookies: 'تنظیمات کوکی',
         exploreAria: 'پیوندهای پانویس',
         eventsAria: 'رویدادهای کلیدی',
@@ -194,6 +196,8 @@ export function Footer() {
               <span>{t.brand}</span>
             </p>
             <p className="mt-4 leading-8 max-w-xs">{t.blurb}</p>
+            <p className="mt-4 leading-8 max-w-xs">{t.opensource}</p>
+            <a href="https://github.com/falahatiali/Iran" target="_blank" rel="noopener" className="mt-2 inline-block break-all text-gold hover:underline">github.com/falahatiali/Iran</a>
           </div>
           <nav aria-label={t.exploreAria}>
             <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.explore}</p>

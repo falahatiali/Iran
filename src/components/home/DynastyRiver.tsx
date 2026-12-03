@@ -105,7 +105,7 @@ export function DynastyRiver({ dynasties, initial = 'achaemenids' }: { dynasties
           </div>
         </div>
       </div>
-      <p className="mt-2 text-center text-xs text-ivory/50">مقیاس زمان یکنواخت نیست: هزاره‌های کهن فشرده‌تر و سده‌های اخیر بازتر کشیده شده‌اند. <span className="md:hidden">برای دیدن همه، نوار را به پهلو بلغزانید.</span></p>
+      <p className="mt-3 text-center text-sm leading-7 text-ivory/60">مقیاس زمان یکنواخت نیست: هزاره‌های کهن فشرده‌تر و سده‌های اخیر بازتر کشیده شده‌اند. <span className="md:hidden">برای دیدن همه، نوار را به پهلو بلغزانید.</span></p>
 
       {d && (
         <div aria-live="polite" className="river-preview glass mt-6 rounded-3xl p-5 md:p-7" style={{ '--c': d.accent, '--e': ERA_COLORS[d.era] } as CSSProperties}>
@@ -117,9 +117,9 @@ export function DynastyRiver({ dynasties, initial = 'achaemenids' }: { dynasties
               <p className="read mt-3 text-ivory/80 line-clamp-3">{d.summary}</p>
             </div>
             <dl className="grid grid-cols-3 gap-2 md:w-72">
-              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-[0.7rem] text-ivory/55">دوره</dt><dd className="mt-1 text-sm font-bold text-gold-bright">{range(d.start, d.end)}</dd></div>
-              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-[0.7rem] text-ivory/55">مدت</dt><dd className="mt-1 text-sm font-bold">{fa(years(d))} سال</dd></div>
-              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-[0.7rem] text-ivory/55">فرمانروا</dt><dd className="mt-1 text-sm font-bold">{fa(d.rulers.length)}</dd></div>
+              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-xs text-ivory/60">دوره</dt><dd className="mt-1 text-sm font-bold text-gold-bright">{range(d.start, d.end)}</dd></div>
+              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-xs text-ivory/60">مدت</dt><dd className="mt-1 text-sm font-bold">{fa(years(d))} سال</dd></div>
+              <div className="rounded-2xl bg-ivory/[.05] p-3 text-center"><dt className="text-xs text-ivory/60">فرمانروا</dt><dd className="mt-1 text-sm font-bold">{fa(d.rulers.length)}</dd></div>
             </dl>
           </div>
           {d.rulers.length > 0 && (
