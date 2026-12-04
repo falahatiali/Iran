@@ -2,7 +2,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, "feature/**"]  # feature branches run the checks only; image and deploy stay main-only
   pull_request:
   workflow_dispatch:
     inputs:
