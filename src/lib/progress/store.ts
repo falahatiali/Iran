@@ -10,8 +10,10 @@ export interface ProgressStore {
 }
 
 /** Every namespace the site writes. A sync service reads this list to know what to upload. */
-export const PROGRESS_KEYS = ['chistan', 'reading', 'journeys', 'favorites'] as const
-export type ProgressKey = (typeof PROGRESS_KEYS)[number]
+export const PROGRESS_KEYS = ['chistan', 'reading', 'journeys'] as const
+/** Namespaces that only the account feature writes (favorite figures, see lib/progress/shelf.ts); same store, same sync. */
+export const ACCOUNT_KEYS = ['favorites'] as const
+export type ProgressKey = (typeof PROGRESS_KEYS)[number] | (typeof ACCOUNT_KEYS)[number]
 
 const PREFIX = 'iiraan-progress:'
 
@@ -46,7 +48,7 @@ export function progressStore(): ProgressStore {
     // another tab wrote: tell this tab's listeners
     window.addEventListener('storage', (e) => {
       const k = e.key?.startsWith(PREFIX) ? (e.key.slice(PREFIX.length) as ProgressKey) : null
-      if (k && (PROGRESS_KEYS as readonly string[]).includes(k)) shared?.set(k, shared.get(k, null))
+      if (k && ([...PROGRESS_KEYS, ...ACCOUNT_KEYS] as readonly string[]).includes(k)) shared?.set(k, shared.get(k, null))
     })
   }
   return shared
