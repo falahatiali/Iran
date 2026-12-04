@@ -130,7 +130,7 @@ p.read:lang(en), li.read:lang(en), .read:lang(en) > li, blockquote.read:lang(en)
 /* ── /event/dey-1404: memorial page ─────────────────────────────── */
 .dey { background: radial-gradient(120% 60% at 50% 0%, #3b0812 0%, #16030a 45%, #070206 100%); }
 .dey-hero { background: radial-gradient(60% 50% at 50% 38%, rgb(192 18 43 / .35), transparent 70%), radial-gradient(100% 80% at 50% 100%, #2a0610, transparent 70%); }
-.dey-blood { background: linear-gradient(to bottom, transparent, #16030a); }
+.dey-blood { background: linear-gradient(to bottom, transparent, #16030a); pointer-events: none; }
 .dey-title {
   background: linear-gradient(180deg, #fff1f2 0%, #fecdd3 35%, #e11d48 75%, #7f1d1d 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
