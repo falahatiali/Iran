@@ -100,13 +100,13 @@ test('password guessing locks the address after five misses', async ({ page }) =
 
 test('session cookie is HttpOnly, Secure, SameSite=Lax and __Host- scoped', async ({ page }) => {
   await registerAndVerify(page, unique('cookie'), 'qeshm-island-sea-5', 'کوکی')
-  const sid = (await page.context().cookies()).find((c) => c.name === '__Host-ih_sid')
+  const sid = (await page.context().cookies()).find((c) => c.name === '__Host-ih_session')
   expect(sid).toBeTruthy()
   expect(sid!.httpOnly).toBe(true)
   expect(sid!.secure).toBe(true)
   expect(sid!.sameSite).toBe('Lax')
   expect(sid!.path).toBe('/')
-  expect(await page.evaluate(() => document.cookie)).not.toContain('ih_sid')
+  expect(await page.evaluate(() => document.cookie)).not.toContain('ih_session')
 })
 
 test('account pages are noindex and robots.txt keeps crawlers out', async ({ page, request }) => {
