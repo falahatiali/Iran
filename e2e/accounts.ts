@@ -123,13 +123,11 @@ export async function signOutViaMenu(page: Page) {
   await expect(accountTrigger(page)).toHaveAccessibleName('ورود یا ثبت‌نام')
 }
 
-export async function loginWithPassword(page: Page, email: string, password: string, remember = true) {
+export async function loginWithPassword(page: Page, email: string, password: string) {
   await page.goto('/account/login')
   await dismissConsent(page)
   await page.locator('input[type=email]').fill(email)
   await page.locator('input[autocomplete=current-password]').fill(password)
-  const box = page.getByLabel('مرا به خاطر بسپار')
-  if ((await box.isChecked()) !== remember) await box.click()
   await page.locator('button.ih-a-submit').click()
 }
 

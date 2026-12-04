@@ -1,5 +1,5 @@
 /* One form for every way in, used on /account pages and inline under a comment:
- *  - sign in: email + password (+ remember me), with "forgot password" right there;
+ *  - sign in: email + password, with "forgot password" right there;
  *  - register: email + password + name → one verify link → signed in (this tab follows when the link opens elsewhere);
  *  - passwordless: an emailed 6-digit code, kept for readers who never set a password.
  * Pending code and pending registration are persisted, so reloads and trips to the mail app lose nothing. */
@@ -51,7 +51,6 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   const [email, setEmail] = useState(() => (typeof window === 'undefined' ? '' : pendingRegistration.get()?.email ?? pendingAuth.lastEmail()))
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
-  const [remember, setRemember] = useState(true)
   const [showPw, setShowPw] = useState(false)
   const [note, setNote] = useState('')
   const [unverified, setUnverified] = useState(false)
@@ -61,7 +60,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   const [now, setNow] = useState(() => Date.now())
   const honeypot = useRef<HTMLInputElement>(null)
   const codeRef = useRef<HTMLInputElement>(null)
-  const ids = { email: useId(), code: useId(), pw: useId(), err: useId(), name: useId(), remember: useId(), meter: useId() }
+  const ids = { email: useId(), code: useId(), pw: useId(), err: useId(), name: useId(), meter: useId() }
   const go = (m: AuthMode) => { setMode(m); setError(''); setNote('') }
 
   // the verify link was opened in another tab: this one is signed in too
@@ -118,7 +117,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   async function verify(value = code) {
     if (busy || !pending) return
     setBusy(true); setError('')
-    const r = await mutate(verifyLoginCode, { email: pending.email, code: value, remember })
+    const r = await mutate(verifyLoginCode, { email: pending.email, code: value })
     setBusy(false)
     if (!r.ok) {
       setError(errorText(t, locale, r))
@@ -132,7 +131,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   async function loginPw(e: React.FormEvent) {
     e.preventDefault()
     setBusy(true); setError('')
-    const r = await mutate(loginWithPassword, { email, password, remember })
+    const r = await mutate(loginWithPassword, { email, password })
     setBusy(false)
     setUnverified(!r.ok && r.error === 'unverified')
     if (!r.ok) { setError(errorText(t, locale, r)); return }
@@ -321,10 +320,6 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
         {!headless && <h3 className="ih-c-auth-title">{title ?? A.loginTitle}</h3>}
         {emailField}
         {passwordField(false)}
-        <label className="ih-a-check" htmlFor={ids.remember}>
-          <input id={ids.remember} type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-          <span>{A.remember}</span>
-        </label>
         {errorEl}
         {unverified && <button type="button" className="ih-c-link ih-c-small" onClick={() => { pendingRegistration.set({ email, at: Date.now() - 60_000 }); go('sent') }}>{A.resend}</button>}
         <button type="submit" className="ih-c-btn ih-c-btn-primary ih-a-submit" disabled={busy}>{busy ? A.signingIn : t.login}</button>

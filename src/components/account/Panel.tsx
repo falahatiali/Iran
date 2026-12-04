@@ -482,7 +482,7 @@ function Sessions() {
             <li key={x.id}>
               <span className="ih-p-device" aria-hidden="true">{/iOS|Android/.test(x.device) ? '📱' : '💻'}</span>
               <span className="ih-p-session-main"><b>{x.device}</b>{x.current && <span className="ih-c-badge">همین دستگاه</span>}
-                <span className="ih-c-small ih-c-muted">ورود {timeAgo(x.createdAt, 'fa')} · آخرین بار {timeAgo(x.lastSeenAt, 'fa')}{x.persistent ? '' : ' · بدون «مرا به خاطر بسپار»'}</span></span>
+                <span className="ih-c-small ih-c-muted">ورود {timeAgo(x.createdAt, 'fa')} · آخرین بار {timeAgo(x.lastSeenAt, 'fa')}</span></span>
               {!x.current && <button type="button" className="ih-c-btn" onClick={() => void revoke(x.id)}>خروج</button>}
             </li>
           ))}
