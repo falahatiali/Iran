@@ -1,0 +1,34 @@
+/* Header dropdowns (desktop) and the accordion in the mobile drawer. Logical properties keep both RTL and LTR right. */
+.ih-dd { position: relative; }
+.ih-dd-trigger { display: inline-flex; align-items: center; gap: .35rem; min-block-size: 2.75rem; padding: .5rem .95rem; border-radius: 999px; font-size: .875rem; color: rgb(246 239 225 / .75); transition: color .2s, background-color .2s; }
+.ih-dd-trigger:hover, .ih-dd-trigger:focus-visible, .ih-dd[data-open] > .ih-dd-trigger { color: #e9c46a; background: rgb(217 180 90 / .08); }
+.ih-dd-trigger.ih-dd-special { border: 1px solid rgb(217 180 90 / .5); color: #f2d68b; background: rgb(217 180 90 / .1); }
+.ih-dd-trigger.ih-dd-active { background: rgb(217 180 90 / .15); color: #f2d68b; }
+.ih-dd-chev { opacity: .7; transition: transform .2s var(--ease-silk); }
+.ih-dd[data-open] .ih-dd-chev { transform: rotate(180deg); }
+.ih-dd-panel { position: absolute; inset-block-start: calc(100% + .45rem); z-index: 60; min-inline-size: 14rem; max-inline-size: min(22rem, 92vw); padding: .45rem; border-radius: 1.1rem; background: linear-gradient(170deg, #0f1f4b, #070d1f); border: 1px solid rgb(217 180 90 / .35); box-shadow: 0 24px 60px -18px rgb(0 0 0 / .85); animation: ih-dd-in .16s var(--ease-silk) both; }
+.ih-dd-panel[hidden] { display: none; }
+.ih-dd-start { inset-inline-start: 0; }
+.ih-dd-end { inset-inline-end: 0; }
+.ih-dd-item { position: relative; display: flex; flex-direction: column; justify-content: center; inline-size: 100%; min-block-size: 2.75rem; padding: .45rem .8rem; border-radius: .7rem; font-size: .93rem; color: rgb(246 239 225 / .88); text-align: start; outline: none; }
+.ih-dd-item:hover, .ih-dd-item:focus-visible { background: rgb(217 180 90 / .12); color: #f2d68b; }
+.ih-dd-item[aria-current="page"] { color: #f2d68b; background: rgb(217 180 90 / .1); }
+.ih-dd-item small { font-size: .72rem; color: rgb(246 239 225 / .5); margin-block-start: .1rem; }
+.ih-dd-new { display: inline-block; margin-inline-start: .4rem; border-radius: 999px; background: #b4233a; padding: 0 .4rem; font-size: .6rem; font-weight: 700; line-height: 1rem; color: #f6efe1; vertical-align: middle; }
+.ih-dd-sep { block-size: 1px; margin: .35rem .4rem; background: rgb(217 180 90 / .15); }
+@keyframes ih-dd-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* mobile drawer */
+.ih-drawer { max-block-size: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; padding: .5rem 1rem 1rem; border-block-start: 1px solid rgb(217 180 90 / .15); }
+.ih-acc-link, .ih-acc-btn { display: flex; align-items: center; justify-content: space-between; inline-size: 100%; min-block-size: 3rem; padding: .25rem .5rem; color: rgb(246 239 225 / .88); font-size: 1rem; text-align: start; border-radius: .6rem; }
+.ih-acc-link[aria-current="page"], .ih-acc-btn[data-active] { color: #f2d68b; }
+.ih-acc-btn[aria-expanded="true"] .ih-dd-chev { transform: rotate(180deg); }
+.ih-acc-list { padding-inline-start: .75rem; margin-block-end: .35rem; border-inline-start: 2px solid rgb(217 180 90 / .25); }
+.ih-acc-list a { display: flex; align-items: center; min-block-size: 2.75rem; padding: .25rem .6rem; color: rgb(246 239 225 / .75); font-size: .95rem; }
+.ih-acc-list a[aria-current="page"] { color: #f2d68b; }
+.ih-acc-section { border-block-end: 1px solid rgb(217 180 90 / .1); }
+.ih-drawer-account { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: .6rem .8rem; border-block-end: 1px solid rgb(217 180 90 / .15); margin-block-end: .25rem; }
+.ih-drawer-account a, .ih-drawer-account button { flex: 1 1 auto; display: inline-flex; justify-content: center; align-items: center; min-block-size: 2.75rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .35); font-size: .9rem; }
+.ih-drawer-account .ih-drawer-primary { background: linear-gradient(135deg, #e9c46a, #b8862f); color: #070d1f; font-weight: 700; border-color: transparent; }
+.ih-drawer-account .ih-drawer-who { flex-basis: 100%; display: flex; align-items: center; gap: .6rem; font-weight: 700; padding-inline: .25rem; }
+@media (prefers-reduced-motion: reduce) { .ih-dd-panel { animation: none; } .ih-dd-chev { transition: none; } }

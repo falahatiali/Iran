@@ -8,6 +8,10 @@ import { gaEnabled } from '../lib/analytics'
 import { clarityEnabled } from '../lib/clarity'
 import { Shamseh } from './Ornament'
 import { AccountButton } from './account/AccountButton'
+import { Dropdown } from './nav/Dropdown'
+import { NavLink } from './nav/NavLink'
+import { activeGroup, isActive, navFor } from './nav/menu'
+import './nav/nav.css'
 
 // The search dialog and its index (all dynasties, rulers, events and places) load on first use, not with every page.
 const loadSearch = () => import('./Search')
@@ -28,51 +32,37 @@ export function Header() {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [])
-  const links = locale === 'en'
-    ? [
-        { to: '/', label: 'Home' },
-        { to: '/en/shahnameh', label: 'Shahnameh', special: true },
-        { to: '/en/cylinder', label: 'Cyrus Cylinder' },
-        { to: '/en/archives', label: 'Persepolis archives', compact: true },
-        { to: '/en/king/$slug', params: { slug: 'darius-i' }, label: 'Darius the Great', compact: true },
-        { to: '/en/kings', label: 'Rulers' },
-        { to: '/timeline', label: 'Timeline' },
-        { to: '/en/about', label: 'About' },
-      ] as const
-    : [
-        { to: '/', label: 'خانه' },
-        { to: '/library', label: 'ادبیات', special: true },
-        { to: '/chistan', label: 'چیستان', isNew: true },
-        { to: '/cylinder', label: 'استوانهٔ کوروش' },
-        { to: '/archives', label: 'بایگانی تخت‌جمشید', compact: true },
-        { to: '/king/$slug', params: { slug: 'darius-i' }, label: 'داریوش بزرگ', compact: true },
-        { to: '/timeline', label: 'گاه‌شمار' },
-        { to: '/kings', label: 'فرمانروایان' },
-        { to: '/about', label: 'درباره و روش‌شناسی' },
-      ] as const
+  const nav = navFor(locale)
+  const current = activeGroup(nav, pathname)
+  const [dd, setDd] = useState<string | null>(null)
+  const [acc, setAcc] = useState<string | null>(current)
+  // a page change closes every menu
+  useEffect(() => { setDd(null); setMenu(false) }, [pathname])
+  useEffect(() => {
+    if (!menu) return
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); document.getElementById('mobile-nav-toggle')?.focus() } }
+    window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+  }, [menu])
+  const here = (href: string) => (isActive(href, pathname) ? ('page' as const) : undefined)
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] glass rounded-lg px-6 py-3 min-w-11 min-h-11">{locale === 'en' ? 'Skip to content' : 'پرش به محتوا'}</a>
       <header className="site-header sticky top-0 z-40 border-b border-gold/15 bg-night/70 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4 px-4 h-16">
           <Link to="/" className="flex items-center gap-2 font-black text-lg min-h-11"><Shamseh className="size-8" /><span className="text-gilded">{locale === 'en' ? 'Iran History' : 'تاریخ ایران'}</span></Link>
-          <nav aria-label={locale === 'en' ? 'Main navigation' : 'ناوبری اصلی'} className="hidden md:flex items-center gap-1">
-            {links.map((l) => (
-              <Link
-                key={l.label}
-                to={l.to}
-                params={'params' in l ? l.params : undefined}
-                activeOptions={{ exact: l.to !== '/library' }}
-                className={`relative rounded-full px-4 py-3 text-sm transition-colors min-h-11 ${
-                  'special' in l && l.special
-                    ? 'border border-gold/50 text-gold-bright bg-gold/10 hover:bg-gold/20'
-                    : 'text-ivory/75 hover:text-gold'
-                } ${'compact' in l && l.compact ? 'hidden lg:inline-flex' : ''}`}
-                activeProps={{ className: 'bg-gold/15 !text-gold-bright' }}
-              >
-                {l.label}
-                {'isNew' in l && l.isNew && <span className="absolute -top-1 -left-1.5 rounded-full bg-crimson px-1.5 text-[0.6rem] font-bold leading-4 text-ivory shadow">تازه</span>}
-              </Link>
+          <nav aria-label={locale === 'en' ? 'Main navigation' : 'ناوبری اصلی'} className="ih-nav hidden lg:flex items-center gap-1">
+            {nav.map((e) => e.kind === 'link' ? (
+              <NavLink key={e.href} href={e.href} aria-current={here(e.href)} className={`ih-dd-trigger ${here(e.href) ? 'ih-dd-active' : ''}`}>{e.label}</NavLink>
+            ) : (
+              <Dropdown key={e.id} testId={`nav-${e.id}`} label={e.label} special={e.special} active={current === e.id} open={dd === e.id} onOpenChange={(o) => setDd(o ? e.id : null)}>
+                {e.items.map((i) => (
+                  <NavLink key={i.href} role="menuitem" tabIndex={-1} href={i.href} aria-current={here(i.href)} className="ih-dd-item" onClick={() => setDd(null)}>
+                    <span>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</span>
+                    {i.hint && <small>{i.hint}</small>}
+                  </NavLink>
+                ))}
+              </Dropdown>
             ))}
           </nav>
           <div className="flex items-center gap-2">
@@ -90,12 +80,26 @@ export function Header() {
               <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>
             {locale === 'fa' && <AccountButton />}
-            <button className="md:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>
+            <button id="mobile-nav-toggle" type="button" className="lg:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>
           </div>
         </div>
         {menu && (
-          <nav id="mobile-nav" aria-label={locale === 'en' ? 'Mobile navigation' : 'ناوبری موبایل'} className="md:hidden border-t border-gold/15 px-4 py-2 flex flex-col">
-            {links.map((l) => <Link key={l.label} to={l.to} params={'params' in l ? l.params : undefined} onClick={() => setMenu(false)} className="py-3 text-ivory/80 min-h-11 flex items-center">{l.label}</Link>)}
+          <nav id="mobile-nav" aria-label={locale === 'en' ? 'Mobile navigation' : 'ناوبری موبایل'} className="ih-drawer lg:hidden">
+            {nav.map((e) => e.kind === 'link' ? (
+              <div key={e.href} className="ih-acc-section"><NavLink href={e.href} aria-current={here(e.href)} className="ih-acc-link" onClick={() => setMenu(false)}>{e.label}</NavLink></div>
+            ) : (
+              <div key={e.id} className="ih-acc-section">
+                <button type="button" className="ih-acc-btn" aria-expanded={acc === e.id} aria-controls={`acc-${e.id}`} data-active={current === e.id || undefined} onClick={() => setAcc((a) => (a === e.id ? null : e.id))}>
+                  <span>{e.label}</span>
+                  <svg className="ih-dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </button>
+                <ul id={`acc-${e.id}`} className="ih-acc-list" hidden={acc !== e.id}>
+                  {e.items.map((i) => (
+                    <li key={i.href}><NavLink href={i.href} aria-current={here(i.href)} onClick={() => setMenu(false)}>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</NavLink></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         )}
         <ScrollProgress />
