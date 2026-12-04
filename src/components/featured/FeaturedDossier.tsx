@@ -11,6 +11,7 @@ import { BattleDiagram } from './BattleDiagram'
 import { CampaignMap } from './CampaignMap'
 import { DariusPrayer } from '../darius/DariusPrayer'
 import { lazyPiece } from '../lazyPiece'
+import { QuoteCardButton } from '../og/QuoteCardButton'
 
 // One-king set pieces, each with its own data: separate chunks, so ~100 other dossiers never download them.
 const MongolInvasion = lazyPiece(() => import('../khwarazm/MongolInvasion').then((m) => m.MongolInvasion))
@@ -253,7 +254,7 @@ export function FeaturedDossier({ king, locale }: { king: FeaturedKing; locale: 
               <blockquote key={q.text} className="read border-gold/40 px-4 py-3 my-4 text-ivory/90" style={{ borderInlineStartWidth: 4, borderInlineStartStyle: 'solid' }}>
                 <p className="font-serif" dir="ltr" lang={q.lang ?? 'en'}>{q.text}</p>
                 {isFa && <p className="mt-2" dir="rtl" lang="fa">{q.fa}</p>}
-                <footer className="mt-2 text-xs text-ivory/50">{q.ref} · <a href={`#src-${q.source}`} className="text-gold hover:underline">{author(q.source)}</a>{isFa && ` · ${q.lang === 'fr' ? t.quoteNoteFr : t.quoteNote}`}</footer>
+                <footer className="mt-2 text-xs text-ivory/50">{q.ref} · <a href={`#src-${q.source}`} className="text-gold hover:underline">{author(q.source)}</a>{isFa && ` · ${q.lang === 'fr' ? t.quoteNoteFr : t.quoteNote}`}{isFa && q.fa && <QuoteCardButton slug={king.slug} quote={q} name={king.name.fa} />}</footer>
               </blockquote>
             ))}
             {s.embed === 'carrhae' && <div className="mt-8"><Suspense fallback={null}><CarrhaeBattle locale={locale} sources={king.sources} id={`${s.id}-battle`} /></Suspense></div>}

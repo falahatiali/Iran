@@ -11,6 +11,7 @@ import { eraNames, fa, range } from '../../lib/format'
 import { SITE_URL, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { ERA_LINKS } from '../../data/library/eraLinks'
+import { ogImage } from '../../lib/og/card'
 
 /** Pages that already exist for this dynasty. Labels match those pages' titles. */
 const DYNASTY_READING: Record<string, { href: string; label: string }[]> = {
@@ -39,7 +40,7 @@ export const Route = createFileRoute('/dynasty/$slug')({
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
     const path = `/dynasty/${params.slug}`
-    const base = seo({ title: loaderData.dynasty.name, description: loaderData.dynasty.summary, path })
+    const base = seo({ title: loaderData.dynasty.name, description: loaderData.dynasty.summary, path, image: ogImage('dynasty', params.slug) })
     const { prev, next } = loaderData
     return {
       ...base,

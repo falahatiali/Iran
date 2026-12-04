@@ -19,7 +19,7 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `internal_nav` | a click on a link to another page of the site | `from`, `to` |
 | `outbound_click` | a click on a link to another site (Ganjoor, Wikipedia, Iranica, YouTube videos and photo credits on `/civilizations`…) | `link_domain`, `link_url`, `from` |
 | `copy_text` | the reader copies text (e.g. a bayt) | `chars`, `book`, `section`, `bayt`, `page` |
-| `share` | a copy-link / copy-citation / copy-text / image-card button | `method` (`copy_link`, `copy_citation`, `copy_text`, `image_card`), `content_type` (`page`, `bayt`, `line`, `bayt_of_day`, `fal_of_day`, `game_result`) |
+| `share` | a copy-link / copy-citation / copy-text / image-card button | `method` (`copy_link`, `copy_citation`, `copy_text`, `image_card`), `content_type` (`page`, `bayt`, `line`, `bayt_of_day`, `fal_of_day`, `game_result`, `quote_card`); for `quote_card`, `item_id` is the king's slug |
 | `search` | a search box, after the reader pauses typing (1.2 s, 2+ characters) | `search_term` (first 100 characters), `where` (`site`, `hafez-ghazals`, `timeline`, `shahnameh`) |
 | `daily_view` | the homepage's daily corner («امروز با تاریخ ایران») scrolls into view, once per page | `feature` (`home`) |
 | `daily_click` | a click inside the daily features: an on-this-day entry, opening a bayt's meaning, reading the bayt or fal of the day | `feature` (`today`, `bayt`, `fal`, `game`, `continue` (a «ادامه بده» card), `journey`, `start`), `to` (the link, or `meaning`) |

@@ -58,7 +58,7 @@ export async function verseCardBlob(lines: readonly string[], cite: string): Pro
  * Returns 'shared' or 'downloaded' (or 'none' when there was nothing to share). */
 export async function shareOrDownload(blob: Blob | null, fileName: string, text: string): Promise<'shared' | 'downloaded' | 'none'> {
   if (!blob) return 'none'
-  const file = new File([blob], fileName, { type: 'image/png' })
+  const file = new File([blob], fileName, { type: blob.type || 'image/png' })
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], text }); return 'shared' } catch { /* cancelled: fall through to a download */ }
   }

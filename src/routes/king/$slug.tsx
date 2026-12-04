@@ -14,6 +14,7 @@ import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
 import { FlagshipIntro } from '../../components/featured/FlagshipIntro'
 import { isLocaleEnabled } from '../../lib/locales'
+import { ogImage } from '../../lib/og/card'
 
 export const Route = createFileRoute('/king/$slug')({
   loader: ({ params }) => getRuler({ data: params.slug }),
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/king/$slug')({
       description: `${loaderData.ruler.name} (${loaderData.dynasty.name}): ${loaderData.ruler.description}`,
       path: `/king/${params.slug}`,
       alternates: fk ? kingAlternates(params.slug) : undefined,
-      image: fk?.shareImage,
+      image: ogImage('king', params.slug),
       noindex: !fk,
     })
     return {

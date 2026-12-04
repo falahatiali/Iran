@@ -7,6 +7,7 @@ import indexMeta from '../../../../data/library/hafez/text/meta.json'
 import { relatedGhazals } from '../../../../data/library/hafez/related'
 import { divan } from '../../../../data/library/hafez/repository'
 import { seo } from '../../../../lib/seo'
+import { ogImage } from '../../../../lib/og/card'
 
 export const Route = createFileRoute('/library/hafez/ghazal/$n')({
   validateSearch: (s: Record<string, unknown>): { fal?: 1 } => (s.fal === 1 || s.fal === '1' ? { fal: 1 } : {}),
@@ -27,7 +28,7 @@ export const Route = createFileRoute('/library/hafez/ghazal/$n')({
       title: `غزل ${fa(g.n)} حافظ: ${g.bayts[0].l[0]}`,
       description: `${first}. متن کامل غزل ${fa(g.n)} حافظ با معنی بیت به بیت${g.summary ? ' و خلاصهٔ غزل' : ''}${m.sharh ? '، و شرحی کوتاه و مستند از نکته‌های شارحان' : ''}.`,
       path: ghazalPath(g.n),
-      image: '/media/library/og-hafez.jpg',
+      image: ogImage('ghazal', g.n),
     })
     return libraryHead(s, {
       crumbs: [{ name: 'غزلیات', path: GHAZALS_PATH }],

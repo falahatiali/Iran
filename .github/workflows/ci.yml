@@ -2,7 +2,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]  # feature branches run the checks only; image and deploy stay main-only
   pull_request:
   workflow_dispatch:
     inputs:
@@ -102,6 +102,12 @@ jobs:
               raise SystemExit(f'sitemap.xml does not use {origin}')
           if f'Sitemap: {origin}/sitemap.xml' not in robots:
               raise SystemExit(f'robots.txt Sitemap line does not use {origin}')
+          for card in ['king/cyrus-ii.jpg', 'dynasty/achaemenids.jpg', 'ghazal/1.jpg', 'event/28-mordad.jpg']:
+              f = Path('.output/public/og') / card
+              if not f.exists() or f.stat().st_size < 10000:
+                  raise SystemExit(f'og card missing or empty: {card}')
+          if f'{origin}/og/ghazal/' not in blob:
+              raise SystemExit('prerendered ghazal pages do not point og:image at their card')
           print(f'prerender ok ({len(htmls)} html files) origin={origin}')
           PY
 
