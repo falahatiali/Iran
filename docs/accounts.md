@@ -115,13 +115,15 @@ In the app:
 
 Public HTML is the same for everyone: the header's account button is drawn by the browser after `getMe` answers, the HTML holds no name, email or CSRF token, and no HTML response sets a cookie. (`/u/<name>` is rendered on the server with the viewer's own rights, which is why it is private.)
 
-In Cloudflare (Rules → Cache Rules; the dashboard is the only place this can be changed). Recommended rule **public-pages**: *Cache eligibility: eligible* when all of:
+In Cloudflare (Rules → Cache Rules; the dashboard is the only place this can be changed). Recommended rule **public-pages**, *Cache eligibility: eligible* when all of:
 
 - Hostname equals `iiraan.com`, and Method equals `GET`
-- URI Path does **not** start with `/api`, `/admin`, `/account`, `/me`, `/u/`, `/_serverFn`, `/login`
-- Cookie does **not** contain `session`, and does **not** contain `ih_sid` (the old name, for readers who have not come back since the change)
+- URI Path does **not** start with `/api`, `/admin`, `/login`, `/account`, `/u/`, `/_serverFn`, and is **not equal to** `/me` (do not use "starts with `/me`": it would also exclude `/media/…`, the images)
+- Cookie does **not** contain `session`, `ih_sid` or `ih_csrf`
 
-with **Edge TTL: use cache-control header if present, otherwise 4 hours** (never "ignore origin" for HTML: that is what turns a mistake in the app into a leak), Browser TTL: respect origin. And a rule **assets**: path starts with `/assets/`, `/fonts/` or `/media/` → eligible, Edge TTL 1 month, Browser TTL respect origin.
+with **Edge TTL: use cache-control header if present** (the origin decides, as the table above says; a fallback of a few minutes is fine). Never "ignore origin" for HTML: that turns a mistake in the app into a leak. Browser TTL: respect origin. A second rule for `/assets/`, `/fonts/` and `/media/` may keep a longer Edge TTL. The real server-function prefix is `/_serverFn/<hash>` (GET and POST); it is excluded above and the app marks it `private, no-store` anyway.
+
+Public HTML uses `s-maxage=120, stale-while-revalidate=60` and not an hour on purpose: after a deploy, cached HTML names the previous build's hashed files, which the new container no longer serves, so a long edge TTL would break pages until it expires. If you raise it, purge the cache on every deploy.
 
 After changing a rule, run Caching → Configuration → *Purge Everything* once.
 
