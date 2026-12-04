@@ -161,7 +161,7 @@ export default function CommentsRoot() {
         <Panel
           locale={locale} path={path} panel={panel} onClose={() => setPanel(null)}
           roots={roots.filter((c) => c.anchor === panel.anchor)} replies={replies}
-          onPosted={(status) => { setFlash(status === 'approved' ? t.postedAdmin : t.posted); void load() }} flash={flash}
+          onPosted={(status) => { setFlash(status === 'approved' ? t.postedAdmin : t.posted); void load() }} onChanged={() => void load()} flash={flash}
         />, document.body)}
       <PageDiscussion
         locale={locale} path={path} roots={pageRoots} replies={replies} inlineCount={inlineCount} orphans={placed.orphans}
@@ -271,9 +271,9 @@ function Marker({ el, count, pending, onClick, locale, tick }: { el: HTMLElement
 
 /* ---------------- the thread panel ---------------- */
 
-function Panel({ locale, path, panel, roots, replies, onClose, onPosted, flash }: {
+function Panel({ locale, path, panel, roots, replies, onClose, onPosted, onChanged, flash }: {
   locale: Locale; path: string; panel: PanelState; roots: PublicComment[]; replies: Map<number, PublicComment[]>
-  onClose: () => void; onPosted: (status: string) => void; flash: string
+  onClose: () => void; onPosted: (status: string) => void; onChanged: () => void; flash: string
 }) {
   const t = strings(locale)
   const ref = useRef<HTMLDivElement>(null)
@@ -299,7 +299,7 @@ function Panel({ locale, path, panel, roots, replies, onClose, onPosted, flash }
       </div>
       <div className="ih-c-panel-body">
         {shown && <blockquote className="ih-c-quote"><span className="ih-c-quote-label">{panel.quote ? t.quoted : ''}</span><bdi>{shown.length > 280 ? `${shown.slice(0, 280)}…` : shown}</bdi></blockquote>}
-        {roots.length > 0 && <ThreadList roots={roots} replies={replies} locale={locale} path={path} highlightId={panel.highlightId} onPosted={() => onPosted('pending')} />}
+        {roots.length > 0 && <ThreadList roots={roots} replies={replies} locale={locale} path={path} highlightId={panel.highlightId} onPosted={() => onPosted('pending')} onChanged={onChanged} />}
         {flash && <p className="ih-c-ok" role="status">{flash}</p>}
         <Composer key={panel.anchor} locale={locale} path={path} target={target} autoFocus={!roots.length} autopost={panel.autopost} onPosted={onPosted} />
         <AccountBar locale={locale} />
