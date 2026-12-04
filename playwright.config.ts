@@ -26,7 +26,8 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 }, ...chrome } },
   ],
   webServer: {
-    command: 'node .output/server/index.mjs',
+    // a fresh folder for the throwaway comments and engage dbs on every run
+    command: 'rm -rf .e2e && mkdir -p .e2e && node .output/server/index.mjs',
     url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: false,
     timeout: 60_000,
