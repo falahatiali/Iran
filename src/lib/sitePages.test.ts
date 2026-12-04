@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
 import { PAGE_PAIRS, SITE_PAGES, STATIC_PATHS, pageAlternates } from './sitePages'
-import { PRIVATE_PATHS, REDIRECT_PATHS, kingPaths, publicPaths } from './publicPaths'
+import { PRIVATE_PATHS, PRIVATE_PREFIXES, REDIRECT_PATHS, kingPaths, publicPaths } from './publicPaths'
 import { siblingLocalePath } from './i18n'
 import { isLocaleEnabled } from './locales'
 
@@ -37,6 +37,7 @@ test('every route file is reachable from the sitemap (or is a legacy redirect)',
   for (const { route } of routeFiles) {
     if (route.includes('$')) {
       const prefix = route.slice(0, route.indexOf('$'))
+      if (PRIVATE_PREFIXES.includes(prefix)) continue
       assert.ok([...reachable].some((p) => p.startsWith(prefix) && p.length > prefix.length), `no sitemap path for ${route}`)
     } else {
       assert.ok(paths.has(route) || REDIRECT_PATHS.includes(route) || PRIVATE_PATHS.includes(route), `route ${route} is missing from SITE_PAGES / the sitemap`)

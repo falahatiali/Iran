@@ -51,6 +51,7 @@ import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
+import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
 import { Route as EnEvent28MordadRouteImport } from './routes/en/event/28-mordad'
 import { Route as EnEventJashn2500RouteImport } from './routes/en/event/jashn-2500'
@@ -298,6 +299,11 @@ const ShahnamehSlugRoute = ShahnamehSlugRouteImport.update({
   path: '/shahnameh/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UUsernameRoute = UUsernameRouteImport.update({
+  id: '/u/$username',
+  path: '/u/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBattleCarrhaeRoute = EnBattleCarrhaeRouteImport.update({
   id: '/en/battle/carrhae',
   path: '/en/battle/carrhae',
@@ -527,6 +533,7 @@ export interface FileRoutesByFullPath {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/u/$username': typeof UUsernameRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -607,6 +614,7 @@ export interface FileRoutesByTo {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/u/$username': typeof UUsernameRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
@@ -688,6 +696,7 @@ export interface FileRoutesById {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/u/$username': typeof UUsernameRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -770,6 +779,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/u/$username'
     | '/civilizations/'
     | '/library/'
     | '/shahnameh/'
@@ -850,6 +860,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/u/$username'
     | '/civilizations'
     | '/library'
     | '/shahnameh'
@@ -930,6 +941,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/u/$username'
     | '/civilizations/'
     | '/library/'
     | '/shahnameh/'
@@ -1011,6 +1023,7 @@ export interface RootRouteChildren {
   PlaceSlugRoute: typeof PlaceSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
+  UUsernameRoute: typeof UUsernameRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
@@ -1348,6 +1361,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShahnamehSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/u/$username': {
+      id: '/u/$username'
+      path: '/u/$username'
+      fullPath: '/u/$username'
+      preLoaderRoute: typeof UUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/battle/carrhae': {
       id: '/en/battle/carrhae'
       path: '/en/battle/carrhae'
@@ -1643,6 +1663,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaceSlugRoute: PlaceSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
+  UUsernameRoute: UUsernameRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
