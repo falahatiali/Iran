@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildPuzzle, FIGURES, figureFor, judge, reveal } from './chistan'
-import { dateOfNumber } from '../../lib/chistan/game'
+import { buildPuzzle, FIGURES, figureFor, judge, LEADS, leadFor, pickEvents, reveal } from './chistan'
+import { dateOfNumber, HIDDEN } from '../../lib/chistan/game'
 
 test('the pool is large and a figure never repeats within a cycle', () => {
   assert.ok(FIGURES.length >= 60, `pool ${FIGURES.length}`)
@@ -30,4 +30,35 @@ test('guesses are judged against the day’s answer', () => {
   const fb = judge(date, other.ruler.id)!
   assert.equal(fb.correct, false)
   assert.ok(['earlier', 'later', 'same'].includes(fb.direction))
+})
+
+test('the three event clues are three different events, earliest last, and every clue speaks in the riddle’s voice', () => {
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const p = buildPuzzle(dateOfNumber(n))
+    const events = p.clues.filter((c) => c.kind === 'event')
+    assert.equal(new Set(events.map((c) => c.text)).size, 3, `puzzle ${n} repeats an event`)
+    for (const [i, c] of p.clues.entries()) assert.equal(c.lead, leadFor(i, n))
+  }
+  for (const variants of LEADS) for (const l of variants) assert.ok(l.length > 10 && !/[a-z]/i.test(l))
+})
+
+test('pickEvents takes two events from the heart of the reign, then the earliest', () => {
+  assert.deepEqual(pickEvents([1, 2, 3, 4]), [3, 4, 1])
+  assert.deepEqual(pickEvents([1, 2, 3, 4, 5, 6, 7, 8]), [5, 7, 1])
+})
+
+test('a hidden name becomes a blacked-out mark, a guess learns how many years it missed by, and the answer brings a licensed picture', () => {
+  const date = dateOfNumber(1)
+  const r = reveal(date)
+  const hiding = Array.from({ length: FIGURES.length }, (_, i) => buildPuzzle(dateOfNumber(i + 1))).filter((p) => p.clues.some((c) => c.text.includes(HIDDEN)))
+  assert.ok(hiding.length > FIGURES.length / 2, 'most puzzles black out a name somewhere')
+  assert.equal(judge(date, r.id)?.gap, 0)
+  const other = FIGURES.find((f) => f.ruler.id !== r.id)!
+  const answer = FIGURES.find((f) => f.ruler.id === r.id)!
+  assert.equal(judge(date, other.ruler.id)?.gap, Math.abs(answer.ruler.start - other.ruler.start))
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const p = reveal(dateOfNumber(n)).photo
+    if (p) { assert.ok(p.license && p.author && p.page.startsWith('http'), `photo without licence: ${p.src}`) }
+  }
+  assert.ok(!JSON.stringify(buildPuzzle(date)).includes(r.photo?.src ?? '\u0000'), 'the picture never travels with the puzzle')
 })

@@ -11,6 +11,8 @@ export interface Clue {
   kind: 'event' | 'century' | 'dynasty' | 'reign' | 'letter'
   /** a short heading, e.g. the event's date as the dossier writes it */
   label: string
+  /** the hidden figure's own voice, framing the clue: editorial, never a claim of fact */
+  lead?: string
   text: string
   sources: ClueSource[]
 }
