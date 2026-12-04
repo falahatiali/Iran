@@ -73,3 +73,5 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/admin/comments', '/me',
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
 ]
+/** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles are noindex) */
+export const PRIVATE_PREFIXES: readonly string[] = ['/u/']

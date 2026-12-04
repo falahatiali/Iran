@@ -41,6 +41,7 @@ export function AccountButton() {
           </div>
           <Link role="menuitem" to="/me" className="ih-a-menu-item" onClick={() => setOpen(false)}>پنل من</Link>
           <Link role="menuitem" to="/me" search={{ tab: 'reading' }} className="ih-a-menu-item" onClick={() => setOpen(false)}>خوانده‌ها</Link>
+          {me.username && <Link role="menuitem" to="/u/$username" params={{ username: me.username }} className="ih-a-menu-item" onClick={() => setOpen(false)}>نمایهٔ عمومی</Link>}
           <Link role="menuitem" to="/me" search={{ tab: 'settings' }} className="ih-a-menu-item" onClick={() => setOpen(false)}>تنظیمات</Link>
           {me.isAdmin && <a role="menuitem" href="/admin/comments" className="ih-a-menu-item">مدیریت نظرها</a>}
           <button role="menuitem" type="button" className="ih-a-menu-item ih-a-menu-out" onClick={async () => { setOpen(false); if (await signOut()) void router.navigate({ to: '/' }) }}>خروج</button>
