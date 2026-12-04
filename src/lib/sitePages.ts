@@ -103,6 +103,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
   },
   {
+    key: 'provinces', searchable: true,
+    fa: { path: '/provinces', label: 'ایران من: سی‌ویک استان', sub: 'هر استان یک صفحه: مرکز، جمعیت و تاریخش در پرونده‌های سایت' },
+    keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',
+  },
+  {
     key: 'journeys', searchable: true,
     fa: { path: '/journeys', label: 'سفرها', sub: 'از کوروش تا پهلوی، شاهنامه و حافظ، گام به گام' },
     keywords: 'سفر مسیر گام به گام برنامه مطالعه روزانه ۳۰ روز journey reading plan',

@@ -165,6 +165,7 @@ export function Footer() {
         { href: '/start', label: 'از اینجا شروع کنید' },
         { href: '/chistan', label: 'چیستان تاریخ' },
         { href: '/journeys', label: 'سفرها' },
+        { href: '/provinces', label: 'ایران من' },
         { href: '/library', label: 'کتابخانهٔ ادبیات' },
         { href: '/civilizations', label: 'تمدن‌های کهن' },
         { href: '/shahnameh', label: 'شاهنامه' },

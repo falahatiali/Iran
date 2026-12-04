@@ -10,6 +10,7 @@ import { librarySitemapPaths } from '../data/library'
 import { places } from '../data/places'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
 import { eraNames } from './format'
+import { allProvinceViews } from '../server/provinces'
 import { isEnglishPath, isLocaleEnabled } from './locales'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 
@@ -31,6 +32,8 @@ function allIndexablePaths(): string[] {
     ...Object.keys(places).flatMap((s) => [`/place/${s}`, `/en/place/${s}`]),
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
+    // thin province pages are noindex until someone fills them (docs/ROADMAP.md)
+    ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
   ])]
 }
 
