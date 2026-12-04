@@ -18,6 +18,7 @@ import { Route as DariusRouteImport } from './routes/darius'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as PropertyRouteImport } from './routes/property'
+import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
@@ -40,6 +41,7 @@ import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
+import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
@@ -122,6 +124,11 @@ const KingsRoute = KingsRouteImport.update({
 const PropertyRoute = PropertyRouteImport.update({
   id: '/property',
   path: '/property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProvincesRoute = ProvincesRouteImport.update({
+  id: '/provinces',
+  path: '/provinces',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StartRoute = StartRouteImport.update({
@@ -232,6 +239,11 @@ const LibrarySaadiRoute = LibrarySaadiRouteImport.update({
 const PlaceSlugRoute = PlaceSlugRouteImport.update({
   id: '/place/$slug',
   path: '/place/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProvinceSlugRoute = ProvinceSlugRouteImport.update({
+  id: '/province/$slug',
+  path: '/province/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShahnamehIndexRoute = ShahnamehIndexRouteImport.update({
@@ -443,6 +455,7 @@ export interface FileRoutesByFullPath {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -463,6 +476,7 @@ export interface FileRoutesByFullPath {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -514,6 +528,7 @@ export interface FileRoutesByTo {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -534,6 +549,7 @@ export interface FileRoutesByTo {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/library': typeof LibraryIndexRoute
@@ -586,6 +602,7 @@ export interface FileRoutesById {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
@@ -606,6 +623,7 @@ export interface FileRoutesById {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -659,6 +677,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/property'
+    | '/provinces'
     | '/start'
     | '/timeline'
     | '/admin/comments'
@@ -679,6 +698,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
+    | '/province/$slug'
     | '/shahnameh/$slug'
     | '/civilizations/'
     | '/library/'
@@ -730,6 +750,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/property'
+    | '/provinces'
     | '/start'
     | '/timeline'
     | '/admin/comments'
@@ -750,6 +771,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
+    | '/province/$slug'
     | '/shahnameh/$slug'
     | '/civilizations'
     | '/library'
@@ -801,6 +823,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/property'
+    | '/provinces'
     | '/start'
     | '/timeline'
     | '/admin/comments'
@@ -821,6 +844,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
+    | '/province/$slug'
     | '/shahnameh/$slug'
     | '/civilizations/'
     | '/library/'
@@ -873,6 +897,7 @@ export interface RootRouteChildren {
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   PropertyRoute: typeof PropertyRoute
+  ProvincesRoute: typeof ProvincesRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
@@ -893,6 +918,7 @@ export interface RootRouteChildren {
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
+  ProvinceSlugRoute: typeof ProvinceSlugRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
@@ -998,6 +1024,13 @@ declare module '@tanstack/react-router' {
       path: '/property'
       fullPath: '/property'
       preLoaderRoute: typeof PropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/provinces': {
+      id: '/provinces'
+      path: '/provinces'
+      fullPath: '/provinces'
+      preLoaderRoute: typeof ProvincesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/start': {
@@ -1152,6 +1185,13 @@ declare module '@tanstack/react-router' {
       path: '/place/$slug'
       fullPath: '/place/$slug'
       preLoaderRoute: typeof PlaceSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/province/$slug': {
+      id: '/province/$slug'
+      path: '/province/$slug'
+      fullPath: '/province/$slug'
+      preLoaderRoute: typeof ProvinceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shahnameh/': {
@@ -1433,6 +1473,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   PropertyRoute: PropertyRoute,
+  ProvincesRoute: ProvincesRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
   AdminCommentsRoute: AdminCommentsRoute,
@@ -1453,6 +1494,7 @@ const rootRouteChildren: RootRouteChildren = {
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   PlaceSlugRoute: PlaceSlugRoute,
+  ProvinceSlugRoute: ProvinceSlugRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
