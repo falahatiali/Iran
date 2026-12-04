@@ -5,7 +5,8 @@ Readers can comment on any paragraph, verse, heading, or list item of any page, 
 ## How it works
 
 - **Anchors.** Pages are not edited. At runtime the browser picks the innermost block (`p, li, h2–h4, blockquote, figcaption, dd, dt, td`) and names it: `data-comment-anchor` when a page sets one, else `i:<id>` for an element with its own id (Shahnameh verses), else `<nearest section id>~<hash of the folded text>`. The comment also stores the selected quote and the block text, so after an edit it is found again by its quote or listed under "on an earlier version of this page". Code: `src/lib/commentAnchors.ts`.
-- **Sign-in = sign-up.** Email → 6-digit code → signed in. A password is optional and can be set later. The login form offers both. The pending code request (email, request id, expiry, resend time) and the draft are kept in `localStorage`, so a reload, a tab switch, navigation, or a trip to the mail app never loses the code form or the text. After sign-in the reader is returned to the same page and block, and the comment posts itself.
+- **Accounts.** Readers register with a display name, an email and a password, and confirm the email once by a link; or sign in with an emailed 6-digit code (no password needed). Forgot/reset password, change email, sessions, profiles, favorites and reading history are described in [accounts.md](accounts.md). The pending code request and the draft are kept in `localStorage`, so a reload, a tab switch, navigation, or a trip to the mail app never loses the code form or the text. After sign-in the reader is returned to the same page and block, and the comment posts itself.
+- **Own comments.** A reader can edit their comment (it shows «ویرایش‌شده», and an edited reader comment goes back to moderation) or delete it (a comment with replies leaves a "deleted" placeholder so the thread stays readable). Approved comments can be liked. Every reader's comments are listed in «پنل من».
 - **Moderation.** `/admin/comments` (noindex, disallowed in robots.txt). Admins are the emails in `ADMIN_EMAILS` and sign in the same way. Approve, reject, return to pending, delete (with replies), reply as the editor (published at once, and approves the parent), block a reader (ends their sessions).
 
 ## Security
@@ -64,4 +65,4 @@ The service, the API, the UI and the security rules do not change.
 
 ## Configuration
 
-See `.env.production.example`. You need `ADMIN_EMAILS`, `MAIL_FROM`, and one mail transport: `smtp` with `SMTP_*`, or `resend` with `RESEND_API_KEY`. `AUTH_SECRET` is optional.
+See `.env.production.example` and [accounts.md](accounts.md#email). You need `ADMIN_EMAILS`, `MAIL_FROM`, and one mail transport: `smtp` with `SMTP_*`, or `resend` with `RESEND_API_KEY`. `AUTH_SECRET` is optional. `VITE_SITE_URL` must be the public origin, because the links in verification and reset emails are built from it.
