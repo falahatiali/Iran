@@ -1,11 +1,12 @@
 /* «پنل من» — the reader's own room: what they read and can read next, their favorite figures,
- * their comments (edit, delete), and every setting of the account. */
+ * their comments (edit, delete), the people they follow, and every setting of the account. */
 import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { deleteAccount, getSettings, listSessions, requestEmailChange, revokeSession, updateProfile } from '../../server/settingsApi'
 import { clearReading, getFavorites, getSuggestions } from '../../server/libraryApi'
+import { getFeed } from '../../server/socialApi'
 import { deleteMyComment, editComment, getMyComments, setAccountPassword } from '../../server/commentsApi'
-import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
+import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type FeedItem, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
 import { DONE_AT, readingShelf as readingStore, type ProgressEntry } from '../../lib/progress/shelf'
 import { mutate } from '../comments/call'
 import { setSession, useSession } from '../comments/session'
@@ -60,6 +61,7 @@ export function Panel({ tab }: { tab: PanelTab }) {
         {tab === 'reading' && <ReadingTab />}
         {tab === 'favorites' && <FavoritesTab />}
         {tab === 'comments' && <CommentsTab />}
+        {tab === 'social' && <SocialTab />}
         {tab === 'settings' && <SettingsTab settings={settings} onSaved={setSettings} />}
       </div>
     </div>
@@ -79,7 +81,7 @@ function Hero({ settings }: { settings: AccountSettings | null }) {
         <p className="ih-p-kicker">پنل من</p>
         <h1 className="ih-p-name">{name}</h1>
         <p className="ih-p-handle">
-          {settings?.username && <span dir="ltr">@{settings.username}</span>}
+          {settings?.username && <><span dir="ltr">@{settings.username}</span> · <Link to="/u/$username" params={{ username: settings.username }} className="ih-c-link">نمایهٔ عمومی ↗</Link></>}
           {settings && <> · عضو از {fmtDate(settings.createdAt)}</>}
         </p>
       </div>
@@ -311,6 +313,40 @@ function MyCommentItem({ c, onChange }: { c: MyComment; onChange: () => void }) 
         </div>
       )}
     </li>
+  )
+}
+
+function SocialTab() {
+  const [data, setData] = useState<{ items: FeedItem[]; following: { username: string; displayName: string; avatar: string }[] } | null>(null)
+  useEffect(() => { void getFeed().then((r) => setData(r.ok ? { items: r.items, following: r.following } : { items: [], following: [] })) }, [])
+  if (!data) return <div className="ih-p-card"><div className="ih-p-skeleton" /></div>
+  return (
+    <div className="ih-p-grid">
+      <section className="ih-p-card ih-p-span">
+        <div className="ih-p-card-head"><h2>تازه‌های دنبال‌شده‌ها</h2></div>
+        {data.items.length ? (
+          <ol className="ih-p-feed">
+            {data.items.map((f, i) => (
+              <li key={i} className="ih-p-feed-item">
+                <Link to="/u/$username" params={{ username: f.user.username }}><Avatar name={f.user.displayName} palette={f.user.avatar} size={36} /></Link>
+                <div>
+                  <p><Link to="/u/$username" params={{ username: f.user.username }} className="font-bold hover:text-gold">{f.user.displayName}</Link>
+                    {f.kind === 'comment' ? ' نظری نوشت' : <> <a href={f.path} className="ih-c-link">{f.text}</a> را به محبوب‌هایش افزود</>}
+                    <span className="ih-c-small ih-c-muted"> · {timeAgo(f.at, 'fa')}</span></p>
+                  {f.kind === 'comment' && <a href={f.path} className="ih-p-feed-quote"><bdi>{f.text}</bdi></a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        ) : <Empty icon="👥" text="هنوز کسی را دنبال نمی‌کنید. روی نام نویسندهٔ هر نظر بزنید تا نمایه‌اش را ببینید و دنبالش کنید." />}
+      </section>
+      {data.following.length > 0 && (
+        <section className="ih-p-card ih-p-span">
+          <div className="ih-p-card-head"><h2>دنبال می‌کنید</h2></div>
+          <ul className="ih-p-people">{data.following.map((p) => <li key={p.username}><Link to="/u/$username" params={{ username: p.username }} className="ih-p-person"><Avatar name={p.displayName} palette={p.avatar} size={44} /><span>{p.displayName}</span><span className="ih-c-small ih-c-muted" dir="ltr">@{p.username}</span></Link></li>)}</ul>
+        </section>
+      )}
+    </div>
   )
 }
 
