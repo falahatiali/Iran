@@ -1,8 +1,7 @@
 /* The HTTP edge, probed directly: CSRF, Fetch-Metadata and Origin checks on real server-function calls,
  * account enumeration, rate limits, and what anonymous callers can reach. */
-import { expect, test, type APIRequestContext, type Page, type Request } from '@playwright/test'
-import { asNewVisitor, dismissConsent, linkFor, mailCount, registerAndVerify, unique } from './helpers'
-import { E2E } from './env.mjs'
+import type { APIRequestContext, Page, Request } from '@playwright/test'
+import { asNewVisitor, expect, origin, test, dismissConsent, linkFor, mailCount, registerAndVerify, unique } from './accounts'
 
 test.describe.configure({ mode: 'serial' })
 test.beforeEach(async ({ page }) => { await asNewVisitor(page) })
@@ -67,7 +66,7 @@ test('forgot password answers the same for a real and an unknown address, and ma
     await expect(page.getByText(new RegExp(`اگر حسابی با ${e.replace(/[.+]/g, '\\$&')} وجود داشته باشد`))).toBeVisible()
   }
   await linkFor(real, 'reset', before)
-  const { mails } = await import('./helpers')
+  const { mails } = await import('./accounts')
   expect(mails().slice(before).some((m) => m.to === ghost)).toBe(false)
 })
 
@@ -115,7 +114,7 @@ test('account pages are noindex and robots.txt keeps crawlers out', async ({ pag
     await page.goto(p)
     await expect(page.locator('meta[name=robots]').first()).toHaveAttribute('content', /noindex/)
   }
-  const robots = await (await request.get(`${E2E.origin}/robots.txt`)).text()
+  const robots = await (await request.get(`${origin()}/robots.txt`)).text()
   expect(robots).toContain('Disallow: /account/')
   expect(robots).toContain('Disallow: /me$')
 })

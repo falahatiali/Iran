@@ -1,8 +1,7 @@
 /* A reader's whole life with an account, through the real UI on the production build:
  * register → verify by email → sign out → sign in → forgot/reset → change password → panel →
  * favorite a figure → comment, edit, delete → public profile. Runs on desktop and on a phone. */
-import { expect, test } from '@playwright/test'
-import { asNewVisitor, dismissConsent, linkFor, loginWithPassword, mailCount, registerAndVerify, signOutViaMenu, unique } from './helpers'
+import { asNewVisitor, expect, test, dismissConsent, linkFor, loginWithPassword, mailCount, registerAndVerify, signOutViaMenu, unique } from './accounts'
 
 test.describe.configure({ mode: 'serial' })
 test.beforeEach(async ({ page }) => { await asNewVisitor(page) })
