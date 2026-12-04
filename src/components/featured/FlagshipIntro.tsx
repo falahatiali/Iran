@@ -1,6 +1,7 @@
 import type { FeaturedKing, KeyFact, MapEvent } from '../../data/featured/types'
 import type { Locale } from '../../lib/i18n'
 import { CERTAINTY_LABEL } from '../../lib/certainty'
+import { QuoteCardButton } from '../og/QuoteCardButton'
 
 const T = {
   fa: { facts: 'در یک نگاه', life: 'گاه‌شمار زندگی', lifeNote: 'هر گام با درجهٔ اطمینان و منبعش؛ برای جزئیات به نقشهٔ متحرک و بخش‌های پرونده بروید.', src: 'منبع', scroll: 'گاه‌شمار زندگی؛ برای دیدن همه، به پهلو بلغزانید', quoteNote: 'ترجمهٔ انگلیسی منتشرشده؛ برگردان فارسی از ماست.' },
@@ -65,7 +66,7 @@ function LifePath({ events, locale, author, accent }: { events: MapEvent[]; loca
   )
 }
 
-function PullQuotes({ pq, locale, author }: { pq: NonNullable<FeaturedKing['pullQuotes']>; locale: Locale; author: (id: string) => string }) {
+function PullQuotes({ pq, locale, author, slug, name }: { pq: NonNullable<FeaturedKing['pullQuotes']>; locale: Locale; author: (id: string) => string; slug?: string; name: string }) {
   const isFa = locale === 'fa'
   return (
     <section aria-labelledby="pq-h" className="relative mt-16 overflow-hidden border-y border-gold/15 bg-gradient-to-b from-lapis/40 via-night to-night">
@@ -88,7 +89,7 @@ function PullQuotes({ pq, locale, author }: { pq: NonNullable<FeaturedKing['pull
                 {isFa && <p lang="fa" className={`font-bold text-ivory leading-[1.9] ${i === 0 ? 'text-2xl md:text-3xl' : 'text-xl'}`}>{q.fa}</p>}
                 <p dir="ltr" lang={q.lang ?? 'en'} className={`font-serif text-ivory/70 text-left leading-7 ${isFa ? 'mt-4 text-sm' : 'text-xl'}`}>{q.text}</p>
               </blockquote>
-              <figcaption className="mt-4 text-[0.7rem] leading-5 text-ivory/50">{q.ref} · <a href={`#src-${q.source}`} className="text-gold hover:underline">{author(q.source)}</a>{isFa && ` · ${T.fa.quoteNote}`}</figcaption>
+              <figcaption className="mt-4 text-[0.7rem] leading-5 text-ivory/50">{q.ref} · <a href={`#src-${q.source}`} className="text-gold hover:underline">{author(q.source)}</a>{isFa && ` · ${T.fa.quoteNote}`}{isFa && slug && <QuoteCardButton slug={slug} quote={q} name={name} />}</figcaption>
             </figure>
           ))}
         </div>
@@ -104,7 +105,7 @@ export function FlagshipIntro({ king, locale, accent }: { king: FeaturedKing; lo
     <div lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
       {king.keyFacts?.length ? <Facts facts={king.keyFacts} locale={locale} author={author} /> : null}
       {king.events.length >= 4 && <LifePath events={king.events} locale={locale} author={author} accent={accent} />}
-      {king.pullQuotes && <PullQuotes pq={king.pullQuotes} locale={locale} author={author} />}
+      {king.pullQuotes && <PullQuotes pq={king.pullQuotes} locale={locale} author={author} slug={king.slug} name={king.name.fa} />}
     </div>
   )
 }
