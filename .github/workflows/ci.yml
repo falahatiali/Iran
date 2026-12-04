@@ -147,7 +147,7 @@ jobs:
   build-push:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
-    needs: check
+    needs: [check, e2e]  # the image is built, and so deployed, only after the full suite (incl. e2e) passes
     permissions:
       contents: read
       packages: write
