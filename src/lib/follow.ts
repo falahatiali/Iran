@@ -1,7 +1,12 @@
-/* Where readers can follow the site. The Telegram channel is one value: set TELEGRAM_CHANNEL_URL in the server env
- * (or fill DEFAULT_TELEGRAM_CHANNEL below). While it is empty, the Telegram button is not shown anywhere. */
+/* Where readers can follow the site. The Telegram channel defaults to the site's public channel below.
+ * TELEGRAM_CHANNEL_URL in the server env overrides it; setting it to an empty string hides the Telegram button. */
 
-export const DEFAULT_TELEGRAM_CHANNEL = ''
+export const DEFAULT_TELEGRAM_CHANNEL = 'https://t.me/iiraanhistory'
+
+/** The channel to show: the env value when it is set (even to ''), otherwise the default. */
+export function telegramChannel(env: string | undefined): string | null {
+  return telegramUrl(env === undefined ? DEFAULT_TELEGRAM_CHANNEL : env)
+}
 
 /** A public t.me link, or null. Anything else (another host, a script URL) is refused. */
 export function telegramUrl(raw: string | undefined | null): string | null {

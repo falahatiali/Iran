@@ -48,3 +48,12 @@ test('only a public t.me link is accepted as the Telegram channel', async () => 
   assert.equal(telegramUrl('https://evil.example/iiraan'), null)
   assert.equal(telegramUrl('javascript:alert(1)'), null)
 })
+
+test('the Telegram channel defaults to the site channel; the env overrides it and an empty value hides it', async () => {
+  const { telegramChannel, DEFAULT_TELEGRAM_CHANNEL } = await import('../follow')
+  assert.equal(DEFAULT_TELEGRAM_CHANNEL, 'https://t.me/iiraanhistory')
+  assert.equal(telegramChannel(undefined), 'https://t.me/iiraanhistory')
+  assert.equal(telegramChannel('https://t.me/other_channel'), 'https://t.me/other_channel')
+  assert.equal(telegramChannel(''), null)
+  assert.equal(telegramChannel('https://evil.example/x'), null)
+})
