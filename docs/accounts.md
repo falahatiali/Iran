@@ -114,7 +114,7 @@ For local development, `MAIL_TRANSPORT=console` (the default outside production)
 | --- | --- | --- |
 | Storage contract (both adapters), c0002 upgrade of an old database | `src/server/comments/storage/*.test.ts` | `npm test` |
 | Service, per feature, on sqlite and memory | `src/server/accounts/{registration,recovery,settings,library,social}.test.ts`, `src/server/comments/ownComments.test.ts` (fixtures in `testkit.ts`) | `npm test` |
-| Security: enumeration, CSRF, rate limits and lockout, token expiry and reuse, comment edit/delete authorization | `src/server/accounts/security.test.ts`, `e2e/security.spec.ts` | `npm test`, `npm run test:e2e` |
-| End to end (Playwright, desktop and a Pixel 7 run of the journey): register → verify (mail read from the console transport) → login → forgot/reset → change password → panel → favorites → comment create/edit/delete → profile | `e2e/journey.spec.ts` | `npm run test:e2e` (after `npm run build`) |
+| Security: enumeration, CSRF, rate limits and lockout, token expiry and reuse, comment edit/delete authorization | `src/server/accounts/security.test.ts`, `e2e/security.spec.ts` | `npm test`, `npm run e2e` |
+| End to end (Playwright, Pixel 7 and desktop, the shared `playwright.config.ts` and `e2e/fixtures.ts`; `e2e/accounts.ts` starts one extra server per worker with the console mail transport): register → verify (mail read from the console transport) → login → forgot/reset → change password → panel → favorites → comment create/edit/delete → profile | `e2e/journey.spec.ts` | `npm run e2e` (after `npm run build`) |
 
 There is no PostgreSQL adapter for comments and accounts (the store is SQLite/libSQL), so the API tests run on SQLite and the in-memory adapter.
