@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { closing, deySources, hero, manifesto, nameNote, otherLists, pillars, stats, story, tolls } from '../../data/dey1404'
 import { PageTransition, Reveal } from '../Reveal'
 import { fa, NameWall } from './NameWall'
+import { AnniversaryNote } from './memorial/AnniversaryNote'
+import { SuggestForm } from './memorial/SuggestForm'
 
 const FA = '۰۱۲۳۴۵۶۷۸۹'
 
@@ -164,6 +166,7 @@ export function DeyPage() {
             <div className="text-center">
               <Tulip className="mx-auto h-16 w-11" />
               <h2 id="names-h" className="dey-title mt-4 text-5xl font-black md:text-7xl">جاویدنامان</h2>
+              <AnniversaryNote />
               <p className="read mx-auto mt-6 max-w-3xl text-justify leading-8 text-ivory/70">{nameNote}</p>
               <p className="mt-4 flex flex-wrap justify-center gap-3 text-sm">
                 {otherLists.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noopener" className="rounded-full border border-rose-300/30 px-3 py-1 text-rose-100 hover:bg-rose-400/10">{l.label} ↗</a>)}
@@ -183,6 +186,8 @@ export function DeyPage() {
               <a href="/timeline" className="rounded-full border border-gold/40 px-4 py-2 text-gold hover:bg-gold/10">گاه‌شمار سراسری</a>
             </p>
           </section>
+
+          <SuggestForm page="/event/dey-1404" />
 
           <section aria-labelledby="dey-src-h" className="mt-24">
             <h2 id="dey-src-h" className="text-2xl font-black text-gold-bright">منابع</h2>
