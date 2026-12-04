@@ -12,7 +12,7 @@ export interface ReadingEntry {
   /** the bayt or section the reader was at, e.g. "b-12" */
   anchor?: string
 }
-export interface ReadingState { v: 1; recent: ReadingEntry[]; seen: Record<string, { at: number; pct: number }> }
+export interface ReadingState { v: 1; recent: ReadingEntry[]; seen: Record<string, { at: number; pct: number; title?: string }> }
 export const EMPTY_READING: ReadingState = { v: 1, recent: [], seen: {} }
 
 export interface JourneysState { v: 1; marked: Record<string, string[]> }
@@ -49,7 +49,7 @@ export function readableKind(path: string): string | null {
 export function recordVisit(s: ReadingState, e: ReadingEntry): ReadingState {
   const pct = Math.max(0, Math.min(1, e.pct))
   const old = s.seen[e.path]
-  const seen = { ...s.seen, [e.path]: { at: e.at, pct: Math.max(pct, old?.pct ?? 0) } }
+  const seen = { ...s.seen, [e.path]: { at: e.at, pct: Math.max(pct, old?.pct ?? 0), title: e.title || old?.title } }
   const recent = [{ ...e, pct }, ...s.recent.filter((r) => r.path !== e.path)].slice(0, RECENT_MAX)
   return { v: 1, recent, seen }
 }

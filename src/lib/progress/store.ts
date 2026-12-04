@@ -10,7 +10,7 @@ export interface ProgressStore {
 }
 
 /** Every namespace the site writes. A sync service reads this list to know what to upload. */
-export const PROGRESS_KEYS = ['chistan', 'reading', 'journeys'] as const
+export const PROGRESS_KEYS = ['chistan', 'reading', 'journeys', 'favorites'] as const
 export type ProgressKey = (typeof PROGRESS_KEYS)[number]
 
 const PREFIX = 'iiraan-progress:'
