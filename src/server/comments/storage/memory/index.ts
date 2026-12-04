@@ -106,7 +106,7 @@ export function memoryStorage(): Storage {
     sessions: {
       async create(x) { sessions.set(x.idHash, copy(x)) },
       async findByIdHash(h) { const x = sessions.get(h); return x ? copy(x) : null },
-      async touch(h, lastSeenAt, expiresAt) { const x = sessions.get(h); if (x) Object.assign(x, { lastSeenAt, expiresAt }) },
+      async touch(h, lastSeenAt, expiresAt) { const x = sessions.get(h); if (x) Object.assign(x, { lastSeenAt, expiresAt, persistent: true }) },
       async delete(h) { sessions.delete(h) },
       async deleteForUser(userId) { for (const [h, x] of sessions) if (x.userId === userId) sessions.delete(h) },
       async deleteExpired(now) { for (const [h, x] of sessions) if (x.expiresAt < now) sessions.delete(h) },

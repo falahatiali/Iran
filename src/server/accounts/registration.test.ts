@@ -1,4 +1,4 @@
-/* Sign-up, the verify link, resend, password rules, remember me, usernames. Each case runs once per storage adapter. */
+/* Sign-up, the verify link, resend, password rules, usernames. Each case runs once per storage adapter. */
 import assert from 'node:assert/strict'
 import { test as nodeTest } from 'node:test'
 import { LIMITS } from '../comments/service'
@@ -83,16 +83,6 @@ test('link mails are capped per address; past the cap the answer is the same, an
   const start = t.mailer.sent.length
   for (let i = 0; i < 6; i++) assert.deepEqual(await t.s.resendVerification('p@example.com', t.req), { email: 'p@example.com' })
   assert.equal(t.mailer.sent.length - start, LIMITS.linkMailsPerEmailHour - 1, 'the register mail already used one')
-})
-
-test('remember me off: a short server-side session', async () => {
-  const t = await setup(driver)
-  await registered(t)
-  const r = await t.s.loginPassword('reader@example.com', 'cypress-of-kashmar', t.req, false)
-  assert.equal(r.persistent, false)
-  assert.equal(r.expiresAt - t.now(), LIMITS.shortSessionTtl)
-  t.tick(LIMITS.shortSessionTtl + 1)
-  assert.equal(await t.s.sessionUser(r.token), null)
 })
 })
 

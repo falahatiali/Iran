@@ -24,20 +24,20 @@ export const getPendingStatus = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard((s) => s.pendingStatus(data.requestId)))
 
 export const verifyLoginCode = createServerFn({ method: 'POST' })
-  .validator((d: { email: string; code: string; remember?: boolean }) => obj<{ email: string; code: string; remember?: boolean }>(d))
+  .validator((d: { email: string; code: string }) => obj<{ email: string; code: string }>(d))
   .handler(async ({ data }) => guard(async (s) => {
     checkCsrf()
-    const r = await s.verifyCode(data.email, data.code, facts(), data.remember !== false)
-    setSession(r.token, r.expiresAt, r.persistent)
+    const r = await s.verifyCode(data.email, data.code, facts())
+    setSession(r.token, r.expiresAt)
     return { me: s.toMe(await s.sessionUser(r.token)), isNewUser: r.isNewUser }
   }))
 
 export const loginWithPassword = createServerFn({ method: 'POST' })
-  .validator((d: { email: string; password: string; remember?: boolean }) => obj<{ email: string; password: string; remember?: boolean }>(d))
+  .validator((d: { email: string; password: string }) => obj<{ email: string; password: string }>(d))
   .handler(async ({ data }) => guard(async (s) => {
     checkCsrf()
-    const r = await s.loginPassword(data.email, data.password, facts(), data.remember !== false)
-    setSession(r.token, r.expiresAt, r.persistent)
+    const r = await s.loginPassword(data.email, data.password, facts())
+    setSession(r.token, r.expiresAt)
     return { me: s.toMe(await s.sessionUser(r.token)) }
   }))
 

@@ -120,7 +120,7 @@ export function sqliteStorage(db: Store): Storage {
           [x.idHash, x.userId, x.authMethod, x.createdAt, x.expiresAt, x.lastSeenAt, x.deviceId, x.userAgent, x.ipHash, x.persistent ? 1 : 0])
       },
       async findByIdHash(h) { const r = await db.get<Row>('SELECT * FROM sessions WHERE id_hash = ?', [h]); return r && toSession(r) },
-      async touch(h, lastSeenAt, expiresAt) { await db.run('UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id_hash = ?', [lastSeenAt, expiresAt, h]) },
+      async touch(h, lastSeenAt, expiresAt) { await db.run('UPDATE sessions SET last_seen_at = ?, expires_at = ?, persistent = 1 WHERE id_hash = ?', [lastSeenAt, expiresAt, h]) },
       async delete(h) { await db.run('DELETE FROM sessions WHERE id_hash = ?', [h]) },
       async deleteForUser(userId) { await db.run('DELETE FROM sessions WHERE user_id = ?', [userId]) },
       async deleteExpired(now) { await db.run('DELETE FROM sessions WHERE expires_at < ?', [now]) },

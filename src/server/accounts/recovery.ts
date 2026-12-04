@@ -34,7 +34,7 @@ export function recovery(ctx: AccountContext, links: LinkTokens) {
       await db.sessions.deleteForUser(user.id)
       await rl.clear(`pfail:email:${user.email}`)
       await ctx.notify(user.email, passwordChangedEmail({ siteUrl: config.siteUrl }))
-      return ctx.startSession(user, 'password', req, true)
+      return ctx.startSession(user, 'password', req)
     },
 
   }

@@ -68,7 +68,7 @@ export interface Session {
   deviceId: string | null
   userAgent: string | null
   ipHash: string | null
-  /** false = "remember me" was off: a browser-session cookie and a short server-side lifetime */
+  /** false only for sessions made before sign-in was always "remember me"; the first use upgrades them */
   persistent: boolean
 }
 
@@ -147,6 +147,7 @@ export interface LoginCodeRepository {
 export interface SessionRepository {
   create(session: Session): Promise<void>
   findByIdHash(idHash: string): Promise<Session | null>
+  /** a used session: new last use and expiry; it also becomes a long-lived one */
   touch(idHash: string, lastSeenAt: number, expiresAt: number): Promise<void>
   delete(idHash: string): Promise<void>
   deleteForUser(userId: number): Promise<void>

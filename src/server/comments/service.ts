@@ -35,9 +35,11 @@ export const LIMITS = {
   failsPerIpHour: 40,
   passwordFailsPerEmail15m: 5,
   passwordFailsPerIpHour: 20,
-  sessionTtl: 180 * DAY,
-  /** "remember me" off: the cookie dies with the browser, and the server forgets the session after a day idle */
-  shortSessionTtl: DAY,
+  /** A session never ends by itself while it is used: every use pushes this out again (the cookie too). 400 days is
+   * the most a browser keeps a cookie, so it is also the longest a reader can stay away and still be signed in. */
+  sessionTtl: 400 * DAY,
+  /** how often a used session writes its new expiry (and the browser gets a fresh cookie) */
+  sessionRenewEvery: HOUR,
   verifyTtl: 48 * HOUR,
   resetTtl: 30 * MIN,
   emailChangeTtl: 24 * HOUR,
@@ -65,6 +67,8 @@ export interface RequestFacts { ip: string; userAgent?: string; deviceId?: strin
 export interface SessionUser {
   id: number; email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; blocked: boolean
   authMethod: string; sessionCreatedAt: number; sessionIdHash: string; username: string | null; avatar: string | null
+  /** when this session now expires, and whether it was just extended (the edge then sends the browser a fresh cookie) */
+  sessionExpiresAt: number; sessionRenewed: boolean
 }
 
 
@@ -78,11 +82,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const codeHash = (id: string, email: string, code: string) => hmac(secret, `code:${id}:${email}:${code}`)
   const isAdminEmail = (email: string) => config.adminEmails.has(email)
 
-  /** `persistent` false = "remember me" off: the caller sets a browser-session cookie. */
-  async function startSession(user: User, method: 'code' | 'password' | 'link', req: RequestFacts, persistent = true) {
+  /** Every session is long-lived and sliding; the only ways one ends are signing out, a password reset or change,
+   * revoking it in the panel, deleting the account, or a block. */
+  async function startSession(user: User, method: 'code' | 'password' | 'link', req: RequestFacts) {
     const token = randomToken(32)
     const t = now()
-    const ttl = persistent ? LIMITS.sessionTtl : LIMITS.shortSessionTtl
+    const ttl = LIMITS.sessionTtl
+    const persistent = true
     await db.sessions.create({
       idHash: sha256(token), userId: user.id, authMethod: method, createdAt: t, expiresAt: t + ttl, lastSeenAt: t,
       deviceId: req.deviceId ?? null, userAgent: (req.userAgent ?? '').slice(0, 200) || null, ipHash: ipKey(req.ip), persistent,
@@ -156,7 +162,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     },
 
     /** Step 2: the code. A right code signs the reader up and in at once. */
-    async verifyCode(rawEmail: unknown, rawCode: unknown, req: RequestFacts, remember?: boolean) {
+    async verifyCode(rawEmail: unknown, rawCode: unknown, req: RequestFacts) {
       const email = normalizeEmail(rawEmail)
       if (!email) throw new AppError('invalid_email')
       const code = normalizeCode(rawCode)
@@ -186,11 +192,11 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       if (user.blocked) throw new AppError('blocked')
       // a right code proves the address, also for an account registered but never confirmed
       await db.users.markVerified(user.id, t)
-      const session = await startSession(user, 'code', req, remember !== false)
+      const session = await startSession(user, 'code', req)
       return { ...session, isNewUser: !user.displayName && !user.passwordHash }
     },
 
-    async loginPassword(rawEmail: unknown, password: unknown, req: RequestFacts, remember?: boolean) {
+    async loginPassword(rawEmail: unknown, password: unknown, req: RequestFacts) {
       const email = normalizeEmail(rawEmail)
       if (!email || typeof password !== 'string' || password.length > LIMITS.passwordMax) throw new AppError('invalid_credentials')
       const ip = ipKey(req.ip)
@@ -206,7 +212,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       }
       if (user.blocked) throw new AppError('blocked')
       await rl.clear(`pfail:email:${email}`)
-      return startSession(user, 'password', req, remember !== false)
+      return startSession(user, 'password', req)
     },
 
     async sessionUser(token: string | undefined): Promise<SessionUser | null> {
@@ -216,15 +222,15 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       if (!sess || sess.expiresAt <= t) return null
       const u = await db.users.findById(sess.userId)
       if (!u) return null
-      if (t - sess.lastSeenAt > HOUR) {
-        // Sliding expiry, written at most hourly.
-        await db.sessions.touch(sess.idHash, t, t + (sess.persistent ? LIMITS.sessionTtl : LIMITS.shortSessionTtl))
-      }
+      // Sliding expiry, written at most hourly; an older short ("remember me" off) session becomes a long one here.
+      const renewed = t - sess.lastSeenAt > LIMITS.sessionRenewEvery || !sess.persistent
+      const expiresAt = renewed ? t + LIMITS.sessionTtl : sess.expiresAt
+      if (renewed) await db.sessions.touch(sess.idHash, t, expiresAt)
       const username = u.username ?? (await assignUsername(db.users, u))
       return {
         id: u.id, email: u.email, displayName: u.displayName, hasPassword: !!u.passwordHash,
         isAdmin: isAdminEmail(u.email), blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
-        sessionIdHash: sess.idHash, username, avatar: u.avatar,
+        sessionIdHash: sess.idHash, username, avatar: u.avatar, sessionExpiresAt: expiresAt, sessionRenewed: renewed,
       }
     },
 

@@ -11,7 +11,13 @@ import { randomToken, safeEqual } from './comments/crypto'
 export type Fail = { ok: false; error: string; extra?: Record<string, number | string> }
 
 export const config = readConfig()
-const SESSION = config.production ? '__Host-ih_sid' : 'ih_sid'
+/* The session cookie's name contains "session" on purpose: Cloudflare's cache rule skips any request whose cookie
+ * contains it, so a signed-in reader never gets (or fills the cache with) a page cached for someone else.
+ * `LEGACY_SESSION` is the old name; it is still read, and swapped for the new one on first use. */
+const SESSION = config.production ? '__Host-ih_session' : 'ih_session'
+const LEGACY_SESSION = config.production ? '__Host-ih_sid' : 'ih_sid'
+/** the most a browser keeps a cookie (Chrome's cap); the server's sliding lifetime is the same */
+const COOKIE_MAX_AGE = 400 * 24 * 3600
 const CSRF = 'ih_csrf'
 const DEVICE = config.production ? '__Host-ih_dev' : 'ih_dev'
 
@@ -70,20 +76,31 @@ export function checkCsrf() {
   if (!cookie || !header || !safeEqual(header, cookie)) throw new AppError('csrf')
 }
 
+export const sessionToken = () => getCookie(SESSION) ?? getCookie(LEGACY_SESSION)
+
+/** The signed-in reader, if any. A used session is extended on the server, and the browser gets a fresh long cookie,
+ * so a reader who keeps coming back is never signed out. Also moves an old-named cookie to the new name. */
 export async function current(s: CommentsService) {
-  return s.sessionUser(getCookie(SESSION))
+  const token = sessionToken()
+  const u = await s.sessionUser(token)
+  // Only on a call from our script (a POST to /_serverFn): never put a session cookie on a page's HTML, which an
+  // edge cache could keep and hand to someone else.
+  const fromScript = getRequestHeader('x-tsr-serverfn') === 'true'
+  if (u && token && fromScript && (u.sessionRenewed || !getCookie(SESSION))) setSession(token, u.sessionExpiresAt)
+  return u
 }
 
-/** `persistent` false ("remember me" off): no expiry, so the browser drops the cookie when it closes. */
-export function setSession(token: string, expiresAt: number, persistent = true) {
-  setCookie(SESSION, token, { ...cookieBase, httpOnly: true, ...(persistent ? { expires: new Date(expiresAt) } : {}) })
+/** A long-lived cookie (Max-Age 400 days), HttpOnly, Secure, SameSite=Lax. */
+export function setSession(token: string, expiresAt: number) {
+  const seconds = Math.min(COOKIE_MAX_AGE, Math.max(1, Math.floor((expiresAt - Date.now()) / 1000)))
+  setCookie(SESSION, token, { ...cookieBase, httpOnly: true, maxAge: seconds })
+  if (getCookie(LEGACY_SESSION)) deleteCookie(LEGACY_SESSION, { ...cookieBase, httpOnly: true })
 }
 
 export function clearSession() {
   deleteCookie(SESSION, { ...cookieBase, httpOnly: true })
+  deleteCookie(LEGACY_SESSION, { ...cookieBase, httpOnly: true })
 }
-
-export const sessionToken = () => getCookie(SESSION)
 
 
 export async function guard<T extends object>(fn: (s: CommentsService) => Promise<T>): Promise<({ ok: true } & T) | Fail> {

@@ -16,6 +16,6 @@ export const resetPassword = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => {
     checkCsrf()
     const r = await s.resetPassword(data.token, data.password, facts())
-    setSession(r.token, r.expiresAt, r.persistent)
+    setSession(r.token, r.expiresAt)
     return { me: s.toMe(await s.sessionUser(r.token)) }
   }))

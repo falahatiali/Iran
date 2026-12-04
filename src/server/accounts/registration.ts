@@ -67,7 +67,7 @@ export function registration(ctx: AccountContext, links: LinkTokens) {
       await db.users.markVerified(user.id, t)
       if (!user.passwordHash && p.ph) await db.users.setPasswordHash(user.id, p.ph)
       if (p.name && p.name !== user.displayName) await db.users.updateProfile(user.id, { displayName: p.name })
-      return ctx.startSession({ ...user, emailVerifiedAt: t }, 'link', req, true)
+      return ctx.startSession({ ...user, emailVerifiedAt: t }, 'link', req)
     },
 
     ensureUsername: (u: User) => assignUsername(db.users, u),
