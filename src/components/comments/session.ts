@@ -22,6 +22,10 @@ export function refreshSession(): Promise<void> {
   return inflight
 }
 
+/** for non-React code (the account sync): current state and changes */
+export const sessionState = () => state
+export function subscribeSession(fn: () => void) { subs.add(fn); if (!state.loaded) void refreshSession(); return () => { subs.delete(fn) } }
+
 export function useSession(): State {
   return useSyncExternalStore(
     (f) => { subs.add(f); if (!state.loaded) void refreshSession(); return () => subs.delete(f) },
@@ -44,6 +48,7 @@ export interface Draft { path: string; anchor: string; quote: string | null; blo
 const PENDING = 'ih.auth.pending'
 const DRAFT = 'ih.comments.draft'
 const SIGNAL = 'ih.auth.signal'
+const REGISTERED = 'ih.auth.registered'
 
 function read<T>(k: string): T | null {
   try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null } catch { return null }
@@ -64,6 +69,15 @@ export const pendingAuth = {
     if (p) write('ih.auth.email', { email: p.email })
     emitPending()
   },
+}
+
+/** a registration waiting for its verify link (the email only) */
+export const pendingRegistration = {
+  get(): { email: string; at: number } | null {
+    const p = read<{ email: string; at: number }>(REGISTERED)
+    return p && typeof p.email === 'string' && Date.now() - p.at < 48 * 3600_000 ? p : null
+  },
+  set(p: { email: string; at: number } | null) { write(REGISTERED, p) },
 }
 
 export const drafts = {

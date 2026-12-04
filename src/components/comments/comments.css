@@ -144,3 +144,6 @@
 .ih-c-marker-edge { min-inline-size: 1.6rem; }
 .ih-c-marker-edge-l { border-radius: 0 9999px 9999px 0; border-inline-start-width: 1px; border-left: 0; }
 .ih-c-marker-edge-r { border-radius: 9999px 0 0 9999px; border-right: 0; }
+
+/* accounts: the account bar under a discussion */
+.ih-c-account .ih-c-row { gap: .4rem .8rem; }
