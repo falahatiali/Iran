@@ -4,7 +4,7 @@ import { lineLinkUrl } from '../../lib/lineLink'
 import { faNum, verseShareText } from '../../lib/verseReader'
 import { track } from '../../lib/engagement'
 import { useVerseContext } from './VerseReader'
-import { verseCardBlob } from './verseCard'
+import { shareOrDownload, verseCardBlob } from './verseCard'
 
 type Body = { lines: readonly [string, string]; prose?: never } | { prose: string; lines?: never }
 
@@ -41,17 +41,8 @@ export function Bayt({
   const card = async () => {
     const blob = await verseCardBlob(lines, `${cite}، ${unit} ${faNum(n)}`)
     if (!blob) return
-    const file = new File([blob], `iiraan-${book}-${n}.png`, { type: 'image/png' })
     track('share', { method: 'image_card', content_type: 'bayt', book })
-    if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: `${cite}\n${url}` }); return } catch { /* cancelled: fall through to a download */ }
-    }
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = file.name
-    a.click()
-    window.setTimeout(() => URL.revokeObjectURL(a.href), 4000)
-    flash('card')
+    if (await shareOrDownload(blob, `iiraan-${book}-${n}.png`, `${cite}\n${url}`) === 'downloaded') flash('card')
   }
 
   return (

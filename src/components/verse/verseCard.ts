@@ -53,3 +53,19 @@ export async function verseCardBlob(lines: readonly string[], cite: string): Pro
   g.fillText('iiraan.com', W / 2, H - 130)
   return new Promise((res) => c.toBlob(res, 'image/png'))
 }
+
+/** Hands a card image to the system share sheet when the browser can share files, otherwise downloads it.
+ * Returns 'shared' or 'downloaded' (or 'none' when there was nothing to share). */
+export async function shareOrDownload(blob: Blob | null, fileName: string, text: string): Promise<'shared' | 'downloaded' | 'none'> {
+  if (!blob) return 'none'
+  const file = new File([blob], fileName, { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], text }); return 'shared' } catch { /* cancelled: fall through to a download */ }
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = fileName
+  a.click()
+  window.setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+  return 'downloaded'
+}
