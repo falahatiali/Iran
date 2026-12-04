@@ -316,9 +316,12 @@ function PageDiscussion({ locale, path, roots, replies, inlineCount, orphans, pl
 }) {
   const t = strings(locale)
   const [flash, setFlash] = useState('')
-  const [open, setOpen] = useState(false)
+  // the box is always there at the end of the page; it takes focus only when the reader asks for it
+  const [open, setOpen] = useState(true)
+  const [focus, setFocus] = useState(false)
   const [key, setKey] = useState(0)
-  useEffect(() => { const d = drafts.get(); if (d && d.path === path && !d.anchor && d.resume) setOpen(true) }, [path])
+  const { me, loaded } = useSession()
+  useEffect(() => { setOpen(true); setFocus(false) }, [path])
   return (
     <section id="ih-discussion" className="ih-c-ui ih-c-discussion" aria-labelledby="ih-discussion-h" dir={locale === 'fa' ? 'rtl' : 'ltr'}>
       <div className="ih-c-discussion-inner">
@@ -344,10 +347,13 @@ function PageDiscussion({ locale, path, roots, replies, inlineCount, orphans, pl
         )}
         {flash && <p className="ih-c-ok" role="status">{flash}</p>}
         {open ? (
-          <Composer key={key} locale={locale} path={path} target={{ anchor: '', quote: null, blockText: null, parentId: null }} autoFocus
-            onPosted={(s) => { setFlash(s === 'approved' ? t.postedAdmin : t.posted); setKey((k) => k + 1); onPosted() }} onCancel={() => setOpen(false)} />
+          <div className="ih-c-compose-wrap">
+            {loaded && !me && <p className="ih-c-small ih-c-muted ih-c-signhint">{t.discussionSignedOut} <a className="ih-c-link" href={`/account/login?next=${encodeURIComponent(path + '#ih-discussion')}`}>{t.login}</a></p>}
+            <Composer key={`${path}:${key}`} locale={locale} path={path} target={{ anchor: '', quote: null, blockText: null, parentId: null }} autoFocus={focus}
+              onPosted={(s) => { setFlash(s === 'approved' ? t.postedAdmin : t.posted); setKey((k) => k + 1); onPosted() }} />
+          </div>
         ) : (
-          <button type="button" className="ih-c-btn ih-c-btn-primary ih-c-open" onClick={() => { setOpen(true); setFlash('') }}><BubbleIcon /> {t.addComment}</button>
+          <button type="button" className="ih-c-btn ih-c-btn-primary ih-c-open" onClick={() => { setOpen(true); setFocus(true); setFlash('') }}><BubbleIcon /> {t.addComment}</button>
         )}
         <AccountBar locale={locale} />
       </div>
