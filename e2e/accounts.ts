@@ -12,16 +12,18 @@ import { test as shared, expect } from './fixtures'
 
 export { expect }
 
-interface Site { origin: string; mailLog: string }
+interface Site { origin: string; mailLog: string; dir: string }
 let site: Site | null = null
 const current = (): Site => { if (!site) throw new Error('the accounts server is not running'); return site }
 export const origin = () => current().origin
+/** this worker's server: its throwaway folder (comments.db inside) and the env its process runs with */
+export const siteDir = () => current().dir
 export const adminEmail = 'admin@e2e.test'
 
 async function startSite(index: number): Promise<{ site: Site; child: ChildProcess }> {
   const port = Number(process.env.E2E_ACCOUNTS_PORT ?? 3520) + index
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `iiraan-accounts-e2e-${port}-`))
-  const s: Site = { origin: `http://127.0.0.1:${port}`, mailLog: path.join(dir, 'mail.log') }
+  const s: Site = { origin: `http://127.0.0.1:${port}`, mailLog: path.join(dir, 'mail.log'), dir }
   const log = fs.createWriteStream(s.mailLog, { flags: 'a' })
   const child = spawn(process.execPath, ['.output/server/index.mjs'], {
     env: {
