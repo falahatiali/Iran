@@ -15,6 +15,7 @@ import { linkTokens } from '../accounts/links'
 import { registration } from '../accounts/registration'
 import { recovery } from '../accounts/recovery'
 import { accountSettings } from '../accounts/settings'
+import { ownComments } from './ownComments'
 import { libraryService } from '../accounts/library'
 import { assignUsername } from '../accounts/usernames'
 
@@ -42,6 +43,8 @@ export const LIMITS = {
   registersPerIpHour: 10,
   linkMailsPerEmailHour: 3,
   linkMailsPerIpHour: 12,
+  editsPerUserHour: 30,
+  likesPerUserHour: 300,
   bioMax: 280,
   freshLogin: 15 * MIN,
   commentsPerUser10m: 6,
@@ -299,12 +302,24 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     async listForPage(rawPath: unknown, viewer: SessionUser | null): Promise<PublicComment[]> {
       const path = cleanPath(rawPath)
       if (path === null) throw new AppError('invalid_input')
-      const rows = await db.comments.listVisible(path, viewer?.id ?? null, 2000)
+      const all = await db.comments.listVisible(path, viewer?.id ?? null, 2000)
+      // a removed comment stays only as the head of a thread that still has replies
+      const hasReplies = new Set(all.flatMap((c) => (c.parentId != null && !c.deletedAt ? [c.parentId] : [])))
+      const rows = all.filter((c) => !c.deletedAt || hasReplies.has(c.id))
       const authors = await usersById(rows)
-      return rows.map((c) => ({
-        id: c.id, anchor: c.anchor, quote: c.quote, blockText: c.blockText, parentId: c.parentId, body: c.body, status: c.status,
-        isAdmin: c.isAdmin, authorName: authors.get(c.userId)?.displayName ?? null, createdAt: c.createdAt, mine: viewer?.id === c.userId,
-      }))
+      const ids = rows.map((c) => c.id)
+      const likes = await db.likes.counts(ids)
+      const liked = viewer ? await db.likes.likedBy(viewer.id, ids) : new Set<number>()
+      return rows.map((c) => {
+        const a = authors.get(c.userId)
+        const deleted = !!c.deletedAt
+        return {
+          id: c.id, anchor: c.anchor, quote: deleted ? null : c.quote, blockText: c.blockText, parentId: c.parentId, body: deleted ? '' : c.body, status: c.status,
+          isAdmin: c.isAdmin, authorName: deleted ? null : a?.displayName ?? null, createdAt: c.createdAt, mine: viewer?.id === c.userId,
+          authorUsername: !deleted && a?.profilePublic && a.username ? a.username : null, authorAvatar: avatarFor(a?.avatar, a?.email ?? String(c.userId)),
+          editedAt: c.editedAt, deleted, likes: likes.get(c.id) ?? 0, liked: liked.has(c.id),
+        }
+      })
     },
 
     /* ---------------- moderation ---------------- */
@@ -331,7 +346,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
           id: c.id, path: c.pagePath, anchor: c.anchor, quote: c.quote, blockText: c.blockText,
           parentId: c.parentId, parentBody: c.parentId != null ? parents.get(c.parentId)?.body ?? null : null, body: c.body, status: c.status,
           isAdmin: c.isAdmin, locale: c.locale, createdAt: c.createdAt, moderatedAt: c.moderatedAt,
-          authorEmail: a?.email ?? '', authorName: a?.displayName ?? null, authorBlocked: !!a?.blocked, userId: c.userId,
+          authorEmail: a?.email ?? '', authorName: a?.displayName ?? null, authorBlocked: !!a?.blocked, userId: c.userId, editedAt: c.editedAt,
         }
       })
       return { items, counts: await db.comments.countByStatus(), pages: await db.comments.pages(300) }
@@ -383,6 +398,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const flows = registration(ctx, links)
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
-  return Object.assign(accounts, libraryService(ctx))
+  return Object.assign(accounts, ownComments(ctx), libraryService(ctx))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

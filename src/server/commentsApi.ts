@@ -2,7 +2,7 @@
  * All rules live in ./comments/service.ts. */
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
-import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession } from './http'
+import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession, signedIn, v } from './http'
 import type { AdminComment, Me, PublicComment } from '../lib/commentTypes'
 
 export const getMe = createServerFn({ method: 'GET' }).handler(async () =>
@@ -83,6 +83,27 @@ export const postComment = createServerFn({ method: 'POST' })
     return s.createComment(u, data, facts())
   }))
 
+export const editComment = createServerFn({ method: 'POST' })
+  .validator((d: { id: number; body: string }) => obj<{ id: number; body: string }>(d))
+  .handler(async ({ data }) => guard(async (s) => {
+    checkCsrf()
+    return s.editComment(await current(s), data.id, data.body)
+  }))
+
+export const deleteMyComment = createServerFn({ method: 'POST' })
+  .validator((d: { id: number }) => obj<{ id: number }>(d))
+  .handler(async ({ data }) => guard(async (s) => {
+    checkCsrf()
+    return s.deleteOwnComment(await current(s), data.id)
+  }))
+
+export const likeComment = createServerFn({ method: 'POST' })
+  .validator((d: { id: number }) => obj<{ id: number }>(d))
+  .handler(async ({ data }) => guard(async (s) => {
+    checkCsrf()
+    return s.toggleLike(await current(s), data.id)
+  }))
+
 export const adminListComments = createServerFn({ method: 'GET' })
   .validator((d: { status?: string; path?: string; offset?: number }) => obj<{ status?: string; path?: string; offset?: number }>(d))
   .handler(async ({ data }) => guard(async (s): Promise<{ items: AdminComment[]; counts: Record<'pending' | 'approved' | 'rejected', number>; pages: { path: string; total: number; pending: number }[] }> =>
@@ -109,3 +130,8 @@ export const adminBlockUser = createServerFn({ method: 'POST' })
     await s.setBlocked(await current(s), data.userId, !!data.blocked)
     return {}
   }))
+
+/** the signed-in reader's own comments, for the panel */
+export const getMyComments = createServerFn({ method: 'GET' })
+  .validator(v<{ offset?: number; status?: string }>())
+  .handler(async ({ data }) => guard(async (s) => s.myComments(await signedIn(s), data)))
