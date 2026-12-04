@@ -111,3 +111,34 @@ export function passwordChangedEmail(o: { siteUrl: string }) {
     en: 'Your Iran History password was just changed. If this was not you, reset it now.',
   })
 }
+
+export function emailChangeEmail(o: { siteUrl: string; link: string; ttl: number; newEmail: string }) {
+  return linkEmail(o.siteUrl, {
+    title: 'ایمیل تازه را تأیید کنید',
+    preheader: 'برای تغییر ایمیل حساب، این نشانی را تأیید کنید.',
+    lines: ['خواسته‌اید ایمیل حساب شما در «تاریخ ایران» به این نشانی تغییر کند:', o.newEmail],
+    button: { href: o.link, label: 'تأیید ایمیل تازه' },
+    foot: [`این پیوند تا ${hours(o.ttl)} ساعت معتبر است.`, ignore],
+    en: 'Confirm this address to make it the email of your Iran History account.',
+  })
+}
+
+export function emailChangedNotice(o: { siteUrl: string; newEmail: string }) {
+  return linkEmail(o.siteUrl, {
+    title: 'ایمیل حساب شما عوض شد',
+    preheader: 'ایمیل حساب شما در تاریخ ایران تغییر کرد.',
+    lines: ['ایمیل حساب شما در «تاریخ ایران» به نشانی تازه‌ای تغییر کرد:', o.newEmail],
+    foot: ['اگر شما این کار را نکرده‌اید، به این نامه پاسخ دهید یا با ویراستاران تماس بگیرید.'],
+    en: 'The email of your Iran History account was changed. If this was not you, reply to this message.',
+  })
+}
+
+export function accountDeletedEmail(o: { siteUrl: string }) {
+  return linkEmail(o.siteUrl, {
+    title: 'حساب شما پاک شد',
+    preheader: 'حساب و داده‌های شما در تاریخ ایران پاک شد.',
+    lines: ['حساب شما و همهٔ داده‌هایش (نظرها، پیشرفت خواندن، شخصیت‌های محبوب و دنبال‌شده‌ها) پاک شد.', 'از همراهی‌تان سپاسگزاریم. هر وقت خواستید، دوباره خوش آمدید.'],
+    foot: [],
+    en: 'Your Iran History account and its data were deleted.',
+  })
+}
