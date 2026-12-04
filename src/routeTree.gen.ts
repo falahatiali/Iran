@@ -21,8 +21,10 @@ import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
 import { Route as AccountRegisterRouteImport } from './routes/account/register'
+import { Route as AccountResetRouteImport } from './routes/account/reset'
 import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
@@ -144,6 +146,11 @@ const TimelineRoute = TimelineRouteImport.update({
   path: '/timeline',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountForgotRoute = AccountForgotRouteImport.update({
+  id: '/account/forgot',
+  path: '/account/forgot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountLoginRoute = AccountLoginRouteImport.update({
   id: '/account/login',
   path: '/account/login',
@@ -152,6 +159,11 @@ const AccountLoginRoute = AccountLoginRouteImport.update({
 const AccountRegisterRoute = AccountRegisterRouteImport.update({
   id: '/account/register',
   path: '/account/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountResetRoute = AccountResetRouteImport.update({
+  id: '/account/reset',
+  path: '/account/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountVerifyRoute = AccountVerifyRouteImport.update({
@@ -476,8 +488,10 @@ export interface FileRoutesByFullPath {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
+  '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -552,8 +566,10 @@ export interface FileRoutesByTo {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
+  '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -629,8 +645,10 @@ export interface FileRoutesById {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
+  '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -707,8 +725,10 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/forgot'
     | '/account/login'
     | '/account/register'
+    | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -783,8 +803,10 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/forgot'
     | '/account/login'
     | '/account/register'
+    | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -859,8 +881,10 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/forgot'
     | '/account/login'
     | '/account/register'
+    | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -936,8 +960,10 @@ export interface RootRouteChildren {
   ProvincesRoute: typeof ProvincesRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
+  AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
   AccountRegisterRoute: typeof AccountRegisterRoute
+  AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
@@ -1086,6 +1112,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TimelineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/forgot': {
+      id: '/account/forgot'
+      path: '/account/forgot'
+      fullPath: '/account/forgot'
+      preLoaderRoute: typeof AccountForgotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/login': {
       id: '/account/login'
       path: '/account/login'
@@ -1098,6 +1131,13 @@ declare module '@tanstack/react-router' {
       path: '/account/register'
       fullPath: '/account/register'
       preLoaderRoute: typeof AccountRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/reset': {
+      id: '/account/reset'
+      path: '/account/reset'
+      fullPath: '/account/reset'
+      preLoaderRoute: typeof AccountResetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/verify': {
@@ -1536,8 +1576,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProvincesRoute: ProvincesRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
+  AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
   AccountRegisterRoute: AccountRegisterRoute,
+  AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,

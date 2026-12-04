@@ -1,11 +1,12 @@
 /* One form for every way in, used on /account pages and inline under a comment:
- *  - sign in: email + password (+ remember me);
+ *  - sign in: email + password (+ remember me), with "forgot password" right there;
  *  - register: email + password + name → one verify link → signed in (this tab follows when the link opens elsewhere);
  *  - passwordless: an emailed 6-digit code, kept for readers who never set a password.
  * Pending code and pending registration are persisted, so reloads and trips to the mail app lose nothing. */
 import { useEffect, useId, useRef, useState } from 'react'
 import { getPendingStatus, loginWithPassword, requestLoginCode, verifyLoginCode } from '../../server/commentsApi'
 import { registerAccount, resendVerification } from '../../server/accountsApi'
+import { forgotPassword } from '../../server/passwordApi'
 import type { Me } from '../../lib/commentTypes'
 import { mutate } from './call'
 import { broadcastAuth, pendingAuth, pendingRegistration, setSession, usePendingAuth, useSession, type PendingAuth } from './session'
@@ -13,7 +14,7 @@ import { errorText, num, strings, type Locale } from './strings'
 import { fa as A } from '../account/strings'
 import '../account/account.css'
 
-export type AuthMode = 'login' | 'register' | 'sent' | 'email' | 'code'
+export type AuthMode = 'login' | 'register' | 'sent' | 'forgot' | 'forgotSent' | 'email' | 'code'
 
 /** 0–4, shown as a bar while choosing a password: length first, then variety */
 export function passwordStrength(pw: string): number {
@@ -158,6 +159,15 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
     pendingRegistration.set({ email, at: Date.now() }); setNow(Date.now()); setNote(A.resent)
   }
 
+  async function forgot(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true); setError('')
+    const r = await mutate(forgotPassword, { email, website: honeypot.current?.value ?? '' })
+    setBusy(false)
+    if (!r.ok) { setError(errorText(t, locale, r)); return }
+    setEmail(r.email); go('forgotSent')
+  }
+
   function onCodeInput(v: string) {
     const digits = v.replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0)).replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/\D/g, '').slice(0, 6)
     setCode(digits)
@@ -222,6 +232,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
       <>
         <div className="ih-a-labelrow">
           <label htmlFor={ids.pw} className="ih-c-label">{isNew ? A.password : t.password}</label>
+          {!isNew && <button type="button" className="ih-c-link ih-c-small" onClick={() => go('forgot')}>{A.forgot}</button>}
         </div>
         <div className="ih-a-pw">
           <input id={ids.pw} className="ih-c-input" type={showPw ? 'text' : 'password'} dir="ltr" required minLength={isNew ? 8 : undefined} maxLength={200}
@@ -260,6 +271,27 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
         </div>
         <p className="ih-c-muted ih-c-small">{A.spam}</p>
       </div>
+    )
+  }
+
+  if (mode === 'forgot' || mode === 'forgotSent') {
+    return mode === 'forgotSent' ? (
+      <div className="ih-c-auth" role="status">
+        <div className="ih-a-envelope" aria-hidden="true">✉</div>
+        <h3 className="ih-c-auth-title">{A.sentTitle}</h3>
+        <p className="ih-c-muted">{A.forgotSent(email)}</p>
+        <p className="ih-c-muted ih-c-small">{A.spam}</p>
+        <button type="button" className="ih-c-link" onClick={() => go('login')}>{A.backToLogin}</button>
+      </div>
+    ) : (
+      <form className="ih-c-auth" onSubmit={forgot} aria-describedby={error ? ids.err : undefined}>
+        <h3 className="ih-c-auth-title">{A.forgotTitle}</h3>
+        <p className="ih-c-muted ih-c-small">{A.forgotLede}</p>
+        {emailField}{hp}
+        {errorEl}
+        <button type="submit" className="ih-c-btn ih-c-btn-primary" disabled={busy}>{busy ? t.sending : A.sendLink}</button>
+        <button type="button" className="ih-c-link" onClick={() => go('login')}>{A.backToLogin}</button>
+      </form>
     )
   }
 

@@ -5,7 +5,7 @@ import type { Mailer } from './mailer'
 import { MailUnavailableError } from './mailer'
 import type { CommentsConfig } from './config'
 import { AppError } from './errors'
-import { codeEmail } from './emailTemplate'
+import { codeEmail, passwordChangedEmail } from './emailTemplate'
 import { rateLimiter } from './rateLimit'
 import { hashPassword, hmac, newCode, randomToken, safeEqual, sha256, verifyPassword } from './crypto'
 import { cleanAnchor, cleanLine, cleanPath, cleanText, normalizeCode, normalizeEmail } from './sanitize'
@@ -13,6 +13,7 @@ import type { AdminComment, CommentStatus, Me, PublicComment } from '../../lib/c
 import { avatarFor } from '../../lib/accountTypes'
 import { linkTokens } from '../accounts/links'
 import { registration } from '../accounts/registration'
+import { recovery } from '../accounts/recovery'
 import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
@@ -34,6 +35,7 @@ export const LIMITS = {
   /** "remember me" off: the cookie dies with the browser, and the server forgets the session after a day idle */
   shortSessionTtl: DAY,
   verifyTtl: 48 * HOUR,
+  resetTtl: 30 * MIN,
   emailChangeTtl: 24 * HOUR,
   registersPerIpHour: 10,
   linkMailsPerEmailHour: 3,
@@ -233,6 +235,11 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
           throw new AppError('current_password_required')
       }
       await db.users.setPasswordHash(user.id, await hashPassword(newPassword))
+      if (user.hasPassword) {
+        // a changed password ends every other session, and the owner hears about it
+        await db.sessions.deleteOthers(user.id, user.sessionIdHash)
+        await notify(user.email, passwordChangedEmail({ siteUrl: config.siteUrl }))
+      }
     },
 
     async setDisplayName(user: SessionUser, name: unknown) {
@@ -373,6 +380,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const links = linkTokens(ctx)
   const flows = registration(ctx, links)
   // each feature adds its methods to the one service
-  return Object.assign(service, flows)
+  return Object.assign(service, flows, recovery(ctx, links))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

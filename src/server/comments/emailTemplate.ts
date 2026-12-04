@@ -65,6 +65,7 @@ ${m.foot.map((l) => `<tr><td style="text-align:center;font-size:13px;line-height
 }
 
 const hours = (ms: number) => faDigits(String(Math.round(ms / 3_600_000)))
+const minutes = (ms: number) => faDigits(String(Math.round(ms / 60_000)))
 const ignore = 'اگر شما این درخواست را نداده‌اید، این نامه را نادیده بگیرید؛ هیچ تغییری در حساب شما داده نمی‌شود.'
 
 export function verifyEmail(o: { siteUrl: string; link: string; name: string | null; ttl: number }) {
@@ -78,13 +79,35 @@ export function verifyEmail(o: { siteUrl: string; link: string; name: string | n
   })
 }
 
+export function resetEmail(o: { siteUrl: string; link: string; ttl: number }) {
+  return linkEmail(o.siteUrl, {
+    title: 'بازیابی رمز عبور',
+    preheader: 'پیوند ساختن رمز عبور تازه برای حساب شما.',
+    lines: ['کسی (امیدواریم خودتان) خواسته است رمز عبور حساب شما در «تاریخ ایران» عوض شود.', 'با دکمهٔ زیر رمز تازه‌ای بگذارید.'],
+    button: { href: o.link, label: 'ساختن رمز تازه' },
+    foot: [`این پیوند تا ${minutes(o.ttl)} دقیقه معتبر است و فقط یک بار کار می‌کند.`, ignore],
+    en: 'Use the button to choose a new password for your Iran History account. The link works once.',
+  })
+}
+
 export function alreadyRegisteredEmail(o: { siteUrl: string }) {
   return linkEmail(o.siteUrl, {
     title: 'شما از پیش حساب دارید',
     preheader: 'کسی با ایمیل شما خواست ثبت‌نام کند.',
-    lines: ['کسی با این ایمیل خواست در «تاریخ ایران» ثبت‌نام کند، ولی این ایمیل از پیش حساب دارد.', 'اگر خودتان بودید، با همان رمز وارد شوید.'],
+    lines: ['کسی با این ایمیل خواست در «تاریخ ایران» ثبت‌نام کند، ولی این ایمیل از پیش حساب دارد.', 'اگر خودتان بودید، وارد شوید؛ اگر رمز را به یاد ندارید، از «فراموشی رمز» استفاده کنید.'],
     button: { href: `${o.siteUrl}/account/login`, label: 'ورود به حساب' },
-    foot: ['اگر شما نبودید، کاری لازم نیست؛ حساب شما دست‌نخورده است.'],
-    en: 'Someone tried to register with your email, which already has an account. Sign in instead.',
+    foot: [`فراموشی رمز: ${o.siteUrl}/account/forgot`, 'اگر شما نبودید، کاری لازم نیست؛ حساب شما دست‌نخورده است.'],
+    en: 'Someone tried to register with your email, which already has an account. Sign in, or reset your password.',
+  })
+}
+
+export function passwordChangedEmail(o: { siteUrl: string }) {
+  return linkEmail(o.siteUrl, {
+    title: 'رمز عبور شما عوض شد',
+    preheader: 'رمز عبور حساب شما در تاریخ ایران تغییر کرد.',
+    lines: ['رمز عبور حساب شما در «تاریخ ایران» همین حالا عوض شد و از دستگاه‌های دیگر خارج شدید.'],
+    button: { href: `${o.siteUrl}/account/forgot`, label: 'من نبودم؛ رمز را عوض کن' },
+    foot: ['اگر خودتان این کار را کرده‌اید، کاری لازم نیست.'],
+    en: 'Your Iran History password was just changed. If this was not you, reset it now.',
   })
 }
