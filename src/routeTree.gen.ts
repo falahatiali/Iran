@@ -17,9 +17,11 @@ import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
+import { Route as MeRouteImport } from './routes/me'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
 import { Route as AccountRegisterRouteImport } from './routes/account/register'
@@ -124,6 +126,11 @@ const KingsRoute = KingsRouteImport.update({
   path: '/kings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeRoute = MeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PropertyRoute = PropertyRouteImport.update({
   id: '/property',
   path: '/property',
@@ -137,6 +144,11 @@ const StartRoute = StartRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
+  id: '/account/confirm-email',
+  path: '/account/confirm-email',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountForgotRoute = AccountForgotRouteImport.update({
@@ -472,9 +484,11 @@ export interface FileRoutesByFullPath {
   '/darius': typeof DariusRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/me': typeof MeRoute
   '/property': typeof PropertyRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
@@ -548,9 +562,11 @@ export interface FileRoutesByTo {
   '/darius': typeof DariusRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/me': typeof MeRoute
   '/property': typeof PropertyRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
@@ -625,9 +641,11 @@ export interface FileRoutesById {
   '/darius': typeof DariusRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/me': typeof MeRoute
   '/property': typeof PropertyRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
   '/account/register': typeof AccountRegisterRoute
@@ -703,9 +721,11 @@ export interface FileRouteTypes {
     | '/darius'
     | '/journeys'
     | '/kings'
+    | '/me'
     | '/property'
     | '/start'
     | '/timeline'
+    | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
     | '/account/register'
@@ -779,9 +799,11 @@ export interface FileRouteTypes {
     | '/darius'
     | '/journeys'
     | '/kings'
+    | '/me'
     | '/property'
     | '/start'
     | '/timeline'
+    | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
     | '/account/register'
@@ -855,9 +877,11 @@ export interface FileRouteTypes {
     | '/darius'
     | '/journeys'
     | '/kings'
+    | '/me'
     | '/property'
     | '/start'
     | '/timeline'
+    | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
     | '/account/register'
@@ -932,9 +956,11 @@ export interface RootRouteChildren {
   DariusRoute: typeof DariusRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
+  MeRoute: typeof MeRoute
   PropertyRoute: typeof PropertyRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
+  AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
   AccountRegisterRoute: typeof AccountRegisterRoute
@@ -1058,6 +1084,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/property': {
       id: '/property'
       path: '/property'
@@ -1077,6 +1110,13 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/confirm-email': {
+      id: '/account/confirm-email'
+      path: '/account/confirm-email'
+      fullPath: '/account/confirm-email'
+      preLoaderRoute: typeof AccountConfirmEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/forgot': {
@@ -1532,9 +1572,11 @@ const rootRouteChildren: RootRouteChildren = {
   DariusRoute: DariusRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
+  MeRoute: MeRoute,
   PropertyRoute: PropertyRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
+  AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
   AccountRegisterRoute: AccountRegisterRoute,

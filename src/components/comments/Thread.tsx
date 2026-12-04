@@ -1,11 +1,14 @@
 /* Comment items, threads, the composer, and the account bar — shared by the inline panel and the page discussion. */
 import { useEffect, useId, useRef, useState } from 'react'
-import { logout, postComment, setAccountPassword } from '../../server/commentsApi'
+import { postComment } from '../../server/commentsApi'
 import type { PublicComment } from '../../lib/commentTypes'
 import { mutate } from './call'
 import { AuthForm } from './AuthForm'
-import { broadcastAuth, drafts, setSession, useSession, type Draft } from './session'
+import { drafts, setSession, useSession, type Draft } from './session'
 import { errorText, strings, timeAgo, type Locale } from './strings'
+import { Avatar } from '../account/Avatar'
+import { signOut } from '../account/sync'
+import '../account/account.css'
 
 export interface Target { anchor: string; quote: string | null; blockText: string | null; parentId: number | null }
 
@@ -160,49 +163,22 @@ export function Composer({ locale, path, target, autoFocus, onPosted, onCancel, 
 export function AccountBar({ locale }: { locale: Locale }) {
   const t = strings(locale)
   const { me } = useSession()
-  const [pwOpen, setPwOpen] = useState(false)
-  const [pw, setPw] = useState('')
-  const [cur, setCur] = useState('')
-  const [msg, setMsg] = useState('')
-  const [err, setErr] = useState('')
-  const ids = { pw: useId(), cur: useId() }
   if (!me) return null
-  async function out() {
-    const r = await mutate(logout, undefined as never)
-    if (r.ok) { setSession({ me: null }); broadcastAuth() }
-  }
-  async function savePw(e: React.FormEvent) {
-    e.preventDefault(); setErr(''); setMsg('')
-    const r = await mutate(setAccountPassword, { password: pw, current: cur || undefined })
-    if (!r.ok) { setErr(errorText(t, locale, r)); return }
-    setPw(''); setCur(''); setMsg(t.saved); setSession({ me: { ...me!, hasPassword: true } })
-  }
+  const name = me.displayName || t.reader
   return (
     <div className="ih-c-account">
       <div className="ih-c-row">
-        <span className="ih-c-small ih-c-muted">{t.signedInAs} <bdi dir="ltr">{me.email}</bdi></span>
+        <span className="ih-c-row ih-c-small ih-c-muted">
+          <Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={24} />
+          {t.signedInAs} <bdi dir="ltr">{me.email}</bdi>
+        </span>
         <span className="ih-c-row">
           {me.isAdmin && <a className="ih-c-link ih-c-small" href="/admin/comments">{locale === 'en' ? 'Moderate' : 'مدیریت نظرها'}</a>}
-          <button type="button" className="ih-c-link ih-c-small" onClick={() => setPwOpen((o) => !o)} aria-expanded={pwOpen}>{t.setPassword}</button>
-          <button type="button" className="ih-c-link ih-c-small" onClick={() => void out()}>{t.logout}</button>
+          <a className="ih-c-link ih-c-small" href="/me">{t.myPanel}</a>
+          <a className="ih-c-link ih-c-small" href="/me?tab=settings">{t.accountSettings}</a>
+          <button type="button" className="ih-c-link ih-c-small" onClick={() => void signOut()}>{t.logout}</button>
         </span>
       </div>
-      {pwOpen && (
-        <form className="ih-c-auth ih-c-pwform" onSubmit={savePw}>
-          <h3 className="ih-c-auth-title">{t.setPasswordTitle}</h3>
-          <p className="ih-c-small ih-c-muted">{t.setPasswordHint}</p>
-          <input type="email" autoComplete="username" value={me.email} readOnly hidden />
-          {me.hasPassword && <>
-            <label htmlFor={ids.cur} className="ih-c-label">{t.currentPassword}</label>
-            <input id={ids.cur} className="ih-c-input" type="password" dir="ltr" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} />
-          </>}
-          <label htmlFor={ids.pw} className="ih-c-label">{t.newPassword}</label>
-          <input id={ids.pw} className="ih-c-input" type="password" dir="ltr" autoComplete="new-password" minLength={8} required value={pw} onChange={(e) => setPw(e.target.value)} />
-          {err && <p className="ih-c-error" role="alert">{err}</p>}
-          {msg && <p className="ih-c-ok" role="status">{msg}</p>}
-          <button type="submit" className="ih-c-btn ih-c-btn-primary">{t.save}</button>
-        </form>
-      )}
     </div>
   )
 }

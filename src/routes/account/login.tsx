@@ -15,7 +15,7 @@ function LoginPage() {
   const { next } = Route.useSearch()
   const navigate = useNavigate()
   const { me, loaded } = useSession()
-  useEffect(() => { if (loaded && me) void navigate({ to: next ?? '/', replace: true }) }, [loaded, me, next, navigate])
+  useEffect(() => { if (loaded && me) void navigate({ to: next ?? '/me', replace: true }) }, [loaded, me, next, navigate])
   return (
     <AuthCard title={A.loginTitle} lede={A.loginLede}
       foot={<>{A.noAccount} <Link to="/account/register" search={{ next }} className="ih-c-link">{A.createAccount}</Link></>}>

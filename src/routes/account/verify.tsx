@@ -43,7 +43,7 @@ function VerifyPage() {
           <div className="ih-a-envelope" aria-hidden="true">✓</div>
           <p className="text-lg font-bold">{A.verified}</p>
           {draftPath && <a href={draftPath} className="ih-c-btn ih-c-btn-primary">{A.backToDraft}</a>}
-          <Link to="/" className={draftPath ? 'ih-c-btn' : 'ih-c-btn ih-c-btn-primary'}>{A.home}</Link>
+          <Link to="/me" className={draftPath ? 'ih-c-btn' : 'ih-c-btn ih-c-btn-primary'}>{A.goPanel}</Link>
         </>}
         {state === 'used' && <><p className="ih-c-muted">{A.usedLink}</p><Link to="/account/login" className="ih-c-btn ih-c-btn-primary">{A.login}</Link></>}
         {state === 'bad' && <><p className="ih-c-error">{msg || A.badLink}</p><Link to="/account/register" className="ih-c-btn ih-c-btn-primary">{A.newLink}</Link></>}

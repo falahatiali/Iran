@@ -39,6 +39,9 @@ export function AccountButton() {
             <Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={44} />
             <div className="min-w-0"><p className="font-bold truncate">{name}</p>{me.username && <p className="text-xs text-ivory/60" dir="ltr">@{me.username}</p>}</div>
           </div>
+          <Link role="menuitem" to="/me" className="ih-a-menu-item" onClick={() => setOpen(false)}>پنل من</Link>
+          <Link role="menuitem" to="/me" search={{ tab: 'reading' }} className="ih-a-menu-item" onClick={() => setOpen(false)}>خوانده‌ها</Link>
+          <Link role="menuitem" to="/me" search={{ tab: 'settings' }} className="ih-a-menu-item" onClick={() => setOpen(false)}>تنظیمات</Link>
           {me.isAdmin && <a role="menuitem" href="/admin/comments" className="ih-a-menu-item">مدیریت نظرها</a>}
           <button role="menuitem" type="button" className="ih-a-menu-item ih-a-menu-out" onClick={async () => { setOpen(false); if (await signOut()) void router.navigate({ to: '/' }) }}>خروج</button>
         </div>

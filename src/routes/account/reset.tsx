@@ -36,7 +36,7 @@ function ResetPage() {
       return
     }
     setSession({ me: r.me }); broadcastAuth()
-    void navigate({ to: '/', replace: true })
+    void navigate({ to: '/me', replace: true })
   }
   const score = passwordStrength(pw)
   return (
