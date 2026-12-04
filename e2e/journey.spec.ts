@@ -1,7 +1,7 @@
 /* A reader's whole life with an account, through the real UI on the production build:
  * register → verify by email → sign out → sign in → forgot/reset → change password → panel →
  * favorite a figure → comment, edit, delete → public profile. Runs on desktop and on a phone. */
-import { asNewVisitor, expect, test, dismissConsent, linkFor, loginWithPassword, mailCount, registerAndVerify, signOutViaMenu, unique } from './accounts'
+import { asNewVisitor, expect, test, dismissConsent, openAccountMenu, linkFor, loginWithPassword, mailCount, registerAndVerify, signOutViaMenu, unique } from './accounts'
 
 test.describe.configure({ mode: 'serial' })
 test.beforeEach(async ({ page }) => { await asNewVisitor(page) })
@@ -117,8 +117,8 @@ test('comments: write at the end of a page, edit (marked edited), delete', async
 test('public profile shows the name and favorite figure, never the email', async ({ page }) => {
   await loginWithPassword(page, email, password)
   await expect(page).toHaveURL(/\/me/)
-  await page.locator('header button[aria-haspopup=menu]').click()
-  await page.getByRole('menuitem', { name: 'نمایهٔ عمومی' }).click()
+  await openAccountMenu(page)
+  await page.getByRole('menuitem', { name: 'پروفایل' }).click()
   await expect(page).toHaveURL(/\/u\//)
   await expect(page.locator('h1.ih-p-name')).toHaveText(name)
   await expect(page.locator('.ih-p-chip', { hasText: 'کوروش' })).toBeVisible()

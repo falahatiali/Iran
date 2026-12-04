@@ -109,10 +109,18 @@ export async function registerAndVerify(page: Page, email: string, password: str
   await expect(page.getByText('ایمیل شما تأیید شد. خوش آمدید!')).toBeVisible()
 }
 
+/** the account dropdown's trigger in the header (the guest «ورود / ثبت‌نام» or the reader's name) */
+export const accountTrigger = (page: Page) => page.locator('header [data-testid=account-menu] > button')
+
+export async function openAccountMenu(page: Page) {
+  await accountTrigger(page).click()
+  await expect(page.locator('header [data-testid=account-menu] [role=menu]')).toBeVisible()
+}
+
 export async function signOutViaMenu(page: Page) {
-  await page.locator('header button[aria-haspopup=menu]').click()
+  await openAccountMenu(page)
   await page.getByRole('menuitem', { name: 'خروج' }).click()
-  await expect(page.locator('header').getByRole('link', { name: /ورود/ })).toBeVisible()
+  await expect(accountTrigger(page)).toHaveAccessibleName('ورود یا ثبت‌نام')
 }
 
 export async function loginWithPassword(page: Page, email: string, password: string, remember = true) {
