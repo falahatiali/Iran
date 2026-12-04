@@ -22,10 +22,10 @@ test('the analytics doc lists every event the code sends', async () => {
   const fs = await import('node:fs')
   const path = await import('node:path')
   const doc = fs.readFileSync(path.resolve(import.meta.dirname, '../../docs/analytics.md'), 'utf8')
-  const src = ['src/lib/engagement.ts', 'src/components/library/hafez/GhazalPage.tsx', 'src/components/library/saadi/SectionPage.tsx', 'src/components/ShareLink.tsx', 'src/components/verse/VerseExplanation.tsx', 'src/components/daily/DailySection.tsx', 'src/components/daily/TodayInHistory.tsx', 'src/components/daily/VerseOfDay.tsx']
+  const src = ['src/lib/engagement.ts', 'src/components/library/hafez/GhazalPage.tsx', 'src/components/library/saadi/SectionPage.tsx', 'src/components/ShareLink.tsx', 'src/components/verse/VerseExplanation.tsx', 'src/components/daily/DailySection.tsx', 'src/components/daily/TodayInHistory.tsx', 'src/components/daily/VerseOfDay.tsx', 'src/components/daily/GameTeaser.tsx', 'src/components/chistan/ChistanPage.tsx']
     .map((f) => fs.readFileSync(path.resolve(import.meta.dirname, '../..', f), 'utf8')).join('\n')
-  const names = new Set([...src.matchAll(/(?:track\(|data-track-view="|data-ev="|')((?:meaning|commentary|story|scroll|internal|outbound|copy|share|search|daily)_?[a-z_]*)['"]/g)].map((m) => m[1]))
-  for (const n of ['meaning_open', 'meaning_hide', 'commentary_open', 'story_complete', 'scroll_depth', 'internal_nav', 'outbound_click', 'copy_text', 'share', 'search', 'daily_view', 'daily_click']) {
+  const names = new Set([...src.matchAll(/(?:track\(|data-track-view="|data-ev="|')((?:meaning|commentary|story|scroll|internal|outbound|copy|share|search|daily|game)_?[a-z_]*)['"]/g)].map((m) => m[1]))
+  for (const n of ['meaning_open', 'meaning_hide', 'commentary_open', 'story_complete', 'scroll_depth', 'internal_nav', 'outbound_click', 'copy_text', 'share', 'search', 'daily_view', 'daily_click', 'game_start', 'game_finish']) {
     assert.ok(doc.includes(`\`${n}\``), `docs/analytics.md misses ${n}`)
     assert.ok(names.has(n) || src.includes(`'${n}'`), `code no longer sends ${n}`)
   }

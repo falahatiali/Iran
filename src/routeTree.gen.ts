@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArchivesRouteImport } from './routes/archives'
+import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
 import { Route as KingsRouteImport } from './routes/kings'
@@ -89,6 +90,11 @@ const AboutRoute = AboutRouteImport.update({
 const ArchivesRoute = ArchivesRouteImport.update({
   id: '/archives',
   path: '/archives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChistanRoute = ChistanRouteImport.update({
+  id: '/chistan',
+  path: '/chistan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CylinderRoute = CylinderRouteImport.update({
@@ -419,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/kings': typeof KingsRoute
@@ -487,6 +494,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/kings': typeof KingsRoute
@@ -556,6 +564,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/kings': typeof KingsRoute
@@ -626,6 +635,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archives'
+    | '/chistan'
     | '/cylinder'
     | '/darius'
     | '/kings'
@@ -694,6 +704,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archives'
+    | '/chistan'
     | '/cylinder'
     | '/darius'
     | '/kings'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archives'
+    | '/chistan'
     | '/cylinder'
     | '/darius'
     | '/kings'
@@ -831,6 +843,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ArchivesRoute: typeof ArchivesRoute
+  ChistanRoute: typeof ChistanRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
   KingsRoute: typeof KingsRoute
@@ -917,6 +930,13 @@ declare module '@tanstack/react-router' {
       path: '/archives'
       fullPath: '/archives'
       preLoaderRoute: typeof ArchivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chistan': {
+      id: '/chistan'
+      path: '/chistan'
+      fullPath: '/chistan'
+      preLoaderRoute: typeof ChistanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cylinder': {
@@ -1367,6 +1387,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ArchivesRoute: ArchivesRoute,
+  ChistanRoute: ChistanRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
   KingsRoute: KingsRoute,

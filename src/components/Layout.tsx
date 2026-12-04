@@ -40,7 +40,8 @@ export function Header() {
       ] as const
     : [
         { to: '/', label: 'خانه' },
-        { to: '/library', label: 'ادبیات', special: true, isNew: true },
+        { to: '/library', label: 'ادبیات', special: true },
+        { to: '/chistan', label: 'چیستان', isNew: true },
         { to: '/cylinder', label: 'استوانهٔ کوروش' },
         { to: '/archives', label: 'بایگانی تخت‌جمشید', compact: true },
         { to: '/king/$slug', params: { slug: 'darius-i' }, label: 'داریوش بزرگ', compact: true },

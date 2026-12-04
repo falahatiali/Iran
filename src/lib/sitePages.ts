@@ -97,6 +97,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     en: { path: '/en/about', label: 'About and methodology', sub: 'How this site works' },
     keywords: 'درباره روش‌شناسی about methodology magi magic مالکیت منابع sources',
   },
+  {
+    key: 'chistan', searchable: true,
+    fa: { path: '/chistan', label: 'چیستان تاریخ', sub: 'بازی روزانه: فرمانروای امروز را حدس بزنید' },
+    keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
+  },
 ]
 
 export function sitePage(key: string): SitePage {

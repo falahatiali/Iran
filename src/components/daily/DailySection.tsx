@@ -5,6 +5,7 @@ import { track } from '../../lib/engagement'
 import { TodayInHistory } from './TodayInHistory'
 import { VerseOfDay } from './VerseOfDay'
 import { useTehranDay } from './useTehranDay'
+import { GameTeaser } from './GameTeaser'
 import '../library/naskh.css'
 import './daily.css'
 
@@ -29,7 +30,8 @@ export function DailySection({ children }: { children?: ReactNode }) {
         <h2 id="daily-h" className="mt-2 text-center text-3xl md:text-5xl font-black text-gilded leading-[1.4]">امروز با تاریخ ایران</h2>
       </Reveal>
       {children}
-      <div className="daily-grid mt-8">
+      {day ? <GameTeaser today={day.today} /> : <div className="daily-game is-skel" aria-hidden="true" />}
+      <div className="daily-grid mt-5">
         {day ? <TodayInHistory today={day.today} /> : <article className="daily-card daily-today" aria-busy="true"><ul className="daily-skeleton">{[0, 1, 2].map((i) => <li key={i} />)}</ul></article>}
         <div className="daily-side">
           {day ? <VerseOfDay dayNum={day.dayNum} mode="bayt" /> : <article className="daily-card daily-verse" aria-busy="true" />}

@@ -61,3 +61,16 @@
 .daily-verse .daily-foot { color: #8a6a3a; text-align: center; }
 .daily-verse-skel { display: grid; gap: .8rem; margin: 1.5rem auto 0; width: 80%; }
 .daily-verse-skel span { height: 1.4rem; border-radius: .7rem; background: rgb(138 90 18 / .12); }
+
+/* the daily game's door */
+.daily-game { margin-top: 2rem; display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.4rem; border-radius: 1.75rem; min-height: 6rem; border: 1px solid rgb(46 196 182 / .35); background: linear-gradient(100deg, rgb(46 196 182 / .14), rgb(15 31 75 / .6) 55%, rgb(217 180 90 / .12)); transition: transform .25s, box-shadow .25s; }
+.daily-game:hover { transform: translateY(-2px); box-shadow: 0 20px 50px -25px rgb(46 196 182 / .6); }
+.daily-game.is-skel { opacity: .4; }
+.daily-game-icon { flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 1.1rem; font-size: 2.1rem; font-weight: 900; color: var(--color-night); background: linear-gradient(135deg, var(--color-turquoise-soft), var(--color-turquoise)); transform: rotate(-6deg); }
+.daily-game-body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.daily-game-title { font-size: 1.45rem; font-weight: 900; color: var(--color-ivory); line-height: 1.6; }
+.daily-game-status { font-size: .85rem; color: rgb(246 239 225 / .65); }
+.daily-game-streak { flex: none; text-align: center; font-size: .72rem; color: rgb(246 239 225 / .6); }
+.daily-game-streak b { display: block; font-size: 1.6rem; color: var(--color-gold-bright); line-height: 1.2; }
+.daily-game-cta { flex: none; border-radius: 999px; padding: .6rem 1.1rem; font-weight: 800; font-size: .9rem; color: var(--color-night); background: var(--color-turquoise-soft); }
+@media (max-width: 560px) { .daily-game { flex-wrap: wrap; } .daily-game-cta { width: 100%; text-align: center; } }
