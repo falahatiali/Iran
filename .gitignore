@@ -17,3 +17,7 @@ public/sitemap.xml
 public/sitemap-*.xml
 public/robots.txt
 iiraan.com-audit/
+
+# Playwright
+/test-results/
+/playwright-report/
