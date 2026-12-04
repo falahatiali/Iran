@@ -10,9 +10,9 @@ export const syncReading = createServerFn({ method: 'POST' })
 
 export const clearReading = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => { checkCsrf(); return s.clearReading(await signedIn(s)) }))
 
-export const getSuggestions = createServerFn({ method: 'GET' }).handler(async () => guard(async (s) => s.suggestions(await signedIn(s))))
+export const getSuggestions = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.suggestions(await signedIn(s))))
 
-export const getFavorites = createServerFn({ method: 'GET' }).handler(async () => guard(async (s) => s.favorites(await signedIn(s))))
+export const getFavorites = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.favorites(await signedIn(s))))
 
 export const setFavorite = createServerFn({ method: 'POST' })
   .validator(v<{ slug: string; on: boolean }>())

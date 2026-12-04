@@ -2,7 +2,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { checkCsrf, clearSession, facts, guard, signedIn, v } from './http'
 
-export const getSettings = createServerFn({ method: 'GET' }).handler(async () => guard(async (s) => ({ settings: await s.settings(await signedIn(s)) })))
+export const getSettings = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => ({ settings: await s.settings(await signedIn(s)) })))
 
 export const updateProfile = createServerFn({ method: 'POST' })
   .validator(v<{ displayName?: string; username?: string; bio?: string; avatar?: string; profilePublic?: boolean; showReading?: boolean }>())
@@ -12,7 +12,7 @@ export const requestEmailChange = createServerFn({ method: 'POST' })
   .validator(v<{ email: string; password?: string }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.requestEmailChange(await signedIn(s), data.email, data.password, facts()) }))
 
-export const listSessions = createServerFn({ method: 'GET' }).handler(async () => guard(async (s) => s.listSessions(await signedIn(s))))
+export const listSessions = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.listSessions(await signedIn(s))))
 
 export const revokeSession = createServerFn({ method: 'POST' })
   .validator(v<{ id: string }>())

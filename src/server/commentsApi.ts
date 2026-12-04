@@ -5,7 +5,7 @@ import { AppError } from './comments/errors'
 import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession, signedIn, v } from './http'
 import type { AdminComment, Me, PublicComment } from '../lib/commentTypes'
 
-export const getMe = createServerFn({ method: 'GET' }).handler(async () =>
+export const getMe = createServerFn({ method: 'POST' }).handler(async () =>
   guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean }> => {
     const csrf = ensureCsrf()
     return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled' }
@@ -19,7 +19,7 @@ export const requestLoginCode = createServerFn({ method: 'POST' })
     return s.requestCode(data.email, facts())
   }))
 
-export const getPendingStatus = createServerFn({ method: 'GET' })
+export const getPendingStatus = createServerFn({ method: 'POST' })
   .validator((d: { requestId: string }) => obj<{ requestId: string }>(d))
   .handler(async ({ data }) => guard((s) => s.pendingStatus(data.requestId)))
 
@@ -67,7 +67,7 @@ export const setAccountName = createServerFn({ method: 'POST' })
     return { displayName: await s.setDisplayName(u, data.name) }
   }))
 
-export const listPageComments = createServerFn({ method: 'GET' })
+export const listPageComments = createServerFn({ method: 'POST' })
   .validator((d: { path: string }) => obj<{ path: string }>(d))
   .handler(async ({ data }) => guard(async (s): Promise<{ comments: PublicComment[] }> => ({ comments: await s.listForPage(data.path, await current(s)) })))
 
@@ -104,7 +104,7 @@ export const likeComment = createServerFn({ method: 'POST' })
     return s.toggleLike(await current(s), data.id)
   }))
 
-export const adminListComments = createServerFn({ method: 'GET' })
+export const adminListComments = createServerFn({ method: 'POST' })
   .validator((d: { status?: string; path?: string; offset?: number }) => obj<{ status?: string; path?: string; offset?: number }>(d))
   .handler(async ({ data }) => guard(async (s): Promise<{ items: AdminComment[]; counts: Record<'pending' | 'approved' | 'rejected', number>; pages: { path: string; total: number; pending: number }[] }> =>
     s.adminList(await current(s), data)))
@@ -132,6 +132,6 @@ export const adminBlockUser = createServerFn({ method: 'POST' })
   }))
 
 /** the signed-in reader's own comments, for the panel */
-export const getMyComments = createServerFn({ method: 'GET' })
+export const getMyComments = createServerFn({ method: 'POST' })
   .validator(v<{ offset?: number; status?: string }>())
   .handler(async ({ data }) => guard(async (s) => s.myComments(await signedIn(s), data)))
