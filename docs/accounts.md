@@ -7,7 +7,7 @@ Readers can make an account, keep what they read and the figures they love, mana
 | Path | What it is |
 | --- | --- |
 | `/account/register` | Display name, email, password. One verification link is emailed; the account is active once it is opened. |
-| `/account/login` | Password (with "remember me"), or an emailed 6-digit code (no password needed). |
+| `/account/login` | Password, or an emailed 6-digit code (no password needed). Every sign-in is remembered until the reader signs out. |
 | `/account/forgot`, `/account/reset?token=…` | Reset link, valid 30 minutes, single use. |
 | `/account/verify?token=…` | Opens the account (link valid 48 hours, single use) and signs the reader in. |
 | `/account/confirm-email?token=…` | Confirms a new email address (24 hours). |
@@ -68,12 +68,64 @@ Server side: at most 100 entries per call, 1000 kept per reader; keys must match
 | Pre-registration (squatting) | The password chosen at sign-up is kept only inside the verification token's payload, not on the account. Until the owner opens the link, nobody can sign in with it, and the owner can always take the address by a code or a reset. |
 | Tokens | 32 random bytes, stored only as SHA-256. One live token per purpose, single use (atomic), expiry 48 h / 30 min / 24 h. A token stops working if the account's email changed. |
 | Lockout and rate limits (in the DB) | password: 5 fails per email per 15 min, 20 per IP per hour; codes as before; registrations 10/IP/h; link emails 3/email/h and 12/IP/h; edits 30/h; likes 300/h; follows 200/day. |
-| Sessions | `__Host-ih_sid`, HttpOnly, Secure, SameSite=Lax, only its SHA-256 stored. "Remember me": 180 days sliding; otherwise a browser-session cookie that the server forgets after a day idle. Sessions list with device and last use; revoke one or all others. |
+| Sessions | `__Host-ih_session`, HttpOnly, Secure, SameSite=Lax, Max-Age 400 days, only its SHA-256 stored. Sliding: see "Staying signed in" below. Sessions list with device and last use; revoke one or all others. |
 | Re-authentication | Changing the email needs the current password or a sign-in in the last 15 minutes. Changing the password needs the current one. Deleting the account needs the word «حذف». |
 | After a reset or password change | A reset ends every session, clears the failed-password counter and mails a notice. A password change ends the other sessions and mails a notice. Changing the email notifies the old address. |
 | CSRF | Every mutation checks the double-submit token, Fetch-Metadata and Origin. |
 | Privacy | The email is never shown on a profile. A profile can be private; "show my reading" is a separate switch. Usernames are never derived from the email. Deleting an account removes the reader's data (comments — and the replies under them — reading, favorites, follows, likes, sessions, tokens) by cascade, and mails a confirmation. |
 | Avatars | No uploads: the initial on one of eight palettes. Nothing to sanitize, nothing to host. |
+
+## Staying signed in
+
+A reader who has signed in is **never** signed out by the site, only by their own action:
+
+| What ends a session | Why |
+| --- | --- |
+| The reader signs out («خروج») | their choice; only that session ends |
+| A password **reset** | every session ends (the reset may be a response to a stolen one), and the browser that finished the reset is signed in anew |
+| A password **change** | the *other* sessions end; the one that changed it stays |
+| «خروج از بقیه» / revoking one session in the panel, deleting the account, a moderator blocking the account | explicit actions |
+| 400 days without a single visit | the most a browser keeps a cookie (Chrome's cap) |
+
+Everything else (closing the browser, a deploy, a restart, weeks away, a different Cloudflare edge) keeps the reader signed in:
+
+- **Cookie**: `__Host-ih_session` (`ih_session` in development), `Max-Age=34560000` (400 days), HttpOnly, Secure, SameSite=Lax, Path=/, no Domain (so it is host-only: use the apex `iiraan.com`; `www` redirects to it). There is no «مرا به خاطر بسپار» choice any more: a cookie without an expiry is dropped by the browser when it closes, which signed out anyone who had unticked it.
+- **Server**: `sessions.expires_at` is 400 days after the last use. A used session writes its new expiry at most once an hour and the next answer to our own script (`POST /_serverFn/…`, never page HTML) carries a fresh `Set-Cookie`, so both sides slide together. A session made before this change with "remember me" off is upgraded on its next use.
+- **Old cookie name**: `__Host-ih_sid` is still read once and replaced by `__Host-ih_session`, so nobody is signed out by the rename.
+- **Restarts and deploys**: only the SHA-256 of the session token lives in `comments.db`, on the `/data` volume (`DATABASE_URL=file:/data/iran.db` puts `comments.db` beside it). Nothing about a session depends on the process: the secret that signs codes and IP hashes is `AUTH_SECRET` or, when that is unset, a random one **stored in `comments.db`** (table `app_secrets`), never a per-process random. Sessions do not use it at all.
+
+What Ali must keep true on the server: the `/data` volume (`iran-history-data`) stays mounted and is never recreated, and `COMMENTS_DATABASE_URL`, if set, points inside it. Setting `AUTH_SECRET` (32+ characters) is optional; if it is set it must not change between deploys (changing it only invalidates emailed codes in flight and the IP buckets, not sessions).
+
+## Caching: nothing about a reader may be shared
+
+Cloudflare sits in front of the site. A Cache Rule that **ignores origin `Cache-Control`** and sets its own Edge TTL stores whatever matches it, whatever the headers say. So the app protects itself in three ways, and the rule must be fixed too.
+
+In the app:
+
+1. **A request that depends on the reader is never a GET.** Every server function that reads or sets the session, the CSRF token or the client's identity (`getMe`, `listPageComments`, `getSettings`, `listSessions`, `getProfile`, `getFeed`, `getSuggestions`, `getFavorites`, `getMyComments`, `adminListComments`, …) is a POST, which no shared cache stores. A test (`src/server/cacheSafety.test.ts`) fails the build if a GET server function uses the session. *Before this, `GET /_serverFn/<id>` for `getMe` was a Cloudflare `HIT`: the same `me` and CSRF token for everyone, for the whole Edge TTL.*
+2. **The session cookie's name contains "session"**, so a rule that skips cookies containing `session` (the existing `public-pages` rule) now skips signed-in requests.
+3. **Headers** (`nitro.config.ts`, pinned by `src/server/cacheHeaders.test.ts` and `e2e/sessions.spec.ts`):
+
+| Path | `Cache-Control` |
+| --- | --- |
+| `/assets/**` (hashed) | `public, max-age=31536000, immutable` |
+| `/fonts/**`, `/media/**` | `public, max-age=2592000, stale-while-revalidate=2592000` |
+| `/_serverFn/**`, `/admin/**`, `/account/**`, `/me`, `/u/**` | `private, no-store` |
+| everything else (public HTML) | `public, max-age=0, s-maxage=120, stale-while-revalidate=60` |
+
+Public HTML is the same for everyone: the header's account button is drawn by the browser after `getMe` answers, the HTML holds no name, email or CSRF token, and no HTML response sets a cookie. (`/u/<name>` is rendered on the server with the viewer's own rights, which is why it is private.)
+
+In Cloudflare (Rules → Cache Rules; the dashboard is the only place this can be changed). Recommended rule **public-pages**: *Cache eligibility: eligible* when all of:
+
+- Hostname equals `iiraan.com`, and Method equals `GET`
+- URI Path does **not** start with `/api`, `/admin`, `/account`, `/me`, `/u/`, `/_serverFn`, `/login`
+- Cookie does **not** contain `session`, and does **not** contain `ih_sid` (the old name, for readers who have not come back since the change)
+
+with **Edge TTL: use cache-control header if present, otherwise 4 hours** (never "ignore origin" for HTML: that is what turns a mistake in the app into a leak), Browser TTL: respect origin. And a rule **assets**: path starts with `/assets/`, `/fonts/` or `/media/` → eligible, Edge TTL 1 month, Browser TTL respect origin.
+
+After changing a rule, run Caching → Configuration → *Purge Everything* once.
+
+Exact cookie names: session `__Host-ih_session` (old `__Host-ih_sid`), CSRF `ih_csrf` (not secret; set for anyone), device `__Host-ih_dev`.
 
 ## Data
 
@@ -104,7 +156,7 @@ MAIL_TRANSPORT=resend
 RESEND_API_KEY=…
 ```
 
-Optional: `ADMIN_EMAILS` (moderators), `AUTH_SECRET` (32+ characters; otherwise one is generated and kept in `comments.db`), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
+Optional: `ADMIN_EMAILS` (moderators), `AUTH_SECRET` (32+ characters; optional, otherwise one is generated once and kept in `comments.db` on the volume, not per process), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
 
 For local development, `MAIL_TRANSPORT=console` (the default outside production) prints each email, links included, to the server log.
 
@@ -114,6 +166,8 @@ For local development, `MAIL_TRANSPORT=console` (the default outside production)
 | --- | --- | --- |
 | Storage contract (both adapters), c0002 upgrade of an old database | `src/server/comments/storage/*.test.ts` | `npm test` |
 | Service, per feature, on sqlite and memory | `src/server/accounts/{registration,recovery,settings,library,social}.test.ts`, `src/server/comments/ownComments.test.ts` (fixtures in `testkit.ts`) | `npm test` |
+| Sessions: long and sliding, survives a restart (no `AUTH_SECRET`), logout, reset, change | `src/server/accounts/sessions.test.ts`, `e2e/sessions.spec.ts` | `npm test`, `npm run e2e` |
+| Cache safety: no GET server function uses the session; every cache header | `src/server/cacheSafety.test.ts`, `src/server/cacheHeaders.test.ts`, `e2e/sessions.spec.ts` | `npm test`, `npm run e2e` |
 | Security: enumeration, CSRF, rate limits and lockout, token expiry and reuse, comment edit/delete authorization | `src/server/accounts/security.test.ts`, `e2e/security.spec.ts` | `npm test`, `npm run e2e` |
 | End to end (Playwright, Pixel 7 and desktop, the shared `playwright.config.ts` and `e2e/fixtures.ts`; `e2e/accounts.ts` starts one extra server per worker with the console mail transport): register → verify (mail read from the console transport) → login → forgot/reset → change password → panel → favorites → comment create/edit/delete → profile | `e2e/journey.spec.ts` | `npm run e2e` (after `npm run build`) |
 
