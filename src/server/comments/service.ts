@@ -13,6 +13,7 @@ import type { AdminComment, CommentStatus, Me, PublicComment } from '../../lib/c
 import { avatarFor } from '../../lib/accountTypes'
 import { linkTokens } from '../accounts/links'
 import { registration } from '../accounts/registration'
+import { recovery } from '../accounts/recovery'
 import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
@@ -34,6 +35,7 @@ export const LIMITS = {
   /** "remember me" off: the cookie dies with the browser, and the server forgets the session after a day idle */
   shortSessionTtl: DAY,
   verifyTtl: 48 * HOUR,
+  resetTtl: 30 * MIN,
   emailChangeTtl: 24 * HOUR,
   registersPerIpHour: 10,
   linkMailsPerEmailHour: 3,
@@ -373,6 +375,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const links = linkTokens(ctx)
   const flows = registration(ctx, links)
   // each feature adds its methods to the one service
-  return Object.assign(service, flows)
+  return Object.assign(service, flows, recovery(ctx, links))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>
