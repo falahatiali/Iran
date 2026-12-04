@@ -6,6 +6,7 @@ import { saadiSectionTitle } from '../../../../data/library/seoText'
 import { loadSection } from '../../../../data/library/saadi/load'
 import meta from '../../../../data/library/saadi/text/meta.json'
 import { seo } from '../../../../lib/seo'
+import { ogImage } from '../../../../lib/og/card'
 
 export const Route = createFileRoute('/library/golestan/$chapter/$n')({
   loader: ({ params }) => loadSection('golestan', params.chapter, params.n),
@@ -18,7 +19,7 @@ export const Route = createFileRoute('/library/golestan/$chapter/$n')({
       title,
       description: `${line}… متن کامل با معنی${'p' in first ? ' بند به بند' : ' بیت به بیت'}${m.s.summary ? ' و خلاصه' : ''}.`,
       path: sectionPath('golestan', m.s.chapter, m.s.n),
-      image: '/media/library/og-golestan.jpg',
+      image: ogImage('golestan', `${m.s.chapter}-${m.s.n}`),
     })
     return libraryHead(s, {
       crumbs: [{ name: m.chapterTitle, path: chapterPath('golestan', m.s.chapter) }],

@@ -80,6 +80,7 @@ export function seo({
       { name: 'twitter:description', content: description },
       { property: 'og:image', content: img },
       { property: 'og:image:alt', content: full },
+      ...(src.startsWith('/og/') ? [{ property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:type', content: 'image/jpeg' }] : []),
       { name: 'twitter:image', content: img },
       { name: 'twitter:image:alt', content: full },
       ...(noindex ? [{ name: 'robots', content: 'noindex, follow' }] : []),
