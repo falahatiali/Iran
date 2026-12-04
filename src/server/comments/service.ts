@@ -14,6 +14,7 @@ import { avatarFor } from '../../lib/accountTypes'
 import { linkTokens } from '../accounts/links'
 import { registration } from '../accounts/registration'
 import { recovery } from '../accounts/recovery'
+import { libraryService } from '../accounts/library'
 import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
@@ -379,7 +380,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const ctx = { db, mailer, config, now, rl, ipKey, startSession, notify, sendOrFail, limits: LIMITS }
   const links = linkTokens(ctx)
   const flows = registration(ctx, links)
-  // each feature adds its methods to the one service
-  return Object.assign(service, flows, recovery(ctx, links))
+  // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
+  return Object.assign(service, flows, recovery(ctx, links), libraryService(ctx))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>
