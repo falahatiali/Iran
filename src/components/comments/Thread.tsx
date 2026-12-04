@@ -1,48 +1,125 @@
 /* Comment items, threads, the composer, and the account bar — shared by the inline panel and the page discussion. */
 import { useEffect, useId, useRef, useState } from 'react'
-import { postComment } from '../../server/commentsApi'
+import { deleteMyComment, editComment, likeComment, postComment } from '../../server/commentsApi'
 import type { PublicComment } from '../../lib/commentTypes'
 import { mutate } from './call'
 import { AuthForm } from './AuthForm'
 import { drafts, setSession, useSession, type Draft } from './session'
-import { errorText, strings, timeAgo, type Locale } from './strings'
+import { errorText, num, strings, timeAgo, type Locale } from './strings'
 import { Avatar } from '../account/Avatar'
 import { signOut } from '../account/sync'
 import '../account/account.css'
 
 export interface Target { anchor: string; quote: string | null; blockText: string | null; parentId: number | null }
 
-export function CommentItem({ c, locale, onReply, highlight }: { c: PublicComment; locale: Locale; onReply?: () => void; highlight?: boolean }) {
+export function CommentItem({ c, locale, onReply, highlight, onChanged }: { c: PublicComment; locale: Locale; onReply?: () => void; highlight?: boolean; onChanged?: () => void }) {
   const t = strings(locale)
+  const { me } = useSession()
+  const [editing, setEditing] = useState(false)
+  const [text, setText] = useState(c.body)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [note, setNote] = useState('')
+  const [like, setLike] = useState({ on: c.liked, n: c.likes })
+  useEffect(() => { setLike({ on: c.liked, n: c.likes }) }, [c.liked, c.likes])
+  const ids = { edit: useId() }
   const name = c.isAdmin ? t.siteTeam : c.authorName || t.reader
+  const canLike = c.status === 'approved' && !c.deleted
+  async function saveEdit(e: React.FormEvent) {
+    e.preventDefault()
+    if (text.trim().length < 2) { setErr(t.errors.too_short); return }
+    setBusy(true); setErr('')
+    const r = await mutate(editComment, { id: c.id, body: text })
+    setBusy(false)
+    if (!r.ok) { setErr(errorText(t, locale, r)); return }
+    setEditing(false)
+    if (r.status === 'pending' && c.status === 'approved') setNote(t.editPending)
+    onChanged?.()
+  }
+  async function remove() {
+    if (!window.confirm(t.confirmDelete)) return
+    setBusy(true); setErr('')
+    const r = await mutate(deleteMyComment, { id: c.id })
+    setBusy(false)
+    if (!r.ok) { setErr(errorText(t, locale, r)); return }
+    onChanged?.()
+  }
+  async function toggleLike() {
+    if (!me) { window.location.assign(`/account/login?next=${encodeURIComponent(window.location.pathname + '#comment-' + c.id)}`); return }
+    const prev = like
+    setLike({ on: !prev.on, n: prev.n + (prev.on ? -1 : 1) })
+    const r = await mutate(likeComment, { id: c.id })
+    if (!r.ok) { setLike(prev); setErr(errorText(t, locale, r)); return }
+    setLike({ on: r.liked, n: r.likes })
+  }
+  if (c.deleted) {
+    return (
+      <article id={`comment-${c.id}`} className="ih-c-item ih-c-item-deleted">
+        <p className="ih-c-small ih-c-muted">🗑 {t.deletedComment}</p>
+      </article>
+    )
+  }
+  const who = <bdi>{name}</bdi>
   return (
     <article id={`comment-${c.id}`} className={`ih-c-item ${c.isAdmin ? 'ih-c-item-admin' : ''} ${c.status === 'pending' ? 'ih-c-item-pending' : ''} ${highlight ? 'ih-c-item-hl' : ''}`}>
       <header className="ih-c-item-head">
-        <span className="ih-c-avatar" aria-hidden="true">{c.isAdmin ? '✦' : (c.authorName || t.reader).trim().slice(0, 1)}</span>
-        <span className="ih-c-name"><bdi>{name}</bdi>{c.mine && !c.isAdmin && <span className="ih-c-you"> · {t.you}</span>}</span>
+        {c.isAdmin ? <span className="ih-c-avatar" aria-hidden="true">✦</span> : <Avatar name={name} palette={c.authorAvatar} seed={c.authorUsername ?? name} size={28} />}
+        <span className="ih-c-name">
+          {who}
+          {c.mine && !c.isAdmin && <span className="ih-c-you"> · {t.you}</span>}
+        </span>
         {c.isAdmin && <span className="ih-c-badge ih-c-badge-admin">{locale === 'en' ? 'Editor' : 'پاسخ ویراستار'}</span>}
         {c.status === 'pending' && <span className="ih-c-badge ih-c-badge-pending">{t.pending}</span>}
         <time className="ih-c-time" dateTime={new Date(c.createdAt).toISOString()}>{timeAgo(c.createdAt, locale)}</time>
+        {c.editedAt && <span className="ih-c-edited" title={new Date(c.editedAt).toLocaleString(locale === 'fa' ? 'fa-IR' : 'en-GB')}>· {t.edited}</span>}
       </header>
       {c.quote && !c.parentId && <blockquote className="ih-c-quote ih-c-quote-sm"><bdi>{c.quote}</bdi></blockquote>}
-      <p className="ih-c-body" dir="auto">{c.body}</p>
-      {onReply && c.status === 'approved' && <button type="button" className="ih-c-link ih-c-small" onClick={onReply}>↩ {t.reply}</button>}
+      {editing ? (
+        <form className="ih-c-editform" onSubmit={saveEdit}>
+          <label htmlFor={ids.edit} className="sr-only">{t.edit}</label>
+          <textarea id={ids.edit} className="ih-c-textarea" dir="auto" rows={3} maxLength={4000} value={text} onChange={(e) => setText(e.target.value)} autoFocus
+            onKeyDown={(e) => { if (e.key === 'Escape') { setEditing(false); setText(c.body) } }} />
+          <div className="ih-c-row ih-c-row-end">
+            <button type="button" className="ih-c-btn" onClick={() => { setEditing(false); setText(c.body); setErr('') }}>{t.cancel}</button>
+            <button type="submit" className="ih-c-btn ih-c-btn-primary" disabled={busy}>{t.save}</button>
+          </div>
+        </form>
+      ) : <p className="ih-c-body" dir="auto">{c.body}</p>}
+      {err && <p className="ih-c-error" role="alert">{err}</p>}
+      {note && <p className="ih-c-ok ih-c-small" role="status">{note}</p>}
+      {!editing && (
+        <div className="ih-c-actions">
+          {canLike && (
+            <button type="button" className={`ih-c-like ${like.on ? 'is-on' : ''}`} aria-pressed={like.on} onClick={() => void toggleLike()}
+              aria-label={me ? (like.on ? t.unlike : t.like) : t.likeSignIn} title={me ? undefined : t.likeSignIn}>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill={like.on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
+              {like.n > 0 && <span>{num(like.n, locale)}</span>}
+            </button>
+          )}
+          {onReply && c.status === 'approved' && <button type="button" className="ih-c-link ih-c-small" onClick={onReply}>↩ {t.reply}</button>}
+          {c.mine && <>
+            <button type="button" className="ih-c-link ih-c-small" onClick={() => { setText(c.body); setEditing(true); setNote('') }} disabled={busy}>✎ {t.edit}</button>
+            <button type="button" className="ih-c-link ih-c-small ih-c-link-danger" onClick={() => void remove()} disabled={busy}>{t.del}</button>
+          </>}
+        </div>
+      )}
     </article>
   )
 }
 
-export function ThreadList({ roots, replies, locale, path, highlightId, onPosted }: {
-  roots: PublicComment[]; replies: Map<number, PublicComment[]>; locale: Locale; path: string; highlightId?: number | null; onPosted: () => void
+export function ThreadList({ roots, replies, locale, path, highlightId, onPosted, onChanged }: {
+  roots: PublicComment[]; replies: Map<number, PublicComment[]>; locale: Locale; path: string; highlightId?: number | null; onPosted: () => void; onChanged?: () => void
 }) {
+  const changed = onChanged ?? onPosted
   const [replyTo, setReplyTo] = useState<number | null>(null)
   return (
     <ol className="ih-c-threads">
       {roots.map((c) => (
         <li key={c.id} className="ih-c-thread">
-          <CommentItem c={c} locale={locale} onReply={() => setReplyTo(c.id)} highlight={highlightId === c.id} />
+          <CommentItem c={c} locale={locale} onReply={() => setReplyTo(c.id)} highlight={highlightId === c.id} onChanged={changed} />
           {(replies.get(c.id)?.length ?? 0) > 0 && (
             <ol className="ih-c-replies">
-              {replies.get(c.id)!.map((r) => <li key={r.id}><CommentItem c={r} locale={locale} highlight={highlightId === r.id} /></li>)}
+              {replies.get(c.id)!.map((r) => <li key={r.id}><CommentItem c={r} locale={locale} highlight={highlightId === r.id} onChanged={changed} /></li>)}
             </ol>
           )}
           {replyTo === c.id && (
@@ -174,7 +251,7 @@ export function AccountBar({ locale }: { locale: Locale }) {
         </span>
         <span className="ih-c-row">
           {me.isAdmin && <a className="ih-c-link ih-c-small" href="/admin/comments">{locale === 'en' ? 'Moderate' : 'مدیریت نظرها'}</a>}
-          <a className="ih-c-link ih-c-small" href="/me">{t.myPanel}</a>
+          <a className="ih-c-link ih-c-small" href="/me?tab=comments">{t.myPanel}</a>
           <a className="ih-c-link ih-c-small" href="/me?tab=settings">{t.accountSettings}</a>
           <button type="button" className="ih-c-link ih-c-small" onClick={() => void signOut()}>{t.logout}</button>
         </span>

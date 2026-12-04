@@ -145,5 +145,19 @@
 .ih-c-marker-edge-l { border-radius: 0 9999px 9999px 0; border-inline-start-width: 1px; border-left: 0; }
 .ih-c-marker-edge-r { border-radius: 9999px 0 0 9999px; border-right: 0; }
 
-/* accounts: the account bar under a discussion */
+/* accounts: actions on a comment, likes, edits */
+.ih-c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .9rem; }
+.ih-c-like { display: inline-flex; align-items: center; gap: .3rem; min-block-size: 2.25rem; padding: .2rem .65rem; border-radius: 9999px; border: 1px solid rgb(244 114 182 / .25); color: rgb(251 207 232 / .8); font-size: .8rem; background: transparent; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.ih-c-like:hover { background: rgb(244 114 182 / .1); color: #fbcfe8; }
+.ih-c-like.is-on { color: #f472b6; border-color: rgb(244 114 182 / .55); background: rgb(244 114 182 / .12); }
+.ih-c-like:active { transform: scale(.94); }
+.ih-c-edited { color: rgb(246 239 225 / .5); font-size: .72rem; font-style: italic; }
+.ih-c-link-danger { color: #fda4af; }
+.ih-c-item-deleted { opacity: .75; border-style: dashed; }
+.ih-c-editform { display: flex; flex-direction: column; gap: .5rem; }
+.ih-c-compose-wrap { display: flex; flex-direction: column; gap: .5rem; padding: .9rem; border-radius: 1.1rem; background: rgb(7 13 31 / .45); border: 1px solid rgb(217 180 90 / .18); }
+.ih-c-signhint { line-height: 1.9; }
+.ih-c-discussion-inner { position: relative; overflow: hidden; }
+.ih-c-discussion-inner::before { content: ''; position: absolute; inset: -30% -20% auto auto; inline-size: 22rem; block-size: 22rem; background: radial-gradient(circle, rgb(217 180 90 / .12), transparent 65%); pointer-events: none; }
+.ih-c-discussion-inner > * { position: relative; }
 .ih-c-account .ih-c-row { gap: .4rem .8rem; }

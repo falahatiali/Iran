@@ -161,7 +161,7 @@ export default function CommentsRoot() {
         <Panel
           locale={locale} path={path} panel={panel} onClose={() => setPanel(null)}
           roots={roots.filter((c) => c.anchor === panel.anchor)} replies={replies}
-          onPosted={(status) => { setFlash(status === 'approved' ? t.postedAdmin : t.posted); void load() }} flash={flash}
+          onPosted={(status) => { setFlash(status === 'approved' ? t.postedAdmin : t.posted); void load() }} onChanged={() => void load()} flash={flash}
         />, document.body)}
       <PageDiscussion
         locale={locale} path={path} roots={pageRoots} replies={replies} inlineCount={inlineCount} orphans={placed.orphans}
@@ -271,9 +271,9 @@ function Marker({ el, count, pending, onClick, locale, tick }: { el: HTMLElement
 
 /* ---------------- the thread panel ---------------- */
 
-function Panel({ locale, path, panel, roots, replies, onClose, onPosted, flash }: {
+function Panel({ locale, path, panel, roots, replies, onClose, onPosted, onChanged, flash }: {
   locale: Locale; path: string; panel: PanelState; roots: PublicComment[]; replies: Map<number, PublicComment[]>
-  onClose: () => void; onPosted: (status: string) => void; flash: string
+  onClose: () => void; onPosted: (status: string) => void; onChanged: () => void; flash: string
 }) {
   const t = strings(locale)
   const ref = useRef<HTMLDivElement>(null)
@@ -299,7 +299,7 @@ function Panel({ locale, path, panel, roots, replies, onClose, onPosted, flash }
       </div>
       <div className="ih-c-panel-body">
         {shown && <blockquote className="ih-c-quote"><span className="ih-c-quote-label">{panel.quote ? t.quoted : ''}</span><bdi>{shown.length > 280 ? `${shown.slice(0, 280)}…` : shown}</bdi></blockquote>}
-        {roots.length > 0 && <ThreadList roots={roots} replies={replies} locale={locale} path={path} highlightId={panel.highlightId} onPosted={() => onPosted('pending')} />}
+        {roots.length > 0 && <ThreadList roots={roots} replies={replies} locale={locale} path={path} highlightId={panel.highlightId} onPosted={() => onPosted('pending')} onChanged={onChanged} />}
         {flash && <p className="ih-c-ok" role="status">{flash}</p>}
         <Composer key={panel.anchor} locale={locale} path={path} target={target} autoFocus={!roots.length} autopost={panel.autopost} onPosted={onPosted} />
         <AccountBar locale={locale} />
@@ -316,9 +316,12 @@ function PageDiscussion({ locale, path, roots, replies, inlineCount, orphans, pl
 }) {
   const t = strings(locale)
   const [flash, setFlash] = useState('')
-  const [open, setOpen] = useState(false)
+  // the box is always there at the end of the page; it takes focus only when the reader asks for it
+  const [open, setOpen] = useState(true)
+  const [focus, setFocus] = useState(false)
   const [key, setKey] = useState(0)
-  useEffect(() => { const d = drafts.get(); if (d && d.path === path && !d.anchor && d.resume) setOpen(true) }, [path])
+  const { me, loaded } = useSession()
+  useEffect(() => { setOpen(true); setFocus(false) }, [path])
   return (
     <section id="ih-discussion" className="ih-c-ui ih-c-discussion" aria-labelledby="ih-discussion-h" dir={locale === 'fa' ? 'rtl' : 'ltr'}>
       <div className="ih-c-discussion-inner">
@@ -344,10 +347,13 @@ function PageDiscussion({ locale, path, roots, replies, inlineCount, orphans, pl
         )}
         {flash && <p className="ih-c-ok" role="status">{flash}</p>}
         {open ? (
-          <Composer key={key} locale={locale} path={path} target={{ anchor: '', quote: null, blockText: null, parentId: null }} autoFocus
-            onPosted={(s) => { setFlash(s === 'approved' ? t.postedAdmin : t.posted); setKey((k) => k + 1); onPosted() }} onCancel={() => setOpen(false)} />
+          <div className="ih-c-compose-wrap">
+            {loaded && !me && <p className="ih-c-small ih-c-muted ih-c-signhint">{t.discussionSignedOut} <a className="ih-c-link" href={`/account/login?next=${encodeURIComponent(path + '#ih-discussion')}`}>{t.login}</a></p>}
+            <Composer key={`${path}:${key}`} locale={locale} path={path} target={{ anchor: '', quote: null, blockText: null, parentId: null }} autoFocus={focus}
+              onPosted={(s) => { setFlash(s === 'approved' ? t.postedAdmin : t.posted); setKey((k) => k + 1); onPosted() }} />
+          </div>
         ) : (
-          <button type="button" className="ih-c-btn ih-c-btn-primary ih-c-open" onClick={() => { setOpen(true); setFlash('') }}><BubbleIcon /> {t.addComment}</button>
+          <button type="button" className="ih-c-btn ih-c-btn-primary ih-c-open" onClick={() => { setOpen(true); setFocus(true); setFlash('') }}><BubbleIcon /> {t.addComment}</button>
         )}
         <AccountBar locale={locale} />
       </div>
