@@ -65,7 +65,7 @@ export function CommentItem({ c, locale, onReply, highlight, onChanged }: { c: P
       <header className="ih-c-item-head">
         {c.isAdmin ? <span className="ih-c-avatar" aria-hidden="true">✦</span> : <Avatar name={name} palette={c.authorAvatar} seed={c.authorUsername ?? name} size={28} />}
         <span className="ih-c-name">
-          {who}
+          {c.authorUsername && !c.isAdmin ? <a href={`/u/${c.authorUsername}`} className="ih-c-name-link" title={t.profileOf(name)}>{who}</a> : who}
           {c.mine && !c.isAdmin && <span className="ih-c-you"> · {t.you}</span>}
         </span>
         {c.isAdmin && <span className="ih-c-badge ih-c-badge-admin">{locale === 'en' ? 'Editor' : 'پاسخ ویراستار'}</span>}
