@@ -2,7 +2,7 @@
  * Keep the top level short; a new page goes into a group, not next to «خانه». */
 import type { Locale } from '../../lib/i18n'
 
-export interface NavLinkItem { href: string; label: string; isNew?: boolean; hint?: string; /** sub-pages that live under another path */ also?: string }
+export interface NavLinkItem { href: string; label: string; isNew?: boolean; hint?: string; /** sub-pages that live under another path, as path segments, e.g. ['province'] for /province/… */ under?: string[] }
 export type NavEntry =
   | ({ kind: 'link'; special?: boolean } & NavLinkItem)
   | { kind: 'group'; id: string; label: string; special?: boolean; items: NavLinkItem[] }
@@ -16,7 +16,7 @@ const FA: NavEntry[] = [
     { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
     { href: '/chistan', label: 'چیستان تاریخ', isNew: true, hint: 'هر روز یک معما' },
     { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
-    { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', also: '/province' },
+    { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
   ] },
   { kind: 'group', id: 'library', label: 'ادبیات و اسناد', special: true, items: [
     { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، مولوی…' },
@@ -26,7 +26,7 @@ const FA: NavEntry[] = [
   ] },
   { kind: 'group', id: 'history', label: 'تاریخ', items: [
     { href: '/timeline', label: 'گاه‌شمار سراسری' },
-    { href: '/kings', label: 'فرمانروایان', also: '/king' },
+    { href: '/kings', label: 'فرمانروایان', under: ['king'] },
     { href: '/king/darius-i', label: 'داریوش بزرگ' },
     { href: '/civilizations', label: 'تمدن‌های کهن' },
     { href: '/property', label: 'حقوق مالکیت' },
@@ -50,7 +50,7 @@ const EN: NavEntry[] = [
   ] },
   { kind: 'group', id: 'history', label: 'History', items: [
     { href: '/timeline', label: 'Timeline' },
-    { href: '/en/kings', label: 'Rulers', also: '/en/king' },
+    { href: '/en/kings', label: 'Rulers', under: ['en', 'king'] },
     { href: '/en/king/darius-i', label: 'Darius the Great' },
     { href: '/en/property', label: 'Property rights' },
   ] },
@@ -79,6 +79,6 @@ export function isActive(href: string, pathname: string): boolean {
 
 /** A group is active when one of its links is. */
 export function activeGroup(entries: NavEntry[], pathname: string): string | null {
-  for (const e of entries) if (e.kind === 'group' && e.items.some((i) => isActive(i.href, pathname) || (!!i.also && isActive(i.also, pathname)))) return e.id
+  for (const e of entries) if (e.kind === 'group' && e.items.some((i) => isActive(i.href, pathname) || (!!i.under && isActive(`/${i.under.join('/')}`, pathname)))) return e.id
   return null
 }

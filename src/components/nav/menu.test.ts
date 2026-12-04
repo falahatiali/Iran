@@ -27,6 +27,8 @@ test('active links: home only on itself, sections also on their sub-pages', () =
   assert.equal(activeGroup(navFor('fa'), '/province/fars'), 'explore')
   assert.equal(activeGroup(navFor('fa'), '/king/cyrus-ii'), 'history')
   assert.equal(activeGroup(navFor('fa'), '/'), null)
+  assert.equal(activeGroup(navFor('en'), '/en/king/darius-i'), 'history')
+  assert.equal(activeGroup(navFor('en'), '/en/kingdom'), null)
   assert.equal(activeGroup(navFor('fa'), '/provinces'), 'explore')
   assert.equal(activeGroup(navFor('fa'), '/event/dey-1404'), 'events')
   assert.equal(activeGroup(navFor('fa'), '/shahnameh/sohrab'), 'library')
