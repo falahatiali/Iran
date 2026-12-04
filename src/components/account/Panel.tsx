@@ -1,11 +1,11 @@
 /* «پنل من» — the reader's own room: what they read and can read next, their favorite figures,
- * and every setting of the account. */
+ * their comments (edit, delete), and every setting of the account. */
 import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { deleteAccount, getSettings, listSessions, requestEmailChange, revokeSession, updateProfile } from '../../server/settingsApi'
 import { clearReading, getFavorites, getSuggestions } from '../../server/libraryApi'
-import { setAccountPassword } from '../../server/commentsApi'
-import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
+import { deleteMyComment, editComment, getMyComments, setAccountPassword } from '../../server/commentsApi'
+import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
 import { DONE_AT, readingShelf as readingStore, type ProgressEntry } from '../../lib/progress/shelf'
 import { mutate } from '../comments/call'
 import { setSession, useSession } from '../comments/session'
@@ -59,6 +59,7 @@ export function Panel({ tab }: { tab: PanelTab }) {
         {tab === 'overview' && <Overview go={go} />}
         {tab === 'reading' && <ReadingTab />}
         {tab === 'favorites' && <FavoritesTab />}
+        {tab === 'comments' && <CommentsTab />}
         {tab === 'settings' && <SettingsTab settings={settings} onSaved={setSettings} />}
       </div>
     </div>
@@ -135,11 +136,15 @@ function Overview({ go }: { go: (t: PanelTab) => void }) {
         <div className="ih-p-card-head"><h2>چه بخوانم؟</h2></div>
         <Suggestions items={suggestions?.slice(0, 6) ?? null} />
       </section>
-      <section className="ih-p-card ih-p-span">
+      <section className="ih-p-card">
         <div className="ih-p-card-head"><h2>شخصیت‌های محبوب</h2><button type="button" className="ih-c-link" onClick={() => go('favorites')}>همه ←</button></div>
         {favs === null ? <div className="ih-p-skeleton" /> : favs.length ? (
           <ul className="ih-p-chips">{favs.slice(0, 8).map((f) => <li key={f.slug}><Link to="/king/$slug" params={{ slug: f.slug }} className="ih-p-chip">❤ {f.name}</Link></li>)}</ul>
         ) : <Empty icon="❤" text="روی صفحهٔ هر فرمانروا، دکمهٔ «افزودن به محبوب‌ها» را بزنید." />}
+      </section>
+      <section className="ih-p-card">
+        <div className="ih-p-card-head"><h2>نظرهای من</h2><button type="button" className="ih-c-link" onClick={() => go('comments')}>همه ←</button></div>
+        <MiniComments />
       </section>
     </div>
   )
@@ -221,6 +226,91 @@ function FavoritesTab() {
         </ul>
       ) : <Empty icon="❤" text="هنوز شخصیت محبوبی ندارید."><Link to="/kings" className="ih-c-btn ih-c-btn-primary">دیدن فرمانروایان</Link></Empty>}
     </section>
+  )
+}
+
+const STATUS: Record<MyComment['status'], string> = { pending: 'در انتظار تأیید', approved: 'منتشر شده', rejected: 'رد شده' }
+
+function MiniComments() {
+  const [items, setItems] = useState<MyComment[] | null>(null)
+  useEffect(() => { void getMyComments({ data: {} }).then((r) => setItems(r.ok ? r.items.slice(0, 3) : [])) }, [])
+  if (items === null) return <div className="ih-p-skeleton" />
+  if (!items.length) return <Empty icon="💬" text="هنوز نظری ننوشته‌اید. پایین هر صفحه جای گفت‌وگوست." />
+  return <ul className="ih-p-minis">{items.map((c) => <li key={c.id}><a href={`${c.path}#comment-${c.id}`}><span className={`ih-p-status ih-p-status-${c.status}`}>{STATUS[c.status]}</span> <bdi>{c.body.slice(0, 90)}</bdi></a></li>)}</ul>
+}
+
+function CommentsTab() {
+  const [items, setItems] = useState<MyComment[] | null>(null)
+  const [total, setTotal] = useState(0)
+  const [status, setStatus] = useState<'' | MyComment['status']>('')
+  const load = useCallback((offset = 0) => {
+    void getMyComments({ data: { offset, status: status || undefined } }).then((r) => {
+      if (!r.ok) return
+      setTotal(r.total)
+      setItems((cur) => (offset ? [...(cur ?? []), ...r.items] : r.items))
+    })
+  }, [status])
+  useEffect(() => { setItems(null); load(0) }, [load])
+  return (
+    <section className="ih-p-card">
+      <div className="ih-p-card-head">
+        <h2>نظرهای من {total > 0 && <span className="ih-c-count">{num(total, 'fa')}</span>}</h2>
+        <div className="ih-p-seg" role="group" aria-label="وضعیت">
+          {([['', 'همه'], ['approved', 'منتشر شده'], ['pending', 'در انتظار'], ['rejected', 'رد شده']] as const).map(([k, l]) => (
+            <button key={k} type="button" aria-pressed={status === k} onClick={() => setStatus(k)}>{l}</button>
+          ))}
+        </div>
+      </div>
+      {items === null ? <div className="ih-p-skeleton" /> : items.length ? (
+        <ul className="ih-p-comments">{items.map((c) => <MyCommentItem key={c.id} c={c} onChange={() => load(0)} />)}</ul>
+      ) : <Empty icon="💬" text="نظری در این دسته نیست." />}
+      {items && items.length < total && <button type="button" className="ih-c-btn" onClick={() => load(items.length)}>بیشتر</button>}
+    </section>
+  )
+}
+
+function MyCommentItem({ c, onChange }: { c: MyComment; onChange: () => void }) {
+  const [editing, setEditing] = useState(false)
+  const [body, setBody] = useState(c.body)
+  const [confirm, setConfirm] = useState(false)
+  const [err, setErr] = useState('')
+  const id = useId()
+  async function save() {
+    const r = await mutate(editComment, { id: c.id, body })
+    if (!r.ok) { setErr(errorText(t, 'fa', r)); return }
+    setEditing(false); onChange()
+  }
+  async function remove() {
+    const r = await mutate(deleteMyComment, { id: c.id })
+    if (!r.ok) { setErr(errorText(t, 'fa', r)); return }
+    onChange()
+  }
+  return (
+    <li className="ih-p-comment">
+      <div className="ih-p-comment-head">
+        <span className={`ih-p-status ih-p-status-${c.status}`}>{STATUS[c.status]}</span>
+        <a className="ih-c-link ih-c-small" href={`${c.path}#comment-${c.id}`} dir="ltr">{c.path}</a>
+        <span className="ih-c-small ih-c-muted">{timeAgo(c.createdAt, 'fa')}{c.editedAt ? ' · ویرایش‌شده' : ''}</span>
+        {c.likes > 0 && <span className="ih-c-small ih-c-muted">♥ {num(c.likes, 'fa')}</span>}
+      </div>
+      {c.quote && <blockquote className="ih-c-quote ih-c-quote-sm"><bdi>{c.quote}</bdi></blockquote>}
+      {editing ? (
+        <div className="ih-p-edit">
+          <label htmlFor={id} className="sr-only">ویرایش نظر</label>
+          <textarea id={id} className="ih-c-textarea" dir="auto" rows={4} maxLength={4000} value={body} onChange={(e) => setBody(e.target.value)} />
+          <p className="ih-c-small ih-c-muted">نظر ویرایش‌شده دوباره بررسی و سپس منتشر می‌شود.</p>
+          <div className="ih-c-row ih-c-row-end"><button type="button" className="ih-c-btn" onClick={() => { setEditing(false); setBody(c.body) }}>انصراف</button><button type="button" className="ih-c-btn ih-c-btn-primary" onClick={() => void save()}>ذخیره</button></div>
+        </div>
+      ) : <p className="ih-c-body" dir="auto">{c.body}</p>}
+      {err && <p className="ih-c-error" role="alert">{err}</p>}
+      {!editing && (
+        <div className="ih-c-row">
+          <button type="button" className="ih-c-link ih-c-small" onClick={() => setEditing(true)}>✎ ویرایش</button>
+          {confirm ? <span className="ih-c-row"><span className="ih-c-small">پاک شود؟</span><button type="button" className="ih-c-link ih-c-small ih-p-danger" onClick={() => void remove()}>بله</button><button type="button" className="ih-c-link ih-c-small" onClick={() => setConfirm(false)}>نه</button></span>
+            : <button type="button" className="ih-c-link ih-c-small" onClick={() => setConfirm(true)}>🗑 حذف</button>}
+        </div>
+      )}
+    </li>
   )
 }
 
