@@ -60,3 +60,5 @@
 @keyframes ih-a-pop { 30% { transform: scale(1.35); } 60% { transform: scale(.9); } }
 .ih-a-fav-hint { font-size: .8rem; color: rgb(246 239 225 / .7); max-inline-size: 22rem; line-height: 1.8; }
 @media (prefers-reduced-motion: reduce) { .ih-a-fav-pop, .ih-a-envelope, .ih-a-menu { animation: none; } }
+.ih-acct-name { max-inline-size: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ih-acct-trigger { color: rgb(246 239 225 / .9); }

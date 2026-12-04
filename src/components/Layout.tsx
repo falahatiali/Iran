@@ -7,7 +7,7 @@ import { openConsent } from './ConsentBanner'
 import { gaEnabled } from '../lib/analytics'
 import { clarityEnabled } from '../lib/clarity'
 import { Shamseh } from './Ornament'
-import { AccountButton } from './account/AccountButton'
+import { AccountButton, AccountDrawer } from './account/AccountButton'
 import { Dropdown } from './nav/Dropdown'
 import { NavLink } from './nav/NavLink'
 import { activeGroup, isActive, navFor } from './nav/menu'
@@ -79,12 +79,13 @@ export function Header() {
             <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className="glass rounded-full px-5 py-2.5 text-sm flex items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11" aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
               <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>
-            {locale === 'fa' && <AccountButton />}
+            {locale === 'fa' && <AccountButton open={dd === 'account'} onOpenChange={(o) => setDd(o ? 'account' : null)} />}
             <button id="mobile-nav-toggle" type="button" className="lg:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>
           </div>
         </div>
         {menu && (
           <nav id="mobile-nav" aria-label={locale === 'en' ? 'Mobile navigation' : 'ناوبری موبایل'} className="ih-drawer lg:hidden">
+            {locale === 'fa' && <AccountDrawer onNavigate={() => setMenu(false)} />}
             {nav.map((e) => e.kind === 'link' ? (
               <div key={e.href} className="ih-acc-section"><NavLink href={e.href} aria-current={here(e.href)} className="ih-acc-link" onClick={() => setMenu(false)}>{e.label}</NavLink></div>
             ) : (
