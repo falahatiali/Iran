@@ -7,6 +7,7 @@ import { openConsent } from './ConsentBanner'
 import { gaEnabled } from '../lib/analytics'
 import { clarityEnabled } from '../lib/clarity'
 import { Shamseh } from './Ornament'
+import { AccountButton } from './account/AccountButton'
 
 // The search dialog and its index (all dynasties, rulers, events and places) load on first use, not with every page.
 const loadSearch = () => import('./Search')
@@ -88,6 +89,7 @@ export function Header() {
             <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className="glass rounded-full px-5 py-2.5 text-sm flex items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11" aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
               <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>
+            {locale === 'fa' && <AccountButton />}
             <button className="md:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>
           </div>
         </div>

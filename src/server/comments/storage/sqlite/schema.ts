@@ -67,4 +67,66 @@ CREATE TABLE app_secrets (
   value TEXT NOT NULL
 )`,
   },
+  {
+    // Accounts: register + verify link, reset links, profiles, reading progress, favorites, follows, likes, edits.
+    // Additive only, so the old container of a blue/green switch keeps working against the new file.
+    version: 'c0002_accounts',
+    up: `
+ALTER TABLE users ADD COLUMN username TEXT;
+ALTER TABLE users ADD COLUMN email_verified_at INTEGER;
+ALTER TABLE users ADD COLUMN bio TEXT;
+ALTER TABLE users ADD COLUMN avatar TEXT;
+ALTER TABLE users ADD COLUMN profile_public INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE users ADD COLUMN show_reading INTEGER NOT NULL DEFAULT 1;
+UPDATE users SET email_verified_at = COALESCE(last_login_at, created_at);
+CREATE UNIQUE INDEX users_username ON users (username);
+ALTER TABLE sessions ADD COLUMN persistent INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE comments ADD COLUMN edited_at INTEGER;
+ALTER TABLE comments ADD COLUMN deleted_at INTEGER;
+CREATE INDEX comments_user ON comments (user_id, created_at);
+CREATE TABLE email_tokens (
+  id_hash TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK (kind IN ('verify', 'reset', 'email_change')),
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  payload TEXT,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  consumed_at INTEGER
+);
+CREATE INDEX email_tokens_user ON email_tokens (user_id, kind, created_at);
+CREATE TABLE comment_likes (
+  comment_id INTEGER NOT NULL REFERENCES comments (id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, user_id)
+);
+CREATE TABLE reading_progress (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  item_key TEXT NOT NULL,
+  path TEXT NOT NULL,
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  percent INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  completed_at INTEGER,
+  PRIMARY KEY (user_id, item_key)
+);
+CREATE INDEX reading_progress_recent ON reading_progress (user_id, updated_at);
+CREATE TABLE favorites (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  slug TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, kind, slug)
+);
+CREATE TABLE follows (
+  follower_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  followee_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (follower_id, followee_id),
+  CHECK (follower_id <> followee_id)
+);
+CREATE INDEX follows_followee ON follows (followee_id)`,
+  },
 ]

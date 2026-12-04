@@ -33,3 +33,58 @@ export function codeEmail(opts: { code: string; minutes: number; siteUrl: string
 </table></td></tr></table></body></html>`
   return { subject, text, html }
 }
+
+/* ---------------- account mail: one layout, one call-to-action each ---------------- */
+
+interface LinkMail { title: string; preheader: string; lines: string[]; button?: { href: string; label: string }; foot: string[]; en: string }
+
+function linkEmail(siteUrl: string, m: LinkMail) {
+  const host = siteUrl.replace(/^https?:\/\//, '')
+  const subject = `${m.title} · تاریخ ایران`
+  const text = [m.title, '', ...m.lines, ...(m.button ? ['', `${m.button.label}:`, m.button.href] : []), '', ...m.foot, '', m.en, '', siteUrl].join('\n')
+  const button = m.button
+    ? `<tr><td align="center" style="padding:8px 0 22px"><a href="${esc(m.button.href)}" style="display:inline-block;padding:14px 34px;border-radius:999px;background:#d9b45a;background-image:linear-gradient(135deg,#f2d68b,#b8892f);color:#070d1f;font-weight:900;font-size:16px;text-decoration:none">${esc(m.button.label)}</a></td></tr>
+<tr><td style="text-align:center;font-size:12px;line-height:1.9;color:#f6efe199;padding-bottom:6px">اگر دکمه کار نکرد، این نشانی را در مرورگر باز کنید:<br><a dir="ltr" href="${esc(m.button.href)}" style="color:#2ec4b6;word-break:break-all">${esc(m.button.href)}</a></td></tr>`
+    : ''
+  const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#070d1f;color:#f6efe1;font-family:Vazirmatn,Tahoma,Arial,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden">${esc(m.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#070d1f;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#0b1530;border:1px solid #d9b45a40;border-radius:22px;padding:34px 28px">
+<tr><td style="text-align:center;font-size:30px;line-height:1;color:#d9b45a;padding-bottom:6px">✺</td></tr>
+<tr><td style="text-align:center;font-size:14px;font-weight:900;letter-spacing:.5px;color:#f2d68b;padding-bottom:16px">تاریخ ایران</td></tr>
+<tr><td style="text-align:center;font-size:22px;font-weight:900;color:#f6efe1;padding-bottom:14px">${esc(m.title)}</td></tr>
+${m.lines.map((l) => `<tr><td style="text-align:center;font-size:15px;line-height:2;color:#f6efe1d9;padding-bottom:8px">${esc(l)}</td></tr>`).join('\n')}
+${button}
+<tr><td style="padding:10px 0 0"><hr style="border:0;border-top:1px solid #d9b45a33;margin:0"></td></tr>
+${m.foot.map((l) => `<tr><td style="text-align:center;font-size:13px;line-height:1.9;color:#f6efe1a6;padding-top:10px">${esc(l)}</td></tr>`).join('\n')}
+<tr><td dir="ltr" lang="en" style="text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1.8;color:#f6efe199;padding-top:14px">${esc(m.en)}</td></tr>
+<tr><td style="text-align:center;padding-top:20px"><a href="${esc(siteUrl)}" style="color:#2ec4b6;font-size:13px;text-decoration:none">${esc(host)}</a></td></tr>
+</table></td></tr></table></body></html>`
+  return { subject, text, html }
+}
+
+const hours = (ms: number) => faDigits(String(Math.round(ms / 3_600_000)))
+const ignore = 'اگر شما این درخواست را نداده‌اید، این نامه را نادیده بگیرید؛ هیچ تغییری در حساب شما داده نمی‌شود.'
+
+export function verifyEmail(o: { siteUrl: string; link: string; name: string | null; ttl: number }) {
+  return linkEmail(o.siteUrl, {
+    title: 'ایمیل خود را تأیید کنید',
+    preheader: 'یک کلیک تا ساختن حساب شما در تاریخ ایران مانده است.',
+    lines: [`${o.name ? `${o.name} عزیز، ` : ''}به «تاریخ ایران» خوش آمدید.`, 'برای فعال شدن حساب، فقط کافی است ایمیل خود را تأیید کنید.'],
+    button: { href: o.link, label: 'تأیید ایمیل و ورود' },
+    foot: [`این پیوند تا ${hours(o.ttl)} ساعت معتبر است و فقط یک بار کار می‌کند.`, ignore],
+    en: 'Confirm your email to activate your Iran History account. The link works once.',
+  })
+}
+
+export function alreadyRegisteredEmail(o: { siteUrl: string }) {
+  return linkEmail(o.siteUrl, {
+    title: 'شما از پیش حساب دارید',
+    preheader: 'کسی با ایمیل شما خواست ثبت‌نام کند.',
+    lines: ['کسی با این ایمیل خواست در «تاریخ ایران» ثبت‌نام کند، ولی این ایمیل از پیش حساب دارد.', 'اگر خودتان بودید، با همان رمز وارد شوید.'],
+    button: { href: `${o.siteUrl}/account/login`, label: 'ورود به حساب' },
+    foot: ['اگر شما نبودید، کاری لازم نیست؛ حساب شما دست‌نخورده است.'],
+    en: 'Someone tried to register with your email, which already has an account. Sign in instead.',
+  })
+}

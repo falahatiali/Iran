@@ -21,6 +21,9 @@ import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as AccountLoginRouteImport } from './routes/account/login'
+import { Route as AccountRegisterRouteImport } from './routes/account/register'
+import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
@@ -139,6 +142,21 @@ const StartRoute = StartRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountLoginRoute = AccountLoginRouteImport.update({
+  id: '/account/login',
+  path: '/account/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRegisterRoute = AccountRegisterRouteImport.update({
+  id: '/account/register',
+  path: '/account/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountVerifyRoute = AccountVerifyRouteImport.update({
+  id: '/account/verify',
+  path: '/account/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
@@ -458,6 +476,9 @@ export interface FileRoutesByFullPath {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/login': typeof AccountLoginRoute
+  '/account/register': typeof AccountRegisterRoute
+  '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
@@ -531,6 +552,9 @@ export interface FileRoutesByTo {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/login': typeof AccountLoginRoute
+  '/account/register': typeof AccountRegisterRoute
+  '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
@@ -605,6 +629,9 @@ export interface FileRoutesById {
   '/provinces': typeof ProvincesRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/account/login': typeof AccountLoginRoute
+  '/account/register': typeof AccountRegisterRoute
+  '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
@@ -680,6 +707,9 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/login'
+    | '/account/register'
+    | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
     | '/civilizations/$slug'
@@ -753,6 +783,9 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/login'
+    | '/account/register'
+    | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
     | '/civilizations/$slug'
@@ -826,6 +859,9 @@ export interface FileRouteTypes {
     | '/provinces'
     | '/start'
     | '/timeline'
+    | '/account/login'
+    | '/account/register'
+    | '/account/verify'
     | '/admin/comments'
     | '/battle/carrhae'
     | '/civilizations/$slug'
@@ -900,6 +936,9 @@ export interface RootRouteChildren {
   ProvincesRoute: typeof ProvincesRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
+  AccountLoginRoute: typeof AccountLoginRoute
+  AccountRegisterRoute: typeof AccountRegisterRoute
+  AccountVerifyRoute: typeof AccountVerifyRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
@@ -1045,6 +1084,27 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/login': {
+      id: '/account/login'
+      path: '/account/login'
+      fullPath: '/account/login'
+      preLoaderRoute: typeof AccountLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/register': {
+      id: '/account/register'
+      path: '/account/register'
+      fullPath: '/account/register'
+      preLoaderRoute: typeof AccountRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/verify': {
+      id: '/account/verify'
+      path: '/account/verify'
+      fullPath: '/account/verify'
+      preLoaderRoute: typeof AccountVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/comments': {
@@ -1476,6 +1536,9 @@ const rootRouteChildren: RootRouteChildren = {
   ProvincesRoute: ProvincesRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
+  AccountLoginRoute: AccountLoginRoute,
+  AccountRegisterRoute: AccountRegisterRoute,
+  AccountVerifyRoute: AccountVerifyRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,

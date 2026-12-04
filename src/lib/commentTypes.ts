@@ -1,7 +1,9 @@
 /** Shapes shared by the comments server and the browser. */
 export type CommentStatus = 'pending' | 'approved' | 'rejected'
 
-export interface Me { email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean }
+import type { AvatarKey } from './accountTypes'
+
+export interface Me { email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey }
 
 export interface PublicComment {
   id: number; anchor: string; quote: string | null; blockText: string | null; parentId: number | null
