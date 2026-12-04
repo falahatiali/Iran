@@ -18,3 +18,8 @@ public/sitemap-*.xml
 public/robots.txt
 iiraan.com-audit/
 /public/og/
+
+# Playwright end-to-end runs
+/.e2e/
+/test-results/
+/playwright-report/

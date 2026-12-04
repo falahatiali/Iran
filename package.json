@@ -17,6 +17,7 @@
     "db:reset": "tsx scripts/db.ts reset",
     "db:smoke": "tsx scripts/db.ts smoke",
     "test": "tsx --test \"src/**/*.test.ts\"",
+    "e2e": "playwright test",
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -40,6 +41,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@resvg/resvg-js": "^2.6.2",
     "@tanstack/router-cli": "^1.168.1",
     "@types/better-sqlite3": "^9.6.0",
