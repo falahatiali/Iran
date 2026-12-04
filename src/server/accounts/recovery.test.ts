@@ -41,4 +41,16 @@ test('reset links expire after 30 minutes; garbage tokens are rejected', async (
   await rejects(t.s.resetPassword('nope', 'a-brand-new-password', t.req), 'invalid_token')
   await rejects(t.s.verifyEmailLink('x'.repeat(43), t.req), 'invalid_token')
 })
+
+test('change password needs the current one and signs out other devices', async () => {
+  const t = await setup(driver)
+  const { token } = await registered(t)
+  const other = await t.s.loginPassword('reader@example.com', 'cypress-of-kashmar', t.req)
+  t.tick(LIMITS.freshLogin + 1)
+  const me = (await t.s.sessionUser(other.token))!
+  await rejects(t.s.setPassword(me, 'new-password-123', 'wrong'), 'current_password_required')
+  await t.s.setPassword(me, 'new-password-123', 'cypress-of-kashmar')
+  assert.equal(await t.s.sessionUser(token), null)
+  assert.ok(await t.s.sessionUser(other.token), 'this device stays signed in')
+})
 })

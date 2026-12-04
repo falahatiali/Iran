@@ -5,7 +5,7 @@ import type { Mailer } from './mailer'
 import { MailUnavailableError } from './mailer'
 import type { CommentsConfig } from './config'
 import { AppError } from './errors'
-import { codeEmail } from './emailTemplate'
+import { codeEmail, passwordChangedEmail } from './emailTemplate'
 import { rateLimiter } from './rateLimit'
 import { hashPassword, hmac, newCode, randomToken, safeEqual, sha256, verifyPassword } from './crypto'
 import { cleanAnchor, cleanLine, cleanPath, cleanText, normalizeCode, normalizeEmail } from './sanitize'
@@ -235,6 +235,11 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
           throw new AppError('current_password_required')
       }
       await db.users.setPasswordHash(user.id, await hashPassword(newPassword))
+      if (user.hasPassword) {
+        // a changed password ends every other session, and the owner hears about it
+        await db.sessions.deleteOthers(user.id, user.sessionIdHash)
+        await notify(user.email, passwordChangedEmail({ siteUrl: config.siteUrl }))
+      }
     },
 
     async setDisplayName(user: SessionUser, name: unknown) {
