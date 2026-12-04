@@ -14,6 +14,7 @@ import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
 import { FlagshipIntro } from '../../components/featured/FlagshipIntro'
 import { isLocaleEnabled } from '../../lib/locales'
+import { FavoriteButton } from '../../components/account/FavoriteButton'
 
 export const Route = createFileRoute('/king/$slug')({
   loader: ({ params }) => getRuler({ data: params.slug }),
@@ -55,12 +56,12 @@ function KingPage() {
         {featured?.hero ? (
           <FeaturedHero king={featured} locale="fa" name={r.name} kicker={`${d.name} · ${range(r.start, r.end)}`} accent={d.accent}
             crumbs={<Breadcrumbs items={[{ label: d.name, to: '/dynasty/$slug', params: { slug: d.slug } }, { label: r.name }]} />}
-            facts={<dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+            facts={<><div className="mt-6"><FavoriteButton slug={r.id} name={r.name} /></div><dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">دوران فرمانروایی</dt><dd className="font-bold text-gold-bright mt-1">{range(r.start, r.end)}</dd></div>
               {sh && <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">خورشیدی (تقریبی)</dt><dd className="font-bold text-turquoise-soft mt-1">{sh}</dd></div>}
               <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">مدت</dt><dd className="font-bold mt-1">{years > 0 ? `${fa(years)} سال` : 'کمتر از یک سال'}</dd></div>
               <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">دودمان</dt><dd className="font-bold mt-1"><Link to="/dynasty/$slug" params={{ slug: d.slug }} className="hover:text-gold inline-block py-2 min-h-11">{d.name}</Link></dd></div>
-            </dl>} />
+            </dl></>} />
         ) : (
         <header className="relative overflow-hidden border-b border-gold/15">
           <div className="absolute inset-0" style={{ background: `radial-gradient(700px 380px at 20% 10%, ${d.accent}66, transparent 70%)` }} />
@@ -71,6 +72,7 @@ function KingPage() {
             <h1 className="text-5xl md:text-7xl font-black mt-2 text-gilded leading-tight">{r.name}</h1>
             <p dir="ltr" className="text-right text-ivory/50 mt-2">{r.latin}</p>
             <Epithets id={r.id} locale="fa" />
+            <div className="mt-6"><FavoriteButton slug={r.id} name={r.name} /></div>
             <dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">دوران فرمانروایی</dt><dd className="font-bold text-gold-bright mt-1">{range(r.start, r.end)}</dd></div>
               {sh && <div className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/65">خورشیدی (تقریبی)</dt><dd className="font-bold text-turquoise-soft mt-1">{sh}</dd></div>}
