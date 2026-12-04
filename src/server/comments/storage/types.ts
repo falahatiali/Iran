@@ -11,6 +11,38 @@ export interface User {
   blocked: boolean
   createdAt: number
   lastLoginAt: number | null
+  /** public handle for /u/<username>; null until first assigned */
+  username: string | null
+  /** null until the reader proves the address (a code, a verify link, or a reset link) */
+  emailVerifiedAt: number | null
+  bio: string | null
+  /** one of the preset avatar emblems (see lib/accountTypes AVATARS); null = initials */
+  avatar: string | null
+  profilePublic: boolean
+  showReading: boolean
+}
+
+export interface ProfilePatch {
+  displayName?: string | null
+  username?: string
+  bio?: string | null
+  avatar?: string | null
+  profilePublic?: boolean
+  showReading?: boolean
+}
+
+export type EmailTokenKind = 'verify' | 'reset' | 'email_change'
+
+/** A single-use link token. Only its hash is stored; `payload` carries what the link applies (e.g. the new email). */
+export interface EmailToken {
+  idHash: string
+  kind: EmailTokenKind
+  userId: number
+  email: string
+  payload: string | null
+  createdAt: number
+  expiresAt: number
+  consumedAt: number | null
 }
 
 export interface LoginCode {
@@ -36,6 +68,8 @@ export interface Session {
   deviceId: string | null
   userAgent: string | null
   ipHash: string | null
+  /** false = "remember me" was off: a browser-session cookie and a short server-side lifetime */
+  persistent: boolean
 }
 
 export interface Comment {
@@ -54,9 +88,12 @@ export interface Comment {
   moderatedAt: number | null
   moderatedBy: number | null
   ipHash: string | null
+  editedAt: number | null
+  /** set when the author removed a comment that already had replies: the thread stays, the words go */
+  deletedAt: number | null
 }
 
-export type NewComment = Omit<Comment, 'id'>
+export type NewComment = Omit<Comment, 'id' | 'editedAt' | 'deletedAt'> & Partial<Pick<Comment, 'editedAt' | 'deletedAt'>>
 
 export interface UserRepository {
   findById(id: number): Promise<User | null>
@@ -68,6 +105,27 @@ export interface UserRepository {
   setPasswordHash(id: number, hash: string): Promise<void>
   setDisplayName(id: number, name: string | null): Promise<void>
   setBlocked(id: number, blocked: boolean): Promise<void>
+  findByUsername(username: string): Promise<User | null>
+  /** a not-yet-verified account made by the register form; returns the existing row if the email is taken */
+  createUnverified(email: string, displayName: string | null, now: number): Promise<User>
+  markVerified(id: number, at: number): Promise<void>
+  /** false when the email belongs to someone else */
+  setEmail(id: number, email: string): Promise<boolean>
+  /** false when the username belongs to someone else */
+  updateProfile(id: number, patch: ProfilePatch): Promise<boolean>
+  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows) */
+  delete(id: number): Promise<void>
+}
+
+export interface EmailTokenRepository {
+  create(token: EmailToken): Promise<void>
+  findByHash(idHash: string): Promise<EmailToken | null>
+  /** latest unconsumed token of a kind for the user */
+  latestFor(userId: number, kind: EmailTokenKind): Promise<EmailToken | null>
+  /** true only for the caller that flipped it */
+  consume(idHash: string, at: number): Promise<boolean>
+  deleteFor(userId: number, kind: EmailTokenKind): Promise<void>
+  deleteExpiredBefore(time: number): Promise<void>
 }
 
 export interface LoginCodeRepository {
@@ -93,6 +151,9 @@ export interface SessionRepository {
   delete(idHash: string): Promise<void>
   deleteForUser(userId: number): Promise<void>
   deleteExpired(now: number): Promise<void>
+  listForUser(userId: number): Promise<Session[]>
+  /** every session of the user except `keepIdHash` */
+  deleteOthers(userId: number, keepIdHash: string): Promise<void>
 }
 
 export interface RateLimitRepository {
@@ -124,6 +185,60 @@ export interface CommentRepository {
   setStatus(id: number, status: CommentStatus, at: number, by: number): Promise<boolean>
   /** deletes the comment and its replies; false when no such comment */
   delete(id: number): Promise<boolean>
+  update(id: number, patch: { body: string; status: CommentStatus; editedAt: number }): Promise<boolean>
+  /** blanks the body and marks it removed; replies stay */
+  softDelete(id: number, at: number): Promise<boolean>
+  countReplies(id: number): Promise<number>
+  /** the author's comments, newest first; `status` filters (e.g. only approved for a public profile) */
+  listByUser(userId: number, q: { status?: CommentStatus; limit: number; offset: number }): Promise<Comment[]>
+  countByUser(userId: number, status?: CommentStatus): Promise<number>
+  /** newest approved, not removed comments by any of these authors */
+  recentByUsers(userIds: number[], limit: number): Promise<Comment[]>
+}
+
+export interface LikeRepository {
+  /** true when the like now exists */
+  toggle(commentId: number, userId: number, at: number): Promise<boolean>
+  counts(commentIds: number[]): Promise<Map<number, number>>
+  likedBy(userId: number, commentIds: number[]): Promise<Set<number>>
+}
+
+/** How far a reader got through one page. `key` is stable per piece of content (e.g. `king:cyrus-ii`). */
+export interface ReadingEntry {
+  key: string
+  path: string
+  title: string
+  kind: string
+  percent: number
+  updatedAt: number
+  completedAt: number | null
+}
+
+export interface ReadingRepository {
+  /** merges: the higher percent and the later time win; completedAt is kept from the first completion */
+  merge(userId: number, entries: ReadingEntry[]): Promise<void>
+  list(userId: number, limit: number): Promise<ReadingEntry[]>
+  count(userId: number): Promise<{ started: number; completed: number }>
+  clear(userId: number): Promise<void>
+}
+
+export interface Favorite { kind: string; slug: string; createdAt: number }
+
+export interface FavoriteRepository {
+  add(userId: number, kind: string, slug: string, at: number): Promise<void>
+  remove(userId: number, kind: string, slug: string): Promise<void>
+  list(userId: number): Promise<Favorite[]>
+  /** newest favorites made by any of these users */
+  recentByUsers(userIds: number[], limit: number): Promise<(Favorite & { userId: number })[]>
+}
+
+export interface FollowRepository {
+  follow(followerId: number, followeeId: number, at: number): Promise<void>
+  unfollow(followerId: number, followeeId: number): Promise<void>
+  isFollowing(followerId: number, followeeId: number): Promise<boolean>
+  following(userId: number, limit: number): Promise<number[]>
+  followers(userId: number, limit: number): Promise<number[]>
+  counts(userId: number): Promise<{ followers: number; following: number }>
 }
 
 export interface SecretRepository {
@@ -140,6 +255,11 @@ export interface Storage {
   rateLimits: RateLimitRepository
   comments: CommentRepository
   secrets: SecretRepository
+  tokens: EmailTokenRepository
+  likes: LikeRepository
+  reading: ReadingRepository
+  favorites: FavoriteRepository
+  follows: FollowRepository
   close(): void
 }
 

@@ -10,6 +10,10 @@ import { rateLimiter } from './rateLimit'
 import { hashPassword, hmac, newCode, randomToken, safeEqual, sha256, verifyPassword } from './crypto'
 import { cleanAnchor, cleanLine, cleanPath, cleanText, normalizeCode, normalizeEmail } from './sanitize'
 import type { AdminComment, CommentStatus, Me, PublicComment } from '../../lib/commentTypes'
+import { avatarFor } from '../../lib/accountTypes'
+import { linkTokens } from '../accounts/links'
+import { registration } from '../accounts/registration'
+import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
 const HOUR = 60 * MIN
@@ -27,6 +31,14 @@ export const LIMITS = {
   passwordFailsPerEmail15m: 5,
   passwordFailsPerIpHour: 20,
   sessionTtl: 180 * DAY,
+  /** "remember me" off: the cookie dies with the browser, and the server forgets the session after a day idle */
+  shortSessionTtl: DAY,
+  verifyTtl: 48 * HOUR,
+  emailChangeTtl: 24 * HOUR,
+  registersPerIpHour: 10,
+  linkMailsPerEmailHour: 3,
+  linkMailsPerIpHour: 12,
+  bioMax: 280,
   freshLogin: 15 * MIN,
   commentsPerUser10m: 6,
   commentsPerUserDay: 40,
@@ -41,7 +53,10 @@ export const LIMITS = {
 } as const
 
 export interface RequestFacts { ip: string; userAgent?: string; deviceId?: string }
-export interface SessionUser { id: number; email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; blocked: boolean; authMethod: string; sessionCreatedAt: number }
+export interface SessionUser {
+  id: number; email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; blocked: boolean
+  authMethod: string; sessionCreatedAt: number; sessionIdHash: string; username: string | null; avatar: string | null
+}
 
 
 /** Constructor injection: the service sees only the Storage interface, a Mailer, config, and a clock. */
@@ -54,15 +69,31 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const codeHash = (id: string, email: string, code: string) => hmac(secret, `code:${id}:${email}:${code}`)
   const isAdminEmail = (email: string) => config.adminEmails.has(email)
 
-  async function startSession(user: User, method: 'code' | 'password', req: RequestFacts) {
+  /** `persistent` false = "remember me" off: the caller sets a browser-session cookie. */
+  async function startSession(user: User, method: 'code' | 'password' | 'link', req: RequestFacts, persistent = true) {
     const token = randomToken(32)
     const t = now()
+    const ttl = persistent ? LIMITS.sessionTtl : LIMITS.shortSessionTtl
     await db.sessions.create({
-      idHash: sha256(token), userId: user.id, authMethod: method, createdAt: t, expiresAt: t + LIMITS.sessionTtl, lastSeenAt: t,
-      deviceId: req.deviceId ?? null, userAgent: (req.userAgent ?? '').slice(0, 200) || null, ipHash: ipKey(req.ip),
+      idHash: sha256(token), userId: user.id, authMethod: method, createdAt: t, expiresAt: t + ttl, lastSeenAt: t,
+      deviceId: req.deviceId ?? null, userAgent: (req.userAgent ?? '').slice(0, 200) || null, ipHash: ipKey(req.ip), persistent,
     })
     await db.users.recordLogin(user.id, t)
-    return { token, expiresAt: t + LIMITS.sessionTtl }
+    if (!user.username) await assignUsername(db.users, user)
+    return { token, expiresAt: t + ttl, persistent }
+  }
+
+  /** Mail that must not fail the request (notices). Errors are logged without the address. */
+  async function notify(to: string, mail: { subject: string; text: string; html: string }) {
+    try { await mailer.send({ to, ...mail }) } catch (e) { console.error('[accounts] notice mail failed:', e instanceof Error ? e.message : e) }
+  }
+  /** Mail the request depends on (a link): a failure is the reader's error to see. */
+  async function sendOrFail(to: string, mail: { subject: string; text: string; html: string }) {
+    if (mailer.name === 'disabled') throw new AppError('mail_unavailable')
+    try { await mailer.send({ to, ...mail }) } catch (e) {
+      console.error('[accounts] mail send failed:', e instanceof Error ? e.message : e)
+      throw new AppError(e instanceof MailUnavailableError ? 'mail_unavailable' : 'mail_failed')
+    }
   }
 
   async function usersById(rows: Comment[]): Promise<Map<number, User>> {
@@ -70,7 +101,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   }
 
   function toMe(u: SessionUser | null): Me | null {
-    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin }
+    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email) }
   }
 
   const service = {
@@ -116,7 +147,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     },
 
     /** Step 2: the code. A right code signs the reader up and in at once. */
-    async verifyCode(rawEmail: unknown, rawCode: unknown, req: RequestFacts) {
+    async verifyCode(rawEmail: unknown, rawCode: unknown, req: RequestFacts, remember?: boolean) {
       const email = normalizeEmail(rawEmail)
       if (!email) throw new AppError('invalid_email')
       const code = normalizeCode(rawCode)
@@ -144,11 +175,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await rl.clear(`vfail:email:${email}`)
       const user = await db.users.ensure(email, t)
       if (user.blocked) throw new AppError('blocked')
-      const session = await startSession(user, 'code', req)
+      // a right code proves the address, also for an account registered but never confirmed
+      await db.users.markVerified(user.id, t)
+      const session = await startSession(user, 'code', req, remember !== false)
       return { ...session, isNewUser: !user.displayName && !user.passwordHash }
     },
 
-    async loginPassword(rawEmail: unknown, password: unknown, req: RequestFacts) {
+    async loginPassword(rawEmail: unknown, password: unknown, req: RequestFacts, remember?: boolean) {
       const email = normalizeEmail(rawEmail)
       if (!email || typeof password !== 'string' || password.length > LIMITS.passwordMax) throw new AppError('invalid_credentials')
       const ip = ipKey(req.ip)
@@ -158,11 +191,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       const ok = await verifyPassword(password, user?.passwordHash ?? null)
       if (!ok || !user) {
         await rl.hit(`pfail:email:${email}`, `pfail:ip:${ip}`)
+        // Registered but not confirmed yet: say so only to someone who knows the password they chose.
+        if (user && !user.emailVerifiedAt && (await flows.pendingPasswordMatches(user.id, password))) throw new AppError('unverified')
         throw new AppError('invalid_credentials')
       }
       if (user.blocked) throw new AppError('blocked')
       await rl.clear(`pfail:email:${email}`)
-      return startSession(user, 'password', req)
+      return startSession(user, 'password', req, remember !== false)
     },
 
     async sessionUser(token: string | undefined): Promise<SessionUser | null> {
@@ -174,11 +209,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       if (!u) return null
       if (t - sess.lastSeenAt > HOUR) {
         // Sliding expiry, written at most hourly.
-        await db.sessions.touch(sess.idHash, t, t + LIMITS.sessionTtl)
+        await db.sessions.touch(sess.idHash, t, t + (sess.persistent ? LIMITS.sessionTtl : LIMITS.shortSessionTtl))
       }
+      const username = u.username ?? (await assignUsername(db.users, u))
       return {
         id: u.id, email: u.email, displayName: u.displayName, hasPassword: !!u.passwordHash,
         isAdmin: isAdminEmail(u.email), blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
+        sessionIdHash: sess.idHash, username, avatar: u.avatar,
       }
     },
 
@@ -263,6 +300,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
     /* ---------------- moderation ---------------- */
 
+
     requireAdmin(user: SessionUser | null): SessionUser {
       if (!user) throw new AppError('unauthorized')
       if (!user.isAdmin) throw new AppError('forbidden')
@@ -327,8 +365,14 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await rl.prune()
       await db.codes.deleteExpiredBefore(t - DAY)
       await db.sessions.deleteExpired(t)
+      await db.tokens.deleteExpiredBefore(t - DAY)
     },
   }
-  return service
+
+  const ctx = { db, mailer, config, now, rl, ipKey, startSession, notify, sendOrFail, limits: LIMITS }
+  const links = linkTokens(ctx)
+  const flows = registration(ctx, links)
+  // each feature adds its methods to the one service
+  return Object.assign(service, flows)
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

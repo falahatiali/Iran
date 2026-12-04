@@ -1,6 +1,6 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { Comment, LoginCode, Session, Storage, StorageFactory, User } from '../types'
+import type { Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 
 type Row = Record<string, unknown>
@@ -11,7 +11,18 @@ const marks = (k: number) => Array.from({ length: k }, () => '?').join(',')
 const toUser = (r: Row): User => ({
   id: Number(r.id), email: String(r.email), displayName: s(r.display_name), passwordHash: s(r.password_hash),
   blocked: !!Number(r.blocked), createdAt: Number(r.created_at), lastLoginAt: n(r.last_login_at),
+  username: s(r.username), emailVerifiedAt: n(r.email_verified_at), bio: s(r.bio), avatar: s(r.avatar),
+  profilePublic: r.profile_public == null ? true : !!Number(r.profile_public), showReading: r.show_reading == null ? true : !!Number(r.show_reading),
 })
+const toToken = (r: Row): EmailToken => ({
+  idHash: String(r.id_hash), kind: String(r.kind) as EmailTokenKind, userId: Number(r.user_id), email: String(r.email), payload: s(r.payload),
+  createdAt: Number(r.created_at), expiresAt: Number(r.expires_at), consumedAt: n(r.consumed_at),
+})
+const toReading = (r: Row): ReadingEntry => ({
+  key: String(r.item_key), path: String(r.path), title: String(r.title), kind: String(r.kind), percent: Number(r.percent),
+  updatedAt: Number(r.updated_at), completedAt: n(r.completed_at),
+})
+const isUnique = (e: unknown) => /UNIQUE|constraint/i.test(e instanceof Error ? e.message : String(e))
 const toCode = (r: Row): LoginCode => ({
   id: String(r.id), email: String(r.email), codeHash: String(r.code_hash), createdAt: Number(r.created_at),
   expiresAt: Number(r.expires_at), attempts: Number(r.attempts), consumedAt: n(r.consumed_at), ipHash: s(r.ip_hash),
@@ -19,12 +30,14 @@ const toCode = (r: Row): LoginCode => ({
 const toSession = (r: Row): Session => ({
   idHash: String(r.id_hash), userId: Number(r.user_id), authMethod: String(r.auth_method), createdAt: Number(r.created_at),
   expiresAt: Number(r.expires_at), lastSeenAt: Number(r.last_seen_at), deviceId: s(r.device_id), userAgent: s(r.user_agent), ipHash: s(r.ip_hash),
+  persistent: r.persistent == null ? true : !!Number(r.persistent),
 })
 const toComment = (r: Row): Comment => ({
   id: Number(r.id), pagePath: String(r.page_path), anchor: String(r.anchor), quote: s(r.quote), blockText: s(r.block_text),
   parentId: n(r.parent_id), userId: Number(r.user_id), body: String(r.body), status: r.status as CommentStatus,
   isAdmin: !!Number(r.is_admin), locale: String(r.locale), createdAt: Number(r.created_at),
   moderatedAt: n(r.moderated_at), moderatedBy: n(r.moderated_by), ipHash: s(r.ip_hash),
+  editedAt: n(r.edited_at), deletedAt: n(r.deleted_at),
 })
 
 export function sqliteStorage(db: Store): Storage {
@@ -42,6 +55,43 @@ export function sqliteStorage(db: Store): Storage {
       async setPasswordHash(id, hash) { await db.run('UPDATE users SET password_hash = ? WHERE id = ?', [hash, id]) },
       async setDisplayName(id, name) { await db.run('UPDATE users SET display_name = ? WHERE id = ?', [name, id]) },
       async setBlocked(id, blocked) { await db.run('UPDATE users SET blocked = ? WHERE id = ?', [blocked ? 1 : 0, id]) },
+      async findByUsername(u) { const r = await db.get<Row>('SELECT * FROM users WHERE username = ?', [u]); return r && toUser(r) },
+      async createUnverified(email, name, now) {
+        await db.run('INSERT INTO users (email, display_name, created_at) VALUES (?, ?, ?) ON CONFLICT (email) DO NOTHING', [email, name, now])
+        return toUser((await db.get<Row>('SELECT * FROM users WHERE email = ?', [email]))!)
+      },
+      async markVerified(id, at) { await db.run('UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', [at, id]) },
+      async setEmail(id, email) {
+        try { return (await db.run('UPDATE users SET email = ? WHERE id = ?', [email, id])) > 0 } catch (e) { if (isUnique(e)) return false; throw e }
+      },
+      async updateProfile(id, p) {
+        const cols: string[] = []
+        const args: unknown[] = []
+        const put = (col: string, v: unknown) => { cols.push(`${col} = ?`); args.push(v) }
+        if (p.displayName !== undefined) put('display_name', p.displayName)
+        if (p.username !== undefined) put('username', p.username)
+        if (p.bio !== undefined) put('bio', p.bio)
+        if (p.avatar !== undefined) put('avatar', p.avatar)
+        if (p.profilePublic !== undefined) put('profile_public', p.profilePublic ? 1 : 0)
+        if (p.showReading !== undefined) put('show_reading', p.showReading ? 1 : 0)
+        if (!cols.length) return true
+        try { await db.run(`UPDATE users SET ${cols.join(', ')} WHERE id = ?`, [...args, id]); return true } catch (e) { if (isUnique(e)) return false; throw e }
+      },
+      async delete(id) { await db.run('DELETE FROM users WHERE id = ?', [id]) },
+    },
+    tokens: {
+      async create(t) {
+        await db.run('INSERT INTO email_tokens (id_hash, kind, user_id, email, payload, created_at, expires_at, consumed_at) VALUES (?,?,?,?,?,?,?,?)',
+          [t.idHash, t.kind, t.userId, t.email, t.payload, t.createdAt, t.expiresAt, t.consumedAt])
+      },
+      async findByHash(h) { const r = await db.get<Row>('SELECT * FROM email_tokens WHERE id_hash = ?', [h]); return r && toToken(r) },
+      async latestFor(userId, kind) {
+        const r = await db.get<Row>('SELECT * FROM email_tokens WHERE user_id = ? AND kind = ? AND consumed_at IS NULL ORDER BY created_at DESC, rowid DESC LIMIT 1', [userId, kind])
+        return r && toToken(r)
+      },
+      async consume(h, at) { return (await db.run('UPDATE email_tokens SET consumed_at = ? WHERE id_hash = ? AND consumed_at IS NULL', [at, h])) > 0 },
+      async deleteFor(userId, kind) { await db.run('DELETE FROM email_tokens WHERE user_id = ? AND kind = ?', [userId, kind]) },
+      async deleteExpiredBefore(t) { await db.run('DELETE FROM email_tokens WHERE expires_at < ?', [t]) },
     },
     codes: {
       async create(c) {
@@ -66,14 +116,16 @@ export function sqliteStorage(db: Store): Storage {
     },
     sessions: {
       async create(x) {
-        await db.run('INSERT INTO sessions (id_hash, user_id, auth_method, created_at, expires_at, last_seen_at, device_id, user_agent, ip_hash) VALUES (?,?,?,?,?,?,?,?,?)',
-          [x.idHash, x.userId, x.authMethod, x.createdAt, x.expiresAt, x.lastSeenAt, x.deviceId, x.userAgent, x.ipHash])
+        await db.run('INSERT INTO sessions (id_hash, user_id, auth_method, created_at, expires_at, last_seen_at, device_id, user_agent, ip_hash, persistent) VALUES (?,?,?,?,?,?,?,?,?,?)',
+          [x.idHash, x.userId, x.authMethod, x.createdAt, x.expiresAt, x.lastSeenAt, x.deviceId, x.userAgent, x.ipHash, x.persistent ? 1 : 0])
       },
       async findByIdHash(h) { const r = await db.get<Row>('SELECT * FROM sessions WHERE id_hash = ?', [h]); return r && toSession(r) },
       async touch(h, lastSeenAt, expiresAt) { await db.run('UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id_hash = ?', [lastSeenAt, expiresAt, h]) },
       async delete(h) { await db.run('DELETE FROM sessions WHERE id_hash = ?', [h]) },
       async deleteForUser(userId) { await db.run('DELETE FROM sessions WHERE user_id = ?', [userId]) },
       async deleteExpired(now) { await db.run('DELETE FROM sessions WHERE expires_at < ?', [now]) },
+      async listForUser(userId) { return (await db.all<Row>('SELECT * FROM sessions WHERE user_id = ? ORDER BY last_seen_at DESC', [userId])).map(toSession) },
+      async deleteOthers(userId, keep) { await db.run('DELETE FROM sessions WHERE user_id = ? AND id_hash <> ?', [userId, keep]) },
     },
     rateLimits: {
       async count(bucket, since) { return Number((await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM rate_events WHERE bucket = ? AND at > ?', [bucket, since]))?.c ?? 0) },
@@ -84,9 +136,9 @@ export function sqliteStorage(db: Store): Storage {
     comments: {
       async create(c) {
         const r = await db.get<{ id: number }>(
-          `INSERT INTO comments (page_path, anchor, quote, block_text, parent_id, user_id, body, status, is_admin, locale, created_at, moderated_at, moderated_by, ip_hash)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`,
-          [c.pagePath, c.anchor, c.quote, c.blockText, c.parentId, c.userId, c.body, c.status, c.isAdmin ? 1 : 0, c.locale, c.createdAt, c.moderatedAt, c.moderatedBy, c.ipHash])
+          `INSERT INTO comments (page_path, anchor, quote, block_text, parent_id, user_id, body, status, is_admin, locale, created_at, moderated_at, moderated_by, ip_hash, edited_at, deleted_at)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`,
+          [c.pagePath, c.anchor, c.quote, c.blockText, c.parentId, c.userId, c.body, c.status, c.isAdmin ? 1 : 0, c.locale, c.createdAt, c.moderatedAt, c.moderatedBy, c.ipHash, c.editedAt ?? null, c.deletedAt ?? null])
         return Number(r!.id)
       },
       async findById(id) { const r = await db.get<Row>('SELECT * FROM comments WHERE id = ?', [id]); return r && toComment(r) },
@@ -117,6 +169,85 @@ export function sqliteStorage(db: Store): Storage {
       },
       async setStatus(id, status, at, by) { return (await db.run('UPDATE comments SET status = ?, moderated_at = ?, moderated_by = ? WHERE id = ?', [status, at, by, id])) > 0 },
       async delete(id) { return (await db.run('DELETE FROM comments WHERE id = ?', [id])) > 0 },
+      async update(id, p) { return (await db.run('UPDATE comments SET body = ?, status = ?, edited_at = ? WHERE id = ?', [p.body, p.status, p.editedAt, id])) > 0 },
+      async softDelete(id, at) { return (await db.run("UPDATE comments SET body = '', deleted_at = ? WHERE id = ?", [at, id])) > 0 },
+      async countReplies(id) { return Number((await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM comments WHERE parent_id = ?', [id]))?.c ?? 0) },
+      async listByUser(userId, q) {
+        const st = q.status ? ' AND status = ?' : ''
+        return (await db.all<Row>(`SELECT * FROM comments WHERE user_id = ? AND deleted_at IS NULL${st} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
+          [userId, ...(q.status ? [q.status] : []), q.limit, q.offset])).map(toComment)
+      },
+      async countByUser(userId, status) {
+        const st = status ? ' AND status = ?' : ''
+        return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM comments WHERE user_id = ? AND deleted_at IS NULL${st}`, [userId, ...(status ? [status] : [])]))?.c ?? 0)
+      },
+      async recentByUsers(ids, limit) {
+        if (!ids.length) return []
+        return (await db.all<Row>(`SELECT * FROM comments WHERE user_id IN (${marks(ids.length)}) AND status = 'approved' AND deleted_at IS NULL ORDER BY created_at DESC, id DESC LIMIT ?`, [...ids, limit])).map(toComment)
+      },
+    },
+    likes: {
+      async toggle(commentId, userId, at) {
+        if ((await db.run('DELETE FROM comment_likes WHERE comment_id = ? AND user_id = ?', [commentId, userId])) > 0) return false
+        await db.run('INSERT INTO comment_likes (comment_id, user_id, created_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', [commentId, userId, at])
+        return true
+      },
+      async counts(ids) {
+        const m = new Map<number, number>()
+        if (!ids.length) return m
+        for (const r of await db.all<{ comment_id: number; c: number }>(`SELECT comment_id, COUNT(*) AS c FROM comment_likes WHERE comment_id IN (${marks(ids.length)}) GROUP BY comment_id`, ids)) m.set(Number(r.comment_id), Number(r.c))
+        return m
+      },
+      async likedBy(userId, ids) {
+        if (!ids.length) return new Set()
+        return new Set((await db.all<{ comment_id: number }>(`SELECT comment_id FROM comment_likes WHERE user_id = ? AND comment_id IN (${marks(ids.length)})`, [userId, ...ids])).map((r) => Number(r.comment_id)))
+      },
+    },
+    reading: {
+      async merge(userId, entries) {
+        if (!entries.length) return
+        await db.tx(entries.map((e) => ({
+          sql: `INSERT INTO reading_progress (user_id, item_key, path, title, kind, percent, updated_at, completed_at) VALUES (?,?,?,?,?,?,?,?)
+                ON CONFLICT (user_id, item_key) DO UPDATE SET
+                  path = CASE WHEN excluded.updated_at >= reading_progress.updated_at THEN excluded.path ELSE reading_progress.path END,
+                  title = CASE WHEN excluded.updated_at >= reading_progress.updated_at THEN excluded.title ELSE reading_progress.title END,
+                  kind = excluded.kind,
+                  percent = MAX(reading_progress.percent, excluded.percent),
+                  updated_at = MAX(reading_progress.updated_at, excluded.updated_at),
+                  completed_at = COALESCE(MIN(reading_progress.completed_at, excluded.completed_at), reading_progress.completed_at, excluded.completed_at)`,
+          args: [userId, e.key, e.path, e.title, e.kind, e.percent, e.updatedAt, e.completedAt],
+        })))
+      },
+      async list(userId, limit) { return (await db.all<Row>('SELECT * FROM reading_progress WHERE user_id = ? ORDER BY updated_at DESC LIMIT ?', [userId, limit])).map(toReading) },
+      async count(userId) {
+        const r = await db.get<{ s: number; c: number }>('SELECT COUNT(*) AS s, SUM(completed_at IS NOT NULL) AS c FROM reading_progress WHERE user_id = ?', [userId])
+        return { started: Number(r?.s ?? 0), completed: Number(r?.c ?? 0) }
+      },
+      async clear(userId) { await db.run('DELETE FROM reading_progress WHERE user_id = ?', [userId]) },
+    },
+    favorites: {
+      async add(userId, kind, slug, at) { await db.run('INSERT INTO favorites (user_id, kind, slug, created_at) VALUES (?,?,?,?) ON CONFLICT DO NOTHING', [userId, kind, slug, at]) },
+      async remove(userId, kind, slug) { await db.run('DELETE FROM favorites WHERE user_id = ? AND kind = ? AND slug = ?', [userId, kind, slug]) },
+      async list(userId) {
+        return (await db.all<Row>('SELECT * FROM favorites WHERE user_id = ? ORDER BY created_at DESC', [userId])).map((r) => ({ kind: String(r.kind), slug: String(r.slug), createdAt: Number(r.created_at) }))
+      },
+      async recentByUsers(ids, limit) {
+        if (!ids.length) return []
+        return (await db.all<Row>(`SELECT * FROM favorites WHERE user_id IN (${marks(ids.length)}) ORDER BY created_at DESC LIMIT ?`, [...ids, limit]))
+          .map((r) => ({ userId: Number(r.user_id), kind: String(r.kind), slug: String(r.slug), createdAt: Number(r.created_at) }))
+      },
+    },
+    follows: {
+      async follow(a, b, at) { await db.run('INSERT INTO follows (follower_id, followee_id, created_at) VALUES (?,?,?) ON CONFLICT DO NOTHING', [a, b, at]) },
+      async unfollow(a, b) { await db.run('DELETE FROM follows WHERE follower_id = ? AND followee_id = ?', [a, b]) },
+      async isFollowing(a, b) { return !!(await db.get('SELECT 1 AS x FROM follows WHERE follower_id = ? AND followee_id = ?', [a, b])) },
+      async following(id, limit) { return (await db.all<{ f: number }>('SELECT followee_id AS f FROM follows WHERE follower_id = ? ORDER BY created_at DESC LIMIT ?', [id, limit])).map((r) => Number(r.f)) },
+      async followers(id, limit) { return (await db.all<{ f: number }>('SELECT follower_id AS f FROM follows WHERE followee_id = ? ORDER BY created_at DESC LIMIT ?', [id, limit])).map((r) => Number(r.f)) },
+      async counts(id) {
+        const a = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE followee_id = ?', [id])
+        const b = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?', [id])
+        return { followers: Number(a?.c ?? 0), following: Number(b?.c ?? 0) }
+      },
     },
     secrets: {
       async getOrCreate(name, value) {

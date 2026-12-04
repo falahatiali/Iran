@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { Comment, LoginCode, Session, Storage, StorageFactory, User } from '../types'
+import type { Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -12,6 +12,20 @@ export function memoryStorage(): Storage {
   const events: { bucket: string; at: number }[] = []
   const comments = new Map<number, Comment>()
   const secrets = new Map<string, string>()
+  const tokens = new Map<string, EmailToken>()
+  const tokenOrder: string[] = []
+  const likes = new Map<string, { commentId: number; userId: number }>()
+  const reading = new Map<number, Map<string, ReadingEntry>>()
+  const favorites: (Favorite & { userId: number })[] = []
+  const follows: { a: number; b: number; at: number }[] = []
+  const newUser = (email: string, displayName: string | null, now: number): User => ({
+    id: ++userSeq, email, displayName, passwordHash: null, blocked: false, createdAt: now, lastLoginAt: null,
+    username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true,
+  })
+  const removeComment = (id: number) => {
+    comments.delete(id)
+    for (const k of [...likes.keys()]) if (likes.get(k)!.commentId === id) likes.delete(k)
+  }
   let userSeq = 0
   let commentSeq = 0
   const byNewest = (a: LoginCode, b: LoginCode) => b.createdAt - a.createdAt || codeOrder.indexOf(b.id) - codeOrder.indexOf(a.id)
@@ -25,7 +39,7 @@ export function memoryStorage(): Storage {
       async findByEmail(email) { for (const u of users.values()) if (u.email === email) return copy(u); return null },
       async ensure(email, now) {
         for (const u of users.values()) if (u.email === email) return copy(u)
-        const u: User = { id: ++userSeq, email, displayName: null, passwordHash: null, blocked: false, createdAt: now, lastLoginAt: null }
+        const u = newUser(email, null, now)
         users.set(u.id, u)
         return copy(u)
       },
@@ -33,6 +47,47 @@ export function memoryStorage(): Storage {
       async setPasswordHash(id, hash) { const u = users.get(id); if (u) u.passwordHash = hash },
       async setDisplayName(id, name) { const u = users.get(id); if (u) u.displayName = name },
       async setBlocked(id, blocked) { const u = users.get(id); if (u) u.blocked = blocked },
+      async findByUsername(name) { for (const u of users.values()) if (u.username === name) return copy(u); return null },
+      async createUnverified(email, name, now) {
+        for (const u of users.values()) if (u.email === email) return copy(u)
+        const u = newUser(email, name, now)
+        users.set(u.id, u)
+        return copy(u)
+      },
+      async markVerified(id, at) { const u = users.get(id); if (u && u.emailVerifiedAt == null) u.emailVerifiedAt = at },
+      async setEmail(id, email) {
+        for (const u of users.values()) if (u.email === email && u.id !== id) return false
+        const u = users.get(id); if (!u) return false
+        u.email = email; return true
+      },
+      async updateProfile(id, p) {
+        const u = users.get(id); if (!u) return true
+        if (p.username !== undefined) for (const o of users.values()) if (o.id !== id && o.username === p.username) return false
+        for (const [k, v] of Object.entries(p)) if (v !== undefined) (u as unknown as Record<string, unknown>)[k] = v
+        return true
+      },
+      async delete(id) {
+        users.delete(id)
+        for (const [h, x] of sessions) if (x.userId === id) sessions.delete(h)
+        for (const [h, t] of tokens) if (t.userId === id) tokens.delete(h)
+        const gone = new Set([...comments.values()].filter((c) => c.userId === id).map((c) => c.id))
+        for (const c of [...comments.values()]) if (gone.has(c.id) || (c.parentId != null && gone.has(c.parentId))) removeComment(c.id)
+        for (const k of [...likes.keys()]) if (likes.get(k)!.userId === id) likes.delete(k)
+        reading.delete(id)
+        for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
+        for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
+      },
+    },
+    tokens: {
+      async create(t) { tokens.set(t.idHash, copy(t)); tokenOrder.push(t.idHash) },
+      async findByHash(h) { const t = tokens.get(h); return t ? copy(t) : null },
+      async latestFor(userId, kind) {
+        return [...tokens.values()].filter((t) => t.userId === userId && t.kind === kind && t.consumedAt == null)
+          .sort((a, b) => b.createdAt - a.createdAt || tokenOrder.indexOf(b.idHash) - tokenOrder.indexOf(a.idHash)).map(copy)[0] ?? null
+      },
+      async consume(h, at) { const t = tokens.get(h); if (!t || t.consumedAt != null) return false; t.consumedAt = at; return true },
+      async deleteFor(userId, kind) { for (const [h, t] of tokens) if (t.userId === userId && t.kind === kind) tokens.delete(h) },
+      async deleteExpiredBefore(time) { for (const [h, t] of tokens) if (t.expiresAt < time) tokens.delete(h) },
     },
     codes: {
       async create(c) { codes.set(c.id, copy(c)); codeOrder.push(c.id) },
@@ -55,6 +110,8 @@ export function memoryStorage(): Storage {
       async delete(h) { sessions.delete(h) },
       async deleteForUser(userId) { for (const [h, x] of sessions) if (x.userId === userId) sessions.delete(h) },
       async deleteExpired(now) { for (const [h, x] of sessions) if (x.expiresAt < now) sessions.delete(h) },
+      async listForUser(userId) { return [...sessions.values()].filter((x) => x.userId === userId).sort((a, b) => b.lastSeenAt - a.lastSeenAt).map(copy) },
+      async deleteOthers(userId, keep) { for (const [h, x] of sessions) if (x.userId === userId && h !== keep) sessions.delete(h) },
     },
     rateLimits: {
       async count(bucket, since) { return events.filter((e) => e.bucket === bucket && e.at > since).length },
@@ -63,7 +120,7 @@ export function memoryStorage(): Storage {
       async pruneBefore(t) { for (let i = events.length - 1; i >= 0; i--) if (events[i].at < t) events.splice(i, 1) },
     },
     comments: {
-      async create(c) { const id = ++commentSeq; comments.set(id, { ...c, id }); return id },
+      async create(c) { const id = ++commentSeq; comments.set(id, { ...c, editedAt: c.editedAt ?? null, deletedAt: c.deletedAt ?? null, id }); return id },
       async findById(id) { const c = comments.get(id); return c ? copy(c) : null },
       async findByIds(ids) { return ids.flatMap((id) => (comments.has(id) ? [copy(comments.get(id)!)] : [])) },
       async listVisible(path, viewerId, limit) {
@@ -92,10 +149,68 @@ export function memoryStorage(): Storage {
       async setStatus(id, status, at, by) { const c = comments.get(id); if (!c) return false; Object.assign(c, { status, moderatedAt: at, moderatedBy: by }); return true },
       async delete(id) {
         if (!comments.has(id)) return false
-        comments.delete(id)
-        for (const [k, c] of comments) if (c.parentId === id) comments.delete(k)
+        removeComment(id)
+        for (const [k, c] of comments) if (c.parentId === id) removeComment(k)
         return true
       },
+      async update(id, p) { const c = comments.get(id); if (!c) return false; Object.assign(c, p); return true },
+      async softDelete(id, at) { const c = comments.get(id); if (!c) return false; c.body = ''; c.deletedAt = at; return true },
+      async countReplies(id) { return [...comments.values()].filter((c) => c.parentId === id).length },
+      async listByUser(userId, q) {
+        return [...comments.values()].filter((c) => c.userId === userId && c.deletedAt == null && (!q.status || c.status === q.status))
+          .sort(byTime(-1)).slice(q.offset, q.offset + q.limit).map(copy)
+      },
+      async countByUser(userId, status) { return [...comments.values()].filter((c) => c.userId === userId && c.deletedAt == null && (!status || c.status === status)).length },
+      async recentByUsers(ids, limit) {
+        const set = new Set(ids)
+        return [...comments.values()].filter((c) => set.has(c.userId) && c.status === 'approved' && c.deletedAt == null).sort(byTime(-1)).slice(0, limit).map(copy)
+      },
+    },
+    likes: {
+      async toggle(commentId, userId) {
+        const k = `${commentId}:${userId}`
+        if (likes.has(k)) { likes.delete(k); return false }
+        likes.set(k, { commentId, userId }); return true
+      },
+      async counts(ids) {
+        const want = new Set(ids); const m = new Map<number, number>()
+        for (const l of likes.values()) if (want.has(l.commentId)) m.set(l.commentId, (m.get(l.commentId) ?? 0) + 1)
+        return m
+      },
+      async likedBy(userId, ids) { const want = new Set(ids); return new Set([...likes.values()].filter((l) => l.userId === userId && want.has(l.commentId)).map((l) => l.commentId)) },
+    },
+    reading: {
+      async merge(userId, entries) {
+        const m = reading.get(userId) ?? new Map<string, ReadingEntry>()
+        for (const e of entries) {
+          const o = m.get(e.key)
+          if (!o) { m.set(e.key, copy(e)); continue }
+          const newer = e.updatedAt >= o.updatedAt
+          const done = [o.completedAt, e.completedAt].filter((x): x is number => x != null)
+          m.set(e.key, {
+            key: e.key, path: newer ? e.path : o.path, title: newer ? e.title : o.title, kind: e.kind,
+            percent: Math.max(o.percent, e.percent), updatedAt: Math.max(o.updatedAt, e.updatedAt), completedAt: done.length ? Math.min(...done) : null,
+          })
+        }
+        reading.set(userId, m)
+      },
+      async list(userId, limit) { return [...(reading.get(userId)?.values() ?? [])].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, limit).map(copy) },
+      async count(userId) { const all = [...(reading.get(userId)?.values() ?? [])]; return { started: all.length, completed: all.filter((e) => e.completedAt != null).length } },
+      async clear(userId) { reading.delete(userId) },
+    },
+    favorites: {
+      async add(userId, kind, slug, at) { if (!favorites.some((f) => f.userId === userId && f.kind === kind && f.slug === slug)) favorites.push({ userId, kind, slug, createdAt: at }) },
+      async remove(userId, kind, slug) { const i = favorites.findIndex((f) => f.userId === userId && f.kind === kind && f.slug === slug); if (i >= 0) favorites.splice(i, 1) },
+      async list(userId) { return favorites.filter((f) => f.userId === userId).sort((a, b) => b.createdAt - a.createdAt).map(({ kind, slug, createdAt }) => ({ kind, slug, createdAt })) },
+      async recentByUsers(ids, limit) { const set = new Set(ids); return favorites.filter((f) => set.has(f.userId)).sort((a, b) => b.createdAt - a.createdAt).slice(0, limit).map(copy) },
+    },
+    follows: {
+      async follow(a, b, at) { if (a !== b && !follows.some((f) => f.a === a && f.b === b)) follows.push({ a, b, at }) },
+      async unfollow(a, b) { const i = follows.findIndex((f) => f.a === a && f.b === b); if (i >= 0) follows.splice(i, 1) },
+      async isFollowing(a, b) { return follows.some((f) => f.a === a && f.b === b) },
+      async following(id, limit) { return follows.filter((f) => f.a === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.b) },
+      async followers(id, limit) { return follows.filter((f) => f.b === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.a) },
+      async counts(id) { return { followers: follows.filter((f) => f.b === id).length, following: follows.filter((f) => f.a === id).length } },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },
