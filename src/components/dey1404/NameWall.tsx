@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { deySources, NAME_SOURCES, NAMED_PROVINCES, PROVINCE_COUNTS, PROVINCE_SLUGS, UNKNOWN_PROVINCE, type NameRow } from '../../data/dey1404'
 import { byCity, personAnchor, personHref, provinceHref, toPerson, type Person } from '../../data/dey1404/people'
+import { CandleButton } from './memorial/CandleButton'
 
 const FA = '۰۱۲۳۴۵۶۷۸۹'
 export const fa = (n: number) => n.toLocaleString('en-US').replace(/\d/g, (d) => FA[+d]).replace(/,/g, '٬')
@@ -49,6 +50,8 @@ export function NameDialog({ p, onClose }: { p: Person | null; onClose: () => vo
             <dt className="text-ivory/45">منبع</dt><dd><a href={srcUrl} target="_blank" rel="noopener" className="text-gold underline">{src.label}</a></dd>
           </dl>
           <p className="mt-6 text-rose-200/80">یادش گرامی</p>
+          <CandleButton personId={p.id} name={p.name} />
+          <p className="mt-4 text-xs text-ivory/50"><a href={`/event/dey-1404?suggest=${encodeURIComponent(p.id)}#suggest`} className="underline">روایت یا منبعی دربارهٔ این نام دارید؟</a></p>
           <p className="mt-3 text-xs text-ivory/40"><a href={personHref(p.id)} className="underline">پیوند ماندگار این نام</a></p>
           <form method="dialog"><button className="mt-5 rounded-full border border-rose-300/40 px-6 py-2 text-rose-50 hover:bg-rose-800/40" autoFocus>بستن</button></form>
         </div>

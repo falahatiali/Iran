@@ -4,6 +4,7 @@ import { provinceHref, toPerson, type Person } from '../../data/dey1404/people'
 import { PageTransition } from '../Reveal'
 import { Tulip } from './DeyPage'
 import { CityGroups, fa, NameDialog } from './NameWall'
+import { AnniversaryNote } from './memorial/AnniversaryNote'
 
 /** /event/dey-1404/<province>: one province's names, by city where the source gives one. */
 export function ProvincePage({ province, rows }: { province: string; rows: NameRow[] }) {
@@ -19,6 +20,7 @@ export function ProvincePage({ province, rows }: { province: string; rows: NameR
             <p className="mt-5 text-rose-200/80"><a href="/event/dey-1404" className="underline">جاویدنامان هجده و نوزده دی ۱۴۰۴</a></p>
             <h1 className="dey-title mt-3 text-5xl font-black leading-tight md:text-7xl">{province}</h1>
             <p className="mt-5 text-3xl font-black text-rose-100">{fa(people.length)} جاویدنام</p>
+            <AnniversaryNote province={province} />
             <p className="read mx-auto mt-6 max-w-2xl text-justify leading-8 text-ivory/70">
               نام‌ها از پیوست‌های گزارش سازمان حقوق بشر ایران (شهریور ۱۴۰۵) است، با همان سن، استان و تاریخی که گزارش ثبت کرده.
               {pending > 0 && ` ${fa(pending)} نام از ${NAME_SOURCES[2].label} است و ${NAME_SOURCES[2].note}`}

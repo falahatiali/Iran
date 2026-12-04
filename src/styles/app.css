@@ -317,3 +317,16 @@ html:not([data-consent-ask]) .consent-banner { display: none; }
 .dyn-card::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: linear-gradient(var(--c), transparent); }
 .dyn-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 220px at 100% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); }
 .dyn-card > * { position: relative; z-index: 1; }
+/* Dey 1404 memorial: candles, anniversary note, suggestion form (additive) */
+.dey-candle-box { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; }
+.dey-candle.is-out .dey-flame { opacity: .15; animation: none; box-shadow: none; }
+.dey-candle.is-lit .dey-flame { transform: scale(1.15); }
+.dey-candle-btn { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 1.4rem; border-radius: 999px; border: 1px solid rgb(253 164 175 / .45); color: #ffe4e6; background: rgb(159 18 57 / .25); font-weight: 700; }
+.dey-candle-btn:hover { background: rgb(159 18 57 / .45); }
+.dey-candle-btn:disabled { opacity: .6; }
+.dey-anniv { position: relative; display: flex; align-items: center; justify-content: center; gap: .9rem; margin: 1.5rem auto 0; max-width: 40rem; padding: .9rem 1.2rem; border-radius: 1.25rem; border: 1px solid rgb(242 214 139 / .3); background: rgb(0 0 0 / .3); color: #fde8c8; line-height: 2; text-align: center; }
+.dey-suggest-input { width: 100%; padding: .7rem .9rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .18); background: rgb(0 0 0 / .3); color: inherit; line-height: 1.9; }
+.dey-suggest-input:focus { outline: 2px solid rgb(242 214 139 / .6); outline-offset: 1px; }
+.dey-suggest-kind { display: inline-flex; gap: .4rem; align-items: center; padding: .35rem .9rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .18); cursor: pointer; }
+.dey-suggest-done { padding: 1rem 1.2rem; border-radius: 1rem; border: 1px solid rgb(134 239 172 / .35); background: rgb(20 83 45 / .3); }
+.dey-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

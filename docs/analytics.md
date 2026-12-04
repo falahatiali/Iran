@@ -26,6 +26,8 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `game_start` | the first guess of a «چیستان تاریخ» puzzle | `game` (`chistan`), `puzzle` (number) |
 | `game_finish` | a «چیستان تاریخ» puzzle ends (won or out of guesses) | `game`, `puzzle`, `won` (1/0), `guesses` |
 | `follow_click` | a button in «با ما بمانید» (homepage, /start) | `channel` (`telegram`, `chistan`, `journeys`), `where` (`home`, `start`) |
+| `memorial_candle` | «شمعی روشن کن» in a name's dialog on the Dey 1404 memorial (no name or id is sent) | `added` (1 if this lit a new candle, 0 if this browser already lit one today) |
+| `memorial_suggest` | a narrative or source suggestion is saved for review on the Dey 1404 memorial | `kind` (`narrative`, `source`) |
 
 `page_view` is sent by gtag itself on the first load and by `trackPageView()` on client-side navigation.
 
@@ -48,6 +50,8 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | Game | `game` |
 | Puzzle | `puzzle` |
 | Follow channel | `channel` |
+| Candle added | `added` |
+| Suggestion kind | `kind` |
 | Where | `where` |
 
 And one custom metric (scope: Event, unit: Standard): `percent` (Scroll percent), and optionally `chars`.
