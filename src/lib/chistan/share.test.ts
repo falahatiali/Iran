@@ -20,7 +20,7 @@ test('the share text is spoiler-free: number, score, squares and the link, never
   const r = won(3)
   const text = shareText('2026-12-05', r, 'https://iiraan.com/chistan')
   const lines = text.split('\n')
-  assert.equal(lines[0], 'چیستان تاریخ #۲ · ۳/۶')
+  assert.equal(lines[0], 'چیستان تاریخ #۲ · ۳/۶ · ⭐ ۴۰۰')
   assert.deepEqual(lines.slice(1, 4), ['🟥⬆️', '🟥⬆️', '🟩'])
   assert.equal(lines.at(-1), 'https://iiraan.com/chistan')
   for (const g of r.guesses) assert.ok(!text.includes(g.name), 'a guessed name leaked into the share text')

@@ -24,7 +24,7 @@ test('each wrong guess opens a clue and the game ends at a win or after six gues
   assert.equal(visibleClues(r, 6), 6)
   const w = applyGuess(applyGuess(undefined, miss('x', { sameDynasty: true, direction: 'earlier' })), { ...miss('y'), correct: true, direction: 'same' })
   assert.equal(w.won, true)
-  assert.equal(shareText('2026-12-05', w, 'https://iiraan.com/chistan'), 'چیستان تاریخ #۲ · ۲/۶\n🟨⬇️\n🟩\nhttps://iiraan.com/chistan')
+  assert.equal(shareText('2026-12-05', w, 'https://iiraan.com/chistan'), 'چیستان تاریخ #۲ · ۲/۶ · ⭐ ۵۰۰\n🟨⬇️\n🟩\n🕯️🕯️🕯️🕯️🕯️💨\nhttps://iiraan.com/chistan')
 })
 
 test('streaks count consecutive daily wins ending today or yesterday', () => {
