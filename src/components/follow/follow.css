@@ -1,0 +1,10 @@
+.follow { display: grid; gap: 1.25rem; align-items: center; padding: 1.75rem; border-radius: 2rem; border: 1px solid rgb(217 180 90 / .3); background: radial-gradient(120% 140% at 100% 0%, rgb(46 196 182 / .16), transparent 55%), radial-gradient(120% 140% at 0% 100%, rgb(217 180 90 / .14), transparent 55%), rgb(7 13 31 / .7); }
+@media (min-width: 900px) { .follow { grid-template-columns: minmax(0, 1fr) auto; padding: 2.25rem 2.5rem; } }
+.follow-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .2em; color: var(--color-turquoise-soft); }
+.follow-title { margin-top: .3rem; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; line-height: 1.5; color: var(--color-gold-bright); }
+.follow-sub { margin-top: .4rem; line-height: 2; color: rgb(246 239 225 / .72); text-align: justify; }
+.follow-acts { display: flex; flex-wrap: wrap; gap: .6rem; }
+.follow-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.3rem; border-radius: 999px; font-weight: 800; border: 1px solid rgb(217 180 90 / .45); color: var(--color-gold); }
+.follow-btn:hover { background: rgb(217 180 90 / .1); }
+.follow-btn.is-tg { background: #229ed9; border-color: #229ed9; color: #fff; }
+.follow-btn.is-tg:hover { background: #1b8bc0; }

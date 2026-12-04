@@ -1,0 +1,43 @@
+.prog-h { font-size: 1.5rem; font-weight: 900; color: var(--color-ivory); }
+.prog-continue { margin-top: 2rem; }
+.prog-main { margin-top: .75rem; display: grid; gap: .35rem; padding: 1.25rem 1.4rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .35); background: linear-gradient(120deg, rgb(217 180 90 / .14), rgb(15 31 75 / .55)); transition: transform .2s; }
+.prog-main:hover { transform: translateY(-2px); }
+.prog-kind { font-size: .75rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.prog-title { font-size: 1.3rem; font-weight: 900; line-height: 1.7; }
+.prog-bar { display: block; height: .45rem; border-radius: 999px; background: rgb(246 239 225 / .1); overflow: hidden; }
+.prog-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--j, var(--color-gold)), var(--color-gold-bright)); }
+.prog-bar.is-thin { height: .25rem; margin-top: .35rem; }
+.prog-meta { font-size: .78rem; color: rgb(246 239 225 / .55); }
+.prog-go { justify-self: end; font-weight: 800; color: var(--color-gold-bright); }
+.prog-rest { margin-top: .6rem; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.prog-rest a { display: block; padding: .7rem .9rem; border-radius: 1rem; border: 1px solid rgb(246 239 225 / .1); font-size: .9rem; font-weight: 700; }
+.prog-rest a:hover { border-color: rgb(217 180 90 / .5); }
+.prog-rest small { display: block; font-size: .7rem; font-weight: 600; color: var(--color-turquoise-soft); }
+
+.prog-journeys { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .prog-journeys { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prog-journey { display: flex; flex-direction: column; gap: .8rem; padding: 1.3rem; border-radius: 1.5rem; border: 1px solid color-mix(in srgb, var(--j) 45%, transparent); background: linear-gradient(170deg, color-mix(in srgb, var(--j) 16%, transparent), rgb(7 13 31 / .7)); }
+.prog-journey-head { display: grid; gap: .3rem; }
+.prog-journey-title { font-size: 1.2rem; font-weight: 900; color: var(--color-ivory); line-height: 1.6; }
+.prog-journey-pitch { font-size: .85rem; line-height: 1.9; color: rgb(246 239 225 / .7); text-align: justify; }
+.prog-journey-progress { display: grid; gap: .3rem; }
+.prog-next { margin-top: auto; display: grid; gap: .15rem; padding: .8rem .95rem; border-radius: 1rem; background: rgb(246 239 225 / .05); border: 1px solid rgb(246 239 225 / .08); }
+.prog-next:hover { border-color: color-mix(in srgb, var(--j) 60%, transparent); }
+.prog-next small { font-size: .7rem; font-weight: 800; color: color-mix(in srgb, var(--j) 70%, white); }
+.prog-next b { font-weight: 900; }
+.prog-next span { font-size: .8rem; color: rgb(246 239 225 / .6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prog-next.is-done { font-weight: 800; color: var(--color-gold-bright); }
+
+.prog-full { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgb(217 180 90 / .15); }
+.prog-full-title { font-size: 1.8rem; font-weight: 900; color: color-mix(in srgb, var(--j) 55%, var(--color-gold-bright)); }
+.prog-steps { margin-top: 1.25rem; display: grid; gap: .5rem; counter-reset: s; }
+.prog-steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .65rem .8rem; border-radius: 1.1rem; border: 1px solid rgb(246 239 225 / .08); background: rgb(246 239 225 / .02); }
+.prog-steps li.is-next { border-color: color-mix(in srgb, var(--j) 60%, transparent); background: color-mix(in srgb, var(--j) 10%, transparent); }
+.prog-steps li.is-done { opacity: .8; }
+.prog-step-n { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; font-weight: 900; background: rgb(246 239 225 / .08); }
+.is-done .prog-step-n { background: var(--j); color: var(--color-night); }
+.prog-steps a { display: grid; min-width: 0; }
+.prog-steps a b { font-weight: 800; }
+.prog-steps a span { font-size: .8rem; color: rgb(246 239 225 / .6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prog-mark { min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid rgb(246 239 225 / .18); color: rgb(246 239 225 / .7); }
+.prog-mark[aria-pressed="true"] { border-color: var(--j); color: var(--color-ivory); }

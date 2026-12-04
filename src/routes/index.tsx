@@ -16,11 +16,17 @@ import { getOverview } from '../server/api'
 import { DynastyRiver } from '../components/home/DynastyRiver'
 import { FeaturedPicks } from '../components/home/FeaturedPicks'
 import { DailySection } from '../components/daily/DailySection'
+import { YourPath } from '../components/progress/YourPath'
+import { FollowCta } from '../components/follow/FollowCta'
+import { getJourneys } from '../server/engageApi'
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>): HomeSearch => homeSearchSchema.parse(search),
   search: { middlewares: [stripSearchParams(HOME_DEFAULTS)] },
-  loader: () => getOverview(),
+  loader: async () => {
+    const [overview, journeys] = await Promise.all([getOverview(), getJourneys()])
+    return { ...overview, journeys }
+  },
   staleTime: Infinity,
   head: ({ match }) => ({
     ...seo({
@@ -64,6 +70,7 @@ function Hero({ totals }: { totals: { dynasties: number; rulers: number; events:
         </div>
         <p className="hero-in mt-6 text-sm text-ivory/60" style={{ '--hero-delay': '.85s', '--hero-dur': '.6s' } as CSSProperties}>
           هر ادعا با منبع؛ روایت تاریخی، تفسیر و معنای امروز جدا از هم.
+          {' '}<Link to="/start" className="text-gold underline underline-offset-4 hover:text-gold-bright">تازه‌وارد هستید؟ از اینجا شروع کنید</Link>
         </p>
       </motion.div>
       <span aria-hidden="true" className="hero-bob absolute bottom-8 text-gold/60 text-2xl">⌄</span>
@@ -110,6 +117,7 @@ function Home() {
       <Hero totals={data.totals} />
       <DeyBanner />
       <DailySection />
+      <YourPath journeys={data.journeys} />
       <section id="river" aria-labelledby="river-h" className="scroll-mt-20 mx-auto max-w-7xl px-4 pt-20">
         <Reveal>
           <p className="text-center text-sm font-bold tracking-[0.2em] text-turquoise-soft">پنج هزار سال در یک نگاه</p>
@@ -122,6 +130,7 @@ function Home() {
       <FeaturedPicks />
       <DariusPrayerTeaser />
       <CivBanner />
+      <div className="mx-auto max-w-7xl px-4 pt-16"><FollowCta where="home" /></div>
 
       <section aria-labelledby="all-h" className="mx-auto max-w-7xl px-4 pt-20">
         <h2 id="all-h" className="text-center text-3xl md:text-4xl font-black">همهٔ دودمان‌ها و فرمانروایان</h2>

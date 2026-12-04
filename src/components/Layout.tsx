@@ -162,6 +162,9 @@ export function Footer() {
         { href: '/en/about', label: 'Method and sources' },
       ]
     : [
+        { href: '/start', label: 'از اینجا شروع کنید' },
+        { href: '/chistan', label: 'چیستان تاریخ' },
+        { href: '/journeys', label: 'سفرها' },
         { href: '/library', label: 'کتابخانهٔ ادبیات' },
         { href: '/civilizations', label: 'تمدن‌های کهن' },
         { href: '/shahnameh', label: 'شاهنامه' },

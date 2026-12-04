@@ -102,6 +102,16 @@ export const SITE_PAGES: readonly SitePage[] = [
     fa: { path: '/chistan', label: 'چیستان تاریخ', sub: 'بازی روزانه: فرمانروای امروز را حدس بزنید' },
     keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
   },
+  {
+    key: 'journeys', searchable: true,
+    fa: { path: '/journeys', label: 'سفرها', sub: 'از کوروش تا پهلوی، شاهنامه و حافظ، گام به گام' },
+    keywords: 'سفر مسیر گام به گام برنامه مطالعه روزانه ۳۰ روز journey reading plan',
+  },
+  {
+    key: 'start', searchable: true,
+    fa: { path: '/start', label: 'از اینجا شروع کنید', sub: 'راهنمای پنج‌دقیقه‌ای سایت برای تازه‌واردها' },
+    keywords: 'شروع راهنما تازه وارد معرفی start here guide welcome',
+  },
 ]
 
 export function sitePage(key: string): SitePage {

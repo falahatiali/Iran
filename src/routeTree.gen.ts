@@ -15,8 +15,10 @@ import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
+import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as PropertyRouteImport } from './routes/property'
+import { Route as StartRouteImport } from './routes/start'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
@@ -107,6 +109,11 @@ const DariusRoute = DariusRouteImport.update({
   path: '/darius',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JourneysRoute = JourneysRouteImport.update({
+  id: '/journeys',
+  path: '/journeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KingsRoute = KingsRouteImport.update({
   id: '/kings',
   path: '/kings',
@@ -115,6 +122,11 @@ const KingsRoute = KingsRouteImport.update({
 const PropertyRoute = PropertyRouteImport.update({
   id: '/property',
   path: '/property',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartRoute = StartRouteImport.update({
+  id: '/start',
+  path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimelineRoute = TimelineRouteImport.update({
@@ -428,8 +440,10 @@ export interface FileRoutesByFullPath {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -497,8 +511,10 @@ export interface FileRoutesByTo {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -567,8 +583,10 @@ export interface FileRoutesById {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/property': typeof PropertyRoute
+  '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -638,8 +656,10 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/journeys'
     | '/kings'
     | '/property'
+    | '/start'
     | '/timeline'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -707,8 +727,10 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/journeys'
     | '/kings'
     | '/property'
+    | '/start'
     | '/timeline'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -776,8 +798,10 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/journeys'
     | '/kings'
     | '/property'
+    | '/start'
     | '/timeline'
     | '/admin/comments'
     | '/battle/carrhae'
@@ -846,8 +870,10 @@ export interface RootRouteChildren {
   ChistanRoute: typeof ChistanRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
+  JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   PropertyRoute: typeof PropertyRoute
+  StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
@@ -953,6 +979,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DariusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journeys': {
+      id: '/journeys'
+      path: '/journeys'
+      fullPath: '/journeys'
+      preLoaderRoute: typeof JourneysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kings': {
       id: '/kings'
       path: '/kings'
@@ -965,6 +998,13 @@ declare module '@tanstack/react-router' {
       path: '/property'
       fullPath: '/property'
       preLoaderRoute: typeof PropertyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start': {
+      id: '/start'
+      path: '/start'
+      fullPath: '/start'
+      preLoaderRoute: typeof StartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/timeline': {
@@ -1390,8 +1430,10 @@ const rootRouteChildren: RootRouteChildren = {
   ChistanRoute: ChistanRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
+  JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   PropertyRoute: PropertyRoute,
+  StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,

@@ -11,6 +11,7 @@ import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
 import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
+import { ReadingTracker } from '../components/progress/ReadingTracker'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
 import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
 
@@ -121,6 +122,7 @@ function RootLayout() {
       <Footer />
       <BackToTop />
       <ReadingTool locale={isEn ? 'en' : 'fa'} />
+      <ReadingTracker />
     </MotionConfig>
   )
 }

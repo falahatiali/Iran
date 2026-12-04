@@ -22,9 +22,10 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `share` | a copy-link / copy-citation / copy-text / image-card button | `method` (`copy_link`, `copy_citation`, `copy_text`, `image_card`), `content_type` (`page`, `bayt`, `line`, `bayt_of_day`, `fal_of_day`, `game_result`) |
 | `search` | a search box, after the reader pauses typing (1.2 s, 2+ characters) | `search_term` (first 100 characters), `where` (`site`, `hafez-ghazals`, `timeline`, `shahnameh`) |
 | `daily_view` | the homepage's daily corner («امروز با تاریخ ایران») scrolls into view, once per page | `feature` (`home`) |
-| `daily_click` | a click inside the daily features: an on-this-day entry, opening a bayt's meaning, reading the bayt or fal of the day | `feature` (`today`, `bayt`, `fal`, `game`), `to` (the link, or `meaning`) |
+| `daily_click` | a click inside the daily features: an on-this-day entry, opening a bayt's meaning, reading the bayt or fal of the day | `feature` (`today`, `bayt`, `fal`, `game`, `continue` (a «ادامه بده» card), `journey`, `start`), `to` (the link, or `meaning`) |
 | `game_start` | the first guess of a «چیستان تاریخ» puzzle | `game` (`chistan`), `puzzle` (number) |
 | `game_finish` | a «چیستان تاریخ» puzzle ends (won or out of guesses) | `game`, `puzzle`, `won` (1/0), `guesses` |
+| `follow_click` | a button in «با ما بمانید» (homepage, /start) | `channel` (`telegram`, `chistan`, `journeys`), `where` (`home`, `start`) |
 
 `page_view` is sent by gtag itself on the first load and by `trackPageView()` on client-side navigation.
 
@@ -46,6 +47,8 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | Daily feature | `feature` |
 | Game | `game` |
 | Puzzle | `puzzle` |
+| Follow channel | `channel` |
+| Where | `where` |
 
 And one custom metric (scope: Event, unit: Standard): `percent` (Scroll percent), and optionally `chars`.
 
