@@ -73,6 +73,6 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
-  '/admin/comments',
-  '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify',
+  '/admin/comments', '/me',
+  '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
 ]

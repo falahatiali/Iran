@@ -13,7 +13,7 @@ const AI_AGENTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Clau
 const CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes'
 
 export function robotsTxt(host: string) {
-  const group = (agent: string) => `User-agent: ${agent}\nAllow: /\nDisallow: /admin/\nDisallow: /account/\n${CONTENT_SIGNAL}\n`
+  const group = (agent: string) => `User-agent: ${agent}\nAllow: /\nDisallow: /admin/\nDisallow: /account/\nDisallow: /me$\nDisallow: /me?\n${CONTENT_SIGNAL}\n`
   return `${group('*')}\n${AI_AGENTS.map(group).join('\n')}\nSitemap: ${host}/sitemap.xml\n`
 }
 
