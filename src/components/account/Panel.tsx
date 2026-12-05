@@ -113,7 +113,7 @@ function ReadingCard({ r }: { r: ProgressEntry }) {
     </li>
   )
 }
-const kindIcon = (k: string) => ({ king: '👑', dynasty: '🏛', event: '⚔', library: '🪶', civilization: '🏺', place: '📍' }[k] ?? '📜')
+const kindIcon = (k: string) => ({ king: '👑', dynasty: '🏛', event: '⚔', library: '🪶', civilization: '🏺', festival: '🔥', place: '📍' }[k] ?? '📜')
 
 function useSuggestions() {
   const [items, setItems] = useState<Suggestion[] | null>(null)

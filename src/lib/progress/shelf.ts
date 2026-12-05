@@ -19,7 +19,7 @@ export function readingKey(path: string): { key: string; kind: string } | null {
   const first = p.split('/')[1]
   if (['me', 'account', 'u', 'admin', 'en', 'kings', 'search'].includes(first)) return null
   const kind = first === 'king' ? 'king' : first === 'dynasty' ? 'dynasty' : first === 'event' || first === 'battle' ? 'event'
-    : first === 'library' || first === 'shahnameh' ? 'library' : first === 'civilizations' ? 'civilization' : first === 'place' ? 'place' : 'page'
+    : first === 'library' || first === 'shahnameh' ? 'library' : first === 'civilizations' ? 'civilization' : first === 'festivals' ? 'festival' : first === 'place' ? 'place' : 'page'
   return { key: p.slice(1).slice(0, 160), kind }
 }
 

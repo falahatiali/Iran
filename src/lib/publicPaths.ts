@@ -2,6 +2,7 @@
  * The sitemap is written from this list. Short ruler pages stay linkable but out of this list. */
 import { civPath } from '../data/civilizations/catalog'
 import { civilizations } from '../data/civilizations/repository'
+import { festivals } from '../data/festivals/repository'
 import { NAMED_PROVINCES } from '../data/dey1404'
 import { provinceHref } from '../data/dey1404/people'
 import { dynasties } from '../data/dynasties'
@@ -32,6 +33,7 @@ function allIndexablePaths(): string[] {
     ...Object.keys(places).flatMap((s) => [`/place/${s}`, `/en/place/${s}`]),
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
+    ...festivals.list().map((f) => `/festivals/${f.slug}`),
     // thin province pages are noindex until someone fills them (docs/ROADMAP.md)
     ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
   ])]

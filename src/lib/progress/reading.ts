@@ -35,6 +35,7 @@ const KINDS: [RegExp, string][] = [
   [/^\/event\/[^/]+(\/[^/]+)?$/, 'رویداد'],
   [/^\/(battle|place)\/[^/]+$/, 'پرونده'],
   [/^\/civilizations\/[^/]+$/, 'تمدن‌های کهن'],
+  [/^\/festivals\/[^/]+$/, 'جشن‌های ایرانی'],
   [/^\/province\/[^/]+$/, 'ایران من'],
   [/^\/(cylinder|archives|property|darius)$/, 'پرونده'],
 ]

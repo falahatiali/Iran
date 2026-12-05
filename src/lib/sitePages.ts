@@ -29,6 +29,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'تمدن های کهن ایران تمدن‌های باستانی پیش از تاریخ باستان‌شناسی جیرفت کنار صندل شهر سوخته شوش ایلام چغازنبیل زیگورات سیلک گنج دره گنج‌دره ancient civilizations Iran archaeology Jiroft Shahr-e Sukhteh Burnt City Susa Elam Chogha Zanbil Sialk Ganj Dareh',
   },
   {
+    key: 'festivals', searchable: true,
+    fa: { path: '/festivals', label: 'جشن‌های ایرانی', sub: 'از نوروز و سده تا مهرگان و یلدا' },
+    keywords: 'جشن های ایرانی جشن‌های ایرانی جشن های باستانی نوروز سیزده بدر سیزده‌به‌در چهارشنبه سوری چهارشنبه‌سوری یلدا شب چله سده جشن سده مهرگان تیرگان آبانگان آذرگان بهمنگان سپندارمذگان اسفندگان فروردگان گاهنبار آبریزگان کوسه برنشین Iranian festivals Persian festivals Nowruz Yalda Sadeh Mehregan Tirgan Chaharshanbe Suri',
+  },
+  {
     key: 'shahnameh', searchable: true,
     fa: { path: '/shahnameh', label: 'شاهنامه', sub: 'فردوسی · Shahnameh' },
     en: { path: '/en/shahnameh', label: 'Shahnameh', sub: 'Ferdowsi’s Book of Kings' },

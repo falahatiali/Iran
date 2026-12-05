@@ -7,6 +7,7 @@
 - [خانه](https://iiraan.com/): تاریخ ایران
 - [کتابخانهٔ ادبیات](https://iiraan.com/library): گنجینهٔ ادب پارسی، قفسه به قفسه
 - [تمدن‌های کهن ایران](https://iiraan.com/civilizations): دانشنامهٔ مصور، از گنج‌دره تا چغازنبیل
+- [جشن‌های ایرانی](https://iiraan.com/festivals): از نوروز و سده تا مهرگان و یلدا
 - [شاهنامه](https://iiraan.com/shahnameh): فردوسی · Shahnameh
 - [استوانهٔ کوروش](https://iiraan.com/cylinder): BM 90920 · Cyrus Cylinder
 - [بایگانی بارو و خزانهٔ تخت‌جمشید](https://iiraan.com/archives): Persepolis Fortification · Treasury
