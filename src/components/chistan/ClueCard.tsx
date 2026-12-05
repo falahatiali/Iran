@@ -13,7 +13,7 @@ export function ClueCard({ clue, n, open, fresh }: { clue?: Clue; n: number; ope
       <li key="locked" className="ch-clue is-locked" aria-label={`سرنخ ${fa(n)}، ${level}، هنوز مهر و موم است`}>
         <span className="ch-clue-n">{fa(n)}</span>
         <span className="ch-seal" aria-hidden="true" />
-        <span className="ch-clue-locked">سرنخ {level}؛ با خاموش شدن شمعی گشوده می‌شود</span>
+        <span className="ch-clue-locked">{level}</span>
       </li>
     )
   }

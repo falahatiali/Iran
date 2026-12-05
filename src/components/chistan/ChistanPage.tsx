@@ -120,8 +120,17 @@ export function ChistanPage({ requested }: { requested?: string }) {
 
       <section className={`ch-stage${shake ? ' is-shake' : ''}`} aria-label="صحنهٔ بازی">
         <Veil opened={shown} done={!!result?.done} won={!!result?.won} photo={answer?.photo} name={answer?.name} />
-        <p className="ch-whoami">من کیستم؟</p>
-        <p className="ch-tagline">شش شمع، شش سرنخ. هر حدس نادرست شمعی را خاموش می‌کند و پرده‌ای دیگر از رازم برمی‌دارد.</p>
+        {result?.done && answer ? (
+          <>
+            <p className="ch-whoami is-named">{answer.name}</p>
+            <p className="ch-tagline">{result.won ? 'رازم گشوده شد. پرونده‌ام در انتظار شماست.' : 'این بار در پرده ماندم. پرونده‌ام را بخوانید تا فردا مرا زودتر بشناسید.'}</p>
+          </>
+        ) : (
+          <>
+            <p className="ch-whoami">من کیستم؟</p>
+            <p className="ch-tagline">شش شمع، شش سرنخ. هر حدس نادرست شمعی را خاموش می‌کند و پرده‌ای دیگر از رازم برمی‌دارد.</p>
+          </>
+        )}
         <Candles left={left} />
         {!result?.done && (
           <p className="ch-prize" aria-live="polite">

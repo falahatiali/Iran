@@ -32,7 +32,7 @@
 .ch-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .07;
   background-image: repeating-conic-gradient(from 22.5deg, var(--color-gold) 0 12.5%, transparent 0 25%); background-size: 46px 46px;
   -webkit-mask-image: radial-gradient(circle at 50% 35%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 35%, #000, transparent 70%); }
-.ch-whoami { margin-top: .4rem; font-family: 'Chistan Nastaliq', Vazirmatn, serif; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 2; color: var(--color-gold-bright); text-shadow: 0 0 24px rgb(242 214 139 / .35); }
+.ch-whoami { margin: 1.1rem 0 .6rem; font-family: 'Chistan Nastaliq', Vazirmatn, serif; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 2; color: var(--color-gold-bright); text-shadow: 0 0 24px rgb(242 214 139 / .35); }
 .ch-tagline { max-width: 30rem; margin: 0 auto; font-size: .9rem; line-height: 1.9; color: rgb(246 239 225 / .72); text-align: justify; text-align-last: center; }
 
 .ch-veil { position: relative; margin: 0 auto; width: min(13.5rem, 62vw); }
@@ -53,7 +53,8 @@
 .ch-veil.is-lost .ch-portrait { box-shadow: inset 0 0 0 2px rgb(155 28 49 / .7), 0 0 50px -10px rgb(155 28 49 / .6); }
 .ch-veil figcaption { margin-top: .6rem; font-size: .75rem; line-height: 1.8; color: rgb(246 239 225 / .6); }
 .ch-photo-cap { display: block; color: rgb(246 239 225 / .8); }
-.ch-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.ch-credit a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ch-whoami.is-named { font-size: clamp(1.8rem, 7vw, 2.5rem); animation: ch-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes ch-breathe { 50% { box-shadow: inset 0 0 0 2px rgb(217 180 90 / .7), 0 0 70px -8px rgb(242 214 139 / .55); } }
 @keyframes ch-drift { from { transform: translate(-4%, 2%) rotate(0deg); } to { transform: translate(4%, -3%) rotate(8deg); } }
 
@@ -91,11 +92,13 @@
 .ch-how p { padding-bottom: .75rem; line-height: 2; color: rgb(246 239 225 / .78); text-align: justify; }
 
 /* clue tiles */
-.ch-clues { margin-top: 1.25rem; display: grid; gap: .75rem; perspective: 1200px; }
+.ch-clues { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem .5rem; perspective: 1200px; }
+.ch-clues > .is-open { grid-column: 1 / -1; }
+.ch-clues > .is-locked { grid-column: span 2; }
 .ch-clue { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .85rem; align-items: start; padding: 1rem 1.1rem; border-radius: 1.25rem; border: 1px solid rgb(217 180 90 / .25); background: linear-gradient(160deg, rgb(15 31 75 / .65), rgb(7 13 31 / .9)); }
 .ch-clue.is-open { animation: ch-in .5s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
 .ch-clue.is-fresh { animation: ch-flip .9s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 50% 0; box-shadow: 0 0 0 1px rgb(242 214 139 / .6), 0 18px 50px -20px rgb(242 214 139 / .6); }
-.ch-clue.is-locked { align-items: center; grid-template-columns: 2.4rem auto minmax(0, 1fr); border-style: dashed; border-color: rgb(217 180 90 / .18);
+.ch-clue.is-locked { align-items: center; justify-items: center; grid-template-columns: none; gap: .3rem; padding: .7rem .4rem; text-align: center; border-style: dashed; border-color: rgb(217 180 90 / .18);
   background: repeating-linear-gradient(135deg, rgb(246 239 225 / .025) 0 10px, transparent 10px 20px); }
 @keyframes ch-in { from { opacity: 0; transform: translateY(8px); } }
 @keyframes ch-flip { 0% { opacity: 0; transform: rotateX(-95deg) scale(.96); filter: brightness(2); } 60% { opacity: 1; transform: rotateX(12deg); } 100% { transform: none; filter: none; } }
@@ -103,7 +106,8 @@
 .is-locked .ch-clue-n { background: rgb(246 239 225 / .08); color: rgb(246 239 225 / .45); }
 .ch-seal { width: 1.6rem; height: 1.6rem; border-radius: 999px; background: radial-gradient(circle at 35% 35%, #c2384f, var(--color-crimson) 60%, #5e0f1d); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .25); position: relative; }
 .ch-seal::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center; font-size: .7rem; color: rgb(246 239 225 / .7); }
-.ch-clue-locked { font-size: .8rem; color: rgb(246 239 225 / .45); }
+.ch-clue-locked { font-size: .72rem; color: rgb(246 239 225 / .5); }
+.is-locked .ch-clue-n { width: 2rem; height: 2rem; font-size: .9rem; }
 .ch-clue-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
 .ch-clue-label { font-size: .78rem; font-weight: 800; color: var(--color-turquoise-soft); }
 .ch-level { font-size: .68rem; font-weight: 700; padding: .05rem .55rem; border-radius: 999px; border: 1px solid currentColor; }
@@ -141,15 +145,16 @@
 .ch-heat.is-exact i.is-on { background: #3fae6b; } .ch-heat.is-exact b { color: #8fe3b0; }
 
 /* the name box */
-.ch-play { margin-top: 1.25rem; }
+/* the box stays in reach at the foot of the screen while the reader scrolls through the clues */
+.ch-play { position: sticky; bottom: .75rem; z-index: 30; margin-top: 1.25rem; padding: .6rem; border-radius: 1.6rem; background: rgb(7 13 31 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 -10px 40px -20px #000; }
 .ch-picker { position: relative; }
 .ch-picker input { width: 100%; min-height: 3.4rem; border-radius: 999px; padding: 0 1.4rem; font-size: 1.05rem; background: rgb(246 239 225 / .06); border: 1px solid rgb(217 180 90 / .45); color: var(--color-ivory); outline: none; box-shadow: 0 0 0 0 rgb(217 180 90 / 0); transition: box-shadow .3s ease, border-color .3s ease; }
 .ch-picker input:focus { border-color: var(--color-gold-bright); box-shadow: 0 0 0 4px rgb(217 180 90 / .18), 0 0 40px -10px rgb(242 214 139 / .6); }
-.ch-hits { position: absolute; inset-inline: 0; top: calc(100% + .4rem); z-index: 20; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgb(217 180 90 / .35); background: #0c1736; box-shadow: 0 30px 60px -20px #000; }
+.ch-hits { position: absolute; inset-inline: 0; bottom: calc(100% + .4rem); max-height: 50vh; overflow-y: auto; z-index: 20; border-radius: 1.25rem; border: 1px solid rgb(217 180 90 / .35); background: #0c1736; box-shadow: 0 30px 60px -20px #000; }
 .ch-hits button { display: flex; width: 100%; justify-content: space-between; gap: 1rem; padding: .75rem 1.2rem; min-height: 2.9rem; text-align: start; }
 .ch-hits li[aria-selected="true"] button, .ch-hits button:hover { background: rgb(217 180 90 / .14); }
 .ch-hits small { color: rgb(246 239 225 / .5); }
-.ch-left { margin-top: .5rem; text-align: center; font-size: .82rem; color: rgb(246 239 225 / .55); }
+.ch-left { margin-top: .35rem; text-align: center; font-size: .82rem; color: rgb(246 239 225 / .55); }
 
 /* the end */
 .ch-end { position: relative; margin-top: 1.5rem; text-align: center; padding: 1.75rem 1.25rem; border-radius: 1.75rem; border: 1px solid rgb(217 180 90 / .45); background: radial-gradient(120% 100% at 50% 0%, rgb(217 180 90 / .2), rgb(7 13 31 / .92)); animation: ch-rise .7s cubic-bezier(.2, .8, .2, 1) both; }

@@ -2,7 +2,7 @@ import { squareOf, warmth, type Feedback, type Warmth } from '../../lib/chistan/
 import { fa } from '../../lib/format'
 
 const WARMTH: Record<Warmth, { label: string; level: number }> = {
-  exact: { label: 'خودش است!', level: 5 },
+  exact: { label: 'خودش!', level: 5 },
   hot: { label: 'داغ', level: 4 },
   warm: { label: 'گرم', level: 3 },
   cool: { label: 'خنک', level: 2 },

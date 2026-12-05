@@ -17,7 +17,7 @@ export function EndCard({ result, answer, streak, isToday, copied, onShare }: { 
       {rank && <p className="ch-rank"><span>لقب امروز شما</span><b>{rank}</b></p>}
       {result.won && (
         <p className="ch-score" aria-label={`امتیاز ${fa(score.total)}`}>
-          <span className="ch-score-calc">{fa(score.base)} {streak > 1 && <em>{mult(score.multiplier)} برای {fa(streak)} روز پیاپی</em>}</span>
+          {streak > 1 && <span className="ch-score-calc">{fa(score.base)} <em>{mult(score.multiplier)} برای {fa(streak)} روز پیاپی</em></span>}
           <span className="ch-score-total">⭐ <CountUp to={score.total} /></span>
         </p>
       )}
