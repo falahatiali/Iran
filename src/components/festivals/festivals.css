@@ -1,0 +1,112 @@
+/* Iranian festivals (/festivals, /festivals/{slug} and the home box). Motion is opt-in: every animation and
+   transition sits behind prefers-reduced-motion: no-preference. */
+@font-face {
+  font-family: 'Fest Nastaliq';
+  src: url('/fonts/NotoNastaliqUrdu-Medium-fa.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0020-0021, U+0028-0029, U+002C-002E, U+003A, U+00AB, U+00BB, U+060C, U+061B, U+061F, U+0621-063A, U+0640-0655, U+0660-0669, U+0670, U+067E, U+0686, U+0698, U+06A9, U+06AF, U+06C0, U+06CC, U+06F0-06F9, U+200C-200D, U+2013-2014;
+}
+.fest-nastaliq { font-family: 'Fest Nastaliq', 'Vazirmatn', serif; }
+
+.fi .fi-fill { fill: currentColor; fill-opacity: .16; }
+
+.fest-title {
+  background: linear-gradient(180deg, #fff6df 0%, #ffd27a 38%, #ff9a4d 68%, #c2412d 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 30px rgb(255 140 70 / .35));
+}
+.fest-hero {
+  background:
+    radial-gradient(45% 60% at 80% 40%, rgb(255 122 61 / .20), transparent 70%),
+    radial-gradient(40% 55% at 15% 20%, rgb(46 196 182 / .16), transparent 70%),
+    radial-gradient(120% 90% at 50% 120%, #2a130b, #070d1f 70%);
+}
+.fest-ember { position: absolute; bottom: -10px; border-radius: 9999px; background: #ffb067; box-shadow: 0 0 8px #ff8a4c; opacity: 0; }
+
+/* the ring */
+.fest-wheel text { font-family: inherit; }
+.fw-month { fill: none; stroke-width: 14; stroke-linecap: round; opacity: .85; }
+.fw-month-name { fill: rgb(247 241 227 / .7); font-size: 11px; font-weight: 700; }
+.fw-season { font-size: 15px; font-weight: 900; opacity: .9; }
+.fw-dot { fill: #0b1430; stroke: var(--c); stroke-width: 2.5; transition: fill .25s, stroke-width .25s; }
+.fw-ico { color: var(--c); }
+.fw-stem { stroke: var(--c); stroke-opacity: .5; stroke-width: 1.5; }
+.fw-marker { cursor: pointer; outline: none; }
+.fw-marker:hover .fw-dot, .fw-marker:focus-visible .fw-dot { fill: var(--c); stroke-width: 4; }
+.fw-marker:hover .fw-ico, .fw-marker:focus-visible .fw-ico { color: #070d1f; }
+.fw-marker:focus-visible .fw-dot { stroke: #f2d68b; }
+.fw-needle line { stroke: #f2d68b; stroke-width: 2; stroke-dasharray: 4 4; }
+.fw-needle circle { fill: #f2d68b; }
+.fw-needle { transform: rotate(var(--a)); }
+
+/* countdown */
+.fest-next { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.fest-next-glow { position: absolute; inset: -40%; background: radial-gradient(40% 40% at 25% 40%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.fest-row .fi, .fest-next h2 .fi, .fest-month .fi { color: var(--c); }
+.fest-pulse { width: .55rem; height: .55rem; border-radius: 9999px; background: #f2d68b; box-shadow: 0 0 0 0 rgb(242 214 139 / .7); }
+
+/* cards */
+.fest-card { border-color: rgb(217 180 90 / .18); }
+.fest-card:hover, .fest-card:focus-visible { border-color: color-mix(in srgb, var(--c) 70%, transparent); box-shadow: 0 24px 60px -24px var(--c); }
+.fest-card-glow { position: relative; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 55%, transparent), #070d1f 72%); }
+.fest-card-glow .fi, .fest-card-emblem .fi { color: var(--c); }
+.fest-epigraph blockquote { text-wrap: balance; }
+
+/* festival page */
+.fest-page-hero { min-height: 30rem; display: flex; align-items: flex-end; background: radial-gradient(90% 90% at 80% 10%, color-mix(in srgb, var(--c) 28%, transparent), #070d1f 70%); }
+.fest-page-hero > .relative { width: 100%; }
+.fest-hero-img { opacity: .55; }
+.fest-hero-shade { background: linear-gradient(to top, #070d1f 8%, rgb(7 13 31 / .65) 45%, rgb(7 13 31 / .25)); }
+.fest-hero-emblem { color: var(--c); opacity: .12; }
+.fest-h1-icon { color: var(--c); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 60%, transparent)); -webkit-text-fill-color: initial; }
+.fest-dropcap::first-letter { color: var(--c); }
+.fest-cite { display: inline-flex; align-items: baseline; gap: .35rem; border: 1px solid rgb(217 180 90 / .25); border-radius: 9999px; padding: .1rem .55rem; color: #f2d68b; line-height: 1.6; }
+.fest-cite:hover, .fest-cite:focus-visible { border-color: #f2d68b; background: rgb(217 180 90 / .1); }
+.fest-contested { display: inline-block; border: 1px dashed #e8743b; color: #ffb38a; border-radius: 9999px; padding: .05rem .6rem; font-size: .72rem; font-weight: 800; margin-inline-start: .5rem; vertical-align: middle; }
+.fest-verses { border: 1px solid rgb(217 180 90 / .2); background: radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--c) 14%, transparent), rgb(7 13 31 / .6)); }
+.fest-timeline { position: relative; }
+.fest-timeline::before { content: ''; position: absolute; inset-block: .4rem; inset-inline-start: .45rem; width: 2px; background: linear-gradient(var(--c), rgb(217 180 90 / .12)); }
+.fest-timeline-dot { position: absolute; inset-inline-start: 0; top: .35rem; width: 1rem; height: 1rem; border-radius: 9999px; background: #070d1f; border: 2px solid var(--c); }
+.fest-name-card { border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent), rgb(7 13 31 / .5)); }
+
+/* home box */
+.fest-banner {
+  border: 1px solid rgb(255 138 76 / .3);
+  background:
+    radial-gradient(50% 80% at 85% 30%, rgb(255 122 61 / .28), transparent 70%),
+    radial-gradient(55% 80% at 10% 80%, rgb(46 196 182 / .18), transparent 70%),
+    radial-gradient(120% 120% at 50% 110%, #2a130b, #0a0b16 72%);
+  box-shadow: 0 40px 120px -40px rgb(255 138 76 / .45), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+.fest-banner-orbit { opacity: .55; }
+.fest-orbit-item { position: absolute; left: 50%; top: 50%; transform: rotate(calc(var(--k) * 360deg / var(--n))) translateY(-10.5rem) rotate(calc(var(--k) * -360deg / var(--n))); margin: -1.4rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fest-ember { animation: fest-rise linear infinite; }
+  @keyframes fest-rise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(var(--drift, 0), -520px); opacity: 0; } }
+  .fw-month { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fw-draw .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 70ms) forwards; }
+  @keyframes fw-draw { to { stroke-dashoffset: 0; } }
+  .fw-marker > g { transform-box: fill-box; transform-origin: center; animation: fw-pop .5s cubic-bezier(.3, 1.6, .5, 1) calc(.6s + var(--i) * 45ms) both; }
+  @keyframes fw-pop { from { opacity: 0; scale: .2; } }
+  .fw-ticks { transform-origin: 0 0; animation: fw-spin 240s linear infinite; }
+  @keyframes fw-spin { to { transform: rotate(360deg); } }
+  .fw-needle { animation: fw-needle 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes fw-needle { from { transform: rotate(0deg); } }
+  .fw-dot { transition: fill .25s, stroke-width .25s; }
+  .fest-pulse { animation: fest-pulse 1.8s ease-out infinite; }
+  @keyframes fest-pulse { to { box-shadow: 0 0 0 .7rem rgb(242 214 139 / 0); } }
+  .fest-card { transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .35s; }
+  .fest-card:hover, .fest-card:focus-visible { transform: translateY(-4px); }
+  .fest-card-img { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .fest-card:hover .fest-card-img { transform: scale(1.06); }
+  .fest-card-big { animation: fest-float 6s ease-in-out infinite; }
+  @keyframes fest-float { 50% { transform: translateY(-6px); } }
+  .fest-hero-img { animation: fest-kenburns 30s ease-out both; }
+  @keyframes fest-kenburns { from { transform: scale(1.12); } }
+  .fest-banner-orbit { animation: fw-spin 90s linear infinite; }
+  .fest-banner-orbit .fest-orbit-item > svg { animation: fw-spin 90s linear infinite reverse; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-dot { transition: none; }
+}
