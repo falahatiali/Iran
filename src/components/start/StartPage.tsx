@@ -56,7 +56,7 @@ export function StartPage({ journeys }: { journeys: Journey[] }) {
         <h2 id="daily-h2" className="start-h">هر روز چیزی تازه</h2>
         <div className="start-daily">
           <a href="/#daily" onClick={go('/#daily')}><b>امروز در تاریخ ایران</b><span>آنچه پرونده‌های سایت دربارهٔ همین روز ثبت کرده‌اند، با بیت روز و فال حافظ.</span></a>
-          <a href="/chistan" onClick={go('/chistan')}><b>چیستان تاریخ</b><span>یک فرمانروا، شش حدس، سرنخ‌های مستند؛ نتیجه را با دوستانتان هم‌رسانی کنید.</span></a>
+          <a href="/chistan" onClick={go('/chistan')}><b>چیستان تاریخ</b><span>«من کیستم؟» فرمانروایی پنهان با زبان خودش چیستان می‌گوید؛ شش شمع، شش سرنخ مستند، و نتیجه‌ای برای هم‌رسانی.</span></a>
           <a href="/event/dey-1404" onClick={go('/event/dey-1404')}><b>جاویدنامان دی ۱۴۰۴</b><span>یادنامهٔ جان‌باختگان ۱۸ و ۱۹ دی، با نام‌ها و منابع.</span></a>
         </div>
       </section>

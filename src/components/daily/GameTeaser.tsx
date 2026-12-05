@@ -11,7 +11,7 @@ export function GameTeaser({ today }: { today: YMD }) {
   const date = isoDate(today)
   const r = state?.days[date]
   const st = state ? stats(state, date) : null
-  const status = r?.done ? (r.won ? `امروز را با ${fa(r.guesses.length)} حدس بردید` : 'چیستان امروز را باختید؛ فردا دوباره') : r ? `${fa(MAX_GUESSES - r.guesses.length)} حدس باقی مانده` : 'یک فرمانروا، شش حدس، سرنخ‌های مستند'
+  const status = r?.done ? (r.won ? `امروز را با ${fa(r.guesses.length)} حدس بردید` : 'چیستان امروز را باختید؛ فردا دوباره') : r ? `${fa(MAX_GUESSES - r.guesses.length)} حدس باقی مانده` : '«من کیستم؟» شش شمع، شش سرنخ مستند'
   return (
     <Link to="/chistan" className="daily-game" onClick={() => track('daily_click', { feature: 'game', to: '/chistan' })}>
       <span className="daily-game-icon" aria-hidden="true">؟</span>
