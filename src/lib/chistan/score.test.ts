@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyGuess, candlesLeft, EMPTY_STATE, potentialScore, rankOf, runOn, scoreOf, shareText, stats, streakMultiplier, warmth, type DayResult, type Feedback } from './game'
+import { applyGuess, candlesLeft, dayBefore, EMPTY_STATE, potentialScore, rankOf, runOn, scoreOf, shareText, stats, streakMultiplier, warmth, type DayResult, type Feedback } from './game'
 
 const f = (id: string, extra: Partial<Feedback> = {}): Feedback => ({ id, name: `نام ${id}`, correct: false, sameDynasty: false, direction: 'later', ...extra })
 const won = (n: number): DayResult => {
@@ -72,4 +72,10 @@ test('the share text carries points, candles and the run, and still never a name
   const l = shareText('2026-12-05', lost(), 'u', 4).split('\n')
   assert.equal(l[0], 'چیستان تاریخ #۲ · X/۶')
   assert.equal(l.at(-2), '💨'.repeat(6), 'a loss shows no run and no points')
+})
+
+test('the day before crosses months and years', () => {
+  assert.equal(dayBefore('2026-12-05'), '2026-12-04')
+  assert.equal(dayBefore('2027-01-01'), '2026-12-31')
+  assert.equal(dayBefore('2028-03-01'), '2028-02-29')
 })

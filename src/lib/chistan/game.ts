@@ -104,6 +104,9 @@ export function shareText(date: string, r: DayResult, url: string, streak = 0): 
 
 export interface Stats { played: number; won: number; streak: number; best: number; dist: number[]; points: number }
 
+/** The calendar day before an ISO date. */
+export const dayBefore = (date: string) => isoDate(fromDayNumber(dayNumber(parseIso(date)!) - 1))
+
 /** The run of consecutive won puzzles that ends on `date` (0 if that day was not won). */
 export function runOn(s: ChistanState, date: string): number {
   const won = (d: string) => s.days[d]?.won === true
