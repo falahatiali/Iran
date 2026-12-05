@@ -38,7 +38,7 @@ test('the repository lists only pages it can load', () => {
 test('the catalog is in the order of the year, with unique slugs and icons', () => {
   assert.equal(new Set(CATALOG.map((f) => f.slug)).size, CATALOG.length)
   assert.equal(new Set(CATALOG.map((f) => f.icon)).size, CATALOG.length, 'each festival has its own emblem')
-  const days = CATALOG.filter((f) => f.date.kind === 'day' || f.date.kind === 'night-before').map((f) => dayOfYear(startIn(f.date, 1405)!))
+  const days = CATALOG.filter((f) => f.date.kind === 'day' || f.date.kind === 'night-before').map((f) => { const j = startIn(f.date, 1405)!; return dayOfYear(j.m, j.d) })
   assert.deepEqual(days, [...days].sort((a, b) => a - b))
   for (const f of CATALOG) {
     assert.match(f.slug, /^[a-z]+(-[a-z]+)*$/)

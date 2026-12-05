@@ -105,7 +105,7 @@ export const PHOTOS: Record<string, FestivalPhoto[]> = {
       "src": "/media/festivals/sadeh/hushang.webp",
       "caption": "هوشنگ هنگام افکندن سنگ به سوی اژدها آتش را می‌یابد؛ برگی از نسخه‌ای از شاهنامه در موزهٔ والترز.",
       "page": "https://commons.wikimedia.org/wiki/File:Firdawsi_-_Hushang_Discovers_Fire_while_Planning_to_Kill_a_Dragon_with_a_Stone_-_Walters_W60213B_-_Full_Page.jpg",
-      "author": "Ferdowsi",
+      "author": "Walters Art Museum (text: Ferdowsi)",
       "license": "Public domain",
       "ratio": 0.642
     },
@@ -172,7 +172,7 @@ export const PHOTOS: Record<string, FestivalPhoto[]> = {
       "src": "/media/festivals/mehregan/zahhak-prisoner.webp",
       "caption": "ضحاک را دربند نزد فریدون می‌آورند؛ برگی از نسخه‌ای از شاهنامه، موزهٔ متروپولیتن.",
       "page": "https://commons.wikimedia.org/wiki/File:%22Zahhak_Brought_as_a_Prisoner_before_Faridun%22,_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP164678.jpg",
-      "author": "Ferdowsi",
+      "author": "The Metropolitan Museum of Art (text: Ferdowsi)",
       "license": "CC0",
       "ratio": 1.164
     },
