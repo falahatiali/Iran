@@ -44,6 +44,8 @@ import { Route as EraSlugRouteImport } from './routes/era/$slug'
 import { Route as Event28MordadRouteImport } from './routes/event/28-mordad'
 import { Route as EventJashn2500RouteImport } from './routes/event/jashn-2500'
 import { Route as EventMashrutehRouteImport } from './routes/event/mashruteh'
+import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
+import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
@@ -262,6 +264,16 @@ const EventJashn2500Route = EventJashn2500RouteImport.update({
 const EventMashrutehRoute = EventMashrutehRouteImport.update({
   id: '/event/mashruteh',
   path: '/event/mashruteh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
+  id: '/festivals/',
+  path: '/festivals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FestivalsSlugRoute = FestivalsSlugRouteImport.update({
+  id: '/festivals/$slug',
+  path: '/festivals/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KingSlugRoute = KingSlugRouteImport.update({
@@ -528,6 +540,7 @@ export interface FileRoutesByFullPath {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -535,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -609,6 +623,7 @@ export interface FileRoutesByTo {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -616,6 +631,7 @@ export interface FileRoutesByTo {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/civilizations': typeof CivilizationsIndexRoute
+  '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -691,6 +707,7 @@ export interface FileRoutesById {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -698,6 +715,7 @@ export interface FileRoutesById {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -774,6 +792,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
@@ -781,6 +800,7 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/u/$username'
     | '/civilizations/'
+    | '/festivals/'
     | '/library/'
     | '/shahnameh/'
     | '/en/battle/carrhae'
@@ -855,6 +875,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
@@ -862,6 +883,7 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/u/$username'
     | '/civilizations'
+    | '/festivals'
     | '/library'
     | '/shahnameh'
     | '/en/battle/carrhae'
@@ -936,6 +958,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/place/$slug'
@@ -943,6 +966,7 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/u/$username'
     | '/civilizations/'
+    | '/festivals/'
     | '/library/'
     | '/shahnameh/'
     | '/en/battle/carrhae'
@@ -1018,6 +1042,7 @@ export interface RootRouteChildren {
   Event28MordadRoute: typeof Event28MordadRoute
   EventJashn2500Route: typeof EventJashn2500Route
   EventMashrutehRoute: typeof EventMashrutehRoute
+  FestivalsSlugRoute: typeof FestivalsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
@@ -1025,6 +1050,7 @@ export interface RootRouteChildren {
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   UUsernameRoute: typeof UUsernameRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
+  FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -1310,6 +1336,20 @@ declare module '@tanstack/react-router' {
       path: '/event/mashruteh'
       fullPath: '/event/mashruteh'
       preLoaderRoute: typeof EventMashrutehRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festivals/': {
+      id: '/festivals/'
+      path: '/festivals'
+      fullPath: '/festivals/'
+      preLoaderRoute: typeof FestivalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festivals/$slug': {
+      id: '/festivals/$slug'
+      path: '/festivals/$slug'
+      fullPath: '/festivals/$slug'
+      preLoaderRoute: typeof FestivalsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/king/$slug': {
@@ -1658,6 +1698,7 @@ const rootRouteChildren: RootRouteChildren = {
   Event28MordadRoute: Event28MordadRoute,
   EventJashn2500Route: EventJashn2500Route,
   EventMashrutehRoute: EventMashrutehRoute,
+  FestivalsSlugRoute: FestivalsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   PlaceSlugRoute: PlaceSlugRoute,
@@ -1665,6 +1706,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   UUsernameRoute: UUsernameRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
+  FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,
@@ -1707,3 +1749,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
