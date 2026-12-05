@@ -107,11 +107,22 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(stat('پیاپی')).toHaveText(fa(3))
     await expect(stat('بیشترین پیاپی')).toHaveText(fa(3))
 
+    // a first-guess win on the third day of a run: the top title, 600 points × 1.2
+    await expect(end.locator('.ch-rank b')).toHaveText('پیشگوی دربار')
+    await expect(end.locator('.ch-score-total [data-value]')).toHaveAttribute('data-value', '720')
+    await expect(end.locator('.ch-score-total')).toContainText(fa(720))
+    await expect(end.locator('.ch-score-calc')).toContainText(`${fa(3)} روز پیاپی`)
+    // the stage names the answer and every candle still burns
+    await expect(page.locator('.ch-whoami')).toHaveText(answer)
+    await expect(page.locator('.ch-candle.is-lit')).toHaveCount(6)
+
     await end.getByRole('button', { name: 'هم‌رسانی نتیجه' }).click()
     await expect.poll(() => shared(page)).toContain('چیستان تاریخ #')
     const text = await shared(page)
-    expect(text).toContain(`${fa(1)}/${fa(6)}`)
+    expect(text).toContain(`${fa(1)}/${fa(6)} · ⭐ ${fa(720)}`)
     expect(text).toContain('🟩')
+    expect(text).toContain(`${'🕯️'.repeat(6)} · 🔥${fa(3)}`)
+    expect(text).not.toContain(answer)
     expect(text.trim().endsWith('/chistan')).toBe(true)
 
     await expect(page.locator('.ch-archive a[aria-current="page"]')).toHaveClass(/is-won/)
@@ -150,5 +161,92 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator('#ch-q')).toHaveCount(0)
     await end.getByRole('button', { name: 'هم‌رسانی نتیجه' }).click()
     await expect.poll(() => shared(page)).toContain(`X/${fa(6)}`)
+  })
+
+  test('the stage: a veiled medallion, six candles, a riddle voice on each clue, and a prize that shrinks with a miss', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await expect(page.locator('.ch-whoami')).toHaveText('من کیستم؟')
+    await expect(page.locator('.ch-candle.is-lit')).toHaveCount(6)
+    await expect(page.locator('.ch-ring path.is-on')).toHaveCount(1)
+    await expect(page.locator('.ch-veil img')).toHaveCount(0) // no picture while the riddle is open: it would give the answer away
+    await expect(page.locator('.ch-clue.is-open .ch-clue-lead')).toHaveCount(1)
+    await expect(page.locator('.ch-clue.is-open .ch-level')).toHaveText('بسیار دشوار')
+    await expect(page.locator('.ch-clue.is-locked')).toHaveCount(5)
+    await expect(page.locator('.ch-prize-n')).toContainText(fa(600))
+    await guessFirstHit(page, 'ا')
+    if (await page.locator('.ch-end').isVisible()) return // a lucky first guess
+    await expect(page.locator('.ch-candle.is-lit')).toHaveCount(5)
+    await expect(page.locator('.ch-candle.is-out')).toHaveCount(1)
+    await expect(page.locator('.ch-ring path.is-on')).toHaveCount(2)
+    await expect(page.locator('.ch-clue.is-fresh')).toHaveCount(1)
+    await expect(page.locator('.ch-clue.is-fresh .ch-level')).toHaveText('دشوار')
+    await expect(page.locator('.ch-prize-n')).toContainText(fa(500))
+    const row = page.locator('.ch-guess').first()
+    await expect(row.locator('.ch-heat')).toHaveAttribute('aria-label', /نزدیکی در زمان: (داغ|گرم|خنک|سرد)/)
+    await expect(row.locator('.ch-guess-hint')).toContainText(/به قدرت رسیدیم|به قدرت رسیدم/)
+    await expect(page.getByText(/سرنخ ۲ گشوده شد/)).toBeAttached()
+  })
+
+  test('sound is off until the reader turns it on, and the choice is remembered', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    const btn = page.locator('.ch-sound')
+    await expect(btn).toHaveAttribute('aria-pressed', 'false')
+    await btn.click()
+    await expect(btn).toHaveAttribute('aria-pressed', 'true')
+    await expect(btn).toContainText('صدا روشن')
+    await page.reload()
+    await hydrated(page)
+    await expect(page.locator('.ch-sound')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('the last candle makes the stage tense; a loss unveils the answer and its licensed picture', async ({ page, browser }) => {
+    const scout = await otherVisitor(browser)
+    const answer = await learnAnswer(await scout.newPage())
+    await scout.close()
+    await page.goto('/chistan')
+    await hydrated(page)
+    for (let i = 0; i < 6; i++) {
+      if (i === 5) await expect(page.locator('.ch-wrap.is-tense')).toBeVisible()
+      await page.locator('#ch-q').fill('ا')
+      const hit = page.locator('#ch-hits [role="option"] button').filter({ hasNot: page.locator('span', { hasText: new RegExp(`^${escapeRe(answer)}$`) }) }).first()
+      const before = await page.locator('.ch-guess').count()
+      await hit.click()
+      await expect(page.locator('.ch-guess')).toHaveCount(before + 1)
+    }
+    await expect(page.locator('.ch-wrap.is-tense')).toHaveCount(0)
+    await expect(page.locator('.ch-end.is-lost .ch-end-line')).toContainText('رازم این بار پنهان ماند')
+    await expect(page.locator('.ch-rank')).toHaveCount(0)
+    await expect(page.locator('.ch-whoami')).toHaveText(answer)
+    const credit = page.locator('.ch-veil .ch-credit a').first()
+    if (await credit.count()) {
+      expect(await credit.getAttribute('href')).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+      await expect(page.locator('.ch-veil img')).toHaveAttribute('alt', /.+/)
+    }
+  })
+
+  test('under reduced motion there is no burst and the score shows at once', async ({ page, browser }) => {
+    const scout = await otherVisitor(browser)
+    const answer = await learnAnswer(await scout.newPage())
+    await scout.close()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/chistan')
+    await hydrated(page)
+    await guessExact(page, answer)
+    await expect(page.locator('.ch-end.is-won')).toBeVisible()
+    await expect(page.locator('.ch-burst')).toHaveCount(0)
+    await expect(page.locator('.ch-score-total')).toContainText(fa(600))
+  })
+
+  test('with motion allowed a win sets off the burst', async ({ page, browser }) => {
+    const scout = await otherVisitor(browser)
+    const answer = await learnAnswer(await scout.newPage())
+    await scout.close()
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/chistan')
+    await hydrated(page)
+    await guessExact(page, answer)
+    await expect(page.locator('.ch-burst span').first()).toBeAttached()
   })
 })
