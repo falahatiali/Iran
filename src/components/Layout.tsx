@@ -175,6 +175,7 @@ export function Footer() {
         { href: '/provinces', label: 'ایران من' },
         { href: '/library', label: 'کتابخانهٔ ادبیات' },
         { href: '/civilizations', label: 'تمدن‌های کهن' },
+        { href: '/festivals', label: 'جشن‌های ایرانی' },
         { href: '/shahnameh', label: 'شاهنامه' },
         { href: '/cylinder', label: 'استوانهٔ کوروش' },
         { href: '/archives', label: 'بایگانی تخت‌جمشید' },

@@ -29,6 +29,7 @@ const FA: NavEntry[] = [
     { href: '/kings', label: 'فرمانروایان', under: ['king'] },
     { href: '/king/darius-i', label: 'داریوش بزرگ' },
     { href: '/civilizations', label: 'تمدن‌های کهن' },
+    { href: '/festivals', label: 'جشن‌های ایرانی', isNew: true, hint: 'از نوروز تا سده' },
     { href: '/property', label: 'حقوق مالکیت' },
   ] },
   { kind: 'group', id: 'events', label: 'رویدادها', items: [

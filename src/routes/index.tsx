@@ -5,6 +5,7 @@ import { Shamseh } from '../components/Ornament'
 import { Reveal } from '../components/Reveal'
 import { DariusPrayerTeaser } from '../components/darius/DariusPrayer'
 import { CivBanner } from '../components/civilizations/CivBanner'
+import { FestivalsBanner } from '../components/festivals/FestivalsBanner'
 import { DeyBanner } from '../components/dey1404/DeyBanner'
 import { ShareLink } from '../components/ShareLink'
 import { eraNames, fa, range } from '../lib/format'
@@ -130,6 +131,7 @@ function Home() {
       <FeaturedPicks />
       <DariusPrayerTeaser />
       <CivBanner />
+      <FestivalsBanner />
       <div className="mx-auto max-w-7xl px-4 pt-16"><FollowCta where="home" /></div>
 
       <section aria-labelledby="all-h" className="mx-auto max-w-7xl px-4 pt-20">
