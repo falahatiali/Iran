@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as CylinderRouteImport } from './routes/cylinder'
@@ -28,7 +29,9 @@ import { Route as AccountLoginRouteImport } from './routes/account/login'
 import { Route as AccountRegisterRouteImport } from './routes/account/register'
 import { Route as AccountResetRouteImport } from './routes/account/reset'
 import { Route as AccountVerifyRouteImport } from './routes/account/verify'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
@@ -99,6 +102,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchivesRoute = ArchivesRouteImport.update({
@@ -186,10 +194,20 @@ const AccountVerifyRoute = AccountVerifyRouteImport.update({
   path: '/account/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
-  id: '/admin/comments',
-  path: '/admin/comments',
-  getParentRoute: () => rootRouteImport,
+  id: '/comments',
+  path: '/comments',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const BattleCarrhaeRoute = BattleCarrhaeRouteImport.update({
   id: '/battle/carrhae',
@@ -507,6 +525,7 @@ const LibraryKhayyamNowruznameNRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
   '/chistan': typeof ChistanRoute
@@ -526,6 +545,7 @@ export interface FileRoutesByFullPath {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -547,6 +567,7 @@ export interface FileRoutesByFullPath {
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/admin/': typeof AdminIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -609,6 +630,7 @@ export interface FileRoutesByTo {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -630,6 +652,7 @@ export interface FileRoutesByTo {
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/admin': typeof AdminIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
@@ -674,6 +697,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
   '/chistan': typeof ChistanRoute
@@ -693,6 +717,7 @@ export interface FileRoutesById {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -714,6 +739,7 @@ export interface FileRoutesById {
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/admin/': typeof AdminIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -759,6 +785,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/about'
     | '/archives'
     | '/chistan'
@@ -778,6 +805,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
+    | '/admin/users'
     | '/battle/carrhae'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -799,6 +827,7 @@ export interface FileRouteTypes {
     | '/province/$slug'
     | '/shahnameh/$slug'
     | '/u/$username'
+    | '/admin/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
@@ -861,6 +890,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
+    | '/admin/users'
     | '/battle/carrhae'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -882,6 +912,7 @@ export interface FileRouteTypes {
     | '/province/$slug'
     | '/shahnameh/$slug'
     | '/u/$username'
+    | '/admin'
     | '/civilizations'
     | '/festivals'
     | '/library'
@@ -925,6 +956,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/about'
     | '/archives'
     | '/chistan'
@@ -944,6 +976,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/comments'
+    | '/admin/users'
     | '/battle/carrhae'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -965,6 +998,7 @@ export interface FileRouteTypes {
     | '/province/$slug'
     | '/shahnameh/$slug'
     | '/u/$username'
+    | '/admin/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
@@ -1009,6 +1043,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ArchivesRoute: typeof ArchivesRoute
   ChistanRoute: typeof ChistanRoute
@@ -1027,7 +1062,6 @@ export interface RootRouteChildren {
   AccountRegisterRoute: typeof AccountRegisterRoute
   AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
-  AdminCommentsRoute: typeof AdminCommentsRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
@@ -1105,6 +1139,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/archives': {
@@ -1226,12 +1267,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/comments': {
       id: '/admin/comments'
-      path: '/admin/comments'
+      path: '/comments'
       fullPath: '/admin/comments'
       preLoaderRoute: typeof AdminCommentsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/battle/carrhae': {
       id: '/battle/carrhae'
@@ -1663,8 +1718,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteRouteChildren {
+  AdminCommentsRoute: typeof AdminCommentsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminCommentsRoute: AdminCommentsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ArchivesRoute: ArchivesRoute,
   ChistanRoute: ChistanRoute,
@@ -1683,7 +1755,6 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRegisterRoute: AccountRegisterRoute,
   AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
-  AdminCommentsRoute: AdminCommentsRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,

@@ -3,8 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { adminBlockUser, adminListComments, adminModerate, adminReply } from '../../server/commentsApi'
 import type { AdminComment } from '../../lib/commentTypes'
 import { mutate } from './call'
-import { AuthForm } from './AuthForm'
-import { AccountBar } from './Thread'
 import { useSession } from './session'
 import { errorText, num, strings, timeAgo } from './strings'
 import './comments.css'
@@ -34,17 +32,7 @@ export function AdminComments() {
 
   useEffect(() => { if (me?.isAdmin) void load() }, [me, load])
 
-  if (!loaded) return <div className="ih-c-ui ih-admin"><p className="ih-c-muted">…</p></div>
-  if (!me) return (
-    <div className="ih-c-ui ih-admin ih-admin-narrow">
-      <div className="ih-c-discussion-inner"><AuthForm locale="fa" title="ورود مدیر" compact /></div>
-    </div>
-  )
-  if (!me.isAdmin) return (
-    <div className="ih-c-ui ih-admin ih-admin-narrow">
-      <div className="ih-c-discussion-inner"><p>{t.errors.forbidden}</p><AccountBar locale="fa" /></div>
-    </div>
-  )
+  if (!loaded || !me?.isAdmin) return <p className="ih-c-muted">…</p>
 
   async function act(c: AdminComment, action: 'approve' | 'reject' | 'pending' | 'delete') {
     if (action === 'delete' && !window.confirm('این نظر و پاسخ‌هایش برای همیشه پاک شوند؟')) return
@@ -61,11 +49,8 @@ export function AdminComments() {
   }
 
   return (
-    <div className="ih-c-ui ih-admin" dir="rtl">
-      <header className="ih-admin-head">
-        <h1 className="ih-admin-title">مدیریت نظرها</h1>
-        <AccountBar locale="fa" />
-      </header>
+    <div>
+      <h1 className="ih-admin-title">مدیریت نظرها</h1>
       <div className="ih-admin-bar">
         <div role="tablist" aria-label="وضعیت" className="ih-admin-tabs">
           {TABS.map(([k, label]) => (

@@ -19,7 +19,7 @@ function walk(dir: string, ext: RegExp): string[] {
 
 /** '/king/$slug' style route path for each route file */
 const routeFiles = walk(routesDir, /\.tsx$/)
-  .filter((f) => !f.endsWith('__root.tsx'))
+  .filter((f) => path.basename(f) !== '__root.tsx' && path.basename(f) !== 'route.tsx')
   .map((f) => {
     const rel = path.relative(routesDir, f).replace(/\.tsx$/, '').replace(/(^|\/)index$/, '')
     return { file: f, route: '/' + rel }
