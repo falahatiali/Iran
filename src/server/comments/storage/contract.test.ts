@@ -274,6 +274,58 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     db.close()
   })
 
+
+  test(`[${driver}] users: admin list is newest first, searchable, paginated, and never returns secrets`, async () => {
+    const db = await fresh(driver)
+    const early = await db.users.ensure('early@example.com', 100)
+    const mid = await db.users.ensure('mid@example.com', 200)
+    const late = await db.users.ensure('late@example.com', 300)
+    await db.users.setDisplayName(mid.id, 'شیرین')
+    await db.users.updateProfile(late.id, { username: 'latebird' })
+    await db.users.setPasswordHash(late.id, 'scrypt$secret-hash')
+    await db.users.setBlocked(early.id, true)
+    await db.users.markVerified(mid.id, 250)
+    await db.sessions.create({
+      idHash: 'sess-old', userId: mid.id, authMethod: 'code', createdAt: 210, expiresAt: 9e12, lastSeenAt: 220,
+      deviceId: 'dev', userAgent: 'SecretUA/1.0', ipHash: 'ip-secret', persistent: true,
+    })
+    await db.sessions.create({
+      idHash: 'sess-new', userId: mid.id, authMethod: 'password', createdAt: 260, expiresAt: 9e12, lastSeenAt: 280,
+      deviceId: 'dev2', userAgent: 'OtherUA', ipHash: 'ip-secret-2', persistent: true,
+    })
+    const all = await db.users.listForAdmin({ limit: 50, offset: 0 })
+    assert.deepEqual(all.map((u) => u.email), ['late@example.com', 'mid@example.com', 'early@example.com'])
+    const dumped = JSON.stringify(all)
+    assert.equal(dumped.includes('scrypt$secret-hash'), false)
+    assert.equal(dumped.includes('ip-secret'), false)
+    assert.equal(dumped.includes('SecretUA'), false)
+    assert.equal(dumped.includes('sess-'), false)
+    assert.ok(!all.some((u) => 'passwordHash' in u))
+    const midRow = all.find((u) => u.email === 'mid@example.com')!
+    assert.equal(midRow.displayName, 'شیرین')
+    assert.equal(midRow.lastSeenAt, 280)
+    assert.equal(midRow.lastAuthMethod, 'password')
+    assert.equal(midRow.emailVerifiedAt, 250)
+    assert.equal(all.find((u) => u.email === 'early@example.com')!.blocked, true)
+    assert.equal(all.find((u) => u.email === 'late@example.com')!.username, 'latebird')
+    assert.equal(all.find((u) => u.email === 'late@example.com')!.lastSeenAt, null)
+    assert.equal(await db.users.countForAdmin(), 3)
+    assert.equal(await db.users.countForAdmin({ createdSince: 200 }), 2)
+    assert.equal(await db.users.countForAdmin({ createdSince: 250 }), 1)
+    const named = await db.users.listForAdmin({ search: 'شیرین', limit: 50, offset: 0 })
+    assert.deepEqual(named.map((u) => u.email), ['mid@example.com'])
+    const byUser = await db.users.listForAdmin({ search: 'latebird', limit: 50, offset: 0 })
+    assert.deepEqual(byUser.map((u) => u.email), ['late@example.com'])
+    const byMail = await db.users.listForAdmin({ search: 'EARLY@', limit: 50, offset: 0 })
+    assert.deepEqual(byMail.map((u) => u.email), ['early@example.com'])
+    const page1 = await db.users.listForAdmin({ limit: 2, offset: 0 })
+    const page2 = await db.users.listForAdmin({ limit: 2, offset: 2 })
+    assert.deepEqual(page1.map((u) => u.email), ['late@example.com', 'mid@example.com'])
+    assert.deepEqual(page2.map((u) => u.email), ['early@example.com'])
+    assert.equal(await db.users.countForAdmin({ search: 'example.com' }), 3)
+    db.close()
+  })
+
   test(`[${driver}] secrets: first writer wins`, async () => {
     const db = await fresh(driver)
     assert.equal(await db.secrets.getOrCreate('auth', 'one'), 'one')

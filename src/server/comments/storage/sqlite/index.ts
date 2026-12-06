@@ -1,12 +1,36 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 
 type Row = Record<string, unknown>
 const n = (v: unknown) => (v == null ? null : Number(v))
 const s = (v: unknown) => (v == null ? null : String(v))
 const marks = (k: number) => Array.from({ length: k }, () => '?').join(',')
+/** literal substring for LIKE: %, _ and \ are themselves */
+const escapeLike = (s: string) => s.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_')
+const toAdminUser = (r: Row): AdminUserRecord => ({
+  id: Number(r.id), email: String(r.email), displayName: s(r.display_name), username: s(r.username),
+  blocked: !!Number(r.blocked), createdAt: Number(r.created_at), lastLoginAt: n(r.last_login_at),
+  emailVerifiedAt: n(r.email_verified_at), lastSeenAt: n(r.last_seen_at), lastAuthMethod: s(r.last_auth_method),
+})
+const adminSearch = (search?: string) => {
+  const q = search?.trim()
+  if (!q) return { sql: '', args: [] as unknown[] }
+  const like = `%${escapeLike(q)}%`
+  return {
+    sql: " WHERE u.email LIKE ? ESCAPE '\\' OR IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR IFNULL(u.username, '') LIKE ? ESCAPE '\\'",
+    args: [like, like, like],
+  }
+}
+const adminUserFrom = `FROM users u
+LEFT JOIN sessions s ON s.id_hash = (
+  SELECT s2.id_hash FROM sessions s2 WHERE s2.user_id = u.id
+  ORDER BY s2.last_seen_at DESC, s2.created_at DESC, s2.id_hash LIMIT 1
+)`
+const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blocked, u.created_at, u.last_login_at, u.email_verified_at,
+  s.last_seen_at, s.auth_method AS last_auth_method ${adminUserFrom}`
+
 
 const toUser = (r: Row): User => ({
   id: Number(r.id), email: String(r.email), displayName: s(r.display_name), passwordHash: s(r.password_hash),
@@ -78,6 +102,16 @@ export function sqliteStorage(db: Store): Storage {
         try { await db.run(`UPDATE users SET ${cols.join(', ')} WHERE id = ?`, [...args, id]); return true } catch (e) { if (isUnique(e)) return false; throw e }
       },
       async delete(id) { await db.run('DELETE FROM users WHERE id = ?', [id]) },
+      async listForAdmin(q) {
+        const { sql, args } = adminSearch(q.search)
+        return (await db.all<Row>(`${adminUserSelect}${sql} ORDER BY u.created_at DESC, u.id DESC LIMIT ? OFFSET ?`, [...args, q.limit, q.offset])).map(toAdminUser)
+      },
+      async countForAdmin(q = {}) {
+        const { sql, args } = adminSearch(q.search)
+        const since = q.createdSince != null ? `${sql ? ' AND' : ' WHERE'} u.created_at >= ?` : ''
+        const sinceArgs = q.createdSince != null ? [q.createdSince] : []
+        return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM users u${sql}${since}`, [...args, ...sinceArgs]))?.c ?? 0)
+      },
     },
     tokens: {
       async create(t) {

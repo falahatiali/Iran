@@ -115,6 +115,23 @@ export interface UserRepository {
   updateProfile(id: number, patch: ProfilePatch): Promise<boolean>
   /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows) */
   delete(id: number): Promise<void>
+  /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
+  listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
+  countForAdmin(q?: { search?: string; createdSince?: number }): Promise<number>
+}
+
+/** Columns the admin users list may read. No password hash, bio, avatar, or session secrets. */
+export interface AdminUserRecord {
+  id: number
+  email: string
+  displayName: string | null
+  username: string | null
+  blocked: boolean
+  createdAt: number
+  lastLoginAt: number | null
+  emailVerifiedAt: number | null
+  lastSeenAt: number | null
+  lastAuthMethod: string | null
 }
 
 export interface EmailTokenRepository {

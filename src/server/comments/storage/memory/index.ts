@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -30,6 +30,20 @@ export function memoryStorage(): Storage {
   let commentSeq = 0
   const byNewest = (a: LoginCode, b: LoginCode) => b.createdAt - a.createdAt || codeOrder.indexOf(b.id) - codeOrder.indexOf(a.id)
   const byTime = (dir: 1 | -1) => (a: Comment, b: Comment) => dir * (a.createdAt - b.createdAt || a.id - b.id)
+  const matchesAdmin = (u: User, search?: string) => {
+    const q = search?.trim().toLowerCase()
+    if (!q) return true
+    return u.email.toLowerCase().includes(q) || (u.displayName ?? '').toLowerCase().includes(q) || (u.username ?? '').toLowerCase().includes(q)
+  }
+  const toAdminUser = (u: User): AdminUserRecord => {
+    const latest = [...sessions.values()].filter((s) => s.userId === u.id).sort((a, b) => b.lastSeenAt - a.lastSeenAt || b.createdAt - a.createdAt || b.idHash.localeCompare(a.idHash))[0]
+    return {
+      id: u.id, email: u.email, displayName: u.displayName, username: u.username, blocked: u.blocked,
+      createdAt: u.createdAt, lastLoginAt: u.lastLoginAt, emailVerifiedAt: u.emailVerifiedAt,
+      lastSeenAt: latest?.lastSeenAt ?? null, lastAuthMethod: latest?.authMethod ?? null,
+    }
+  }
+
 
   return {
     driver: 'memory',
@@ -69,13 +83,22 @@ export function memoryStorage(): Storage {
       async delete(id) {
         users.delete(id)
         for (const [h, x] of sessions) if (x.userId === id) sessions.delete(h)
-        for (const [h, t] of tokens) if (t.userId === id) tokens.delete(h)
+        for (const [h, tok] of tokens) if (tok.userId === id) tokens.delete(h)
         const gone = new Set([...comments.values()].filter((c) => c.userId === id).map((c) => c.id))
         for (const c of [...comments.values()]) if (gone.has(c.id) || (c.parentId != null && gone.has(c.parentId))) removeComment(c.id)
         for (const k of [...likes.keys()]) if (likes.get(k)!.userId === id) likes.delete(k)
         reading.delete(id)
         for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
+      },
+      async listForAdmin(q) {
+        return [...users.values()].filter((u) => matchesAdmin(u, q.search))
+          .sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)
+          .slice(q.offset, q.offset + q.limit)
+          .map(toAdminUser)
+      },
+      async countForAdmin(q = {}) {
+        return [...users.values()].filter((u) => matchesAdmin(u, q.search) && (q.createdSince == null || u.createdAt >= q.createdSince)).length
       },
     },
     tokens: {
