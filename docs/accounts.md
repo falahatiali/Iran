@@ -158,7 +158,7 @@ MAIL_TRANSPORT=resend
 RESEND_API_KEY=…
 ```
 
-Optional: `ADMIN_EMAILS` (moderators), `AUTH_SECRET` (32+ characters; optional, otherwise one is generated once and kept in `comments.db` on the volume, not per process), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
+Optional: `ADMIN_EMAILS` (who may open `/admin`; comma-separated, checked at sign-in, not stored as a role), `AUTH_SECRET` (32+ characters; optional, otherwise one is generated once and kept in `comments.db` on the volume, not per process), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
 
 For local development, `MAIL_TRANSPORT=console` (the default outside production) prints each email, links included, to the server log.
 

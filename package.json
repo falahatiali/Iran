@@ -23,7 +23,9 @@
     "typecheck": "tsc --noEmit",
     "predev": "npm run db:migrate --silent && npm run db:seed --silent",
     "sitemap": "tsx scripts/sitemap.ts",
-    "sitemap:dates": "tsx scripts/sitemap-dates.ts"
+    "sitemap:dates": "tsx scripts/sitemap-dates.ts",
+    "admin:who": "tsx scripts/admin.ts who",
+    "admin:check": "tsx scripts/admin.ts check"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
