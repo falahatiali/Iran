@@ -1,8 +1,6 @@
 /* The admin users panel: only an admin sees who registered. Guests see a sign-in form; other readers are refused. */
-import fs from 'node:fs'
 import { adminEmail, asNewVisitor, dismissConsent, expect, openAccountMenu, registerAndVerify, signOutViaMenu, test, unique } from './accounts'
 
-const SHOTS = '/workspace/admin-users-shots'
 const password = 'cypress-of-kashmar'
 
 test.describe('the admin users panel', () => {
@@ -15,7 +13,7 @@ test.describe('the admin users panel', () => {
     await expect(page.getByLabel('شمار کاربران')).toHaveCount(0)
   })
 
-  test('a signed-in reader is refused, and an admin sees who registered', async ({ page }, info) => {
+  test('a signed-in reader is refused, and an admin sees who registered', async ({ page }) => {
     await asNewVisitor(page)
     const readerEmail = unique('arash')
     await registerAndVerify(page, readerEmail, password, 'آرش خواننده')
@@ -45,9 +43,7 @@ test.describe('the admin users panel', () => {
     await expect(list.getByText('آرش خواننده')).toBeVisible()
     await expect(list.getByText('مدیر آزمایش')).toHaveCount(0)
 
-    fs.mkdirSync(SHOTS, { recursive: true })
     await page.getByRole('button', { name: 'پاک کردن' }).click()
     await expect(list.getByText('مدیر آزمایش')).toBeVisible()
-    await page.screenshot({ path: `${SHOTS}/admin-users-${info.project.name}.png`, fullPage: true })
   })
 })
