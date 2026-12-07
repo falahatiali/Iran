@@ -6,14 +6,14 @@ import { track } from '../../lib/engagement'
 import { useProgress } from '../../lib/progress/useProgress'
 
 /** The daily game's door on the homepage: today's number, and the reader's own result and streak once played. */
-export function GameTeaser({ today }: { today: YMD }) {
+export function GameTeaser({ today, to = '/chistan' }: { today: YMD; to?: '/chistan' | '/tg/chistan' }) {
   const [state] = useProgress<ChistanState>('chistan', EMPTY_STATE)
   const date = isoDate(today)
   const r = state?.days[date]
   const st = state ? stats(state, date) : null
   const status = r?.done ? (r.won ? `امروز را با ${fa(r.guesses.length)} حدس بردید` : 'چیستان امروز را باختید؛ فردا دوباره') : r ? `${fa(MAX_GUESSES - r.guesses.length)} حدس باقی مانده` : '«من کیستم؟» شش شمع، شش سرنخ مستند'
   return (
-    <Link to="/chistan" className="daily-game" onClick={() => track('daily_click', { feature: 'game', to: '/chistan' })}>
+    <Link to={to} className="daily-game" onClick={() => track('daily_click', { feature: 'game', to })}>
       <span className="daily-game-icon" aria-hidden="true">؟</span>
       <span className="daily-game-body">
         <span className="daily-kicker">بازی روزانه · شمارهٔ {fa(puzzleNumber(date))}</span>
