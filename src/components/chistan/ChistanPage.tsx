@@ -17,6 +17,7 @@ import { GuessRow } from './GuessRow'
 import { Picker, type Guessable } from './Picker'
 import { StatsPanel } from './StatsPanel'
 import { Veil } from './Veil'
+import { WEB_HOST, type ChistanHost } from './host'
 import './chistan.css'
 
 function SoundToggle() {
@@ -31,7 +32,7 @@ function SoundToggle() {
 
 /** «چیستان تاریخ»: one hidden figure a day speaking in riddles, six candles for six guesses, a clue for every candle
  * blown out, points that shrink with each miss and grow with a daily run, a shareable grid and an archive. */
-export function ChistanPage({ requested }: { requested?: string }) {
+export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string; host?: ChistanHost }) {
   const day = useTehranDay()
   const today = day ? isoDate(day.today) : null
   const date = today && requested && parseIso(requested) && requested <= today && puzzleNumber(requested) >= 1 ? requested : today
@@ -66,6 +67,30 @@ export function ChistanPage({ requested }: { requested?: string }) {
     return () => window.clearTimeout(t)
   }, [shake])
 
+  const share = async () => {
+    const r = date && state ? state.days[date] : undefined
+    if (!date || !state || !r) return
+    const streak = runOn(state, date)
+    if (host.share && await host.share(date, r, streak)) { track('share', { method: 'telegram', content_type: 'game_result' }); return }
+    const text = shareText(date, r, `${SITE_URL}/chistan`, streak)
+    track('share', { method: 'copy_text', content_type: 'game_result' })
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return }
+      await navigator.clipboard.writeText(text)
+      setCopied(true); window.setTimeout(() => setCopied(false), 1800)
+    } catch { /* cancelled */ }
+  }
+  // the host (the Telegram Mini App) may offer sharing on its own button once the game is over
+  const latestShare = useRef(share)
+  useEffect(() => { latestShare.current = share })
+  const over = !!result?.done
+  useEffect(() => {
+    const ready = host.onShareReady
+    if (!ready) return
+    ready(over ? () => void latestShare.current() : null)
+    return () => ready(null)
+  }, [host, over])
+
   if (!date || !state) return <div className="ch-wrap"><div className="ch-skel" aria-busy="true" /></div>
 
   const used = new Set(result?.guesses.map((g) => g.id) ?? [])
@@ -88,23 +113,13 @@ export function ChistanPage({ requested }: { requested?: string }) {
       if (!f) return
       const next = applyGuess(result, f)
       save({ ...state, days: { ...state.days, [date]: next } })
+      host.feel?.(f.correct ? 'win' : next.done ? 'lose' : 'wrong')
       if (f.correct) { setBurst((b) => b + 1); play('win'); setSaid(`درست است! پاسخ ${f.name} بود.`) }
       else if (next.done) { setShake((s) => s + 1); play('lose'); setSaid('آخرین شمع هم خاموش شد. بازی تمام شد.') }
       else { setShake((s) => s + 1); setFresh(next.guesses.length); play('wrong'); window.setTimeout(() => play('open'), 380); setSaid(`${f.name} نبود. سرنخ ${fa(next.guesses.length + 1)} گشوده شد.`) }
       if (next.done) track('game_finish', { game: 'chistan', puzzle: puzzleNumber(date), won: next.won ? 1 : 0, guesses: next.guesses.length })
     } finally { setBusy(false) }
   }
-  const share = async () => {
-    if (!result) return
-    const text = shareText(date, result, `${SITE_URL}/chistan`, run)
-    track('share', { method: 'copy_text', content_type: 'game_result' })
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return }
-      await navigator.clipboard.writeText(text)
-      setCopied(true); window.setTimeout(() => setCopied(false), 1800)
-    } catch { /* cancelled */ }
-  }
-
   return (
     <div className={`ch-wrap${left === 1 && !result?.done ? ' is-tense' : ''}`}>
       <Burst fire={burst} />
@@ -178,7 +193,7 @@ export function ChistanPage({ requested }: { requested?: string }) {
             const r = state.days[d]
             return (
               <li key={d}>
-                <Link to="/chistan" search={d === today ? {} : { d }} aria-current={d === date ? 'page' : undefined} className={r?.done ? (r.won ? 'is-won' : 'is-lost') : r ? 'is-half' : ''}>
+                <Link to={host.route} search={d === today ? {} : { d }} aria-current={d === date ? 'page' : undefined} className={r?.done ? (r.won ? 'is-won' : 'is-lost') : r ? 'is-half' : ''}>
                   <b>#{fa(puzzleNumber(d))}</b>
                   <span>{dualLabel(parseIso(d)!).jalali}</span>
                   <i aria-hidden="true">{r?.done ? (r.won ? '🟩' : '🟥') : r ? '…' : ''}</i>
