@@ -59,3 +59,13 @@ test('coverage: every day of the Solar Hijri year shows something real, exact or
   assert.ok(exact >= 100, `exact days: ${exact}`)
   assert.ok(withFestival >= CATALOG.filter((f) => f.date.kind === 'day').length - 1)
 })
+
+test('a share card for each of the 366 days, with real text only', async () => {
+  const { birthdayCards } = await import('./og')
+  const cards = birthdayCards(today)
+  assert.equal(cards.length, 366)
+  assert.equal(new Set(cards.map((c) => c.id)).size, 366)
+  const sadeh = cards.find((c) => c.id === '11-10')!
+  assert.match(sadeh.sub!, /سده/)
+  for (const c of cards) assert.ok(c.title && c.sub && c.kicker, c.id)
+})

@@ -6,6 +6,8 @@ import { Resvg } from '@resvg/resvg-js'
 import sharp from 'sharp'
 import { cardSvg, type FontFace, type Measure, type OgCard } from '../src/lib/og/card'
 import { historyCards, libraryCards, type GhazalIndexEntry, type SaadiIndex } from '../src/lib/og/targets'
+import { birthdayCards } from '../src/server/birthday/og'
+import { tehranToday } from '../src/data/festivals/upcoming'
 
 const root = path.resolve(import.meta.dirname, '..')
 const pub = path.join(root, 'public')
@@ -49,7 +51,7 @@ async function main() {
   const ghazals = readJson<{ ghazals: GhazalIndexEntry[] }>('src/data/library/hafez/text/index.json').ghazals
   const bustan = readJson<SaadiIndex>('src/data/library/saadi/text/bustan/index.json')
   const golestan = readJson<SaadiIndex>('src/data/library/saadi/text/golestan/index.json')
-  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan)]
+  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...birthdayCards(tehranToday(new Date()))]
 
   const manifestFile = path.join(outDir, 'manifest.json')
   const old: Record<string, string> = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {}
