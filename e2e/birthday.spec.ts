@@ -54,6 +54,60 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-event').first()).toBeVisible()
   })
 
+  test('«بیشتر از این روز»: AI-written events in their own unverified frame after the story, cleaned; garbage is one calm line; never in the server HTML', async ({ page, request }) => {
+    const ssr = await (await request.get('/birthday/05-28')).text()
+    expect(ssr).not.toContain('تأییدنشده')
+    expect(ssr).not.toContain('رویداد آزمایشی')
+
+    await page.goto('/birthday/05-28')
+    await hydrated(page)
+    const more = page.getByRole('region', { name: 'بیشتر از این روز' })
+    await expect(more.locator('.bd-xday-badge')).toHaveText(/تولید هوش مصنوعی — تأییدنشده/)
+    await expect(more.locator('.bd-xday-note')).toContainText('بخشی از داده‌های منبع‌دار سایت نیستند')
+    const items = more.locator('.bd-xday-item')
+    await expect(items).toHaveCount(3)
+    // Iran first, HTML and links stripped, the duplicate, the low-confidence and the year-less items dropped
+    await expect(items.nth(0).locator('.bd-xday-item-title')).toHaveText('رویداد آزمایشی ایرانی')
+    await expect(items.nth(0)).toHaveAttribute('data-category', 'iran')
+    await expect(items.nth(0).locator('.bd-xday-years')).toContainText('۱۲۵۰ میلادی')
+    await expect(items.nth(0).locator('.bd-xday-years')).toContainText('۶۲۹ خورشیدی')
+    await expect(more.locator('a, b')).toHaveCount(0)
+    await expect(items.nth(1).locator('.bd-xday-item-title')).toHaveText('رویداد آزمایشی جهانی')
+    await expect(items.nth(2)).toContainText('حدود ۱۶۴۳ میلادی')
+    await expect(items.nth(2).locator('.bd-xday-conf')).toHaveText('اطمینان متوسط')
+    await expect(more).not.toContainText('کم‌اطمینان')
+    await expect(more).not.toContainText('بی‌سال')
+    // after the grounded story, before the share bar; the sourced events are untouched
+    const follows = (a: string, b: string) => page.evaluate(([x, y]) => { const p = document.querySelector(x!); const q = document.querySelector(y!); return !!p && !!q && !!(p.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING) }, [a, b])
+    expect(await follows('.bd-history', 'section.bd-ai')).toBe(true)
+    expect(await follows('section.bd-ai', '.bd-xday')).toBe(true)
+    expect(await follows('.bd-xday', '.bd-share-wrap')).toBe(true)
+    await expect(page.locator('.bd-event').first()).toBeVisible()
+    // no JSON-LD carries it
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents()
+    expect(ld.join(' ')).not.toContain('رویداد آزمایشی')
+
+    // the provider fails for ۲۹ اسفند: both AI sections say so calmly
+    await page.goto('/birthday/12-29')
+    await hydrated(page)
+    await expect(page.locator('.bd-xday-calm')).toContainText('در دسترس نیست')
+    // the provider answers with garbage for ۳۰ بهمن
+    await page.goto('/birthday/11-30')
+    await hydrated(page)
+    await expect(page.locator('.bd-title')).toHaveText('۳۰ بهمن')
+    await expect(page.locator('.bd-xday-calm')).toContainText('در دسترس نیست')
+    await expect(page.locator('.bd-xday-item')).toHaveCount(0)
+  })
+
+  test('inside Telegram: «بیشتر از این روز» shows under the story', async ({ page }) => {
+    await mockTelegram(page, { initData: signedInitData({ startParam: 'birthday-0528' }), startParam: 'birthday-0528' })
+    await page.goto('/tg')
+    await expect(page.locator('.bd-title')).toHaveText('۲۸ امرداد')
+    const more = page.getByRole('region', { name: 'بیشتر از این روز' })
+    await expect(more.locator('.bd-xday-item')).toHaveCount(3)
+    await expect(more.locator('.bd-xday-badge')).toContainText('تأییدنشده')
+  })
+
   test('the optional birth time: the exact moment in Tehran, day or night, minutes lived; logged with the lookup', async ({ page }) => {
     await page.goto('/birthday')
     await hydrated(page)

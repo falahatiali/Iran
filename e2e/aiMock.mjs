@@ -1,5 +1,7 @@
 /* A tiny OpenAI-compatible Chat Completions stand-in for e2e. It answers with a story built only from the fact ids
- * in the prompt, so the site's validation passes; a prompt for ۲۹ اسفند gets a 503 (the calm failure path). */
+ * in the prompt, so the site's validation passes; a prompt for ۲۹ اسفند gets a 503 (the calm failure path).
+ * A «بیشتر از این روز» prompt gets a deliberately messy list (HTML, a link, a bad item, a low-confidence item, a
+ * duplicate, world before Iran) so the site's cleaning is exercised; for ۳۰ بهمن it answers with garbage. */
 import http from 'node:http'
 import process from 'node:process'
 
@@ -13,6 +15,21 @@ http.createServer((req, res) => {
     const { messages = [] } = JSON.parse(body || '{}')
     const user = String(messages.find((m) => m.role === 'user')?.content ?? '')
     if (user.includes('۲۹ اسفند')) { res.writeHead(503).end('{"error":"down"}'); return }
+    const system = String(messages.find((m) => m.role === 'system')?.content ?? '')
+    if (system.includes('رویدادهای بیشتری را که در همان روز')) {
+      const reply = (content) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ model: 'e2e-mock', choices: [{ message: { role: 'assistant', content } }] })) }
+      if (user.includes('۳۰ بهمن')) { reply('I cannot help with that.'); return }
+      const more = [
+        { title: 'رویداد آزمایشی جهانی', description: 'توضیح آزمایشی دربارهٔ یک رویداد جهانی در این روز.', yearGregorian: 1900, category: 'world', iran: false, confidence: 'high' },
+        { title: '<b>رویداد آزمایشی ایرانی</b>', description: 'توضیح آزمایشی دربارهٔ یک رویداد ایرانی در این روز. <a href="https://example.com">پیوند</a>', yearGregorian: '۱۲۵۰', yearJalali: 629, category: 'تاریخ ایران', iran: true, confidence: 'high' },
+        { title: 'رویداد آزمایشی ایرانی', description: 'همین مورد دوباره، که باید حذف شود.', yearGregorian: 1250, category: 'iran', confidence: 'high' },
+        { title: 'مورد کم‌اطمینان', description: 'این مورد را مدل با اطمینان کم داده است.', yearGregorian: 1500, category: 'science', confidence: 'low' },
+        { title: 'بی‌سال', description: 'این مورد سال ندارد و باید حذف شود.', category: 'culture', confidence: 'high' },
+        { title: 'زادروز آزمایشی یک دانشمند', description: 'توضیح آزمایشی دربارهٔ زادروز یک دانشمند در این روز.', yearGregorian: 'حدود ۱۶۴۳', category: 'birth', confidence: 'medium' },
+      ]
+      reply('Here you go:\n```json\n' + JSON.stringify({ events: more }) + '\n```')
+      return
+    }
     const ids = [...user.matchAll(/^([a-z][\w-]*): /gm)].map((m) => m[1])
     const first = ids[0] ?? 'm'
     const story = {
