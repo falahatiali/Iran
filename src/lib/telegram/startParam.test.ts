@@ -40,12 +40,21 @@ test('the caller can refuse slugs it has no page for', () => {
 })
 
 test('every target round-trips through its start param, which stays inside Telegram\'s alphabet', () => {
-  const all: MiniAppTarget[] = [HOME, { kind: 'chistan' }, { kind: 'chistan', date: '2026-12-31' }, { kind: 'festival', slug: 'yalda' }, { kind: 'festivals' }, { kind: 'king', slug: 'darius-i' }, { kind: 'dynasty', slug: 'achaemenids' }, { kind: 'kings' }, { kind: 'javidnaman' }]
+  const all: MiniAppTarget[] = [HOME, { kind: 'chistan' }, { kind: 'chistan', date: '2026-12-31' }, { kind: 'festival', slug: 'yalda' }, { kind: 'festivals' }, { kind: 'king', slug: 'darius-i' }, { kind: 'dynasty', slug: 'achaemenids' }, { kind: 'kings' }, { kind: 'javidnaman' }, { kind: 'birthday' }, { kind: 'birthday', day: '07-16' }]
   for (const t of all) {
     const p = toStartParam(t)
     if (t.kind !== 'home') assert.ok(isStartParam(p), p)
     assert.deepEqual(parseStartParam(p), t)
   }
+})
+
+test('«تولد تو در تاریخ ایران»: the screen, or one real Solar Hijri day of it', () => {
+  assert.deepEqual(parseStartParam('birthday'), { kind: 'birthday' })
+  assert.deepEqual(parseStartParam('birthday-0716'), { kind: 'birthday', day: '07-16' })
+  assert.deepEqual(parseStartParam('birthday-1230'), { kind: 'birthday', day: '12-30' })
+  for (const bad of ['birthday-0731', 'birthday-1301', 'birthday-0700', 'birthday-716', 'birthday-x']) assert.deepEqual(parseStartParam(bad), { kind: 'birthday' }, bad)
+  assert.equal(targetHref({ kind: 'birthday', day: '07-16' }), '/tg/birthday?d=07-16')
+  assert.equal(targetHref({ kind: 'birthday' }), '/tg/birthday')
 })
 
 test('direct Mini App links', () => {

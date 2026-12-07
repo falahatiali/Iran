@@ -12,11 +12,16 @@ export type MiniAppTarget =
   | { kind: 'dynasty'; slug: string }
   | { kind: 'kings' }
   | { kind: 'javidnaman' }
+  /** «تولد تو در تاریخ ایران», optionally opened on a Solar Hijri day (MM-DD) */
+  | { kind: 'birthday'; day?: string }
 
 export const HOME: MiniAppTarget = { kind: 'home' }
 const START_PARAM = /^[A-Za-z0-9_-]{1,64}$/
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const COMPACT_DATE = /^(\d{4})(\d{2})(\d{2})$/
+/** a Solar Hijri MMDD: months 1–6 have 31 days, 7–11 have 30, Esfand up to 30 */
+const COMPACT_DAY = /^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/
+const jalaliDayOk = (m: number, d: number) => d <= (m <= 6 ? 31 : 30)
 
 export const isStartParam = (s: string) => START_PARAM.test(s)
 
@@ -29,6 +34,7 @@ export function parseStartParam(raw: string | null | undefined, exists: (kind: '
     case 'festivals': return { kind: 'festivals' }
     case 'kings': return { kind: 'kings' }
     case 'javidnaman': return { kind: 'javidnaman' }
+    case 'birthday': return { kind: 'birthday' }
     case 'home': return HOME
   }
   const dash = s.indexOf('-')
@@ -43,6 +49,10 @@ export function parseStartParam(raw: string | null | undefined, exists: (kind: '
     const ok = t.getUTCFullYear() === +y && t.getUTCMonth() === +mo - 1 && t.getUTCDate() === +d
     return ok ? { kind: 'chistan', date: `${y}-${mo}-${d}` } : { kind: 'chistan' }
   }
+  if (head === 'birthday') {
+    const m = COMPACT_DAY.exec(rest)
+    return m && jalaliDayOk(+m[1], +m[2]) ? { kind: 'birthday', day: `${m[1]}-${m[2]}` } : { kind: 'birthday' }
+  }
   if ((head === 'festival' || head === 'king' || head === 'dynasty') && SLUG.test(rest) && exists(head, rest)) return { kind: head, slug: rest }
   return HOME
 }
@@ -52,6 +62,7 @@ export function toStartParam(t: MiniAppTarget): string {
   switch (t.kind) {
     case 'home': return ''
     case 'chistan': return t.date ? `chistan-${t.date.replace(/-/g, '')}` : 'chistan'
+    case 'birthday': return t.day ? `birthday-${t.day.replace('-', '')}` : 'birthday'
     case 'festival': case 'king': case 'dynasty': return `${t.kind}-${t.slug}`.slice(0, 64)
     default: return t.kind
   }
@@ -68,6 +79,7 @@ export function targetHref(t: MiniAppTarget): string {
     case 'dynasty': return `/dynasty/${t.slug}`
     case 'kings': return '/kings'
     case 'javidnaman': return '/event/dey-1404'
+    case 'birthday': return t.day ? `/tg/birthday?d=${t.day}` : '/tg/birthday'
   }
 }
 
