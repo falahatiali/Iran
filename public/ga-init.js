@@ -15,6 +15,8 @@
     if (c && c.choice === 'granted') window.gtag('consent', 'update', { analytics_storage: 'granted' })
   } catch { /* no storage: stay denied */ }
   window.gtag('js', new Date())
+  // Telegram Mini App visits (/tg, see src/lib/analytics.ts MINI_APP_CONTENT_GROUP) count in their own content group
+  if (/^\/tg(\/|$)/.test(window.location.pathname)) window.gtag('set', { content_group: 'telegram_miniapp' })
   window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false })
   // gtag.js replays the dataLayer queue whenever it arrives, so it can wait until the page is loaded and idle:
   // it never competes with the page's own scripts, images or first interaction.

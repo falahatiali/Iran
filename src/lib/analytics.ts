@@ -12,3 +12,11 @@ export function trackPageView(href: string) {
   if (!gtag) return
   gtag('event', 'page_view', { page_path: href, page_location: window.location.href, page_title: document.title })
 }
+
+/** Tags every later event with a GA4 content group (a built-in dimension: no property setting needed). The Mini App
+ * uses it so its visits, and the site pages opened inside Telegram, read apart from the website's. */
+export const MINI_APP_CONTENT_GROUP = 'telegram_miniapp'
+export function setContentGroup(group: string) {
+  const gtag = (window as unknown as { gtag?: Gtag }).gtag
+  if (gtag) gtag('set', { content_group: group })
+}
