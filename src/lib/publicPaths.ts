@@ -12,6 +12,8 @@ import { places } from '../data/places'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
 import { eraNames } from './format'
 import { allProvinceViews } from '../server/provinces'
+import { indexableBirthdayKeys } from '../server/birthday/day'
+import { tehranToday } from '../data/festivals/upcoming'
 import { isEnglishPath, isLocaleEnabled } from './locales'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 
@@ -34,6 +36,8 @@ function allIndexablePaths(): string[] {
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
     ...festivals.list().map((f) => `/festivals/${f.slug}`),
+    // birthday days with an entry or a festival of their own; the rest are noindex
+    ...indexableBirthdayKeys(tehranToday(new Date())).map((k) => `/birthday/${k}`),
     // thin province pages are noindex until someone fills them (docs/ROADMAP.md)
     ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
   ])]

@@ -34,6 +34,8 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
+import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
+import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -220,6 +222,16 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
 const BattleCarrhaeRoute = BattleCarrhaeRouteImport.update({
   id: '/battle/carrhae',
   path: '/battle/carrhae',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BirthdayIndexRoute = BirthdayIndexRouteImport.update({
+  id: '/birthday/',
+  path: '/birthday/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BirthdayMdRoute = BirthdayMdRouteImport.update({
+  id: '/birthday/$md',
+  path: '/birthday/$md',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
@@ -566,6 +578,7 @@ export interface FileRoutesByFullPath {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/birthday/$md': typeof BirthdayMdRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -588,6 +601,7 @@ export interface FileRoutesByFullPath {
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
+  '/birthday/': typeof BirthdayIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -653,6 +667,7 @@ export interface FileRoutesByTo {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/birthday/$md': typeof BirthdayMdRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -675,6 +690,7 @@ export interface FileRoutesByTo {
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
+  '/birthday': typeof BirthdayIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
@@ -743,6 +759,7 @@ export interface FileRoutesById {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/birthday/$md': typeof BirthdayMdRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -765,6 +782,7 @@ export interface FileRoutesById {
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
+  '/birthday/': typeof BirthdayIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
@@ -834,6 +852,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
+    | '/birthday/$md'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -856,6 +875,7 @@ export interface FileRouteTypes {
     | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
+    | '/birthday/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
@@ -921,6 +941,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
+    | '/birthday/$md'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -943,6 +964,7 @@ export interface FileRouteTypes {
     | '/tg/chistan'
     | '/u/$username'
     | '/admin'
+    | '/birthday'
     | '/civilizations'
     | '/festivals'
     | '/library'
@@ -1010,6 +1032,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
+    | '/birthday/$md'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1032,6 +1055,7 @@ export interface FileRouteTypes {
     | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
+    | '/birthday/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
@@ -1098,6 +1122,7 @@ export interface RootRouteChildren {
   AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
+  BirthdayMdRoute: typeof BirthdayMdRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -1118,6 +1143,7 @@ export interface RootRouteChildren {
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   UUsernameRoute: typeof UUsernameRoute
+  BirthdayIndexRoute: typeof BirthdayIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
@@ -1335,6 +1361,20 @@ declare module '@tanstack/react-router' {
       path: '/battle/carrhae'
       fullPath: '/battle/carrhae'
       preLoaderRoute: typeof BattleCarrhaeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/birthday/': {
+      id: '/birthday/'
+      path: '/birthday'
+      fullPath: '/birthday/'
+      preLoaderRoute: typeof BirthdayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/birthday/$md': {
+      id: '/birthday/$md'
+      path: '/birthday/$md'
+      fullPath: '/birthday/$md'
+      preLoaderRoute: typeof BirthdayMdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/civilizations/': {
@@ -1826,6 +1866,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
+  BirthdayMdRoute: BirthdayMdRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
@@ -1846,6 +1887,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProvinceSlugRoute: ProvinceSlugRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   UUsernameRoute: UUsernameRoute,
+  BirthdayIndexRoute: BirthdayIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
@@ -1890,12 +1932,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

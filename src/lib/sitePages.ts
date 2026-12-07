@@ -103,6 +103,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'درباره روش‌شناسی about methodology magi magic مالکیت منابع sources',
   },
   {
+    key: 'birthday', searchable: true,
+    fa: { path: '/birthday', label: 'تولد تو در تاریخ ایران', sub: 'در روز تولدت در تاریخ ایران چه گذشته؟' },
+    keywords: 'تولد تو در تاریخ ایران زادروز روز تولد تاریخ تولد امروز در تاریخ در چنین روزی ماه تولد معنی ماه تولد جشن روز تولد سال تولد birthday on this day Iranian history birth date',
+  },
+  {
     key: 'chistan', searchable: true,
     fa: { path: '/chistan', label: 'چیستان تاریخ', sub: 'بازی روزانه: فرمانروای امروز را حدس بزنید' },
     keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
