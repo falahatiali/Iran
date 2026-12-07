@@ -3,7 +3,17 @@
  * the lookup log for the admin only. */
 import { test, expect, hydrated } from './fixtures'
 import { mockTelegram, signedInitData, tgFire, tgState } from './telegramMock'
-import { adminEmail, asNewVisitor, dismissConsent, openAccountMenu, registerAndVerify, signOutViaMenu, test as accounts, unique } from './accounts'
+import { accountTrigger, birthdayAdminEmail, asNewVisitor, dismissConsent, loginWithPassword, openAccountMenu, registerAndVerify, signOutViaMenu, test as accounts, unique } from './accounts'
+import type { Page } from '@playwright/test'
+
+const ADMIN_PASSWORD = 'cypress-of-kashmar'
+
+/** the admin account is shared by every admin suite on this worker's server: sign in if it exists, else register it */
+async function asAdmin(page: Page) {
+  await loginWithPassword(page, birthdayAdminEmail, ADMIN_PASSWORD)
+  const signedIn = await expect(accountTrigger(page)).not.toHaveAccessibleName('ورود یا ثبت‌نام', { timeout: 5000 }).then(() => true, () => false)
+  if (!signedIn) await registerAndVerify(page, birthdayAdminEmail, ADMIN_PASSWORD, 'مدیر تولدها')
+}
 
 test.describe('birthday in history', () => {
   test('pick a Solar Hijri day and the year: the reveal, the festival of that day, the age and a share link without the year', async ({ page }) => {
@@ -93,7 +103,7 @@ accounts.describe('the birthday report', () => {
     await expect(page.getByText('دسترسی ندارید.')).toBeVisible()
     await signOutViaMenu(page)
 
-    await registerAndVerify(page, adminEmail, 'cypress-of-kashmar', 'مدیر تولدها')
+    await asAdmin(page)
     await openAccountMenu(page)
     await page.getByRole('menuitem', { name: 'آمار تولدها' }).click()
     await expect(page).toHaveURL(/\/admin\/birthdays/)

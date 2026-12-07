@@ -19,6 +19,8 @@ export const origin = () => current().origin
 /** this worker's server: its throwaway folder (comments.db inside) and the env its process runs with */
 export const siteDir = () => current().dir
 export const adminEmail = 'admin@e2e.test'
+/** a second admin for the birthday report, so its suite never races the users panel for the first one */
+export const birthdayAdminEmail = 'birthdays-admin@e2e.test'
 
 async function startSite(index: number): Promise<{ site: Site; child: ChildProcess }> {
   const port = Number(process.env.E2E_ACCOUNTS_PORT ?? 3520) + index
@@ -33,7 +35,7 @@ async function startSite(index: number): Promise<{ site: Site; child: ChildProce
       HOST: '127.0.0.1',
       MAIL_TRANSPORT: 'console',
       VITE_SITE_URL: s.origin,
-      ADMIN_EMAILS: adminEmail,
+      ADMIN_EMAILS: `${adminEmail},${birthdayAdminEmail}`,
       TRUST_PROXY_HOPS: '1',
       DATABASE_URL: 'file:data/iran.db',
       COMMENTS_DATABASE_URL: `file:${path.join(dir, 'comments.db')}`,

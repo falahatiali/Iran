@@ -51,7 +51,7 @@ test.describe('Telegram Mini App', () => {
     await openTg(page)
     await expect(page.locator('.tg-fest-name')).not.toBeEmpty()
     await expect(page.locator('.tg-count dd')).toHaveCount(4)
-    await expect(page.locator('.tg-door')).toHaveCount(4)
+    await expect(page.locator('.tg-door')).toHaveCount(5)
     await expect(page.locator('.tg-dyn-chip').first()).toBeVisible()
     await expect(page.locator('#today-h')).toBeVisible()
     // a site page opened from the Mini App stays in the app (router, not a reload) and Telegram's back returns
