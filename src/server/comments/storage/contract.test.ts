@@ -22,7 +22,7 @@ const lookup = (over: Partial<NewBirthdayLookup> = {}): NewBirthdayLookup => ({
   gregorianMonth: 10, gregorianDay: 7, gregorianYear: null, userId: null, source: 'web', telegramUserId: null, device: 'mobile',
   os: 'Android', osVersion: '14', browser: 'Chrome', browserVersion: '131.0', userAgent: 'UA', language: 'fa-IR,fa;q=0.9',
   clientLanguage: 'fa-IR', tzOffset: 210, timeZone: 'Asia/Tehran', screenW: 412, screenH: 915, referrerHost: null, utmSource: null,
-  utmMedium: null, utmCampaign: null, country: 'IR', ipHash: 'ip1', visitorHash: 'v1', path: '/birthday', ...over,
+  utmMedium: null, utmCampaign: null, birthTime: null, birthTz: null, country: 'IR', ipHash: 'ip1', visitorHash: 'v1', path: '/birthday', ...over,
 })
 
 for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
@@ -331,6 +331,19 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(page1.map((u) => u.email), ['late@example.com', 'mid@example.com'])
     assert.deepEqual(page2.map((u) => u.email), ['early@example.com'])
     assert.equal(await db.users.countForAdmin({ search: 'example.com' }), 3)
+    db.close()
+  })
+
+  test(`[${driver}] ai cache: read until it expires, overwrite by key, prune the expired`, async () => {
+    const db = await fresh(driver)
+    await db.aiCache.put({ key: 'k', useCase: 'u', value: 'one', createdAt: 1, expiresAt: 100 })
+    assert.equal(await db.aiCache.get('k', 50), 'one')
+    assert.equal(await db.aiCache.get('k', 100), null)
+    await db.aiCache.put({ key: 'k', useCase: 'u', value: 'two', createdAt: 2, expiresAt: 200 })
+    assert.equal(await db.aiCache.get('k', 150), 'two')
+    await db.aiCache.put({ key: 'old', useCase: 'u', value: 'x', createdAt: 1, expiresAt: 10 })
+    assert.equal(await db.aiCache.pruneBefore(150), 1)
+    assert.equal(await db.aiCache.get('missing', 0), null)
     db.close()
   })
 

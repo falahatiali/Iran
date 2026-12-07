@@ -6,6 +6,7 @@ const copy = <T extends object>(x: T): T => ({ ...x })
 
 export function memoryStorage(): Storage {
   const users = new Map<number, User>()
+  const aiCache = new Map<string, { key: string; useCase: string; value: string; createdAt: number; expiresAt: number }>()
   const codes = new Map<string, LoginCode>()
   const codeOrder: string[] = []
   const sessions = new Map<string, Session>()
@@ -246,6 +247,11 @@ export function memoryStorage(): Storage {
       async following(id, limit) { return follows.filter((f) => f.a === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.b) },
       async followers(id, limit) { return follows.filter((f) => f.b === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.a) },
       async counts(id) { return { followers: follows.filter((f) => f.b === id).length, following: follows.filter((f) => f.a === id).length } },
+    },
+    aiCache: {
+      async get(key, now) { const e = aiCache.get(key); return e && e.expiresAt > now ? e.value : null },
+      async put(e) { aiCache.set(e.key, { ...e }) },
+      async pruneBefore(now) { let n = 0; for (const [k, e] of aiCache) if (e.expiresAt <= now) { aiCache.delete(k); n++ } return n },
     },
     birthdays: {
       async create(row) { const id = birthdays.length + 1; birthdays.push({ ...row, id, sharedAt: null, shareMethod: null }); return id },

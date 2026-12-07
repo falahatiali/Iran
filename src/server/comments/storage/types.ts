@@ -280,6 +280,9 @@ export interface BirthdayLookup {
   gregorianMonth: number
   gregorianDay: number
   gregorianYear: number | null
+  /** the birth time as entered, HH:MM, and its IANA time zone (both optional) */
+  birthTime: string | null
+  birthTz: string | null
   userId: number | null
   /** 'web' or 'telegram_miniapp' */
   source: string
@@ -355,6 +358,7 @@ export interface Storage {
   favorites: FavoriteRepository
   follows: FollowRepository
   birthdays: BirthdayLookupRepository
+  aiCache: AiCacheRepository
   close(): void
 }
 
@@ -365,3 +369,10 @@ export interface StorageOptions {
 }
 
 export type StorageFactory = (opts: StorageOptions) => Promise<Storage>
+
+/** Results of the AI layer, by a key its use case builds; an expired entry reads as missing. */
+export interface AiCacheRepository {
+  get(key: string, now: number): Promise<string | null>
+  put(entry: { key: string; useCase: string; value: string; createdAt: number; expiresAt: number }): Promise<void>
+  pruneBefore(now: number): Promise<number>
+}

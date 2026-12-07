@@ -63,6 +63,7 @@ export interface BirthdayCount { value: string | null; count: number }
 /** One row of the admin report: everything stored except the IP hash. */
 export interface AdminBirthdayRow {
   id: number; createdAt: number; calendar: string; month: number; day: number; year: number | null
+  birthTime: string | null; birthTz: string | null
   jalali: string; gregorian: string; userId: number | null; source: string; telegramUserId: number | null
   device: string; os: string | null; osVersion: string | null; browser: string | null; browserVersion: string | null
   language: string | null; clientLanguage: string | null; tzOffset: number | null; timeZone: string | null

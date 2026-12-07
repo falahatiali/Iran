@@ -5,7 +5,8 @@ import { isLeapJalali, toGregorian, toJalali, type JalaliDate } from '../../data
 
 export type BirthCalendar = 'jalali' | 'gregorian'
 
-export interface BirthdayInput { calendar: BirthCalendar; m: number; d: number; y?: number | null }
+/** `time` (HH:MM) and `tz` (IANA, Iran by default) are optional: they refine the moment, not the day (see ./moment.ts) */
+export interface BirthdayInput { calendar: BirthCalendar; m: number; d: number; y?: number | null; time?: string | null; tz?: string | null }
 
 export interface MonthDay { m: number; d: number }
 

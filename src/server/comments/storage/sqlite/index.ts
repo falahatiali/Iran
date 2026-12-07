@@ -36,7 +36,7 @@ const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blo
 const BDAY_COLS = [
   ['createdAt', 'created_at'], ['calendar', 'calendar'], ['month', 'month'], ['day', 'day'], ['year', 'year'],
   ['jalaliMonth', 'jalali_month'], ['jalaliDay', 'jalali_day'], ['jalaliYear', 'jalali_year'],
-  ['gregorianMonth', 'gregorian_month'], ['gregorianDay', 'gregorian_day'], ['gregorianYear', 'gregorian_year'],
+  ['gregorianMonth', 'gregorian_month'], ['gregorianDay', 'gregorian_day'], ['gregorianYear', 'gregorian_year'], ['birthTime', 'birth_time'], ['birthTz', 'birth_tz'],
   ['userId', 'user_id'], ['source', 'source'], ['telegramUserId', 'telegram_user_id'], ['device', 'device'], ['os', 'os'],
   ['osVersion', 'os_version'], ['browser', 'browser'], ['browserVersion', 'browser_version'], ['userAgent', 'user_agent'],
   ['language', 'language'], ['clientLanguage', 'client_language'], ['tzOffset', 'tz_offset'], ['timeZone', 'time_zone'],
@@ -317,6 +317,15 @@ export function sqliteStorage(db: Store): Storage {
         const b = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?', [id])
         return { followers: Number(a?.c ?? 0), following: Number(b?.c ?? 0) }
       },
+    },
+    aiCache: {
+      async get(key, now) {
+        return (await db.get<{ value: string }>('SELECT value FROM ai_cache WHERE key = ? AND expires_at > ?', [key, now]))?.value ?? null
+      },
+      async put(e) {
+        await db.run('INSERT INTO ai_cache (key, use_case, value, created_at, expires_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (key) DO UPDATE SET use_case = excluded.use_case, value = excluded.value, created_at = excluded.created_at, expires_at = excluded.expires_at', [e.key, e.useCase, e.value, e.createdAt, e.expiresAt])
+      },
+      async pruneBefore(now) { return db.run('DELETE FROM ai_cache WHERE expires_at <= ?', [now]) },
     },
     birthdays: {
       async create(row) {

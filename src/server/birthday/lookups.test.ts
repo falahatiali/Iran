@@ -19,7 +19,7 @@ test('client facts are checked and trimmed; nothing malformed survives', () => {
 })
 
 test('CSV never starts a cell with a formula and quotes what needs quoting', () => {
-  const csv = toCsv([{ id: 1, createdAt: 0, calendar: 'jalali', month: 7, day: 15, year: null, jalali: '07/15', gregorian: '10-07', userId: null, source: 'web', telegramUserId: null, device: 'mobile', os: '=cmd', osVersion: null, browser: 'a,b', browserVersion: null, language: 'fa', clientLanguage: null, tzOffset: 210, timeZone: null, screen: null, referrerHost: null, utm: null, country: 'IR', visitor: null, path: '/birthday', sharedAt: null, shareMethod: null }])
+  const csv = toCsv([{ id: 1, createdAt: 0, calendar: 'jalali', month: 7, day: 15, year: null, jalali: '07/15', gregorian: '10-07', birthTime: null, birthTz: null, userId: null, source: 'web', telegramUserId: null, device: 'mobile', os: '=cmd', osVersion: null, browser: 'a,b', browserVersion: null, language: 'fa', clientLanguage: null, tzOffset: 210, timeZone: null, screen: null, referrerHost: null, utm: null, country: 'IR', visitor: null, path: '/birthday', sharedAt: null, shareMethod: null }])
   const [head, row] = csv.trim().split('\r\n')
   assert.match(head, /^id,createdAt,calendar/)
   assert.match(row, /,'=cmd,/)
@@ -94,4 +94,13 @@ eachDriver((test, driver) => {
     assert.equal(csv.rows, 3)
     assert.ok(!csv.csv.includes('203.0.113'))
   })
+})
+
+test('the optional birth time is kept as HH:MM with its zone, Iran by default; a bad one is dropped', async () => {
+  const { birthTimeOf } = await import('./lookups')
+  assert.deepEqual(birthTimeOf({ time: '۰۸:۱۵' }), { birthTime: '08:15', birthTz: 'Asia/Tehran' })
+  assert.deepEqual(birthTimeOf({ time: '23:05', tz: 'Europe/Berlin' }), { birthTime: '23:05', birthTz: 'Europe/Berlin' })
+  assert.deepEqual(birthTimeOf({ time: '23:05', tz: 'Nowhere/Land' }), { birthTime: '23:05', birthTz: 'Asia/Tehran' })
+  assert.deepEqual(birthTimeOf({ time: '25:00', tz: 'Europe/Berlin' }), { birthTime: null, birthTz: null })
+  assert.deepEqual(birthTimeOf(null), { birthTime: null, birthTz: null })
 })

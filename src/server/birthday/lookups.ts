@@ -1,6 +1,7 @@
 /* «تولد تو در تاریخ ایران» statistics: one row per lookup, and the admin report over them. Pure of HTTP: the edge
  * (src/server/birthdayApi.ts) hands in the request facts and, only when Telegram's signature checked out, the
  * Telegram user id. No raw IP and no raw device cookie are stored, only keyed hashes. */
+import { IRAN_TZ, formatTime, parseBirthTime, validTz } from '../../lib/birthday/moment'
 import { AppError } from '../comments/errors'
 import type { SessionUser } from '../comments/service'
 import type { BirthdayLookup, NewBirthdayLookup } from '../comments/storage/types'
@@ -63,9 +64,17 @@ const country = (v: string | undefined) => {
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
+
+/** the optional birth time as HH:MM and its zone (Iran when a time comes without a valid zone) */
+export function birthTimeOf(raw: unknown): { birthTime: string | null; birthTz: string | null } {
+  const o = raw && typeof raw === 'object' ? raw as { time?: unknown; tz?: unknown } : {}
+  const t = parseBirthTime(o.time)
+  return t ? { birthTime: formatTime(t), birthTz: validTz(o.tz) ?? IRAN_TZ } : { birthTime: null, birthTz: null }
+}
 function toAdminRow(r: BirthdayLookup): AdminBirthdayRow {
   return {
     id: r.id, createdAt: r.createdAt, calendar: r.calendar, month: r.month, day: r.day, year: r.year,
+    birthTime: r.birthTime, birthTz: r.birthTz,
     jalali: `${r.jalaliYear != null ? `${r.jalaliYear}/` : ''}${pad(r.jalaliMonth)}/${pad(r.jalaliDay)}`,
     gregorian: `${r.gregorianYear != null ? `${r.gregorianYear}-` : ''}${pad(r.gregorianMonth)}-${pad(r.gregorianDay)}`,
     userId: r.userId, source: r.source, telegramUserId: r.telegramUserId, device: r.device, os: r.os, osVersion: r.osVersion,
@@ -76,7 +85,7 @@ function toAdminRow(r: BirthdayLookup): AdminBirthdayRow {
   }
 }
 
-const CSV_COLUMNS: (keyof AdminBirthdayRow)[] = ['id', 'createdAt', 'calendar', 'month', 'day', 'year', 'jalali', 'gregorian', 'userId', 'source', 'telegramUserId', 'device', 'os', 'osVersion', 'browser', 'browserVersion', 'language', 'clientLanguage', 'tzOffset', 'timeZone', 'screen', 'referrerHost', 'utm', 'country', 'visitor', 'path', 'sharedAt', 'shareMethod']
+const CSV_COLUMNS: (keyof AdminBirthdayRow)[] = ['id', 'createdAt', 'calendar', 'month', 'day', 'year', 'jalali', 'gregorian', 'birthTime', 'birthTz', 'userId', 'source', 'telegramUserId', 'device', 'os', 'osVersion', 'browser', 'browserVersion', 'language', 'clientLanguage', 'tzOffset', 'timeZone', 'screen', 'referrerHost', 'utm', 'country', 'visitor', 'path', 'sharedAt', 'shareMethod']
 const csvCell = (v: unknown) => {
   if (v == null) return ''
   let s = String(v)
@@ -120,6 +129,7 @@ export function birthdayLookups(ctx: AccountContext) {
         createdAt: t, calendar: b.calendar, month: typed.m, day: typed.d, year: typed.y,
         jalaliMonth: b.jalali.m, jalaliDay: b.jalali.d, jalaliYear: b.jalali.y,
         gregorianMonth: b.gregorian.m, gregorianDay: b.gregorian.d, gregorianYear: b.gregorian.y,
+        ...birthTimeOf(raw?.birthday),
         userId: user?.id ?? null,
         source: raw?.source === 'telegram_miniapp' ? 'telegram_miniapp' : 'web',
         telegramUserId: typeof req.telegramUserId === 'number' && Number.isSafeInteger(req.telegramUserId) ? req.telegramUserId : null,

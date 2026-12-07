@@ -147,6 +147,8 @@ CREATE TABLE birthday_lookups (
   gregorian_month INTEGER NOT NULL,
   gregorian_day INTEGER NOT NULL,
   gregorian_year INTEGER,
+  birth_time TEXT,
+  birth_tz TEXT,
   user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
   source TEXT NOT NULL,
   telegram_user_id INTEGER,
@@ -175,5 +177,18 @@ CREATE TABLE birthday_lookups (
 );
 CREATE INDEX birthday_lookups_created ON birthday_lookups (created_at);
 CREATE INDEX birthday_lookups_day ON birthday_lookups (jalali_month, jalali_day)`,
+  },
+  {
+    // generated text (the AI layer's results), cached by a key the use case builds, so a day is generated once
+    version: 'c0004_ai_cache',
+    up: `
+CREATE TABLE ai_cache (
+  key TEXT PRIMARY KEY,
+  use_case TEXT NOT NULL,
+  value TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX ai_cache_expires ON ai_cache (expires_at)`,
   },
 ]
