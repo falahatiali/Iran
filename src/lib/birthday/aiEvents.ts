@@ -50,3 +50,11 @@ export const aiDayEventSchema = z.object({
 export type BirthdayAiEventsResult =
   | { ok: true; events: AiDayEvent[]; cached: boolean }
   | { ok: false; reason: 'disabled' | 'unavailable' | 'busy' }
+
+/** What the page shows of an answer: the events when the AI returned some valid ones, otherwise null (show nothing:
+ * AI off, error, timeout, garbage, nothing valid, rate limited, or a network failure on the way). */
+export function aiEventsToShow(r: unknown): AiDayEvent[] | null {
+  if (!r || typeof r !== 'object') return null
+  const o = r as { ok?: unknown; events?: unknown }
+  return o.ok === true && Array.isArray(o.events) && o.events.length > 0 ? (o.events as AiDayEvent[]) : null
+}

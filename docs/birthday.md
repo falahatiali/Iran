@@ -32,7 +32,8 @@ After the sourced sections, two AI sections may load, each in its own frame and 
    the badge «تولید هوش مصنوعی — تأییدنشده» and a note that they may hold errors and are not part of the site's sourced
    data. It is kept apart from the sourced events, never stored as site data, and never in the share cards or SEO markup.
 
-If AI is off, neither shows; if a call fails, that section shows one calm line and the sourced page is untouched. See
+If AI is off, neither shows. If the story fails, it shows one calm line; «بیشتر از این روز» shows nothing at all on any
+failure, so it appears only when the AI returned valid events. The sourced page is untouched either way. See
 `docs/ai.md`.
 
 ## Sharing

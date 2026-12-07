@@ -54,7 +54,7 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-event').first()).toBeVisible()
   })
 
-  test('«بیشتر از این روز»: AI-written events in their own unverified frame after the story, cleaned; garbage is one calm line; never in the server HTML', async ({ page, request }) => {
+  test('«بیشتر از این روز»: AI-written events in their own unverified frame after the story, cleaned; a failure or garbage leaves no trace of it; never in the server HTML', async ({ page, request }) => {
     const ssr = await (await request.get('/birthday/05-28')).text()
     expect(ssr).not.toContain('تأییدنشده')
     expect(ssr).not.toContain('رویداد آزمایشی')
@@ -87,16 +87,33 @@ test.describe('birthday in history', () => {
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents()
     expect(ld.join(' ')).not.toContain('رویداد آزمایشی')
 
-    // the provider fails for ۲۹ اسفند: both AI sections say so calmly
-    await page.goto('/birthday/12-29')
-    await hydrated(page)
-    await expect(page.locator('.bd-xday-calm')).toContainText('در دسترس نیست')
+    // the section appears only with valid events. On a failure it is absent entirely: no frame, no message, no space.
+    // Wait until the AI call for this section has answered before asserting absence.
+    const absent = async (path: string) => {
+      // the section's own POST (both birthday AI sections post the birthday; the story is the other one)
+      let posts = 0
+      const both = new Promise<void>((resolve) => page.on('response', (r) => {
+        if (r.request().method() === 'POST' && r.url().includes('/_serverFn/') && (r.request().postData() ?? '').includes('"birthday"')) { posts++; if (posts >= 2) resolve() }
+      }))
+      await page.goto(path)
+      await hydrated(page)
+      await Promise.race([both, page.waitForTimeout(15_000)])
+      expect(posts).toBeGreaterThanOrEqual(2)
+      await page.waitForTimeout(500)
+      await expect(page.locator('section.bd-xday')).toHaveCount(0)
+      await expect(page.getByRole('region', { name: 'بیشتر از این روز' })).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText('تأییدنشده')
+      await expect(page.locator('.bd-xday-calm, .bd-xday-skeleton')).toHaveCount(0)
+      // the sourced page and the story's own calm line are still there
+      await expect(page.locator('.bd-event').first()).toBeVisible()
+    }
+    // the provider answers 503 for ۲۹ اسفند
+    await absent('/birthday/12-29')
+    await expect(page.locator('.bd-title')).toHaveText('۲۹ اسفند')
+    await expect(page.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
     // the provider answers with garbage for ۳۰ بهمن
-    await page.goto('/birthday/11-30')
-    await hydrated(page)
+    await absent('/birthday/11-30')
     await expect(page.locator('.bd-title')).toHaveText('۳۰ بهمن')
-    await expect(page.locator('.bd-xday-calm')).toContainText('در دسترس نیست')
-    await expect(page.locator('.bd-xday-item')).toHaveCount(0)
   })
 
   test('inside Telegram: «بیشتر از این روز» shows under the story', async ({ page }) => {

@@ -9,6 +9,8 @@ import { memoryStorage } from '../comments/storage/memory'
 import { birthdayDay } from './day'
 import { birthdayDayEventsUseCase, dayEventsCacheKey } from './aiEvents'
 import { cleanAiEvents, parseYear, plainText } from './aiEventsParse'
+import { aiEventsToShow } from '../../lib/birthday/aiEvents'
+import { AiError } from '../ai/types'
 import { birthdayStories } from './stories'
 
 const today = { y: 1405, m: 9, d: 17 }
@@ -146,4 +148,40 @@ test('«بیشتر از این روز» end to end: cleaned, cached per day, off
 
   // a day that does not exist
   assert.deepEqual(await on.birthdayAiEvents({ birthday: { calendar: 'jalali', m: 7, d: 31 } }, { ip: '1.1.1.1' }), { ok: false, reason: 'unavailable' })
+})
+
+test('the page shows «بیشتر از این روز» only for an answer with valid events; every failure shows nothing', async () => {
+  const db = memoryStorage()
+  const ctx = { db, rl: null as never, ipKey: (x: string) => `h:${x}`, now: () => Date.UTC(2026, 11, 7) }
+  const cfg = readAiConfig({ AI_ENABLED: '1', AI_BASE_URL: 'http://x', AI_MODEL: 'mock', AI_RETRIES: '0' })
+  const b = { birthday: { calendar: 'jalali', m: 5, d: 28 } }
+
+  const off = birthdayStories(ctx, createAiGateway({ config: readAiConfig({}) }))
+  assert.equal(aiEventsToShow(await off.birthdayAiEvents(b, { ip: '1.1.1.1' })), null)
+
+  const good = scripted([JSON.stringify({ events: [item({})] })])
+  const on = birthdayStories(ctx, createAiGateway({ config: cfg, client: good.client, log: () => undefined }))
+  assert.equal(aiEventsToShow(await on.birthdayAiEvents(b, { ip: '1.1.1.1' }))?.length, 1)
+
+  const failures: (string | Error)[][] = [
+    [new AiError('http', 'provider answered 503', 503)],
+    [new AiError('timeout', 'late')],
+    ['garbage', 'still garbage'],
+    [JSON.stringify({ events: [item({ confidence: 'low' })] }), JSON.stringify({ events: [] })],
+  ]
+  for (const answers of failures) {
+    const f = scripted(answers)
+    const svc = birthdayStories(ctx, createAiGateway({ config: cfg, client: f.client, log: () => undefined }))
+    assert.equal(aiEventsToShow(await svc.birthdayAiEvents(b, { ip: '1.1.1.1' })), null)
+  }
+  // rate limited
+  const rl = { exceeded: async () => true, hit: async () => undefined } as never
+  const limited = birthdayStories({ ...ctx, rl }, createAiGateway({ config: cfg, client: scripted(['{}']).client, rl, log: () => undefined }))
+  const lr = await limited.birthdayAiEvents(b, { ip: '1.1.1.1' })
+  assert.deepEqual(lr, { ok: false, reason: 'busy' })
+  assert.equal(aiEventsToShow(lr), null)
+  // the network failed on the way to the page
+  assert.equal(aiEventsToShow({ ok: false, error: 'network' }), null)
+  assert.equal(aiEventsToShow({ ok: true, events: [] }), null)
+  assert.equal(aiEventsToShow(undefined), null)
 })

@@ -248,11 +248,7 @@
 .bd-xday-conf { padding: .1rem .5rem; border-radius: 999px; color: rgb(246 239 225 / .6); border: 1px dashed rgb(246 239 225 / .3); }
 .bd-xday-item-title { margin: 0 0 .3rem; font-size: 1.05rem; font-weight: 800; line-height: 1.7; color: #f8efdc; }
 .bd-xday-text { margin: 0; line-height: 2; text-align: justify; text-justify: inter-word; color: rgb(246 239 225 / .88); }
-.bd-xday-calm { margin: 0; padding: .9rem 1rem; border-radius: 1rem; background: rgb(255 255 255 / .04); line-height: 1.9; color: rgb(246 239 225 / .8); }
-.bd-xday-skeleton { display: grid; gap: .7rem; }
-.bd-xday-skeleton span { block-size: 4.2rem; border-radius: 1rem; background: linear-gradient(90deg, rgb(255 255 255 / .04), rgb(242 184 96 / .14), rgb(255 255 255 / .04)); background-size: 200% 100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .bd-xday-skeleton span { animation: bd-shimmer 1.6s ease-in-out infinite; }
   .bd-xday-list { animation: bd-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
 }
 @media (min-width: 48rem) {

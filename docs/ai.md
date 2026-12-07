@@ -76,9 +76,10 @@ labelled as unverified. So, unlike the story, this use case does **not** ground 
   gateway, so they share its circuit breaker. Cached answers are free.
 - **Page**: `BirthdayAiEvents.tsx`, its own dashed amber frame under the story and before the share bar, with the badge
   «تولید هوش مصنوعی — تأییدنشده» and the note «این رویدادها را هوش مصنوعی از دانسته‌های خودش نوشته است. ممکن است خطا
-  داشته باشند و بخشی از داده‌های منبع‌دار سایت نیستند.» It has no links or sources on purpose. It renders nothing on
-  the server (so not in what crawlers read, and never in share cards or JSON-LD) and nothing when AI is off; when the
-  call fails it shows one calm line. Same component inside the Telegram Mini App.
+  داشته باشند و بخشی از داده‌های منبع‌دار سایت نیستند.» It has no links or sources on purpose. It appears **only** when the AI
+  returned valid events: while loading and on any failure (AI off, error, 503, timeout, garbage or invalid answer, zero
+  valid items, rate limited) it renders nothing at all, with no placeholder, message or empty space. Nothing is rendered
+  on the server either (so not in what crawlers read, and never in share cards or JSON-LD). Same component inside the Telegram Mini App.
 - **Never stored as site data**: only the `ai_cache` entry, which expires with `AI_CACHE_TTL_HOURS`.
 - **Tests**: `src/server/birthday/aiEvents.test.ts` (cleaning, fallbacks with a scripted provider, shared budget);
   e2e in `e2e/birthday.spec.ts` against `e2e/aiMock.mjs`, which answers the new prompt with a deliberately messy list.
