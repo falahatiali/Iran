@@ -47,7 +47,7 @@ eachDriver((test, driver) => {
     const t = await setup(driver)
     await t.s.recordBirthdayLookup(null, { birthday: mehr15, source: 'telegram_miniapp' }, facts({ telegramUserId: 777 }))
     assert.deepEqual(await t.s.recordBirthdayLookup(null, { birthday: mehr15 }, facts({ userAgent: 'Googlebot/2.1' })), { id: null })
-    await rejects(t.s.recordBirthdayLookup(null, { birthday: { calendar: 'jalali', m: 7, d: 31 } }, facts()), 'invalid_date')
+    await rejects(t.s.recordBirthdayLookup(null, { birthday: { calendar: 'jalali', m: 7, d: 31 } }, facts()), 'invalid_input')
     const rows = await t.storage.birthdays.list({ limit: 5, offset: 0 })
     assert.equal(rows.length, 1)
     assert.deepEqual([rows[0].source, rows[0].telegramUserId, rows[0].year, rows[0].gregorianMonth], ['telegram_miniapp', 777, null, 10])

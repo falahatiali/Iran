@@ -105,7 +105,7 @@ export function birthdayLookups(ctx: AccountContext) {
       const d = new Date(t + 12_600_000)
       const today = toJalali({ y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() })
       const b = resolveBirthday(raw?.birthday, today)
-      if (!b) throw new AppError('invalid_date')
+      if (!b) throw new AppError('invalid_input')
       const client = cleanClientFacts(raw?.client)
       const ua = parseUserAgent(req.userAgent, client.touch)
       if (ua.bot) return { id: null }

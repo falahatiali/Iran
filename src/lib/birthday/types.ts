@@ -1,6 +1,7 @@
 /* Shapes «تولد تو در تاریخ ایران» shares between its server functions and its screens. */
 import type { OnThisDay } from '../daily/types'
 import type { ResolvedBirthday } from './date'
+import type { IconKey } from '../../data/festivals/types'
 
 export interface Cited { title: string; url?: string; at?: string }
 
@@ -10,7 +11,7 @@ export interface BirthdayFestival {
   tagline: string
   dateLabel: string
   accent: string
-  icon: string
+  icon: IconKey
 }
 
 export interface BirthYearRuler { id: string; name: string; start: number; end: number | null; dynastySlug: string; dynastyName: string; accent: string }
