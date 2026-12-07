@@ -2,9 +2,10 @@
  * nothing is stored: a launch is verified per call from Telegram's signed initData, never from initDataUnsafe. */
 import { createServerFn } from '@tanstack/react-start'
 import { getRequestHeader } from '@tanstack/react-start/server'
+import { getRepositories } from './db/factory'
 import { verifyInitData } from './telegram/initData'
 import { miniAppBase } from '../lib/telegram/links'
-import type { MiniAppConfig, TelegramLaunch } from '../lib/telegram/types'
+import type { MiniAppConfig, MiniAppHome, TelegramLaunch } from '../lib/telegram/types'
 
 /** POST: the answer depends on who is asking, so no shared cache may keep it (see cacheSafety.test.ts). It needs no
  * cookie or CSRF token, since it changes nothing and the signed initData is the whole proof; it still refuses
@@ -23,3 +24,17 @@ export const verifyTelegramLaunch = createServerFn({ method: 'POST' })
 export const getMiniAppConfig = createServerFn({ method: 'GET' }).handler(async (): Promise<MiniAppConfig> => ({
   link: miniAppBase(process.env.TELEGRAM_MINIAPP_URL),
 }))
+
+/** The home screen's dynasty chips: every dynasty with a line of rulers (three or more), oldest first. Light on
+ * purpose (no events, no ruler list), from the same repositories as /kings. Public and the same for everyone. */
+export const getMiniAppHome = createServerFn({ method: 'GET' }).handler(async (): Promise<MiniAppHome> => {
+  const repo = getRepositories()
+  const [ds, rs] = await Promise.all([repo.dynasties.list(), repo.rulers.list()])
+  const count = new Map<string, number>()
+  for (const r of rs) count.set(r.dynastySlug, (count.get(r.dynastySlug) ?? 0) + 1)
+  const dynasties = ds
+    .filter((d) => (count.get(d.slug) ?? 0) >= 3)
+    .sort((a, b) => a.start - b.start)
+    .map((d) => ({ slug: d.slug, name: d.name, start: d.start, end: d.end, accent: d.accent, rulers: count.get(d.slug) ?? 0 }))
+  return { dynasties, rulers: rs.length }
+})
