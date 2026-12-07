@@ -66,8 +66,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
 function toAdminRow(r: BirthdayLookup): AdminBirthdayRow {
   return {
     id: r.id, createdAt: r.createdAt, calendar: r.calendar, month: r.month, day: r.day, year: r.year,
-    jalali: `${r.jalaliYear ?? '—'}/${pad(r.jalaliMonth)}/${pad(r.jalaliDay)}`,
-    gregorian: `${r.gregorianYear ?? '—'}-${pad(r.gregorianMonth)}-${pad(r.gregorianDay)}`,
+    jalali: `${r.jalaliYear != null ? `${r.jalaliYear}/` : ''}${pad(r.jalaliMonth)}/${pad(r.jalaliDay)}`,
+    gregorian: `${r.gregorianYear != null ? `${r.gregorianYear}-` : ''}${pad(r.gregorianMonth)}-${pad(r.gregorianDay)}`,
     userId: r.userId, source: r.source, telegramUserId: r.telegramUserId, device: r.device, os: r.os, osVersion: r.osVersion,
     browser: r.browser, browserVersion: r.browserVersion, language: r.language, clientLanguage: r.clientLanguage,
     tzOffset: r.tzOffset, timeZone: r.timeZone, screen: r.screenW && r.screenH ? `${r.screenW}×${r.screenH}` : null,

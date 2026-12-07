@@ -19,7 +19,7 @@ test('client facts are checked and trimmed; nothing malformed survives', () => {
 })
 
 test('CSV never starts a cell with a formula and quotes what needs quoting', () => {
-  const csv = toCsv([{ id: 1, createdAt: 0, calendar: 'jalali', month: 7, day: 15, year: null, jalali: '—/07/15', gregorian: '—-10-07', userId: null, source: 'web', telegramUserId: null, device: 'mobile', os: '=cmd', osVersion: null, browser: 'a,b', browserVersion: null, language: 'fa', clientLanguage: null, tzOffset: 210, timeZone: null, screen: null, referrerHost: null, utm: null, country: 'IR', visitor: null, path: '/birthday', sharedAt: null, shareMethod: null }])
+  const csv = toCsv([{ id: 1, createdAt: 0, calendar: 'jalali', month: 7, day: 15, year: null, jalali: '07/15', gregorian: '10-07', userId: null, source: 'web', telegramUserId: null, device: 'mobile', os: '=cmd', osVersion: null, browser: 'a,b', browserVersion: null, language: 'fa', clientLanguage: null, tzOffset: 210, timeZone: null, screen: null, referrerHost: null, utm: null, country: 'IR', visitor: null, path: '/birthday', sharedAt: null, shareMethod: null }])
   const [head, row] = csv.trim().split('\r\n')
   assert.match(head, /^id,createdAt,calendar/)
   assert.match(row, /,'=cmd,/)

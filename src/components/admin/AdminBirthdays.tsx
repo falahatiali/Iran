@@ -30,6 +30,12 @@ const dayLabel = (key: string | null) => {
   return m ? `${fa(+m[2])} ${MONTHS[+m[1] - 1]}` : '—'
 }
 
+/** «۱۶ تیر ۱۳۷۰» from the row's 1370/04/16 (or 04/16 without a year) */
+function jalaliLabel(j: string) {
+  const m = /^(?:(\d+)\/)?(\d{2})\/(\d{2})$/.exec(j)
+  return m ? `${fa(+m[3])} ${MONTHS[+m[2] - 1]}${m[1] ? ` ${fa(+m[1])}` : ''}` : j
+}
+
 export function AdminBirthdays() {
   const [data, setData] = useState<BirthdayReport | null>(null)
   const [error, setError] = useState('')
@@ -178,7 +184,7 @@ function Row({ r }: { r: AdminBirthdayRow }) {
   return (
     <tr>
       <td><time dateTime={new Date(r.createdAt).toISOString()}>{faDate(r.createdAt)}</time></td>
-      <th scope="row"><bdi dir="ltr">{r.jalali}</bdi><br /><small className="ih-c-muted" dir="ltr">{r.gregorian}</small></th>
+      <th scope="row">{jalaliLabel(r.jalali)}<br /><small className="ih-c-muted" dir="ltr">{r.gregorian}</small></th>
       <td>{CAL[r.calendar] ?? r.calendar}{r.userId ? <><br /><small>کاربر #{fa(r.userId)}</small></> : null}</td>
       <td>{SOURCE[r.source] ?? r.source}{r.telegramUserId ? <><br /><small dir="ltr">tg:{r.telegramUserId}</small></> : null}</td>
       <td>{DEVICE[r.device] ?? r.device}<br /><small dir="ltr">{[r.os, r.osVersion].filter(Boolean).join(' ') || '—'}</small></td>
