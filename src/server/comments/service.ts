@@ -20,6 +20,7 @@ import { libraryService } from '../accounts/library'
 import { socialService } from '../accounts/social'
 import { adminUsers } from '../accounts/adminUsers'
 import { birthdayLookups } from '../birthday/lookups'
+import { birthdayStories } from '../birthday/stories'
 import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
@@ -408,6 +409,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const flows = registration(ctx, links)
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
-  return Object.assign(accounts, ownComments(ctx), libraryService(ctx), Object.assign(socialService(ctx), adminUsers(ctx), birthdayLookups(ctx)))
+  return Object.assign(accounts, ownComments(ctx), libraryService(ctx), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), birthdayStories(ctx))))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

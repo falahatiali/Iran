@@ -8,6 +8,7 @@ import { verifyInitData } from './telegram/initData'
 import { checkCsrf, current, facts, guard, obj } from './http'
 import { resolveBirthday } from '../lib/birthday/date'
 import type { BirthdayDay, BirthdayReport } from '../lib/birthday/types'
+import type { BirthdayStoryResult } from '../lib/birthday/story'
 import { tehranToday } from '../data/festivals/upcoming'
 
 /** BIRTHDAY_LOG=off turns the log off (a staging copy, a load test); every other run keeps it. */
@@ -56,3 +57,15 @@ export const adminBirthdayReport = createServerFn({ method: 'POST' })
 
 export const adminBirthdayCsv = createServerFn({ method: 'POST' })
   .handler(async () => guard(async (s): Promise<{ csv: string; rows: number }> => s.birthdayCsv(await current(s))))
+
+/** «روایت هوش مصنوعی»: generated later than the page, grounded on the day's sourced facts; never throws to the page. */
+export const getBirthdayStory = createServerFn({ method: 'POST' })
+  .validator((d: { birthday: unknown }) => ({ birthday: obj<{ birthday?: unknown }>(d).birthday ?? null }))
+  .handler(async ({ data }) => guard(async (s): Promise<BirthdayStoryResult> => {
+    checkCsrf()
+    try {
+      return await s.birthdayStory(data, facts())
+    } catch {
+      return { ok: false, reason: 'unavailable' }
+    }
+  }))
