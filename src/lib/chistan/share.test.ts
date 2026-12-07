@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyGuess, EMPTY_STATE, shareText, squareOf, stats, visibleClues, type DayResult, type Feedback } from './game'
+import { applyGuess, EMPTY_STATE, shareLines, shareText, squareOf, stats, visibleClues, type DayResult, type Feedback } from './game'
 
 const f = (id: string, extra: Partial<Feedback> = {}): Feedback => ({ id, name: `نام ${id}`, correct: false, sameDynasty: false, direction: 'later', ...extra })
 const won = (n: number): DayResult => {
@@ -46,4 +46,12 @@ test('stats: distribution by guesses, best run and a streak that survives until 
   assert.equal(stats({ ...EMPTY_STATE, days }, '2026-12-10').streak, 0, 'a whole missed day breaks it')
   const half = { ...days, '2026-12-09': applyGuess(undefined, f('a')) }
   assert.equal(stats({ ...EMPTY_STATE, days: half }, '2026-12-09').played, 4, 'an unfinished game is not counted as played')
+})
+
+test('shareLines is the share text without the link, for share sheets that attach the link themselves', () => {
+  const r = won(2)
+  const lines = shareLines('2026-12-05', r)
+  assert.deepEqual([...lines, 'https://x'].join('\n'), shareText('2026-12-05', r, 'https://x'))
+  assert.ok(!lines.some((l) => l.includes('http')))
+  for (const g of r.guesses) assert.ok(!lines.join('\n').includes(g.name))
 })

@@ -94,12 +94,17 @@ export const rankOf = (r: DayResult | undefined) => (r?.won ? RANKS[r.guesses.le
 
 /** The spoiler-free result to paste in a chat: number, score, one square per guess, the candles left, the run. */
 export function shareText(date: string, r: DayResult, url: string, streak = 0): string {
+  return [...shareLines(date, r, streak), url].join('\n')
+}
+
+/** The spoiler-free result without the link, for share sheets that carry the link separately (Telegram's). */
+export function shareLines(date: string, r: DayResult, streak = 0): string[] {
   const score = r.won ? `${faN(r.guesses.length)}/${faN(MAX_GUESSES)}` : `X/${faN(MAX_GUESSES)}`
   const pts = r.won ? ` · ⭐ ${faN(scoreOf(r, streak).total)}` : ''
   const left = candlesLeft(r)
   const candles = '🕯️'.repeat(left) + '💨'.repeat(MAX_GUESSES - left)
   const run = r.won && streak > 1 ? ` · 🔥${faN(streak)}` : ''
-  return [`چیستان تاریخ #${faN(puzzleNumber(date))} · ${score}${pts}`, ...r.guesses.map(squareOf), `${candles}${run}`, url].join('\n')
+  return [`چیستان تاریخ #${faN(puzzleNumber(date))} · ${score}${pts}`, ...r.guesses.map(squareOf), `${candles}${run}`]
 }
 
 export interface Stats { played: number; won: number; streak: number; best: number; dist: number[]; points: number }
