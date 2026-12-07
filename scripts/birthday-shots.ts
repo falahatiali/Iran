@@ -1,6 +1,7 @@
 /* Screenshots of «تولد تو در تاریخ ایران»: the form and a rich day on a phone and a desktop, the Mini App screen, and
  * the admin report after a few lookups from different devices. Not part of CI. Needs a running production server
- * with a throwaway comments db, console mail (its output in a file) and the e2e bot token, for example:
+ * with a throwaway comments db, console mail (its output in a file), the e2e bot token and, for the AI section, the
+ * stand-in provider (node e2e/aiMock.mjs; AI_ENABLED=true AI_BASE_URL=http://127.0.0.1:3413/v1 AI_MODEL=e2e-mock), e.g.:
  *   MAIL_TRANSPORT=console ADMIN_EMAILS=admin@shots.test TELEGRAM_BOT_TOKEN=<E2E_BOT_TOKEN> \
  *     COMMENTS_DATABASE_URL=file:/tmp/shots/comments.db node .output/server/index.mjs > /tmp/shots/server.log
  *   npx tsx scripts/birthday-shots.ts <output-dir> <server-log> [base-url]   (base-url defaults to http://127.0.0.1:3000) */
@@ -23,12 +24,13 @@ async function context(o: BrowserContextOptions) {
 }
 const save = async (page: Page, name: string, full = false) => { await page.waitForTimeout(1400); await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: full }); console.log('saved', `${name}.png`) }
 
-async function lookup(page: Page, month: string, day: string, year?: string) {
+async function lookup(page: Page, month: string, day: string, year?: string, time?: string) {
   await page.goto(`${base}/birthday`)
   await page.waitForLoadState('networkidle')
   await page.locator('.bd-month', { hasText: month }).first().click()
   await page.getByRole('button', { name: `${day} ${month}`, exact: true }).click()
   if (year) await page.locator('.bd-year').fill(year)
+  if (time) await page.locator('.bd-time').fill(time)
 }
 
 const PHONE = devices['Pixel 7']
@@ -36,12 +38,18 @@ const DESK = { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 90
 for (const [tag, dev] of [['mobile', PHONE], ['desktop', DESK]] as const) {
   const ctx = await context(dev)
   const page = await ctx.newPage()
-  await lookup(page, 'بهمن', '۱۰', '۱۳۴۰')
+  await lookup(page, 'بهمن', '۱۰', '۱۳۴۰', '08:15')
   await page.evaluate(() => window.scrollTo(0, 0))
   await save(page, `${tag}-form`)
   await page.getByRole('button', { name: 'ببین در تاریخ چه گذشته' }).click()
   await page.locator('.bd-title').waitFor()
   await save(page, `${tag}-reveal`)
+  // «روایت هوش مصنوعی» arrives (or says it cannot) after the sourced page
+  await page.locator('.bd-ai-body, .bd-ai-calm').first().waitFor({ timeout: 30_000 }).catch(() => undefined)
+  await page.locator('.bd-moment').first().scrollIntoViewIfNeeded().catch(() => undefined)
+  await save(page, `${tag}-moment`)
+  await page.locator('.bd-ai').first().scrollIntoViewIfNeeded().catch(() => undefined)
+  await save(page, `${tag}-ai-story`)
   await save(page, `${tag}-rich-day-full`, true)
   await page.goto(`${base}/birthday/05-28`)
   await page.waitForLoadState('networkidle')

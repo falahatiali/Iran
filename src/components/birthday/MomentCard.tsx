@@ -30,7 +30,7 @@ export function MomentCard({ birthday, time, tz }: { birthday: ResolvedBirthday;
           <p className="bd-text">
             {sun && (sun.day ? 'روز بود؛ خورشید بر آسمان تهران' : 'شب بود؛ خورشید زیر افق تهران')}
             {sun && ` (طلوع ${hm(sun.sunrise, IRAN_TZ)}، غروب ${hm(sun.sunset, IRAN_TZ)})`}
-            {` · اختلاف با گرینویچ ${fa(offText)}`}{off === 270 && zone === IRAN_TZ ? '، ساعت تابستانی آن سال‌ها' : ''}.
+            {' · اختلاف با گرینویچ '}<bdi dir="ltr">{fa(offText)}</bdi>{off === 270 && zone === IRAN_TZ ? '، ساعت تابستانی آن سال‌ها' : ''}.
           </p>
           {m.gap && <p className="bd-hint">در آن شب ساعت‌ها یک ساعت جلو کشیده شد و این ساعت در تقویم آن سال نبود؛ همان لحظه را ساعت‌ها یک ساعت جلوتر نشان می‌دادند.</p>}
           {m.ambiguous && <p className="bd-hint">در آن شب ساعت‌ها یک ساعت عقب کشیده شد و این ساعت دو بار آمد؛ بار نخست حساب شده است.</p>}
@@ -39,7 +39,7 @@ export function MomentCard({ birthday, time, tz }: { birthday: ResolvedBirthday;
       {lived != null && (
         <ul className="bd-stats bd-moment-stats">
           <li><b>{big(lived)}</b><span>دقیقه زندگی</span><small>تا همین حالا</small></li>
-          <li><b>{big(Math.floor(lived / 60))}</b><span>ساعت زندگی</span><small>{fa(Math.floor(lived / 525_960))} سال ستاره‌ای خورشید</small></li>
+          <li><b>{big(Math.floor(lived / 60))}</b><span>ساعت زندگی</span><small>از ساعت {hm(m.utc, zone)} آن روز</small></li>
         </ul>
       )}
     </section>
