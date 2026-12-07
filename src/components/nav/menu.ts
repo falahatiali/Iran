@@ -15,6 +15,7 @@ const FA: NavEntry[] = [
   { kind: 'group', id: 'explore', label: 'کاوش', items: [
     { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
     { href: '/chistan', label: 'چیستان تاریخ', isNew: true, hint: 'هر روز یک معما' },
+    { href: '/birthday', label: 'تولد تو در تاریخ', isNew: true, hint: 'روز تولدت در تاریخ ایران' },
     { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
     { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
   ] },

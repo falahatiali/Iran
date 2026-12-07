@@ -6,6 +6,7 @@ import { TodayInHistory } from './TodayInHistory'
 import { VerseOfDay } from './VerseOfDay'
 import { useTehranDay } from './useTehranDay'
 import { GameTeaser } from './GameTeaser'
+import { BirthdayDoor } from './BirthdayDoor'
 import '../library/naskh.css'
 import './daily.css'
 
@@ -31,6 +32,7 @@ export function DailySection({ children }: { children?: ReactNode }) {
       </Reveal>
       {children}
       {day ? <GameTeaser today={day.today} /> : <div className="daily-game is-skel" aria-hidden="true" />}
+      <BirthdayDoor />
       <div className="daily-grid mt-5">
         {day ? <TodayInHistory today={day.today} /> : <article className="daily-card daily-today" aria-busy="true"><ul className="daily-skeleton">{[0, 1, 2].map((i) => <li key={i} />)}</ul></article>}
         <div className="daily-side">

@@ -152,16 +152,6 @@
 .bd-permalink { margin-top: 1rem; text-align: center; font-size: .8rem; color: rgb(246 239 225 / .5); }
 .bd-permalink a { color: var(--color-turquoise-soft); }
 
-/* the homepage door */
-.bd-door { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin-top: 1.25rem; padding: 1.1rem 1.3rem; border-radius: 1.75rem; overflow: hidden; border: 1px solid rgb(217 180 90 / .3); background: radial-gradient(30rem 12rem at 100% 0%, rgb(217 180 90 / .18), transparent 70%), linear-gradient(160deg, rgb(15 31 75 / .7), rgb(7 13 31 / .92)); transition: transform .2s, border-color .2s; }
-.bd-door:hover { transform: translateY(-2px); border-color: rgb(242 214 139 / .7); }
-.bd-door-seal { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 999px; font-size: 1.6rem; color: var(--color-night); background: radial-gradient(circle at 35% 30%, #fff1c2, var(--color-gold-bright) 45%, var(--color-gold)); box-shadow: 0 0 24px rgb(242 214 139 / .4); }
-.bd-door-body { display: grid; gap: .15rem; }
-.bd-door-title { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
-.bd-door-hint { font-size: .85rem; color: rgb(246 239 225 / .65); line-height: 1.8; }
-.bd-door-cta { font-weight: 800; color: var(--color-turquoise-soft); white-space: nowrap; }
-@media (max-width: 520px) { .bd-door { grid-template-columns: auto minmax(0, 1fr); } .bd-door-cta { grid-column: 1 / -1; justify-self: end; } }
-
 /* inside the Telegram Mini App: Telegram's own palette when it is light */
 :root[data-tg-scheme="light"] .bd-root .bd-form-card, :root[data-tg-scheme="light"] .bd-root .bd-card { background: var(--tg-theme-secondary-bg-color, #f4f4f5); border-color: rgb(0 0 0 / .08); box-shadow: none; }
 :root[data-tg-scheme="light"] .bd-root .bd-text, :root[data-tg-scheme="light"] .bd-root .bd-event-title, :root[data-tg-scheme="light"] .bd-root .bd-fest b, :root[data-tg-scheme="light"] .bd-root .bd-ruler b, :root[data-tg-scheme="light"] .bd-root .bd-month, :root[data-tg-scheme="light"] .bd-root .bd-day, :root[data-tg-scheme="light"] .bd-root .bd-stats span { color: var(--tg-theme-text-color, #111); }
