@@ -40,6 +40,9 @@ export default defineConfig({
       ENGAGE_DATABASE_URL: 'file:.e2e/engage.db',
       // a placeholder channel, so the follow CTA's Telegram button can be checked
       TELEGRAM_CHANNEL_URL: 'https://t.me/iiraan_e2e',
+      // a throwaway token (no real bot; also in e2e/telegramMock.ts) so the Mini App's launch check can be exercised
+      TELEGRAM_BOT_TOKEN: '123456789:AAE2eTokenThatIsNotARealBot_xyz00',
+      TELEGRAM_MINIAPP_URL: 'https://t.me/iiraan_e2e_bot/app',
     },
   },
 })

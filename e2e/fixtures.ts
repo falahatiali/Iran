@@ -11,7 +11,10 @@ export const test = base.extend<{ errors: string[] }>({
   }, { auto: true }],
   context: async ({ context }, use) => {
     await context.addInitScript(() => {
-      if (!localStorage.getItem('iiraan-consent')) localStorage.setItem('iiraan-consent', JSON.stringify({ choice: 'denied', date: new Date().toISOString() }))
+      // a third-party frame (the Telegram Web test) may have no storage at all
+      try {
+        if (!localStorage.getItem('iiraan-consent')) localStorage.setItem('iiraan-consent', JSON.stringify({ choice: 'denied', date: new Date().toISOString() }))
+      } catch { /* storage denied */ }
     })
     await use(context)
   },
