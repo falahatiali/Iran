@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
-import { ADAPTERS, DEFAULT_DRIVER, createStorage, selectedDriver, type DriverName, type NewComment, type Storage } from './index'
+import { ADAPTERS, DEFAULT_DRIVER, createStorage, selectedDriver, type DriverName, type NewBirthdayLookup, type NewComment, type Storage } from './index'
 
 async function fresh(driver: DriverName): Promise<Storage> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `ih-contract-${driver}-`))
@@ -15,6 +15,14 @@ async function fresh(driver: DriverName): Promise<Storage> {
 const comment = (over: Partial<NewComment> = {}): NewComment => ({
   pagePath: '/king/darius-i', anchor: 'a~1', quote: null, blockText: null, parentId: null, userId: 1, body: 'body',
   status: 'pending', isAdmin: false, locale: 'fa', createdAt: 1000, moderatedAt: null, moderatedBy: null, ipHash: null, ...over,
+})
+
+const lookup = (over: Partial<NewBirthdayLookup> = {}): NewBirthdayLookup => ({
+  createdAt: 1000, calendar: 'jalali', month: 7, day: 15, year: null, jalaliMonth: 7, jalaliDay: 15, jalaliYear: null,
+  gregorianMonth: 10, gregorianDay: 7, gregorianYear: null, userId: null, source: 'web', telegramUserId: null, device: 'mobile',
+  os: 'Android', osVersion: '14', browser: 'Chrome', browserVersion: '131.0', userAgent: 'UA', language: 'fa-IR,fa;q=0.9',
+  clientLanguage: 'fa-IR', tzOffset: 210, timeZone: 'Asia/Tehran', screenW: 412, screenH: 915, referrerHost: null, utmSource: null,
+  utmMedium: null, utmCampaign: null, country: 'IR', ipHash: 'ip1', visitorHash: 'v1', path: '/birthday', ...over,
 })
 
 for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
@@ -323,6 +331,34 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(page1.map((u) => u.email), ['late@example.com', 'mid@example.com'])
     assert.deepEqual(page2.map((u) => u.email), ['early@example.com'])
     assert.equal(await db.users.countForAdmin({ search: 'example.com' }), 3)
+    db.close()
+  })
+
+  test(`[${driver}] birthdays: store, share once per owner, count, group and page`, async () => {
+    const db = await fresh(driver)
+    const a = await db.birthdays.create(lookup())
+    const b = await db.birthdays.create(lookup({ createdAt: 2000, calendar: 'gregorian', month: 10, day: 7, year: 1991, jalaliYear: 1370, gregorianYear: 1991, visitorHash: 'v2', device: 'desktop', os: 'Windows', country: null }))
+    await db.birthdays.create(lookup({ createdAt: 3000, jalaliMonth: 1, jalaliDay: 1, visitorHash: null, ipHash: 'ip9', source: 'telegram_miniapp', telegramUserId: 42 }))
+    assert.notEqual(a, b)
+    assert.equal(await db.birthdays.markShared(a, 'someone-else', 5000, 'copy'), false)
+    assert.equal(await db.birthdays.markShared(a, 'v1', 5000, 'web_share'), true)
+    assert.equal(await db.birthdays.markShared(a, 'v1', 6000, 'copy'), true)
+    const [newest, , oldest] = await db.birthdays.list({ limit: 10, offset: 0 })
+    assert.equal(newest.telegramUserId, 42)
+    assert.deepEqual([oldest.id, oldest.sharedAt, oldest.shareMethod, oldest.tzOffset, oldest.year, oldest.os], [a, 5000, 'web_share', 210, null, 'Android'])
+    assert.deepEqual((await db.birthdays.list({ limit: 1, offset: 1 })).map((r) => r.id), [b])
+    assert.equal(await db.birthdays.count(), 3)
+    assert.equal(await db.birthdays.count({ since: 2000 }), 2)
+    assert.equal(await db.birthdays.count({ shared: true }), 1)
+    assert.equal(await db.birthdays.count({ withYear: true }), 1)
+    assert.equal(await db.birthdays.count({ signedIn: true }), 0)
+    assert.equal(await db.birthdays.countVisitors(), 3)
+    assert.deepEqual(await db.birthdays.breakdown('birthday', { limit: 5 }), [{ value: '07-15', count: 2 }, { value: '01-01', count: 1 }])
+    assert.deepEqual(await db.birthdays.breakdown('country', { limit: 5 }), [{ value: 'IR', count: 2 }, { value: null, count: 1 }])
+    assert.deepEqual(await db.birthdays.breakdown('jalaliMonth', { limit: 1 }), [{ value: '7', count: 2 }])
+    assert.deepEqual(await db.birthdays.breakdown('language', { limit: 5 }), [{ value: 'fa', count: 3 }])
+    assert.deepEqual(await db.birthdays.breakdown('createdDay', { limit: 5 }), [{ value: '1970-01-01', count: 3 }])
+    assert.deepEqual(await db.birthdays.breakdown('device', { since: 2500, limit: 5 }), [{ value: 'mobile', count: 1 }])
     db.close()
   })
 

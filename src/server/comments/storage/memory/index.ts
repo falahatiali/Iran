@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -18,6 +18,17 @@ export function memoryStorage(): Storage {
   const reading = new Map<number, Map<string, ReadingEntry>>()
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
+  const birthdays: BirthdayLookup[] = []
+  const bdayMatch = (r: BirthdayLookup, f: BirthdayFilter = {}) =>
+    (f.since == null || r.createdAt >= f.since) && (f.shared == null || (r.sharedAt != null) === f.shared)
+    && (f.withYear == null || (r.year != null) === f.withYear) && (f.signedIn == null || (r.userId != null) === f.signedIn)
+  const p2 = (x: number) => String(x).padStart(2, '0')
+  const BDAY_GROUP: Record<BirthdayField, (r: BirthdayLookup) => string | null> = {
+    birthday: (r) => `${p2(r.jalaliMonth)}-${p2(r.jalaliDay)}`, jalaliMonth: (r) => String(r.jalaliMonth), device: (r) => r.device,
+    os: (r) => r.os, browser: (r) => r.browser, source: (r) => r.source, country: (r) => r.country, calendar: (r) => r.calendar,
+    referrerHost: (r) => r.referrerHost, utmSource: (r) => r.utmSource, language: (r) => (r.language ? r.language.slice(0, 2).toLowerCase() : null),
+    createdDay: (r) => new Date(r.createdAt + 12_600_000).toISOString().slice(0, 10),
+  }
   const newUser = (email: string, displayName: string | null, now: number): User => ({
     id: ++userSeq, email, displayName, passwordHash: null, blocked: false, createdAt: now, lastLoginAt: null,
     username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true,
@@ -82,6 +93,7 @@ export function memoryStorage(): Storage {
       },
       async delete(id) {
         users.delete(id)
+        for (const b of birthdays) if (b.userId === id) b.userId = null
         for (const [h, x] of sessions) if (x.userId === id) sessions.delete(h)
         for (const [h, tok] of tokens) if (tok.userId === id) tokens.delete(h)
         const gone = new Set([...comments.values()].filter((c) => c.userId === id).map((c) => c.id))
@@ -234,6 +246,26 @@ export function memoryStorage(): Storage {
       async following(id, limit) { return follows.filter((f) => f.a === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.b) },
       async followers(id, limit) { return follows.filter((f) => f.b === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.a) },
       async counts(id) { return { followers: follows.filter((f) => f.b === id).length, following: follows.filter((f) => f.a === id).length } },
+    },
+    birthdays: {
+      async create(row) { const id = birthdays.length + 1; birthdays.push({ ...row, id, sharedAt: null, shareMethod: null }); return id },
+      async markShared(id, visitorHash, at, method) {
+        const r = birthdays.find((b) => b.id === id && b.visitorHash === visitorHash)
+        if (!r) return false
+        r.sharedAt ??= at
+        r.shareMethod ??= method
+        return true
+      },
+      async count(f) { return birthdays.filter((r) => bdayMatch(r, f)).length },
+      async countVisitors(f) { return new Set(birthdays.filter((r) => bdayMatch(r, f)).map((r) => r.visitorHash ?? r.ipHash)).size },
+      async breakdown(field, q) {
+        const counts = new Map<string | null, number>()
+        for (const r of birthdays) if (bdayMatch(r, { since: q.since })) { const v = BDAY_GROUP[field](r); counts.set(v, (counts.get(v) ?? 0) + 1) }
+        return [...counts].map(([value, count]) => ({ value, count }))
+          .sort((a, b) => b.count - a.count || (a.value === b.value ? 0 : a.value === null ? -1 : b.value === null ? 1 : a.value < b.value ? -1 : 1))
+          .slice(0, q.limit)
+      },
+      async list(q) { return [...birthdays].sort((a, b) => b.createdAt - a.createdAt || b.id - a.id).slice(q.offset, q.offset + q.limit).map(copy) },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },

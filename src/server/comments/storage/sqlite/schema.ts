@@ -129,4 +129,51 @@ CREATE TABLE follows (
 );
 CREATE INDEX follows_followee ON follows (followee_id)`,
   },
+  {
+    // «تولد تو در تاریخ ایران»: one row per lookup, for the site's own statistics. Additive (blue/green safe).
+    // No raw IP and no raw device cookie: both only as keyed hashes.
+    version: 'c0003_birthday_lookups',
+    up: `
+CREATE TABLE birthday_lookups (
+  id INTEGER PRIMARY KEY,
+  created_at INTEGER NOT NULL,
+  calendar TEXT NOT NULL CHECK (calendar IN ('jalali', 'gregorian')),
+  month INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  year INTEGER,
+  jalali_month INTEGER NOT NULL,
+  jalali_day INTEGER NOT NULL,
+  jalali_year INTEGER,
+  gregorian_month INTEGER NOT NULL,
+  gregorian_day INTEGER NOT NULL,
+  gregorian_year INTEGER,
+  user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  source TEXT NOT NULL,
+  telegram_user_id INTEGER,
+  device TEXT NOT NULL,
+  os TEXT,
+  os_version TEXT,
+  browser TEXT,
+  browser_version TEXT,
+  user_agent TEXT,
+  language TEXT,
+  client_language TEXT,
+  tz_offset INTEGER,
+  time_zone TEXT,
+  screen_w INTEGER,
+  screen_h INTEGER,
+  referrer_host TEXT,
+  utm_source TEXT,
+  utm_medium TEXT,
+  utm_campaign TEXT,
+  country TEXT,
+  ip_hash TEXT,
+  visitor_hash TEXT,
+  path TEXT,
+  shared_at INTEGER,
+  share_method TEXT
+);
+CREATE INDEX birthday_lookups_created ON birthday_lookups (created_at);
+CREATE INDEX birthday_lookups_day ON birthday_lookups (jalali_month, jalali_day)`,
+  },
 ]

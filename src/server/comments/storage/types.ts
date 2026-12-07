@@ -264,6 +264,82 @@ export interface SecretRepository {
   getOrCreate(name: string, value: string): Promise<string>
 }
 
+/** One «تولد تو در تاریخ ایران» lookup, kept for the site's own statistics. No raw IP: only a keyed hash. */
+export interface BirthdayLookup {
+  id: number
+  createdAt: number
+  /** the calendar the reader typed the date in */
+  calendar: 'jalali' | 'gregorian'
+  /** the day as typed */
+  month: number
+  day: number
+  year: number | null
+  jalaliMonth: number
+  jalaliDay: number
+  jalaliYear: number | null
+  gregorianMonth: number
+  gregorianDay: number
+  gregorianYear: number | null
+  userId: number | null
+  /** 'web' or 'telegram_miniapp' */
+  source: string
+  /** only when Telegram's signed launch data was verified on the server */
+  telegramUserId: number | null
+  device: string
+  os: string | null
+  osVersion: string | null
+  browser: string | null
+  browserVersion: string | null
+  userAgent: string | null
+  /** the Accept-Language header, cut short */
+  language: string | null
+  /** the browser's own language (navigator.language) */
+  clientLanguage: string | null
+  /** minutes east of UTC, as the browser reports it */
+  tzOffset: number | null
+  timeZone: string | null
+  screenW: number | null
+  screenH: number | null
+  referrerHost: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  /** two letters from Cloudflare's CF-IPCountry */
+  country: string | null
+  ipHash: string | null
+  /** keyed hash of the browser's anonymous device cookie */
+  visitorHash: string | null
+  /** the page the form was on */
+  path: string | null
+  sharedAt: number | null
+  shareMethod: string | null
+}
+
+export type NewBirthdayLookup = Omit<BirthdayLookup, 'id' | 'sharedAt' | 'shareMethod'>
+
+/** Columns the admin report can group by. `birthday` is the Solar Hijri MM-DD; `createdDay` the Tehran day of the lookup. */
+export type BirthdayField = 'birthday' | 'jalaliMonth' | 'device' | 'os' | 'browser' | 'source' | 'country' | 'calendar' | 'referrerHost' | 'utmSource' | 'language' | 'createdDay'
+
+export interface BirthdayFilter {
+  since?: number
+  shared?: boolean
+  withYear?: boolean
+  signedIn?: boolean
+}
+
+export interface BirthdayLookupRepository {
+  create(row: NewBirthdayLookup): Promise<number>
+  /** marks a lookup shared; only the visitor who made it can (false otherwise) */
+  markShared(id: number, visitorHash: string, at: number, method: string): Promise<boolean>
+  count(f?: BirthdayFilter): Promise<number>
+  /** distinct visitors (the device-cookie hash, or the IP hash when there is none) */
+  countVisitors(f?: BirthdayFilter): Promise<number>
+  /** rows per value, most first, then by value */
+  breakdown(field: BirthdayField, q: { since?: number; limit: number }): Promise<{ value: string | null; count: number }[]>
+  /** newest first */
+  list(q: { limit: number; offset: number }): Promise<BirthdayLookup[]>
+}
+
 /** Everything the comments system persists. One adapter = one implementation of this. */
 export interface Storage {
   readonly driver: string
@@ -278,6 +354,7 @@ export interface Storage {
   reading: ReadingRepository
   favorites: FavoriteRepository
   follows: FollowRepository
+  birthdays: BirthdayLookupRepository
   close(): void
 }
 

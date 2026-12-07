@@ -1,6 +1,6 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 
 type Row = Record<string, unknown>
@@ -31,6 +31,41 @@ LEFT JOIN sessions s ON s.id_hash = (
 const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blocked, u.created_at, u.last_login_at, u.email_verified_at,
   s.last_seen_at, s.auth_method AS last_auth_method ${adminUserFrom}`
 
+
+/* birthday_lookups: domain field ⇄ column, in table order */
+const BDAY_COLS = [
+  ['createdAt', 'created_at'], ['calendar', 'calendar'], ['month', 'month'], ['day', 'day'], ['year', 'year'],
+  ['jalaliMonth', 'jalali_month'], ['jalaliDay', 'jalali_day'], ['jalaliYear', 'jalali_year'],
+  ['gregorianMonth', 'gregorian_month'], ['gregorianDay', 'gregorian_day'], ['gregorianYear', 'gregorian_year'],
+  ['userId', 'user_id'], ['source', 'source'], ['telegramUserId', 'telegram_user_id'], ['device', 'device'], ['os', 'os'],
+  ['osVersion', 'os_version'], ['browser', 'browser'], ['browserVersion', 'browser_version'], ['userAgent', 'user_agent'],
+  ['language', 'language'], ['clientLanguage', 'client_language'], ['tzOffset', 'tz_offset'], ['timeZone', 'time_zone'],
+  ['screenW', 'screen_w'], ['screenH', 'screen_h'], ['referrerHost', 'referrer_host'], ['utmSource', 'utm_source'],
+  ['utmMedium', 'utm_medium'], ['utmCampaign', 'utm_campaign'], ['country', 'country'], ['ipHash', 'ip_hash'],
+  ['visitorHash', 'visitor_hash'], ['path', 'path'],
+] as const
+const BDAY_NUM = new Set(['createdAt', 'month', 'day', 'year', 'jalaliMonth', 'jalaliDay', 'jalaliYear', 'gregorianMonth', 'gregorianDay', 'gregorianYear', 'userId', 'telegramUserId', 'tzOffset', 'screenW', 'screenH'])
+const toBirthday = (r: Row): BirthdayLookup => {
+  const o: Record<string, unknown> = { id: Number(r.id), sharedAt: n(r.shared_at), shareMethod: s(r.share_method) }
+  for (const [k, c] of BDAY_COLS) o[k] = BDAY_NUM.has(k) ? n(r[c]) : s(r[c])
+  return o as unknown as BirthdayLookup
+}
+/** Tehran has kept UTC+3:30 all year since 1401 (2022); the lookups table is newer than that. */
+const TEHRAN_SEC = 12_600
+const BDAY_GROUP: Record<BirthdayField, string> = {
+  birthday: "printf('%02d-%02d', jalali_month, jalali_day)", jalaliMonth: "CAST(jalali_month AS TEXT)", device: 'device', os: 'os',
+  browser: 'browser', source: 'source', country: 'country', calendar: 'calendar', referrerHost: 'referrer_host', utmSource: 'utm_source',
+  language: "lower(substr(language, 1, 2))", createdDay: `date(created_at / 1000 + ${TEHRAN_SEC}, 'unixepoch')`,
+}
+const bdayWhere = (f: BirthdayFilter = {}) => {
+  const w: string[] = []
+  const args: unknown[] = []
+  if (f.since != null) { w.push('created_at >= ?'); args.push(f.since) }
+  if (f.shared != null) w.push(f.shared ? 'shared_at IS NOT NULL' : 'shared_at IS NULL')
+  if (f.withYear != null) w.push(f.withYear ? 'year IS NOT NULL' : 'year IS NULL')
+  if (f.signedIn != null) w.push(f.signedIn ? 'user_id IS NOT NULL' : 'user_id IS NULL')
+  return { sql: w.length ? ` WHERE ${w.join(' AND ')}` : '', args }
+}
 
 const toUser = (r: Row): User => ({
   id: Number(r.id), email: String(r.email), displayName: s(r.display_name), passwordHash: s(r.password_hash),
@@ -281,6 +316,35 @@ export function sqliteStorage(db: Store): Storage {
         const a = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE followee_id = ?', [id])
         const b = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?', [id])
         return { followers: Number(a?.c ?? 0), following: Number(b?.c ?? 0) }
+      },
+    },
+    birthdays: {
+      async create(row) {
+        const r = await db.get<{ id: number }>(
+          `INSERT INTO birthday_lookups (${BDAY_COLS.map(([, c]) => c).join(', ')}) VALUES (${marks(BDAY_COLS.length)}) RETURNING id`,
+          BDAY_COLS.map(([k]) => row[k] ?? null),
+        )
+        return Number(r!.id)
+      },
+      async markShared(id, visitorHash, at, method) {
+        return (await db.run('UPDATE birthday_lookups SET shared_at = COALESCE(shared_at, ?), share_method = COALESCE(share_method, ?) WHERE id = ? AND visitor_hash = ?', [at, method, id, visitorHash])) > 0
+      },
+      async count(f) {
+        const w = bdayWhere(f)
+        return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM birthday_lookups${w.sql}`, w.args))?.c ?? 0)
+      },
+      async countVisitors(f) {
+        const w = bdayWhere(f)
+        return Number((await db.get<{ c: number }>(`SELECT COUNT(DISTINCT COALESCE(visitor_hash, ip_hash)) AS c FROM birthday_lookups${w.sql}`, w.args))?.c ?? 0)
+      },
+      async breakdown(field, q) {
+        const expr = BDAY_GROUP[field]
+        const w = bdayWhere({ since: q.since })
+        const rows = await db.all<{ v: unknown; c: number }>(`SELECT ${expr} AS v, COUNT(*) AS c FROM birthday_lookups${w.sql} GROUP BY v ORDER BY c DESC, v LIMIT ?`, [...w.args, q.limit])
+        return rows.map((r) => ({ value: s(r.v), count: Number(r.c) }))
+      },
+      async list(q) {
+        return (await db.all<Row>('SELECT * FROM birthday_lookups ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?', [q.limit, q.offset])).map(toBirthday)
       },
     },
     secrets: {
