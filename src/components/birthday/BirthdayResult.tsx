@@ -4,6 +4,7 @@ import { Link } from '@tanstack/react-router'
 import type { CSSProperties, ReactNode } from 'react'
 import { MONTHS, formatJalali } from '../../data/festivals/calendar'
 import { ageOn, dayNumberDate, nextBirthday } from '../../lib/birthday/age'
+import { hijriLunar } from '../../lib/birthday/moment'
 import type { BirthdayDay, Cited } from '../../lib/birthday/types'
 import type { DayEntry } from '../../lib/daily/types'
 import { fa, range } from '../../lib/format'
@@ -68,15 +69,20 @@ export interface BirthdayResultProps {
   /** the reader's Tehran day (Solar Hijri), once mounted; the age and countdown need it */
   today: { y: number; m: number; d: number } | null
   share?: ReactNode
+  /** the exact moment card (a year and a time were given) */
+  moment?: ReactNode
+  /** «روایت هوش مصنوعی», after the sourced sections */
+  ai?: ReactNode
 }
 
-export function BirthdayResult({ day, today, share }: BirthdayResultProps) {
+export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResultProps) {
   const b = day.birthday
   const birth = b.jalali.y != null ? { y: b.jalali.y, m: b.jalali.m, d: b.jalali.d } : null
   const age = birth && today ? ageOn(birth, today) : null
   const next = today ? nextBirthday(b.jalali, today) : null
   const thisYearG = today ? today.y + 621 : new Date().getFullYear()
   const fest = day.festivals[0]
+  const lunar = b.gregorian.y != null ? hijriLunar({ y: b.gregorian.y, m: b.gregorian.m, d: b.gregorian.d }) : null
   let i = 0
 
   return (
@@ -94,6 +100,7 @@ export function BirthdayResult({ day, today, share }: BirthdayResultProps) {
           {b.approximate && <span className="bd-approx" title="بی سال، روز میلادی در برخی سال‌ها یک روز جابه‌جا می‌شود"> · در بیشتر سال‌ها</span>}
           {age && <span> · زاده‌شده در روز {age.weekday}</span>}
         </p>
+        {lunar && <p className="bd-sub bd-lunar">{lunar.label} <span className="bd-approx" title="به حساب گاه‌شماری قمری حسابی؛ تاریخ رسمی قمری در ایران با رؤیت ماه است و ممکن است یک روز جابه‌جا باشد">(قمری، تقریبی)</span></p>}
         {fest && <p className="bd-banner" style={{ '--c': fest.accent } as CSSProperties}>✦ زادروزت هم‌روز با <Link to="/festivals/$slug" params={{ slug: fest.slug }}>{fest.name}</Link> است ✦</p>}
       </header>
 
@@ -106,6 +113,8 @@ export function BirthdayResult({ day, today, share }: BirthdayResultProps) {
           </ul>
         </Section>
       )}
+
+      {moment}
 
       {day.history.entries.length > 0 && (
         <Section i={i++} className="bd-history" label="رویدادهای این روز">
@@ -181,6 +190,7 @@ export function BirthdayResult({ day, today, share }: BirthdayResultProps) {
         </Section>
       )}
 
+      {ai}
       {share && <div className="bd-share-wrap" style={{ '--i': i } as CSSProperties}>{share}</div>}
     </div>
   )

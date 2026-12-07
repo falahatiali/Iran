@@ -184,7 +184,7 @@ function Row({ r }: { r: AdminBirthdayRow }) {
   return (
     <tr>
       <td><time dateTime={new Date(r.createdAt).toISOString()}>{faDate(r.createdAt)}</time></td>
-      <th scope="row">{jalaliLabel(r.jalali)}<br /><small className="ih-c-muted" dir="ltr">{r.gregorian}</small></th>
+      <th scope="row">{jalaliLabel(r.jalali)}{r.birthTime && <><br /><small dir="ltr">⏱ {r.birthTime}{r.birthTz && r.birthTz !== 'Asia/Tehran' ? ` ${r.birthTz}` : ''}</small></>}<br /><small className="ih-c-muted" dir="ltr">{r.gregorian}</small></th>
       <td>{CAL[r.calendar] ?? r.calendar}{r.userId ? <><br /><small>کاربر #{fa(r.userId)}</small></> : null}</td>
       <td>{SOURCE[r.source] ?? r.source}{r.telegramUserId ? <><br /><small dir="ltr">tg:{r.telegramUserId}</small></> : null}</td>
       <td>{DEVICE[r.device] ?? r.device}<br /><small dir="ltr">{[r.os, r.osVersion].filter(Boolean).join(' ') || '—'}</small></td>

@@ -13,6 +13,8 @@ import { mutate } from '../comments/call'
 import { useTehranDay } from '../daily/useTehranDay'
 import { BirthdayForm } from './BirthdayForm'
 import { BirthdayResult } from './BirthdayResult'
+import { BirthdayStory } from './BirthdayStory'
+import { MomentCard } from './MomentCard'
 import { ShareBar, type ShareMethod } from './ShareBar'
 import './birthday.css'
 
@@ -40,6 +42,7 @@ export function BirthdayExperience({ initial = null, host = WEB, intro }: { init
   const [failed, setFailed] = useState(false)
   const [draft, setDraft] = useState<BirthdayInput | null>(null)
   const [round, setRound] = useState(0)
+  const [asked, setAsked] = useState<BirthdayInput | null>(initial ? { calendar: 'jalali', m: initial.birthday.jalali.m, d: initial.birthday.jalali.d } : null)
   const lookupId = useRef<number | null>(null)
   const resultRef = useRef<HTMLDivElement>(null)
 
@@ -50,7 +53,7 @@ export function BirthdayExperience({ initial = null, host = WEB, intro }: { init
     try {
       const d = await getBirthdayDay({ data: { birthday: input } })
       if (!d) { setFailed(true); host.feel?.('error'); return }
-      setDay(d); setRound((n) => n + 1)
+      setDay(d); setAsked(input); setRound((n) => n + 1)
       host.feel?.('reveal')
       track('birthday_lookup', { day: d.birthday.key, calendar: input.calendar, with_year: input.y != null, source: host.source })
       lookupId.current = null
@@ -80,6 +83,8 @@ export function BirthdayExperience({ initial = null, host = WEB, intro }: { init
       <div ref={resultRef} className="bd-anchor">
         {day && (
           <BirthdayResult key={`${day.birthday.key}-${round}`} day={day} today={today}
+            moment={asked?.time ? <MomentCard birthday={day.birthday} time={asked.time} tz={asked.tz} /> : null}
+            ai={asked ? <BirthdayStory birthday={asked} /> : null}
             share={<ShareBar day={day} onShared={shared} telegramShare={host.telegramShare} />} />
         )}
         {day && !initial && round > 0 && <p className="bd-permalink">پیوند این روز: <a href={birthdayPath(day.birthday.key)} dir="ltr">{birthdayPath(day.birthday.key)}</a></p>}
