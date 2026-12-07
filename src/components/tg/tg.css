@@ -1,0 +1,121 @@
+/* The Telegram Mini App (/tg). Its frame follows the reader's Telegram theme through the --tg-theme-* variables
+ * that telegram-web-app.js sets on <html> (https://core.telegram.org/bots/webapps#themeparams); outside Telegram
+ * they are unset and the site's own night shows through. The iiraan identity stays: Vazirmatn, gold, the
+ * shamseh, and the night panels that the site's own components (the riddle, the day in history) sit in.
+ * Every animation stops under prefers-reduced-motion (the block at the end). */
+
+html.tg-app {
+  --tg-bg: var(--tg-theme-bg-color, var(--color-night));
+  --tg-text: var(--tg-theme-text-color, var(--color-ivory));
+  --tg-hint: var(--tg-theme-hint-color, rgb(246 239 225 / .62));
+  --tg-card: var(--tg-theme-secondary-bg-color, rgb(255 255 255 / .05));
+  --tg-sep: var(--tg-theme-section-separator-color, rgb(217 180 90 / .18));
+  --tg-link: var(--tg-theme-link-color, var(--color-turquoise-soft));
+  --tg-gold: var(--color-gold-bright);
+  --tg-gold-ink: var(--color-gold);
+  scroll-padding-top: 1rem;
+}
+/* on a light Telegram theme the gold darkens enough to read on paper */
+html.tg-app[data-tg-scheme='light'] { --tg-gold: #9c6f1f; --tg-gold-ink: #7a5414; --tg-sep: rgb(122 84 20 / .18); }
+
+html.tg-app body { background: var(--tg-bg); background-image: none; color: var(--tg-text); }
+html.tg-app ::selection { background: var(--color-gold); color: var(--color-night); }
+
+.tg-root {
+  min-height: var(--tg-viewport-stable-height, 100dvh);
+  /* fullscreen and notches: Telegram's safe areas, then the room its own header needs (both 0 when not needed) */
+  padding:
+    calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + .75rem)
+    calc(var(--tg-safe-area-inset-right, 0px) + 1rem)
+    calc(var(--tg-safe-area-inset-bottom, 0px) + 6rem)
+    calc(var(--tg-safe-area-inset-left, 0px) + 1rem);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* outside Telegram */
+.tg-outside { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin-bottom: 1rem; padding: .8rem 1rem; border-radius: 1.25rem; border: 1px dashed var(--tg-sep); background: var(--tg-card); font-size: .85rem; line-height: 1.8; color: var(--tg-hint); }
+.tg-outside p { flex: 1 1 14rem; text-align: justify; }
+.tg-outside-icon { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #2aabee; color: #fff; font-size: 1.05rem; transform: scaleX(-1); }
+.tg-outside-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; background: #2aabee; color: #fff; font-weight: 800; }
+
+/* hero */
+.tg-hero { position: relative; display: grid; justify-items: center; padding: 1.25rem 0 .5rem; text-align: center; animation: tg-rise .7s var(--ease-silk) both; }
+.tg-hero-sun { width: 4.5rem; height: 4.5rem; color: var(--tg-gold); opacity: .9; animation: tg-spin 60s linear infinite; }
+.tg-hello { margin-top: .5rem; font-size: .9rem; font-weight: 700; color: var(--tg-hint); }
+.tg-brand { margin-top: .1rem; font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 900; line-height: 1.25; background: linear-gradient(100deg, #b8862f, var(--color-gold-bright) 35%, #fff4cf 50%, var(--color-gold) 65%, #9c6f1f); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s linear infinite; }
+html.tg-app[data-tg-scheme='light'] .tg-brand { background-image: linear-gradient(100deg, #6b4a12, #9c6f1f 35%, #c99a3b 50%, #9c6f1f 65%, #6b4a12); }
+.tg-date { margin-top: .25rem; font-size: .82rem; color: var(--tg-hint); }
+
+.tg-block { margin-top: 1.25rem; animation: tg-rise .7s var(--ease-silk) both; }
+.tg-block:nth-of-type(2) { animation-delay: .06s; }
+.tg-block:nth-of-type(3) { animation-delay: .12s; }
+.tg-block .daily-game { margin-top: 0; }
+.tg-h2 { font-size: 1.05rem; font-weight: 900; color: var(--tg-text); }
+.tg-h2-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.tg-more { font-size: .82rem; font-weight: 700; color: var(--tg-link); min-height: 2.75rem; display: inline-flex; align-items: center; }
+.tg-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .14em; color: var(--color-turquoise-soft); }
+
+/* the riddle's door and the day in history keep the site's night, in both themes */
+.tg-night, .tg-block .daily-game, .tg-block .daily-card { color: var(--color-ivory); }
+.tg-block .daily-game { background-color: var(--color-night); }
+.tg-chistan { margin-inline: -1rem; padding-inline: .25rem; border-radius: 2rem; background: radial-gradient(120% 60% at 50% 0%, rgb(15 31 75 / .9), var(--color-night) 70%); }
+.tg-chistan .ch-wrap { padding-top: 1.25rem; }
+.tg-chistan p, .tg-block .daily-event-text { text-align: justify; }
+
+/* festival */
+.tg-fest { position: relative; overflow: hidden; margin-top: 1.25rem; padding: 1.1rem 1.1rem 1rem; border-radius: 1.75rem; color: var(--color-ivory); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: linear-gradient(160deg, rgb(15 31 75 / .85), var(--color-night)); animation: tg-rise .7s .1s var(--ease-silk) both; }
+.tg-fest-glow { position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 45%, transparent), transparent 70%); filter: blur(10px); animation: tg-breathe 6s ease-in-out infinite; pointer-events: none; }
+.tg-fest > :not(.tg-fest-glow) { position: relative; }
+.tg-fest-main { display: flex; align-items: center; gap: .9rem; margin-top: .5rem; }
+.tg-fest-icon { width: 3.6rem; height: 3.6rem; flex: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c) 60%, transparent)); }
+.tg-fest-name { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1.3; color: var(--color-ivory); }
+.tg-fest-date { display: block; font-size: .82rem; color: rgb(246 239 225 / .65); }
+.tg-fest-tag { margin-top: .6rem; font-size: .88rem; line-height: 1.9; color: rgb(246 239 225 / .75); text-align: justify; }
+.tg-fest-live { margin-top: .8rem; font-size: 1.5rem; font-weight: 900; color: var(--color-gold-bright); }
+.tg-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; margin-top: .9rem; }
+.tg-count div { display: flex; flex-direction: column-reverse; align-items: center; padding: .55rem .2rem .45rem; border-radius: 1rem; background: rgb(7 13 31 / .55); border: 1px solid rgb(217 180 90 / .18); }
+.tg-count dd { font-size: 1.55rem; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--color-gold-bright); }
+.tg-count dt { font-size: .7rem; color: rgb(246 239 225 / .55); }
+.tg-fest-after { display: grid; gap: .4rem; margin-top: .8rem; }
+.tg-fest-after a { display: flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: .3rem .7rem; border-radius: 1rem; background: rgb(255 255 255 / .04); border: 1px solid rgb(217 180 90 / .12); transition: border-color .2s, transform .2s; }
+.tg-fest-after a:active { transform: scale(.98); }
+.tg-fest-mini { width: 1.9rem; height: 1.9rem; flex: none; }
+.tg-fest-after-name { flex: 1; font-weight: 800; }
+.tg-fest-after-days { font-size: .8rem; font-weight: 700; color: var(--color-gold); }
+.tg-fest-skel { height: 15rem; }
+
+/* the ways in */
+.tg-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.tg-door { display: grid; grid-template-rows: auto auto 1fr; gap: .15rem; min-height: 6.5rem; padding: .9rem; border-radius: 1.4rem; background: var(--tg-card); border: 1px solid var(--tg-sep); transition: transform .2s var(--ease-silk), border-color .2s; }
+.tg-door:active { transform: scale(.97); }
+.tg-door:hover { border-color: var(--tg-gold); }
+.tg-door-icon { font-size: 1.5rem; line-height: 1; color: var(--tg-gold); }
+.tg-door-title { margin-top: .35rem; font-weight: 900; color: var(--tg-text); }
+.tg-door-hint { font-size: .76rem; line-height: 1.6; color: var(--tg-hint); }
+
+/* dynasties */
+.tg-dyn { display: flex; gap: .5rem; margin: .5rem -1rem 0; padding: .2rem 1rem .6rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.tg-dyn::-webkit-scrollbar { display: none; }
+.tg-dyn li { scroll-snap-align: start; flex: none; }
+.tg-dyn-chip { display: flex; flex-direction: column; min-width: 7.5rem; min-height: 3.6rem; padding: .55rem .85rem; border-radius: 1.1rem; background: var(--tg-card); border: 1px solid var(--tg-sep); border-top: 3px solid var(--c); transition: transform .2s; }
+.tg-dyn-chip:active { transform: scale(.97); }
+.tg-dyn-name { font-weight: 800; font-size: .9rem; color: var(--tg-text); white-space: nowrap; }
+.tg-dyn-years { font-size: .72rem; color: var(--tg-hint); white-space: nowrap; }
+
+.tg-foot { margin-top: 2rem; text-align: center; font-size: .8rem; color: var(--tg-hint); }
+.tg-foot a { color: var(--tg-link); font-weight: 700; }
+
+/* the main action outside Telegram (inside, Telegram draws its own button) */
+.tg-main-action { position: fixed; inset: auto 0 0; z-index: 40; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--tg-bg) 60%, transparent); }
+.tg-main-action button { display: block; width: 100%; max-width: 38rem; margin-inline: auto; min-height: 3.1rem; border-radius: .9rem; font-weight: 900; color: var(--color-night); background: linear-gradient(100deg, var(--color-gold), var(--color-gold-bright)); box-shadow: 0 12px 30px -12px rgb(217 180 90 / .6); }
+.tg-main-action button:focus-visible { outline: 3px solid var(--color-turquoise-soft); outline-offset: 2px; }
+
+@keyframes tg-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tg-spin { to { transform: rotate(360deg); } }
+@keyframes tg-breathe { 0%, 100% { opacity: .65; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-hero, .tg-block, .tg-fest, .tg-hero-sun, .tg-fest-glow, .tg-brand { animation: none; }
+  .tg-door, .tg-dyn-chip, .tg-fest-after a { transition: none; }
+}

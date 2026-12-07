@@ -22,6 +22,7 @@ import { Route as MeRouteImport } from './routes/me'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as StartRouteImport } from './routes/start'
+import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
@@ -56,6 +57,8 @@ import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
+import { Route as TgIndexRouteImport } from './routes/tg/index'
+import { Route as TgChistanRouteImport } from './routes/tg/chistan'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
 import { Route as EnEvent28MordadRouteImport } from './routes/en/event/28-mordad'
@@ -157,6 +160,11 @@ const ProvincesRoute = ProvincesRouteImport.update({
 const StartRoute = StartRouteImport.update({
   id: '/start',
   path: '/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TgRouteRoute = TgRouteRouteImport.update({
+  id: '/tg',
+  path: '/tg',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimelineRoute = TimelineRouteImport.update({
@@ -328,6 +336,16 @@ const ShahnamehSlugRoute = ShahnamehSlugRouteImport.update({
   id: '/shahnameh/$slug',
   path: '/shahnameh/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const TgIndexRoute = TgIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TgRouteRoute,
+} as any)
+const TgChistanRoute = TgChistanRouteImport.update({
+  id: '/chistan',
+  path: '/chistan',
+  getParentRoute: () => TgRouteRoute,
 } as any)
 const UUsernameRoute = UUsernameRouteImport.update({
   id: '/u/$username',
@@ -526,6 +544,7 @@ const LibraryKhayyamNowruznameNRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
+  '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
   '/chistan': typeof ChistanRoute
@@ -566,12 +585,14 @@ export interface FileRoutesByFullPath {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
+  '/tg/': typeof TgIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -651,12 +672,14 @@ export interface FileRoutesByTo {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
+  '/tg': typeof TgIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -698,6 +721,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
+  '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
   '/chistan': typeof ChistanRoute
@@ -738,12 +762,14 @@ export interface FileRoutesById {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
+  '/tg/': typeof TgIndexRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -786,6 +812,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/tg'
     | '/about'
     | '/archives'
     | '/chistan'
@@ -826,12 +853,14 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
     | '/shahnameh/'
+    | '/tg/'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -911,12 +940,14 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/chistan'
     | '/u/$username'
     | '/admin'
     | '/civilizations'
     | '/festivals'
     | '/library'
     | '/shahnameh'
+    | '/tg'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -957,6 +988,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/tg'
     | '/about'
     | '/archives'
     | '/chistan'
@@ -997,12 +1029,14 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
     | '/shahnameh/'
+    | '/tg/'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -1044,6 +1078,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  TgRouteRoute: typeof TgRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ArchivesRoute: typeof ArchivesRoute
   ChistanRoute: typeof ChistanRoute
@@ -1216,6 +1251,13 @@ declare module '@tanstack/react-router' {
       path: '/start'
       fullPath: '/start'
       preLoaderRoute: typeof StartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tg': {
+      id: '/tg'
+      path: '/tg'
+      fullPath: '/tg'
+      preLoaderRoute: typeof TgRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/timeline': {
@@ -1455,6 +1497,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/shahnameh/$slug'
       preLoaderRoute: typeof ShahnamehSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/tg/': {
+      id: '/tg/'
+      path: '/'
+      fullPath: '/tg/'
+      preLoaderRoute: typeof TgIndexRouteImport
+      parentRoute: typeof TgRouteRoute
+    }
+    '/tg/chistan': {
+      id: '/tg/chistan'
+      path: '/chistan'
+      fullPath: '/tg/chistan'
+      preLoaderRoute: typeof TgChistanRouteImport
+      parentRoute: typeof TgRouteRoute
     }
     '/u/$username': {
       id: '/u/$username'
@@ -1734,9 +1790,23 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
+interface TgRouteRouteChildren {
+  TgChistanRoute: typeof TgChistanRoute
+  TgIndexRoute: typeof TgIndexRoute
+}
+
+const TgRouteRouteChildren: TgRouteRouteChildren = {
+  TgChistanRoute: TgChistanRoute,
+  TgIndexRoute: TgIndexRoute,
+}
+
+const TgRouteRouteWithChildren =
+  TgRouteRoute._addFileChildren(TgRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
+  TgRouteRoute: TgRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ArchivesRoute: ArchivesRoute,
   ChistanRoute: ChistanRoute,
