@@ -110,7 +110,7 @@ In the app:
 | --- | --- |
 | `/assets/**` (hashed) | `public, max-age=31536000, immutable` |
 | `/fonts/**`, `/media/**` | `public, max-age=2592000, stale-while-revalidate=2592000` |
-| `/_serverFn/**`, `/admin/**`, `/account/**`, `/me`, `/u/**` | `private, no-store` |
+| `/_serverFn/**`, `/admin/**`, `/account/**`, `/me`, `/u/**`, `/tg`, `/tg/**` (Telegram Mini App) | `private, no-store` |
 | everything else (public HTML) | `public, max-age=0, s-maxage=120, stale-while-revalidate=60` |
 
 Public HTML is the same for everyone: the header's account button is drawn by the browser after `getMe` answers, the HTML holds no name, email or CSRF token, and no HTML response sets a cookie. (`/u/<name>` is rendered on the server with the viewer's own rights, which is why it is private.)
@@ -118,7 +118,7 @@ Public HTML is the same for everyone: the header's account button is drawn by th
 In Cloudflare (Rules → Cache Rules; the dashboard is the only place this can be changed). Recommended rule **public-pages**, *Cache eligibility: eligible* when all of:
 
 - Hostname equals `iiraan.com`, and Method equals `GET`
-- URI Path does **not** start with `/api`, `/admin`, `/login`, `/account`, `/u/`, `/_serverFn`, and is **not equal to** `/me` (do not use "starts with `/me`": it would also exclude `/media/…`, the images)
+- URI Path does **not** start with `/api`, `/admin`, `/login`, `/account`, `/u/`, `/_serverFn`, `/tg`, and is **not equal to** `/me` (do not use "starts with `/me`": it would also exclude `/media/…`, the images)
 - Cookie does **not** contain `session`, `ih_sid` or `ih_csrf`
 
 with **Edge TTL: use cache-control header if present** (the origin decides, as the table above says; a fallback of a few minutes is fine). Never "ignore origin" for HTML: that turns a mistake in the app into a leak. Browser TTL: respect origin. A second rule for `/assets/`, `/fonts/` and `/media/` may keep a longer Edge TTL. The real server-function prefix is `/_serverFn/<hash>` (GET and POST); it is excluded above and the app marks it `private, no-store` anyway.

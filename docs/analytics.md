@@ -27,7 +27,10 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `game_finish` | a «چیستان تاریخ» puzzle ends (won or out of guesses) | `game`, `puzzle`, `won` (1/0), `guesses` |
 | `follow_click` | a button in «با ما بمانید» (homepage, /start) | `channel` (`telegram`, `chistan`, `journeys`), `where` (`home`, `start`) |
 | `memorial_candle` | «شمعی روشن کن» in a name's dialog on the Dey 1404 memorial (no name or id is sent) | `added` (1 if this lit a new candle, 0 if this browser already lit one today) |
+| `miniapp_open` | the Telegram Mini App (`/tg`) opens, once per launch | `in_telegram` (true/false), `tg_platform` (Telegram's `platform`, or `web` outside Telegram), `entry` (the deep-link target: `home`, `chistan`, `festival`, `kings`…) |
 | `memorial_suggest` | a narrative or source suggestion is saved for review on the Dey 1404 memorial | `kind` (`narrative`, `source`) |
+
+Every hit from the Mini App carries the content group **`telegram_miniapp`** (`public/ga-init.js` sets it before the first `page_view` on `/tg…`; `setContentGroup()` keeps it for the rest of the session, including site pages opened inside Telegram). In GA4: Reports → Engagement → Pages and screens → dimension *Content group*. No property setting changes. See `docs/telegram-miniapp.md`.
 
 `page_view` is sent by gtag itself on the first load and by `trackPageView()` on client-side navigation.
 
