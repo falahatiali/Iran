@@ -88,12 +88,12 @@ export function AdminBirthdays() {
 
           <section className="ih-admin-panel" aria-labelledby="bd-months-h">
             <h2 id="bd-months-h" className="ih-admin-h2">بر پایهٔ ماه تولد</h2>
-            <ol className="ih-admin-bars" aria-label="شمار تولدها در هر ماه">
+            <ol className="ih-bd-bars" aria-label="شمار تولدها در هر ماه">
               {data.byMonth.map((c, i) => (
                 <li key={i} style={{ '--h': `${(c / maxMonth) * 100}%` } as CSSProperties}>
-                  <span className="ih-admin-bar-n">{num(c, 'fa')}</span>
-                  <span className="ih-admin-bar" aria-hidden="true" />
-                  <span className="ih-admin-bar-l">{MONTHS[i]}</span>
+                  <span className="ih-bd-bar-n">{num(c, 'fa')}</span>
+                  <span className="ih-bd-bar" aria-hidden="true" />
+                  <span className="ih-bd-bar-l">{MONTHS[i]}</span>
                 </li>
               ))}
             </ol>

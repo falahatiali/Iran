@@ -36,12 +36,12 @@
 .ih-admin-h2 { margin: 0 0 .7rem; font-size: 1rem; font-weight: 800; color: #f2d68b; }
 .ih-admin-grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .ih-admin-grid-3 { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.ih-admin-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem; align-items: end; block-size: 11rem; }
-.ih-admin-bars li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; block-size: 100%; gap: .2rem; min-width: 0; }
-.ih-admin-bar { align-self: end; inline-size: 100%; max-inline-size: 2.2rem; block-size: max(.2rem, var(--h)); border-radius: .5rem .5rem .15rem .15rem; background: linear-gradient(180deg, #f2d68b, #d9b45a 60%, #8f6d24); }
-.ih-admin-bar-n { font-size: .75rem; color: rgb(246 239 225 / .75); }
-.ih-admin-bar-l { font-size: .68rem; color: rgb(242 214 139 / .8); writing-mode: vertical-rl; transform: rotate(180deg); max-block-size: 4.5rem; overflow: hidden; }
-@media (min-width: 48rem) { .ih-admin-bar-l { writing-mode: horizontal-tb; transform: none; font-size: .72rem; } }
+.ih-bd-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem; align-items: end; block-size: 11rem; }
+.ih-bd-bars li { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; block-size: 100%; gap: .2rem; min-width: 0; }
+.ih-bd-bar { align-self: end; inline-size: 100%; max-inline-size: 2.2rem; block-size: max(.2rem, var(--h)); border-radius: .5rem .5rem .15rem .15rem; background: linear-gradient(180deg, #f2d68b, #d9b45a 60%, #8f6d24); }
+.ih-bd-bar-n { font-size: .75rem; color: rgb(246 239 225 / .75); }
+.ih-bd-bar-l { font-size: .68rem; color: rgb(242 214 139 / .8); writing-mode: vertical-rl; transform: rotate(180deg); max-block-size: 4.5rem; overflow: hidden; }
+@media (min-width: 48rem) { .ih-bd-bar-l { writing-mode: horizontal-tb; transform: none; font-size: .72rem; } }
 .ih-admin-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 .ih-admin-rank li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(2rem, 5rem) auto; align-items: center; gap: .6rem; font-size: .9rem; }
 .ih-admin-rank li:has(> a) { grid-template-columns: minmax(0, 1fr) auto; }
