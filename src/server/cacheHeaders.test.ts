@@ -17,3 +17,19 @@ test('public pages may be shared, but only briefly and revalidated', () => {
   const v = cc('/**')!
   assert.match(v, /^public, max-age=0, s-maxage=\d{1,3},/)
 })
+
+const header = (route: string, name: string) => rules[route]?.headers?.[name]
+
+test('the Telegram Mini App is private, framable only by Telegram Web, and the only place Telegram\'s script may load', () => {
+  for (const route of ['/tg', '/tg/**']) {
+    assert.equal(cc(route), 'private, no-store')
+    const policy = header(route, 'Content-Security-Policy')!
+    assert.match(policy, /frame-ancestors 'self' https:\/\/web\.telegram\.org;/)
+    assert.match(policy, /script-src [^;]*https:\/\/telegram\.org/)
+    assert.equal(header(route, 'X-Frame-Options'), '', 'emptied: frame-ancestors decides')
+  }
+  const site = header('/**', 'Content-Security-Policy')!
+  assert.match(site, /frame-ancestors 'self';/)
+  assert.doesNotMatch(site, /telegram/)
+  assert.equal(header('/**', 'X-Frame-Options'), 'SAMEORIGIN')
+})

@@ -4,6 +4,36 @@ import { isLocaleEnabled } from './src/lib/locales'
 const MONTH = 60 * 60 * 24 * 30
 const PRIVATE = 'private, no-store'
 
+/** Telegram Web (web.telegram.org/k and /a) shows a Mini App in an iframe; the phone and desktop apps use a webview,
+ * which needs no frame permission. Only the Mini App's own paths may be framed, and only by Telegram Web. */
+export const TELEGRAM_FRAME_ANCESTORS = ['https://web.telegram.org']
+/** telegram-web-app.js, which a Mini App must load from Telegram (https://core.telegram.org/bots/webapps) */
+export const TELEGRAM_SCRIPT_ORIGIN = 'https://telegram.org'
+
+export function csp({ frameAncestors = [] as string[], scripts = [] as string[] } = {}) {
+  return [
+    "default-src 'self'",
+    "base-uri 'self'",
+    `frame-ancestors ${["'self'", ...frameAncestors].join(' ')}`,
+    "img-src 'self' data: blob: https:",
+    "font-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    `script-src ${["'self'", "'unsafe-inline'", ...scripts, 'https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://www.clarity.ms', 'https://*.clarity.ms'].join(' ')}`,
+    'connect-src \'self\' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com',
+  ].join('; ')
+}
+
+/** The Mini App: framable by Telegram Web, allowed to load Telegram's script, and kept by no shared cache (it is
+ * a per-reader surface: a verified Telegram user, their own game; its HTML never needs the edge). */
+const MINI_APP_HEADERS = {
+  'Cache-Control': PRIVATE,
+  'Content-Security-Policy': csp({ frameAncestors: TELEGRAM_FRAME_ANCESTORS, scripts: [TELEGRAM_SCRIPT_ORIGIN] }),
+  // X-Frame-Options has no allow-list form, and route rules can only override /**'s SAMEORIGIN, not drop it: it is
+  // emptied here. Browsers ignore X-Frame-Options anyway once a CSP frame-ancestors is present (HTML standard,
+  // "check a navigation response's adherence to X-Frame-Options"); e2e/tg.spec.ts frames the page to prove it.
+  'X-Frame-Options': '',
+}
+
 export default defineConfig({
   routeRules: {
     // Temporary: English is off. 302 (not 301) so the URLs can come back later.
@@ -21,7 +51,7 @@ export default defineConfig({
         'X-Frame-Options': 'SAMEORIGIN',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-        'Content-Security-Policy': "default-src 'self'; base-uri 'self'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com",
+        'Content-Security-Policy': csp(),
       },
     },
     // Anything that depends on who is asking is private: server functions, the admin pages, and the pages whose HTML
@@ -32,6 +62,8 @@ export default defineConfig({
     '/account/**': { headers: { 'Cache-Control': PRIVATE } },
     '/me': { headers: { 'Cache-Control': PRIVATE } },
     '/u/**': { headers: { 'Cache-Control': PRIVATE } },
+    '/tg': { headers: MINI_APP_HEADERS },
+    '/tg/**': { headers: MINI_APP_HEADERS },
     // Immutable cache for hashed assets
     '/assets/**': {
       headers: {
