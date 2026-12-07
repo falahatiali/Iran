@@ -1,43 +1,19 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { formatGregorian, formatJalali, toGregorian, type JalaliDate } from '../../data/festivals/calendar'
+import { formatGregorian, formatJalali, toGregorian } from '../../data/festivals/calendar'
 import type { FestivalSummary } from '../../data/festivals/types'
-import { tehranToday, upcoming, type Occurrence } from '../../data/festivals/upcoming'
+import { tehranToday, upcoming } from '../../data/festivals/upcoming'
 import { fa } from '../../lib/format'
 import { FestivalIcon } from './FestivalIcon'
-
-/** Iran has kept UTC+3:30 all year since 1402 (2022). */
-const TEHRAN_OFFSET_MS = 3.5 * 3600_000
-
-/** When the celebration begins, as an instant: midnight in Tehran, or dusk (18:00) for the night feasts. */
-export function startInstant(o: Occurrence): number {
-  const g = toGregorian(o.start)
-  const night = o.festival.date.kind === 'night-before' || o.festival.date.kind === 'last-wednesday-eve'
-  return Date.UTC(g.y, g.m - 1, g.d, night ? 18 : 0) - TEHRAN_OFFSET_MS
-}
-
-function useNow(tick: number) {
-  const [now, setNow] = useState<number | null>(null)
-  useEffect(() => {
-    setNow(Date.now())
-    const id = window.setInterval(() => setNow(Date.now()), tick)
-    return () => window.clearInterval(id)
-  }, [tick])
-  return now
-}
-
-const UNITS = [['روز', 86_400_000], ['ساعت', 3_600_000], ['دقیقه', 60_000], ['ثانیه', 1000]] as const
+import { useFestivalCountdown, useNow } from './useCountdown'
 
 /** A live countdown to the next festival, and the three after it. Everything time-dependent renders after
  * hydration; the server paints a quiet placeholder of the same size. */
 export function NextFestival({ items }: { items: readonly FestivalSummary[] }) {
-  const now = useNow(1000)
-  const today: JalaliDate | null = now === null ? null : tehranToday(new Date(now))
-  const list = today ? upcoming(items, today).filter((o) => startInstant(o) > now! - 86_400_000) : []
-  const next = list[0]
-  const left = next ? Math.max(0, startInstant(next) - now!) : 0
-  const parts = UNITS.map(([label, ms], i) => [label, Math.floor(left / ms) % (i === 0 ? Infinity : i === 1 ? 24 : 60)] as const)
-  const live = next !== undefined && left === 0
+  const c = useFestivalCountdown(items)
+  const list = c?.list ?? []
+  const next = c?.next
+  const parts = c?.parts ?? []
+  const live = c?.live ?? false
 
   return (
     <section aria-labelledby="next-h" className="fest-next glass relative overflow-hidden rounded-[2rem] p-6 md:p-10" style={{ ['--c' as string]: next?.festival.accent ?? '#d9b45a' }}>
