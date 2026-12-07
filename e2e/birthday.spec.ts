@@ -36,6 +36,42 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-share-card')).toHaveAttribute('src', '/og/birthday/11-10.jpg')
   })
 
+  test('«روایت هوش مصنوعی» arrives after the sourced page, marked apart, citing only the page\'s facts; a failure is one calm line', async ({ page }) => {
+    await page.goto('/birthday/05-28')
+    await hydrated(page)
+    const ai = page.getByRole('region', { name: 'روایت هوش مصنوعی' })
+    await expect(ai.locator('.bd-ai-badge')).toHaveText(/روایت هوش مصنوعی/)
+    await expect(ai.locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
+    const ref = ai.locator('.bd-ai-ref').first()
+    await expect(ref).toHaveAttribute('href', /^\//)
+    // the sourced content was there before and is untouched
+    await expect(page.locator('.bd-event').first()).toBeVisible()
+
+    await page.goto('/birthday/12-29')
+    await hydrated(page)
+    await expect(page.locator('.bd-title')).toHaveText('۲۹ اسفند')
+    await expect(page.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
+    await expect(page.locator('.bd-event').first()).toBeVisible()
+  })
+
+  test('the optional birth time: the exact moment in Tehran, day or night, minutes lived; logged with the lookup', async ({ page }) => {
+    await page.goto('/birthday')
+    await hydrated(page)
+    await page.locator('.bd-month', { hasText: 'تیر' }).click()
+    await page.getByRole('button', { name: '۱۰ تیر', exact: true }).click()
+    await page.locator('.bd-year').fill('1390')
+    await page.locator('.bd-time').fill('08:15')
+    const logged = page.waitForResponse((r) => r.request().method() === 'POST' && (r.request().postData() ?? '').includes('08:15'))
+    await page.getByRole('button', { name: 'ببین در تاریخ چه گذشته' }).click()
+    const moment = page.getByRole('region', { name: 'لحظهٔ تولد' })
+    await expect(moment).toContainText('۰۸:۱۵ به وقت تهران')
+    await expect(moment).toContainText('روز بود')
+    // 1 July 2011: Iran's summer time, UTC+4:30
+    await expect(moment).toContainText('ساعت تابستانی')
+    await expect(moment).toContainText('دقیقه زندگی')
+    expect((await logged).ok()).toBe(true)
+  })
+
   test('the Gregorian toggle resolves to the same Solar Hijri day', async ({ page }) => {
     await page.goto('/birthday')
     await hydrated(page)

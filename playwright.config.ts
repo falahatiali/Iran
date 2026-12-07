@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test'
 /* End-to-end tests for the return-visit features. They run against the production build (`npm run build` first):
  * `npm run e2e`. The server gets its own throwaway engage db, so a run never touches real candles or suggestions. */
 const PORT = Number(process.env.E2E_PORT ?? 3412)
+const AI_PORT = Number(process.env.E2E_AI_PORT ?? 3413)
 const chrome = process.env.E2E_CHROME_PATH ? { launchOptions: { executablePath: process.env.E2E_CHROME_PATH } } : {}
 
 export default defineConfig({
@@ -25,7 +26,14 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], ...chrome } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 }, ...chrome } },
   ],
-  webServer: {
+  webServer: [{
+    // a stand-in for an OpenAI-compatible provider (no network, no key): the AI layer is exercised for real
+    command: 'node e2e/aiMock.mjs',
+    url: `http://127.0.0.1:${AI_PORT}/health`,
+    reuseExistingServer: false,
+    timeout: 20_000,
+    env: { AI_MOCK_PORT: String(AI_PORT) },
+  }, {
     // a fresh folder for the throwaway comments and engage dbs on every run
     command: 'rm -rf .e2e && mkdir -p .e2e && node .output/server/index.mjs',
     url: `http://127.0.0.1:${PORT}/`,
@@ -43,6 +51,14 @@ export default defineConfig({
       // a throwaway token (no real bot; also in e2e/telegramMock.ts) so the Mini App's launch check can be exercised
       TELEGRAM_BOT_TOKEN: '123456789:AAE2eTokenThatIsNotARealBot_xyz00',
       TELEGRAM_MINIAPP_URL: 'https://t.me/iiraan_e2e_bot/app',
+      // the AI layer against e2e/aiMock.mjs; the "key" is a placeholder, not a secret
+      AI_ENABLED: 'true',
+      AI_PROVIDER: 'openai-compatible',
+      AI_BASE_URL: `http://127.0.0.1:${AI_PORT}/v1`,
+      AI_API_KEY: 'e2e-placeholder',
+      AI_MODEL: 'e2e-mock',
+      AI_TIMEOUT_MS: '4000',
+      AI_RETRIES: '0',
     },
-  },
+  }],
 })
