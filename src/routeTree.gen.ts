@@ -31,6 +31,7 @@ import { Route as AccountRegisterRouteImport } from './routes/account/register'
 import { Route as AccountResetRouteImport } from './routes/account/reset'
 import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
@@ -60,6 +61,7 @@ import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
+import { Route as TgBirthdayRouteImport } from './routes/tg/birthday'
 import { Route as TgChistanRouteImport } from './routes/tg/chistan'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
@@ -209,6 +211,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminBirthdaysRoute = AdminBirthdaysRouteImport.update({
+  id: '/birthdays',
+  path: '/birthdays',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
   id: '/comments',
   path: '/comments',
@@ -352,6 +359,11 @@ const ShahnamehSlugRoute = ShahnamehSlugRouteImport.update({
 const TgIndexRoute = TgIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => TgRouteRoute,
+} as any)
+const TgBirthdayRoute = TgBirthdayRouteImport.update({
+  id: '/birthday',
+  path: '/birthday',
   getParentRoute: () => TgRouteRoute,
 } as any)
 const TgChistanRoute = TgChistanRouteImport.update({
@@ -575,6 +587,7 @@ export interface FileRoutesByFullPath {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -598,6 +611,7 @@ export interface FileRoutesByFullPath {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
@@ -664,6 +678,7 @@ export interface FileRoutesByTo {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -687,6 +702,7 @@ export interface FileRoutesByTo {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
@@ -756,6 +772,7 @@ export interface FileRoutesById {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -779,6 +796,7 @@ export interface FileRoutesById {
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
@@ -849,6 +867,7 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/birthdays'
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
@@ -872,6 +891,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/birthday'
     | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
@@ -938,6 +958,7 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/birthdays'
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
@@ -961,6 +982,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/birthday'
     | '/tg/chistan'
     | '/u/$username'
     | '/admin'
@@ -1029,6 +1051,7 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/birthdays'
     | '/admin/comments'
     | '/admin/users'
     | '/battle/carrhae'
@@ -1052,6 +1075,7 @@ export interface FileRouteTypes {
     | '/place/$slug'
     | '/province/$slug'
     | '/shahnameh/$slug'
+    | '/tg/birthday'
     | '/tg/chistan'
     | '/u/$username'
     | '/admin/'
@@ -1342,6 +1366,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/birthdays': {
+      id: '/admin/birthdays'
+      path: '/birthdays'
+      fullPath: '/admin/birthdays'
+      preLoaderRoute: typeof AdminBirthdaysRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/comments': {
       id: '/admin/comments'
       path: '/comments'
@@ -1543,6 +1574,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/tg/'
       preLoaderRoute: typeof TgIndexRouteImport
+      parentRoute: typeof TgRouteRoute
+    }
+    '/tg/birthday': {
+      id: '/tg/birthday'
+      path: '/birthday'
+      fullPath: '/tg/birthday'
+      preLoaderRoute: typeof TgBirthdayRouteImport
       parentRoute: typeof TgRouteRoute
     }
     '/tg/chistan': {
@@ -1815,12 +1853,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteRouteChildren {
+  AdminBirthdaysRoute: typeof AdminBirthdaysRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminBirthdaysRoute: AdminBirthdaysRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -1831,11 +1871,13 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 )
 
 interface TgRouteRouteChildren {
+  TgBirthdayRoute: typeof TgBirthdayRoute
   TgChistanRoute: typeof TgChistanRoute
   TgIndexRoute: typeof TgIndexRoute
 }
 
 const TgRouteRouteChildren: TgRouteRouteChildren = {
+  TgBirthdayRoute: TgBirthdayRoute,
   TgChistanRoute: TgChistanRoute,
   TgIndexRoute: TgIndexRoute,
 }

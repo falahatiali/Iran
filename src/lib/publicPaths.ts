@@ -79,10 +79,10 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
-  '/admin', '/admin/comments', '/admin/users', '/me',
+  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/me',
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
   // the Telegram Mini App: the site's own content inside Telegram (docs/telegram-miniapp.md)
-  '/tg', '/tg/chistan',
+  '/tg', '/tg/chistan', '/tg/birthday',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles are noindex) */
 export const PRIVATE_PREFIXES: readonly string[] = ['/u/']

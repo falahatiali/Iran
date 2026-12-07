@@ -21,6 +21,7 @@ export function accountLinks(me: Pick<Me, 'username' | 'isAdmin'>): { href: stri
     { href: '/me?tab=comments', label: 'کامنت‌های من' },
     { href: '/me?tab=settings', label: 'تنظیمات' },
     me.isAdmin ? { href: '/admin/users', label: 'کاربران ثبت‌نام‌شده' } : null,
+    me.isAdmin ? { href: '/admin/birthdays', label: 'آمار تولدها' } : null,
     me.isAdmin ? { href: '/admin/comments', label: 'مدیریت نظرها' } : null,
   ].filter((x): x is { href: string; label: string } => !!x)
 }

@@ -11,6 +11,7 @@ import '../../components/admin/admin.css'
 const t = strings('fa')
 const NAV = [
   { to: '/admin/users' as const, label: 'کاربران ثبت‌نام‌شده' },
+  { to: '/admin/birthdays' as const, label: 'آمار تولدها' },
   { to: '/admin/comments' as const, label: 'مدیریت نظرها' },
 ]
 

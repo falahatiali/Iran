@@ -15,6 +15,7 @@ import '../daily/daily.css'
 
 
 const DOORS = [
+  { to: '/tg/birthday', icon: '✦', title: 'تولد تو در تاریخ', hint: 'روز تولدت در تاریخ ایران' },
   { to: '/kings', icon: '♛', title: 'فرمانروایان', hint: 'از ایلام تا امروز' },
   { to: '/festivals', icon: '✺', title: 'جشن‌های ایرانی', hint: `${fa(festivals.list().length)} جشن، از نوروز تا سده` },
   { to: '/event/dey-1404', icon: '❋', title: 'جاویدنامان', hint: '۱۸ و ۱۹ دی' },
