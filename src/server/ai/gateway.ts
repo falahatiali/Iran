@@ -21,6 +21,8 @@ export interface AiUseCase<I, T> extends Omit<StructuredSpec<T>, 'check'> {
   cacheKey(input: I): string | null
   messages(input: I): AiMessage[]
   temperature?: number
+  /** answer length for this use case; by default AI_MAX_TOKENS */
+  maxTokens?: number
 }
 
 export type AiOutcome<T> = { ok: true; value: T; cached: boolean } | { ok: false; reason: AiErrorKind }
@@ -86,7 +88,7 @@ export function createAiGateway(d: AiGatewayDeps) {
         await d.rl.hit(ip, all)
       }
       try {
-        const r = await generateStructured(client, uc.messages(input), { ...uc, check: uc.check ? (v: T) => uc.check!(v, input) : undefined }, { maxTokens: config.maxTokens, temperature: uc.temperature })
+        const r = await generateStructured(client, uc.messages(input), { ...uc, check: uc.check ? (v: T) => uc.check!(v, input) : undefined }, { maxTokens: uc.maxTokens ?? config.maxTokens, temperature: uc.temperature })
         if (cacheKey && d.cache && config.cacheTtlHours > 0) {
           await d.cache.put({ key: cacheKey, useCase: uc.name, value: JSON.stringify(r.value), createdAt: now(), expiresAt: now() + config.cacheTtlHours * HOUR }).catch(() => undefined)
         }

@@ -3,13 +3,19 @@
 import type { z } from 'zod'
 import { AiError, type AiClient, type AiFormat, type AiMessage } from './types'
 
-/** The first JSON object in a reply, tolerating ```json fences and words around it. */
+/** The first JSON object in a reply (or a bare JSON list), tolerating ```json fences and words around it. */
 export function extractJson(text: string): unknown {
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text)?.[1]
   const s = (fenced ?? text).trim()
   try { return JSON.parse(s) } catch { /* fall through */ }
-  const a = s.indexOf('{'), b = s.lastIndexOf('}')
-  if (a >= 0 && b > a) { try { return JSON.parse(s.slice(a, b + 1)) } catch { /* fall through */ } }
+  // the outermost container wins: whichever of { or [ opens first (so a bare list of objects stays a list)
+  const a = s.indexOf('{'), c = s.indexOf('[')
+  const tries: [number, number][] = []
+  if (a >= 0) tries.push([a, s.lastIndexOf('}')])
+  if (c >= 0) tries.push([c, s.lastIndexOf(']')])
+  for (const [from, to] of tries.sort((x, y) => x[0] - y[0])) {
+    if (to > from) { try { return JSON.parse(s.slice(from, to + 1)) } catch { /* next */ } }
+  }
   throw new AiError('invalid_output', 'the reply holds no JSON object')
 }
 
