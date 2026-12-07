@@ -8,3 +8,7 @@ export interface MiniAppConfig {
   /** https://t.me/<bot>/<app> (TELEGRAM_MINIAPP_URL), for share links that open straight in the Mini App */
   link: string | null
 }
+
+export interface MiniAppDynasty { slug: string; name: string; start: number; end: number | null; accent: string; rulers: number }
+/** What the home screen loads from the server: the dynasty chips and the number of rulers on the site. */
+export interface MiniAppHome { dynasties: MiniAppDynasty[]; rulers: number }

@@ -71,7 +71,7 @@ declare global {
 }
 
 /** The script, as the docs ask: in <head>, before any other script (it reads the launch params from the URL). */
-export const TELEGRAM_SCRIPT = 'https://telegram.org/js/telegram-web-app.js?59'
+export const TELEGRAM_SCRIPT = 'https://telegram.org/js/telegram-web-app.js?65'
 
 /** The live WebApp when this page runs inside a Telegram client, otherwise null (plain browser, SSR, tests). */
 export function webApp(): TelegramWebApp | null {
