@@ -15,6 +15,9 @@ import { ConsentBanner } from '../components/ConsentBanner'
 import { ReadingTracker } from '../components/progress/ReadingTracker'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
 import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
+import { isMiniAppPath } from '../lib/telegram/links'
+import { TelegramBridge } from '../components/tg/TelegramBridge'
+import { TELEGRAM_SCRIPT } from '../lib/telegram/webapp'
 
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
@@ -92,9 +95,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     }
   }, [])
   
+  // Telegram's script, when the page was opened as the Mini App: decided once per document (a script re-added on a
+  // later navigation would run again and reset Telegram's state), and first in <head>, as Telegram's docs ask.
+  const [miniAppDocument] = useState(() => isMiniAppPath(pathname))
   return (
     <html lang={isEn ? 'en' : 'fa'} dir={isEn ? 'ltr' : 'rtl'} suppressHydrationWarning>
       <head>
+        {miniAppDocument && <script src={TELEGRAM_SCRIPT} />}
         <script dangerouslySetInnerHTML={{ __html: READING_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: VERSE_BOOT_SCRIPT }} />
         {(gaEnabled() || clarityEnabled()) && <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />}
@@ -116,8 +123,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
 function RootLayout() {
   const isEn = useRouterState({ select: (s) => s.location.pathname.startsWith('/en') })
+  const miniApp = useRouterState({ select: (s) => isMiniAppPath(s.location.pathname) })
+  // the Telegram Mini App's own screens draw their own frame: no site header, footer, reading tool or comments
+  if (miniApp) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <TelegramBridge />
+        <main id="main"><Outlet /></main>
+      </MotionConfig>
+    )
+  }
   return (
     <MotionConfig reducedMotion="user">
+      <TelegramBridge />
       <Header />
       <main id="main"><Outlet /><ClientComments /></main>
       <Footer />
