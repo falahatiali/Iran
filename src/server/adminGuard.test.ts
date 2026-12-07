@@ -35,4 +35,6 @@ test('every admin server function reads the session and is a POST', () => {
   assert.ok(found.includes('commentsApi.ts:adminModerate'), found.join(', '))
   assert.ok(found.includes('commentsApi.ts:adminReply'), found.join(', '))
   assert.ok(found.includes('commentsApi.ts:adminBlockUser'), found.join(', '))
+  assert.ok(found.includes('birthdayApi.ts:adminBirthdayReport'), found.join(', '))
+  assert.ok(found.includes('birthdayApi.ts:adminBirthdayCsv'), found.join(', '))
 })
