@@ -77,6 +77,8 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 export const PRIVATE_PATHS: readonly string[] = [
   '/admin', '/admin/comments', '/admin/users', '/me',
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
+  // the Telegram Mini App: the site's own content inside Telegram (docs/telegram-miniapp.md)
+  '/tg', '/tg/chistan',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles are noindex) */
 export const PRIVATE_PREFIXES: readonly string[] = ['/u/']

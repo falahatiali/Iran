@@ -5,16 +5,9 @@ import { OpenInTelegram } from '../../components/tg/OpenInTelegram'
 import '../../components/tg/tg.css'
 
 /** The Telegram Mini App (BotFather's Mini App URL is https://iiraan.com/tg). Not for search engines: it is the
- * site's own content in a Telegram frame, and its pages are reachable on the site itself. Telegram's script is
- * loaded by the root document (routes/__root.tsx), once per page load, never per navigation. */
+ * site's own content in a Telegram frame (each screen's head says noindex), and its pages are reachable on the site
+ * itself. Telegram's script is loaded by the root document (routes/__root.tsx), once per page load. */
 export const Route = createFileRoute('/tg')({
-  head: () => ({
-    meta: [
-      { title: 'تاریخ ایران در تلگرام' },
-      { name: 'robots', content: 'noindex, follow' },
-      { name: 'description', content: 'چیستان روزانه، جشن پیش رو و امروز در تاریخ ایران، در تلگرام.' },
-    ],
-  }),
   component: TgLayout,
 })
 
