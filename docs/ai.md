@@ -55,3 +55,30 @@ festivals, the month's meaning, the rulers and events of the birth year), each w
 Every paragraph must cite ids from that list (`checkStoryRefs`); the page links each cited id to its sourced page. The
 story is cached per Solar Hijri day, and per birth year when one is given. It loads after the page; when AI is off the
 section is not shown, and when it fails the reader sees one calm line while everything sourced stays.
+
+## «بیشتر از این روز» on the birthday page
+
+A second, separate use case, `BirthdayDayEventsUseCase` (`src/server/birthday/aiEvents.ts`). Ali asked for more events
+for each birthday and chose that the AI may write them from its own knowledge, on the condition that they are clearly
+labelled as unverified. So, unlike the story, this use case does **not** ground the model on the site's facts; instead:
+
+- **Prompt**: only events the model is sure happened on that day of the year; Iran-related first; 6–10 items; neutral,
+  no political attacks; respectful of the Pahlavis, «شاهزاده رضا پهلوی» if named; no links or markup.
+- **Cleaning** (`src/server/birthday/aiEventsParse.ts`), before the strict zod schema: tolerant of form (an object or a
+  bare list, English or Persian keys, years as numbers or words such as «۵۵۰ پیش از میلاد» or «حدود ۱۶۴۳»), strict on
+  content: HTML, links and control characters are stripped; titles and descriptions are capped (110 / 420 characters);
+  items without a title, a description or a year are dropped, as are duplicates and items the model marks
+  low-confidence; items naming the person the site never mentions are dropped; Iran-related items are moved first; at
+  most 10 remain. If nothing valid remains, the gateway asks once more (repair) and then answers `invalid_output`.
+- **Cache**: `ai_cache`, key `birthday-day-events:v1:<model>:jMM-DD:gMM-DD` (the day in both calendars, not the year).
+- **Limits**: the existing per-use-case limits (`AI_RATE_PER_IP_HOUR`, `AI_RATE_GLOBAL_HOUR`) apply to it as to the
+  story, each with its own budget, so adding it does not change how often the story may be generated. Both use the one
+  gateway, so they share its circuit breaker. Cached answers are free.
+- **Page**: `BirthdayAiEvents.tsx`, its own dashed amber frame under the story and before the share bar, with the badge
+  «تولید هوش مصنوعی — تأییدنشده» and the note «این رویدادها را هوش مصنوعی از دانسته‌های خودش نوشته است. ممکن است خطا
+  داشته باشند و بخشی از داده‌های منبع‌دار سایت نیستند.» It has no links or sources on purpose. It renders nothing on
+  the server (so not in what crawlers read, and never in share cards or JSON-LD) and nothing when AI is off; when the
+  call fails it shows one calm line. Same component inside the Telegram Mini App.
+- **Never stored as site data**: only the `ai_cache` entry, which expires with `AI_CACHE_TTL_HOURS`.
+- **Tests**: `src/server/birthday/aiEvents.test.ts` (cleaning, fallbacks with a scripted provider, shared budget);
+  e2e in `e2e/birthday.spec.ts` against `e2e/aiMock.mjs`, which answers the new prompt with a deliberately messy list.

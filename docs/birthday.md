@@ -23,6 +23,18 @@ Coverage today: of 366 Solar Hijri days, 109 have an exact dated event, 19 are a
 The rulers card deliberately skips the Islamic Republic period (`NO_REIGN_CARD` in `src/server/birthday/day.ts`): a
 year in that range shows age, events of the year (if any) and festivals, but no "who reigned" card.
 
+## AI sections
+
+After the sourced sections, two AI sections may load, each in its own frame and only when the AI layer is on:
+
+1. «روایت هوش مصنوعی»: written only from the sourced facts already on the page, each paragraph citing them.
+2. «بیشتر از این روز»: more events of the day that the AI writes from its own knowledge, in a dashed amber frame with
+   the badge «تولید هوش مصنوعی — تأییدنشده» and a note that they may hold errors and are not part of the site's sourced
+   data. It is kept apart from the sourced events, never stored as site data, and never in the share cards or SEO markup.
+
+If AI is off, neither shows; if a call fails, that section shows one calm line and the sourced page is untouched. See
+`docs/ai.md`.
+
 ## Sharing
 
 The share link and card carry only day and month: `/birthday/<MM-DD>` (Solar Hijri) and `/og/birthday/<MM-DD>.jpg`
