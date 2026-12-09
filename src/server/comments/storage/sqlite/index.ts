@@ -1,6 +1,6 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 
 type Row = Record<string, unknown>
@@ -31,6 +31,11 @@ LEFT JOIN sessions s ON s.id_hash = (
 const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blocked, u.created_at, u.last_login_at, u.email_verified_at,
   s.last_seen_at, s.auth_method AS last_auth_method ${adminUserFrom}`
 
+
+const toSubscription = (r: Row): Subscription => ({
+  id: Number(r.id), kind: String(r.kind) as SubscriptionKind, channel: String(r.channel) as SubscriptionChannel, address: String(r.address),
+  month: n(r.jalali_month), day: n(r.jalali_day), createdAt: Number(r.created_at),
+})
 
 /* birthday_lookups: domain field ⇄ column, in table order */
 const BDAY_COLS = [
@@ -354,6 +359,46 @@ export function sqliteStorage(db: Store): Storage {
       },
       async list(q) {
         return (await db.all<Row>('SELECT * FROM birthday_lookups ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?', [q.limit, q.offset])).map(toBirthday)
+      },
+    },
+    retention: {
+      async upsert(x) {
+        const r = await db.get<Row>(
+          `INSERT INTO retention_subscriptions (kind, channel, address, jalali_month, jalali_day, created_at) VALUES (?, ?, ?, ?, ?, ?)
+           ON CONFLICT (kind, channel, address) DO UPDATE SET jalali_month = excluded.jalali_month, jalali_day = excluded.jalali_day RETURNING *`,
+          [x.kind, x.channel, x.address, x.month, x.day, x.at])
+        return toSubscription(r!)
+      },
+      async remove(kind, channel, address) {
+        return (await db.run('DELETE FROM retention_subscriptions WHERE kind = ? AND channel = ? AND address = ?', [kind, channel, address])) > 0
+      },
+      async find(kind, channel, address) {
+        const r = await db.get<Row>('SELECT * FROM retention_subscriptions WHERE kind = ? AND channel = ? AND address = ?', [kind, channel, address])
+        return r ? toSubscription(r) : null
+      },
+      async due(q, afterId, limit) {
+        if (q.kind === 'daily') {
+          return (await db.all<Row>("SELECT * FROM retention_subscriptions WHERE kind = 'daily' AND id > ? ORDER BY id LIMIT ?", [afterId, limit])).map(toSubscription)
+        }
+        if (!q.days.length) return []
+        const days = q.days.map(() => '(jalali_month = ? AND jalali_day = ?)').join(' OR ')
+        return (await db.all<Row>(`SELECT * FROM retention_subscriptions WHERE kind = 'birthday' AND (${days}) AND id > ? ORDER BY id LIMIT ?`,
+          [...q.days.flatMap((x) => [x.m, x.d]), afterId, limit])).map(toSubscription)
+      },
+      async claim(id, key, at) {
+        return (await db.run(
+          'INSERT INTO retention_sends (subscription_id, send_key, kind, claimed_at) SELECT id, ?, kind, ? FROM retention_subscriptions WHERE id = ? ON CONFLICT DO NOTHING',
+          [key, at, id])) > 0
+      },
+      async markSent(id, key, at) { await db.run('UPDATE retention_sends SET sent_at = ? WHERE subscription_id = ? AND send_key = ?', [at, id, key]) },
+      async release(id, key) { await db.run('DELETE FROM retention_sends WHERE subscription_id = ? AND send_key = ? AND sent_at IS NULL', [id, key]) },
+      async stats(since) {
+        const subs = await db.all<Row>('SELECT kind, channel, COUNT(*) AS c FROM retention_subscriptions GROUP BY kind, channel ORDER BY kind, channel')
+        const sent = await db.all<Row>('SELECT kind, COUNT(*) AS c FROM retention_sends WHERE sent_at >= ? GROUP BY kind ORDER BY kind', [since])
+        return {
+          subscriptions: subs.map((r) => ({ kind: String(r.kind) as SubscriptionKind, channel: String(r.channel) as SubscriptionChannel, count: Number(r.c) })),
+          sent: sent.map((r) => ({ kind: String(r.kind) as SubscriptionKind, count: Number(r.c) })),
+        }
       },
     },
     secrets: {

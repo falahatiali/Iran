@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, User } from '../types'
+import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -20,6 +20,15 @@ export function memoryStorage(): Storage {
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
   const birthdays: BirthdayLookup[] = []
+  const subs = new Map<number, Subscription>()
+  const sends = new Map<string, { id: number; key: string; kind: SubscriptionKind; sentAt: number | null }>()
+  const findSub = (kind: SubscriptionKind, channel: SubscriptionChannel, address: string) =>
+    [...subs.values()].find((x) => x.kind === kind && x.channel === channel && x.address === address)
+  const tally = <T>(items: T[], key: (x: T) => string) => {
+    const m = new Map<string, { item: T; count: number }>()
+    for (const x of items) { const k = key(x); const e = m.get(k); if (e) e.count++; else m.set(k, { item: x, count: 1 }) }
+    return [...m.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, v]) => v)
+  }
   const bdayMatch = (r: BirthdayLookup, f: BirthdayFilter = {}) =>
     (f.since == null || r.createdAt >= f.since) && (f.shared == null || (r.sharedAt != null) === f.shared)
     && (f.withYear == null || (r.year != null) === f.withYear) && (f.signedIn == null || (r.userId != null) === f.signedIn)
@@ -272,6 +281,42 @@ export function memoryStorage(): Storage {
           .slice(0, q.limit)
       },
       async list(q) { return [...birthdays].sort((a, b) => b.createdAt - a.createdAt || b.id - a.id).slice(q.offset, q.offset + q.limit).map(copy) },
+    },
+    retention: {
+      async upsert(x) {
+        const have = findSub(x.kind, x.channel, x.address)
+        if (have) { have.month = x.month; have.day = x.day; return copy(have) }
+        const row: Subscription = { id: subs.size ? Math.max(...subs.keys()) + 1 : 1, kind: x.kind, channel: x.channel, address: x.address, month: x.month, day: x.day, createdAt: x.at }
+        subs.set(row.id, row)
+        return copy(row)
+      },
+      async remove(kind, channel, address) {
+        const have = findSub(kind, channel, address)
+        if (!have) return false
+        subs.delete(have.id)
+        for (const [k, v] of sends) if (v.id === have.id) sends.delete(k)
+        return true
+      },
+      async find(kind, channel, address) { const have = findSub(kind, channel, address); return have ? copy(have) : null },
+      async due(q, afterId, limit) {
+        return [...subs.values()]
+          .filter((x) => x.id > afterId && x.kind === q.kind && (q.kind === 'daily' || q.days.some((d) => d.m === x.month && d.d === x.day)))
+          .sort((a, b) => a.id - b.id).slice(0, limit).map(copy)
+      },
+      async claim(id, key) {
+        const sub = subs.get(id)
+        if (!sub || sends.has(`${id}|${key}`)) return false
+        sends.set(`${id}|${key}`, { id, key, kind: sub.kind, sentAt: null })
+        return true
+      },
+      async markSent(id, key, at) { const e = sends.get(`${id}|${key}`); if (e) e.sentAt = at },
+      async release(id, key) { const e = sends.get(`${id}|${key}`); if (e && e.sentAt == null) sends.delete(`${id}|${key}`) },
+      async stats(since) {
+        return {
+          subscriptions: tally([...subs.values()], (x) => `${x.kind}|${x.channel}`).map(({ item, count }) => ({ kind: item.kind, channel: item.channel, count })),
+          sent: tally([...sends.values()].filter((x) => x.sentAt != null && x.sentAt >= since), (x) => x.kind).map(({ item, count }) => ({ kind: item.kind, count })),
+        }
+      },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },

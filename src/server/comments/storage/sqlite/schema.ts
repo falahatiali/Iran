@@ -191,4 +191,30 @@ CREATE TABLE ai_cache (
 );
 CREATE INDEX ai_cache_expires ON ai_cache (expires_at)`,
   },
+  {
+    // «یادآوری تولد» and «امروز در تاریخ ایران»: confirmed subscriptions only, and one row per message sent (or being
+    // sent), so a restart or a second container never sends the same message twice
+    version: 'c0005_retention',
+    up: `
+CREATE TABLE retention_subscriptions (
+  id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  address TEXT NOT NULL,
+  jalali_month INTEGER,
+  jalali_day INTEGER,
+  created_at INTEGER NOT NULL,
+  UNIQUE (kind, channel, address)
+);
+CREATE INDEX retention_subscriptions_day ON retention_subscriptions (kind, jalali_month, jalali_day);
+CREATE TABLE retention_sends (
+  subscription_id INTEGER NOT NULL REFERENCES retention_subscriptions (id) ON DELETE CASCADE,
+  send_key TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  claimed_at INTEGER NOT NULL,
+  sent_at INTEGER,
+  PRIMARY KEY (subscription_id, send_key)
+);
+CREATE INDEX retention_sends_sent ON retention_sends (sent_at)`,
+  },
 ]

@@ -359,6 +359,7 @@ export interface Storage {
   follows: FollowRepository
   birthdays: BirthdayLookupRepository
   aiCache: AiCacheRepository
+  retention: RetentionRepository
   close(): void
 }
 
@@ -375,4 +376,43 @@ export interface AiCacheRepository {
   get(key: string, now: number): Promise<string | null>
   put(entry: { key: string; useCase: string; value: string; createdAt: number; expiresAt: number }): Promise<void>
   pruneBefore(now: number): Promise<number>
+}
+
+/* «یادآوری تولد» and «امروز در تاریخ ایران» by email or Telegram. A row exists only for a confirmed subscription;
+ * unsubscribing deletes it (and its send log). */
+export type SubscriptionKind = 'birthday' | 'daily'
+export type SubscriptionChannel = 'email' | 'telegram'
+
+export interface Subscription {
+  id: number
+  kind: SubscriptionKind
+  channel: SubscriptionChannel
+  /** a normalized email, or a Telegram user id (a private chat's id is the user's id) */
+  address: string
+  /** the Solar Hijri birthday (birthday reminders only) */
+  month: number | null
+  day: number | null
+  createdAt: number
+}
+
+export interface RetentionStats {
+  subscriptions: { kind: SubscriptionKind; channel: SubscriptionChannel; count: number }[]
+  /** messages actually sent since the given time, per kind */
+  sent: { kind: SubscriptionKind; count: number }[]
+}
+
+export interface RetentionRepository {
+  /** adds a subscription, or updates the birthday of the same kind, channel and address; returns it */
+  upsert(s: { kind: SubscriptionKind; channel: SubscriptionChannel; address: string; month: number | null; day: number | null; at: number }): Promise<Subscription>
+  /** true when there was one to delete */
+  remove(kind: SubscriptionKind, channel: SubscriptionChannel, address: string): Promise<boolean>
+  find(kind: SubscriptionKind, channel: SubscriptionChannel, address: string): Promise<Subscription | null>
+  /** the next page (by id) of daily subscribers, or of birthday subscribers on any of these Solar Hijri days */
+  due(q: { kind: 'daily' } | { kind: 'birthday'; days: { m: number; d: number }[] }, afterId: number, limit: number): Promise<Subscription[]>
+  /** takes the one right to send `key` to this subscription: false if anyone (any process) took it before */
+  claim(subscriptionId: number, key: string, at: number): Promise<boolean>
+  markSent(subscriptionId: number, key: string, at: number): Promise<void>
+  /** gives a claim back after a send that failed, so a later run can try again */
+  release(subscriptionId: number, key: string): Promise<void>
+  stats(sentSince: number): Promise<RetentionStats>
 }

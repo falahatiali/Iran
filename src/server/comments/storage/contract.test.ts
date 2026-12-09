@@ -347,6 +347,42 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     db.close()
   })
 
+  test(`[${driver}] retention: one row per kind, channel and address; a send is claimed once; stats`, async () => {
+    const db = await fresh(driver)
+    const R = db.retention
+    const a = await R.upsert({ kind: 'birthday', channel: 'email', address: 'a@example.com', month: 7, day: 15, at: 10 })
+    const again = await R.upsert({ kind: 'birthday', channel: 'email', address: 'a@example.com', month: 1, day: 2, at: 20 })
+    assert.equal(again.id, a.id)
+    assert.deepEqual({ ...again, id: 0 }, { id: 0, kind: 'birthday', channel: 'email', address: 'a@example.com', month: 1, day: 2, createdAt: 10 })
+    const daily = await R.upsert({ kind: 'daily', channel: 'telegram', address: '42', month: null, day: null, at: 30 })
+    const b = await R.upsert({ kind: 'birthday', channel: 'telegram', address: '42', month: 1, day: 2, at: 40 })
+    assert.deepEqual((await R.due({ kind: 'birthday', days: [{ m: 1, d: 2 }, { m: 12, d: 30 }] }, 0, 10)).map((x) => x.id), [a.id, b.id])
+    assert.deepEqual((await R.due({ kind: 'birthday', days: [{ m: 1, d: 2 }] }, a.id, 10)).map((x) => x.id), [b.id])
+    assert.deepEqual((await R.due({ kind: 'birthday', days: [] }, 0, 10)), [])
+    assert.deepEqual((await R.due({ kind: 'daily' }, 0, 10)).map((x) => x.id), [daily.id])
+    assert.equal(await R.claim(a.id, 'birthday:1405', 100), true)
+    assert.equal(await R.claim(a.id, 'birthday:1405', 101), false)
+    assert.equal(await R.claim(9999, 'birthday:1405', 101), false)
+    await R.markSent(a.id, 'birthday:1405', 102)
+    await R.release(a.id, 'birthday:1405')
+    assert.equal(await R.claim(a.id, 'birthday:1405', 103), false, 'a sent message is never given back')
+    assert.equal(await R.claim(daily.id, 'daily:1405-09-18', 100), true)
+    await R.release(daily.id, 'daily:1405-09-18')
+    assert.equal(await R.claim(daily.id, 'daily:1405-09-18', 104), true, 'a failed send can be claimed again')
+    await R.markSent(daily.id, 'daily:1405-09-18', 105)
+    assert.deepEqual(await R.stats(0), {
+      subscriptions: [{ kind: 'birthday', channel: 'email', count: 1 }, { kind: 'birthday', channel: 'telegram', count: 1 }, { kind: 'daily', channel: 'telegram', count: 1 }],
+      sent: [{ kind: 'birthday', count: 1 }, { kind: 'daily', count: 1 }],
+    })
+    assert.deepEqual((await R.stats(103)).sent, [{ kind: 'daily', count: 1 }])
+    assert.equal((await R.find('daily', 'telegram', '42'))!.id, daily.id)
+    assert.equal(await R.remove('daily', 'telegram', '42'), true)
+    assert.equal(await R.remove('daily', 'telegram', '42'), false)
+    assert.equal(await R.find('daily', 'telegram', '42'), null)
+    assert.deepEqual((await R.stats(0)).sent, [{ kind: 'birthday', count: 1 }], 'removing a subscription removes its send log')
+    db.close()
+  })
+
   test(`[${driver}] birthdays: store, share once per owner, count, group and page`, async () => {
     const db = await fresh(driver)
     const a = await db.birthdays.create(lookup())
