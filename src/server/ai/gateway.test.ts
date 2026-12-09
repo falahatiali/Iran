@@ -101,6 +101,16 @@ test('provider 5xx: retried with backoff, then a calm failure; a 400 is not retr
   assert.equal(four.calls.length, 1)
 })
 
+test('a failure is not cached: asking again (the page\'s «دوباره امتحان کن») reaches the provider and can succeed', async () => {
+  const s = scripted([new AiError('http', '503', 503), new AiError('http', '503', 503), new AiError('http', '503', 503), GOOD])
+  const { g, db } = gateway(s.client)
+  assert.deepEqual(await g.run(uc, { day: '01-07' }, who), { ok: false, reason: 'http' })
+  assert.equal(await db.aiCache.get('test:v1:mock-1:01-07', 0), null)
+  assert.deepEqual(await g.run(uc, { day: '01-07' }, who), { ok: true, value: { line: 'روایت', refs: ['e1'] }, cached: false })
+  assert.equal(s.calls.length, 4)
+  assert.equal((await g.run(uc, { day: '01-07' }, who) as { cached: boolean }).cached, true, 'the good answer is cached')
+})
+
 test('timeout: a provider that never answers is cut off at AI_TIMEOUT_MS', async () => {
   const s = scripted(['hang'])
   const t0 = Date.now()
