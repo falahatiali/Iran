@@ -123,6 +123,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'مقایسه تولد دوستان خانواده زادروز ما تولدهای ما compare birthdays friends family',
   },
   {
+    key: 'today', searchable: true,
+    fa: { path: '/today', label: 'امروز در تاریخ ایران', sub: 'رویدادهای منبع‌دار همین روز سال' },
+    keywords: 'امروز در تاریخ ایران در چنین روزی رویداد روز تاریخ روز today in history on this day',
+  },
+  {
     key: 'quiz', searchable: true,
     fa: { path: '/quiz', label: 'آزمونک روز', sub: 'هر روز یک پرسش از تاریخ ایران' },
     keywords: 'آزمونک آزمون روزانه پرسش سوال تاریخ ایران کوییز quiz daily trivia',

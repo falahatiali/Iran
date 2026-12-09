@@ -84,6 +84,7 @@ export function BirthdayRetention({ day }: { day: BirthdayDay }) {
         <BirthYearCard day={day} />
         <CompareCta day={day} />
         <QuizTeaser />
+        <ReminderCard kind="daily" />
       </div>
     </div>
   )

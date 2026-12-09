@@ -47,3 +47,5 @@
 .rt-remind-page { max-width: 34rem; margin-inline: auto; text-align: center; }
 .rt-remind-page .bd-text { text-align: justify; }
 .rt-remind-page .rt-actions { justify-content: center; }
+.rt-today-more { margin-top: 1.2rem; }
+.bd-root.rt-embed { padding: 0; max-width: none; }

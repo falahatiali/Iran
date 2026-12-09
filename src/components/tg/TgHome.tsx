@@ -10,6 +10,7 @@ import { TodayInHistory } from '../daily/TodayInHistory'
 import { useTehranDay } from '../daily/useTehranDay'
 import { MainAction, useMiniApp } from './MiniApp'
 import { TgFestival } from './TgFestival'
+import { ReminderCard } from '../retention/ReminderCard'
 import '../library/naskh.css'
 import '../daily/daily.css'
 
@@ -82,6 +83,8 @@ export function TgHome({ data }: { data: MiniAppHome }) {
       <section className="tg-block" aria-label="امروز در تاریخ ایران">
         {day && <TodayInHistory today={day.today} />}
       </section>
+
+      <div className="tg-block bd-root rt-embed"><ReminderCard kind="daily" /></div>
 
       <footer className="tg-foot">
         <p>همهٔ نوشته‌ها منبع دارند؛ نسخهٔ کامل در <Link to="/">iiraan.com</Link></p>

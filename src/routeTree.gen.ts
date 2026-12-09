@@ -25,6 +25,7 @@ import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as TodayRouteImport } from './routes/today'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
@@ -185,6 +186,11 @@ const TgRouteRoute = TgRouteRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
@@ -618,6 +624,7 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -715,6 +722,7 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -815,6 +823,7 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
+  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -916,6 +925,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
+    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1013,6 +1023,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
+    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1112,6 +1123,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
+    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1212,6 +1224,7 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
+  TodayRoute: typeof TodayRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
@@ -1400,6 +1413,13 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/confirm-email': {
@@ -2022,6 +2042,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
+  TodayRoute: TodayRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
