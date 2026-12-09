@@ -35,6 +35,7 @@ import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
+import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
 import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
@@ -236,6 +237,11 @@ const AdminBirthdaysRoute = AdminBirthdaysRouteImport.update({
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
   id: '/comments',
   path: '/comments',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminRetentionRoute = AdminRetentionRouteImport.update({
+  id: '/retention',
+  path: '/retention',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -633,6 +639,7 @@ export interface FileRoutesByFullPath {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
@@ -731,6 +738,7 @@ export interface FileRoutesByTo {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
@@ -832,6 +840,7 @@ export interface FileRoutesById {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
@@ -934,6 +943,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/birthdays'
     | '/admin/comments'
+    | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
@@ -1032,6 +1042,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/birthdays'
     | '/admin/comments'
+    | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
@@ -1132,6 +1143,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/birthdays'
     | '/admin/comments'
+    | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
@@ -1483,6 +1495,13 @@ declare module '@tanstack/react-router' {
       path: '/comments'
       fullPath: '/admin/comments'
       preLoaderRoute: typeof AdminCommentsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/retention': {
+      id: '/admin/retention'
+      path: '/retention'
+      fullPath: '/admin/retention'
+      preLoaderRoute: typeof AdminRetentionRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/users': {
@@ -1995,6 +2014,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteRouteChildren {
   AdminBirthdaysRoute: typeof AdminBirthdaysRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
+  AdminRetentionRoute: typeof AdminRetentionRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -2002,6 +2022,7 @@ interface AdminRouteRouteChildren {
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminBirthdaysRoute: AdminBirthdaysRoute,
   AdminCommentsRoute: AdminCommentsRoute,
+  AdminRetentionRoute: AdminRetentionRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }

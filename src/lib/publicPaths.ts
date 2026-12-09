@@ -82,7 +82,7 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
-  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/me',
+  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/admin/retention', '/me',
   // a subscriber's own confirm and unsubscribe links (docs/retention.md)
   '/remind/confirm', '/remind/stop',
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
