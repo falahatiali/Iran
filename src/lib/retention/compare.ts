@@ -10,8 +10,8 @@ export const NAME_MAX = 20
 
 export interface ComparePerson { name: string; m: number; d: number }
 
-export interface CompareColumn {
-  name: string
+/** A birthday's best few sourced things: what a compare column shows and what a birthday reminder sends. */
+export interface DayHighlights {
   key: string
   labels: { jalali: string; gregorian: string }
   /** the day's own sourced entries (or the nearest ones), the first few */
@@ -20,6 +20,8 @@ export interface CompareColumn {
   festival: { slug: string; name: string } | null
   twin: Pick<TwinMatch, 'id' | 'name' | 'role' | 'match'> | null
 }
+
+export interface CompareColumn extends DayHighlights { name: string }
 
 /** A name as it may appear on the page and in the link: no control or direction marks, no separators, short.
  * The zero-width non-joiner stays: Persian spelling needs it («علی‌رضا»). */

@@ -36,9 +36,9 @@ export function codeEmail(opts: { code: string; minutes: number; siteUrl: string
 
 /* ---------------- account mail: one layout, one call-to-action each ---------------- */
 
-interface LinkMail { title: string; preheader: string; lines: string[]; button?: { href: string; label: string }; foot: string[]; en: string }
+export interface LinkMail { title: string; preheader: string; lines: string[]; button?: { href: string; label: string }; foot: string[]; en: string }
 
-function linkEmail(siteUrl: string, m: LinkMail) {
+export function linkEmail(siteUrl: string, m: LinkMail) {
   const host = siteUrl.replace(/^https?:\/\//, '')
   const subject = `${m.title} · تاریخ ایران`
   const text = [m.title, '', ...m.lines, ...(m.button ? ['', `${m.button.label}:`, m.button.href] : []), '', ...m.foot, '', m.en, '', siteUrl].join('\n')

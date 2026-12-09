@@ -21,6 +21,9 @@ import { socialService } from '../accounts/social'
 import { adminUsers } from '../accounts/adminUsers'
 import { birthdayLookups } from '../birthday/lookups'
 import { birthdayStories } from '../birthday/stories'
+import { retentionSubscriptions } from '../retention/subscriptions'
+import { readRetentionConfig, type RetentionConfig } from '../retention/config'
+import { tokenSigner } from '../retention/tokens'
 import { assignUsername } from '../accounts/usernames'
 
 const MIN = 60_000
@@ -76,11 +79,15 @@ export interface SessionUser {
 
 
 /** Constructor injection: the service sees only the Storage interface, a Mailer, config, and a clock. */
-export async function createService(deps: { storage: Storage; mailer: Mailer; config: CommentsConfig; now?: () => number }) {
+/** The key every MAC and keyed hash derives from: AUTH_SECRET, or one generated once and kept in the database (so
+ * both blue/green containers, and the retention sender, share it). */
+export const serviceSecret = async (db: Storage, config: CommentsConfig) => config.authSecret ?? (await db.secrets.getOrCreate('auth', randomToken(48)))
+
+export async function createService(deps: { storage: Storage; mailer: Mailer; config: CommentsConfig; now?: () => number; retention?: RetentionConfig }) {
   const { storage: db, mailer, config } = deps
   const now = deps.now ?? Date.now
   const rl = rateLimiter(db.rateLimits, now)
-  const secret = config.authSecret ?? (await db.secrets.getOrCreate('auth', randomToken(48)))
+  const secret = await serviceSecret(db, config)
   const ipKey = (ip: string) => hmac(secret, `ip:${ip}`).slice(0, 22)
   const codeHash = (id: string, email: string, code: string) => hmac(secret, `code:${id}:${email}:${code}`)
   const isAdminEmail = (email: string) => config.adminEmails.has(email)
@@ -409,6 +416,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const flows = registration(ctx, links)
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
-  return Object.assign(accounts, ownComments(ctx), libraryService(ctx), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), birthdayStories(ctx))))
+  const retention = retentionSubscriptions({ ...ctx, tokens: tokenSigner(secret), retention: deps.retention ?? readRetentionConfig(process.env, config.mail.transport) })
+  return Object.assign(accounts, ownComments(ctx), libraryService(ctx), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), birthdayStories(ctx), retention)))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

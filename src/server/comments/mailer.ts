@@ -1,7 +1,11 @@
 /* Pluggable mail sending. The transport and its credentials come only from server env vars. */
 import type { CommentsConfig } from './config'
 
-export interface Mail { to: string; subject: string; text: string; html: string }
+export interface Mail {
+  to: string; subject: string; text: string; html: string
+  /** extra headers, e.g. List-Unsubscribe on a newsletter */
+  headers?: Record<string, string>
+}
 export interface Mailer { readonly name: string; send(mail: Mail): Promise<void> }
 
 export class MailUnavailableError extends Error {}
@@ -21,7 +25,7 @@ export function createMailer(cfg: CommentsConfig['mail']): Mailer {
           const r = await fetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: `Bearer ${cfg.resendApiKey}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from: cfg.from, to: [m.to], subject: m.subject, text: m.text, html: m.html }),
+            body: JSON.stringify({ from: cfg.from, to: [m.to], subject: m.subject, text: m.text, html: m.html, ...(m.headers ? { headers: m.headers } : {}) }),
             signal: AbortSignal.timeout(15_000),
           })
           if (!r.ok) throw new Error(`resend ${r.status}`)
@@ -48,7 +52,7 @@ export function createMailer(cfg: CommentsConfig['mail']): Mailer {
           }
           const smtp = transporter
           if (!smtp) throw new MailUnavailableError('SMTP transport was not created')
-          await smtp.sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html })
+          await smtp.sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html, headers: m.headers })
         },
       }
     }
