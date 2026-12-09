@@ -1,5 +1,5 @@
 /* BirthdayStoryUseCase: the prompt and the validity rules of «روایت هوش مصنوعی». The model gets only the sourced facts
- * the page already shows (events of the day, festivals, the month's meaning, the rulers of the year), each with an id;
+ * the page already shows (events of the day, its notables, festivals, the month's meaning, the rulers of the year), each with an id;
  * it must not add facts, and every paragraph must cite ids from that list (checked, with one repair round). */
 import { birthdayStorySchema, type BirthdayStory, type StoryFact } from '../../lib/birthday/story'
 import type { BirthdayDay } from '../../lib/birthday/types'
@@ -20,6 +20,12 @@ export function storyFacts(day: BirthdayDay): StoryFactFull[] {
       text: `${day.history.match === 'exact' ? 'در همین روز' : 'در روزی نزدیک'} (${e.when}، سال ${yearText(e.y)}) · ${e.page}: ${e.title}. ${clip(e.body, 360)}`,
     }))
   }
+  const KIND = { event: 'رویداد تاریخ ایران در همین روز', birth: 'زادروز در همین روز', death: 'درگذشت در همین روز' } as const
+  const notables = [...day.notables.events.slice(0, 3), ...day.notables.births.slice(0, 3), ...day.notables.deaths.slice(0, 2)]
+  notables.forEach((n, i) => out.push({
+    id: `w${i + 1}`, label: n.name, href: n.href,
+    text: `${KIND[n.kind]} (سال ${yearText(n.y)}): ${n.name}${n.about ? ` · ${clip(n.about, 160)}` : ''}`,
+  }))
   day.festivals.forEach((f) => out.push({ id: `f-${f.slug}`, label: f.name, href: `/festivals/${f.slug}`, text: `جشن همین روز: ${f.name} (${f.dateLabel}) · ${clip(f.tagline, 200)}` }))
   if (day.nextFestival) {
     const f = day.nextFestival.festival
@@ -49,7 +55,8 @@ export interface StoryInput { day: BirthdayDay; facts: StoryFactFull[] }
 export function birthdayStoryUseCase(): AiUseCase<StoryInput, BirthdayStory> {
   return {
     name: 'birthday-story',
-    version: 1,
+    // 2: the day's notables (Wikidata) are among the facts
+    version: 2,
     format: 'json',
     schema: birthdayStorySchema,
     temperature: 0.6,

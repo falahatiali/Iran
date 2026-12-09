@@ -16,6 +16,11 @@ test('the facts given to the model are the sourced ones on the page, each with a
   const facts = storyFacts(day)
   assert.ok(facts.some((f) => f.id === 'e1' && f.href.startsWith('/')))
   assert.ok(facts.some((f) => f.id === 'm'))
+  // the day's notables are facts too, linking to their Persian Wikipedia article
+  const notable = facts.filter((f) => /^w\d+$/.test(f.id))
+  assert.ok(notable.length >= 1 && notable.length <= 8)
+  assert.ok(notable.every((f) => f.href.startsWith('https://fa.wikipedia.org/wiki/')))
+  assert.equal(birthdayStoryUseCase().version, 2)
   assert.equal(new Set(facts.map((f) => f.id)).size, facts.length)
   const msgs = birthdayStoryUseCase().messages({ day, facts })
   assert.match(msgs[0].content, /هیچ نام، تاریخ، عدد، رویداد/)
