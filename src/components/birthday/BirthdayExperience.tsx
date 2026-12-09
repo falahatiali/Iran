@@ -17,6 +17,7 @@ import { BirthdayStory } from './BirthdayStory'
 import { BirthdayAiEvents } from './BirthdayAiEvents'
 import { MomentCard } from './MomentCard'
 import { ShareBar, type ShareMethod } from './ShareBar'
+import { BirthdayRetention } from '../retention/BirthdayRetention'
 import './birthday.css'
 
 export interface BirthdayHost {
@@ -88,6 +89,7 @@ export function BirthdayExperience({ initial = null, host = WEB, intro }: { init
             ai={asked ? <><BirthdayStory birthday={asked} /><BirthdayAiEvents birthday={asked} /></> : null}
             share={<ShareBar day={day} onShared={shared} telegramShare={host.telegramShare} />} />
         )}
+        {day && <BirthdayRetention day={day} />}
         {day && !initial && round > 0 && <p className="bd-permalink">پیوند این روز: <a href={birthdayPath(day.birthday.key)} dir="ltr">{birthdayPath(day.birthday.key)}</a></p>}
       </div>
       {host.mainAction?.(busy ? null : draft ? 'ببین در تاریخ چه گذشته' : null, () => { if (draft) void submit(draft) })}

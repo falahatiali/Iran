@@ -1,0 +1,13 @@
+/* The return-visit features around «تولد تو در تاریخ ایران». Built on the birthday page's own look (bd-*). */
+.rt-stack { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.rt-h4 { margin-top: 1rem; font-size: .95rem; font-weight: 900; color: rgb(242 214 139 / .9); }
+.rt-events { margin-top: .75rem; display: grid; gap: .9rem; }
+.rt-event { padding: .85rem 1rem; border-radius: 1.1rem; background: rgb(246 239 225 / .035); border: 1px solid rgb(217 180 90 / .12); }
+.rt-year-form { display: grid; gap: .75rem; justify-items: center; margin-top: .9rem; }
+.rt-note { margin-top: .6rem; font-size: .8rem; line-height: 1.9; color: rgb(246 239 225 / .55); text-align: justify; }
+.rt-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+.rt-hub { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.rt-hub-grid { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .rt-hub-grid { grid-template-columns: 1fr 1fr; } }
+.rt-big { font-size: 2.6rem; font-weight: 900; line-height: 1.2; color: var(--color-gold-bright); font-variant-numeric: tabular-nums; }
+.rt-badge { display: inline-block; margin-inline-start: .4rem; padding: .1rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 800; color: var(--color-turquoise-soft); border: 1px solid rgb(64 224 208 / .35); }

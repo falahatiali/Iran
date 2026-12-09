@@ -37,6 +37,7 @@ import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
 import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
+import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -239,6 +240,11 @@ const BirthdayIndexRoute = BirthdayIndexRouteImport.update({
 const BirthdayMdRoute = BirthdayMdRouteImport.update({
   id: '/birthday/$md',
   path: '/birthday/$md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BirthdayYearRoute = BirthdayYearRouteImport.update({
+  id: '/birthday/year',
+  path: '/birthday/year',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
@@ -592,6 +598,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -683,6 +690,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -777,6 +785,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -872,6 +881,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -963,6 +973,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1056,6 +1067,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1147,6 +1159,7 @@ export interface RootRouteChildren {
   AccountVerifyRoute: typeof AccountVerifyRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
   BirthdayMdRoute: typeof BirthdayMdRoute
+  BirthdayYearRoute: typeof BirthdayYearRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -1406,6 +1419,13 @@ declare module '@tanstack/react-router' {
       path: '/birthday/$md'
       fullPath: '/birthday/$md'
       preLoaderRoute: typeof BirthdayMdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/birthday/year': {
+      id: '/birthday/year'
+      path: '/birthday/year'
+      fullPath: '/birthday/year'
+      preLoaderRoute: typeof BirthdayYearRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/civilizations/': {
@@ -1909,6 +1929,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountVerifyRoute: AccountVerifyRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
   BirthdayMdRoute: BirthdayMdRoute,
+  BirthdayYearRoute: BirthdayYearRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
@@ -1974,12 +1995,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

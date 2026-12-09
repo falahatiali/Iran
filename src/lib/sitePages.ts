@@ -113,6 +113,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
   },
   {
+    key: 'birthday-year', searchable: true,
+    fa: { path: '/birthday/year', label: 'سال تولدت در تاریخ ایران', sub: 'در سالی که به دنیا آمدی در ایران چه گذشت؟' },
+    keywords: 'سال تولد سال تولدم در تاریخ ایران رویدادهای سال birth year what happened the year I was born',
+  },
+  {
     key: 'provinces', searchable: true,
     fa: { path: '/provinces', label: 'ایران من: سی‌ویک استان', sub: 'هر استان یک صفحه: مرکز، جمعیت و تاریخش در پرونده‌های سایت' },
     keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',
