@@ -54,6 +54,35 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-event').first()).toBeVisible()
   })
 
+  test('«روایت هوش مصنوعی» unavailable: «دوباره امتحان کن» asks again and the story arrives once the provider is back', async ({ page, request }, info) => {
+    // a day of its own per project and attempt: a recovered story is cached, so a rerun must not reuse its day
+    const d = 27 - (info.project.name === 'desktop' ? 3 : 0) - Math.min(info.retry, 2)
+    const label = `${String(d).replace(/\d/g, (c) => '۰۱۲۳۴۵۶۷۸۹'[Number(c)])} اسفند`
+    const flaky = (on: boolean) => request.get(`http://127.0.0.1:${Number(process.env.E2E_AI_PORT ?? 3413)}/flaky/${on ? 'on' : 'off'}?day=${encodeURIComponent(label)}`)
+    await flaky(true)
+    try {
+      await page.goto(`/birthday/12-${d}`)
+      await expect(page.locator('.bd-title')).toHaveText(label)
+      await hydrated(page)
+      const ai = page.getByRole('region', { name: 'روایت هوش مصنوعی' })
+      await expect(ai.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
+      const retry = ai.getByRole('button', { name: /دوباره امتحان کن/ })
+      await expect(retry).toBeEnabled()
+      // still down: the retry fails calmly and the button is back
+      await retry.click()
+      await expect(ai.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
+      await expect(retry).toBeEnabled()
+      // back up: one more press, and the story replaces the calm line
+      await flaky(false)
+      await retry.click()
+      await expect(ai.locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
+      await expect(ai.locator('.bd-ai-calm')).toHaveCount(0)
+      await expect(ai.getByRole('button', { name: /دوباره امتحان کن/ })).toHaveCount(0)
+    } finally {
+      await flaky(false)
+    }
+  })
+
   test('«بیشتر از این روز»: AI-written events in their own unverified frame after the story, cleaned; a failure or garbage leaves no trace of it; never in the server HTML', async ({ page, request }) => {
     const ssr = await (await request.get('/birthday/05-28')).text()
     expect(ssr).not.toContain('تأییدنشده')

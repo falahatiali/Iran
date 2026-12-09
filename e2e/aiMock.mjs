@@ -1,13 +1,24 @@
 /* A tiny OpenAI-compatible Chat Completions stand-in for e2e. It answers with a story built only from the fact ids
  * in the prompt, so the site's validation passes; a prompt for ۲۹ اسفند gets a 503 (the calm failure path).
  * A «بیشتر از این روز» prompt gets a deliberately messy list (HTML, a link, a bad item, a low-confidence item, a
- * duplicate, world before Iran) so the site's cleaning is exercised; for ۳۰ بهمن it answers with garbage. */
+ * duplicate, world before Iran) so the site's cleaning is exercised; for ۳۰ بهمن it answers with garbage.
+ * GET /flaky/on?day=… and /flaky/off?day=… make that day's story fail until switched off (the retry button's path). */
 import http from 'node:http'
 import process from 'node:process'
+import { URL } from 'node:url'
 
 const port = Number(process.env.AI_MOCK_PORT ?? 3413)
+/** «روایت» prompts for these day labels (e.g. «۲۷ اسفند») fail until switched off, so e2e can show «دوباره امتحان کن»
+ * and then recover */
+const flaky = new Set()
 http.createServer((req, res) => {
   if (req.url === '/health') { res.writeHead(200).end('ok'); return }
+  if (req.url?.startsWith('/flaky/')) {
+    const u = new URL(req.url, 'http://mock')
+    const day = u.searchParams.get('day') ?? ''
+    if (u.pathname === '/flaky/on') flaky.add(day); else flaky.delete(day)
+    res.writeHead(200).end(String(flaky.has(day))); return
+  }
   if (req.method !== 'POST' || !req.url?.endsWith('/chat/completions')) { res.writeHead(404).end(); return }
   let body = ''
   req.on('data', (c) => { body += c })
@@ -16,6 +27,7 @@ http.createServer((req, res) => {
     const user = String(messages.find((m) => m.role === 'user')?.content ?? '')
     if (user.includes('۲۹ اسفند')) { res.writeHead(503).end('{"error":"down"}'); return }
     const system = String(messages.find((m) => m.role === 'system')?.content ?? '')
+    if ([...flaky].some((d) => d && user.includes(d)) && !system.includes('رویدادهای بیشتری را که در همان روز')) { res.writeHead(503).end('{"error":"down"}'); return }
     if (system.includes('رویدادهای بیشتری را که در همان روز')) {
       const reply = (content) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ model: 'e2e-mock', choices: [{ message: { role: 'assistant', content } }] })) }
       if (user.includes('۳۰ بهمن')) { reply('I cannot help with that.'); return }
