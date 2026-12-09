@@ -225,6 +225,22 @@
 @keyframes bd-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (min-width: 48rem) { .bd-ai { padding: 1.7rem 1.9rem 1.9rem; } }
 
+/* ── «نامداران و رویدادهای این روز»: Wikidata, sourced; compact rows, a year column, the two source links ── */
+.bd-h4 { margin: 1rem 0 .45rem; font-size: .95rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.bd-notables-list { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.bd-notable { display: grid; grid-template-columns: 4.6rem 1fr; gap: .7rem; align-items: baseline; padding: .45rem 0; border-block-end: 1px solid rgb(255 255 255 / .06); }
+.bd-notable:last-child { border-block-end: 0; }
+.bd-notable-y { font-weight: 900; font-size: .85rem; color: var(--color-gold); }
+.bd-notable-body { display: flex; flex-wrap: wrap; gap: .15rem .55rem; align-items: baseline; min-width: 0; }
+.bd-notable-name { font-weight: 800; color: rgb(246 239 225 / .95); text-decoration: none; }
+.bd-notable-name:hover, .bd-notable-name:focus-visible { color: var(--color-gold-bright); text-decoration: underline; }
+.bd-notable-about { flex-basis: 100%; font-size: .82rem; line-height: 1.8; color: rgb(246 239 225 / .62); text-align: justify; }
+.bd-notable-src { display: inline-flex; gap: .5rem; font-size: .68rem; }
+.bd-notable-src a { color: rgb(126 232 220 / .7); }
+.bd-notable[data-kind="death"] .bd-notable-y { color: #f3b6c0; }
+:root[data-tg-scheme="light"] .bd-root .bd-notable-name { color: #2a2112; }
+:root[data-tg-scheme="light"] .bd-root .bd-notable-about { color: #5b4d36; }
+
 /* ── «بیشتر از این روز»: AI-written, unverified; a warm dashed frame sets it apart from the sourced cards ── */
 .bd-xday {
   position: relative; margin-block: 1.4rem; padding: 1.3rem 1.1rem 1.4rem; border-radius: 1.4rem; overflow: hidden;

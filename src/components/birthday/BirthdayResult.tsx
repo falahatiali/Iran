@@ -10,6 +10,7 @@ import type { DayEntry } from '../../lib/daily/types'
 import { fa, range } from '../../lib/format'
 import { FestivalIcon } from '../festivals/FestivalIcon'
 import { Shamseh } from '../Ornament'
+import { BirthdayNotables } from './BirthdayNotables'
 
 const KIND = { event: 'رویداد', birth: 'زادروز', death: 'درگذشت' } as const
 const MATCH = {
@@ -123,6 +124,12 @@ export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResult
             {day.history.entries.map((e) => <EventItem key={e.id} e={e} birthYear={b.gregorian.y} thisYear={thisYearG} />)}
           </ol>
           <p className="bd-foot">تاریخ‌ها همان‌گونه آمده‌اند که پرونده‌ها و منابعشان نوشته‌اند؛ تاریخ‌های باستانی به گاه‌شماری منبع است.</p>
+        </Section>
+      )}
+
+      {day.notables.total > 0 && (
+        <Section i={i++} className="bd-notables" label="نامداران و رویدادهای این روز">
+          <BirthdayNotables notables={day.notables} />
         </Section>
       )}
 
