@@ -1,6 +1,6 @@
-/* What the site's sourced data holds for one birthday: the dated entries of «امروز در تاریخ», the festivals of that
- * day, the next festival, the month's name-day feast and the meaning of its name, and, with a year, who reigned
- * then. Nothing here is new text: every line is read from a data module with its sources. Server only. */
+/* What the site's sourced data holds for one birthday: the dated entries of «امروز در تاریخ», the notables and events
+ * of that day (Wikidata), the festivals of that day, the next festival, the month's name-day feast and the meaning of
+ * its name, and, with a year, who reigned then. Nothing here is new text: every line is read from a data module with its sources. Server only. */
 import { dynasties } from '../../data/dynasties'
 import { dynastySources, sources as allSources } from '../../data/sources'
 import { CATALOG } from '../../data/festivals/catalog'
@@ -10,6 +10,7 @@ import { MONTHS, GREGORIAN_MONTHS, startIn, type JalaliDate } from '../../data/f
 import { upcoming } from '../../data/festivals/upcoming'
 import type { FestivalSummary } from '../../data/festivals/types'
 import { onThisDay } from '../daily/onThisDay'
+import { birthdayNotables } from './notables'
 import { daysIn, fromKey, keyOf, type ResolvedBirthday } from '../../lib/birthday/date'
 import type { BirthdayDay, BirthdayFestival, BirthYear, Cited } from '../../lib/birthday/types'
 import { fa } from '../../lib/format'
@@ -80,6 +81,7 @@ export async function birthdayDay(b: ResolvedBirthday, today: JalaliDate): Promi
     nextFestival: after ? { festival: lite(after.festival), days: after.days } : null,
     month,
     year: b.jalali.y != null && b.gregorian.y != null ? birthYear(b.gregorian.y, b.jalali.y) : null,
+    notables: birthdayNotables(b.gregorian.m, b.gregorian.d),
   }
 }
 

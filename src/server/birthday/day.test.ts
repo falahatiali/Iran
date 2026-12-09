@@ -69,3 +69,13 @@ test('a share card for each of the 366 days, with real text only', async () => {
   assert.match(sadeh.sub!, /سده/)
   for (const c of cards) assert.ok(c.title && c.sub && c.kicker, c.id)
 })
+
+test('every day of the year has notables of its own (Wikidata), cited, the groups capped', async () => {
+  for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
+    const day = await birthdayDay(fromKey(keyOf({ m, d }), today)!, today)
+    const shown = [...day.notables.events, ...day.notables.births, ...day.notables.deaths]
+    assert.ok(shown.length > 0, `${m}-${d}`)
+    assert.ok(shown.length <= day.notables.total)
+    assert.ok(shown.every((n) => n.sources.length === 2 && n.href.startsWith('https://fa.wikipedia.org/wiki/')))
+  }
+})

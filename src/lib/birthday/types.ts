@@ -28,6 +28,27 @@ export interface BirthYear {
   sources: Cited[]
 }
 
+/** a notable's birth or death, or an event, on this day (from Wikidata, with its Persian Wikipedia article) */
+export interface BirthdayNotable {
+  id: string
+  kind: 'birth' | 'death' | 'event'
+  /** Gregorian year; negative = BCE */
+  y: number
+  name: string
+  about?: string
+  /** the Persian Wikipedia article */
+  href: string
+  sources: Cited[]
+}
+
+/** the day's notables, grouped, each group the most notable first and capped; `total` counts them all */
+export interface BirthdayNotables {
+  events: BirthdayNotable[]
+  births: BirthdayNotable[]
+  deaths: BirthdayNotable[]
+  total: number
+}
+
 export interface BirthdayDay {
   birthday: ResolvedBirthday
   /** «۱۵ مهر», «۷ اکتبر» */
@@ -41,6 +62,8 @@ export interface BirthdayDay {
   /** the month's own feast (its name-day) and what the name means, as the festival page says with its sources */
   month: { m: number; name: string; feast: BirthdayFestival; meaning: string; sources: Cited[] } | null
   year: BirthYear | null
+  /** notable Iranians born or died on that Gregorian day, and events of Iran's history on it */
+  notables: BirthdayNotables
 }
 
 /** What the browser adds to a lookup, all optional; the server checks and trims every field. */
