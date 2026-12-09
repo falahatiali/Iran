@@ -54,6 +54,42 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-event').first()).toBeVisible()
   })
 
+  test('anonymous, no sign-up: the whole discovery works (sourced events, notables, the story, «بیشتر از این روز»), without an error', async ({ browser }) => {
+    const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } })
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    const failed: string[] = []
+    page.on('response', (r) => { if (r.url().includes('/_serverFn') && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`) })
+    try {
+      await page.goto('/birthday')
+      await hydrated(page)
+      await page.locator('.bd-month', { hasText: 'امرداد' }).click()
+      await page.getByRole('button', { name: '۲۸ امرداد', exact: true }).click()
+      await page.getByRole('button', { name: 'ببین در تاریخ چه گذشته' }).click()
+      await expect(page.locator('.bd-title')).toHaveText('۲۸ امرداد')
+      await expect(page.locator('.bd-event').first()).toBeVisible()
+      const notables = page.getByRole('region', { name: 'نامداران و رویدادهای این روز' })
+      await expect(notables.locator('.bd-notable').first()).toBeVisible()
+      await expect(notables.locator('.bd-notable-name').first()).toHaveAttribute('href', /^https:\/\/fa\.wikipedia\.org\/wiki\//)
+      await expect(notables.locator('.bd-notable-src a', { hasText: 'ویکی‌داده' }).first()).toHaveAttribute('href', /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/)
+      await expect(page.getByRole('region', { name: 'روایت هوش مصنوعی' }).locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
+      await expect(page.getByRole('region', { name: 'بیشتر از این روز' }).locator('.bd-xday-item').first()).toBeVisible()
+      expect(errors).toEqual([])
+      expect(failed).toEqual([])
+      expect((await ctx.cookies()).some((c) => /session/i.test(c.name))).toBe(false)
+    } finally {
+      await ctx.close()
+    }
+  })
+
+  test('the notables of a day: grouped, cited, in the server HTML (sourced, so for search too)', async ({ request }) => {
+    const html = await (await request.get('/birthday/08-04')).text()
+    expect(html).toContain('نامداران و رویدادهای این روز')
+    expect(html).toContain('https://www.wikidata.org/wiki/Q')
+    expect(html).toContain('زادروز نامداران ایرانی')
+  })
+
   test('«روایت هوش مصنوعی» unavailable: «دوباره امتحان کن» asks again and the story arrives once the provider is back', async ({ page, request }, info) => {
     // a day of its own per project and attempt: a recovered story is cached, so a rerun must not reuse its day
     const d = 27 - (info.project.name === 'desktop' ? 3 : 0) - Math.min(info.retry, 2)
