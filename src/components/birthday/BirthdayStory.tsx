@@ -14,8 +14,20 @@ function Refs({ ids, facts }: { ids: string[]; facts: Map<string, StoryFact> }) 
   return <span className="bd-ai-refs">{list.map((f) => <a key={f.id} href={f.href} className="bd-ai-ref" title={f.label}>{f.label.length > 38 ? `${f.label.slice(0, 36)}…` : f.label}</a>)}</span>
 }
 
+/** asks for the narrative again; once pressed the section shows its loading skeleton, so a second press cannot race */
+function RetryButton({ onRetry }: { onRetry: () => void }) {
+  const [pressed, setPressed] = useState(false)
+  return (
+    <button type="button" className="bd-ai-retry" disabled={pressed} aria-busy={pressed} onClick={() => { setPressed(true); onRetry() }}>
+      <span aria-hidden="true">↻</span> {pressed ? 'در حال تلاش…' : 'دوباره امتحان کن'}
+    </button>
+  )
+}
+
 export function BirthdayStory({ birthday }: { birthday: BirthdayInput }) {
   const [state, setState] = useState<State>({ s: 'loading' })
+  // bumped by «دوباره امتحان کن»: a failure is never cached on the server, so asking again really reaches the provider
+  const [attempt, setAttempt] = useState(0)
   const key = JSON.stringify([birthday.calendar, birthday.m, birthday.d, birthday.y ?? null])
   useEffect(() => {
     let live = true
@@ -29,7 +41,7 @@ export function BirthdayStory({ birthday }: { birthday: BirthdayInput }) {
     }).catch(() => { if (live) setState({ s: 'failed', busy: false }) })
     return () => { live = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
+  }, [key, attempt])
 
   if (state.s === 'off') return null
   return (
@@ -44,7 +56,10 @@ export function BirthdayStory({ birthday }: { birthday: BirthdayInput }) {
         </div>
       )}
       {state.s === 'failed' && (
-        <p className="bd-ai-calm" role="status">{state.busy ? 'روایت‌نویس این لحظه سرش شلوغ است؛ کمی بعد دوباره سر بزن.' : 'سرویس هوش مصنوعی یا شبکه الان در دسترس نیست. همهٔ آنچه بالاتر آمده از منابع است و کامل است؛ روایت را بعداً ببین.'}</p>
+        <div className="bd-ai-calm" role="status">
+          <p>{state.busy ? 'روایت‌نویس این لحظه سرش شلوغ است؛ کمی بعد دوباره سر بزن.' : 'سرویس هوش مصنوعی یا شبکه الان در دسترس نیست. همهٔ آنچه بالاتر آمده از منابع است و کامل است؛ روایت را بعداً ببین.'}</p>
+          <RetryButton onRetry={() => setAttempt((n) => n + 1)} />
+        </div>
       )}
       {state.s === 'ok' && (() => {
         const facts = new Map(state.facts.map((f) => [f.id, f]))
