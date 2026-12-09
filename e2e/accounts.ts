@@ -37,6 +37,9 @@ async function startSite(index: number): Promise<{ site: Site; child: ChildProce
       VITE_SITE_URL: s.origin,
       ADMIN_EMAILS: `${adminEmail},${birthdayAdminEmail}`,
       TRUST_PROXY_HOPS: '1',
+      // email reminders (retention-email.spec.ts); the sender itself stays off in tests
+      RETENTION_NOTIFICATIONS: 'on',
+      RETENTION_SCHEDULER: 'off',
       DATABASE_URL: 'file:data/iran.db',
       COMMENTS_DATABASE_URL: `file:${path.join(dir, 'comments.db')}`,
       ENGAGE_DATABASE_URL: `file:${path.join(dir, 'engage.db')}`,

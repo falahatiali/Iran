@@ -51,6 +51,9 @@ export default defineConfig({
       // a throwaway token (no real bot; also in e2e/telegramMock.ts) so the Mini App's launch check can be exercised
       TELEGRAM_BOT_TOKEN: '123456789:AAE2eTokenThatIsNotARealBot_xyz00',
       TELEGRAM_MINIAPP_URL: 'https://t.me/iiraan_e2e_bot/app',
+      // reminders on (Telegram only here: no mail transport); the sender stays off, so nothing leaves the machine
+      RETENTION_NOTIFICATIONS: 'on',
+      RETENTION_SCHEDULER: 'off',
       // the AI layer against e2e/aiMock.mjs; the "key" is a placeholder, not a secret
       AI_ENABLED: 'true',
       AI_PROVIDER: 'openai-compatible',

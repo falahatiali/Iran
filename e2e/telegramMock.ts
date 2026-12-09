@@ -12,22 +12,22 @@ export const LIGHT = { bg_color: '#ffffff', text_color: '#000000', hint_color: '
 export const DARK = { bg_color: '#17212b', text_color: '#f5f5f5', hint_color: '#708499', link_color: '#6ab3f3', button_color: '#5288c1', button_text_color: '#ffffff', secondary_bg_color: '#232e3c', section_separator_color: '#111921', bottom_bar_bg_color: '#17212b' }
 
 /** Signed launch data, as Telegram would hand it over (`authAgeSec` back-dates it to test staleness). */
-export function signedInitData({ token = E2E_BOT_TOKEN, firstName = 'آرش', startParam, authAgeSec = 0 }: { token?: string; firstName?: string; startParam?: string; authAgeSec?: number } = {}) {
+export function signedInitData({ token = E2E_BOT_TOKEN, firstName = 'آرش', startParam, authAgeSec = 0, userId = 424242 }: { token?: string; firstName?: string; startParam?: string; authAgeSec?: number; userId?: number } = {}) {
   const p = new URLSearchParams()
   p.set('query_id', 'AAE2eQueryId')
-  p.set('user', JSON.stringify({ id: 424242, first_name: firstName, username: 'arash_e2e', language_code: 'fa' }))
+  p.set('user', JSON.stringify({ id: userId, first_name: firstName, username: 'arash_e2e', language_code: 'fa' }))
   p.set('auth_date', String(Math.floor(Date.now() / 1000) - authAgeSec))
   if (startParam) p.set('start_param', startParam)
   p.set('hash', signInitData(dataCheckString(p), token))
   return p.toString()
 }
 
-export interface MockOptions { initData?: string; scheme?: 'light' | 'dark'; startParam?: string; version?: string; cloud?: Record<string, string> }
+export interface MockOptions { initData?: string; scheme?: 'light' | 'dark'; startParam?: string; version?: string; cloud?: Record<string, string>; writeAccess?: boolean }
 
 function script(o: MockOptions): string {
   const theme = o.scheme === 'light' ? LIGHT : DARK
   return `(() => {
-  const opts = ${JSON.stringify({ initData: o.initData ?? '', scheme: o.scheme ?? 'dark', theme, startParam: o.startParam, version: o.version ?? '8.0', cloud: o.cloud ?? {} })};
+  const opts = ${JSON.stringify({ initData: o.initData ?? '', scheme: o.scheme ?? 'dark', theme, startParam: o.startParam, version: o.version ?? '8.0', cloud: o.cloud ?? {}, writeAccess: o.writeAccess ?? true })};
   const log = (window.__tg = window.__tg || { calls: [], main: {}, back: false, cloud: opts.cloud });
   const rec = (name, ...args) => { log.calls.push([name, ...args]); };
   const root = document.documentElement;
@@ -69,6 +69,7 @@ function script(o: MockOptions): string {
     ready: () => rec('ready'), expand: () => rec('expand'),
     setHeaderColor: (c) => rec('setHeaderColor', c), setBackgroundColor: (c) => rec('setBackgroundColor', c), setBottomBarColor: (c) => rec('setBottomBarColor', c),
     openLink: (u) => rec('openLink', u), openTelegramLink: (u) => rec('openTelegramLink', u),
+    requestWriteAccess: (cb) => { rec('requestWriteAccess'); setTimeout(() => cb && cb(opts.writeAccess), 0); },
     onEvent: on, offEvent: off,
   } };
 })();`
