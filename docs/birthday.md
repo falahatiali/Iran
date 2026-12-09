@@ -9,6 +9,7 @@ a dossier entry, a festival page or the rulers table, each with its source.
 | part | from | when |
 |---|---|---|
 | events of the day | `onThisDay` (dated dossier entries, by Gregorian month-day) | the exact day, or the nearest dated days |
+| notables and events of the day | `src/data/notables` (Wikidata, built by `scripts/notables.ts`) | always: every Gregorian day has some |
 | festival of the day, next festival | `src/data/festivals` | always (next festival); the banner only on a festival day |
 | the month and what its name means | the month's name-day feast page (`name_meaning` and its cites) | always |
 | age, days lived, weekday, next birthday | `src/lib/birthday/age.ts` | with a year |
@@ -19,6 +20,29 @@ the Gregorian calendar from year to year. Without a year, 30 Esfand is taken fro
 
 Coverage today: of 366 Solar Hijri days, 109 have an exact dated event, 19 are a festival day, 122 have one or the other
 (those are in the sitemap; the rest are `noindex`), and every other day shows the nearest dated events.
+
+## Notables and events of the day (Wikidata)
+
+«نامداران و رویدادهای این روز» lists births and deaths of notable Iranians and dated events of Iran's history on the
+birthday's Gregorian day, grouped (events, births, deaths), the most notable first (by the number of Wikipedia
+editions with an article), at most 12 per group; the heading gives the day's total. Each line links its Persian
+Wikipedia article and cites the Wikidata item that states the date.
+
+- **Data**: `src/data/notables/notables.json`, built by hand with `npx tsx scripts/notables.ts` (the build never
+  fetches). `NOTABLES_RAW=/path/rows.json` keeps the raw query rows so a re-run only re-cleans.
+- **Who**: humans with citizenship of Iran, Pahlavi, Qajar, Safavid or Afsharid Iran or Persia (`NOTABLE_STATES`) with
+  at least 5 Wikipedia editions and a Persian article; events whose country, participant or place is one of those,
+  with at least 3 editions and a Persian article.
+- **Rules** (`src/data/notables/build.ts`, tested): day-precision dates only; a person or event with two different
+  dates for the same thing is left out, not guessed; deprecated statements are ignored; Wikidata's astronomical
+  years become BCE years (-0329 → 330 BCE); labels and descriptions are re-read from the entity API because the query
+  service drops the zero-width non-joiner; event descriptions are not used (they are often another item's); the
+  site's spellings apply (e.g. «شاهزاده رضا پهلوی»); never-named names are dropped.
+- Wikidata is CC0; only titles and short descriptions are used, with links to the articles. No images.
+- The narrative («روایت هوش مصنوعی») gets up to 8 of them as facts (ids `w1`…), so it is richer too.
+
+Coverage with notables: every one of the 366 Solar Hijri days shows at least 5 sourced items of its own (average
+13.6, from 0.47 exact items before).
 
 The rulers card deliberately skips the Islamic Republic period (`NO_REIGN_CARD` in `src/server/birthday/day.ts`): a
 year in that range shows age, events of the year (if any) and festivals, but no "who reigned" card.
