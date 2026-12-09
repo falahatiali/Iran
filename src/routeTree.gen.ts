@@ -61,6 +61,8 @@ import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
+import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
+import { Route as RemindStopRouteImport } from './routes/remind/stop'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
@@ -365,6 +367,16 @@ const ProvinceSlugRoute = ProvinceSlugRouteImport.update({
   path: '/province/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RemindConfirmRoute = RemindConfirmRouteImport.update({
+  id: '/remind/confirm',
+  path: '/remind/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RemindStopRoute = RemindStopRouteImport.update({
+  id: '/remind/stop',
+  path: '/remind/stop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShahnamehIndexRoute = ShahnamehIndexRouteImport.update({
   id: '/shahnameh/',
   path: '/shahnameh/',
@@ -637,6 +649,8 @@ export interface FileRoutesByFullPath {
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/remind/confirm': typeof RemindConfirmRoute
+  '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -732,6 +746,8 @@ export interface FileRoutesByTo {
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/remind/confirm': typeof RemindConfirmRoute
+  '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -830,6 +846,8 @@ export interface FileRoutesById {
   '/library/saadi': typeof LibrarySaadiRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/remind/confirm': typeof RemindConfirmRoute
+  '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -929,6 +947,8 @@ export interface FileRouteTypes {
     | '/library/saadi'
     | '/place/$slug'
     | '/province/$slug'
+    | '/remind/confirm'
+    | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1024,6 +1044,8 @@ export interface FileRouteTypes {
     | '/library/saadi'
     | '/place/$slug'
     | '/province/$slug'
+    | '/remind/confirm'
+    | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1121,6 +1143,8 @@ export interface FileRouteTypes {
     | '/library/saadi'
     | '/place/$slug'
     | '/province/$slug'
+    | '/remind/confirm'
+    | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1216,6 +1240,8 @@ export interface RootRouteChildren {
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
+  RemindConfirmRoute: typeof RemindConfirmRoute
+  RemindStopRoute: typeof RemindStopRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   UUsernameRoute: typeof UUsernameRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
@@ -1628,6 +1654,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProvinceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/remind/confirm': {
+      id: '/remind/confirm'
+      path: '/remind/confirm'
+      fullPath: '/remind/confirm'
+      preLoaderRoute: typeof RemindConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/remind/stop': {
+      id: '/remind/stop'
+      path: '/remind/stop'
+      fullPath: '/remind/stop'
+      preLoaderRoute: typeof RemindStopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shahnameh/': {
       id: '/shahnameh/'
       path: '/shahnameh'
@@ -2010,6 +2050,8 @@ const rootRouteChildren: RootRouteChildren = {
   LibrarySaadiRoute: LibrarySaadiRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
+  RemindConfirmRoute: RemindConfirmRoute,
+  RemindStopRoute: RemindStopRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   UUsernameRoute: UUsernameRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,

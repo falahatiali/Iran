@@ -39,3 +39,11 @@
 .rt-col-name { font-size: 1.3rem; font-weight: 900; color: var(--color-gold-bright); }
 .rt-col-events { display: grid; gap: .6rem; font-size: .9rem; line-height: 1.9; text-align: justify; }
 .rt-col-events a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* reminders */
+.rt-remind-form { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+.rt-remind-form .rt-input { flex: 1 1 14rem; text-align: left; }
+.rt-remind-done { margin-top: .9rem; padding: .8rem 1rem; border-radius: 1rem; line-height: 2; text-align: justify; color: var(--color-gold-bright); background: rgb(46 196 182 / .08); border: 1px solid rgb(46 196 182 / .3); }
+.rt-remind-page { max-width: 34rem; margin-inline: auto; text-align: center; }
+.rt-remind-page .bd-text { text-align: justify; }
+.rt-remind-page .rt-actions { justify-content: center; }

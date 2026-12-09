@@ -8,6 +8,7 @@ import { YearPicker } from './YearPicker'
 import { TwinList } from './TwinList'
 import { useServerRead } from './useServerRead'
 import { CountdownCard } from './CountdownCard'
+import { ReminderCard } from './ReminderCard'
 import { twinPath } from '../../lib/retention/twin'
 import { getTwins } from '../../server/retentionApi'
 import { comparePath } from '../../lib/retention/compare'
@@ -78,6 +79,7 @@ export function BirthdayRetention({ day }: { day: BirthdayDay }) {
     <div className="rt-hub" data-testid="retention-hub">
       <div className="rt-hub-grid">
         <CountdownCard day={day} />
+        <ReminderCard kind="birthday" m={day.birthday.jalali.m} d={day.birthday.jalali.d} />
         <TwinCard day={day} />
         <BirthYearCard day={day} />
         <CompareCta day={day} />

@@ -61,6 +61,8 @@ export interface TelegramWebApp {
   setBottomBarColor?(c: string): void
   openLink(url: string, options?: { try_instant_view?: boolean }): void
   openTelegramLink(url: string): void
+  /** Bot API 6.9+: asks the user to let the bot message them */
+  requestWriteAccess?(cb?: (granted: boolean) => void): void
   shareToStory?(mediaUrl: string, params?: { text?: string; widget_link?: { url: string; name?: string } }): void
   onEvent(event: string, cb: () => void): void
   offEvent(event: string, cb: () => void): void

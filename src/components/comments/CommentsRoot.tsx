@@ -140,7 +140,7 @@ export default function CommentsRoot() {
     }
   }, [mainEl, path, comments, placed, me, layoutTick])
 
-  if (!mainEl || /^\/(admin|account|me|u)(\/|$)/.test(path)) return null
+  if (!mainEl || /^\/(admin|account|me|u|remind)(\/|$)/.test(path)) return null
 
   const pageRoots = roots.filter((c) => !c.anchor)
   const inlineCount = roots.length - pageRoots.length
