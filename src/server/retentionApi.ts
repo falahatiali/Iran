@@ -6,6 +6,9 @@ import { tehranToday } from '../data/festivals/upcoming'
 import { obj } from './http'
 import { yearInHistory } from './retention/birthYear'
 import { parseYearQuery, type YearInHistory } from '../lib/retention/year'
+import { twinsOn } from './retention/twins'
+import type { TwinsResult } from '../lib/retention/twin'
+import { fromKey } from '../lib/birthday/date'
 
 /** Sourced events of one year (Solar Hijri or Gregorian); null for a year outside the accepted range. */
 export const getBirthYear = createServerFn({ method: 'GET' })
@@ -13,4 +16,12 @@ export const getBirthYear = createServerFn({ method: 'GET' })
   .handler(async ({ data }): Promise<YearInHistory | null> => {
     const q = parseYearQuery(data, tehranToday(new Date()).y)
     return q ? yearInHistory(q) : null
+  })
+
+/** The notable Iranians born on a Solar Hijri day (MM-DD), or the nearest ones; null for a day that does not exist. */
+export const getTwins = createServerFn({ method: 'GET' })
+  .validator((d: { key?: unknown }) => obj<{ key?: unknown }>(d))
+  .handler(async ({ data }): Promise<TwinsResult | null> => {
+    const b = fromKey(String(data.key ?? ''), tehranToday(new Date()))
+    return b ? twinsOn(b) : null
   })

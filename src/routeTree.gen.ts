@@ -65,6 +65,7 @@ import { Route as TgIndexRouteImport } from './routes/tg/index'
 import { Route as TgBirthdayRouteImport } from './routes/tg/birthday'
 import { Route as TgChistanRouteImport } from './routes/tg/chistan'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
+import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
 import { Route as EnEvent28MordadRouteImport } from './routes/en/event/28-mordad'
 import { Route as EnEventJashn2500RouteImport } from './routes/en/event/jashn-2500'
@@ -382,6 +383,11 @@ const UUsernameRoute = UUsernameRouteImport.update({
   path: '/u/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BirthdayTwinMdRoute = BirthdayTwinMdRouteImport.update({
+  id: '/birthday/twin/$md',
+  path: '/birthday/twin/$md',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBattleCarrhaeRoute = EnBattleCarrhaeRouteImport.update({
   id: '/en/battle/carrhae',
   path: '/en/battle/carrhae',
@@ -628,6 +634,7 @@ export interface FileRoutesByFullPath {
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -720,6 +727,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
+  '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -815,6 +823,7 @@ export interface FileRoutesById {
   '/library/': typeof LibraryIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -911,6 +920,7 @@ export interface FileRouteTypes {
     | '/library/'
     | '/shahnameh/'
     | '/tg/'
+    | '/birthday/twin/$md'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -1003,6 +1013,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/shahnameh'
     | '/tg'
+    | '/birthday/twin/$md'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -1097,6 +1108,7 @@ export interface FileRouteTypes {
     | '/library/'
     | '/shahnameh/'
     | '/tg/'
+    | '/birthday/twin/$md'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -1185,6 +1197,7 @@ export interface RootRouteChildren {
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
+  BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
   EnEvent28MordadRoute: typeof EnEvent28MordadRoute
   EnEventJashn2500Route: typeof EnEventJashn2500Route
@@ -1617,6 +1630,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/birthday/twin/$md': {
+      id: '/birthday/twin/$md'
+      path: '/birthday/twin/$md'
+      fullPath: '/birthday/twin/$md'
+      preLoaderRoute: typeof BirthdayTwinMdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/battle/carrhae': {
       id: '/en/battle/carrhae'
       path: '/en/battle/carrhae'
@@ -1955,6 +1975,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
+  BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,
   EnEvent28MordadRoute: EnEvent28MordadRoute,
   EnEventJashn2500Route: EnEventJashn2500Route,

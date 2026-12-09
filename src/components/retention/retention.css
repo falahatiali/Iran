@@ -11,3 +11,10 @@
 @media (min-width: 48rem) { .rt-hub-grid { grid-template-columns: 1fr 1fr; } }
 .rt-big { font-size: 2.6rem; font-weight: 900; line-height: 1.2; color: var(--color-gold-bright); font-variant-numeric: tabular-nums; }
 .rt-badge { display: inline-block; margin-inline-start: .4rem; padding: .1rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 800; color: var(--color-turquoise-soft); border: 1px solid rgb(64 224 208 / .35); }
+.rt-twins { margin-top: .8rem; display: grid; gap: .75rem; }
+.rt-twin { padding: .85rem 1rem; border-radius: 1.1rem; background: rgb(64 224 208 / .05); border: 1px solid rgb(64 224 208 / .2); }
+.rt-twin[data-match='near'] { background: rgb(246 239 225 / .03); border-style: dashed; }
+.rt-twin-name { font-size: 1.1rem; font-weight: 900; color: var(--color-gold-bright); }
+.rt-twin-name a { text-decoration: underline; text-underline-offset: .25em; }
+.rt-twin-role { margin-top: .15rem; font-size: .88rem; line-height: 1.9; color: rgb(246 239 225 / .78); text-align: justify; }
+.rt-share-card { width: 100%; height: auto; border-radius: 1.1rem; margin-top: .9rem; border: 1px solid rgb(217 180 90 / .25); }

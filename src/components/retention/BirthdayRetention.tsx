@@ -5,6 +5,10 @@ import type { BirthdayDay } from '../../lib/birthday/types'
 import { yearPath, type YearQuery } from '../../lib/retention/year'
 import { fa } from '../../lib/format'
 import { YearPicker } from './YearPicker'
+import { TwinList } from './TwinList'
+import { useServerRead } from './useServerRead'
+import { twinPath } from '../../lib/retention/twin'
+import { getTwins } from '../../server/retentionApi'
 import './retention.css'
 
 function BirthYearCard({ day }: { day: BirthdayDay }) {
@@ -30,10 +34,25 @@ function BirthYearCard({ day }: { day: BirthdayDay }) {
   )
 }
 
+function TwinCard({ day }: { day: BirthdayDay }) {
+  const data = useServerRead(() => getTwins({ data: { key: day.birthday.key } }), [day.birthday.key])
+  if (!data?.twins.length) return null
+  const near = data.twins.every((t) => t.match === 'near')
+  return (
+    <section className="bd-card rt-twin-card" aria-label="هم‌زادروز تو">
+      <p className="bd-kicker">{near ? 'نزدیک‌ترین هم‌زادروزها' : 'هم‌زادروز تو'}</p>
+      <h3 className="bd-h3">{near ? 'چه کسانی نزدیک زادروزت به دنیا آمدند' : `تو با ${data.twins[0].name} هم‌زادروزی`}</h3>
+      <TwinList twins={data.twins} limit={2} />
+      <div className="rt-actions"><a className="bd-btn is-primary" href={twinPath(data.key)}>همه و کارت هم‌رسانی</a></div>
+    </section>
+  )
+}
+
 export function BirthdayRetention({ day }: { day: BirthdayDay }) {
   return (
     <div className="rt-hub" data-testid="retention-hub">
       <div className="rt-hub-grid">
+        <TwinCard day={day} />
         <BirthYearCard day={day} />
       </div>
     </div>
