@@ -118,6 +118,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'سال تولد سال تولدم در تاریخ ایران رویدادهای سال birth year what happened the year I was born',
   },
   {
+    key: 'quiz', searchable: true,
+    fa: { path: '/quiz', label: 'آزمونک روز', sub: 'هر روز یک پرسش از تاریخ ایران' },
+    keywords: 'آزمونک آزمون روزانه پرسش سوال تاریخ ایران کوییز quiz daily trivia',
+  },
+  {
     key: 'provinces', searchable: true,
     fa: { path: '/provinces', label: 'ایران من: سی‌ویک استان', sub: 'هر استان یک صفحه: مرکز، جمعیت و تاریخش در پرونده‌های سایت' },
     keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',

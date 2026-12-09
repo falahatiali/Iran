@@ -9,6 +9,8 @@ import { parseYearQuery, type YearInHistory } from '../lib/retention/year'
 import { twinsOn } from './retention/twins'
 import type { TwinsResult } from '../lib/retention/twin'
 import { fromKey } from '../lib/birthday/date'
+import { dailyQuiz, judgeQuiz, playableDay } from './retention/quiz'
+import type { DailyQuiz, QuizVerdict } from '../lib/retention/quiz'
 
 /** Sourced events of one year (Solar Hijri or Gregorian); null for a year outside the accepted range. */
 export const getBirthYear = createServerFn({ method: 'GET' })
@@ -24,4 +26,21 @@ export const getTwins = createServerFn({ method: 'GET' })
   .handler(async ({ data }): Promise<TwinsResult | null> => {
     const b = fromKey(String(data.key ?? ''), tehranToday(new Date()))
     return b ? twinsOn(b) : null
+  })
+
+/** «آزمونک روز»: the question of a Tehran day (never one after today); no answer in it. */
+export const getDailyQuiz = createServerFn({ method: 'GET' })
+  .validator((d: { date?: unknown }) => ({ date: obj<{ date?: unknown }>(d).date }))
+  .handler(async ({ data }): Promise<DailyQuiz | null> => {
+    const day = playableDay(data.date)
+    return day ? dailyQuiz(day) : null
+  })
+
+/** The verdict on one pick, with the right year and its source. */
+export const judgeDailyQuiz = createServerFn({ method: 'GET' })
+  .validator((d: { date?: unknown; choice?: unknown }) => obj<{ date?: unknown; choice?: unknown }>(d))
+  .handler(async ({ data }): Promise<QuizVerdict | null> => {
+    const day = playableDay(data.date)
+    const choice = Number(data.choice)
+    return day && Number.isInteger(choice) ? judgeQuiz(day, choice) : null
   })

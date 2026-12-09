@@ -7,6 +7,7 @@ import { fa } from '../../lib/format'
 import { YearPicker } from './YearPicker'
 import { TwinList } from './TwinList'
 import { useServerRead } from './useServerRead'
+import { CountdownCard } from './CountdownCard'
 import { twinPath } from '../../lib/retention/twin'
 import { getTwins } from '../../server/retentionApi'
 import './retention.css'
@@ -48,12 +49,25 @@ function TwinCard({ day }: { day: BirthdayDay }) {
   )
 }
 
+function QuizTeaser() {
+  return (
+    <section className="bd-card" aria-label="آزمونک روز">
+      <p className="bd-kicker">هر روز یک پرسش</p>
+      <h3 className="bd-h3">آزمونک روز</h3>
+      <p className="bd-text">یک رویداد منبع‌دار از تاریخ ایران، چهار سال؛ درست را حدس بزن و روزهای پیاپی‌ات را نگه دار.</p>
+      <div className="rt-actions"><a className="bd-btn is-primary" href="/quiz">بازی امروز</a></div>
+    </section>
+  )
+}
+
 export function BirthdayRetention({ day }: { day: BirthdayDay }) {
   return (
     <div className="rt-hub" data-testid="retention-hub">
       <div className="rt-hub-grid">
+        <CountdownCard day={day} />
         <TwinCard day={day} />
         <BirthYearCard day={day} />
+        <QuizTeaser />
       </div>
     </div>
   )
