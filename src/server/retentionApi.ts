@@ -11,6 +11,8 @@ import type { TwinsResult } from '../lib/retention/twin'
 import { fromKey } from '../lib/birthday/date'
 import { dailyQuiz, judgeQuiz, playableDay } from './retention/quiz'
 import type { DailyQuiz, QuizVerdict } from '../lib/retention/quiz'
+import { compareColumns } from './retention/compare'
+import { parseCompare, type CompareColumn } from '../lib/retention/compare'
 
 /** Sourced events of one year (Solar Hijri or Gregorian); null for a year outside the accepted range. */
 export const getBirthYear = createServerFn({ method: 'GET' })
@@ -43,4 +45,12 @@ export const judgeDailyQuiz = createServerFn({ method: 'GET' })
     const day = playableDay(data.date)
     const choice = Number(data.choice)
     return day && Number.isInteger(choice) ? judgeQuiz(day, choice) : null
+  })
+
+/** «تولدهای ما»: a column for each person in the link (2 to 5); null for a malformed link. Nothing is stored. */
+export const getCompare = createServerFn({ method: 'GET' })
+  .validator((d: { p?: unknown }) => ({ p: obj<{ p?: unknown }>(d).p }))
+  .handler(async ({ data }): Promise<CompareColumn[] | null> => {
+    const people = parseCompare(data.p)
+    return people ? compareColumns(people, tehranToday(new Date())) : null
   })

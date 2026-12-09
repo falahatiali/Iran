@@ -30,3 +30,12 @@
 .rt-quiz-verdict { margin-top: 1rem; display: grid; gap: .5rem; }
 .rt-quiz-result { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
 .rt-quiz-streak { font-size: .9rem; color: rgb(246 239 225 / .8); }
+.rt-compare-form { display: grid; gap: .7rem; }
+.rt-compare-row { display: grid; grid-template-columns: 1.4fr 1fr .8fr auto; gap: .45rem; align-items: center; border: 0; padding: 0; margin: 0; }
+.rt-input { min-height: 2.9rem; width: 100%; border-radius: .9rem; padding: 0 .7rem; color: var(--color-gold-bright); background: rgb(7 13 31 / .75); border: 1px solid rgb(217 180 90 / .3); font-weight: 700; }
+.rt-remove { min-width: 2.4rem; min-height: 2.4rem; border-radius: 999px; color: rgb(246 239 225 / .7); border: 1px solid rgb(246 239 225 / .2); }
+.rt-compare { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 1fr); gap: 1rem; margin-top: 1.25rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x mandatory; }
+.rt-col { display: grid; gap: .5rem; align-content: start; scroll-snap-align: start; }
+.rt-col-name { font-size: 1.3rem; font-weight: 900; color: var(--color-gold-bright); }
+.rt-col-events { display: grid; gap: .6rem; font-size: .9rem; line-height: 1.9; text-align: justify; }
+.rt-col-events a { text-decoration: underline; text-underline-offset: .2em; }

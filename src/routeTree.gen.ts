@@ -38,6 +38,7 @@ import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
 import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
+import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
 import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
@@ -247,6 +248,11 @@ const BirthdayIndexRoute = BirthdayIndexRouteImport.update({
 const BirthdayMdRoute = BirthdayMdRouteImport.update({
   id: '/birthday/$md',
   path: '/birthday/$md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BirthdayCompareRoute = BirthdayCompareRouteImport.update({
+  id: '/birthday/compare',
+  path: '/birthday/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BirthdayYearRoute = BirthdayYearRouteImport.update({
@@ -611,6 +617,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -705,6 +712,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -802,6 +810,7 @@ export interface FileRoutesById {
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/birthday/$md': typeof BirthdayMdRoute
+  '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
@@ -900,6 +909,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/compare'
     | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -994,6 +1004,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/compare'
     | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -1090,6 +1101,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/battle/carrhae'
     | '/birthday/$md'
+    | '/birthday/compare'
     | '/birthday/year'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
@@ -1184,6 +1196,7 @@ export interface RootRouteChildren {
   AccountVerifyRoute: typeof AccountVerifyRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
   BirthdayMdRoute: typeof BirthdayMdRoute
+  BirthdayCompareRoute: typeof BirthdayCompareRoute
   BirthdayYearRoute: typeof BirthdayYearRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
@@ -1452,6 +1465,13 @@ declare module '@tanstack/react-router' {
       path: '/birthday/$md'
       fullPath: '/birthday/$md'
       preLoaderRoute: typeof BirthdayMdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/birthday/compare': {
+      id: '/birthday/compare'
+      path: '/birthday/compare'
+      fullPath: '/birthday/compare'
+      preLoaderRoute: typeof BirthdayCompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/birthday/year': {
@@ -1970,6 +1990,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountVerifyRoute: AccountVerifyRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
   BirthdayMdRoute: BirthdayMdRoute,
+  BirthdayCompareRoute: BirthdayCompareRoute,
   BirthdayYearRoute: BirthdayYearRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,

@@ -10,6 +10,7 @@ import { useServerRead } from './useServerRead'
 import { CountdownCard } from './CountdownCard'
 import { twinPath } from '../../lib/retention/twin'
 import { getTwins } from '../../server/retentionApi'
+import { comparePath } from '../../lib/retention/compare'
 import './retention.css'
 
 function BirthYearCard({ day }: { day: BirthdayDay }) {
@@ -49,6 +50,18 @@ function TwinCard({ day }: { day: BirthdayDay }) {
   )
 }
 
+function CompareCta({ day }: { day: BirthdayDay }) {
+  const me = { name: 'من', m: day.birthday.jalali.m, d: day.birthday.jalali.d }
+  return (
+    <section className="bd-card" aria-label="تولدهای ما">
+      <p className="bd-kicker">با دوستان و خانواده</p>
+      <h3 className="bd-h3">تولدهای ما در تاریخ ایران</h3>
+      <p className="bd-text">زادروزت را کنار زادروز دوستان و خانواده‌ات بگذار و پیوندش را برایشان بفرست.</p>
+      <div className="rt-actions"><a className="bd-btn is-primary" href={comparePath([me])}>کنار هم بگذار</a></div>
+    </section>
+  )
+}
+
 function QuizTeaser() {
   return (
     <section className="bd-card" aria-label="آزمونک روز">
@@ -67,6 +80,7 @@ export function BirthdayRetention({ day }: { day: BirthdayDay }) {
         <CountdownCard day={day} />
         <TwinCard day={day} />
         <BirthYearCard day={day} />
+        <CompareCta day={day} />
         <QuizTeaser />
       </div>
     </div>
