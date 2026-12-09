@@ -12,7 +12,7 @@ const SYSTEM = `تو یک دستیار تاریخ برای سایت فارسی�
 قانون‌ها:
 - فقط رویدادهایی را بیاور که به روز و ماه داده‌شده مطمئنی. اگر دربارهٔ روز یک رویداد یا خود رویداد مطمئن نیستی، آن را نیاور. فهرست کوتاه و درست بهتر از فهرست بلند و نادرست است.
 - رویدادهای مربوط به ایران را اول بیاور، سپس رویدادهای جالب جهان، علم، فرهنگ و هنر، و زادروز یا درگذشت چهره‌های نامدار.
-- ۶ تا ۱۰ مورد؛ اگر کمتر مطمئنی، کمتر.
+- ۱۰ تا ۱۵ مورد؛ اگر کمتر مطمئنی، کمتر.
 - فارسی روان و ساده، با ی و ک فارسی و نیم‌فاصله. هر عنوان کوتاه (حداکثر ۱۰ کلمه) و هر توضیح یک یا دو جمله.
 - بی‌طرف بنویس: هیچ حمله یا داوری سیاسی نکن، هیچ گروه یا شخصی را تحقیر نکن. دربارهٔ دودمان پهلوی با احترام بنویس و اگر از ایشان نام بردی «شاهزاده رضا پهلوی» بنویس.
 - پیوند، نشانی اینترنتی، HTML یا نشانه‌گذاری نیاور.
@@ -31,11 +31,11 @@ export function dayEventsCacheKey({ day }: DayEventsInput): string {
 export function birthdayDayEventsUseCase(): AiUseCase<DayEventsInput, { events: AiDayEvent[] }> {
   return {
     name: 'birthday-day-events',
-    version: 1,
+    version: 2,
     format: 'json',
     schema: aiDayEventsSchema,
     temperature: 0.3,
-    maxTokens: 2600,
+    maxTokens: 4200,
     cacheKey: dayEventsCacheKey,
     messages: ({ day }) => [
       { role: 'system', content: SYSTEM },

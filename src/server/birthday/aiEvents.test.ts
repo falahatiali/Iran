@@ -9,7 +9,7 @@ import { memoryStorage } from '../comments/storage/memory'
 import { birthdayDay } from './day'
 import { birthdayDayEventsUseCase, dayEventsCacheKey } from './aiEvents'
 import { cleanAiEvents, parseYear, plainText } from './aiEventsParse'
-import { aiEventsToShow } from '../../lib/birthday/aiEvents'
+import { AI_EVENTS_MAX, aiEventsToShow } from '../../lib/birthday/aiEvents'
 import { AiError } from '../ai/types'
 import { birthdayStories } from './stories'
 
@@ -70,8 +70,8 @@ test('cleanAiEvents: tolerant of shape and keys, strict on content', () => {
 })
 
 test('cleanAiEvents: caps lengths and count, drops the name the site never mentions', () => {
-  const many = Array.from({ length: 15 }, (_, i) => item({ title: `رویداد شمارهٔ ${i} از فهرست`, yearGregorian: 1000 + i }))
-  assert.equal(cleanAiEvents(many).events.length, 10)
+  const many = Array.from({ length: 20 }, (_, i) => item({ title: `رویداد شمارهٔ ${i} از فهرست`, yearGregorian: 1000 + i }))
+  assert.equal(cleanAiEvents(many).events.length, 15)
   const long = cleanAiEvents([item({ title: 'ع '.repeat(200), description: 'توضیح '.repeat(200) })]).events[0]
   assert.ok(long.title.length <= 110 && long.title.endsWith('…'))
   assert.ok(long.description.length <= 420)
@@ -184,4 +184,11 @@ test('the page shows «بیشتر از این روز» only for an answer with v
   assert.equal(aiEventsToShow({ ok: false, error: 'network' }), null)
   assert.equal(aiEventsToShow({ ok: true, events: [] }), null)
   assert.equal(aiEventsToShow(undefined), null)
+})
+
+test('the use case asks for 10–15 events with room for them, under a fresh cache version', () => {
+  const uc = birthdayDayEventsUseCase()
+  assert.equal(uc.version, 2)
+  assert.ok((uc.maxTokens ?? 0) >= 4000)
+  assert.equal(AI_EVENTS_MAX, 15)
 })

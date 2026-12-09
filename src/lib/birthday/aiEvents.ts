@@ -8,7 +8,7 @@ export type AiEventCategory = (typeof AI_EVENT_CATEGORIES)[number]
 export const AI_EVENT_CONFIDENCE = ['high', 'medium'] as const
 export type AiEventConfidence = (typeof AI_EVENT_CONFIDENCE)[number]
 
-export const AI_EVENTS_MAX = 10
+export const AI_EVENTS_MAX = 15
 export const AI_EVENT_TITLE_MAX = 110
 export const AI_EVENT_TEXT_MAX = 420
 
