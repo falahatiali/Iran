@@ -62,15 +62,15 @@ A second, separate use case, `BirthdayDayEventsUseCase` (`src/server/birthday/ai
 for each birthday and chose that the AI may write them from its own knowledge, on the condition that they are clearly
 labelled as unverified. So, unlike the story, this use case does **not** ground the model on the site's facts; instead:
 
-- **Prompt**: only events the model is sure happened on that day of the year; Iran-related first; 6–10 items; neutral,
+- **Prompt**: only events the model is sure happened on that day of the year; Iran-related first; 10–15 items (`maxTokens` 4200); neutral,
   no political attacks; respectful of the Pahlavis, «شاهزاده رضا پهلوی» if named; no links or markup.
 - **Cleaning** (`src/server/birthday/aiEventsParse.ts`), before the strict zod schema: tolerant of form (an object or a
   bare list, English or Persian keys, years as numbers or words such as «۵۵۰ پیش از میلاد» or «حدود ۱۶۴۳»), strict on
   content: HTML, links and control characters are stripped; titles and descriptions are capped (110 / 420 characters);
   items without a title, a description or a year are dropped, as are duplicates and items the model marks
   low-confidence; items naming the person the site never mentions are dropped; Iran-related items are moved first; at
-  most 10 remain. If nothing valid remains, the gateway asks once more (repair) and then answers `invalid_output`.
-- **Cache**: `ai_cache`, key `birthday-day-events:v1:<model>:jMM-DD:gMM-DD` (the day in both calendars, not the year).
+  most 15 remain. If nothing valid remains, the gateway asks once more (repair) and then answers `invalid_output`.
+- **Cache**: `ai_cache`, key `birthday-day-events:v2:<model>:jMM-DD:gMM-DD` (the day in both calendars, not the year).
 - **Limits**: the existing per-use-case limits (`AI_RATE_PER_IP_HOUR`, `AI_RATE_GLOBAL_HOUR`) apply to it as to the
   story, each with its own budget, so adding it does not change how often the story may be generated. Both use the one
   gateway, so they share its circuit breaker. Cached answers are free.
