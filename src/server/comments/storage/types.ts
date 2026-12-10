@@ -113,7 +113,7 @@ export interface UserRepository {
   setEmail(id: number, email: string): Promise<boolean>
   /** false when the username belongs to someone else */
   updateProfile(id: number, patch: ProfilePatch): Promise<boolean>
-  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows) */
+  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport) */
   delete(id: number): Promise<void>
   /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
   listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
@@ -360,6 +360,7 @@ export interface Storage {
   birthdays: BirthdayLookupRepository
   aiCache: AiCacheRepository
   retention: RetentionRepository
+  passport: PassportRepository
   close(): void
 }
 
@@ -415,4 +416,16 @@ export interface RetentionRepository {
   /** gives a claim back after a send that failed, so a later run can try again */
   release(subscriptionId: number, key: string): Promise<void>
   stats(sentSince: number): Promise<RetentionStats>
+}
+
+/* «گذرنامهٔ تاریخ»: the stamps a signed-in reader has earned, each with the time it was first earned.
+ * The browser keeps the same set; both sides merge as a union that keeps the earliest time (docs/passport.md). */
+export interface PassportStamp { id: string; earnedAt: number }
+
+export interface PassportRepository {
+  /** adds the stamps not held yet; a held stamp keeps the earlier of the two times (idempotent) */
+  merge(userId: number, stamps: PassportStamp[]): Promise<void>
+  /** oldest first */
+  list(userId: number): Promise<PassportStamp[]>
+  clear(userId: number): Promise<void>
 }

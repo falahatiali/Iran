@@ -170,6 +170,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.reading.merge(a.id, [{ key: 'k', path: '/', title: 't', kind: 'page', percent: 10, updatedAt: 1, completedAt: null }])
     await db.favorites.add(a.id, 'figure', 'cyrus-ii', 1)
     await db.follows.follow(b.id, a.id, 1)
+    await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 1 }])
     await db.users.delete(a.id)
     assert.equal(await db.users.findById(a.id), null)
     assert.equal(await db.comments.findById(c), null)
@@ -177,6 +178,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(await db.reading.list(a.id, 10), [])
     assert.deepEqual(await db.favorites.list(a.id), [])
     assert.deepEqual(await db.follows.counts(b.id), { followers: 0, following: 0 })
+    assert.deepEqual(await db.passport.list(a.id), [], 'the passport goes with the account')
     db.close()
   })
 
@@ -239,6 +241,26 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     const d = (await db.comments.findById(c1))!
     assert.equal(d.body, ''); assert.equal(d.deletedAt, 600)
     assert.equal(await db.comments.countByUser(a.id), 1, 'removed comments are not counted')
+    db.close()
+  })
+
+  test(`[${driver}] passport: merge is a union that keeps the earliest time, per reader, and can be repeated`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('a@example.com', 1)
+    const b = await db.users.ensure('b@example.com', 1)
+    await db.passport.merge(a.id, [{ id: 'dynasty:medes', earnedAt: 300 }, { id: 'dynasty:elam', earnedAt: 200 }])
+    await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 100 }, { id: 'quiz', earnedAt: 400 }])
+    await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 999 }])
+    await db.passport.merge(a.id, [])
+    await db.passport.merge(b.id, [{ id: 'today', earnedAt: 5 }])
+    const want = [{ id: 'dynasty:elam', earnedAt: 100 }, { id: 'dynasty:medes', earnedAt: 300 }, { id: 'quiz', earnedAt: 400 }]
+    assert.deepEqual(await db.passport.list(a.id), want)
+    await db.passport.merge(a.id, want)
+    assert.deepEqual(await db.passport.list(a.id), want, 'merging the same list again changes nothing')
+    assert.deepEqual(await db.passport.list(b.id), [{ id: 'today', earnedAt: 5 }])
+    await db.passport.clear(a.id)
+    assert.deepEqual(await db.passport.list(a.id), [])
+    assert.equal((await db.passport.list(b.id)).length, 1, 'clearing one reader leaves the others')
     db.close()
   })
 
