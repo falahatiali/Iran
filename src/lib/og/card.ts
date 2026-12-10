@@ -1,6 +1,6 @@
 /** Social preview cards (og:image), drawn as SVG at build time. Pure: text measuring is injected. */
 
-export type OgKind = 'king' | 'dynasty' | 'era' | 'place' | 'event' | 'ghazal' | 'bustan' | 'golestan' | 'quote' | 'birthday' | 'twin' | 'compare' | 'passport'
+export type OgKind = 'king' | 'dynasty' | 'era' | 'place' | 'event' | 'ghazal' | 'bustan' | 'golestan' | 'quote' | 'birthday' | 'twin' | 'compare' | 'passport' | 'city'
 
 export interface OgCard {
   kind: OgKind
@@ -38,7 +38,7 @@ const FAMILY: Record<FontFace, { family: string; weight: number }> = {
 }
 
 const RLM = '\u200F'
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 /** Greedy word wrap to `width`; the last kept line ends in an ellipsis when text is cut. */
 export function wrap(text: string, width: number, maxLines: number, face: FontFace, size: number, measure: Measure): string[] {
@@ -60,7 +60,8 @@ export function wrap(text: string, width: number, maxLines: number, face: FontFa
   return kept
 }
 
-function text(x: number, y: number, s: string, face: FontFace, size: number, fill: string, anchor: 'start' | 'middle' | 'end' = 'end', opacity = 1) {
+/** One line of RTL text in a card's SVG. */
+export function text(x: number, y: number, s: string, face: FontFace, size: number, fill: string, anchor: 'start' | 'middle' | 'end' = 'end', opacity = 1) {
   const f = FAMILY[face]
   return `<text x="${x}" y="${y}" font-family="${f.family}" font-weight="${f.weight}" font-size="${size}" fill="${fill}"${opacity < 1 ? ` fill-opacity="${opacity}"` : ''} text-anchor="${anchor}" direction="rtl">${esc(RLM + s + RLM)}</text>`
 }
