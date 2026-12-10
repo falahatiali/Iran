@@ -401,6 +401,21 @@ export function sqliteStorage(db: Store): Storage {
         }
       },
     },
+    passport: {
+      async merge(userId, stamps) {
+        if (!stamps.length) return
+        await db.tx(stamps.map((x) => ({
+          sql: `INSERT INTO passport_stamps (user_id, stamp_id, earned_at) VALUES (?, ?, ?)
+                ON CONFLICT (user_id, stamp_id) DO UPDATE SET earned_at = MIN(passport_stamps.earned_at, excluded.earned_at)`,
+          args: [userId, x.id, x.earnedAt],
+        })))
+      },
+      async list(userId) {
+        return (await db.all<Row>('SELECT stamp_id, earned_at FROM passport_stamps WHERE user_id = ? ORDER BY earned_at, stamp_id', [userId]))
+          .map((r) => ({ id: String(r.stamp_id), earnedAt: Number(r.earned_at) }))
+      },
+      async clear(userId) { await db.run('DELETE FROM passport_stamps WHERE user_id = ?', [userId]) },
+    },
     secrets: {
       async getOrCreate(name, value) {
         await db.run('INSERT INTO app_secrets (name, value) VALUES (?, ?) ON CONFLICT (name) DO NOTHING', [name, value])

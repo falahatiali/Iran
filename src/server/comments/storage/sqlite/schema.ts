@@ -217,4 +217,15 @@ CREATE TABLE retention_sends (
 );
 CREATE INDEX retention_sends_sent ON retention_sends (sent_at)`,
   },
+  {
+    // «گذرنامهٔ تاریخ»: one row per stamp a signed-in reader holds. Additive (blue/green safe); goes with the account.
+    version: 'c0006_passport',
+    up: `
+CREATE TABLE passport_stamps (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  stamp_id TEXT NOT NULL,
+  earned_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, stamp_id)
+)`,
+  },
 ]

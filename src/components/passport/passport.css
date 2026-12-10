@@ -1,0 +1,152 @@
+/* «گذرنامهٔ تاریخ»: the book, its stamps and medals, the home hint and the notices. Mobile first; RTL by the page. */
+.pp-root { max-width: 72rem; margin-inline: auto; padding: 3rem 1rem 4rem; display: grid; gap: 2rem; }
+.pp-head { text-align: center; display: grid; gap: .6rem; justify-items: center; }
+.pp-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .2em; color: var(--color-turquoise-soft); }
+.pp-title { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; line-height: 1.35; color: var(--color-gold-bright); }
+.pp-lead { color: rgb(246 239 225 / .78); margin-inline: auto; }
+.pp-h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); font-weight: 900; color: var(--color-ivory); }
+.pp-h3 { font-size: 1.3rem; font-weight: 900; color: var(--color-gold-bright); }
+.pp-note { color: rgb(246 239 225 / .65); font-size: .95rem; margin-inline: auto; }
+.pp-note a, .pp-empty a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 4px; }
+.pp-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.2rem; border-radius: 999px; font-weight: 800; border: 1px solid rgb(217 180 90 / .5); color: var(--color-gold); white-space: nowrap; }
+.pp-btn:hover { background: rgb(217 180 90 / .1); }
+
+/* the cover: an emblem, the count, a bar */
+.pp-cover {
+  position: relative; overflow: hidden; display: grid; gap: 1.25rem; justify-items: center; text-align: center;
+  padding: 2rem 1.25rem; border-radius: 1.75rem; border: 1px solid rgb(217 180 90 / .45);
+  background: radial-gradient(120% 120% at 100% 0%, rgb(46 196 182 / .14), transparent 55%), linear-gradient(160deg, #13265a, #0a1430 65%, #070d1f);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8), inset 0 0 0 6px rgb(7 13 31 / .6), inset 0 0 0 7px rgb(217 180 90 / .25);
+}
+.pp-cover-emblem { inline-size: 7.5rem; block-size: 7.5rem; opacity: .9; }
+.pp-cover-body { display: grid; gap: .7rem; inline-size: min(100%, 30rem); }
+.pp-cover-label { font-size: .85rem; font-weight: 800; letter-spacing: .15em; color: var(--color-turquoise-soft); }
+.pp-cover-big { font-size: 1.15rem; color: rgb(246 239 225 / .8); }
+.pp-cover-big b { font-size: 3rem; font-weight: 900; color: var(--color-gold-bright); margin-inline-end: .35rem; }
+.pp-bar { block-size: .6rem; border-radius: 999px; background: rgb(255 255 255 / .08); overflow: hidden; }
+.pp-bar > span { display: block; block-size: 100%; border-radius: inherit; background: linear-gradient(90deg, #9c6f1f, #f2d68b); transition: inline-size .8s var(--ease-silk); }
+.pp-cover-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.pp-cover-stats dt { font-size: .8rem; color: rgb(246 239 225 / .6); }
+.pp-cover-stats dd { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); }
+.pp-share .bd-share-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+/* the shared share bar (components/retention/ShareLinks) in the passport's own look */
+.pp-share .bd-btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px; font-weight: 800; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
+.pp-share .bd-btn:hover { background: rgb(217 180 90 / .14); }
+.pp-share .bd-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); }
+@media (min-width: 760px) {
+  .pp-cover { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: start; padding: 2.25rem 2.5rem; }
+  .pp-cover-emblem { inline-size: 10rem; block-size: 10rem; }
+  .pp-cover-stats, .pp-share .bd-share-btns { justify-content: start; }
+}
+
+/* «مُهر بعدی» */
+.pp-next { display: grid; gap: 1rem; }
+.pp-next-list { display: grid; gap: .75rem; }
+@media (min-width: 760px) { .pp-next-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pp-next-card {
+  display: grid; gap: .25rem; padding: 1rem 1.2rem; border-radius: 1.25rem; min-height: 5.5rem;
+  border: 1px dashed color-mix(in oklab, var(--accent, #d9b45a) 60%, #f2d68b); background: rgb(255 255 255 / .03);
+  transition: background .2s, transform .2s var(--ease-silk);
+}
+.pp-next-card:hover { background: rgb(255 255 255 / .07); transform: translateY(-2px); }
+.pp-next-name { font-weight: 900; font-size: 1.15rem; color: var(--color-ivory); }
+.pp-next-range { font-size: .85rem; color: var(--color-gold); }
+.pp-next-why { font-size: .85rem; color: var(--color-turquoise-soft); }
+
+/* the book: one page per era */
+.pp-book { display: grid; gap: 1.25rem; }
+.pp-page {
+  position: relative; padding: 1.25rem 1rem 1.5rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .28);
+  background:
+    repeating-radial-gradient(circle at 50% 120%, rgb(217 180 90 / .035) 0 2px, transparent 2px 14px),
+    linear-gradient(170deg, rgb(19 38 90 / .55), rgb(7 13 31 / .85));
+}
+.pp-page::before { content: ''; position: absolute; inset: .45rem; border-radius: 1.15rem; border: 1px solid rgb(217 180 90 / .1); pointer-events: none; }
+@media (min-width: 760px) { .pp-page { padding: 1.75rem 2rem 2rem; } }
+.pp-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-block-end: 1.1rem; }
+.pp-page-sub { font-size: .85rem; color: rgb(246 239 225 / .6); margin-block-start: .15rem; }
+.pp-count { font-size: 1.6rem; font-weight: 900; color: var(--color-gold-bright); white-space: nowrap; }
+.pp-count span { font-size: .9rem; font-weight: 700; color: rgb(246 239 225 / .6); }
+
+.pp-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); gap: 1rem .6rem; }
+@media (min-width: 760px) { .pp-slots { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 1.4rem 1rem; } }
+.pp-slot-link { display: grid; justify-items: center; gap: .3rem; text-align: center; padding: .25rem; border-radius: 1rem; }
+.pp-slot-link:hover .pp-stamp { transform: rotate(var(--tilt)) scale(1.05); }
+.pp-stamp { position: relative; display: grid; place-items: center; inline-size: 5rem; block-size: 5rem; transition: transform .25s var(--ease-silk); }
+@media (min-width: 760px) { .pp-stamp { inline-size: 6rem; block-size: 6rem; } }
+.pp-stamp-ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; fill: none; stroke: rgb(246 239 225 / .22); stroke-width: 2; stroke-dasharray: 5 5; }
+.pp-stamp-inner { stroke-dasharray: 2 4; stroke-opacity: .6; }
+.pp-stamp-glyph { position: relative; font-weight: 900; font-size: .8rem; color: rgb(246 239 225 / .4); }
+.pp-slot-name { font-weight: 800; font-size: .9rem; line-height: 1.6; color: rgb(246 239 225 / .55); }
+.pp-slot-sub { font-size: .72rem; line-height: 1.6; color: rgb(246 239 225 / .4); }
+.pp-slot-date { font-size: .72rem; color: var(--color-turquoise-soft); }
+
+/* an earned stamp: inked in the dynasty's colour, pressed at a slight angle */
+.pp-slot[data-filled] { --ink: color-mix(in oklab, var(--accent) 55%, #f2d68b); }
+.pp-slot[data-filled] .pp-stamp { transform: rotate(var(--tilt)); animation: pp-press .45s var(--ease-silk) both; }
+.pp-slot[data-filled] .pp-stamp-ring { stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; filter: drop-shadow(0 0 6px color-mix(in oklab, var(--ink) 40%, transparent)); }
+.pp-slot[data-filled] .pp-stamp-inner { stroke-width: 1.5; stroke-dasharray: 1 3; stroke-opacity: .9; }
+.pp-slot[data-filled] .pp-stamp-star { fill: var(--ink); stroke: none; }
+.pp-slot[data-filled] .pp-stamp { background: radial-gradient(circle, color-mix(in oklab, var(--ink) 18%, transparent) 0 58%, transparent 60%); border-radius: 50%; }
+.pp-slot[data-filled] .pp-slot-name { color: var(--color-ivory); }
+.pp-slot[data-filled] .pp-slot-sub { color: rgb(246 239 225 / .6); }
+@keyframes pp-press { from { transform: rotate(var(--tilt)) scale(1.35); opacity: 0; } to { transform: rotate(var(--tilt)) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pp-slot[data-filled] .pp-stamp { animation: none; } .pp-bar > span { transition: none; } }
+
+.pp-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pp-chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .35); background: rgb(217 180 90 / .07); font-weight: 700; }
+.pp-chips a:hover { border-color: var(--color-gold); }
+.pp-empty { color: rgb(246 239 225 / .65); }
+
+/* the badges */
+.pp-badges { display: grid; gap: 1rem; }
+.pp-badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .75rem; }
+.pp-badge { display: grid; justify-items: center; gap: .35rem; text-align: center; padding: 1.1rem .75rem; border-radius: 1.25rem; border: 1px solid rgb(255 255 255 / .08); background: rgb(255 255 255 / .025); }
+.pp-badge[data-earned] { border-color: rgb(217 180 90 / .5); background: radial-gradient(100% 100% at 50% 0%, rgb(217 180 90 / .14), transparent 70%), rgb(255 255 255 / .03); }
+.pp-badge-name { font-weight: 900; color: var(--color-ivory); }
+.pp-badge-hint { font-size: .8rem; line-height: 1.8; color: rgb(246 239 225 / .6); }
+.pp-badge-prog { font-size: .8rem; font-weight: 800; color: rgb(246 239 225 / .5); }
+.pp-badge[data-earned] .pp-badge-prog { color: var(--color-turquoise-soft); }
+
+.pp-medal { flex: none; }
+.pp-medal-rim { fill: rgb(255 255 255 / .04); stroke: rgb(246 239 225 / .2); stroke-width: 2; }
+.pp-medal-star { fill: none; stroke: rgb(246 239 225 / .25); stroke-width: 2; }
+.pp-medal-core { fill: #0a1430; stroke: rgb(246 239 225 / .2); }
+.pp-medal-glyph { font-family: Vazirmatn, Tahoma, sans-serif; font-weight: 900; fill: rgb(246 239 225 / .45); }
+.pp-medal[data-earned] .pp-medal-rim { fill: rgb(217 180 90 / .15); stroke: #f2d68b; }
+.pp-medal[data-earned] .pp-medal-star { fill: rgb(217 180 90 / .25); stroke: #d9b45a; }
+.pp-medal[data-earned] .pp-medal-core { fill: #13265a; stroke: #f2d68b; }
+.pp-medal[data-earned] .pp-medal-glyph { fill: #f2d68b; }
+
+/* the return hook (home and passport) */
+.pp-hint {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.1rem; padding: 1rem 1.25rem; border-radius: 1.5rem;
+  border: 1px solid rgb(217 180 90 / .35); background: radial-gradient(120% 140% at 100% 0%, rgb(46 196 182 / .12), transparent 55%), rgb(7 13 31 / .6);
+}
+.pp-hint-text { flex: 1 1 14rem; display: grid; gap: .15rem; }
+.pp-hint-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.pp-hint-title { font-size: 1.15rem; font-weight: 900; line-height: 1.7; color: var(--color-gold-bright); }
+.pp-hint-sub { font-size: .9rem; color: rgb(246 239 225 / .7); }
+.pp-hint-sub a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 4px; }
+
+/* the notices: small, at the top, never in the way */
+.pp-toasts { position: fixed; z-index: 45; inset-block-start: 4.75rem; inset-inline: .75rem; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: .5rem; pointer-events: none; }
+.pp-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .9rem; border-radius: 1.1rem;
+  background: rgb(15 31 75 / .96); border: 1px solid rgb(217 180 90 / .55); box-shadow: 0 18px 40px -16px rgb(0 0 0 / .85);
+  color: var(--color-gold-bright); animation: pp-toast-in .35s var(--ease-silk) both;
+}
+.pp-toast[data-kind='badge'] { border-color: #f2d68b; background: linear-gradient(160deg, #1b3170, #0f1f4b); }
+.pp-toast-icon { display: grid; place-items: center; flex: none; }
+.pp-toast-text { flex: 1; display: grid; line-height: 1.6; min-inline-size: 0; }
+.pp-toast-kicker { font-size: .72rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.pp-toast-text b { font-weight: 900; color: var(--color-ivory); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-toast-link { font-size: .8rem; font-weight: 800; color: var(--color-gold); padding: .5rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.pp-toast-x { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 999px; font-size: 1.3rem; color: rgb(246 239 225 / .6); }
+.pp-toast-x:hover { color: var(--color-ivory); background: rgb(255 255 255 / .06); }
+@keyframes pp-toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pp-toast { animation: none; } }
+
+/* the share landing */
+.pp-landing { max-width: 44rem; margin-inline: auto; padding: 3rem 1rem 4rem; display: grid; gap: 1.5rem; text-align: center; justify-items: center; }
+.pp-landing .read { text-align: justify; }

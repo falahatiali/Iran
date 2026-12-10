@@ -133,6 +133,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'آزمونک آزمون روزانه پرسش سوال تاریخ ایران کوییز quiz daily trivia',
   },
   {
+    key: 'passport', searchable: true,
+    fa: { path: '/passport', label: 'گذرنامهٔ تاریخ', sub: 'هر دودمانی که بخوانی، یک مُهر؛ و نشان هر دوران' },
+    keywords: 'گذرنامه پاسپورت مهر مُهر نشان دستاورد پیشرفت دودمان دوران passport stamps badges progress achievements',
+  },
+  {
     key: 'provinces', searchable: true,
     fa: { path: '/provinces', label: 'ایران من: سی‌ویک استان', sub: 'هر استان یک صفحه: مرکز، جمعیت و تاریخش در پرونده‌های سایت' },
     keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',

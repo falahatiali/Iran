@@ -19,6 +19,7 @@ export function memoryStorage(): Storage {
   const reading = new Map<number, Map<string, ReadingEntry>>()
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
+  const passport = new Map<number, Map<string, number>>()
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
   const sends = new Map<string, { id: number; key: string; kind: SubscriptionKind; sentAt: number | null }>()
@@ -112,6 +113,7 @@ export function memoryStorage(): Storage {
         reading.delete(id)
         for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
+        passport.delete(id)
       },
       async listForAdmin(q) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search))
@@ -317,6 +319,19 @@ export function memoryStorage(): Storage {
           sent: tally([...sends.values()].filter((x) => x.sentAt != null && x.sentAt >= since), (x) => x.kind).map(({ item, count }) => ({ kind: item.kind, count })),
         }
       },
+    },
+    passport: {
+      async merge(userId, stamps) {
+        if (!users.has(userId) || !stamps.length) return
+        const m = passport.get(userId) ?? new Map<string, number>()
+        for (const x of stamps) m.set(x.id, Math.min(m.get(x.id) ?? x.earnedAt, x.earnedAt))
+        passport.set(userId, m)
+      },
+      async list(userId) {
+        return [...(passport.get(userId) ?? new Map<string, number>())].map(([id, earnedAt]) => ({ id, earnedAt }))
+          .sort((a, b) => a.earnedAt - b.earnedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+      },
+      async clear(userId) { passport.delete(userId) },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },

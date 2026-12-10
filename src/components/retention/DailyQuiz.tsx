@@ -9,6 +9,7 @@ import { getDailyQuiz, judgeDailyQuiz } from '../../server/retentionApi'
 import { useTehranDay } from '../daily/useTehranDay'
 import { Cites } from './Cites'
 import { ShareLinks } from './ShareLinks'
+import { earnQuizStamps } from '../passport/earn'
 
 const yearText = (y: number) => (y < 0 ? `${fa(-y)} پ.م` : `${fa(y)} م`)
 
@@ -51,6 +52,7 @@ export function DailyQuiz() {
       if (!v) { setFailed(true); return }
       const next = recordAnswer(state, date, choice, v.correct)
       save(next); setState(next); setVerdict(v)
+      earnQuizStamps(quizStats(next, date))
       track('quiz_answer', { correct: v.correct })
     } catch { setFailed(true) } finally { setBusy(false) }
   }

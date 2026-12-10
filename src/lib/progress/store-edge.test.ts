@@ -32,7 +32,7 @@ test('subscribers hear every write until they unsubscribe', () => {
 })
 
 test('the key list is what an account sync would upload', () => {
-  assert.deepEqual([...PROGRESS_KEYS], ['chistan', 'reading', 'journeys'])
+  assert.deepEqual([...PROGRESS_KEYS], ['chistan', 'reading', 'journeys', 'passport'])
 })
 
 test('recent visits are capped, newest first, one per page', () => {
