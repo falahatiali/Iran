@@ -10,7 +10,7 @@ test('the feed of a list, or of everything', () => {
 test('subscribe by webcal or Google Calendar, or download the same feed', () => {
   const l = calendarLinks('https://iiraan.com', ['king:reza-shah'])
   assert.equal(l.webcal, 'webcal://iiraan.com/calendar/anniversaries.ics?f=king:reza-shah')
-  assert.equal(l.download, 'https://iiraan.com/calendar/anniversaries.ics?f=king:reza-shah')
+  assert.equal(l.download, '/calendar/anniversaries.ics?f=king:reza-shah')
   const g = new URL(l.google)
   assert.equal(g.origin, 'https://calendar.google.com')
   assert.equal(g.searchParams.get('cid'), l.webcal)

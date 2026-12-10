@@ -10,6 +10,7 @@ export function feedUrl(origin: string, keys: readonly FollowKey[] = []): string
   return keys.length ? `${base}?f=${followParam(keys)}` : base
 }
 
+/** `download` is a same-origin path, so the browser's download attribute works on whichever host serves the page */
 export interface CalendarLinks { webcal: string; google: string; download: string }
 
 export function calendarLinks(origin: string, keys: readonly FollowKey[] = []): CalendarLinks {
@@ -18,6 +19,6 @@ export function calendarLinks(origin: string, keys: readonly FollowKey[] = []): 
   return {
     webcal,
     google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`,
-    download: https,
+    download: https.slice(https.indexOf(FEED_PATH)),
   }
 }
