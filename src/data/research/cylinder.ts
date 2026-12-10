@@ -471,7 +471,7 @@ export const claims: Claim[] = [
     artifactId: 'cyrus-cylinder',
     evidenceLayer: 'historical',
     locale: 'fa',
-    statement: 'استوانه یک کتیبهٔ بنایی/پی‌نهاد بابلی به اکدی است که پس از ۵۳۹ پ.م در پی بنا نهاده شده است.',
+    statement: 'استوانه یک کتیبهٔ بنایی/پی‌نهاد بابلی به اکدی است که پس از ۵۳۹ پ.م. در پی بنا نهاده شده است.',
     confidence: 'well-supported',
     citationId: 'cit-iranica-building',
   },
