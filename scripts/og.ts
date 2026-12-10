@@ -10,6 +10,8 @@ import { birthdayCards } from '../src/server/birthday/og'
 import { compareCard, twinCards } from '../src/server/retention/og'
 import { passportCards } from '../src/server/passport/og'
 import { tehranToday } from '../src/data/festivals/upcoming'
+import { nameCards, nameCoverCard } from '../src/server/names/og'
+import { NAME_CARD_LAYOUT, SHARE_SIZES, nameCardSvg, nameShareSvg } from '../src/lib/og/nameCard'
 
 const root = path.resolve(import.meta.dirname, '..')
 const pub = path.join(root, 'public')
@@ -53,7 +55,7 @@ async function main() {
   const ghazals = readJson<{ ghazals: GhazalIndexEntry[] }>('src/data/library/hafez/text/index.json').ghazals
   const bustan = readJson<SaadiIndex>('src/data/library/saadi/text/bustan/index.json')
   const golestan = readJson<SaadiIndex>('src/data/library/saadi/text/golestan/index.json')
-  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...birthdayCards(tehranToday(new Date())), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards()]
+  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...birthdayCards(tehranToday(new Date())), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards(), nameCoverCard()]
 
   const manifestFile = path.join(outDir, 'manifest.json')
   const old: Record<string, string> = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {}
@@ -74,6 +76,20 @@ async function main() {
     pending.push(sharp(img.pixels, { raw: { width: img.width, height: img.height, channels: 4 } }).jpeg({ quality: 84 }).toFile(file))
     if (pending.length >= 16) await Promise.all(pending.splice(0))
     drawn++
+  }
+  // «نام تو در تاریخ» has its own layouts: the 1200×630 link preview and the three sizes a reader can share
+  for (const card of nameCards()) {
+    for (const [rel, draw] of [[`name/${card.slug}.jpg`, nameCardSvg], ...SHARE_SIZES.map((z) => [`${z.kind}/${card.slug}.jpg`, (c: typeof card, m: typeof measure) => nameShareSvg(c, m, z)] as const)] as const) {
+      const file = path.join(outDir, rel)
+      const digest = createHash('sha1').update(VERSION + NAME_CARD_LAYOUT + rel + JSON.stringify(card)).digest('hex')
+      next[rel] = digest
+      if (old[rel] === digest && fs.existsSync(file)) continue
+      const img = new Resvg(draw(card, measure), { font, fitTo: { mode: 'original' } }).render()
+      fs.mkdirSync(path.dirname(file), { recursive: true })
+      pending.push(sharp(img.pixels, { raw: { width: img.width, height: img.height, channels: 4 } }).jpeg({ quality: 84 }).toFile(file))
+      if (pending.length >= 16) await Promise.all(pending.splice(0))
+      drawn++
+    }
   }
   await Promise.all(pending)
   for (const rel of Object.keys(old)) if (!next[rel]) fs.rmSync(path.join(outDir, rel), { force: true })
