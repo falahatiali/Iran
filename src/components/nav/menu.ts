@@ -18,6 +18,7 @@ const FA: NavEntry[] = [
     { href: '/birthday', label: 'تولد تو در تاریخ', isNew: true, hint: 'روز تولدت در تاریخ ایران' },
     { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
     { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
+    { href: '/following', label: 'دنبال‌شده‌ها', isNew: true, hint: 'سالگردها در تقویم شما' },
   ] },
   { kind: 'group', id: 'library', label: 'ادبیات و اسناد', special: true, items: [
     { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، مولوی…' },
