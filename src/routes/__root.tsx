@@ -13,6 +13,7 @@ import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { ReadingTracker } from '../components/progress/ReadingTracker'
+import { PassportTracker } from '../components/passport/PassportTracker'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
 import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
 import { isMiniAppPath } from '../lib/telegram/links'
@@ -143,6 +144,7 @@ function RootLayout() {
       <ReadingTool locale={isEn ? 'en' : 'fa'} />
       <ReadingTracker />
       <AccountSync />
+      <PassportTracker />
     </MotionConfig>
   )
 }
