@@ -6,6 +6,7 @@ import { BackToTop, Footer, Header } from '../components/Layout'
 import { Shamseh } from '../components/Ornament'
 import { ReadingTool } from '../components/ReadingTool'
 import { AccountSync } from '../components/account/AccountSync'
+import { FollowSync } from '../components/following/FollowSync'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
 import { VERSE_BOOT_SCRIPT } from '../lib/verseReader'
 import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
@@ -143,6 +144,7 @@ function RootLayout() {
       <ReadingTool locale={isEn ? 'en' : 'fa'} />
       <ReadingTracker />
       <AccountSync />
+      <FollowSync />
     </MotionConfig>
   )
 }
