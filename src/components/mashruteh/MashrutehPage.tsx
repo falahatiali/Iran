@@ -8,6 +8,7 @@ import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { SectionNav } from '../SectionNav'
 import { isLocaleEnabled } from '../../lib/locales'
+import { FollowButton } from '../following/FollowButton'
 
 type T = { ourReading: string; listen: string; ep: string; khadem: string }
 type ChipsT = ({ ids }: { ids: string[] }) => ReactNode
@@ -63,6 +64,7 @@ export function MashrutehPage({ locale }: { locale: Locale }) {
             </nav>
             <p className="text-turquoise-soft font-bold">{page.kicker[locale]}</p>
             <h1 className="mt-2 text-4xl md:text-7xl font-black text-gilded leading-tight max-w-4xl">{page.title[locale]}</h1>
+            {isFa && <div className="mt-6"><FollowButton kind="event" slug="mashruteh" name={page.title.fa} /></div>}
             {page.lede[locale].map((p, i) => <p key={p.slice(0, 40)} className={`mt-6 ${i === 0 ? 'text-xl leading-10 text-ivory/90' : 'text-ivory/75'} max-w-3xl read`}>{p}</p>)}
             <dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
               {facts.map(([k, v]) => <div key={k.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{k[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{v[locale]}</dd></div>)}

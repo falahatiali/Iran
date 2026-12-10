@@ -5,6 +5,7 @@ import { RecipientGone, type Notifier, type Outbound } from './channels'
 import { birthdaysOn, retentionJob, tehranHour } from './job'
 import { tokenSigner } from './tokens'
 import type { ReminderChannel } from '../../lib/retention/remind'
+import type { Anniversary } from '../../lib/following/types'
 
 // 18 Azar 1405 (9 December 2026): 10:00 in Tehran is 06:30 UTC
 const TEN_AM = Date.UTC(2026, 11, 9, 6, 30)
@@ -81,4 +82,40 @@ test('on 29 Esfand of a common year, 30 Esfand birthdays are today too', () => {
   assert.deepEqual(birthdaysOn({ y: 1404, m: 12, d: 29 }), [{ m: 12, d: 29 }, { m: 12, d: 30 }])
   assert.deepEqual(birthdaysOn({ y: 1403, m: 12, d: 29 }), [{ m: 12, d: 29 }])
   assert.deepEqual(birthdaysOn({ y: 1405, m: 9, d: 18 }), [{ m: 9, d: 18 }])
+})
+
+const MASHRUTEH: Anniversary = {
+  id: 'event-mashruteh-farman', y: 1906, m: 8, d: 5, when: '۱۴ مرداد ۱۲۸۵', title: 'فرمان مشروطه', href: '/event/mashruteh', page: 'انقلاب مشروطه',
+  sources: [{ title: 'کتاب نمونه' }],
+}
+
+test('anniversaries: one message to each follower with one today, none to the rest; a gone account is dropped', async () => {
+  const { R, email } = await setup()
+  for (const address of ['has@b.test', 'none@b.test', 'gone@b.test']) await R.upsert({ kind: 'anniversary', channel: 'email', address, month: null, day: null, at: 0 })
+  const asked: { address: string; m: number; d: number }[] = []
+  const anniversaries = async (address: string, today: { m: number; d: number }) => {
+    asked.push({ address, m: today.m, d: today.d })
+    return address === 'gone@b.test' ? null : address === 'has@b.test' ? [MASHRUTEH] : []
+  }
+  const job = () => retentionJob({ repo: R, notifiers: { email: email.n }, tokens, siteUrl: 'https://iiraan.test', sendHour: 9, now: () => TEN_AM, log: () => undefined, anniversaries })
+  assert.deepEqual(await job().run(), { sent: 2, failed: 0, dropped: 1 })
+  assert.ok(asked.every((a) => a.m === 12 && a.d === 9), 'asked with the Gregorian day in Tehran')
+  const mail = email.sent.find((x) => x.address === 'has@b.test')
+  assert.ok(mail)
+  assert.match(mail.m.subject, /^سالگرد امروز: فرمان مشروطه/)
+  assert.ok(mail.m.text.includes('۱۲۰مین سالگرد'))
+  assert.ok(mail.m.text.includes('https://iiraan.test/event/mashruteh'))
+  assert.ok(mail.m.text.includes('منبع: کتاب نمونه'))
+  assert.deepEqual(tokens.open(new URL(mail.m.unsubscribe).searchParams.get('t')), { use: 'unsubscribe', kind: 'anniversary', channel: 'email', address: 'has@b.test' })
+  assert.equal(email.sent.filter((x) => x.address === 'none@b.test').length, 0, 'no anniversary today, no message')
+  assert.equal(await R.find('anniversary', 'email', 'gone@b.test'), null)
+  assert.ok(await R.find('anniversary', 'email', 'none@b.test'), 'kept for another day')
+  assert.deepEqual(await job().run(), { sent: 0, failed: 0, dropped: 0 }, 'at most once a day')
+})
+
+test('without the lookup no anniversary message is sent', async () => {
+  const { R, email, job } = await setup()
+  await R.upsert({ kind: 'anniversary', channel: 'email', address: 'has@b.test', month: null, day: null, at: 0 })
+  await job({ email: email.n }).run()
+  assert.deepEqual(email.sent.map((x) => x.address), ['daily@b.test'])
 })

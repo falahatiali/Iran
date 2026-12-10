@@ -62,6 +62,9 @@ export default defineConfig({
     '/account/**': { headers: { 'Cache-Control': PRIVATE } },
     '/me': { headers: { 'Cache-Control': PRIVATE } },
     '/u/**': { headers: { 'Cache-Control': PRIVATE } },
+    // the anniversary calendar (docs/following.md): the same for everyone who asks with the same link; calendars poll
+    // it about daily, and the edge may keep a copy for a few hours
+    '/calendar/**': { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600' } },
     '/tg': { headers: MINI_APP_HEADERS },
     '/tg/**': { headers: MINI_APP_HEADERS },
     // Immutable cache for hashed assets

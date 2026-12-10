@@ -19,6 +19,7 @@ const FA: NavEntry[] = [
     { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
     { href: '/passport', label: 'گذرنامهٔ تاریخ', isNew: true, hint: 'مُهر هر دودمانی که می‌خوانی' },
     { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
+    { href: '/following', label: 'دنبال‌شده‌ها', isNew: true, hint: 'سالگردها در تقویم شما' },
   ] },
   { kind: 'group', id: 'library', label: 'ادبیات و اسناد', special: true, items: [
     { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، مولوی…' },

@@ -17,6 +17,7 @@ import { recovery } from '../accounts/recovery'
 import { accountSettings } from '../accounts/settings'
 import { ownComments } from './ownComments'
 import { libraryService } from '../accounts/library'
+import { followingService } from '../following/service'
 import { socialService } from '../accounts/social'
 import { adminUsers } from '../accounts/adminUsers'
 import { birthdayLookups } from '../birthday/lookups'
@@ -418,6 +419,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
   const retention = retentionSubscriptions({ ...ctx, tokens: tokenSigner(secret), retention: deps.retention ?? readRetentionConfig(process.env, config.mail.transport) })
-  return Object.assign(accounts, ownComments(ctx), libraryService(ctx), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), birthdayStories(ctx), Object.assign(retention, passportService(ctx)))))
+  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), birthdayStories(ctx), Object.assign(retention, passportService(ctx)))))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

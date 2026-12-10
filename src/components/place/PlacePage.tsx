@@ -4,6 +4,7 @@ import { EvidenceBadge } from '../cylinder/EvidenceBadge'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { isLocaleEnabled } from '../../lib/locales'
+import { FollowButton } from '../following/FollowButton'
 
 const fmt = (n: number) => n.toFixed(4)
 
@@ -32,6 +33,7 @@ export function PlacePage({ place, locale, kings }: { place: Place; locale: Loca
               <span aria-current="page">{place.name[locale]}</span>
             </nav>
             <h1 id="place-h" className="text-5xl md:text-7xl font-black text-gilded leading-tight">{place.name[locale]}</h1>
+            {isFa && <div className="mt-6"><FollowButton kind="place" slug={place.slug} name={place.name.fa} /></div>}
             <p className="mt-6 text-xl leading-10 text-ivory/85 max-w-3xl">{place.lede[locale]}</p>
             <dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
               {place.facts.map((f) => <div key={f.label.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{f.label[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{f.value[locale]}</dd></div>)}

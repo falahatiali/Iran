@@ -1,0 +1,58 @@
+/* «دنبال‌شده‌ها»: the follow button on entry pages and the /following page. */
+.fw-follow { display: inline-flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.fw-follow-btn { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; padding: .45rem 1.05rem; border-radius: 9999px; border: 1px solid rgb(46 196 182 / .5); background: rgb(7 13 31 / .55); color: var(--color-turquoise-soft); font-weight: 700; font-size: .92rem; backdrop-filter: blur(8px); transition: background .2s, transform .15s; }
+.fw-follow-btn:hover { background: rgb(46 196 182 / .12); }
+.fw-follow-btn:active { transform: scale(.96); }
+.fw-follow-btn.is-on { background: linear-gradient(145deg, #2ec4b6, #0f766e); color: #fff; border-color: transparent; box-shadow: 0 8px 24px -10px rgb(46 196 182 / .9); }
+.fw-follow-hint { font-size: .8rem; color: rgb(246 239 225 / .7); max-inline-size: 22rem; line-height: 1.8; text-align: justify; }
+.fw-follow-hint a { color: var(--color-gold-bright); text-decoration: underline; }
+.fw-actions-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; }
+
+.fw-root { position: relative; isolation: isolate; max-width: 56rem; margin-inline: auto; padding: 0 1rem 5rem; }
+.fw-sky { position: absolute; inset: -6rem -50vw 0; z-index: -1; pointer-events: none; background: radial-gradient(700px 360px at 80% 0%, rgb(46 196 182 / .14), transparent 70%), radial-gradient(600px 320px at 10% 20%, rgb(217 180 90 / .1), transparent 70%); }
+.fw-hero { padding: 3.5rem 0 2rem; text-align: center; }
+.fw-hero h1 { margin-top: .5rem; font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 900; line-height: 1.3; color: var(--color-gold-bright); }
+.fw-hero > p:last-child { margin: 1rem auto 0; max-width: 40rem; line-height: 2.1; color: rgb(246 239 225 / .82); text-align: justify; }
+.fw-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .2em; color: var(--color-turquoise-soft); }
+.fw-stack { display: grid; gap: 1.25rem; }
+.fw-card { position: relative; border-radius: 1.5rem; padding: 1.35rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(160deg, rgb(15 31 75 / .6), rgb(7 13 31 / .92)); box-shadow: 0 30px 60px -45px rgb(0 0 0 / .8); }
+.fw-h2 { font-size: 1.35rem; font-weight: 900; line-height: 1.6; color: var(--color-gold-bright); }
+.fw-h2-out { margin-bottom: .75rem; }
+.fw-h3 { font-size: 1.15rem; font-weight: 900; line-height: 1.6; color: var(--color-gold-bright); }
+.fw-h3 a:hover, .fw-day-title a:hover, .fw-related a:hover { text-decoration: underline; }
+.fw-text { margin-top: .5rem; line-height: 2.05; color: rgb(246 239 225 / .82); text-align: justify; }
+.fw-today { text-align: center; color: var(--color-turquoise-soft); font-weight: 700; }
+.fw-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.fw-btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px; font-weight: 800; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
+.fw-btn:hover { background: rgb(217 180 90 / .14); }
+.fw-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); }
+
+.fw-days { margin-top: .75rem; display: grid; gap: .25rem; }
+.fw-day { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid rgb(217 180 90 / .12); }
+.fw-day:first-child { border-top: 0; }
+.fw-day.is-today .fw-day-count { background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); color: var(--color-night); }
+.fw-day-when { display: flex; flex-direction: column; gap: .2rem; align-items: flex-start; }
+.fw-day-count { border-radius: 999px; padding: .1rem .7rem; font-size: .8rem; font-weight: 800; background: rgb(46 196 182 / .14); color: var(--color-turquoise-soft); }
+.fw-days.is-past .fw-day-count { background: rgb(246 239 225 / .08); color: rgb(246 239 225 / .7); }
+.fw-day-date { font-weight: 800; color: rgb(246 239 225 / .95); }
+.fw-day-g { font-size: .8rem; color: rgb(246 239 225 / .6); }
+.fw-day-title { font-weight: 800; line-height: 1.8; color: var(--color-gold-bright); }
+.fw-day-meta { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .85rem; line-height: 1.9; color: rgb(246 239 225 / .72); }
+.fw-src { color: var(--color-turquoise-soft); }
+a.fw-src:hover { text-decoration: underline; }
+.fw-day-via { margin-top: .25rem; }
+.fw-chip { display: inline-block; border-radius: 999px; padding: .05rem .55rem; margin-inline-end: .35rem; font-size: .72rem; font-weight: 700; background: rgb(217 180 90 / .12); color: var(--color-gold-bright); }
+.fw-chip.is-via { background: rgb(46 196 182 / .12); color: var(--color-turquoise-soft); }
+
+.fw-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.fw-entry { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
+.fw-kind { font-size: .72rem; font-weight: 800; letter-spacing: .15em; color: var(--color-turquoise-soft); }
+.fw-note { font-size: .85rem; color: rgb(246 239 225 / .7); line-height: 1.8; }
+.fw-related { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin: .25rem 0 .5rem; font-size: .85rem; color: var(--color-gold-bright); }
+.fw-cal .fw-actions { margin-top: .75rem; }
+.fw-skeleton { display: grid; gap: .8rem; }
+.fw-skeleton li { height: 3.2rem; border-radius: 1rem; background: linear-gradient(90deg, rgb(246 239 225 / .04), rgb(246 239 225 / .09), rgb(246 239 225 / .04)); background-size: 200% 100%; animation: fw-shine 1.4s linear infinite; }
+@keyframes fw-shine { to { background-position: -200% 0; } }
+@media (max-width: 640px) { .fw-day { grid-template-columns: 1fr; gap: .4rem; } .fw-day-when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem; } }
+@media (prefers-reduced-motion: reduce) { .fw-skeleton li { animation: none; } .fw-follow-btn { transition: none; } }
+.prov-follow { margin-top: 1rem; display: flex; justify-content: center; }

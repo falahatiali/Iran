@@ -2,9 +2,9 @@
  * clicks) and «unsubscribe» (one click, no sign-in). Both are stateless: the claim travels in the link, signed with
  * an HMAC of the server's secret, so the database holds no pending addresses and no tokens. */
 import { hmac, safeEqual } from '../comments/crypto'
-import { isJalaliDay, isReminderKind, type ReminderChannel, type ReminderKind } from '../../lib/retention/remind'
+import { isJalaliDay, isOptInKind, isReminderKind, type OptInKind, type ReminderChannel, type ReminderKind } from '../../lib/retention/remind'
 
-export interface ConfirmClaim { use: 'confirm'; kind: ReminderKind; email: string; m: number | null; d: number | null; expiresAt: number }
+export interface ConfirmClaim { use: 'confirm'; kind: OptInKind; email: string; m: number | null; d: number | null; expiresAt: number }
 export interface UnsubscribeClaim { use: 'unsubscribe'; kind: ReminderKind; channel: ReminderChannel; address: string }
 export type Claim = ConfirmClaim | UnsubscribeClaim
 
@@ -46,7 +46,8 @@ function compact(c: Claim) {
 function expand(o: Record<string, unknown>): Claim | null {
   if (!o || typeof o !== 'object' || !isReminderKind(o.k) || typeof o.a !== 'string' || !o.a) return null
   if (o.u === 'u') return o.c === 'email' || o.c === 'telegram' ? { use: 'unsubscribe', kind: o.k, channel: o.c, address: o.a } : null
-  if (o.u !== 'c' || typeof o.x !== 'number') return null
+  // only the opt-in reminders have a confirm link: «سالگردها» is switched on from the reader's own account
+  if (o.u !== 'c' || typeof o.x !== 'number' || !isOptInKind(o.k)) return null
   if (o.k === 'birthday' ? !isJalaliDay(o.m, o.d) : o.m !== null || o.d !== null) return null
   return { use: 'confirm', kind: o.k, email: o.a, m: o.m as number | null, d: o.d as number | null, expiresAt: o.x }
 }

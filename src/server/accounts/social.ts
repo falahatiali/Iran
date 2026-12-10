@@ -6,7 +6,7 @@ import { avatarFor, type Badge, type FeedItem, type PublicProfile, type ReadingI
 import type { AccountContext } from './context'
 import { figureBySlug } from './catalog'
 import { validUsername } from './usernames'
-import { favoriteFiguresOf, READING } from './library'
+import { favoriteFiguresOf, FIGURE, READING } from './library'
 
 const DAY = 86_400_000
 
@@ -79,7 +79,7 @@ export function socialService(ctx: AccountContext) {
       const ids = await db.follows.following(u.id, 500)
       const people = new Map((await db.users.findByIds(ids)).filter((x) => x.profilePublic && !x.blocked && x.username).map((x) => [x.id, x]))
       const visible = [...people.keys()]
-      const [comments, favs] = await Promise.all([db.comments.recentByUsers(visible, 40), db.favorites.recentByUsers(visible, 40)])
+      const [comments, favs] = await Promise.all([db.comments.recentByUsers(visible, 40), db.favorites.recentByUsers(visible, 40, FIGURE)])
       const who = (id: number) => { const p = people.get(id)!; return { username: p.username!, displayName: shownName(p), avatar: avatarFor(p.avatar, p.email) } }
       const items: FeedItem[] = [
         ...comments.map((c) => ({ kind: 'comment' as const, at: c.createdAt, user: who(c.userId), path: c.pagePath, text: c.body.slice(0, 280) })),

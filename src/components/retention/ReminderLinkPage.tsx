@@ -10,7 +10,7 @@ import { BirthdayHero } from '../birthday/BirthdayHero'
 import '../birthday/birthday.css'
 import './retention.css'
 
-const NAME: Record<ReminderKind, string> = { birthday: 'یادآوری تولد', daily: '«امروز در تاریخ ایران»' }
+const NAME: Record<ReminderKind, string> = { birthday: 'یادآوری تولد', daily: '«امروز در تاریخ ایران»', anniversary: 'یادآوری سالگردها' }
 const FAIL: Record<string, string> = {
   invalid_token: 'این پیوند درست نیست؛ شاید کامل کپی نشده باشد. پیوند را از خود نامه باز کن.',
   expired: 'این پیوند تأیید کهنه شده است. از همان صفحه دوباره درخواست بده.',

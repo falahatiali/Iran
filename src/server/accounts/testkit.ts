@@ -10,6 +10,7 @@ import { createService } from '../comments/service'
 import { memoryMailer } from '../comments/mailer'
 import { readConfig } from '../comments/config'
 import { AppError } from '../comments/errors'
+import { readRetentionConfig } from '../retention/config'
 
 export const DRIVERS: DriverName[] = ['sqlite', 'memory']
 
@@ -18,13 +19,14 @@ export function eachDriver(suite: (test: (name: string, fn: () => void | Promise
   for (const driver of DRIVERS) suite((name, fn) => nodeTest(`[${driver}] ${name}`, fn), driver)
 }
 
-export async function setup(driver: DriverName) {
+/** `retentionEnv`: the reminder settings to run with (by default none, so reminders are off) */
+export async function setup(driver: DriverName, retentionEnv: Record<string, string> = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-accounts-'))
   const storage = await createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` })
   const mailer = memoryMailer()
   let clock = Date.UTC(2026, 11, 4, 12)
   const config = readConfig({ NODE_ENV: 'test', ADMIN_EMAILS: 'admin@example.com', VITE_SITE_URL: 'https://iiraan.test' })
-  const s = await createService({ storage, mailer, config, now: () => clock })
+  const s = await createService({ storage, mailer, config, now: () => clock, retention: readRetentionConfig(retentionEnv, config.mail.transport) })
   const req = { ip: '203.0.113.9', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Safari/604.1' }
   const lastLink = () => { const m = /token=([A-Za-z0-9_%-]+)/.exec(mailer.sent.at(-1)!.text); return m ? decodeURIComponent(m[1]) : null }
   return { s, storage, mailer, req, lastLink, tick: (ms: number) => { clock += ms }, now: () => clock }

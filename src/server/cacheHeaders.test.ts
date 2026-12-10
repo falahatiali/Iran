@@ -18,6 +18,10 @@ test('public pages may be shared, but only briefly and revalidated', () => {
   assert.match(v, /^public, max-age=0, s-maxage=\d{1,3},/)
 })
 
+test('the anniversary calendar depends only on its link: shared, for hours (calendars poll it about daily)', () => {
+  assert.equal(cc('/calendar/**'), 'public, max-age=3600, s-maxage=21600')
+})
+
 const header = (route: string, name: string) => rules[route]?.headers?.[name]
 
 test('the Telegram Mini App is private, framable only by Telegram Web, and the only place Telegram\'s script may load', () => {

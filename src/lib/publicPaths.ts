@@ -88,6 +88,8 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',
   // the Telegram Mini App: the site's own content inside Telegram (docs/telegram-miniapp.md)
   '/tg', '/tg/chistan', '/tg/birthday',
+  // each reader's own followed list, read in the browser (docs/following.md)
+  '/following',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles and shared
  * passports are noindex) */

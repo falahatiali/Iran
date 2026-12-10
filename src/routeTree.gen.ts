@@ -16,6 +16,7 @@ import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
+import { Route as FollowingRouteImport } from './routes/following'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as MeRouteImport } from './routes/me'
@@ -42,6 +43,7 @@ import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
 import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
+import { Route as CalendarAnniversariesDoticsRouteImport } from './routes/calendar/anniversaries[.]ics'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -144,6 +146,11 @@ const CylinderRoute = CylinderRouteImport.update({
 const DariusRoute = DariusRouteImport.update({
   id: '/darius',
   path: '/darius',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowingRoute = FollowingRouteImport.update({
+  id: '/following',
+  path: '/following',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneysRoute = JourneysRouteImport.update({
@@ -276,6 +283,12 @@ const BirthdayYearRoute = BirthdayYearRouteImport.update({
   path: '/birthday/year',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarAnniversariesDoticsRoute =
+  CalendarAnniversariesDoticsRouteImport.update({
+    id: '/calendar/anniversaries.ics',
+    path: '/calendar/anniversaries.ics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
   id: '/civilizations/',
   path: '/civilizations/',
@@ -634,6 +647,7 @@ export interface FileRoutesByFullPath {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/following': typeof FollowingRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -657,6 +671,7 @@ export interface FileRoutesByFullPath {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -735,6 +750,7 @@ export interface FileRoutesByTo {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/following': typeof FollowingRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -758,6 +774,7 @@ export interface FileRoutesByTo {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -839,6 +856,7 @@ export interface FileRoutesById {
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/following': typeof FollowingRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -862,6 +880,7 @@ export interface FileRoutesById {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -944,6 +963,7 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/following'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -967,6 +987,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1045,6 +1066,7 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/following'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -1068,6 +1090,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1148,6 +1171,7 @@ export interface FileRouteTypes {
     | '/chistan'
     | '/cylinder'
     | '/darius'
+    | '/following'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -1171,6 +1195,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1252,6 +1277,7 @@ export interface RootRouteChildren {
   ChistanRoute: typeof ChistanRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
+  FollowingRoute: typeof FollowingRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   MeRoute: typeof MeRoute
@@ -1271,6 +1297,7 @@ export interface RootRouteChildren {
   BirthdayMdRoute: typeof BirthdayMdRoute
   BirthdayCompareRoute: typeof BirthdayCompareRoute
   BirthdayYearRoute: typeof BirthdayYearRoute
+  CalendarAnniversariesDoticsRoute: typeof CalendarAnniversariesDoticsRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -1388,6 +1415,13 @@ declare module '@tanstack/react-router' {
       path: '/darius'
       fullPath: '/darius'
       preLoaderRoute: typeof DariusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/following': {
+      id: '/following'
+      path: '/following'
+      fullPath: '/following'
+      preLoaderRoute: typeof FollowingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journeys': {
@@ -1570,6 +1604,13 @@ declare module '@tanstack/react-router' {
       path: '/birthday/year'
       fullPath: '/birthday/year'
       preLoaderRoute: typeof BirthdayYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar/anniversaries.ics': {
+      id: '/calendar/anniversaries.ics'
+      path: '/calendar/anniversaries.ics'
+      fullPath: '/calendar/anniversaries.ics'
+      preLoaderRoute: typeof CalendarAnniversariesDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/civilizations/': {
@@ -2095,6 +2136,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChistanRoute: ChistanRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
+  FollowingRoute: FollowingRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   MeRoute: MeRoute,
@@ -2114,6 +2156,7 @@ const rootRouteChildren: RootRouteChildren = {
   BirthdayMdRoute: BirthdayMdRoute,
   BirthdayCompareRoute: BirthdayCompareRoute,
   BirthdayYearRoute: BirthdayYearRoute,
+  CalendarAnniversariesDoticsRoute: CalendarAnniversariesDoticsRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,

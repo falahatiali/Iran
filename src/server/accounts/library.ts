@@ -10,7 +10,8 @@ import { allFigures, figureBySlug, LANDMARKS, titleForPath } from './catalog'
 import { assignUsername, validUsername } from './usernames'
 
 export const READING = { batch: 100, keep: 1000, keyRe: /^[a-z0-9][a-z0-9:/._~-]{0,159}$/, kindRe: /^[a-z][a-z-]{0,23}$/, done: 90 } as const
-const FIGURE = 'figure'
+/** the `favorites` kind of a hearted figure (followed entries share the table under their own kind) */
+export const FIGURE = 'figure'
 
 /** Untrusted entries from the browser → clean rows, or dropped. Times in the future are clamped to now. */
 export function cleanEntries(raw: unknown, now: number): ReadingEntry[] {

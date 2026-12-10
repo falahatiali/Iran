@@ -11,8 +11,9 @@ export interface ProgressStore {
 
 /** Every namespace the site writes. A sync service reads this list to know what to upload. */
 export const PROGRESS_KEYS = ['chistan', 'reading', 'journeys', 'passport'] as const
-/** Namespaces that only the account feature writes (favorite figures, see lib/progress/shelf.ts); same store, same sync. */
-export const ACCOUNT_KEYS = ['favorites'] as const
+/** Namespaces that only the account feature writes (favorite figures, see lib/progress/shelf.ts; followed keys, see
+ * lib/following/store.ts); same store, same sync. */
+export const ACCOUNT_KEYS = ['favorites', 'follows'] as const
 export type ProgressKey = (typeof PROGRESS_KEYS)[number] | (typeof ACCOUNT_KEYS)[number]
 
 const PREFIX = 'iiraan-progress:'
