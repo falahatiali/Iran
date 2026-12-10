@@ -2,7 +2,7 @@
  * A stamp id names one thing the reader has met: a dynasty, a ruler's dossier, or one of the daily features. */
 
 /** Stamps that do not come from a content page of their own kind. */
-export const SPECIAL_STAMPS = ['birthday', 'today', 'quiz', 'quiz-week'] as const
+export const SPECIAL_STAMPS = ['birthday', 'today', 'quiz', 'quiz-week', 'caravan'] as const
 export type SpecialStamp = (typeof SPECIAL_STAMPS)[number]
 export type DynastyStamp = `dynasty:${string}`
 export type FigureStamp = `figure:${string}`

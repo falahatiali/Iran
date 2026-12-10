@@ -4,7 +4,7 @@ import { Medal } from './Medal'
 
 const none: never[] = []
 
-/** The passport's notices: small, at the top, read out politely, gone by themselves. */
+/** The site's notices: one at a time, at the bottom above the phone's bar (never over the page's top), read out politely, gone by themselves. */
 export function PassportToasts() {
   const list = useSyncExternalStore(toasts.subscribe, toasts.all, () => none)
   return (
