@@ -106,6 +106,15 @@ export const zwnjPlural = regexRule({
   replacement: ZWNJ,
 })
 
+export const straightQuotes = regexRule({
+  id: 'persian-quotes',
+  summary: 'نقل‌قول فارسی با گیومهٔ «»، نه " "',
+  message: 'Persian quoted with straight double quotes; use «»',
+  // prose quotes only: an attribute (="…"), a selector (:text("…")) or markup between quotes is code
+  pattern: new RegExp(`(?<=^|[\\s،:])"([^"\\n<>=]*${L}[^"\\n<>=]*)"(?=$|[\\s.،؛:!؟)])`, 'g'),
+  replacement: '«$1»',
+})
+
 /** Latin digits are wrong in Persian prose but right inside a Latin reference ("BM 90920", "Rogers 1912") or a URL. */
 export const latinDigits: Rule = {
   id: 'latin-digits',
@@ -157,7 +166,7 @@ const isLtr = (c: string) => isLatinLetter(c) || /[=²³^*<>]/.test(c)
 const isPersianish = (c: string) => isPersianLetter(c) || PERSIAN_DIGITS.includes(c)
 
 export const MECHANICAL_RULES: readonly Rule[] = [
-  arabicYehKaf, arabicDigits, hehYehLigature, ezafeYeh, spaceBeforePunct, spaceAfterPunct, zwnjMi, zwnjPlural, latinDigits,
+  arabicYehKaf, arabicDigits, hehYehLigature, ezafeYeh, spaceBeforePunct, spaceAfterPunct, straightQuotes, zwnjMi, zwnjPlural, latinDigits,
 ]
 
 /** Every mechanical fix, for generated data (scripts that write Persian text call this so their output passes the check). */
