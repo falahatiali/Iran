@@ -18,7 +18,7 @@ export function wonder(birthYear: number | null, thisYear: number, entries = all
   const e = entries.find((x) => x.id === a.entryId)
   if (!e || e.y !== a.year || !e.sources.length) return null
   const sources: Cited[] = e.sources.map((s) => ({ title: s.title, ...(s.url ? { url: s.url } : {}) }))
-  const when = `(${fa(-a.year)} پ.م)`
+  const when = `(${fa(-a.year)} پ.م.)`
   const text = birthYear != null
     ? `روزی که به دنیا آمدی، ${big(yearsBetween(a.year, birthYear))} سال از ${a.phrase} ${when} گذشته بود.`
     : `امسال ${big(yearsBetween(a.year, thisYear))} سال از ${a.phrase} ${when} می‌گذرد.`

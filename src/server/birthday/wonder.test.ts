@@ -14,7 +14,7 @@ test('the wonder line is computed from the dossier entry it names, with that ent
   const e = allDayEntries().find((x) => x.id === WONDER_ANCHOR.entryId)!
   assert.equal(e.y, WONDER_ANCHOR.year)
   const w = wonder(1981, 2026)!
-  assert.equal(w.text, 'روزی که به دنیا آمدی، ۲٬۵۱۹ سال از گشوده‌شدن بابل به دست کوروش بزرگ (۵۳۹ پ.م) گذشته بود.')
+  assert.equal(w.text, 'روزی که به دنیا آمدی، ۲٬۵۱۹ سال از گشوده‌شدن بابل به دست کوروش بزرگ (۵۳۹ پ.م.) گذشته بود.')
   assert.equal(w.href, e.href)
   assert.ok(w.sources.length > 0)
   assert.match(wonder(null, 2026)!.text, /^امسال ۲٬۵۶۴ سال از/)

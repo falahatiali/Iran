@@ -33,7 +33,7 @@ export const Route = createFileRoute('/explore')({
   head: ({ match }) => ({
     ...seo({
       title: 'کاوش در تاریخ ایران',
-      description: 'همهٔ درهای سایت در یک صفحه: دودمان‌ها و فرمانروایان به ترتیب زمان، رویدادها، کتابخانه، جشن‌ها، چیستان و سفرهای خواندن.',
+      description: 'همهٔ درهای سایت در یک صفحه: دودمان‌ها و فرمانروایان به ترتیب زمان، رویدادها، کتابخانه، جشن‌ها، چیستان روز و سفرهای خواندن، همه با منبع.',
       path: '/explore',
       noindex: hasNonDefaultSearch({ ...HOME_DEFAULTS, ...match.search }, HOME_DEFAULTS),
     }),
