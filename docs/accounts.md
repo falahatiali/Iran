@@ -111,7 +111,8 @@ In the app:
 | `/assets/**` (hashed) | `public, max-age=31536000, immutable` |
 | `/fonts/**`, `/media/**` | `public, max-age=2592000, stale-while-revalidate=2592000` |
 | `/_serverFn/**`, `/admin/**`, `/account/**`, `/me`, `/u/**`, `/tg`, `/tg/**` (Telegram Mini App) | `private, no-store` |
-| everything else (public HTML) | `public, max-age=0, s-maxage=120, stale-while-revalidate=60` |
+| `/calendar/**` (anniversary feeds) | `public, max-age=3600, s-maxage=21600` |
+| everything else (public HTML) | `public, max-age=0, s-maxage=300, stale-while-revalidate=300` |
 
 Public HTML is the same for everyone: the header's account button is drawn by the browser after `getMe` answers, the HTML holds no name, email or CSRF token, and no HTML response sets a cookie. (`/u/<name>` is rendered on the server with the viewer's own rights, which is why it is private.)
 
@@ -123,7 +124,7 @@ In Cloudflare (Rules → Cache Rules; the dashboard is the only place this can b
 
 with **Edge TTL: use cache-control header if present** (the origin decides, as the table above says; a fallback of a few minutes is fine). Never "ignore origin" for HTML: that turns a mistake in the app into a leak. Browser TTL: respect origin. A second rule for `/assets/`, `/fonts/` and `/media/` may keep a longer Edge TTL. The real server-function prefix is `/_serverFn/<hash>` (GET and POST); it is excluded above and the app marks it `private, no-store` anyway.
 
-Public HTML uses `s-maxage=120, stale-while-revalidate=60` and not an hour on purpose: after a deploy, cached HTML names the previous build's hashed files, which the new container no longer serves, so a long edge TTL would break pages until it expires. If you raise it, purge the cache on every deploy.
+Public HTML uses `s-maxage=300, stale-while-revalidate=300` (all values live in `src/server/cachePolicy.ts`) and not an hour on purpose: after a deploy, cached HTML names the previous build's hashed files, which the new container no longer serves, so a long edge TTL would break pages until it expires. If you raise it, purge the cache on every deploy.
 
 After changing a rule, run Caching → Configuration → *Purge Everything* once.
 
