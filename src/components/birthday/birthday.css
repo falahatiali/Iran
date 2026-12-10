@@ -192,3 +192,64 @@
 .bd-notable[data-kind="death"] .bd-notable-y { color: #f3b6c0; }
 :root[data-tg-scheme="light"] .bd-root .bd-notable-name { color: #2a2112; }
 :root[data-tg-scheme="light"] .bd-root .bd-notable-about { color: #5b4d36; }
+
+/* ── «شناسنامهٔ تاریخی روز تو» ─────────────────────────── */
+.bd-cals { margin: 1rem auto 0; max-width: 34rem; display: grid; gap: .35rem; text-align: start; }
+.bd-cals > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .6rem; align-items: baseline; padding: .45rem .9rem; border-radius: .9rem; background: rgb(246 239 225 / .035); border: 1px solid rgb(217 180 90 / .12); }
+.bd-cals dt { font-size: .78rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.bd-cals dd { margin: 0; font-weight: 700; color: var(--color-ivory); line-height: 1.8; }
+
+.bd-ancient { margin: 1.1rem auto 0; max-width: 34rem; padding: 1.1rem 1rem 1rem; border-radius: 1.5rem; text-align: center;
+  background: radial-gradient(80% 120% at 50% 0%, rgb(46 196 182 / .14), transparent 70%), rgb(7 13 31 / .55); border: 1px solid rgb(126 232 220 / .25); }
+.bd-ancient-k { font-size: .75rem; font-weight: 800; letter-spacing: .18em; color: var(--color-turquoise-soft); }
+.bd-ancient-name { margin-top: .25rem; font-size: clamp(2rem, 9vw, 2.9rem); font-weight: 900; line-height: 1.35; color: var(--color-gold-bright); }
+.bd-ancient-mean { margin-top: .2rem; line-height: 1.9; color: rgb(246 239 225 / .8); }
+.bd-ancient-av { font-size: .8em; color: rgb(246 239 225 / .45); }
+.bd-ancient-src { text-align: start; margin-inline: auto; max-width: 30rem; }
+.bd-ancient-src .bd-text { font-size: .82rem; }
+
+.bd-story-text { margin-top: .5rem; line-height: 2.15; text-align: justify; color: rgb(246 239 225 / .9); font-size: 1.05rem; }
+.bd-story-text a { color: inherit; text-decoration: underline; text-decoration-color: rgb(217 180 90 / .35); text-underline-offset: .35em; }
+.bd-story-text a:hover, .bd-story-text a:focus-visible { color: var(--color-gold-bright); }
+
+.bd-near { display: inline-block; margin-inline-start: .35rem; padding: .02rem .5rem; border-radius: 999px; font-size: .68rem; font-weight: 800; color: #ffe2a8; background: rgb(242 184 96 / .14); border: 1px dashed rgb(242 184 96 / .5); white-space: nowrap; }
+.bd-item-src { display: inline-flex; flex-wrap: wrap; gap: .25rem .7rem; margin-top: .3rem; font-size: .72rem; }
+.bd-item-src a { color: rgb(126 232 220 / .8); text-decoration: underline; text-underline-offset: .2em; }
+
+.bd-twins { margin: .9rem -1.35rem 0; padding: .2rem 1.35rem .6rem; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(12.5rem, 72%); gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+@media (min-width: 640px) { .bd-twins { margin-inline: -1.9rem; padding-inline: 1.9rem; grid-auto-columns: minmax(13rem, 32%); } }
+.bd-twin { scroll-snap-align: start; display: grid; justify-items: center; align-content: start; gap: .3rem; padding: 1rem .9rem .9rem; border-radius: 1.3rem; text-align: center; background: rgb(246 239 225 / .04); border: 1px solid rgb(217 180 90 / .18); }
+.bd-twin[data-near] { border-style: dashed; }
+.bd-twin-mark { display: grid; place-items: center; inline-size: 4.2rem; block-size: 4.2rem; border-radius: 50%; font-size: 1.7rem; font-weight: 900; color: var(--color-night);
+  background: radial-gradient(circle at 35% 30%, #fff1c2, var(--color-gold-bright) 45%, var(--color-gold)); box-shadow: 0 0 0 3px rgb(7 13 31), 0 0 0 5px rgb(217 180 90 / .45); }
+.bd-twin-name { margin-top: .35rem; font-weight: 900; font-size: 1.02rem; line-height: 1.7; color: var(--color-ivory); }
+.bd-twin-name:hover, .bd-twin-name:focus-visible { color: var(--color-gold-bright); }
+.bd-twin-about { font-size: .78rem; line-height: 1.75; color: rgb(246 239 225 / .62); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bd-twin-date { font-size: .78rem; font-weight: 700; color: var(--color-gold); }
+
+.bd-event-y { line-height: 1.7; }
+.bd-event-meta { margin-top: .15rem; }
+
+.bd-wonder { text-align: center; background: radial-gradient(70% 120% at 50% 0%, rgb(217 180 90 / .16), transparent 70%), linear-gradient(160deg, rgb(15 31 75 / .6), rgb(7 13 31 / .92)); }
+.bd-wonder-text { margin-top: .5rem; font-size: clamp(1.1rem, 4.2vw, 1.4rem); font-weight: 800; line-height: 2; color: var(--color-gold-bright); text-wrap: balance; }
+.bd-wonder-text a { color: inherit; }
+.bd-wonder .bd-src { text-align: start; }
+
+.bd-verse { margin: 1rem 0 .2rem; padding: .9rem 1rem; border-radius: 1.1rem; background: rgb(246 239 225 / .04); border-inline-start: 3px solid rgb(217 180 90 / .55); }
+.bd-verse blockquote { margin: 0; display: grid; gap: .1rem; font-size: 1.08rem; font-weight: 700; line-height: 2.1; color: var(--color-ivory); text-align: center; }
+.bd-verse figcaption { margin-top: .4rem; font-size: .75rem; text-align: center; }
+.bd-verse figcaption a { color: var(--color-turquoise-soft); }
+
+.bd-remember > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
+.bd-remember > summary::-webkit-details-marker { display: none; }
+.bd-remember > summary::before { content: '▸'; color: var(--color-gold); transition: transform .2s; }
+.bd-remember[open] > summary::before { transform: rotate(90deg); }
+.bd-remember > summary small { color: rgb(246 239 225 / .55); }
+.bd-remember-list { margin-top: .8rem; display: grid; gap: .1rem; list-style: none; padding: 0; }
+.bd-remember-list li { display: grid; gap: .1rem; padding: .55rem 0; border-bottom: 1px dashed rgb(217 180 90 / .12); }
+.bd-remember-list li:last-child { border-bottom: 0; }
+.bd-remember-list a:first-child { font-weight: 800; color: var(--color-ivory); }
+.bd-remember-about { font-size: .8rem; line-height: 1.8; color: rgb(246 239 225 / .6); text-align: justify; }
+.bd-remember-date { font-size: .76rem; color: #f3b6c0; }
+@media (prefers-reduced-motion: reduce) { .bd-remember > summary::before { transition: none; } }
+:root[data-tg-scheme="light"] .bd-root .bd-twin-name, :root[data-tg-scheme="light"] .bd-root .bd-cals dd, :root[data-tg-scheme="light"] .bd-root .bd-story-text { color: #2a2112; }

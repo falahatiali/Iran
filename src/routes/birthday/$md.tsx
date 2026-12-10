@@ -5,6 +5,7 @@ import { parseKey } from '../../lib/birthday/date'
 import { birthdayPath } from '../../lib/birthday/share'
 import { seo } from '../../lib/seo'
 import { getBirthdayDay } from '../../server/birthdayApi'
+import { hasOwnDay } from '../../lib/birthday/ownDay'
 
 /** One day of the year (Solar Hijri MM-DD), the page a shared birthday opens. No year: it is never in the link. */
 export const Route = createFileRoute('/birthday/$md')({
@@ -18,14 +19,15 @@ export const Route = createFileRoute('/birthday/$md')({
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
     const d = loaderData
-    const first = d.festivals[0]?.name ?? (d.history.match === 'exact' ? d.history.entries[0]?.title : undefined)
+    const a = d.ancient.named ? `${d.ancient.rooz} در گاه‌شمار باستان` : `${d.labels.jalali}`
+    const first = d.festivals[0]?.name ?? d.births.find((x) => x.offset === 0)?.title
     return seo({
       title: `${d.labels.jalali} در تاریخ ایران`,
-      description: `زادروز ${d.labels.jalali} (${d.labels.gregorian}) در تاریخ ایران${first ? `: ${first}` : ''}. رویدادهای چنین روزی، معنای ماه ${d.month?.name ?? ''} و جشن‌های نزدیک آن، با منبع.`,
+      description: `زادروز ${d.labels.jalali}، ${a}${first ? `؛ هم‌روز با ${first}` : ''}. نامداران و رویدادهای همین روز به ترتیب اهمیت، و معنای ماه ${d.month?.name ?? ''}، همه با منبع.`,
       path: birthdayPath(params.md),
       image: `/og/birthday/${params.md}.jpg`,
       // only days with something of their own are for search engines; the rest show the nearest days
-      noindex: d.history.match !== 'exact' && d.festivals.length === 0,
+      noindex: !hasOwnDay(d),
     })
   },
   component: function BirthdayDayPage() {

@@ -15,6 +15,7 @@ import { dayItems } from './items'
 import { wonder } from './wonder'
 import { ancientDay } from '../../lib/birthday/ancientDay'
 import { storyLines } from '../../lib/birthday/story'
+import { hasOwnDay } from '../../lib/birthday/ownDay'
 import { daysIn, fromKey, keyOf, type ResolvedBirthday } from '../../lib/birthday/date'
 import type { BirthdayAncientDay, BirthdayDay, BirthdayFestival, BirthYear, Cited } from '../../lib/birthday/types'
 import { fa } from '../../lib/format'
@@ -99,13 +100,14 @@ export async function birthdayDay(b: ResolvedBirthday, today: JalaliDate): Promi
   }
 }
 
-/** The days with something of their own (a dated entry on that day, or a festival): the ones in the sitemap.
- * The other days are still pages, but they show the nearest days, so they stay out of search (noindex). */
+/** The days with something of their own: the ones in the sitemap. The other days are still pages, but they show
+ * the nearest days, so they stay out of search (noindex). */
 export function indexableBirthdayKeys(today: JalaliDate): string[] {
   const out: string[] = []
   for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
     const b = fromKey(keyOf({ m, d }), today)!
-    if (onThisDay(b.gregorian.m, b.gregorian.d).match === 'exact' || festivalsOn({ m, d }, today.y).length) out.push(b.key)
+    const items = dayItems({ jm: m, jd: d, gm: b.gregorian.m, gd: b.gregorian.d })
+    if (hasOwnDay({ festivals: festivalsOn({ m, d }, today.y).map(lite), ...items })) out.push(b.key)
   }
   return out
 }
