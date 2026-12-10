@@ -1766,7 +1766,7 @@ export const rostamEsfandiarCommentary = {
       "glossary": [
         {
           "word": "میگسار",
-          "meaning": "ساقی و نوشندۀ شراب"
+          "meaning": "ساقی و نوشندهٔ شراب"
         }
       ]
     },

@@ -6139,7 +6139,7 @@ export const siyavashCommentary = {
       "glossary": [
         {
           "word": "کنام",
-          "meaning": "آشیانه و لانۀ دد در کوه"
+          "meaning": "آشیانه و لانهٔ دد در کوه"
         }
       ]
     },
