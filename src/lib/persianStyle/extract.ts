@@ -76,11 +76,12 @@ function propName(n: ts.Node): string | undefined {
   return undefined
 }
 
-/** `description` inside the object literal passed to seo({...}). */
+/** `description` inside the object literal passed to seo({...}) for an indexed page (a page that is always noindex is exempt: search engines never show its description). */
 function isSeoArgument(prop: ts.Node): boolean {
   const obj = prop.parent
   const call = obj?.parent
-  return !!call && ts.isObjectLiteralExpression(obj) && ts.isCallExpression(call) && ts.isIdentifier(call.expression) && call.expression.text === 'seo'
+  if (!call || !ts.isObjectLiteralExpression(obj) || !ts.isCallExpression(call) || !ts.isIdentifier(call.expression) || call.expression.text !== 'seo') return false
+  return !obj.properties.some((p) => ts.isPropertyAssignment(p) && propName(p.name) === 'noindex' && p.initializer.kind === ts.SyntaxKind.TrueKeyword)
 }
 
 /** Code that can hold Persian characters without being prose: regexes, and `new RegExp('…')`. */

@@ -31,6 +31,8 @@ test('the description given to seo() is marked as a meta description', () => {
   const [u, v] = extractUnits('r.tsx', `seo({ title: 'عنوان', description: 'شرح صفحه' }); const x = { description: 'جای دیگر' }`, opts).filter((x) => x.key === 'description')
   assert.equal(u.metaDescription, true)
   assert.equal(v.metaDescription, undefined)
+  const [admin] = extractUnits('r.tsx', `seo({ title: 'مدیریت', description: 'کوتاه', noindex: true })`, opts).filter((x) => x.key === 'description')
+  assert.equal(admin.metaDescription, undefined)
 })
 
 test('a JSX text span covers its leading white space, so an in-place rewrite does not duplicate it', () => {
