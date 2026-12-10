@@ -48,7 +48,7 @@ test.describe('«ایران من» province pages', () => {
   })
 
   test('the footer leads to «ایران من» and unknown provinces are 404', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/about')
     await expect(page.locator('footer a[href="/provinces"]')).toHaveText(/ایران من/)
     const res = await page.request.get('/province/atlantis')
     expect(res.status()).toBe(404)

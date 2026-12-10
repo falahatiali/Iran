@@ -4,13 +4,13 @@ const GHAZAL = '/library/hafez/ghazal/1'
 
 test.describe('«ادامه بده» continue reading', () => {
   test('a first-time visitor sees no continue-reading block', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/explore')
     await hydrated(page)
     await expect(page.locator('#path-h')).toBeAttached()
     await expect(page.locator('.prog-continue')).toHaveCount(0)
   })
 
-  test('reading half a ghazal brings it back on the home page at the same bayt', async ({ page }) => {
+  test('reading half a ghazal brings it back on /explore at the same bayt', async ({ page }) => {
     await page.goto(GHAZAL)
     await hydrated(page)
     await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.6))
@@ -21,7 +21,7 @@ test.describe('«ادامه بده» continue reading', () => {
     expect(saved.recent[0].path).toBe(GHAZAL)
     expect(saved.recent[0].kind).toBe('دیوان حافظ')
 
-    await page.goto('/')
+    await page.goto('/explore')
     await hydrated(page)
     const main = page.locator('.prog-continue a.prog-main')
     await expect(main).toBeVisible()
@@ -42,7 +42,7 @@ test.describe('«ادامه بده» continue reading', () => {
   })
 
   test('unfinished pages come first; finished ones follow in the list', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/explore')
     const now = Date.now()
     await progress.set(page, 'reading', {
       v: 1,
@@ -81,7 +81,7 @@ test.describe('سفرها journeys', () => {
     await hydrated(page)
     await expect(page.locator(`section#${slug} .prog-steps li`).first()).toHaveClass(/is-done/)
 
-    await page.goto('/')
+    await page.goto('/explore')
     await hydrated(page)
     const card = page.locator('.prog-journey', { has: page.locator(`a[href="/journeys#${slug}"]`) })
     await expect(card.locator('[role="progressbar"]')).toHaveAttribute('aria-valuenow', '1')

@@ -59,6 +59,9 @@ test.describe('history passport, anonymous', () => {
     await read(page, '/dynasty/medes', { seconds: 25, depth: 1 })
     const toasts = page.getByTestId('passport-toasts')
     await expect(toasts).toContainText('ماد')
+    // one notice at a time: the badge waits for the stamp's notice to go
+    await expect(toasts.locator('.pp-toast')).toHaveCount(1)
+    await toasts.getByRole('button', { name: 'بستن' }).click()
     await expect(toasts.locator('.pp-toast[data-kind="badge"]')).toContainText('ایران باستان')
     await page.goto('/passport')
     await expect(page.locator('.pp-badge[data-badge="ancient"]')).toHaveAttribute('data-earned', 'true')
@@ -98,8 +101,8 @@ test.describe('history passport, anonymous', () => {
     await expect(page.getByTestId('passport-toasts').locator('.pp-toast')).toHaveCount(0)
   })
 
-  test('the home page nudges toward the nearest badge, with the dynasty that brings it closer', async ({ page }) => {
-    await page.goto('/')
+  test('/explore nudges toward the nearest badge, with the dynasty that brings it closer', async ({ page }) => {
+    await page.goto('/explore')
     await hydrated(page)
     await expect(page.getByTestId('passport-hint')).toHaveAttribute('data-state', 'invite')
     await progress.set(page, 'passport', { v: 1, stamps: { 'dynasty:elam': T } })
