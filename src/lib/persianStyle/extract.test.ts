@@ -32,3 +32,9 @@ test('the description given to seo() is marked as a meta description', () => {
   assert.equal(u.metaDescription, true)
   assert.equal(v.metaDescription, undefined)
 })
+
+test('a JSX text span covers its leading white space, so an in-place rewrite does not duplicate it', () => {
+  const src = '<p>\n        متن\n      </p>'
+  const [u] = extractUnits('a.tsx', src, opts)
+  assert.equal(src.slice(u.start, u.end), u.text)
+})

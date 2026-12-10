@@ -60,7 +60,8 @@ export function extractUnits(file: string, source: string, opts: ExtractOptions)
       return
     }
     if (ts.isJsxText(node)) {
-      push(node.text, node.getStart(sf), node.getEnd(), '', nextKeys, false)
+      // JSX text owns its leading white space, which getStart() would skip
+      push(node.text, node.pos, node.getEnd(), '', nextKeys, false)
       return
     }
     ts.forEachChild(node, (c) => visit(c, nextKeys, nextMeta))
