@@ -10,7 +10,6 @@ import type { DayEntry } from '../../lib/daily/types'
 import { fa, range } from '../../lib/format'
 import { FestivalIcon } from '../festivals/FestivalIcon'
 import { Shamseh } from '../Ornament'
-import { BirthdayNotables } from './BirthdayNotables'
 
 const KIND = { event: 'رویداد', birth: 'زادروز', death: 'درگذشت' } as const
 const MATCH = {
@@ -125,11 +124,6 @@ export function BirthdayResult({ day, today, share, moment }: BirthdayResultProp
         </Section>
       )}
 
-      {day.notables.total > 0 && (
-        <Section i={i++} className="bd-notables" label="نامداران و رویدادهای این روز">
-          <BirthdayNotables notables={day.notables} />
-        </Section>
-      )}
 
       {day.month && (
         <Section i={i++} className="bd-month-card" label={`ماه ${day.month.name}`}>

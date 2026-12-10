@@ -33,6 +33,7 @@ test('a birthday reads only sourced entries, the month meaning with its citation
   assert.ok(day.month!.meaning.length > 40)
   assert.ok(day.month!.sources.length > 0 && day.month!.sources.every((s) => s.title && s.at))
   for (const e of day.history.entries) assert.ok(e.sources.length > 0, e.id)
+  for (const e of day.events) assert.ok(e.sources.length > 0, e.id)
   assert.equal(day.year, null)
 })
 
@@ -70,12 +71,45 @@ test('a share card for each of the 366 days, with real text only', async () => {
   for (const c of cards) assert.ok(c.title && c.sub && c.kicker, c.id)
 })
 
-test('every day of the year has notables of its own (Wikidata), cited, the groups capped', async () => {
+test('every day of the year: its own births on that very day, each with a source link; events by importance; deaths apart', async () => {
+  let thin = 0
   for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
     const day = await birthdayDay(fromKey(keyOf({ m, d }), today)!, today)
-    const shown = [...day.notables.events, ...day.notables.births, ...day.notables.deaths]
-    assert.ok(shown.length > 0, `${m}-${d}`)
-    assert.ok(shown.length <= day.notables.total)
-    assert.ok(shown.every((n) => n.sources.length === 2 && n.href.startsWith('https://fa.wikipedia.org/wiki/')))
+    const all = [...day.births, ...day.events, ...day.deaths]
+    for (const it of all) {
+      assert.match(it.sourceUrl, /^https:\/\//, it.id)
+      assert.ok(it.sources.length > 0 && it.sources.every((s) => s.url), it.id)
+      assert.ok(Math.abs(it.offset) <= 3, it.id)
+      assert.doesNotMatch(it.date, /[0-9]/, `${it.id}: Latin digits in ${it.date}`)
+    }
+    assert.ok(day.births.every((b) => b.kind === 'birth') && day.events.every((e) => e.kind === 'event') && day.deaths.every((x) => x.kind === 'death' && x.offset === 0))
+    if (!day.births.some((b) => b.offset === 0)) thin++
+    for (let i = 1; i < day.events.length; i++) if (day.events[i].offset === day.events[i - 1].offset && day.events[0].offset === 0) assert.ok(day.events[i - 1].importance >= day.events[i].importance, `${m}-${d} events out of order`)
+    assert.ok(day.story.length <= 4)
   }
+  assert.ok(thin < 20, `days without a birth of their own: ${thin}`)
+})
+
+test('18 Aban: Abangan is not this day, but its births are on 18 Aban in every year, and the Fitileh row is not on top', async () => {
+  const day = await birthdayDay(fromKey('08-18', today)!, today)
+  assert.ok(day.ancient.named && day.ancient.name === 'رشن' && !day.ancient.feast)
+  for (const b of day.births.filter((x) => x.offset === 0 && x.y >= 1800)) assert.match(b.date, /^۱۸ آبان /, b.id)
+  const fitileh = day.events.findIndex((e) => e.title.includes('فیتیله'))
+  assert.ok(fitileh === -1 || fitileh === day.events.length - 1, `Fitileh at ${fitileh} of ${day.events.length}`)
+})
+
+test('10 Aban is Aban-day, the feast of Abangan; the 31st of a first-half month has no ancient name', async () => {
+  const aban = await birthdayDay(fromKey('08-10', today)!, today)
+  assert.ok(aban.ancient.named && aban.ancient.rooz === 'آبان\u200cروز' && aban.ancient.feast)
+  assert.equal(aban.ancient.festival?.slug, 'abangan')
+  assert.match(aban.story[0].text, /«آبان‌روز».*جشن آبانگان/)
+  const last = await birthdayDay(fromKey('06-31', today)!, today)
+  assert.deepEqual({ named: last.ancient.named, festival: last.ancient.festival }, { named: false, festival: null })
+})
+
+test('the Mehr verse is quoted only from Ganjoor, with its link', async () => {
+  const mehr = await birthdayDay(fromKey('07-01', today)!, today)
+  assert.match(mehr.month!.verse!.url, /^https:\/\/ganjoor\.net\//)
+  const tir = await birthdayDay(fromKey('04-01', today)!, today)
+  assert.equal(tir.month!.verse, null)
 })

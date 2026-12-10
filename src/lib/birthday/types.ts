@@ -1,7 +1,8 @@
 /* Shapes «تولد تو در تاریخ ایران» shares between its server functions and its screens. */
 import type { OnThisDay } from '../daily/types'
 import type { ResolvedBirthday } from './date'
-import type { IconKey } from '../../data/festivals/types'
+import type { IconKey, Verse } from '../../data/festivals/types'
+import type { AncientDay } from './ancientDay'
 
 export interface Cited { title: string; url?: string; at?: string }
 
@@ -28,26 +29,40 @@ export interface BirthYear {
   sources: Cited[]
 }
 
-/** a notable's birth or death, or an event, on this day (from Wikidata, with its Persian Wikipedia article) */
-export interface BirthdayNotable {
+export type DayItemKind = 'birth' | 'event' | 'death'
+
+/** One dated, sourced thing on a reader's day: a birth, an event or a death, from a dossier of this site or from
+ * Wikidata (with its Persian Wikipedia article). Only single, exact days; never a span or an "about". */
+export interface DayItem {
   id: string
-  kind: 'birth' | 'death' | 'event'
-  /** Gregorian year; negative = BCE */
-  y: number
-  name: string
+  kind: DayItemKind
+  title: string
+  /** a short line under the title: a person's description, or the dossier an entry comes from */
   about?: string
-  /** the Persian Wikipedia article */
+  /** proleptic Gregorian year; negative = BCE */
+  y: number
+  /** «۱۸ آبان ۱۳۲۹» from 1800 on; before that the source's Gregorian day with «م» or «پ.م» */
+  date: string
+  /** days from the reader's day (0: that very day); anything else is shown as «نزدیک روز تو» */
+  offset: number
   href: string
+  /** the link leaves the site (a Wikipedia article) */
+  external: boolean
+  /** the first source, always present */
+  sourceUrl: string
   sources: Cited[]
+  /** how high it sits in its list: dossier entries and widely-covered Wikidata items first, trivia last */
+  importance: number
 }
 
-/** the day's notables, grouped, each group the most notable first and capped; `total` counts them all */
-export interface BirthdayNotables {
-  events: BirthdayNotable[]
-  births: BirthdayNotable[]
-  deaths: BirthdayNotable[]
-  total: number
-}
+/** the ancient day name, and the month's feast when this day is it */
+export type BirthdayAncientDay = AncientDay & { festival: BirthdayFestival | null }
+
+/** «لحظهٔ شگفت»: one sentence computed from a dated, sourced entry of the site */
+export interface BirthdayWonder { text: string; href: string; sources: Cited[] }
+
+/** «روایت روز تو»: at most four plain sentences, each built from one item already on the page and linked to it */
+export interface StoryLine { text: string; href: string }
 
 export interface BirthdayDay {
   birthday: ResolvedBirthday
@@ -59,11 +74,19 @@ export interface BirthdayDay {
   festivals: BirthdayFestival[]
   /** the first festival after the birthday, and how many days after it */
   nextFestival: { festival: BirthdayFestival; days: number } | null
-  /** the month's own feast (its name-day) and what the name means, as the festival page says with its sources */
-  month: { m: number; name: string; feast: BirthdayFestival; meaning: string; sources: Cited[] } | null
+  /** the month's own feast (its name-day) and what the name means, as the festival page says with its sources; a
+   * verse only when the festival page quotes one with its Ganjoor link */
+  month: { m: number; name: string; feast: BirthdayFestival; meaning: string; sources: Cited[]; verse: Verse | null } | null
   year: BirthYear | null
-  /** notable Iranians born or died on that Gregorian day, and events of Iran's history on it */
-  notables: BirthdayNotables
+  ancient: BirthdayAncientDay
+  /** «هم‌روزهای تو»: births on that day, the most notable first; a thin day is filled from the days around it */
+  births: DayItem[]
+  /** «در همین روز»: events on that very day, by importance (the days around it only when it has none) */
+  events: DayItem[]
+  /** «یادشان گرامی»: deaths on that very day */
+  deaths: DayItem[]
+  wonder: BirthdayWonder | null
+  story: StoryLine[]
 }
 
 /** What the browser adds to a lookup, all optional; the server checks and trims every field. */

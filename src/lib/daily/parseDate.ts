@@ -38,3 +38,8 @@ export function parseDay(text: string): DayOfYear | null {
   }
   return null
 }
+
+/** A span of days («۱۲ تا ۲۹ اکتبر», «۵–۶ ژانویه»), an Old/New Style pair («۱۰/۲۲ فوریه») or a date with a note that
+ * another calendar gives another day: not one day, even when parseDay reads a first day out of it. */
+const SPAN = /(?:^|[^\d])\d{1,2}\s*(?:[–\-/]|تا)\s*\d{1,2}\s+[^\s\d]/
+export const isSingleDay = (text: string) => !!text && !SPAN.test(toLatin(text)) && !/تقویم|calendar/i.test(text)

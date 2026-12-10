@@ -14,7 +14,7 @@ import type { DayEntry, DayEntryKind, OnThisDay } from '../../lib/daily/types'
 const SOURCE_LIMIT = 3
 
 function classify(title: string): DayEntryKind {
-  if (/زاده شد|زادروز|تولد|به دنیا آمد/.test(title)) return 'birth'
+  if (/زاده شد|زادروز|تولد|به دنیا آمد|(^|\s)زادن(\s|$)/.test(title)) return 'birth'
   if (/مرگ|درگذشت|کشته|ترور|اعدام|قتل|به دار|کشتن|شهادت/.test(title)) return 'death'
   return 'event'
 }
