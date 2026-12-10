@@ -27,3 +27,10 @@ test('the site lexicon is well formed: every entry has a source and no variant i
     assert.ok(!avoid.includes(e.use), e.use)
   }
 })
+
+test('docs/STYLE_GUIDE.md lists every lexicon entry, so the guide and the check never drift apart', () => {
+  const root = path.resolve(import.meta.dirname, '../../..')
+  const { entries } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/style/lexicon.json'), 'utf8')) as { entries: LexiconEntry[] }
+  const guide = fs.readFileSync(path.join(root, 'docs/STYLE_GUIDE.md'), 'utf8')
+  assert.deepEqual(entries.filter((e) => !guide.includes(`| ${e.use} | ${e.avoid.join('، ')} |`)).map((e) => e.use), [])
+})
