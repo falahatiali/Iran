@@ -103,4 +103,4 @@ export function summaryOf(slug: string): CivSummary {
   return s
 }
 
-export const civPath = (slug: string) => `/civilizations/${slug}`
+export { civPath } from './paths'

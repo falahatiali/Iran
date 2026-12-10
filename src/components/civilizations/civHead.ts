@@ -1,6 +1,6 @@
 /** Head tags for the civilization pages: SEO meta and schema.org JSON-LD.
  * Each page's wikidata item was checked against Wikidata's enwiki/fawiki sitelinks (wbgetentities) before it was written. */
-import { civPath } from '../../data/civilizations/catalog'
+import { civPath } from '../../data/civilizations/paths'
 import type { CivSummary, Civilization } from '../../data/civilizations/types'
 import { SITE_URL, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
