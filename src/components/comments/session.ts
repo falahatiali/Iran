@@ -94,7 +94,7 @@ let pendingSnap = ''
 export function usePendingAuth(): PendingAuth | null {
   const raw = useSyncExternalStore(
     (f) => { pendingSubs.add(f); return () => pendingSubs.delete(f) },
-    () => { const v = typeof localStorage === 'undefined' ? '' : JSON.stringify(pendingAuth.get()); if (v !== pendingSnap) pendingSnap = v; return pendingSnap },
+    () => { const v = JSON.stringify(pendingAuth.get()); if (v !== pendingSnap) pendingSnap = v; return pendingSnap },
     () => '',
   )
   return raw ? (JSON.parse(raw) as PendingAuth | null) : null

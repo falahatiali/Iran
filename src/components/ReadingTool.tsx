@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { browserStorage } from '../lib/safeStorage'
 import {
   DEFAULT_PREFS, LEADING_STEPS, MEASURE_STEPS, SIZE_STEPS, WEIGHT_STEPS,
   applyPrefs, isDefault, loadPrefs, savePrefs, step, type ReadingPrefs,
@@ -38,12 +39,12 @@ export function ReadingTool({ locale }: { locale: 'fa' | 'en' }) {
   const titleId = useId()
   const num = (n: number) => (isFa ? n.toLocaleString('fa-IR') : String(n))
 
-  useEffect(() => { setPrefs(loadPrefs(window.localStorage)) }, [])
+  useEffect(() => { setPrefs(loadPrefs(browserStorage() ?? undefined)) }, [])
 
   const update = useCallback((p: ReadingPrefs) => {
     setPrefs(p)
     applyPrefs(document.documentElement, p)
-    savePrefs(window.localStorage, p)
+    savePrefs(browserStorage() ?? undefined, p)
   }, [])
 
   const close = useCallback(() => { setOpen(false); btn.current?.focus() }, [])
@@ -88,7 +89,7 @@ export function ReadingTool({ locale }: { locale: 'fa' | 'en' }) {
   }
 
   // RTL: bottom-left (inline-end). LTR: mirrored to bottom-right, lifted above the back-to-top button.
-  const place = isFa ? 'bottom-4 sm:bottom-6 end-4 sm:end-6' : 'bottom-4 sm:bottom-[5.5rem] end-4 sm:end-6'
+  const place = isFa ? 'bottom-[calc(var(--bottom-nav-h,0px)+1rem)] lg:bottom-6 end-4 sm:end-6' : 'bottom-4 sm:bottom-[5.5rem] end-4 sm:end-6'
 
   return (
     <div className={`fixed z-40 ${place} print:hidden`} dir={isFa ? 'rtl' : 'ltr'} lang={locale}>

@@ -1,3 +1,4 @@
+import { browserStorage } from '../../lib/safeStorage'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   DEFAULT_VERSE_PREFS, FONT_LABELS, THEME_LABELS, VERSE_FONTS, VERSE_SIZE_STEPS, VERSE_THEMES, faNum, loadVersePrefs, moveIndex,
@@ -38,12 +39,12 @@ export function VerseReader({
   const [pos, setPos] = useState({ current: -1, total: 0 })
   const [panel, setPanel] = useState(false)
 
-  useEffect(() => { setPrefs(loadVersePrefs(window.localStorage)) }, [])
+  useEffect(() => { setPrefs(loadVersePrefs(browserStorage() ?? undefined)) }, [])
 
   const update = useCallback((next: VersePrefs, what: string) => {
     setPrefs(next)
     applyPrefs(next)
-    saveVersePrefs(window.localStorage, next)
+    saveVersePrefs(browserStorage() ?? undefined, next)
     track('reader_pref', { book, pref: what })
   }, [book])
 
