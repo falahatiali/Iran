@@ -36,25 +36,7 @@ test.describe('birthday in history', () => {
     await expect(page.locator('.bd-share-card')).toHaveAttribute('src', '/og/birthday/11-10.jpg')
   })
 
-  test('«روایت هوش مصنوعی» arrives after the sourced page, marked apart, citing only the page\'s facts; a failure is one calm line', async ({ page }) => {
-    await page.goto('/birthday/05-28')
-    await hydrated(page)
-    const ai = page.getByRole('region', { name: 'روایت هوش مصنوعی' })
-    await expect(ai.locator('.bd-ai-badge')).toHaveText(/روایت هوش مصنوعی/)
-    await expect(ai.locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
-    const ref = ai.locator('.bd-ai-ref').first()
-    await expect(ref).toHaveAttribute('href', /^\//)
-    // the sourced content was there before and is untouched
-    await expect(page.locator('.bd-event').first()).toBeVisible()
-
-    await page.goto('/birthday/12-29')
-    await hydrated(page)
-    await expect(page.locator('.bd-title')).toHaveText('۲۹ اسفند')
-    await expect(page.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
-    await expect(page.locator('.bd-event').first()).toBeVisible()
-  })
-
-  test('anonymous, no sign-up: the whole discovery works (sourced events, notables, the story, «بیشتر از این روز»), without an error', async ({ browser }) => {
+  test('anonymous, no sign-up: the whole discovery works (sourced events, notables), without an error', async ({ browser }) => {
     const ctx = await browser.newContext({ storageState: { cookies: [], origins: [] } })
     const page = await ctx.newPage()
     const errors: string[] = []
@@ -73,8 +55,6 @@ test.describe('birthday in history', () => {
       await expect(notables.locator('.bd-notable').first()).toBeVisible()
       await expect(notables.locator('.bd-notable-name').first()).toHaveAttribute('href', /^https:\/\/fa\.wikipedia\.org\/wiki\//)
       await expect(notables.locator('.bd-notable-src a', { hasText: 'ویکی‌داده' }).first()).toHaveAttribute('href', /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/)
-      await expect(page.getByRole('region', { name: 'روایت هوش مصنوعی' }).locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
-      await expect(page.getByRole('region', { name: 'بیشتر از این روز' }).locator('.bd-xday-item').first()).toBeVisible()
       expect(errors).toEqual([])
       expect(failed).toEqual([])
       expect((await ctx.cookies()).some((c) => /session/i.test(c.name))).toBe(false)
@@ -88,106 +68,6 @@ test.describe('birthday in history', () => {
     expect(html).toContain('نامداران و رویدادهای این روز')
     expect(html).toContain('https://www.wikidata.org/wiki/Q')
     expect(html).toContain('زادروز نامداران ایرانی')
-  })
-
-  test('«روایت هوش مصنوعی» unavailable: «دوباره امتحان کن» asks again and the story arrives once the provider is back', async ({ page, request }, info) => {
-    // a day of its own per project and attempt: a recovered story is cached, so a rerun must not reuse its day
-    const d = 27 - (info.project.name === 'desktop' ? 3 : 0) - Math.min(info.retry, 2)
-    const label = `${String(d).replace(/\d/g, (c) => '۰۱۲۳۴۵۶۷۸۹'[Number(c)])} اسفند`
-    const flaky = (on: boolean) => request.get(`http://127.0.0.1:${Number(process.env.E2E_AI_PORT ?? 3413)}/flaky/${on ? 'on' : 'off'}?day=${encodeURIComponent(label)}`)
-    await flaky(true)
-    try {
-      await page.goto(`/birthday/12-${d}`)
-      await expect(page.locator('.bd-title')).toHaveText(label)
-      await hydrated(page)
-      const ai = page.getByRole('region', { name: 'روایت هوش مصنوعی' })
-      await expect(ai.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
-      const retry = ai.getByRole('button', { name: /دوباره امتحان کن/ })
-      await expect(retry).toBeEnabled()
-      // still down: the retry fails calmly and the button is back
-      await retry.click()
-      await expect(ai.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
-      await expect(retry).toBeEnabled()
-      // back up: one more press, and the story replaces the calm line
-      await flaky(false)
-      await retry.click()
-      await expect(ai.locator('.bd-ai-title')).toHaveText('روایت آزمایشی این روز')
-      await expect(ai.locator('.bd-ai-calm')).toHaveCount(0)
-      await expect(ai.getByRole('button', { name: /دوباره امتحان کن/ })).toHaveCount(0)
-    } finally {
-      await flaky(false)
-    }
-  })
-
-  test('«بیشتر از این روز»: AI-written events in their own unverified frame after the story, cleaned; a failure or garbage leaves no trace of it; never in the server HTML', async ({ page, request }) => {
-    const ssr = await (await request.get('/birthday/05-28')).text()
-    expect(ssr).not.toContain('تأییدنشده')
-    expect(ssr).not.toContain('رویداد آزمایشی')
-
-    await page.goto('/birthday/05-28')
-    await hydrated(page)
-    const more = page.getByRole('region', { name: 'بیشتر از این روز' })
-    await expect(more.locator('.bd-xday-badge')).toHaveText(/تولید هوش مصنوعی — تأییدنشده/)
-    await expect(more.locator('.bd-xday-note')).toContainText('بخشی از داده‌های منبع‌دار سایت نیستند')
-    const items = more.locator('.bd-xday-item')
-    await expect(items).toHaveCount(3)
-    // Iran first, HTML and links stripped, the duplicate, the low-confidence and the year-less items dropped
-    await expect(items.nth(0).locator('.bd-xday-item-title')).toHaveText('رویداد آزمایشی ایرانی')
-    await expect(items.nth(0)).toHaveAttribute('data-category', 'iran')
-    await expect(items.nth(0).locator('.bd-xday-years')).toContainText('۱۲۵۰ میلادی')
-    await expect(items.nth(0).locator('.bd-xday-years')).toContainText('۶۲۹ خورشیدی')
-    await expect(more.locator('a, b')).toHaveCount(0)
-    await expect(items.nth(1).locator('.bd-xday-item-title')).toHaveText('رویداد آزمایشی جهانی')
-    await expect(items.nth(2)).toContainText('حدود ۱۶۴۳ میلادی')
-    await expect(items.nth(2).locator('.bd-xday-conf')).toHaveText('اطمینان متوسط')
-    await expect(more).not.toContainText('کم‌اطمینان')
-    await expect(more).not.toContainText('بی‌سال')
-    // after the grounded story, before the share bar; the sourced events are untouched
-    const follows = (a: string, b: string) => page.evaluate(([x, y]) => { const p = document.querySelector(x!); const q = document.querySelector(y!); return !!p && !!q && !!(p.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING) }, [a, b])
-    expect(await follows('.bd-history', 'section.bd-ai')).toBe(true)
-    expect(await follows('section.bd-ai', '.bd-xday')).toBe(true)
-    expect(await follows('.bd-xday', '.bd-share-wrap')).toBe(true)
-    await expect(page.locator('.bd-event').first()).toBeVisible()
-    // no JSON-LD carries it
-    const ld = await page.locator('script[type="application/ld+json"]').allTextContents()
-    expect(ld.join(' ')).not.toContain('رویداد آزمایشی')
-
-    // the section appears only with valid events. On a failure it is absent entirely: no frame, no message, no space.
-    // Wait until the AI call for this section has answered before asserting absence.
-    const absent = async (path: string) => {
-      // the section's own POST (both birthday AI sections post the birthday; the story is the other one)
-      let posts = 0
-      const both = new Promise<void>((resolve) => page.on('response', (r) => {
-        if (r.request().method() === 'POST' && r.url().includes('/_serverFn/') && (r.request().postData() ?? '').includes('"birthday"')) { posts++; if (posts >= 2) resolve() }
-      }))
-      await page.goto(path)
-      await hydrated(page)
-      await Promise.race([both, page.waitForTimeout(15_000)])
-      expect(posts).toBeGreaterThanOrEqual(2)
-      await page.waitForTimeout(500)
-      await expect(page.locator('section.bd-xday')).toHaveCount(0)
-      await expect(page.getByRole('region', { name: 'بیشتر از این روز' })).toHaveCount(0)
-      await expect(page.locator('body')).not.toContainText('تأییدنشده')
-      await expect(page.locator('.bd-xday-calm, .bd-xday-skeleton')).toHaveCount(0)
-      // the sourced page and the story's own calm line are still there
-      await expect(page.locator('.bd-event').first()).toBeVisible()
-    }
-    // the provider answers 503 for ۲۹ اسفند
-    await absent('/birthday/12-29')
-    await expect(page.locator('.bd-title')).toHaveText('۲۹ اسفند')
-    await expect(page.locator('.bd-ai-calm')).toContainText('در دسترس نیست')
-    // the provider answers with garbage for ۳۰ بهمن
-    await absent('/birthday/11-30')
-    await expect(page.locator('.bd-title')).toHaveText('۳۰ بهمن')
-  })
-
-  test('inside Telegram: «بیشتر از این روز» shows under the story', async ({ page }) => {
-    await mockTelegram(page, { initData: signedInitData({ startParam: 'birthday-0528' }), startParam: 'birthday-0528' })
-    await page.goto('/tg')
-    await expect(page.locator('.bd-title')).toHaveText('۲۸ امرداد')
-    const more = page.getByRole('region', { name: 'بیشتر از این روز' })
-    await expect(more.locator('.bd-xday-item')).toHaveCount(3)
-    await expect(more.locator('.bd-xday-badge')).toContainText('تأییدنشده')
   })
 
   test('the optional birth time: the exact moment in Tehran, day or night, minutes lived; logged with the lookup', async ({ page }) => {

@@ -13,8 +13,6 @@ import { mutate } from '../comments/call'
 import { useTehranDay } from '../daily/useTehranDay'
 import { BirthdayForm } from './BirthdayForm'
 import { BirthdayResult } from './BirthdayResult'
-import { BirthdayStory } from './BirthdayStory'
-import { BirthdayAiEvents } from './BirthdayAiEvents'
 import { MomentCard } from './MomentCard'
 import { ShareBar, type ShareMethod } from './ShareBar'
 import { BirthdayRetention } from '../retention/BirthdayRetention'
@@ -86,7 +84,6 @@ export function BirthdayExperience({ initial = null, host = WEB, intro }: { init
         {day && (
           <BirthdayResult key={`${day.birthday.key}-${round}`} day={day} today={today}
             moment={asked?.time ? <MomentCard birthday={day.birthday} time={asked.time} tz={asked.tz} /> : null}
-            ai={asked ? <><BirthdayStory birthday={asked} /><BirthdayAiEvents birthday={asked} /></> : null}
             share={<ShareBar day={day} onShared={shared} telegramShare={host.telegramShare} />} />
         )}
         {day && <BirthdayRetention day={day} />}

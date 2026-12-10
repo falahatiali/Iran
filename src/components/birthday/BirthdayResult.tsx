@@ -72,11 +72,9 @@ export interface BirthdayResultProps {
   share?: ReactNode
   /** the exact moment card (a year and a time were given) */
   moment?: ReactNode
-  /** «روایت هوش مصنوعی», after the sourced sections */
-  ai?: ReactNode
 }
 
-export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResultProps) {
+export function BirthdayResult({ day, today, share, moment }: BirthdayResultProps) {
   const b = day.birthday
   const birth = b.jalali.y != null ? { y: b.jalali.y, m: b.jalali.m, d: b.jalali.d } : null
   const age = birth && today ? ageOn(birth, today) : null
@@ -197,7 +195,6 @@ export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResult
         </Section>
       )}
 
-      {ai}
       {share && <div className="bd-share-wrap" style={{ '--i': i } as CSSProperties}>{share}</div>}
     </div>
   )
