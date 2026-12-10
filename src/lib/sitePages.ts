@@ -143,6 +143,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',
   },
   {
+    key: 'cities', searchable: true,
+    fa: { path: '/city', label: 'زادگاه من: کاوش شهرها', sub: 'شهرت را لایه‌به‌لایه بکاو، از امروز تا کهن‌ترین لایه' },
+    keywords: 'زادگاه من شهر من شهر کاوش لایه باستان شناسی برازجان دشتستان بوشهر کاخ هخامنشی چرخاب کاروانسرا my city hometown Borazjan',
+  },
+  {
     key: 'journeys', searchable: true,
     fa: { path: '/journeys', label: 'سفرها', sub: 'از کوروش تا پهلوی، شاهنامه و حافظ، گام به گام' },
     keywords: 'سفر مسیر گام به گام برنامه مطالعه روزانه ۳۰ روز journey reading plan',

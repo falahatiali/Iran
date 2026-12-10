@@ -27,7 +27,7 @@ export function sectionOf(path: string): Section {
   if (p.startsWith('/shahnameh')) return 'shahnameh'
   if (p.startsWith('/civilizations')) return 'civilizations'
   if (p.startsWith('/festivals')) return 'festivals'
-  if (/^\/(dynasty|king|place|event|province|dey1404)(\/|$)/.test(p)) return 'history'
+  if (/^\/(dynasty|king|place|event|province|city|dey1404)(\/|$)/.test(p)) return 'history'
   return 'pages'
 }
 

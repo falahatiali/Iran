@@ -9,6 +9,7 @@ import { dynasties } from '../data/dynasties'
 import { FEATURED_KING_SLUGS, isFeaturedKing } from '../data/featured/slugs'
 import { librarySitemapPaths } from '../data/library'
 import { places } from '../data/places'
+import { cities, cityPath } from '../data/cities'
 import { shahnamehSitemapPaths } from '../data/shahnameh'
 import { eraNames } from './format'
 import { allProvinceViews } from '../server/provinces'
@@ -43,6 +44,8 @@ function allIndexablePaths(): string[] {
     ...twinDays(tehranToday(new Date())).map((t) => `/birthday/twin/${t.key}`),
     // thin province pages are noindex until someone fills them (docs/ROADMAP.md)
     ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
+    // «زادگاه من»: one dig per city (its poster links are noindex)
+    ...cities.map((c) => cityPath(c.slug)),
   ])]
 }
 
