@@ -151,7 +151,7 @@ export const dossier: DossierSection[] = [
     interpretation: {
       fa: [
         'آزادی وجدان، در زبان حقوق مالکیت، مالکیت فرد بر ذهن و آیین خویش است. نظم داریوش این را به معنای امروزی تضمین نکرد: آیین‌ها جمعی و شهری بودند، نه حق فردی. اما در عمل، شاه به جای تحمیل یک دین، به آیین‌های محلی هزینه داد و از کاهنان مشروعیت گرفت. انگیزه آشکارا سیاسی بود؛ ولی نتیجه این بود که دارایی معبدها و جماعت‌های دینی محترم ماند.',
-        'مرز این تساهل هم روشن است: در بیستون، دشمن «دروغ» است و شورشی پیرو دروغ. در کتیبهٔ دئوه‌ی خشایارشا (پسر داریوش) سخن از ویران کردن پرستشگاه «دیوان» است. دین شاهی وقتی با وفاداری سیاسی گره بخورد، دشمن سیاسی را دشمن دینی هم می‌کند.',
+        'مرز این تساهل هم روشن است: در بیستون، دشمن «دروغ» است و شورشی پیرو دروغ. در کتیبهٔ دئوهٔ خشایارشا (پسر داریوش) سخن از ویران کردن پرستشگاه «دیوان» است. دین شاهی وقتی با وفاداری سیاسی گره بخورد، دشمن سیاسی را دشمن دینی هم می‌کند.',
       ],
       en: [
         'Freedom of conscience, in property-rights terms, is self-ownership of one’s mind and worship. Darius’s order did not guarantee that in a modern sense: cults were collective and civic, not individual rights. In practice, though, the king funded local cults instead of imposing one religion and drew legitimacy from their priests. The motive was clearly political, but the result was respect for the property of temples and religious communities.',

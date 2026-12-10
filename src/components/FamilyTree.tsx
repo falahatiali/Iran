@@ -29,7 +29,7 @@ export function FamilyTree(p: {
   return (
     <section aria-labelledby="tree-h" className="glass girih-bg rounded-3xl p-6 md:p-10">
       <h2 id="tree-h" className="text-2xl font-bold text-gold mb-2">شجره‌نامه</h2>
-      <p className="text-sm text-ivory/55 mb-8">گره‌های طلایی پادشاهان این مجموعه‌اند و با کلیک به صفحه‌ی آنان می‌روید؛ گره‌های خط‌چین خویشاوندان غیرفرمانروا.</p>
+      <p className="text-sm text-ivory/55 mb-8">گره‌های طلایی پادشاهان این مجموعه‌اند و با کلیک به صفحهٔ آنان می‌روید؛ گره‌های خط‌چین خویشاوندان غیرفرمانروا.</p>
       <div className="overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0">
         <div className="min-w-[18rem] inline-block min-w-full">
         {p.grandfather && (<><Row><Node n={p.grandfather} role="پدربزرگ" /></Row><Stem /></>)}

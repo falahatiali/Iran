@@ -118,8 +118,8 @@ function DynastyPage() {
           <Reveal className="grid lg:grid-cols-[2fr_1fr] gap-6 items-center">
             <DynastyMap extent={extent} accent={d.accent} name={d.name} />
             <div>
-              <h2 className="text-2xl font-bold text-gold">گستره‌ی فرمانروایی</h2>
-              <p className="read mt-3 text-ivory/75">طرح ساده‌شده‌ی قلمرو {d.name} در اوج گسترش. مرزهای دوران پیشامدرن سیال بودند؛ این نقشه تنها برای جهت‌یابی است.</p>
+              <h2 className="text-2xl font-bold text-gold">گسترهٔ فرمانروایی</h2>
+              <p className="read mt-3 text-ivory/75">طرح ساده‌شدهٔ قلمرو {d.name} در اوج گسترش. مرزهای دوران پیشامدرن سیال بودند؛ این نقشه تنها برای جهت‌یابی است.</p>
             </div>
           </Reveal>
         )}
