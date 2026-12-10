@@ -129,8 +129,8 @@
 .pp-hint-sub { font-size: .9rem; color: rgb(246 239 225 / .7); }
 .pp-hint-sub a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 4px; }
 
-/* the notices: small, at the top, never in the way */
-.pp-toasts { position: fixed; z-index: 45; inset-block-start: 4.75rem; inset-inline: .75rem; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: .5rem; pointer-events: none; }
+/* the notices: one at a time, at the bottom (above the safe area), never over a page's title */
+.pp-toasts { position: fixed; z-index: 45; inset-block-end: calc(.9rem + env(safe-area-inset-bottom, 0px)); inset-inline: .75rem; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: .5rem; pointer-events: none; }
 .pp-toast {
   pointer-events: auto; display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .9rem; border-radius: 1.1rem;
   background: rgb(15 31 75 / .96); border: 1px solid rgb(217 180 90 / .55); box-shadow: 0 18px 40px -16px rgb(0 0 0 / .85);
@@ -144,7 +144,7 @@
 .pp-toast-link { font-size: .8rem; font-weight: 800; color: var(--color-gold); padding: .5rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
 .pp-toast-x { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 999px; font-size: 1.3rem; color: rgb(246 239 225 / .6); }
 .pp-toast-x:hover { color: var(--color-ivory); background: rgb(255 255 255 / .06); }
-@keyframes pp-toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes pp-toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pp-toast { animation: none; } }
 
 /* the share landing */
