@@ -42,6 +42,7 @@ import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
 import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
+import { Route as CalendarAnniversariesDoticsRouteImport } from './routes/calendar/anniversaries[.]ics'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -274,6 +275,12 @@ const BirthdayYearRoute = BirthdayYearRouteImport.update({
   path: '/birthday/year',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarAnniversariesDoticsRoute =
+  CalendarAnniversariesDoticsRouteImport.update({
+    id: '/calendar/anniversaries.ics',
+    path: '/calendar/anniversaries.ics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
   id: '/civilizations/',
   path: '/civilizations/',
@@ -645,6 +652,7 @@ export interface FileRoutesByFullPath {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -744,6 +752,7 @@ export interface FileRoutesByTo {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -846,6 +855,7 @@ export interface FileRoutesById {
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
+  '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -949,6 +959,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1048,6 +1059,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1149,6 +1161,7 @@ export interface FileRouteTypes {
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
+    | '/calendar/anniversaries.ics'
     | '/civilizations/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1247,6 +1260,7 @@ export interface RootRouteChildren {
   BirthdayMdRoute: typeof BirthdayMdRoute
   BirthdayCompareRoute: typeof BirthdayCompareRoute
   BirthdayYearRoute: typeof BirthdayYearRoute
+  CalendarAnniversariesDoticsRoute: typeof CalendarAnniversariesDoticsRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -1544,6 +1558,13 @@ declare module '@tanstack/react-router' {
       path: '/birthday/year'
       fullPath: '/birthday/year'
       preLoaderRoute: typeof BirthdayYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar/anniversaries.ics': {
+      id: '/calendar/anniversaries.ics'
+      path: '/calendar/anniversaries.ics'
+      fullPath: '/calendar/anniversaries.ics'
+      preLoaderRoute: typeof CalendarAnniversariesDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/civilizations/': {
@@ -2074,6 +2095,7 @@ const rootRouteChildren: RootRouteChildren = {
   BirthdayMdRoute: BirthdayMdRoute,
   BirthdayCompareRoute: BirthdayCompareRoute,
   BirthdayYearRoute: BirthdayYearRoute,
+  CalendarAnniversariesDoticsRoute: CalendarAnniversariesDoticsRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
