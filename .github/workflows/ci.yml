@@ -329,8 +329,8 @@ jobs:
             exit 1
           fi
           
-          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/').then(r=>r.text()).then(t=>{if(!t.includes('هخامنشیان'))throw new Error('No dynasty data');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
-            echo "❌ Homepage doesn't contain dynasty data!"
+          if ! docker exec "$CONTAINER_ID" node -e "fetch('http://localhost:3000/explore').then(r=>r.text()).then(t=>{if(!t.includes('هخامنشیان'))throw new Error('No dynasty data');process.exit(0)}).catch(e=>{console.error(e);process.exit(1)})"; then
+            echo "❌ /explore doesn't contain dynasty data!"
             docker logs "$CONTAINER_ID" --tail 100
             exit 1
           fi
