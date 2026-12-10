@@ -18,7 +18,7 @@ export const page = {
   title: B('۲۸ مرداد ۱۳۳۲: پنج روز، چند روایت', '19 August 1953: five days, many stories'),
   kicker: B('رویداد · کودتای ۲۸ مرداد', 'Event · the coup of 28 Mordad'),
   description: B(
-    'کودتای ۲۸ مرداد ۱۳۳۲ ساعت‌به‌ساعت: چه کسانی چه کردند، اسناد سیا و وزارت خارجهٔ آمریکا چه می‌گویند، و دوازده روایت رایج یا تحریف‌شده در برابر شواهد، با منبع برای هر ادعا.',
+    'کودتای ۲۸ مرداد ۱۳۳۲ ساعت‌به‌ساعت: چه کسانی چه کردند، اسناد سیا و وزارت خارجهٔ آمریکا چه می‌گویند و دوازده روایت رایج یا تحریف‌شده در برابر شواهد؛ با منبع.',
     'The coup of 19 August 1953 hour by hour: who did what, what the CIA and State Department records say, and twelve common or distorted stories set against the evidence, with a source for every claim.'),
   lede: P([
     'نیمه‌شب ۲۴ مرداد ۱۳۳۲ سرهنگی با فرمان شاه به خانهٔ نخست‌وزیر رفت و بازداشت شد. چهار روز بعد، همان فرمان با تانک اجرا شد. میان این دو شب، سیا، شاه، ارتشیان، روحانیان، حزب توده و مردم تهران هر کدام نقشی داشتند.',

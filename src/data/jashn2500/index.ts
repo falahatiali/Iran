@@ -15,7 +15,7 @@ export const page = {
   title: B('جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران', 'The 2,500-year celebrations of the Persian monarchy'),
   kicker: B('رویداد · مهر ۱۳۵۰ / اکتبر ۱۹۷۱', 'Event · Mehr 1350 / October 1971'),
   description: B(
-    'جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران در مهر ۱۳۵۰: سخن شاه بر سر آرامگاه کوروش، شهر چادری تخت‌جمشید، رژه، ضیافت، کنگرهٔ ایران‌شناسی و گشایش شهیاد، با منبع برای هر ادعا.',
+    'جشن‌های ۲۵۰۰ سالهٔ شاهنشاهی ایران در مهر ۱۳۵۰: سخن شاه بر آرامگاه کوروش، شهر چادری تخت‌جمشید، رژه، ضیافت، کنگرهٔ ایران‌شناسی و گشایش شهیاد؛ با منبع.',
     'Iran’s 2,500-year celebrations of the Persian monarchy in October 1971: the speech at Cyrus’s tomb, the tent city at Persepolis, the parade, the banquet, the congress of Iranology and the opening of Shahyad, with a source for every claim.',
   ),
   lede: P([
