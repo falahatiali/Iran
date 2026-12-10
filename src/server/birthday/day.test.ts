@@ -130,9 +130,17 @@ test('10 Aban is Aban-day, the feast of Abangan; the 31st of a first-half month 
   assert.deepEqual({ named: last.ancient.named, festival: last.ancient.festival }, { named: false, festival: null })
 })
 
-test('the Mehr verse is quoted only from Ganjoor, with its link', async () => {
-  const mehr = await birthdayDay(fromKey('07-01', today)!, today)
-  assert.match(mehr.month!.verse!.url, /^https:\/\/ganjoor\.net\//)
-  const tir = await birthdayDay(fromKey('04-01', today)!, today)
-  assert.equal(tir.month!.verse, null)
+test('every month has one verse, from Ganjoor, with its poem link, a reason, and the month it names or its festival', async () => {
+  const { MONTH_VERSES } = await import('../../data/calendar/monthVerses')
+  assert.deepEqual(MONTH_VERSES.map((v) => v.m), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+  for (const v of MONTH_VERSES) {
+    assert.match(v.url, /^https:\/\/ganjoor\.net\/[a-z0-9\-/]+$/, `${v.m}`)
+    assert.ok(v.a && v.b && v.poet && v.ref && v.why, `${v.m}`)
+    assert.doesNotMatch(v.ref, /[0-9]/, `${v.m}: Persian digits`)
+    const day = await birthdayDay(fromKey(`${String(v.m).padStart(2, '0')}-01`, today)!, today)
+    assert.equal(day.month!.verse!.url, v.url)
+  }
+  // the verse is about the month: its name (or its feast's) is in the couplet
+  const names = ['فروردین', 'اردیبهشت', 'خرداد', 'تیرگان', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'ماه دی', 'بهمن', 'سپندارمذ']
+  MONTH_VERSES.forEach((v, i) => assert.ok(`${v.a} ${v.b}`.replace(/\u200c/g, '').includes(names[i]), `${v.m}: ${names[i]}`))
 })

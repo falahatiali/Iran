@@ -15,6 +15,7 @@ import { dayItems } from './items'
 import { wonder } from './wonder'
 import { ancientDay } from '../../lib/birthday/ancientDay'
 import { storyLines } from '../../lib/birthday/story'
+import { monthVerse } from '../../data/calendar/monthVerses'
 import { hasOwnDay } from '../../lib/birthday/ownDay'
 import { daysIn, fromKey, keyOf, type ResolvedBirthday } from '../../lib/birthday/date'
 import type { BirthdayAncientDay, BirthdayDay, BirthdayFestival, BirthYear, Cited } from '../../lib/birthday/types'
@@ -74,8 +75,8 @@ export async function birthdayDay(b: ResolvedBirthday, today: JalaliDate): Promi
       month = {
         m: j.m, name: MONTHS[j.m - 1], feast: lite(feast), meaning: page.name_meaning.text,
         sources: page.name_meaning.cites.map((c) => festivalCite(c.id, c.at)).filter((c): c is Cited => !!c),
-        // only a couplet the festival page quotes from Ganjoor, with its link; otherwise none
-        verse: page.verses?.find((v) => v.url.startsWith('https://ganjoor.net/')) ?? null,
+        // a couplet checked against Ganjoor, with the poem's link (data/calendar/monthVerses.ts)
+        verse: monthVerse(j.m),
       }
     }
   }

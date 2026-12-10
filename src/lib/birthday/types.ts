@@ -75,7 +75,7 @@ export interface BirthdayDay {
   /** the first festival after the birthday, and how many days after it */
   nextFestival: { festival: BirthdayFestival; days: number } | null
   /** the month's own feast (its name-day) and what the name means, as the festival page says with its sources; a
-   * verse only when the festival page quotes one with its Ganjoor link */
+   * verse from Ganjoor with the poem's link */
   month: { m: number; name: string; feast: BirthdayFestival; meaning: string; sources: Cited[]; verse: Verse | null } | null
   year: BirthYear | null
   ancient: BirthdayAncientDay
