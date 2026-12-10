@@ -67,6 +67,10 @@ async function wikipedia(title: string): Promise<SourceDoc | undefined> {
 const GANJOOR = 'https://api.ganjoor.net/api/ganjoor'
 const SHAHNAMEH_CAT = 33
 
+/** «بخش ۵» of «بخش ۵ - پادشاهی کیقباد …»: Ganjoor's long part titles are not shown (some are machine-written);
+ * a story of one part has none */
+const partOf = (title: string) => title.match(/^بخش\s+[۰-۹0-9]+/)?.[0] ?? ''
+
 /** every part of the Shahnameh on Ganjoor, in order, with its couplets */
 async function shahnameh(): Promise<ShahPoem[]> {
   type Cat = { cat: { children?: { id: number; title: string; urlSlug: string }[]; poems?: { id: number; title: string; fullUrl?: string; urlSlug: string }[] } }
@@ -83,7 +87,7 @@ async function shahnameh(): Promise<ShahPoem[]> {
         couplets[v.coupletIndex] ??= ['', '']
         couplets[v.coupletIndex][v.versePosition] = persianLetters(v.text)
       }
-      poems.push({ storySlug: story.urlSlug, story: story.title, part: poem.title.split(' - ')[0].trim(), url: `https://ganjoor.net${poem.fullUrl}`, couplets: couplets.filter(Boolean) })
+      poems.push({ storySlug: story.urlSlug, story: story.title, part: partOf(poem.title), url: `https://ganjoor.net${poem.fullUrl}`, couplets: couplets.filter(Boolean) })
     }
   }
   return poems

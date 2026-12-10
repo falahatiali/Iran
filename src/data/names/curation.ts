@@ -20,7 +20,7 @@ export interface Curated {
   /** a Persian note: disputed origin, folk etymology … */
   note?: string
   nb?: string | string[]
-  /** Latin spellings when the source gives none */
+  /** Latin spellings, the usual one first (it makes the slug); replaces the source's list when that has none or an odd order */
   lat?: string[]
   g?: NameGender
   /** other Persian spellings that lead here */
@@ -54,12 +54,15 @@ export const EXCLUDED: Record<string, string> = {
   'گلی': 'منبع برای این نام فقط معناهای دیگر واژه را آورده است',
   'آریو': 'در منبع فقط کوتاه‌شدهٔ «آریوبرزن» است',
   'اشک': 'در منبع نام کسی نیست، واژهٔ «اشک» است',
+  'منیژه': 'منبع‌های ما برای این نام نه معنایی آورده‌اند نه ریشه‌ای (فقط داستان بیژن و منیژه)',
+  'کاوه': 'منبع‌های ما برای این نام نه معنایی آورده‌اند نه ریشه‌ای (فقط داستان کاوهٔ آهنگر)',
+  'گردآفرید': 'منبع‌های ما برای این نام نه معنایی آورده‌اند نه ریشه‌ای (فقط نقشش در شاهنامه)',
 }
 
 export const CURATED: Curated[] = [
   // ── هخامنشیان و پیش از آن
   { n: 'کوروش', note: 'ریشهٔ این نام در منبع «مورد اختلاف» دانسته شده است.', nb: 'of disputed origin', v: ['کورش'], cun: ['𐎤𐎢𐎽𐎢𐏁', 'kuruš'] },
-  { n: 'داریوش', m: 'دارندهٔ نیکی', b: ['to hold, have', 'good'], cun: ['𐎭𐎠𐎼𐎹𐎺𐎢𐏁', 'dārayavauš'], note: 'صورت امروزی نام را نخستین بار میرزا آقاخان کرمانی از روی خوانش راولینسون از کتیبه‌ها به کار برد.', nb: 'Mirza Aqa Khan Kermani' },
+  { n: 'داریوش', lat: ['Dariush', 'Daryush', 'Daryoush', 'Daryoosh'], m: 'دارندهٔ نیکی', b: ['to hold, have', 'good'], cun: ['𐎭𐎠𐎼𐎹𐎺𐎢𐏁', 'dārayavauš'], note: 'صورت امروزی نام را نخستین بار میرزا آقاخان کرمانی از روی خوانش راولینسون از کتیبه‌ها به کار برد.', nb: 'Mirza Aqa Khan Kermani' },
   { n: 'خشایار', wk: false, wp: 'Xerxes I', lat: ['Khashayar', 'Xerxes'], g: 'male', v: ['خشایارشا'], m: 'فرمانروای دلیران', b: 'ruling over heroes', cun: ['𐎧𐏁𐎹𐎠𐎼𐏁𐎠', 'xšayaršā'], origin: [['peo', 'Xšaya-ṛšā']] },
   { n: 'اردشیر', m: 'فرمانروایی راستی', b: ['Asha; truth', 'realm; reign'], cun: ['𐎠𐎼𐎫𐎧𐏁𐏂𐎠', 'artaxšaçā'], pah: '𐭠𐭥𐭲𐭧𐭱𐭲𐭥', shah: true },
   { n: 'هخامنش', wk: false, wp: 'Achaemenes', lat: ['Hakhamanesh', 'Achaemenes'], g: 'male', m: 'دارای منش دوستانه', b: ['friend, companion', 'thought, mind'], cun: ['𐏃𐎧𐎠𐎶𐎴𐎡𐏁', 'haxāmaniš'], origin: [['peo', 'Haxāmaniš']] },
@@ -81,7 +84,7 @@ export const CURATED: Curated[] = [
   { n: 'هوشنگ', wp: 'Hushang', m: 'پدیدآورندهٔ خانه‌های نیک', b: 'he who produces good dwellings', note: 'خوانش‌های دیگری هم از این نام هست.', nb: 'According to another interpretation', shah: true },
   { n: 'طهمورث', wp: 'Tahmuras', v: ['تهمورث'], m: 'روباه نیرومند', b: 'Strong Fox', origin: [['ae', 'Taxma Urupi'], ['pal', 'Tahmōref']], shah: true },
   { n: 'جمشید', m: 'جمِ درخشان', b: ['Yama', 'bright, shining'], shah: true },
-  { n: 'فریدون', v: ['فریدن'], shah: true },
+  { n: 'فریدون', lat: ['Fereydoun', 'Fereydun', 'Faredun', 'Feridun'], v: ['فریدن'], shah: true },
   { n: 'ایرج', wp: 'Iraj', m: 'ایرانی', b: 'mean Iranian', shah: true },
   { n: 'تورج', wk: false, wp: 'Tur (Shahnameh)', lat: ['Touraj', 'Turaj'], g: 'male', m: 'تورانی', b: 'meaning Turanian' },
   { n: 'منوچهر', shah: true },
@@ -89,7 +92,8 @@ export const CURATED: Curated[] = [
   { n: 'زال', m: 'سپیدموی', b: 'grey-haired', shah: true },
   { n: 'رستم', m: 'نیرومند چون رود', b: 'strong as a river', note: 'شاهنامه برای این نام ریشه‌ای عامیانه آورده است: «رستم» یعنی «رَستم» (رها شدم)، چون زادنش با شکافتن پهلوی مادر بود.', nb: ['folk etymology', 'I escaped'], shah: true },
   { n: 'سهراب', wp: 'Sohrab', m: 'چهرهٔ زیبا و درخشان', b: 'beautiful and illustrious/shining face', note: 'در منبع معنای «آب سرخ و گرم» هم آمده است.', nb: 'hot red water', shah: true },
-  { n: 'تهمینه', m: 'نیرومند', b: 'strong', shah: true },
+  { n: 'آرش', wk: false, wp: 'Arash the Archer', lat: ['Arash'], g: 'male', m: 'دارندهٔ تیر تیزرو', b: 'of the swift arrow', origin: [['ae', 'Ǝrəxša']], shah: true },
+  { n: 'تهمینه', lat: ['Tahmineh', 'Tahmina'], m: 'نیرومند', b: 'strong', shah: true },
   { n: 'رودابه', wp: 'Rudaba', m: 'فرزند درخشان (به نقل از لغت‌نامهٔ دهخدا)', b: 'shining child', shah: true },
   { n: 'سیاوش', m: 'دارندهٔ اسبان سیاه', b: 'having black stallions', v: ['سیاووش', 'سیاوخش'], shah: true },
   { n: 'فرنگیس', lat: ['Farangis'], note: '«فرنگیس» از لغزش کاتبان در نسخه‌های کهن شاهنامه آمده؛ صورت درست‌تر آن «فریگیس» است.', nb: ['manuscript error', 'farīgīs'], v: ['فریگیس'], shah: true },
@@ -97,7 +101,7 @@ export const CURATED: Curated[] = [
   { n: 'کاووس', wk: false, wp: 'Kay Kāvus', lat: ['Kavous', 'Kavus'], g: 'male', v: ['کیکاووس', 'کاوس'], origin: [['ae', 'Kauui Usan']], shah: true },
   { n: 'قباد', wk: false, wp: 'Kavad I', lat: ['Ghobad', 'Kavad'], g: 'male', v: ['کیقباد'], origin: [['pal', 'Kawād']], pah: '𐭪𐭥𐭠𐭲', shah: true },
   { n: 'گودرز', m: 'کوبندهٔ گاو (به گفتهٔ مکنزی)', b: ['MacKenzie', 'Ox-crusher'], shah: true },
-  { n: 'بیژن', shah: true },
+  { n: 'بیژن', lat: ['Bijan', 'Bizhan', 'Bezhan'], shah: true },
   { n: 'اسفندیار', m: 'دادهٔ سپند (امشاسپند)', b: 'given by Amesha Spenta', shah: true },
   { n: 'جاماسب', wk: false, wp: 'Jamasp', lat: ['Jamasb', 'Jamasp'], g: 'male', v: ['جاماسپ'], pah: '𐭩𐭠𐭬𐭠𐭮𐭯', origin: [['pal', '𐭩𐭠𐭬𐭠𐭮𐭯']], shah: { forms: ['جاماسپ'] } },
   { n: 'بهمن', wp: 'Vohu Manah', m: 'منش نیک، اندیشهٔ نیک', b: 'Good Mind', shah: { in: 'bahman' } },
@@ -112,7 +116,7 @@ export const CURATED: Curated[] = [
   { n: 'ساسان', pah: '𐭮𐭠𐭮𐭠𐭭', shah: true },
   { n: 'بابک', lat: ['Babak'], wp: 'Babak Khorramdin', m: 'پدر (در اصل «پدرک»)', b: ['a little father', 'meaning "father"'], pah: '𐭯𐭠𐭯𐭪𐭩', g: 'male', shah: true },
   { n: 'شاپور', pah: '𐭱𐭧𐭯𐭥𐭧𐭥𐭩', shah: true },
-  { n: 'هرمز', note: 'صورت میانه‌ای از نام اهورامزدا؛ نیز نام روز نخست هر ماه.', nb: ['Ahura Mazda', 'first day of a solar month'], v: ['هرمزد', 'هورمزد'], shah: { forms: ['هرمزد'] } },
+  { n: 'هرمز', lat: ['Hormoz', 'Hormuz', 'Hurmuz'], note: 'صورت میانه‌ای از نام اهورامزدا؛ نیز نام روز نخست هر ماه.', nb: ['Ahura Mazda', 'first day of a solar month'], v: ['هرمزد', 'هورمزد'], shah: { forms: ['هرمزد'] } },
   { n: 'اورمزد', lat: ['Ormazd'], note: 'اورمزد همان اهورامزداست؛ نیز نام روز نخست هر ماه.', nb: ['Ahura Mazda', 'Ohrmazd'], shah: true },
   { n: 'نرسی', wk: false, wp: 'Narseh', lat: ['Narsi', 'Narseh'], g: 'male', m: 'ستایش مردان', b: "men's praise", pah: '𐭭𐭥𐭮𐭧𐭩', origin: [['pal', '𐭭𐭥𐭮𐭧𐭩']], shah: true },
   { n: 'بهرام', m: 'پیروزمند؛ در اوستا «درهم‌شکنندهٔ ایستادگی»', b: 'smiting of resistance, victorious', pah: '𐭥𐭫𐭧𐭫𐭠𐭭', shah: true },
@@ -147,7 +151,7 @@ export const CURATED: Curated[] = [
   { n: 'بامداد', m: 'سپیده‌دم، بامداد', b: 'dawn, morning', pah: '𐭡𐭠𐭬𐭣𐭠𐭲' },
   { n: 'روزبه', m: 'خوش‌روز، هر روز بهتر', b: 'happier every day' },
   { n: 'پدرام', m: 'شاد، خرم', b: ['joyous', 'happy'] },
-  { n: 'پیمان', m: 'پیمان، عهد', b: ['pledge', 'agreement'] },
+  { n: 'پیمان', lat: ['Peyman', 'Payman'], m: 'پیمان، عهد', b: ['pledge', 'agreement'] },
   { n: 'جهانگیر', m: 'جهان‌گشا', b: 'world-conquering' },
   { n: 'سپهر', lat: ['Sepehr'], m: 'آسمان، سپهر', b: 'sphere, sky' },
   { n: 'شاهین', m: 'شاهین (پرندهٔ شکاری)', b: 'falcon' },
@@ -155,10 +159,10 @@ export const CURATED: Curated[] = [
   { n: 'کامران', m: 'کامروا، کامیاب', b: ['successful', 'fortunate'] },
   { n: 'کیوان', m: 'کیوان (سیارهٔ زحل)', b: 'Saturn', note: 'ریشهٔ دورتر این واژه اکدی است و از راه پارسی میانه به فارسی رسیده است.', nb: 'kaiamānu' },
   { n: 'نوید', m: 'مژده، خبر خوش', b: 'good news' },
-  { n: 'نیما', note: 'به گفتهٔ منبع، نامی مازندرانی.', nb: 'Mazanderani', steps: 1 },
+  { n: 'نیما', lat: ['Nima'], note: 'به گفتهٔ منبع، نامی مازندرانی.', nb: 'Mazanderani', steps: 1 },
   { n: 'هومن', lat: ['Houman'], m: 'نیک‌اندیش', b: ['“good”', '“to think”'] },
   { n: 'هوشیار', lat: ['Houshyar'], m: 'هشیار، آگاه', b: 'aware, alert', g: 'male', steps: 1 },
-  { n: 'جاوید', m: 'جاوید، همیشگی', b: 'eternal', pah: '𐭩𐭠𐭥𐭩𐭲𐭠' },
+  { n: 'جاوید', lat: ['Javid', 'Javed', 'Javeed'], m: 'جاوید، همیشگی', b: 'eternal', pah: '𐭩𐭠𐭥𐭩𐭲𐭠' },
   { n: 'سامان', m: 'مرز، کرانه', b: 'limit, boundary' },
   { n: 'شایان', lat: ['Shayan'], m: 'شایسته، سزاوار', b: 'worthy, deserving', g: 'male' },
   { n: 'فرخ', lat: ['Farrokh'], m: 'فرخنده، خجسته', b: 'auspicious, fortunate', note: 'ریشهٔ عامیانهٔ «فَر + رُخ» (چهرهٔ باشکوه) درست نیست.', nb: 'According to folk etymology' },
@@ -205,7 +209,7 @@ export const CURATED: Curated[] = [
   { n: 'پوپک', m: 'هدهد', b: 'hoopoe' },
   { n: 'سوگند', lat: ['Sogand'], m: 'سوگند', b: 'oath', g: 'female' },
   { n: 'سیما', m: 'چهره، سیما', b: 'face', g: 'female' },
-  { n: 'شادی', m: 'شادی', b: 'joy' },
+  { n: 'شادی', lat: ['Shadi', 'Shadee'], m: 'شادی', b: 'joy' },
   { n: 'شیوا', m: 'رسا، شیوا', b: 'eloquent' },
   { n: 'ترمه', lat: ['Termeh'], m: 'ترمه (پارچه)', b: 'cashmere', g: 'female' },
   { n: 'رها', lat: ['Raha'], m: 'آزاد، رها', b: ['free', 'liberated'], g: 'female' },
@@ -216,8 +220,8 @@ export const CURATED: Curated[] = [
   { n: 'یگانه', m: 'یگانه، بی‌همتا', b: 'unique' },
   { n: 'ارغوان', m: 'ارغوان؛ رنگ ارغوانی', b: 'purple', note: 'ریشهٔ دورتر این واژه اکدی است و از راه پارسی میانه رسیده است.', nb: 'argamannu' },
   { n: 'آسمان', lat: ['Aseman'], m: 'آسمان', b: 'sky', g: 'female' },
-  { n: 'پگاه', m: 'سپیده‌دم، بامداد', b: ['dawn', 'morning'] },
-  { n: 'پونه', m: 'پونه (گیاه)', b: 'pennyroyal' },
+  { n: 'پگاه', lat: ['Pegah', 'Pagah'], m: 'سپیده‌دم، بامداد', b: ['dawn', 'morning'] },
+  { n: 'پونه', lat: ['Puneh', 'Pune'], m: 'پونه (گیاه)', b: 'pennyroyal' },
   { n: 'ژاله', m: 'ژاله، شبنم', b: ['hail', 'dew'] },
   { n: 'ژیلا', note: 'معمولاً با «ژاله» پیوند داده می‌شود، اما شاید هم‌ریشه با «جیل» خراسانی (درخشان) باشد.', nb: ['often attributed to', 'shining'] },
   { n: 'شکوفه', lat: ['Shokoufeh'], m: 'شکوفه', b: 'flower, blossom', g: 'female' },

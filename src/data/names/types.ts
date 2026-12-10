@@ -35,7 +35,7 @@ export interface NameSource {
 export interface ShahnamehHit {
   /** Ganjoor's section, e.g. «داستان سیاوش» */
   story: string
-  /** the part of that section, e.g. «بخش ۳» */
+  /** the part of that section, e.g. «بخش ۳»; empty for a section of one part */
   part: string
   /** Ganjoor's text, verbatim; kept in ./text/shahnameh-verses.json and joined on read (see ./index.ts) */
   verse?: [string, string]

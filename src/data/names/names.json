@@ -155,6 +155,38 @@
   ]
  },
  {
+  "slug": "arash",
+  "name": "آرش",
+  "latin": [
+   "Arash"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دارندهٔ تیر تیزرو",
+  "meaningBasis": "of the swift arrow",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "Ǝrəxša"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Arash",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "کیقباد",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/kqobad/sh5#bn17"
+   },
+   "couplets": 11
+  }
+ },
+ {
   "slug": "arman",
   "name": "آرمان",
   "latin": [
@@ -238,7 +270,7 @@
   "shahnameh": {
    "first": {
     "story": "پادشاهی آزرم دخت",
-    "part": "پادشاهی آزرم دخت",
+    "part": "",
     "url": "https://ganjoor.net/ferdousi/shahname/azarmdokht/sh1#bn1"
    },
    "couplets": 2,
@@ -1077,8 +1109,7 @@
   "name": "بیژن",
   "latin": [
    "Bijan",
-   "Bizhhan",
-   "Bejan",
+   "Bizhan",
    "Bezhan"
   ],
   "gender": "male",
@@ -1291,11 +1322,11 @@
   ]
  },
  {
-  "slug": "pagah",
+  "slug": "pegah",
   "name": "پگاه",
   "latin": [
-   "Pagah",
-   "Pegah"
+   "Pegah",
+   "Pagah"
   ],
   "gender": "female",
   "variants": [],
@@ -1357,18 +1388,18 @@
   "shahnameh": {
    "first": {
     "story": "پادشاهی پوران دخت",
-    "part": "پادشاهی پوران دخت",
+    "part": "",
     "url": "https://ganjoor.net/ferdousi/shahname/pooran/sh1#bn1"
    },
    "couplets": 3
   }
  },
  {
-  "slug": "pune",
+  "slug": "puneh",
   "name": "پونه",
   "latin": [
-   "Pune",
-   "Puneh"
+   "Puneh",
+   "Pune"
   ],
   "gender": "female",
   "variants": [],
@@ -1419,12 +1450,11 @@
   ]
  },
  {
-  "slug": "payman",
+  "slug": "peyman",
   "name": "پیمان",
   "latin": [
-   "Payman",
    "Peyman",
-   "Paymon"
+   "Payman"
   ],
   "gender": "male",
   "variants": [],
@@ -1504,12 +1534,11 @@
   ]
  },
  {
-  "slug": "tahmina",
+  "slug": "tahmineh",
   "name": "تهمینه",
   "latin": [
-   "Tahmina",
-   "Tamina",
-   "Tahmineh"
+   "Tahmineh",
+   "Tahmina"
   ],
   "gender": "female",
   "variants": [],
@@ -1599,13 +1628,12 @@
   }
  },
  {
-  "slug": "javeed",
+  "slug": "javid",
   "name": "جاوید",
   "latin": [
-   "Javeed",
-   "Jawed",
    "Javid",
-   "Javed"
+   "Javed",
+   "Javeed"
   ],
   "gender": "male",
   "variants": [],
@@ -1872,9 +1900,10 @@
   }
  },
  {
-  "slug": "daryush",
+  "slug": "dariush",
   "name": "داریوش",
   "latin": [
+   "Dariush",
    "Daryush",
    "Daryoush",
    "Daryoosh"
@@ -2772,8 +2801,7 @@
   "name": "شادی",
   "latin": [
    "Shadi",
-   "Shadee",
-   "Shahdee"
+   "Shadee"
   ],
   "gender": "female",
   "variants": [],
@@ -3029,7 +3057,7 @@
   "shahnameh": {
    "first": {
     "story": "طهمورث",
-    "part": "تَهمورِث(تَخمورِپ، تَخمه اورپه)",
+    "part": "",
     "url": "https://ganjoor.net/ferdousi/shahname/tahmoores/sh1#bn1"
    },
    "couplets": 10
@@ -3322,15 +3350,13 @@
   ]
  },
  {
-  "slug": "faredun",
+  "slug": "fereydoun",
   "name": "فریدون",
   "latin": [
+   "Fereydoun",
+   "Fereydun",
    "Faredun",
-   "Fareydun",
-   "Feridun",
-   "Firedun",
-   "Faredoon",
-   "Firedoon"
+   "Feridun"
   ],
   "gender": "male",
   "variants": [
@@ -3446,7 +3472,7 @@
   "shahnameh": {
    "first": {
     "story": "کیقباد",
-    "part": "بخش ۵ - پادشاهی کیقباد در اسطخر و فرمان او به دادگری و بخشش و واگذاری پادشاهی به کاووس پیش از مرگ",
+    "part": "بخش ۵",
     "url": "https://ganjoor.net/ferdousi/shahname/kqobad/sh5#bn17"
    },
    "couplets": 328
@@ -4537,7 +4563,7 @@
   "slug": "nima",
   "name": "نیما",
   "latin": [
-   "nima"
+   "Nima"
   ],
   "gender": "male",
   "variants": [],
@@ -4647,11 +4673,11 @@
   ]
  },
  {
-  "slug": "hormuz",
+  "slug": "hormoz",
   "name": "هرمز",
   "latin": [
-   "Hormuz",
    "Hormoz",
+   "Hormuz",
    "Hurmuz"
   ],
   "gender": "male",
