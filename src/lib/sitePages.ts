@@ -108,6 +108,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'تولد تو در تاریخ ایران زادروز روز تولد تاریخ تولد امروز در تاریخ در چنین روزی ماه تولد معنی ماه تولد جشن روز تولد سال تولد birthday on this day Iranian history birth date',
   },
   {
+    key: 'name', searchable: true,
+    fa: { path: '/name', label: 'نام تو در تاریخ', sub: 'معنا، ریشه و صورت کهن نام‌های ایرانی، با منبع' },
+    keywords: 'نام تو در تاریخ معنی نام معنای اسم ریشه نام نام ایرانی اسم پسر اسم دختر خط میخی پهلوی شاهنامه هم‌نام name meaning Persian names etymology cuneiform Pahlavi',
+  },
+  {
     key: 'chistan', searchable: true,
     fa: { path: '/chistan', label: 'چیستان تاریخ', sub: 'بازی روزانه: فرمانروای امروز را حدس بزنید' },
     keywords: 'چیستان بازی روزانه معما حدس فرمانروا پادشاه وردل wordle daily game quiz puzzle',
