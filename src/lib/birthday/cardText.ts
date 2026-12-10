@@ -3,6 +3,7 @@
  * link, carries only the day and the month. */
 import type { DayCardText } from '../og/dayCard'
 import { fa } from '../format'
+import { cardTwin } from './political'
 import type { BirthdayDay } from './types'
 
 export const CARD_SITE = 'iiraan.com/birthday'
@@ -16,7 +17,7 @@ export function dayCardText(day: BirthdayDay, name: string | null): DayCardText 
     : fest ? `زادروزم با ${fest.name} یکی است`
     : a.named ? `${a.rooz}: روزِ ${a.meaning}`
     : 'روزی که در گاه‌شمار باستان نامی نداشت'
-  const twin = day.births.find((x) => x.offset === 0)
+  const twin = cardTwin(day.births.filter((x) => x.offset === 0))
   const lines = [first, ...(twin ? [`هم‌روز با ${twin.title}`] : []), `${day.labels.jalali}، ${day.labels.gregorian}`]
   return {
     kicker: name ? 'شناسنامهٔ تاریخی روز' : 'شناسنامهٔ تاریخی روز من',

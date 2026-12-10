@@ -2,6 +2,7 @@
  * with its Persian Wikipedia article and its Wikidata item as sources) and the births the dossiers themselves date.
  * A twin is someone born on the same Solar Hijri day, or the same Gregorian day; with none, the nearest within a few
  * days, labelled as such. Server only. */
+import { ISLAMIC_REPUBLIC_OFFICE } from '../../lib/birthday/political'
 import { articleUrl, notables, wikidataUrl } from '../../data/notables'
 import { dayOfYear, toJalali } from '../../data/festivals/calendar'
 import { exactDayEntries } from '../daily/onThisDay'
@@ -15,7 +16,7 @@ const MAX = 6
 
 /** «تو با … هم‌زادروزی» is a celebratory line, so it is not offered with people known first for an office of the
  * Islamic Republic, its armed forces or its clergy. They stay, as facts, in the birthday page's notables. */
-export const NOT_A_TWIN = /جمهوری اسلامی|سپاه|پاسدار|نیروی قدس|شورای نگهبان|مجلس خبرگان|رئیس‌جمهور ایران|روحانی|آیت‌الله|مرجع تقلید|خمینی|خامنه‌ای/
+export const NOT_A_TWIN = ISLAMIC_REPUBLIC_OFFICE
 
 let cache: Twin[] | null = null
 /** every person who can be a twin, the most notable first (Common Era births only: the Solar Hijri day needs one) */
