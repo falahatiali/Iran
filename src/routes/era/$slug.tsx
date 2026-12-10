@@ -5,6 +5,7 @@ import { PageTransition } from '../../components/Reveal'
 import { eraNames, range } from '../../lib/format'
 import { seo } from '../../lib/seo'
 import { ogImage } from '../../lib/og/card'
+import { eraDescription } from '../../lib/pageDescriptions'
 
 export const Route = createFileRoute('/era/$slug')({
   loader: ({ params }) => {
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/era/$slug')({
   },
   head: ({ loaderData: d }) => d ? seo({
     title: d.name,
-    description: `${d.name}: ${d.list.map((x) => x.name).join('، ')}.`,
+    description: eraDescription(d.name, d.list),
     path: `/era/${d.slug}`,
     image: ogImage('era', d.slug),
   }) : {},
