@@ -33,6 +33,9 @@ export type DayItemKind = 'birth' | 'event' | 'death'
 
 /** One dated, sourced thing on a reader's day: a birth, an event or a death, from a dossier of this site or from
  * Wikidata (with its Persian Wikipedia article). Only single, exact days; never a span or an "about". */
+/** a free-licence portrait (a local 112 px thumbnail) and its credit; see scripts/portraits.ts */
+export interface DayPortrait { src: string; author: string; licence: string; licenceUrl?: string; source: string }
+
 export interface DayItem {
   id: string
   kind: DayItemKind
@@ -53,6 +56,8 @@ export interface DayItem {
   sources: Cited[]
   /** how high it sits in its list: dossier entries and widely-covered Wikidata items first, trivia last */
   importance: number
+  /** only on a birth, and only when Commons has a freely licensed picture of the person */
+  portrait?: DayPortrait
 }
 
 /** the ancient day name, and the month's feast when this day is it */

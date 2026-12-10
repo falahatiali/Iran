@@ -64,6 +64,26 @@ test.describe('birthday in history', () => {
     expect(shown.join(' ')).not.toMatch(/[0-9]/)
   })
 
+  test('portraits: a free-licence thumbnail from our own server, its credit one tap away, a monogram when there is none', async ({ page }) => {
+    await page.goto('/birthday/07-16')
+    await hydrated(page)
+    const twins = page.locator('.bd-twin')
+    const photo = twins.first().locator('.bd-twin-photo img')
+    await expect(photo).toHaveAttribute('src', /^\/portraits\/Q\d+\.webp$/)
+    await expect(photo).toHaveAttribute('loading', 'lazy')
+    await twins.first().scrollIntoViewIfNeeded()
+    await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(112)
+    const btn = twins.first().getByRole('button', { name: /اعتبار عکس/ })
+    await expect(btn).toHaveAttribute('aria-expanded', 'false')
+    await btn.click()
+    const credit = twins.first().locator('.bd-credit')
+    await expect(credit).toContainText('عکس:')
+    await expect(credit.getByRole('link', { name: 'ویکی‌انبار' })).toHaveAttribute('href', /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/)
+    // a person with no free picture keeps the monogram
+    await expect(page.locator('.bd-twin-mark').first()).toBeAttached()
+    expect((await page.request.get((await photo.getAttribute('src'))!)).headers()['content-type']).toContain('image/webp')
+  })
+
   test('the 31st: no invented ancient name, said plainly', async ({ page }) => {
     await page.goto('/birthday/06-31')
     await expect(page.locator('.bd-ancient-name')).toHaveText('بی‌نام')

@@ -13,7 +13,7 @@ each with its source. There is no AI section (removed 2026-12-10: it made factua
 | the ancient day name, its meaning, its feast | `src/data/calendar/ancientDays.ts` (30 names, Avestan form, sources) | always; the 31st has none |
 | «روایت روز تو» | `src/lib/birthday/story.ts`: at most 4 sentences from a fixed template, each linked to an item on the page | always |
 | age, days lived, weekday, next birthday | `src/lib/birthday/age.ts` | with a year |
-| the month: meaning, feast, next festival, a verse | the month's feast page (`name_meaning`, cites); a verse only with a ganjoor.net link | always (verse: Mehr) |
+| the month: meaning, feast, next festival, a verse | the month's feast page (`name_meaning`, cites); the month's verse (`src/data/calendar/monthVerses.ts`) | always, all twelve months |
 | «هم‌روزهای تو» (births) | dossier births and Wikidata notables, most notable first | always: every day has its own |
 | «در همین روز» (events) | dated dossier entries and Wikidata events, by importance (`importance.ts`, tested) | the exact day, else the nearest |
 | «لحظهٔ شگفت» | `src/server/birthday/wonder.ts`: years since Cyrus took Babylon (539 BCE, sourced), no year 0 | always |
@@ -22,8 +22,9 @@ each with its source. There is no AI section (removed 2026-12-10: it made factua
 
 **Dates**: from 1800 on (`MODERN_FROM` in `src/server/birthday/items.ts`) an item matches by its Solar Hijri day and shows
 the Solar Hijri date; older items match by their Gregorian day and show it with «م» / «پ.م». A date that is a span, a
-pair of Old/New Style dates or a date in another calendar (`isSingleDay` in `src/lib/daily/parseDate.ts`) is never
-shown as one exact day here. Items from the days around (up to 3 days) carry the chip «نزدیک روز تو» and fill in only
+pair of Old/New Style dates or a date in another calendar (`isSingleDay` in `src/lib/daily/parseDate.ts`, kept on each
+entry as `exactDay`) is never shown as one exact day: not here, not in «امروز در تاریخ» (`/today`), not in the
+anniversary calendar. Such an entry keeps its year, for what needs only the year (the year page, «لحظهٔ شگفت»). Items from the days around (up to 3 days) carry the chip «نزدیک روز تو» and fill in only
 when the day itself is thin (fewer than 4 births, or no events). All numbers are in Persian digits.
 
 **Importance** (`src/lib/birthday/importance.ts`): a dossier entry scores 70 + 10 per source (up to 3); a Wikidata item
@@ -56,8 +57,25 @@ day has something of its own, so all 366 are in the sitemap (`indexableBirthdayK
   years become BCE years (-0329 → 330 BCE); labels and descriptions are re-read from the entity API because the query
   service drops the zero-width non-joiner; event descriptions are not used (they are often another item's); the
   site's spellings apply (e.g. «شاهزاده رضا پهلوی»); never-named names are dropped.
-- Wikidata is CC0; only titles and short descriptions are used, with links to the articles. No images: births show a
-  monogram until portraits with a free licence and per-file attribution are chosen.
+- Wikidata is CC0; only titles and short descriptions are used, with links to the articles.
+
+## Portraits (births)
+
+`scripts/portraits.ts` (run by hand) takes, for every person the 366 pages show, the Commons picture Wikidata names (P18),
+keeps it only if its licence is CC0, public domain, CC BY or CC BY-SA (`isFree`, tested; never NC, ND, GFDL-only or fair
+use), and saves a 112 px square webp thumbnail (about 3 KB) as `public/portraits/<Q>.webp`. They are local copies on
+purpose: no reader's browser calls Wikimedia (faster and private on any network, and the CSP stays `'self'`). The credit
+(author, licence, Commons page) is in `src/data/portraits/portraits.json` and `public/portraits/CREDITS.txt`, which
+`public/media/ATTRIBUTION.txt` points to. On the page a portrait is lazy-loaded and has a «©» button: hover shows the
+credit, a tap opens it (author, licence, links to the Commons page and the licence). A person with no free picture
+keeps the monogram. Dossier births (kings) have no portrait here.
+
+## Month verses
+
+One verse per month (`src/data/calendar/monthVerses.json`, written by `scripts/extract-ganjoor-month-verses.py`): the
+couplet is read from the Ganjoor API word for word, and the script stops, writing nothing, if a poem or couplet is not
+found. Each has the poem's ganjoor.net link and a reason (`why`: the month's name or its festival is in the couplet,
+which a test checks).
 
 The rulers card deliberately skips the Islamic Republic period (`NO_REIGN_CARD` in `src/server/birthday/day.ts`): a
 year in that range shows age, events of the year (if any) and festivals, but no "who reigned" card.
@@ -80,6 +98,9 @@ separate feature; no page uses it now.
   marks, ZWNJ and spaces only, at most 24 characters; everything else is dropped. Cards without a name are kept in
   memory; at most two cards are drawn at a time, and when busy or on any error the route redirects (302) to the day's
   prebuilt card. `@resvg/resvg-js` is a runtime dependency for this (native; never bundled, see `vite.config.ts`).
+- **«هم‌روز با …»** on a card names the most notable person of that very day who is known for culture, science, art or sport:
+  never one known mainly for a political, official, military, royal or clerical role, and never one with no
+  description (`cardTwin`, `isPolitical` in `src/lib/birthday/political.ts`, tested).
 - **The card page** `/birthday/card/<MM-DD>?n=…` shows the card and leads to the day and to the reader's own; its
   og:image and twitter:image are the X-size card with the same name, so a shared link previews the card itself. It is
   `noindex` and never prerendered.

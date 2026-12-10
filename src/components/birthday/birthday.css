@@ -269,3 +269,11 @@
 @media (prefers-reduced-motion: reduce) { .bd-remember > summary::before { transition: none; } }
 :root[data-tg-scheme="light"] .bd-root .bd-twin-name, :root[data-tg-scheme="light"] .bd-root .bd-cals dd, :root[data-tg-scheme="light"] .bd-root .bd-story-text { color: #2a2112; }
 .bd-share-btns a.bd-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; line-height: 1.6; }
+
+/* portraits in «هم‌روزهای تو»: a free-licence thumbnail in the round mark, its credit one tap away */
+.bd-twin-photo { position: relative; display: block; inline-size: 4.2rem; block-size: 4.2rem; }
+.bd-twin-photo img { display: block; inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; background: #0a1230; box-shadow: 0 0 0 3px rgb(7 13 31), 0 0 0 5px rgb(217 180 90 / .45); }
+.bd-credit-btn { position: absolute; inset-inline-end: -.25rem; inset-block-end: -.15rem; inline-size: 1.5rem; block-size: 1.5rem; padding: 0; border-radius: 50%; font-size: .75rem; line-height: 1; font-weight: 800; color: var(--color-gold-bright); background: rgb(7 13 31 / .92); border: 1px solid rgb(217 180 90 / .55); cursor: pointer; }
+.bd-credit-btn:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.bd-credit { font-size: .7rem; line-height: 1.7; color: rgb(246 239 225 / .7); overflow-wrap: anywhere; }
+.bd-credit a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: .2em; }

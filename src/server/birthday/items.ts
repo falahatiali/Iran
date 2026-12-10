@@ -88,6 +88,14 @@ const strip = ({ day: _d, ymd: _y, ...rest }: Candidate, offset: number): DayIte
 const byRank = (a: DayItem, b: DayItem) => b.importance - a.importance || a.y - b.y || a.id.localeCompare(b.id)
 const byNear = (a: DayItem, b: DayItem) => Math.abs(a.offset) - Math.abs(b.offset) || byRank(a, b)
 
+import { PORTRAITS } from '../../data/portraits'
+
+const withPortrait = (it: DayItem): DayItem => {
+  const q = /^wd:(Q\d+):birth$/.exec(it.id)?.[1]
+  const p = q ? PORTRAITS[q] : undefined
+  return p ? { ...it, portrait: { src: `/portraits/${q}.webp`, ...p } } : it
+}
+
 export interface DayItems { births: DayItem[]; events: DayItem[]; deaths: DayItem[] }
 
 export function dayItems(r: ReaderDay, list: Candidate[] = all()): DayItems {
@@ -100,6 +108,7 @@ export function dayItems(r: ReaderDay, list: Candidate[] = all()): DayItems {
   }
   const births = exact.birth.sort(byRank).slice(0, CAP.births)
   if (births.length < MIN_BIRTHS) births.push(...near.birth.sort(byNear).slice(0, NEAR_FILL.births - births.length))
+  births.forEach((b, i) => { births[i] = withPortrait(b) })
   // a nearby day lends only what is worth the detour: never a cup final or a TV row
   const events = exact.event.length ? exact.event.sort(byRank).slice(0, CAP.events) : near.event.filter((e) => !TRIVIA.test(e.title)).sort(byNear).slice(0, NEAR_FILL.events)
   return { births, events, deaths: exact.death.sort(byRank).slice(0, CAP.deaths) }
