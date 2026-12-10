@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, CityRequest, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -20,6 +20,7 @@ export function memoryStorage(): Storage {
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
+  const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
   const sends = new Map<string, { id: number; key: string; kind: SubscriptionKind; sentAt: number | null }>()
@@ -335,6 +336,32 @@ export function memoryStorage(): Storage {
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },
+    },
+    cityRequests: {
+      async add(row) { cityRequests.push({ id: cityRequests.length + 1, ...row }) },
+      async topCities(q) {
+        const m = new Map<string, { count: number; lastAt: number }>()
+        for (const r of cityRequests) {
+          if (r.kind !== 'view' || !r.citySlug || (q.since != null && r.createdAt < q.since)) continue
+          const x = m.get(r.citySlug) ?? { count: 0, lastAt: 0 }
+          m.set(r.citySlug, { count: x.count + 1, lastAt: Math.max(x.lastAt, r.createdAt) })
+        }
+        return [...m].map(([slug, x]) => ({ slug, ...x })).sort((a, b) => b.count - a.count || b.lastAt - a.lastAt).slice(0, q.limit)
+      },
+      async topUnmatched(q) {
+        const m = new Map<string, { count: number; lastAt: number }>()
+        for (const r of cityRequests) {
+          if (r.kind !== 'unmatched' || !r.query || (q.since != null && r.createdAt < q.since)) continue
+          const x = m.get(r.query) ?? { count: 0, lastAt: 0 }
+          m.set(r.query, { count: x.count + 1, lastAt: Math.max(x.lastAt, r.createdAt) })
+        }
+        return [...m].map(([query, x]) => ({ query, ...x })).sort((a, b) => b.count - a.count || b.lastAt - a.lastAt).slice(0, q.limit)
+      },
+      async recent(q) { return [...cityRequests].reverse().slice(0, q.limit) },
+      async totals(q) {
+        const rows = cityRequests.filter((r) => q.since == null || r.createdAt >= q.since)
+        return { views: rows.filter((r) => r.kind === 'view').length, unmatched: rows.filter((r) => r.kind === 'unmatched').length }
+      },
     },
     close() {},
   }

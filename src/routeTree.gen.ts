@@ -35,6 +35,7 @@ import { Route as AccountResetRouteImport } from './routes/account/reset'
 import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
+import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
@@ -244,6 +245,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminBirthdaysRoute = AdminBirthdaysRouteImport.update({
   id: '/birthdays',
   path: '/birthdays',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCitiesRoute = AdminCitiesRouteImport.update({
+  id: '/cities',
+  path: '/cities',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
@@ -682,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
@@ -788,6 +795,7 @@ export interface FileRoutesByTo {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
@@ -897,6 +905,7 @@ export interface FileRoutesById {
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
@@ -1007,6 +1016,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/birthdays'
+    | '/admin/cities'
     | '/admin/comments'
     | '/admin/retention'
     | '/admin/users'
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/birthdays'
+    | '/admin/cities'
     | '/admin/comments'
     | '/admin/retention'
     | '/admin/users'
@@ -1221,6 +1232,7 @@ export interface FileRouteTypes {
     | '/account/reset'
     | '/account/verify'
     | '/admin/birthdays'
+    | '/admin/cities'
     | '/admin/comments'
     | '/admin/retention'
     | '/admin/users'
@@ -1587,6 +1599,13 @@ declare module '@tanstack/react-router' {
       path: '/birthdays'
       fullPath: '/admin/birthdays'
       preLoaderRoute: typeof AdminBirthdaysRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/cities': {
+      id: '/admin/cities'
+      path: '/cities'
+      fullPath: '/admin/cities'
+      preLoaderRoute: typeof AdminCitiesRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/comments': {
@@ -2154,6 +2173,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteRouteChildren {
   AdminBirthdaysRoute: typeof AdminBirthdaysRoute
+  AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
   AdminUsersRoute: typeof AdminUsersRoute
@@ -2162,6 +2182,7 @@ interface AdminRouteRouteChildren {
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminBirthdaysRoute: AdminBirthdaysRoute,
+  AdminCitiesRoute: AdminCitiesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   AdminRetentionRoute: AdminRetentionRoute,
   AdminUsersRoute: AdminUsersRoute,

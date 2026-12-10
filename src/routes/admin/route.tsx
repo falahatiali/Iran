@@ -12,6 +12,7 @@ const t = strings('fa')
 const NAV = [
   { to: '/admin/users' as const, label: 'کاربران ثبت‌نام‌شده' },
   { to: '/admin/birthdays' as const, label: 'آمار تولدها' },
+  { to: '/admin/cities' as const, label: 'درخواست‌های شهرها' },
   { to: '/admin/retention' as const, label: 'یادآوری‌ها' },
   { to: '/admin/comments' as const, label: 'مدیریت نظرها' },
 ]

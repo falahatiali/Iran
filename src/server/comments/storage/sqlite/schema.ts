@@ -228,4 +228,18 @@ CREATE TABLE passport_stamps (
   PRIMARY KEY (user_id, stamp_id)
 )`,
   },
+  {
+    // «زادگاه من»: one row per city view, and per search that found no city. Anonymous: no IP, no cookie, no user.
+    version: 'c0007_city_requests',
+    up: `
+CREATE TABLE city_requests (
+  id INTEGER PRIMARY KEY,
+  created_at INTEGER NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('view', 'unmatched')),
+  city_slug TEXT,
+  query TEXT
+);
+CREATE INDEX city_requests_created ON city_requests (created_at);
+CREATE INDEX city_requests_city ON city_requests (city_slug)`,
+  },
 ]
