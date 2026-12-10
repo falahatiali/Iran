@@ -86,3 +86,10 @@ test('thousands in city text use the Persian separator «٬» or none, never a L
     for (const t of texts) assert.ok(!bad.test(t), `${c.slug}: Latin or Arabic comma between digits in «${t.slice(0, 40)}»`)
   }
 })
+
+test('GENERATED_CITY_COUNT on /city matches the generated index', async () => {
+  const fs = await import('node:fs')
+  const idx = JSON.parse(fs.readFileSync(new URL('./generated/index.json', import.meta.url), 'utf8')) as { cities: unknown[] }
+  const src = fs.readFileSync(new URL('../../components/city/CitiesIndex.tsx', import.meta.url), 'utf8')
+  assert.ok(src.includes(`const GENERATED_CITY_COUNT = ${idx.cities.length}`), `index has ${idx.cities.length} cities`)
+})

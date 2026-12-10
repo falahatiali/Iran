@@ -1,6 +1,6 @@
 /** The dig as the page and the poster read it: layers from the surface down, the silent ones, and how many
  * years of record lie under the street. Pure: computed from the city's data, never guessed. */
-import { CITY_PERIODS, type CityPeriod } from '../../data/cities/periods'
+import { CITY_PERIODS, UNKNOWN_PERIOD, type CityPeriod } from '../../data/cities/periods'
 import type { City, CityFind, CityPeriodId } from '../../data/cities/types'
 import { fa } from '../format'
 
@@ -8,14 +8,16 @@ export interface DigLayer { period: CityPeriod; finds: CityFind[] }
 
 /** the latest year of each period, for «how old is the oldest layer at the very least» */
 const PERIOD_END: Record<CityPeriodId, number | null> = {
-  today: null, pahlavi: 1979, qajar: 1925, zand: 1794, safavid: 1736, 'early-islamic': 1000, sasanian: 651, achaemenid: -330, prehistoric: -1000,
+  today: null, pahlavi: 1979, qajar: 1925, zand: 1794, safavid: 1736, 'early-islamic': 1000, sasanian: 651, achaemenid: -330, prehistoric: -1000, unknown: null,
 }
 
 /** Layers that have finds, plus the core layers shown as honest empty bands; surface first. */
 export function digLayers(city: City): DigLayer[] {
-  return CITY_PERIODS
+  const layers = CITY_PERIODS
     .map((period) => ({ period, finds: city.finds.filter((f) => f.period === period.id) }))
     .filter((l) => l.finds.length > 0 || l.period.core)
+  const unknown = city.finds.filter((f) => f.period === 'unknown')
+  return unknown.length ? [...layers, { period: UNKNOWN_PERIOD, finds: unknown }] : layers
 }
 
 /** core layers with nothing sourced in them yet */

@@ -8,6 +8,7 @@ import { DepthGauge } from './DepthGauge'
 import { FindCard } from './FindCard'
 import { PosterShare } from './PosterShare'
 import { useEmerge } from './useEmerge'
+import { useLogCityView } from './useLogCityView'
 import './city.css'
 
 const REPO = 'https://github.com/falahatiali/Iran'
@@ -22,6 +23,7 @@ export function CityPage({ city, nowYear }: { city: City; nowYear: number }) {
   const sources = citySources(city)
   const stops = [...layers.map((l) => ({ id: l.period.id, name: l.period.name, span: l.period.span })), { id: 'open', name: 'پرسش‌های باز', span: 'آنچه هنوز نمی‌دانیم' }]
   useEmerge('.dig-find-wrap, .dig-q')
+  useLogCityView(city.slug)
 
   return (
     <article className="dig" data-city={city.slug}>
@@ -66,6 +68,9 @@ export function CityPage({ city, nowYear }: { city: City; nowYear: number }) {
               {finds.length > 0
                 ? <ul className="dig-finds">{finds.map((f) => <FindCard key={f.id} find={f} />)}</ul>
                 : <p className="dig-silent-note">لایهٔ خاموش: در منابعی که بررسی کردیم، یافتهٔ منبع‌داری از این دوره در {city.name} ثبت نشده است.</p>}
+              {(city.moreSites?.[period.id] ?? 0) > 0 && (
+                <p className="dig-more-sites">و {fa(city.moreSites![period.id]!)} اثر ثبت ملی دیگر از این دوره در ویکی‌داده: <a href="https://www.wikidata.org/wiki/Q5958900" rel="noopener noreferrer" target="_blank">فهرست آثار ملی ایران در ویکی‌داده</a></p>
+              )}
             </section>
           ))}
 

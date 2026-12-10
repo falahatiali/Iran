@@ -2,7 +2,8 @@
  * Every find carries the sources it was read from; nothing here is written without one. */
 
 /** The layers of the dig, from the surface down. */
-export type CityPeriodId = 'today' | 'pahlavi' | 'qajar' | 'zand' | 'safavid' | 'early-islamic' | 'sasanian' | 'achaemenid' | 'prehistoric'
+/** `unknown`: the source gives no period (generated cities only). */
+export type CityPeriodId = 'today' | 'pahlavi' | 'qajar' | 'zand' | 'safavid' | 'early-islamic' | 'sasanian' | 'achaemenid' | 'prehistoric' | 'unknown'
 
 /** building, person, event, excavated object */
 export type FindType = 'building' | 'person' | 'event' | 'artefact'
@@ -55,4 +56,10 @@ export interface City {
   openQuestions: readonly OpenQuestion[]
   /** the skyline drawn at the top of the page */
   skyline: 'palms-caravanserai'
+  /** `curated`: a hand-written city file (Borazjan); `generated`: built from the Wikidata dataset and this site's pages */
+  origin?: 'curated' | 'generated'
+  /** Wikidata item of the city, for generated cities */
+  wikidata?: string
+  /** generated cities: heritage sites beyond the per-layer cap, counted per layer (never dropped silently) */
+  moreSites?: Partial<Record<CityPeriodId, number>>
 }

@@ -26,6 +26,12 @@ export const CITY_PERIODS: readonly CityPeriod[] = [
   { id: 'prehistoric', name: 'پیش از تاریخ', span: 'پیش از هزارهٔ یکم پ.م', core: true, soil: { base: '#3f291b', edge: '#2f1f14', ink: '#f6ead6' } },
 ]
 
+/** Sites whose sources give no period of the dig: shown after the oldest layer, never placed by guesswork. */
+export const UNKNOWN_PERIOD: CityPeriod = {
+  id: 'unknown', name: 'دورهٔ نامعلوم', span: 'دوره‌اش در منبع نیامده', core: false,
+  soil: { base: '#2b2622', edge: '#1d1a17', ink: '#f6ead6' },
+}
+
 export const PERIOD_IDS: readonly CityPeriodId[] = CITY_PERIODS.map((p) => p.id)
 
 export function cityPeriod(id: CityPeriodId): CityPeriod {

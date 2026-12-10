@@ -152,3 +152,17 @@ body:has(.dig) .site-header { background-color: var(--color-night); }
   .dig-find-wrap, .dig-q, .dig-gauge-bar span, .dig-find-more, .dig-btn { transition: none; }
   .dig-find-wrap.is-buried, .dig-q.is-buried { transform: none; opacity: 1; }
 }
+.dig-more-sites { margin-top: .8rem; font-size: .82rem; opacity: .8; line-height: 2; }
+
+/* city search on /city */
+.dig-search { margin: 1.6rem auto 0; max-width: 40rem; display: grid; gap: .5rem; }
+.dig-search-label { font-weight: 800; color: var(--color-gold-bright); }
+.dig-search input { min-height: 3.2rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: rgb(246 239 225 / .06); color: var(--color-ivory); font: inherit; font-size: 1.05rem; }
+.dig-search input:focus-visible { outline: 2px solid var(--color-turquoise); outline-offset: 2px; }
+.dig-search-results { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.dig-search-results a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; min-height: 3rem; padding: .55rem 1rem; border-radius: .9rem; border: 1px solid rgb(217 180 90 / .25); background: rgb(246 239 225 / .04); }
+.dig-search-results b { font-size: 1.1rem; color: var(--color-gold-bright); }
+.dig-search-results small { font-size: .78rem; color: rgb(246 239 225 / .65); }
+.dig-search-note { margin-top: .4rem; font-size: .88rem; line-height: 2; color: rgb(246 239 225 / .7); }
+.dig-index-curated { margin-top: 2.5rem; }
+.dig-poster-wait { width: 100%; border-radius: 1rem; background: linear-gradient(180deg, #1b2c5e, #533622); }
