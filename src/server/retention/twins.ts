@@ -4,7 +4,7 @@
  * days, labelled as such. Server only. */
 import { articleUrl, notables, wikidataUrl } from '../../data/notables'
 import { dayOfYear, toJalali } from '../../data/festivals/calendar'
-import { allDayEntries } from '../daily/onThisDay'
+import { exactDayEntries } from '../daily/onThisDay'
 import type { Twin, TwinMatch, TwinsResult } from '../../lib/retention/twin'
 import { daysIn, fromKey, keyOf, type MonthDay } from '../../lib/birthday/date'
 import type { JalaliDate } from '../../data/festivals/calendar'
@@ -30,7 +30,7 @@ export function people(): Twin[] {
     }))
   const held = new Set(fromNotables.map((t) => `${t.name}@${t.born.y}-${t.born.m}-${t.born.d}`))
   // a dossier's own birth entry, unless the notables already hold the same person born that very day
-  const fromDossiers: Twin[] = allDayEntries().filter((e) => e.kind === 'birth' && e.y > 0 && !held.has(`${e.page}@${e.y}-${e.m}-${e.d}`))
+  const fromDossiers: Twin[] = exactDayEntries().filter((e) => e.kind === 'birth' && e.y > 0 && !held.has(`${e.page}@${e.y}-${e.m}-${e.d}`))
     .map((e) => ({ id: `site:${e.id}`, name: e.page, role: e.title, born: { y: e.y, m: e.m, d: e.d }, jalali: toJalali(e), sources: e.sources, href: e.href }))
   cache = [...fromDossiers, ...fromNotables]
   return cache

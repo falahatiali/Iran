@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { allDayEntries, onThisDay } from './onThisDay'
+import { allDayEntries, exactDayEntries, onThisDay } from './onThisDay'
 
 test('the on-this-day index only holds sourced, exact days taken from the dossiers', () => {
   const all = allDayEntries()
@@ -29,4 +29,18 @@ test('known days are found and empty days fall back gracefully', () => {
 
 test('nothing on the list names Jannatkhah', () => {
   assert.doesNotMatch(JSON.stringify(allDayEntries()), /جنت‌?خواه|Jannat/i)
+})
+
+test('a span, an Old/New Style pair or another calendar is never one exact day: «امروز در تاریخ» does not list it', () => {
+  const all = allDayEntries()
+  const loose = all.filter((e) => !e.exactDay)
+  assert.ok(loose.length >= 8, `${loose.length} loose-day entries`)
+  const babylon = all.find((e) => e.id === 'cyrus-ii:babylon')!
+  assert.equal(babylon.exactDay, false)
+  assert.equal(babylon.y, -539, 'the year stays, for what only needs the year')
+  const exact = new Set(exactDayEntries().map((e) => e.id))
+  for (const e of loose) assert.ok(!exact.has(e.id), e.id)
+  for (let m = 1; m <= 12; m++) for (let d = 1; d <= 31; d++) {
+    for (const e of onThisDay(m, d).entries) assert.ok(e.exactDay, `${m}/${d}: ${e.id} «${e.when}»`)
+  }
 })

@@ -8,7 +8,7 @@ import type { DayEntry } from '../../lib/daily/types'
 import { anniversaryIndex, buildIndex } from './anniversaries'
 
 const entry = (over: Partial<DayEntry> & Pick<DayEntry, 'id' | 'href'>): DayEntry => ({
-  y: 1925, m: 12, d: 15, when: '۱۵ دسامبر ۱۹۲۵', title: 'رویداد', kind: 'event', page: 'صفحه', sources: [{ title: 'منبع', url: 'https://example.org' }], ...over,
+  y: 1925, m: 12, d: 15, when: '۱۵ دسامبر ۱۹۲۵', exactDay: true, title: 'رویداد', kind: 'event', page: 'صفحه', sources: [{ title: 'منبع', url: 'https://example.org' }], ...over,
 })
 const person = (over: Partial<Notable> & Pick<Notable, 'q' | 'kind'>): Notable => ({ y: 1878, m: 3, d: 15, name: 'نام', article: 'مقاله', links: 50, ...over })
 

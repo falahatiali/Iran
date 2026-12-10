@@ -8,7 +8,7 @@ import { mashrutehSources } from '../../data/mashruteh/sources'
 import { days as mordadDays, mordadSources } from '../../data/mordad28'
 import { timeline as jashnTimeline, jashnSources } from '../../data/jashn2500'
 import { story as deyStory, deySources } from '../../data/dey1404'
-import { parseDay } from '../../lib/daily/parseDate'
+import { isSingleDay, parseDay } from '../../lib/daily/parseDate'
 import type { DayEntry, DayEntryKind, OnThisDay } from '../../lib/daily/types'
 
 const SOURCE_LIMIT = 3
@@ -84,16 +84,22 @@ export function allDayEntries(): DayEntry[] {
     seen.add(key)
     const n = ids.get(r.id) ?? 0
     ids.set(r.id, n + 1)
-    list.push({ id: n ? `${r.id}~${n}` : r.id, y, m: day.m, d: day.d, when: r.when, title: r.title, body: clip(r.body), kind: classify(r.title), href: r.href, page: r.page, sources: r.sources })
+    const exactDay = isSingleDay(r.when) && (!r.whenEn || isSingleDay(r.whenEn))
+    list.push({ id: n ? `${r.id}~${n}` : r.id, y, m: day.m, d: day.d, exactDay, when: r.when, title: r.title, body: clip(r.body), kind: classify(r.title), href: r.href, page: r.page, sources: r.sources })
   }
   cache = list.sort((a, b) => a.m - b.m || a.d - b.d || a.y - b.y)
   return cache
 }
 
+let exactCache: DayEntry[] | null = null
+/** The entries whose source gives one exact day: the ones a day list («امروز در تاریخ», birthdays, anniversaries) may
+ * show on that day. The others stay in `allDayEntries` for what only needs the year. */
+export const exactDayEntries = (): DayEntry[] => (exactCache ??= allDayEntries().filter((e) => e.exactDay))
+
 const dayOfYear = (m: number, d: number) => Math.floor((Date.UTC(2001, m - 1, d) - Date.UTC(2001, 0, 1)) / 86_400_000)
 
 /** Entries on this month and day; if none, the nearest within a week (either side); if still none, this month. */
-export function onThisDay(m: number, d: number, list: DayEntry[] = allDayEntries()): OnThisDay {
+export function onThisDay(m: number, d: number, list: DayEntry[] = exactDayEntries()): OnThisDay {
   const exact = list.filter((e) => e.m === m && e.d === d)
   if (exact.length) return { match: 'exact', entries: exact }
   const t = dayOfYear(m, d)

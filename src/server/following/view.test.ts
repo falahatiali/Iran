@@ -5,7 +5,7 @@ import { buildIndex } from './anniversaries'
 import { createCatalog } from './catalog'
 import { followingView, VIEW_LIMITS } from './view'
 
-const entry = (id: string, href: string, y: number, m: number, d: number, title = id): DayEntry => ({ id, y, m, d, when: `${d}/${m}/${y}`, title, kind: 'event', href, page: 'صفحه', sources: [{ title: 'منبع' }] })
+const entry = (id: string, href: string, y: number, m: number, d: number, title = id): DayEntry => ({ id, y, m, d, when: `${d}/${m}/${y}`, exactDay: true, title, kind: 'event', href, page: 'صفحه', sources: [{ title: 'منبع' }] })
 const index = buildIndex([
   entry('a', '/king/reza-shah', 1936, 1, 8, 'کشف حجاب'),
   entry('b', '/king/reza-shah', 1925, 12, 15, 'تاج‌گذاری'),

@@ -5,10 +5,14 @@ import { notables } from '../../data/notables'
 import type { DayEntry } from '../../lib/daily/types'
 import { TRIVIA, importance } from '../../lib/birthday/importance'
 import { allDayEntries } from '../daily/onThisDay'
+import { isSingleDay } from '../../lib/daily/parseDate'
 import { candidates, dayItems, offsetOf } from './items'
 
 const n = (o: Partial<Notable>): Notable => ({ q: 'Q1', kind: 'birth', y: 1950, m: 11, d: 9, name: 'نام', article: 'نام', links: 10, ...o })
-const entry = (o: Partial<DayEntry>): DayEntry => ({ id: 'x:1', y: 1936, m: 1, d: 8, when: '۸ ژانویهٔ ۱۹۳۶ م', title: 'کشف حجاب', kind: 'event', href: '/king/reza-shah', page: 'رضاشاه پهلوی', sources: [{ title: 'منبع', url: 'https://example.org/a' }], ...o })
+const entry = (o: Partial<DayEntry>): DayEntry => {
+  const when = o.when ?? '۸ ژانویهٔ ۱۹۳۶ م'
+  return { id: 'x:1', y: 1936, m: 1, d: 8, when, exactDay: isSingleDay(when), title: 'کشف حجاب', kind: 'event', href: '/king/reza-shah', page: 'رضاشاه پهلوی', sources: [{ title: 'منبع', url: 'https://example.org/a' }], ...o }
+}
 
 test('a modern item is placed on its Solar Hijri day; an older one keeps its Gregorian day, with «م»', () => {
   const [modern, old] = candidates([], [n({ q: 'Q1' }), n({ q: 'Q2', y: 1500, m: 3, d: 2 })])

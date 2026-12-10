@@ -18,6 +18,9 @@ export interface DayEntry {
   /** the page the entry comes from, e.g. «کوروش بزرگ» */
   page: string
   sources: { title: string; url?: string }[]
+  /** false when the source gives a span of days («۱۲ تا ۲۹ اکتبر»), an Old/New Style pair or a note that another
+   * calendar gives another day: the year is sure, the day is not, so no day list may show it as one exact day */
+  exactDay: boolean
 }
 
 export interface OnThisDay {

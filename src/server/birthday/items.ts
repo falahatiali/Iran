@@ -8,7 +8,6 @@
 import { articleUrl, notables, wikidataUrl, type Notable } from '../../data/notables'
 import { GREGORIAN_MONTHS, MONTHS, dayOfYear, toJalali } from '../../data/festivals/calendar'
 import { allDayEntries } from '../daily/onThisDay'
-import { isSingleDay } from '../../lib/daily/parseDate'
 import { TRIVIA, importance } from '../../lib/birthday/importance'
 import type { Cited, DayItem, DayItemKind } from '../../lib/birthday/types'
 import type { DayEntry } from '../../lib/daily/types'
@@ -37,7 +36,7 @@ function placed(y: number, m: number, d: number): { day: Day; date: string } {
 }
 
 function fromEntry(e: DayEntry): Candidate | null {
-  if (!isSingleDay(e.when)) return null
+  if (!e.exactDay) return null
   const sources = e.sources.filter((s): s is Cited & { url: string } => !!s.url)
   if (!sources.length) return null
   const { day, date } = placed(e.y, e.m, e.d)

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { CATALOG } from '../../data/festivals/catalog'
 import { fromKey, keyOf, resolveBirthday, daysIn } from '../../lib/birthday/date'
-import { allDayEntries } from '../daily/onThisDay'
+import { exactDayEntries } from '../daily/onThisDay'
 import { birthdayDay, birthYear, festivalAfter, festivalsOn, monthFeast, MONTH_FEASTS, NO_REIGN_CARD } from './day'
 
 const today = { y: 1405, m: 9, d: 16 }
@@ -48,7 +48,7 @@ test('with a year: who reigned then, never the cards this page leaves out', asyn
 test('coverage: every day of the Solar Hijri year shows something real, exact or nearest', async () => {
   let exact = 0
   let withFestival = 0
-  const exactDays = new Set(allDayEntries().map((e) => `${e.m}-${e.d}`))
+  const exactDays = new Set(exactDayEntries().map((e) => `${e.m}-${e.d}`))
   for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
     const b = fromKey(keyOf({ m, d }), today)!
     if (exactDays.has(`${b.gregorian.m}-${b.gregorian.d}`)) exact++
