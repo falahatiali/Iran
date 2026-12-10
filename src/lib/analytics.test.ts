@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { gaEnabled } from './analytics'
+import { gaEnabled, isPageChange } from './analytics'
 
 test('GA loads only in production with a valid measurement ID', () => {
   assert.equal(gaEnabled(true, 'G-8VDDV8ZLFD'), true)
@@ -29,4 +29,11 @@ test('the analytics doc lists every event the code sends', async () => {
     assert.ok(doc.includes(`\`${n}\``), `docs/analytics.md misses ${n}`)
     assert.ok(names.has(n) || src.includes(`'${n}'`), `code no longer sends ${n}`)
   }
+})
+
+test('a page_view is sent for a new path or query, never for a hash-only move', () => {
+  assert.equal(isPageChange(undefined, { pathname: '/' }), false, 'the first load is counted by the config call')
+  assert.equal(isPageChange({ pathname: '/explore', searchStr: '' }, { pathname: '/explore', searchStr: '' }), false, '/explore → /explore#river')
+  assert.equal(isPageChange({ pathname: '/', searchStr: '' }, { pathname: '/explore', searchStr: '' }), true)
+  assert.equal(isPageChange({ pathname: '/explore', searchStr: '' }, { pathname: '/explore', searchStr: '?q=x' }), true)
 })

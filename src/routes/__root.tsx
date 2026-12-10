@@ -8,7 +8,7 @@ import { AccountSync } from '../components/account/AccountSync'
 import { FollowSync } from '../components/following/FollowSync'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
 import { VERSE_BOOT_SCRIPT } from '../lib/verseReader'
-import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
+import { GA_ID, gaEnabled, isPageChange, trackPageView } from '../lib/analytics'
 import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
@@ -64,8 +64,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!gaEnabled()) return
     return router.subscribe('onResolved', (e) => {
-      // the initial load is counted by the config call; only count real client-side moves
-      if (!e.fromLocation || e.fromLocation.href === e.toLocation.href) return
+      // the initial load is counted by the config call; only a new path or query is a page view (not a hash move)
+      if (!isPageChange(e.fromLocation, e.toLocation)) return
       requestAnimationFrame(() => trackPageView(e.toLocation.href))
     })
   }, [router])
