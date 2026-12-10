@@ -246,8 +246,8 @@ export interface FavoriteRepository {
   add(userId: number, kind: string, slug: string, at: number): Promise<void>
   remove(userId: number, kind: string, slug: string): Promise<void>
   list(userId: number): Promise<Favorite[]>
-  /** newest favorites made by any of these users */
-  recentByUsers(userIds: number[], limit: number): Promise<(Favorite & { userId: number })[]>
+  /** newest favorites of one kind made by any of these users */
+  recentByUsers(userIds: number[], limit: number, kind: string): Promise<(Favorite & { userId: number })[]>
 }
 
 export interface FollowRepository {

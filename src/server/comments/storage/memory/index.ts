@@ -247,7 +247,7 @@ export function memoryStorage(): Storage {
       async add(userId, kind, slug, at) { if (!favorites.some((f) => f.userId === userId && f.kind === kind && f.slug === slug)) favorites.push({ userId, kind, slug, createdAt: at }) },
       async remove(userId, kind, slug) { const i = favorites.findIndex((f) => f.userId === userId && f.kind === kind && f.slug === slug); if (i >= 0) favorites.splice(i, 1) },
       async list(userId) { return favorites.filter((f) => f.userId === userId).sort((a, b) => b.createdAt - a.createdAt).map(({ kind, slug, createdAt }) => ({ kind, slug, createdAt })) },
-      async recentByUsers(ids, limit) { const set = new Set(ids); return favorites.filter((f) => set.has(f.userId)).sort((a, b) => b.createdAt - a.createdAt).slice(0, limit).map(copy) },
+      async recentByUsers(ids, limit, kind) { const set = new Set(ids); return favorites.filter((f) => set.has(f.userId) && f.kind === kind).sort((a, b) => b.createdAt - a.createdAt).slice(0, limit).map(copy) },
     },
     follows: {
       async follow(a, b, at) { if (a !== b && !follows.some((f) => f.a === a && f.b === b)) follows.push({ a, b, at }) },

@@ -305,9 +305,9 @@ export function sqliteStorage(db: Store): Storage {
       async list(userId) {
         return (await db.all<Row>('SELECT * FROM favorites WHERE user_id = ? ORDER BY created_at DESC', [userId])).map((r) => ({ kind: String(r.kind), slug: String(r.slug), createdAt: Number(r.created_at) }))
       },
-      async recentByUsers(ids, limit) {
+      async recentByUsers(ids, limit, kind) {
         if (!ids.length) return []
-        return (await db.all<Row>(`SELECT * FROM favorites WHERE user_id IN (${marks(ids.length)}) ORDER BY created_at DESC LIMIT ?`, [...ids, limit]))
+        return (await db.all<Row>(`SELECT * FROM favorites WHERE user_id IN (${marks(ids.length)}) AND kind = ? ORDER BY created_at DESC LIMIT ?`, [...ids, kind, limit]))
           .map((r) => ({ userId: Number(r.user_id), kind: String(r.kind), slug: String(r.slug), createdAt: Number(r.created_at) }))
       },
     },

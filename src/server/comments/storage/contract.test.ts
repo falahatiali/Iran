@@ -269,7 +269,10 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.favorites.add(a.id, 'figure', 'darius-i', 20)
     assert.deepEqual((await db.favorites.list(a.id)).map((f) => f.slug), ['darius-i', 'cyrus-ii'])
     await db.favorites.remove(a.id, 'figure', 'darius-i')
-    assert.deepEqual((await db.favorites.recentByUsers([a.id], 5)).map((f) => [f.userId, f.slug]), [[a.id, 'cyrus-ii']])
+    await db.favorites.add(a.id, 'follow', 'king:darius-i', 30)
+    // a kind of its own: a followed entry never shows up as a hearted figure
+    assert.deepEqual((await db.favorites.recentByUsers([a.id], 5, 'figure')).map((f) => [f.userId, f.slug]), [[a.id, 'cyrus-ii']])
+    assert.deepEqual((await db.favorites.recentByUsers([a.id], 5, 'follow')).map((f) => f.slug), ['king:darius-i'])
     await db.follows.follow(a.id, b.id, 1)
     await db.follows.follow(a.id, b.id, 2)
     assert.equal(await db.follows.isFollowing(a.id, b.id), true)
