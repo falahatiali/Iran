@@ -1,6 +1,6 @@
 /** Social preview cards (og:image), drawn as SVG at build time. Pure: text measuring is injected. */
 
-export type OgKind = 'king' | 'dynasty' | 'era' | 'place' | 'event' | 'ghazal' | 'bustan' | 'golestan' | 'quote' | 'birthday' | 'twin' | 'compare'
+export type OgKind = 'king' | 'dynasty' | 'era' | 'place' | 'event' | 'ghazal' | 'bustan' | 'golestan' | 'quote' | 'birthday' | 'twin' | 'compare' | 'passport'
 
 export interface OgCard {
   kind: OgKind
