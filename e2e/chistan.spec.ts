@@ -1,5 +1,20 @@
 import type { Page } from '@playwright/test'
-import { test, expect, escapeRe, hydrated, otherVisitor, progress, tehranIso } from './fixtures'
+import { test, expect, hydrated, progress, tehranIso } from './fixtures'
+import { findGuessable } from '../src/lib/chistan/pick'
+import { guessable, reveal } from '../src/server/daily/chistan'
+
+/* The day is fixed, not read from the clock: the page's «today» is this Tehran day for every test, so the answer is
+ * the same on every run and no run can straddle midnight. The answer comes from the same function the server uses
+ * (`figureFor`), not from playing the game to find it out; it is never typed from a name shown on screen. */
+const NOW = Date.UTC(2026, 11, 8, 9, 0)
+const TODAY = tehranIso(0, NOW)
+const ANSWER = reveal(TODAY)
+const LIST = guessable()
+const rulerName = (id: string) => LIST.find((g) => g.id === id)!.name
+/** rulers that are not the answer, with a name that finds each of them (the same name for the answer is never used) */
+const WRONG = LIST.filter((g) => g.id !== ANSWER.id && findGuessable(LIST, g.name).some((h) => h.id === g.id)).map((g) => g.id)
+
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(NOW) })
 
 const FA = '۰۱۲۳۴۵۶۷۸۹'
 const fa = (n: number) => String(n).replace(/\d/g, (d) => FA[+d])
@@ -14,37 +29,14 @@ async function captureShare(page: Page) {
 }
 const shared = (page: Page) => page.evaluate(() => (window as unknown as { __shared?: string }).__shared ?? '')
 
-async function guessFirstHit(page: Page, query: string) {
+/** Pick a ruler by typing its name and choosing it from the list by its id (names repeat across dynasties). */
+async function guessId(page: Page, id: string) {
   const input = page.locator('#ch-q')
   await expect(input).toBeEnabled()
-  await input.fill(query)
-  const hit = page.locator('#ch-hits [role="option"] button').first()
-  await expect(hit).toBeVisible()
-  const name = (await hit.locator('span').innerText()).trim()
   const before = await page.locator('.ch-guess').count()
-  await hit.click()
+  await input.fill(rulerName(id))
+  await page.locator(`#ch-h-${id} button`).click()
   await expect(page.locator('.ch-guess')).toHaveCount(before + 1)
-  return name
-}
-
-async function guessExact(page: Page, name: string) {
-  const input = page.locator('#ch-q')
-  await input.fill(name)
-  const hit = page.locator('#ch-hits [role="option"] button').filter({ has: page.locator('span', { hasText: new RegExp(`^${escapeRe(name)}$`) }) }).first()
-  await hit.click()
-}
-
-/** Play today's puzzle to the end with whatever names come up, and return the revealed answer. */
-async function learnAnswer(page: Page): Promise<string> {
-  await page.goto('/chistan')
-  await hydrated(page)
-  for (let i = 0; i < 6; i++) {
-    if (await page.locator('.ch-end').isVisible()) break
-    await guessFirstHit(page, 'ا')
-  }
-  const a = page.locator('.ch-answer a')
-  await expect(a).toBeVisible()
-  return (await a.innerText()).trim()
 }
 
 test.describe('«چیستان تاریخ» daily game', () => {
@@ -54,10 +46,10 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator('.ch-title')).toHaveText('چیستان تاریخ')
     await expect(page.locator('.ch-clue:not(.is-locked)')).toHaveCount(1)
     await expect(page.locator('.ch-left')).toContainText(`${fa(6)} حدس`)
-    const name = await guessFirstHit(page, 'ا')
+    await guessId(page, WRONG[0])
+    const name = rulerName(WRONG[0])
     const row = page.locator('.ch-guess').first()
     await expect(row.locator('.ch-guess-name')).toHaveText(name)
-    if (await row.evaluate((el) => el.classList.contains('is-right'))) return // a lucky first guess ends the game
     await expect(row.locator('.ch-guess-hint')).toContainText(/دودمان/)
     await expect(page.locator('.ch-clue:not(.is-locked)')).toHaveCount(2)
     await expect(page.locator('.ch-left')).toContainText(`${fa(5)} حدس`)
@@ -67,36 +59,40 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await hydrated(page)
     await expect(page.locator('.ch-guess .ch-guess-name').first()).toHaveText(name)
     const saved = await progress.get(page, 'chistan')
-    expect(saved.days[tehranIso()].guesses).toHaveLength(1)
+    expect(saved.days[TODAY].guesses).toHaveLength(1)
   })
 
   test('the same guess cannot be picked twice', async ({ page }) => {
     await page.goto('/chistan')
     await hydrated(page)
-    const name = await guessFirstHit(page, 'ا')
-    if (await page.locator('.ch-end').isVisible()) return
+    await guessId(page, WRONG[0])
+    const name = rulerName(WRONG[0])
     await page.locator('#ch-q').fill(name)
-    await expect(page.locator('#ch-hits [role="option"] span', { hasText: new RegExp(`^${escapeRe(name)}$`) })).toHaveCount(0)
+    await expect(page.locator(`#ch-h-${WRONG[0]}`)).toHaveCount(0)
   })
 
-  test('a win extends the streak, updates the stats and shares an emoji grid', async ({ page, browser }) => {
-    const scout = await otherVisitor(browser)
-    const sp = await scout.newPage()
-    const answer = await learnAnswer(sp)
-    await scout.close()
+  test('the answer is found by typing the name the game later reveals, brackets and all', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await page.locator('#ch-q').fill(ANSWER.name)
+    await expect(page.locator(`#ch-h-${ANSWER.id} button`)).toBeVisible()
+    await page.locator('#ch-q').fill(ANSWER.name.replace(/[()«»،]/g, ' '))
+    await expect(page.locator(`#ch-h-${ANSWER.id} button`)).toBeVisible()
+  })
 
+  test('a win extends the streak, updates the stats and shares an emoji grid', async ({ page }) => {
     await captureShare(page)
     await page.goto('/chistan')
     // two earlier daily wins in a row: today's win makes the streak three
     const win = (id: string) => ({ guesses: [{ id, name: id, correct: true, sameDynasty: true, direction: 'same' }], done: true, won: true })
-    await progress.set(page, 'chistan', { v: 1, days: { [tehranIso(-2)]: win('x'), [tehranIso(-1)]: win('y') } })
+    await progress.set(page, 'chistan', { v: 1, days: { [tehranIso(-2, NOW)]: win('x'), [tehranIso(-1, NOW)]: win('y') } })
     await page.reload()
     await hydrated(page)
-    await guessExact(page, answer)
+    await guessId(page, ANSWER.id)
     const end = page.locator('.ch-end.is-won')
     await expect(end).toBeVisible()
     await expect(end.locator('.ch-end-kicker')).toHaveText(`آفرین! با ${fa(1)} حدس`)
-    await expect(end.locator('.ch-answer a')).toHaveText(answer)
+    await expect(end.locator('.ch-answer a')).toHaveText(ANSWER.name)
     expect(await end.locator('.ch-answer a').getAttribute('href')).toMatch(/^\/king\//)
     await expect(end.locator('.ch-grid')).toHaveText('🟩')
     await expect(page.locator('.ch-next .ch-count')).toHaveText(/^[۰-۹]{2}:[۰-۹]{2}:[۰-۹]{2}$/)
@@ -113,7 +109,7 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(end.locator('.ch-score-total')).toContainText(fa(720))
     await expect(end.locator('.ch-score-calc')).toContainText(`${fa(3)} روز پیاپی`)
     // the stage names the answer and every candle still burns
-    await expect(page.locator('.ch-whoami')).toHaveText(answer)
+    await expect(page.locator('.ch-whoami')).toHaveText(ANSWER.name)
     await expect(page.locator('.ch-candle.is-lit')).toHaveCount(6)
 
     await end.getByRole('button', { name: 'هم‌رسانی نتیجه' }).click()
@@ -122,7 +118,7 @@ test.describe('«چیستان تاریخ» daily game', () => {
     expect(text).toContain(`${fa(1)}/${fa(6)} · ⭐ ${fa(720)}`)
     expect(text).toContain('🟩')
     expect(text).toContain(`${'🕯️'.repeat(6)} · 🔥${fa(3)}`)
-    expect(text).not.toContain(answer)
+    expect(text).not.toContain(ANSWER.name)
     expect(text.trim().endsWith('/chistan')).toBe(true)
 
     await expect(page.locator('.ch-archive a[aria-current="page"]')).toHaveClass(/is-won/)
@@ -131,7 +127,7 @@ test.describe('«چیستان تاریخ» daily game', () => {
   test('a missed day breaks the streak', async ({ page }) => {
     await page.goto('/chistan')
     const win = { guesses: [{ id: 'x', name: 'x', correct: true, sameDynasty: true, direction: 'same' }], done: true, won: true }
-    await progress.set(page, 'chistan', { v: 1, days: { [tehranIso(-3)]: win, [tehranIso(-2)]: win } })
+    await progress.set(page, 'chistan', { v: 1, days: { [tehranIso(-3, NOW)]: win, [tehranIso(-2, NOW)]: win } })
     await page.reload()
     await hydrated(page)
     const stat = (label: string) => page.locator('.ch-stat-grid div', { has: page.locator('dt', { hasText: new RegExp(`^${label}$`) }) }).locator('dd')
@@ -139,25 +135,16 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(stat('بیشترین پیاپی')).toHaveText(fa(2))
   })
 
-  test('six misses end the game with an X score', async ({ page, browser }) => {
-    const scout = await otherVisitor(browser)
-    const answer = await learnAnswer(await scout.newPage())
-    await scout.close()
-
+  test('six misses end the game with an X score', async ({ page }) => {
     await captureShare(page)
     await page.goto('/chistan')
     await hydrated(page)
     for (let i = 0; i < 6; i++) {
-      const input = page.locator('#ch-q')
-      await input.fill('ا')
-      const hit = page.locator('#ch-hits [role="option"] button').filter({ hasNot: page.locator('span', { hasText: new RegExp(`^${escapeRe(answer)}$`) }) }).first()
-      const before = await page.locator('.ch-guess').count()
-      await hit.click()
-      await expect(page.locator('.ch-guess')).toHaveCount(before + 1)
+      await guessId(page, WRONG[i])
     }
     const end = page.locator('.ch-end.is-lost')
     await expect(end).toBeVisible()
-    await expect(end.locator('.ch-answer a')).toHaveText(answer)
+    await expect(end.locator('.ch-answer a')).toHaveText(ANSWER.name)
     await expect(page.locator('#ch-q')).toHaveCount(0)
     await end.getByRole('button', { name: 'هم‌رسانی نتیجه' }).click()
     await expect.poll(() => shared(page)).toContain(`X/${fa(6)}`)
@@ -174,8 +161,7 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator('.ch-clue.is-open .ch-level')).toHaveText('بسیار دشوار')
     await expect(page.locator('.ch-clue.is-locked')).toHaveCount(5)
     await expect(page.locator('.ch-prize-n')).toContainText(fa(600))
-    await guessFirstHit(page, 'ا')
-    if (await page.locator('.ch-end').isVisible()) return // a lucky first guess
+    await guessId(page, WRONG[0])
     await expect(page.locator('.ch-candle.is-lit')).toHaveCount(5)
     await expect(page.locator('.ch-candle.is-out')).toHaveCount(1)
     await expect(page.locator('.ch-ring path.is-on')).toHaveCount(2)
@@ -201,24 +187,17 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator('.ch-sound')).toHaveAttribute('aria-pressed', 'true')
   })
 
-  test('the last candle makes the stage tense; a loss unveils the answer and its licensed picture', async ({ page, browser }) => {
-    const scout = await otherVisitor(browser)
-    const answer = await learnAnswer(await scout.newPage())
-    await scout.close()
+  test('the last candle makes the stage tense; a loss unveils the answer and its licensed picture', async ({ page }) => {
     await page.goto('/chistan')
     await hydrated(page)
     for (let i = 0; i < 6; i++) {
       if (i === 5) await expect(page.locator('.ch-wrap.is-tense')).toBeVisible()
-      await page.locator('#ch-q').fill('ا')
-      const hit = page.locator('#ch-hits [role="option"] button').filter({ hasNot: page.locator('span', { hasText: new RegExp(`^${escapeRe(answer)}$`) }) }).first()
-      const before = await page.locator('.ch-guess').count()
-      await hit.click()
-      await expect(page.locator('.ch-guess')).toHaveCount(before + 1)
+      await guessId(page, WRONG[i])
     }
     await expect(page.locator('.ch-wrap.is-tense')).toHaveCount(0)
     await expect(page.locator('.ch-end.is-lost .ch-end-line')).toContainText('رازم این بار پنهان ماند')
     await expect(page.locator('.ch-rank')).toHaveCount(0)
-    await expect(page.locator('.ch-whoami')).toHaveText(answer)
+    await expect(page.locator('.ch-whoami')).toHaveText(ANSWER.name)
     const credit = page.locator('.ch-veil .ch-credit a').first()
     if (await credit.count()) {
       expect(await credit.getAttribute('href')).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
@@ -226,27 +205,21 @@ test.describe('«چیستان تاریخ» daily game', () => {
     }
   })
 
-  test('under reduced motion there is no burst and the score shows at once', async ({ page, browser }) => {
-    const scout = await otherVisitor(browser)
-    const answer = await learnAnswer(await scout.newPage())
-    await scout.close()
+  test('under reduced motion there is no burst and the score shows at once', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/chistan')
     await hydrated(page)
-    await guessExact(page, answer)
+    await guessId(page, ANSWER.id)
     await expect(page.locator('.ch-end.is-won')).toBeVisible()
     await expect(page.locator('.ch-burst')).toHaveCount(0)
     await expect(page.locator('.ch-score-total')).toContainText(fa(600))
   })
 
-  test('with motion allowed a win sets off the burst', async ({ page, browser }) => {
-    const scout = await otherVisitor(browser)
-    const answer = await learnAnswer(await scout.newPage())
-    await scout.close()
+  test('with motion allowed a win sets off the burst', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto('/chistan')
     await hydrated(page)
-    await guessExact(page, answer)
+    await guessId(page, ANSWER.id)
     await expect(page.locator('.ch-burst span').first()).toBeAttached()
   })
 })
