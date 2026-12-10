@@ -77,3 +77,12 @@ test('Borazjan: the three Achaemenid palaces and the caravanserai are in, all so
   }
   assert.ok(b.openQuestions.some((q) => q.id === 'tamukkan'))
 })
+
+test('thousands in city text use the Persian separator «٬» or none, never a Latin comma or the Arabic comma', () => {
+  const bad = /[۰-۹][,،][۰-۹]/
+  for (const c of cities) {
+    const texts = [c.lede, ...c.facts.map((f) => f.value), ...c.finds.flatMap((f) => [f.title, f.when, f.summary]),
+      ...c.openQuestions.flatMap((q) => [q.title, q.body]), ...Object.values(c.posterLines).map((p) => p!.line)]
+    for (const t of texts) assert.ok(!bad.test(t), `${c.slug}: Latin or Arabic comma between digits in «${t.slice(0, 40)}»`)
+  }
+})
