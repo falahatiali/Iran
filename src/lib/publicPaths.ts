@@ -89,5 +89,6 @@ export const PRIVATE_PATHS: readonly string[] = [
   // the Telegram Mini App: the site's own content inside Telegram (docs/telegram-miniapp.md)
   '/tg', '/tg/chistan', '/tg/birthday',
 ]
-/** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/u/']
+/** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles and shared
+ * passports are noindex) */
+export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/']

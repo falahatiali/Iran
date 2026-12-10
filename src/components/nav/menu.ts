@@ -17,6 +17,7 @@ const FA: NavEntry[] = [
     { href: '/chistan', label: 'چیستان تاریخ', isNew: true, hint: 'هر روز یک معما' },
     { href: '/birthday', label: 'تولد تو در تاریخ', isNew: true, hint: 'روز تولدت در تاریخ ایران' },
     { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
+    { href: '/passport', label: 'گذرنامهٔ تاریخ', isNew: true, hint: 'مُهر هر دودمانی که می‌خوانی' },
     { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
   ] },
   { kind: 'group', id: 'library', label: 'ادبیات و اسناد', special: true, items: [
