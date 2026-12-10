@@ -1,6 +1,10 @@
-/* «یادآوری تولد» and «امروز در تاریخ ایران» by email or Telegram: the shapes the page and the server share. */
+/* «یادآوری تولد» and «امروز در تاریخ ایران» by email or Telegram, and «یادآوری سالگردها» (the anniversaries of a
+ * signed-in reader's followed entries, by email): the shapes the page and the server share. */
 
-export type ReminderKind = 'birthday' | 'daily'
+export type ReminderKind = 'birthday' | 'daily' | 'anniversary'
+/** the reminders anyone can ask for with an address (email double opt-in, or the Mini App); «سالگردها» needs a site
+ * account, whose followed list it reads */
+export type OptInKind = Exclude<ReminderKind, 'anniversary'>
 export type ReminderChannel = 'email' | 'telegram'
 
 /** Which channels this server can send on. Both false: every subscription form stays hidden. */
@@ -19,7 +23,11 @@ export interface TelegramReminders {
   daily: boolean
 }
 
-export const isReminderKind = (v: unknown): v is ReminderKind => v === 'birthday' || v === 'daily'
+export const isOptInKind = (v: unknown): v is OptInKind => v === 'birthday' || v === 'daily'
+export const isReminderKind = (v: unknown): v is ReminderKind => isOptInKind(v) || v === 'anniversary'
+
+/** «یادآوری سالگردها» for the reader on /following: offered when email reminders are on; kept for a signed-in reader */
+export interface AnniversaryReminderState { available: boolean; signedIn: boolean; on: boolean }
 
 /** A Solar Hijri month and day that exists in some year (Esfand 30 only in leap years). */
 export const isJalaliDay = (m: unknown, d: unknown): boolean =>

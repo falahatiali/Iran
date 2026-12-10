@@ -378,9 +378,9 @@ export interface AiCacheRepository {
   pruneBefore(now: number): Promise<number>
 }
 
-/* «یادآوری تولد» and «امروز در تاریخ ایران» by email or Telegram. A row exists only for a confirmed subscription;
- * unsubscribing deletes it (and its send log). */
-export type SubscriptionKind = 'birthday' | 'daily'
+/* «یادآوری تولد» and «امروز در تاریخ ایران» by email or Telegram, and «یادآوری سالگردها» by email (a signed-in reader's
+ * own address). A row exists only for a confirmed subscription; unsubscribing deletes it (and its send log). */
+export type SubscriptionKind = 'birthday' | 'daily' | 'anniversary'
 export type SubscriptionChannel = 'email' | 'telegram'
 
 export interface Subscription {
@@ -407,8 +407,8 @@ export interface RetentionRepository {
   /** true when there was one to delete */
   remove(kind: SubscriptionKind, channel: SubscriptionChannel, address: string): Promise<boolean>
   find(kind: SubscriptionKind, channel: SubscriptionChannel, address: string): Promise<Subscription | null>
-  /** the next page (by id) of daily subscribers, or of birthday subscribers on any of these Solar Hijri days */
-  due(q: { kind: 'daily' } | { kind: 'birthday'; days: { m: number; d: number }[] }, afterId: number, limit: number): Promise<Subscription[]>
+  /** the next page (by id) of daily or anniversary subscribers, or of birthday subscribers on any of these Solar Hijri days */
+  due(q: { kind: 'daily' | 'anniversary' } | { kind: 'birthday'; days: { m: number; d: number }[] }, afterId: number, limit: number): Promise<Subscription[]>
   /** takes the one right to send `key` to this subscription: false if anyone (any process) took it before */
   claim(subscriptionId: number, key: string, at: number): Promise<boolean>
   markSent(subscriptionId: number, key: string, at: number): Promise<void>

@@ -1,4 +1,5 @@
-/* Subscribing to «یادآوری تولد» and «امروز در تاریخ ایران». No site account is involved at any step:
+/* Subscribing to «یادآوری تولد» and «امروز در تاریخ ایران». No site account is involved at any step (only
+ * «یادآوری سالگردها», further down, belongs to a signed-in reader: it reads the followed list the account keeps):
  * - email: the reader asks, gets a signed confirm link (double opt-in), and only that click stores the address;
  * - Telegram: only from the Mini App, with the user id the edge took from Telegram's signed initData;
  * - every message carries a signed one-click unsubscribe link, which deletes the row.
@@ -9,14 +10,14 @@ import { sha256 } from '../comments/crypto'
 import type { SessionUser, RequestFacts } from '../comments/service'
 import type { AccountContext } from '../accounts/context'
 import type { RetentionStats, Subscription } from '../comments/storage/types'
-import { isJalaliDay, isReminderKind, type ReminderKind, type TelegramReminders } from '../../lib/retention/remind'
+import { isJalaliDay, isOptInKind, type AnniversaryReminderState, type OptInKind, type ReminderKind, type TelegramReminders } from '../../lib/retention/remind'
 import { CONFIRM_TTL, type TokenSigner } from './tokens'
 import type { RetentionConfig } from './config'
 import { confirmMail } from './messages'
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
-export const RETENTION_LIMITS = { perIpHour: 10, perAddressDay: 3, telegramPerIpHour: 30 } as const
+export const RETENTION_LIMITS = { perIpHour: 10, perAddressDay: 3, telegramPerIpHour: 30, accountPerHour: 20 } as const
 
 export interface RetentionContext extends Pick<AccountContext, 'db' | 'config' | 'now' | 'rl' | 'ipKey' | 'sendOrFail'> {
   tokens: TokenSigner
@@ -24,11 +25,11 @@ export interface RetentionContext extends Pick<AccountContext, 'db' | 'config' |
 }
 
 export interface ReminderRequest { kind?: unknown; email?: unknown; m?: unknown; d?: unknown }
-export interface ConfirmedReminder { kind: ReminderKind; m: number | null; d: number | null; unsubscribe: string }
+export interface ConfirmedReminder { kind: OptInKind; m: number | null; d: number | null; unsubscribe: string }
 
 /** kind, and for a birthday its Solar Hijri day; anything else is `invalid_input` */
-function wanted(raw: { kind?: unknown; m?: unknown; d?: unknown }): { kind: ReminderKind; m: number | null; d: number | null } {
-  if (!isReminderKind(raw.kind)) throw new AppError('invalid_input')
+function wanted(raw: { kind?: unknown; m?: unknown; d?: unknown }): { kind: OptInKind; m: number | null; d: number | null } {
+  if (!isOptInKind(raw.kind)) throw new AppError('invalid_input')
   if (raw.kind === 'daily') return { kind: 'daily', m: null, d: null }
   if (!isJalaliDay(raw.m, raw.d)) throw new AppError('invalid_input')
   return { kind: 'birthday', m: raw.m as number, d: raw.d as number }
@@ -98,13 +99,33 @@ export function retentionSubscriptions(ctx: RetentionContext) {
       const address = telegramOn(telegramUserId)
       await limit([[`rt:tg:${ipKey(req.ip)}`, RETENTION_LIMITS.telegramPerIpHour, HOUR]])
       if (raw.on === false) {
-        if (!isReminderKind(raw.kind)) throw new AppError('invalid_input')
+        if (!isOptInKind(raw.kind)) throw new AppError('invalid_input')
         await R.remove(raw.kind, 'telegram', address)
       } else {
         const want = wanted(raw)
         await R.upsert({ kind: want.kind, channel: 'telegram', address, month: want.m, day: want.d, at: now() })
       }
       return telegramReminders(telegramUserId)
+    },
+
+    /** «یادآوری سالگردها» on /following: never an error for a reader who is signed out. */
+    async anniversaryReminder(user: SessionUser | null): Promise<AnniversaryReminderState> {
+      const available = retention.email
+      if (!user) return { available, signedIn: false, on: false }
+      return { available, signedIn: true, on: available && !!(await R.find('anniversary', 'email', user.email)) }
+    },
+
+    /** Turns «یادآوری سالگردها» on or off for the signed-in reader's own (verified) address: a message on the day a
+     * followed entry's anniversary comes round, read from the followed list the account keeps. No confirm link: the
+     * reader is signed in, and the address is the account's. Every message still carries a one-click unsubscribe. */
+    async setAnniversaryReminder(user: SessionUser | null, on: unknown): Promise<AnniversaryReminderState> {
+      if (!retention.email) throw new AppError('not_found')
+      if (!user) throw new AppError('unauthorized')
+      if (typeof on !== 'boolean') throw new AppError('invalid_input')
+      await limit([[`rt:ann:user:${user.id}`, RETENTION_LIMITS.accountPerHour, HOUR]])
+      if (on === true) await R.upsert({ kind: 'anniversary', channel: 'email', address: user.email, month: null, day: null, at: now() })
+      else await R.remove('anniversary', 'email', user.email)
+      return { available: true, signedIn: true, on: on === true }
     },
 
     /** /admin: counts only, never an address. */

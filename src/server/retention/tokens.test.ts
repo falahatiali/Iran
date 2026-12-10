@@ -26,5 +26,7 @@ test('a correctly signed claim with an impossible shape still opens to null', ()
   for (const claim of [
     { use: 'confirm', kind: 'birthday', email: 'a@b.test', m: 7, d: 31, expiresAt: 1 },
     { use: 'confirm', kind: 'daily', email: 'a@b.test', m: 1, d: 1, expiresAt: 1 },
-  ] as Claim[]) assert.equal(signer.open(signer.seal(claim)), null)
+    // «سالگردها» is never confirmed by mail: it belongs to a signed-in account
+    { use: 'confirm', kind: 'anniversary', email: 'a@b.test', m: null, d: null, expiresAt: 1 },
+  ] as unknown as Claim[]) assert.equal(signer.open(signer.seal(claim)), null)
 })

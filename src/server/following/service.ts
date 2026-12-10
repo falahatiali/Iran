@@ -13,7 +13,7 @@ export const FOLLOW = 'follow'
 const LIMITS = { writesPerHour: 240 } as const
 
 /** a reader's followed keys that still name something, newest first */
-export async function followsOf(db: Storage, userId: number, catalog: FollowCatalog = followCatalog()): Promise<FollowKey[]> {
+export async function followsOf(db: Pick<Storage, 'favorites'>, userId: number, catalog: FollowCatalog = followCatalog()): Promise<FollowKey[]> {
   return (await db.favorites.list(userId)).filter((f) => f.kind === FOLLOW && catalog.has(f.slug)).map((f) => f.slug as FollowKey)
 }
 

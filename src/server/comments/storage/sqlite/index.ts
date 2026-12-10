@@ -377,8 +377,8 @@ export function sqliteStorage(db: Store): Storage {
         return r ? toSubscription(r) : null
       },
       async due(q, afterId, limit) {
-        if (q.kind === 'daily') {
-          return (await db.all<Row>("SELECT * FROM retention_subscriptions WHERE kind = 'daily' AND id > ? ORDER BY id LIMIT ?", [afterId, limit])).map(toSubscription)
+        if (q.kind !== 'birthday') {
+          return (await db.all<Row>('SELECT * FROM retention_subscriptions WHERE kind = ? AND id > ? ORDER BY id LIMIT ?', [q.kind, afterId, limit])).map(toSubscription)
         }
         if (!q.days.length) return []
         const days = q.days.map(() => '(jalali_month = ? AND jalali_day = ?)').join(' OR ')

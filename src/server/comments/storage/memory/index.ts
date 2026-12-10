@@ -300,7 +300,7 @@ export function memoryStorage(): Storage {
       async find(kind, channel, address) { const have = findSub(kind, channel, address); return have ? copy(have) : null },
       async due(q, afterId, limit) {
         return [...subs.values()]
-          .filter((x) => x.id > afterId && x.kind === q.kind && (q.kind === 'daily' || q.days.some((d) => d.m === x.month && d.d === x.day)))
+          .filter((x) => x.id > afterId && x.kind === q.kind && (q.kind !== 'birthday' || q.days.some((d) => d.m === x.month && d.d === x.day)))
           .sort((a, b) => a.id - b.id).slice(0, limit).map(copy)
       },
       async claim(id, key) {
