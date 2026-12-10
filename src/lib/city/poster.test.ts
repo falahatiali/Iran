@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { getCity } from '../../data/cities'
-import { posterModel, cityPosterJobs } from '../../server/cities/poster'
+import { posterModel, cityPosterJobs } from './posterModel'
 import { isPosterSize, nameSlot, posterFooter, NAME_MAX, POSTER_SIZES, posterImage, posterPath, posterSvg, sanitizeName } from './poster'
 
 const measure = (s: string, _f: unknown, size: number) => s.length * size * 0.5

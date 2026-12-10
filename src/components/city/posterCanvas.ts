@@ -17,8 +17,8 @@ function loadImage(blob: Blob): Promise<HTMLImageElement> {
   })
 }
 
-export async function posterBlob(src: string, size: PosterSize, rawName: string): Promise<Blob> {
-  const base = await fetchBlob(src)
+export async function posterBlob(src: string | Blob, size: PosterSize, rawName: string): Promise<Blob> {
+  const base = typeof src === 'string' ? await fetchBlob(src) : src
   const name = sanitizeName(rawName)
   if (!name) return base
   const img = await loadImage(base)

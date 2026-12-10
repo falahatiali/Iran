@@ -9,7 +9,7 @@ import { historyCards, libraryCards, type GhazalIndexEntry, type SaadiIndex } fr
 import { birthdayCards } from '../src/server/birthday/og'
 import { compareCard, twinCards } from '../src/server/retention/og'
 import { passportCards } from '../src/server/passport/og'
-import { cityPosterJobs } from '../src/server/cities/poster'
+import { cityPosterJobs, genericCityPosterJob } from '../src/lib/city/posterModel'
 import { tehranToday } from '../src/data/festivals/upcoming'
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -77,7 +77,7 @@ async function main() {
     drawn++
   }
   // «زادگاه من» posters: their own sizes and layout (src/lib/city/poster.ts), same fonts, same manifest
-  const posters = cityPosterJobs(new Date().getFullYear())
+  const posters = [...cityPosterJobs(new Date().getFullYear()), genericCityPosterJob()]
   for (const job of posters) {
     const file = path.join(outDir, job.rel)
     const digest = createHash('sha1').update(VERSION + job.canvas + JSON.stringify(job.model)).digest('hex')
