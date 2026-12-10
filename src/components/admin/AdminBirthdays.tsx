@@ -6,12 +6,13 @@ import { adminBirthdayCsv, adminBirthdayReport } from '../../server/birthdayApi'
 import type { AdminBirthdayRow, BirthdayCount, BirthdayReport } from '../../lib/birthday/types'
 import { errorText, num, strings } from '../comments/strings'
 import { fa } from '../../lib/format'
+import { isShareMethod, type ShareMethod } from '../../lib/birthday/share'
 
 const t = strings('fa')
 const SOURCE: Record<string, string> = { web: 'سایت', telegram_miniapp: 'مینی‌اپ تلگرام' }
 const DEVICE: Record<string, string> = { mobile: 'گوشی', tablet: 'تبلت', desktop: 'رایانه', unknown: 'نامعلوم' }
 const CAL: Record<string, string> = { jalali: 'خورشیدی', gregorian: 'میلادی' }
-const SHARE: Record<string, string> = { web_share: 'هم‌رسانی دستگاه', copy: 'رونوشت پیوند', telegram: 'تلگرام' }
+const SHARE: Record<ShareMethod, string> = { web_share: 'هم‌رسانی دستگاه', copy: 'رونوشت پیوند', telegram: 'تلگرام', save: 'ذخیرهٔ تصویر' }
 const BREAKDOWNS: { key: keyof BirthdayReport['breakdowns']; label: string; map?: Record<string, string> }[] = [
   { key: 'device', label: 'دستگاه', map: DEVICE },
   { key: 'os', label: 'سیستم‌عامل' },
@@ -192,7 +193,7 @@ function Row({ r }: { r: AdminBirthdayRow }) {
       <td dir="ltr">{r.country ?? '—'}<br /><small>{r.clientLanguage ?? r.language?.split(',')[0] ?? '—'}</small></td>
       <td dir="ltr">{r.screen ?? '—'}<br /><small>{r.timeZone ?? (r.tzOffset != null ? `UTC${r.tzOffset >= 0 ? '+' : ''}${r.tzOffset / 60}` : '—')}</small></td>
       <td dir="ltr">{r.referrerHost ?? '—'}{r.utm ? <><br /><small>{r.utm}</small></> : null}</td>
-      <td>{r.sharedAt ? SHARE[r.shareMethod ?? ''] ?? r.shareMethod : '—'}</td>
+      <td>{r.sharedAt ? (isShareMethod(r.shareMethod) ? SHARE[r.shareMethod] : r.shareMethod) : '—'}</td>
       <td dir="ltr"><code>{r.visitor ?? '—'}</code></td>
     </tr>
   )

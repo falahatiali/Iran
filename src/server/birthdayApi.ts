@@ -7,6 +7,7 @@ import type { BirthdayRequestFacts } from './birthday/lookups'
 import { verifyInitData } from './telegram/initData'
 import { checkCsrf, current, facts, guard, obj } from './http'
 import { resolveBirthday } from '../lib/birthday/date'
+import type { ShareMethod } from '../lib/birthday/share'
 import type { BirthdayDay, BirthdayReport } from '../lib/birthday/types'
 import { tehranToday } from '../data/festivals/upcoming'
 
@@ -42,7 +43,7 @@ export const recordBirthdayLookup = createServerFn({ method: 'POST' })
     return s.recordBirthdayLookup(await current(s), data, lookupFacts(data.initData))
   }))
 
-type ShareIn = { id: number; method: 'web_share' | 'copy' | 'telegram' }
+type ShareIn = { id: number; method: ShareMethod }
 export const markBirthdayShared = createServerFn({ method: 'POST' })
   .validator((d: ShareIn) => obj<ShareIn>(d))
   .handler(async ({ data }) => guard(async (s): Promise<{ marked: boolean }> => {
