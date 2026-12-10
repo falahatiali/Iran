@@ -1,8 +1,8 @@
 # Return-visit features
 
 Everything around «تولد تو در تاریخ ایران» that gives a reader a reason to come back. The discovery features work for
-any visitor, with no account, no session and no cookie of their own; only the two reminders collect a contact, and
-even they never need a site account.
+any visitor, with no account, no session and no cookie of their own; only the reminders collect a contact, and only
+the anniversary reminder (for followed entries, `docs/following.md`) needs a site account.
 
 | feature | where | data | stored |
 |---|---|---|---|
@@ -14,6 +14,7 @@ even they never need a site account.
 | today | `/today` | `onThisDay` for the reader's Tehran day | nothing |
 | birthday reminder | the birthday page, the Mini App | the day's highlights, once a year | a confirmed subscription |
 | daily digest | `/today`, the birthday page, the Mini App home | one sourced entry of the day | a confirmed subscription |
+| anniversary reminder | `/following`, signed in | the anniversaries of the followed entries that come round today | a subscription to the account's address |
 
 All public reads are `GET` server functions in `src/server/retentionApi.ts` that depend only on their input
 (`cacheSafety.test.ts`). The quiz never sends its answer before the pick: `getDailyQuiz` returns the prompt and four
@@ -49,7 +50,11 @@ once and kept in the comments database).
   The confirm and unsubscribe pages act from their own script (a POST with the CSRF token), so a mail scanner that
   only fetches the link changes nothing.
 
-No step reads or needs a site session. A stale or forged Telegram launch, an expired or edited link: each is a calm
+- **Anniversary reminder.** Email only, for a signed-in reader, to the account's verified address, switched on and
+  off on `/following` (no confirm mail; 20 changes an hour). It cannot be asked for through the public form or a
+  confirm link. See `docs/following.md`.
+
+Apart from the anniversary reminder, no step reads or needs a site session. A stale or forged Telegram launch, an expired or edited link: each is a calm
 line on the page, never an error.
 
 ### Sending
@@ -58,7 +63,10 @@ line on the page, never an error.
 
 - to every daily subscriber, the day's entry (`daily:<Solar Hijri date>`);
 - to every birthday subscriber whose Solar Hijri birthday is today, the day's highlights (`birthday:<Solar Hijri
-  year>`); on 29 Esfand of a common year, 30 Esfand birthdays too.
+  year>`); on 29 Esfand of a common year, 30 Esfand birthdays too;
+- to every anniversary subscriber whose followed entries have an anniversary on today's Gregorian day (in Tehran),
+  those anniversaries (`anniversary:<Solar Hijri date>`); nothing on a day with none. A subscription whose account is
+  gone is dropped.
 
 `src/server/retention/scheduler.ts` runs it in the app process 30 s after start and then every 5 minutes; Nitro starts
 it with the server (`server/plugins/retention.ts`, registered in `vite.config.ts`). No cron and no extra container.
