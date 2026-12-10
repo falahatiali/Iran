@@ -1,72 +1,94 @@
-# تولد تو در تاریخ ایران
+# تولد تو در تاریخ ایران: «شناسنامهٔ تاریخی روز تو»
 
 `/birthday` lets a reader pick a birthday (Solar Hijri by default, Gregorian on a toggle, the year optional) and see
-what the site's own, sourced material says about that day. Nothing on the page is generated: every line comes from
-a dossier entry, a festival page or the rulers table, each with its source.
+the day's «شناسنامهٔ تاریخی»: what the site's own, sourced material says about that day. Nothing on the page is
+generated: every line comes from a dossier entry, a festival page, the rulers table, the ancient day names or Wikidata,
+each with its source. There is no AI section (removed 2026-12-10: it made factual errors; see «The story» below).
 
-## What the reveal shows
+## What the page shows, in order
 
 | part | from | when |
 |---|---|---|
-| events of the day | `onThisDay` (dated dossier entries, by Gregorian month-day) | the exact day, or the nearest dated days |
-| notables and events of the day | `src/data/notables` (Wikidata, built by `scripts/notables.ts`) | always: every Gregorian day has some |
-| festival of the day, next festival | `src/data/festivals` | always (next festival); the banner only on a festival day |
-| the month and what its name means | the month's name-day feast page (`name_meaning` and its cites) | always |
+| the day in three calendars | Solar Hijri, Gregorian, lunar Hijri (`hijriLunar`, arithmetic, marked «تقریبی») | lunar only with a year |
+| the ancient day name, its meaning, its feast | `src/data/calendar/ancientDays.ts` (30 names, Avestan form, sources) | always; the 31st has none |
+| «روایت روز تو» | `src/lib/birthday/story.ts`: at most 4 sentences from a fixed template, each linked to an item on the page | always |
 | age, days lived, weekday, next birthday | `src/lib/birthday/age.ts` | with a year |
+| the month: meaning, feast, next festival, a verse | the month's feast page (`name_meaning`, cites); a verse only with a ganjoor.net link | always (verse: Mehr) |
+| «هم‌روزهای تو» (births) | dossier births and Wikidata notables, most notable first | always: every day has its own |
+| «در همین روز» (events) | dated dossier entries and Wikidata events, by importance (`importance.ts`, tested) | the exact day, else the nearest |
+| «لحظهٔ شگفت» | `src/server/birthday/wonder.ts`: years since Cyrus took Babylon (539 BCE, sourced), no year 0 | always |
 | who reigned in that year | the dynasties and rulers table | with a year, only for years a ruler of a dynasty covers |
+| «یادشان گرامی» (deaths) | the same sources, folded (`<details>`) | when there are any on that very day |
+
+**Dates**: from 1800 on (`MODERN_FROM` in `src/server/birthday/items.ts`) an item matches by its Solar Hijri day and shows
+the Solar Hijri date; older items match by their Gregorian day and show it with «م» / «پ.م». A date that is a span, a
+pair of Old/New Style dates or a date in another calendar (`isSingleDay` in `src/lib/daily/parseDate.ts`) is never
+shown as one exact day here. Items from the days around (up to 3 days) carry the chip «نزدیک روز تو» and fill in only
+when the day itself is thin (fewer than 4 births, or no events). All numbers are in Persian digits.
+
+**Importance** (`src/lib/birthday/importance.ts`): a dossier entry scores 70 + 10 per source (up to 3); a Wikidata item
+scores its number of Wikipedia editions; trivia (firsts of a brand, sports results, the like; `TRIVIA`) scores at most
+1 and is never pulled in from a nearby day. A site entry wins over a Wikidata item for the same thing on the same date.
+
+**The ancient day name**: day *n* of a Solar Hijri month takes the *n*-th of the 30 names, the same rule the site's
+festival calendar follows (Mehregan 16 Mehr, Abangan 10 Aban); when the day's name is the month's name, the day is the
+month's feast (in Dey: days 1, 8, 15 and 23). The ancient months had 30 days, so the 31st has no name and the page says
+so plainly («بی‌نام»); 30 Esfand is انارام. Today's Zoroastrian calendars (Shahanshahi, Qadimi, Fasli) count days
+differently; the page says this in «این نام‌ها از کجاست؟». Sources: Encyclopaedia Iranica «Calendars i», and the
+Wikipedia articles on the Zoroastrian calendar (after Boyce 1982) and the Amesha Spentas.
 
 Without a year the Gregorian day is approximate («در بیشتر سال‌ها»): the same Solar Hijri day can fall a day apart in
 the Gregorian calendar from year to year. Without a year, 30 Esfand is taken from the latest leap year.
 
-Coverage today: of 366 Solar Hijri days, 109 have an exact dated event, 19 are a festival day, 122 have one or the other
-(those are in the sitemap; the rest are `noindex`), and every other day shows the nearest dated events.
+Coverage (2026-12-10): all 366 days have at least one birth on that very day (average 13.5 exact items a day), 265
+have an exact event, 354 a death; 15 days are a month's name-day feast, 6 days (the 31sts) have no ancient name. Every
+day has something of its own, so all 366 are in the sitemap (`indexableBirthdayKeys`, `hasOwnDay`).
 
 ## Notables and events of the day (Wikidata)
-
-«نامداران و رویدادهای این روز» lists births and deaths of notable Iranians and dated events of Iran's history on the
-birthday's Gregorian day, grouped (events, births, deaths), the most notable first (by the number of Wikipedia
-editions with an article), at most 12 per group; the heading gives the day's total. Each line links its Persian
-Wikipedia article and cites the Wikidata item that states the date.
 
 - **Data**: `src/data/notables/notables.json`, built by hand with `npx tsx scripts/notables.ts` (the build never
   fetches). `NOTABLES_RAW=/path/rows.json` keeps the raw query rows so a re-run only re-cleans.
 - **Who**: humans with citizenship of Iran, Pahlavi, Qajar, Safavid or Afsharid Iran or Persia (`NOTABLE_STATES`) with
   at least 5 Wikipedia editions and a Persian article; events whose country, participant or place is one of those,
-  with at least 3 editions and a Persian article.
+  with at least 3 editions and a Persian article. Project pages (namespaced titles such as «ویکی‌پدیا:…») are skipped.
 - **Rules** (`src/data/notables/build.ts`, tested): day-precision dates only; a person or event with two different
   dates for the same thing is left out, not guessed; deprecated statements are ignored; Wikidata's astronomical
   years become BCE years (-0329 → 330 BCE); labels and descriptions are re-read from the entity API because the query
   service drops the zero-width non-joiner; event descriptions are not used (they are often another item's); the
   site's spellings apply (e.g. «شاهزاده رضا پهلوی»); never-named names are dropped.
-- Wikidata is CC0; only titles and short descriptions are used, with links to the articles. No images.
-- The narrative («روایت هوش مصنوعی») gets up to 8 of them as facts (ids `w1`…), so it is richer too.
-
-Coverage with notables: every one of the 366 Solar Hijri days shows at least 5 sourced items of its own (average
-13.6, from 0.47 exact items before).
+- Wikidata is CC0; only titles and short descriptions are used, with links to the articles. No images: births show a
+  monogram until portraits with a free licence and per-file attribution are chosen.
 
 The rulers card deliberately skips the Islamic Republic period (`NO_REIGN_CARD` in `src/server/birthday/day.ts`): a
 year in that range shows age, events of the year (if any) and festivals, but no "who reigned" card.
 
-## AI sections
+## The story
 
-After the sourced sections, two AI sections may load, each in its own frame and only when the AI layer is on:
-
-1. «روایت هوش مصنوعی»: written only from the sourced facts already on the page, each paragraph citing them.
-2. «بیشتر از این روز»: more events of the day that the AI writes from its own knowledge, in a dashed amber frame with
-   the badge «تولید هوش مصنوعی — تأییدنشده» and a note that they may hold errors and are not part of the site's sourced
-   data. It is kept apart from the sourced events, never stored as site data, and never in the share cards or SEO markup.
-
-If AI is off, neither shows. If the story fails, it shows one calm line with a «دوباره امتحان کن» button that asks
-again (disabled while the request is in flight; failures are never cached, so it really reaches the provider, within
-the usual per-IP limits and circuit breaker); «بیشتر از این روز» shows nothing at all on any
-failure, so it appears only when the AI returned valid events. The sourced page is untouched either way. See
-`docs/ai.md`.
+«روایت روز تو» is at most four plain sentences, built by `storyLines` from a fixed template: the ancient day (and its
+feast), the first person born on that very day, the first event on that very day, and the wonder. Each sentence is a
+link to the item it comes from. Nothing is written by an AI. The AI layer (`src/server/ai`) is kept for a later,
+separate feature; no page uses it now.
 
 ## Sharing
 
-The share link and card carry only day and month: `/birthday/<MM-DD>` (Solar Hijri) and `/og/birthday/<MM-DD>.jpg`
-(366 cards, made by `scripts/og.ts` at build time). The year never leaves the reader's device in a URL.
-In the Telegram Mini App the deep link is `startapp=birthday-MMDD` (`birthday` alone opens the picker).
+- **Cards** (`/card/birthday/<MM-DD>/<size>`, `size` = `story` 1080×1920, `post` 1080×1350, `x` 1200×675): drawn on
+  request by `src/server/birthday/cardRender.ts` with resvg and the fonts in `scripts/og/fonts` (Vazirmatn, embedded,
+  so the card looks the same everywhere). One big line («من آبان‌روزم»), the feast or the meaning of the day, the most
+  notable twin of that very day, the date; a faint girih lattice; iiraan.com/birthday. The SVG is
+  `src/lib/og/dayCard.ts`, the words `src/lib/birthday/cardText.ts` (both pure, tested).
+- **A name** (`?n=`) is optional and cleaned by `cleanName` (`src/lib/birthday/cardName.ts`): Persian or Latin letters,
+  marks, ZWNJ and spaces only, at most 24 characters; everything else is dropped. Cards without a name are kept in
+  memory; at most two cards are drawn at a time, and when busy or on any error the route redirects (302) to the day's
+  prebuilt card. `@resvg/resvg-js` is a runtime dependency for this (native; never bundled, see `vite.config.ts`).
+- **The card page** `/birthday/card/<MM-DD>?n=…` shows the card and leads to the day and to the reader's own; its
+  og:image and twitter:image are the X-size card with the same name, so a shared link previews the card itself. It is
+  `noindex` and never prerendered.
+- **The share bar**: the name, the size, a live preview; «هم‌رسانی» hands the image file itself to the system share
+  sheet where it takes files (the link otherwise); «ذخیرهٔ تصویر» downloads it; Telegram and «رونوشت پیوند کارت» share the
+  card page. The method is noted on the lookup (`SHARE_METHODS`: web_share, copy, telegram, save).
+- The link-preview card of each day page is `/og/birthday/<MM-DD>.jpg` (366 cards, `scripts/og.ts` at build time, with
+  the same words as the share card). The year never leaves the reader's device in a URL or on a card.
+- In the Telegram Mini App the deep link is `startapp=birthday-MMDD` (`birthday` alone opens the picker).
 
 ## The lookup log
 
@@ -94,6 +116,7 @@ and `utm_source`; the newest lookups with paging; and a CSV of everything (formu
 ## Deploying
 
 - The `/birthday/*` pages are public and cacheable; the log goes through POST, so a CDN cache does not lose lookups.
-  After deploying, purge the Cloudflare cache for `/birthday*` and `/og/birthday/*` so the new pages and cards show.
+  After deploying, purge the Cloudflare cache for `/birthday*`, `/og/birthday/*` and `/card/birthday/*` so the new
+  pages and cards show.
 - The report needs `ADMIN_EMAILS` to name the admin account.
 - Screenshots (not CI): `scripts/birthday-shots.ts`, its header says how to run it.

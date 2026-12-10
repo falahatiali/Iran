@@ -1,6 +1,7 @@
-/* «تولد تو در تاریخ ایران» against the production build: pick a day and see it, open a shared day's page (with
- * its card), refuse days that do not exist, run it inside the Telegram Mini App with the main button, and keep
- * the lookup log for the admin only. */
+/* «تولد تو در تاریخ ایران» against the production build: pick a day and see its «شناسنامهٔ تاریخی» (three calendars,
+ * the ancient day name, twins, events, the remembered), open a shared day's page, draw and share its cards, refuse days
+ * that do not exist, run it inside the Telegram Mini App with the main button, and keep the lookup log for the admin
+ * only. */
 import { test, expect, hydrated } from './fixtures'
 import { mockTelegram, signedInitData, tgFire, tgState } from './telegramMock'
 import { accountTrigger, birthdayAdminEmail, asNewVisitor, dismissConsent, loginWithPassword, openAccountMenu, registerAndVerify, signOutViaMenu, test as accounts, unique } from './accounts'
@@ -33,7 +34,73 @@ test.describe('birthday in history', () => {
     await expect(page.getByRole('region', { name: 'سال تولد' })).toContainText('پهلوی')
     expect((await logged).ok()).toBe(true)
     await expect(page.locator('.bd-permalink a')).toHaveAttribute('href', '/birthday/11-10')
-    await expect(page.locator('.bd-share-card')).toHaveAttribute('src', '/og/birthday/11-10.jpg')
+    await expect(page.locator('.bd-share-card')).toHaveAttribute('src', '/card/birthday/11-10/story')
+  })
+
+  test('the day passport: three calendars, the ancient day name with its feast, births first, the dead folded away, no AI text', async ({ page }) => {
+    await page.goto('/birthday/08-10')
+    await hydrated(page)
+    await expect(page.locator('.bd-kicker').first()).toHaveText('شناسنامهٔ تاریخی روز تو')
+    const cals = page.locator('.bd-cals dd')
+    await expect(cals).toHaveCount(3)
+    const ancient = page.getByRole('region', { name: 'روز تو در گاه‌شمار ایران باستان' })
+    await expect(ancient.locator('.bd-ancient-name')).toHaveText('آبان\u200Cروز')
+    await expect(ancient.locator('.bd-banner')).toContainText('جشن آبانگان')
+    await expect(ancient.locator('.bd-ancient-src a').first()).toHaveAttribute('href', /^https:\/\/www\.iranicaonline\.org\//)
+    // births come before the day's events, and the deaths are folded until asked for
+    const order = await page.locator('.bd-result > section').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))
+    expect(order.indexOf('هم‌روزهای تو')).toBeGreaterThan(-1)
+    expect(order.indexOf('هم‌روزهای تو')).toBeLessThan(order.indexOf('در همین روز'))
+    const remembered = page.locator('details.bd-remember')
+    if (await remembered.count()) await expect(remembered).not.toHaveAttribute('open', '')
+    await expect(page.locator('.bd-ai')).toHaveCount(0)
+    await expect(page.getByText('تأییدنشده')).toHaveCount(0)
+    // the story: at most four sentences, each a link to something on the page or its source
+    const story = page.locator('.bd-story-text a')
+    expect(await story.count()).toBeGreaterThan(0)
+    expect(await story.count()).toBeLessThanOrEqual(4)
+    // Persian digits only, in what the page shows of the day
+    const shown = await page.locator('.bd-cals, .bd-title, .bd-story-text, .bd-twin-date, .bd-event-y, .bd-wonder-text, .bd-remember-date, .bd-life').allInnerTexts()
+    expect(shown.join(' ')).not.toMatch(/[0-9]/)
+  })
+
+  test('the 31st: no invented ancient name, said plainly', async ({ page }) => {
+    await page.goto('/birthday/06-31')
+    await expect(page.locator('.bd-ancient-name')).toHaveText('بی‌نام')
+    await expect(page.locator('.bd-ancient-mean')).toContainText('نامی نداشت')
+  })
+
+  test('share cards: drawn by the server in three sizes, a name only in its cleaned form, a card page whose preview is the card', async ({ request }) => {
+    const sizes = { story: [1080, 1920], post: [1080, 1350], x: [1200, 675] } as const
+    for (const [size, [w, h]] of Object.entries(sizes)) {
+      const res = await request.get(`/card/birthday/08-10/${size}?n=${encodeURIComponent('سارا')}`, { maxRedirects: 0 })
+      expect(res.status(), size).toBe(200)
+      expect(res.headers()['content-type']).toBe('image/png')
+      const png = await res.body()
+      expect(png.readUInt32BE(16), `${size} width`).toBe(w)
+      expect(png.readUInt32BE(20), `${size} height`).toBe(h)
+    }
+    expect((await request.get('/card/birthday/08-10/huge')).status()).toBe(404)
+    expect((await request.get('/card/birthday/07-31/story')).status()).toBe(404)
+    const html = await (await request.get(`/birthday/card/08-10?n=${encodeURIComponent('سارا<script>')}`)).text()
+    expect(html).not.toContain('<script>alert')
+    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/card\/birthday\/08-10\/x\?n=%D8%B3%D8%A7%D8%B1%D8%A7script"/)
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+    expect(html).toContain('noindex')
+    expect(html).toContain('من آبان\u200Cروزم')
+  })
+
+  test('the share bar: a name and a size redraw the card, which can be saved as an image', async ({ page }) => {
+    await page.goto('/birthday/07-16')
+    await hydrated(page)
+    const bar = page.locator('.bd-share')
+    await bar.scrollIntoViewIfNeeded()
+    await bar.getByRole('textbox').fill('سارا')
+    await expect(bar.locator('.bd-share-card')).toHaveAttribute('src', `/card/birthday/07-16/story?n=${encodeURIComponent('سارا')}`)
+    await bar.getByRole('radio', { name: 'ایکس' }).click()
+    await expect(bar.locator('.bd-share-card')).toHaveAttribute('src', `/card/birthday/07-16/x?n=${encodeURIComponent('سارا')}`)
+    await expect.poll(() => bar.locator('.bd-share-card').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1200)
+    await expect(bar.getByRole('link', { name: 'ذخیرهٔ تصویر' })).toHaveAttribute('download', 'iiraan-birthday-07-16-x.png')
   })
 
   test('anonymous, no sign-up: the whole discovery works (sourced events, notables), without an error', async ({ browser }) => {
@@ -51,10 +118,10 @@ test.describe('birthday in history', () => {
       await page.getByRole('button', { name: 'ببین در تاریخ چه گذشته' }).click()
       await expect(page.locator('.bd-title')).toHaveText('۲۸ امرداد')
       await expect(page.locator('.bd-event').first()).toBeVisible()
-      const notables = page.getByRole('region', { name: 'نامداران و رویدادهای این روز' })
-      await expect(notables.locator('.bd-notable').first()).toBeVisible()
-      await expect(notables.locator('.bd-notable-name').first()).toHaveAttribute('href', /^https:\/\/fa\.wikipedia\.org\/wiki\//)
-      await expect(notables.locator('.bd-notable-src a', { hasText: 'ویکی‌داده' }).first()).toHaveAttribute('href', /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/)
+      const twins = page.getByRole('region', { name: 'هم‌روزهای تو' })
+      await expect(twins.locator('.bd-twin').first()).toBeVisible()
+      await expect(twins.locator('.bd-twin-name').first()).toHaveAttribute('href', /^https:\/\/fa\.wikipedia\.org\/wiki\//)
+      await expect(twins.locator('.bd-item-src a', { hasText: 'ویکی‌داده' }).first()).toHaveAttribute('href', /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/)
       expect(errors).toEqual([])
       expect(failed).toEqual([])
       expect((await ctx.cookies()).some((c) => /session/i.test(c.name))).toBe(false)
@@ -63,11 +130,12 @@ test.describe('birthday in history', () => {
     }
   })
 
-  test('the notables of a day: grouped, cited, in the server HTML (sourced, so for search too)', async ({ request }) => {
+  test('the twins and events of a day: cited, in the server HTML (sourced, so for search too)', async ({ request }) => {
     const html = await (await request.get('/birthday/08-04')).text()
-    expect(html).toContain('نامداران و رویدادهای این روز')
+    expect(html).toContain('هم‌روزهای تو')
     expect(html).toContain('https://www.wikidata.org/wiki/Q')
-    expect(html).toContain('زادروز نامداران ایرانی')
+    expect(html).toContain('شهریورروز')
+    expect(html).toContain('/og/birthday/08-04.jpg')
   })
 
   test('the optional birth time: the exact moment in Tehran, day or night, minutes lived; logged with the lookup', async ({ page }) => {
