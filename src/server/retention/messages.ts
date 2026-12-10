@@ -5,7 +5,9 @@ import { fa } from '../../lib/format'
 import type { DayHighlights } from '../../lib/retention/compare'
 import type { DailyPick } from './content'
 import type { Outbound } from './channels'
-import type { ReminderKind } from '../../lib/retention/remind'
+import type { OptInKind } from '../../lib/retention/remind'
+import type { Anniversary } from '../../lib/following/types'
+import { anniversaryNumber } from '../../lib/following/occurrence'
 import { MONTHS } from '../../data/festivals/calendar'
 
 type Event = { y: number; title: string; page: string; sources: { title: string }[] }
@@ -82,8 +84,36 @@ export function dailyMessage(o: { siteUrl: string; pick: DailyPick; label: { wee
   })
 }
 
+/** «یادآوری سالگردها»: the followed entries' anniversaries that come round today, each with the date as the source
+ * writes it and its first source. `year` is today's Gregorian year, to say which anniversary it is. */
+export function anniversaryMessage(o: { siteUrl: string; items: Anniversary[]; label: { weekday: string; jalali: string }; year: number; unsubscribe: string }): Outbound {
+  const head = `${o.label.weekday} ${o.label.jalali}`
+  const lines = o.items.map((a) => {
+    const n = anniversaryNumber(a.y, o.year)
+    const what = a.title.includes(a.page) ? a.title : `${a.title} (${a.page})`
+    return { line: `${n ? `${fa(n)}مین سالگرد: ` : ''}${what}`, when: `تاریخ در منبع: ${a.when}`, src: source(a), href: `${o.siteUrl}${a.href}` }
+  })
+  const first = o.items[0]
+  const more = o.items.length > 1 ? ` و ${fa(o.items.length - 1)} سالگرد دیگر` : ''
+  return compose({
+    siteUrl: o.siteUrl,
+    subject: `سالگرد امروز: ${clip(first.title, 70)}${more}`,
+    title: 'سالگردهای امروز',
+    preheader: clip(lines[0].line, 110),
+    lines: [`امروز، ${head}، سالگرد این روزهاست از آنچه دنبال می‌کنی:`, ...lines.flatMap((l) => [l.line, l.when, ...(l.src ? [l.src] : []), l.href])],
+    button: { href: `${o.siteUrl}/following`, label: 'دنبال‌شده‌های من' },
+    telegram: [
+      `<b>سالگردهای امروز</b> · ${tg(head)}`, '',
+      ...lines.flatMap((l) => [`• <b><a href="${tg(l.href)}">${tg(l.line)}</a></b>`, tg(l.when), ...(l.src ? [`<i>${tg(l.src)}</i>`] : [])]),
+    ],
+    unsubscribe: o.unsubscribe,
+    stopLabel: 'لغو یادآوری سالگردها',
+    en: 'Anniversaries of what you follow on Iran History, from sourced records. One click unsubscribes.',
+  })
+}
+
 /** The double opt-in mail: nothing is stored until this link is opened. */
-export function confirmMail(o: { siteUrl: string; kind: ReminderKind; link: string; m: number | null; d: number | null; ttlDays: number }) {
+export function confirmMail(o: { siteUrl: string; kind: OptInKind; link: string; m: number | null; d: number | null; ttlDays: number }) {
   const what = o.kind === 'birthday' && o.m && o.d
     ? `هر سال در زادروزت (${fa(o.d)} ${MONTHS[o.m - 1]}) برگ تاریخ همان روز را برایت بفرستیم`
     : 'هر روز یک رویداد منبع‌دار از تاریخ ایران در همان روز برایت بفرستیم'

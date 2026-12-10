@@ -1,5 +1,6 @@
-/* The sender: once the Tehran clock passes the send hour, every daily subscriber gets the day's event and every
- * subscriber whose birthday is today gets the day's page. Run it as often as you like, from as many processes as
+/* The sender: once the Tehran clock passes the send hour, every daily subscriber gets the day's event, every
+ * subscriber whose birthday is today gets the day's page, and every anniversary subscriber whose followed entries have
+ * an anniversary today gets those (key `anniversary:<Solar Hijri date>`; none today, no message). Run it as often as you like, from as many processes as
  * you like: each message is claimed in the database before it is sent (key `daily:<Solar Hijri date>` or
  * `birthday:<Solar Hijri year>`), so a restart, an overlapping run or the second blue/green container never sends it
  * twice. A failed send gives its claim back for the next run; a crash between sending and recording loses at most
@@ -10,9 +11,10 @@ import { isLeapJalali } from '../../data/festivals/calendar'
 import { RecipientGone, type Notifier, type Outbound } from './channels'
 import { dailyPick } from './content'
 import { dayHighlights } from './compare'
-import { birthdayMessage, dailyMessage } from './messages'
+import { anniversaryMessage, birthdayMessage, dailyMessage } from './messages'
 import type { TokenSigner } from './tokens'
 import type { ReminderChannel } from '../../lib/retention/remind'
+import type { Anniversary } from '../../lib/following/types'
 
 export interface JobDeps {
   repo: RetentionRepository
@@ -25,7 +27,13 @@ export interface JobDeps {
   /** between two Telegram messages, to stay well inside its ~30 a second */
   sleep?: (ms: number) => Promise<void>
   log?: (line: string) => void
+  /** the anniversaries that come round on this Gregorian day for the account with this address: null when there is
+   * no such account any more (the subscription is then dropped). Without it, no anniversary messages are sent. */
+  anniversaries?: (address: string, today: YMD) => Promise<Anniversary[] | null>
 }
+
+/** one subscriber's message, given its unsubscribe link */
+type Letter = (unsubscribe: string) => Outbound
 
 export interface RunReport { sent: number; failed: number; dropped: number }
 
@@ -52,10 +60,13 @@ export function retentionJob(deps: JobDeps) {
   const stopLink = (s: Subscription) =>
     `${deps.siteUrl}/remind/stop?t=${deps.tokens.seal({ use: 'unsubscribe', kind: s.kind, channel: s.channel, address: s.address })}`
 
-  async function deliver(subs: AsyncIterable<Subscription>, key: string, compose: (unsubscribe: string) => Outbound, report: RunReport) {
+  /** `letter` is the subscriber's message, or null for nothing to send to this one today */
+  async function deliver(subs: AsyncIterable<Subscription>, key: string, letter: (s: Subscription) => Promise<Letter | null>, report: RunReport) {
     for await (const s of subs) {
       const notifier = deps.notifiers[s.channel]
-      if (!notifier || !(await deps.repo.claim(s.id, key, now()))) continue
+      if (!notifier) continue
+      const compose = await letter(s)
+      if (!compose || !(await deps.repo.claim(s.id, key, now()))) continue
       try {
         await notifier.send(s.address, compose(stopLink(s)))
         await deps.repo.markSent(s.id, key, now())
@@ -95,10 +106,24 @@ export function retentionJob(deps: JobDeps) {
       const pick = dailyPick(g)
       if (pick) {
         const label = dualLabel(g)
-        await deliver(pages({ kind: 'daily' }), `daily:${date}`, (unsubscribe) => dailyMessage({ siteUrl: deps.siteUrl, pick, label, unsubscribe }), report)
+        await deliver(pages({ kind: 'daily' }), `daily:${date}`, async () => (unsubscribe) => dailyMessage({ siteUrl: deps.siteUrl, pick, label, unsubscribe }), report)
       }
       const day = await dayHighlights(j, j)
-      await deliver(pages({ kind: 'birthday', days: birthdaysOn(j) }), `birthday:${j.y}`, (unsubscribe) => birthdayMessage({ siteUrl: deps.siteUrl, day, unsubscribe }), report)
+      await deliver(pages({ kind: 'birthday', days: birthdaysOn(j) }), `birthday:${j.y}`, async () => (unsubscribe) => birthdayMessage({ siteUrl: deps.siteUrl, day, unsubscribe }), report)
+      const lookup = deps.anniversaries
+      if (lookup) {
+        const label = dualLabel(g)
+        await deliver(pages({ kind: 'anniversary' }), `anniversary:${date}`, async (s) => {
+          const items = await lookup(s.address, g)
+          if (items === null) {
+            // the account is gone (deleted, or its address changed): so is what this subscription hung on
+            await deps.repo.remove(s.kind, s.channel, s.address)
+            report.dropped++
+            return null
+          }
+          return items.length ? (unsubscribe) => anniversaryMessage({ siteUrl: deps.siteUrl, items, label, year: g.y, unsubscribe }) : null
+        }, report)
+      }
       if (report.sent || report.failed || report.dropped) log(`${date}: sent ${report.sent}, failed ${report.failed}, dropped ${report.dropped}`)
       return report
     },
