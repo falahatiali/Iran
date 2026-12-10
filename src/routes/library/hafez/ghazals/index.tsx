@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { libraryHead } from '../../../../components/library/head'
 import { GhazalsPage } from '../../../../components/library/hafez/GhazalsPage'
-import { GHAZALS_PATH } from '../../../../data/library/hafez'
+import { GHAZALS_PATH } from '../../../../data/library/hafez/paths'
 import { divan } from '../../../../data/library/hafez/repository'
 import { seo } from '../../../../lib/seo'
 
@@ -10,7 +10,9 @@ export const Route = createFileRoute('/library/hafez/ghazals/')({
   beforeLoad: async ({ search }) => {
     const letter = (search as Record<string, unknown>).letter
     if (typeof letter !== 'string') return
-    const hit = (await divan.letters()).find((l) => l.letter === letter)
+    // the repository (one lazy import per ghazal) loads here only for an old link, so it stays out of the shared entry
+    const { divan: d } = await import('../../../../data/library/hafez/repository')
+    const hit = (await d.letters()).find((l) => l.letter === letter)
     if (hit) throw redirect({ to: '/library/hafez/ghazals/$harf', params: { harf: hit.slug }, statusCode: 301 })
   },
   loader: async () => {

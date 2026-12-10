@@ -7,10 +7,11 @@ import { openConsent } from './ConsentBanner'
 import { gaEnabled } from '../lib/analytics'
 import { clarityEnabled } from '../lib/clarity'
 import { Shamseh } from './Ornament'
-import { AccountButton, AccountDrawer } from './account/AccountButton'
+import { AccountButton } from './account/AccountButton'
+import { NavIcon } from './nav/NavIcon'
 import { Dropdown } from './nav/Dropdown'
 import { NavLink } from './nav/NavLink'
-import { activeGroup, isActive, navFor } from './nav/menu'
+import { activeGroup, isActive, isCurrent, navFor } from './nav/menu'
 import './nav/nav.css'
 
 // The search dialog and its index (all dynasties, rulers, events and places) load on first use, not with every page.
@@ -33,6 +34,8 @@ export function Header() {
     return () => window.removeEventListener('keydown', k)
   }, [])
   const nav = navFor(locale)
+  // Persian: five destinations, a bottom bar on phones instead of the drawer
+  const bottomBar = locale === 'fa'
   const current = activeGroup(nav, pathname)
   const [dd, setDd] = useState<string | null>(null)
   const [acc, setAcc] = useState<string | null>(current)
@@ -53,7 +56,7 @@ export function Header() {
           <Link to="/" className="flex items-center gap-2 font-black text-lg min-h-11"><Shamseh className="size-8" /><span className="text-gilded">{locale === 'en' ? 'Iran History' : 'تاریخ ایران'}</span></Link>
           <nav aria-label={locale === 'en' ? 'Main navigation' : 'ناوبری اصلی'} className="ih-nav hidden lg:flex items-center gap-1">
             {nav.map((e) => e.kind === 'link' ? (
-              <NavLink key={e.href} href={e.href} aria-current={here(e.href)} className={`ih-dd-trigger ${here(e.href) ? 'ih-dd-active' : ''}`}>{e.label}</NavLink>
+              <NavLink key={e.href} href={e.href} title={e.hint} aria-current={isCurrent(e, pathname) ? 'page' : undefined} className={`ih-dd-trigger ${isCurrent(e, pathname) ? 'ih-dd-active' : ''}`}>{e.icon && <NavIcon kind={e.icon} />}{e.label}</NavLink>
             ) : (
               <Dropdown key={e.id} testId={`nav-${e.id}`} label={e.label} special={e.special} active={current === e.id} open={dd === e.id} onOpenChange={(o) => setDd(o ? e.id : null)}>
                 {e.items.map((i) => (
@@ -76,16 +79,15 @@ export function Header() {
                 {locale === 'en' ? 'فا' : 'EN'}
               </a>
             )}
-            <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className="glass rounded-full px-5 py-2.5 text-sm flex items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11" aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
+            <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className={`${bottomBar ? 'hidden lg:flex' : 'flex'} glass rounded-full px-5 py-2.5 text-sm items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11`} aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
               <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>
             {locale === 'fa' && <AccountButton open={dd === 'account'} onOpenChange={(o) => setDd(o ? 'account' : null)} />}
-            <button id="mobile-nav-toggle" type="button" className="lg:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>
+            {!bottomBar && <button id="mobile-nav-toggle" type="button" className="lg:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>}
           </div>
         </div>
-        {menu && (
+        {menu && !bottomBar && (
           <nav id="mobile-nav" aria-label={locale === 'en' ? 'Mobile navigation' : 'ناوبری موبایل'} className="ih-drawer lg:hidden">
-            {locale === 'fa' && <AccountDrawer onNavigate={() => setMenu(false)} />}
             {nav.map((e) => e.kind === 'link' ? (
               <div key={e.href} className="ih-acc-section"><NavLink href={e.href} aria-current={here(e.href)} className="ih-acc-link" onClick={() => setMenu(false)}>{e.label}</NavLink></div>
             ) : (
@@ -105,6 +107,18 @@ export function Header() {
         )}
         <ScrollProgress />
       </header>
+      {bottomBar && (
+        <nav aria-label="ناوبری پایین" className="ih-bottom lg:hidden">
+          {nav.map((e) => e.kind === 'link' && (
+            <NavLink key={e.href} href={e.href} aria-current={isCurrent(e, pathname) ? 'page' : undefined} className="ih-bottom-item">
+              {e.icon && <NavIcon kind={e.icon} />}<span>{e.label}</span>
+            </NavLink>
+          ))}
+          <button type="button" className="ih-bottom-item" onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} aria-label="جست‌وجو">
+            <NavIcon kind="search" /><span aria-hidden="true">جست‌وجو</span>
+          </button>
+        </nav>
+      )}
       {searchUsed && <Suspense fallback={null}><SearchDialog open={open} onClose={() => setOpen(false)} /></Suspense>}
     </>
   )
@@ -124,7 +138,7 @@ export function BackToTop() {
       aria-label={isEn ? 'Back to top' : 'بازگشت به بالا'}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       tabIndex={show ? 0 : -1}
-      className={`fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 grid place-items-center size-12 rounded-full bg-gradient-to-br from-gold to-[#9c6f1f] text-night text-xl font-black shadow-lg shadow-gold/30 transition-[opacity,scale] duration-300 motion-reduce:transition-none ${show ? 'opacity-100 scale-100 hover:scale-110 active:scale-[.92]' : 'opacity-0 scale-60 pointer-events-none'}`}
+      className={`fixed bottom-[calc(var(--bottom-nav-h,0px)+6rem)] right-4 lg:bottom-6 sm:right-6 z-40 grid place-items-center size-12 rounded-full bg-gradient-to-br from-gold to-[#9c6f1f] text-night text-xl font-black shadow-lg shadow-gold/30 transition-[opacity,scale] duration-300 motion-reduce:transition-none ${show ? 'opacity-100 scale-100 hover:scale-110 active:scale-[.92]' : 'opacity-0 scale-60 pointer-events-none'}`}
     >↑</button>
   )
 }
@@ -132,6 +146,7 @@ export function BackToTop() {
 export function Footer() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isEn = pathname.startsWith('/en')
+  if (pathname === '/') return <HomeFooter />
   const t = isEn
     ? {
         brand: 'Iran History',
@@ -247,6 +262,29 @@ export function Footer() {
           </div>
         </div>
       </div>
+    </footer>
+  )
+}
+
+/** The home page's own footer: five doors and nothing more (the full list lives on /explore). There is no contact
+ * page; «تماس» goes where the site already sends feedback, the project's GitHub issues. */
+export const HOME_FOOTER_LINKS = [
+  { href: '/explore', label: 'کاوش' },
+  { href: '/about', label: 'دربارهٔ ما' },
+  { href: '/about#refs-h', label: 'منابع' },
+  { href: '/about#privacy', label: 'حریم خصوصی' },
+  { href: 'https://github.com/falahatiali/Iran/issues', label: 'تماس', external: true },
+] as const
+
+function HomeFooter() {
+  return (
+    <footer className="site-footer home-footer border-t border-gold/20 bg-[#071b1d]">
+      <nav aria-label="پیوندهای پانویس" className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-2 px-4 py-6 text-sm text-ivory/75">
+        {HOME_FOOTER_LINKS.map((l) => (
+          <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center px-3 hover:text-gold" {...('external' in l ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+        ))}
+        {(gaEnabled() || clarityEnabled()) && <button type="button" onClick={openConsent} className="inline-flex min-h-11 items-center px-3 hover:text-gold">تنظیمات کوکی</button>}
+      </nav>
     </footer>
   )
 }

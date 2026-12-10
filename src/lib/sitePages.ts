@@ -19,6 +19,11 @@ export interface SitePage {
 export const SITE_PAGES: readonly SitePage[] = [
   { key: 'home', fa: { path: '/', label: 'خانه', sub: 'تاریخ ایران' } },
   {
+    key: 'explore', searchable: true,
+    fa: { path: '/explore', label: 'کاوش', sub: 'همهٔ سایت در یک صفحه: دودمان‌ها، رویدادها، کتابخانه و بخش‌های روزانه' },
+    keywords: 'کاوش همه بخش ها فهرست دودمان ها پادشاهان نقشه سایت explore all pages index dynasties',
+  },
+  {
     key: 'library', searchable: true,
     fa: { path: '/library', label: 'کتابخانهٔ ادبیات', sub: 'گنجینهٔ ادب پارسی، قفسه به قفسه' },
     keywords: 'ادبیات کتابخانه گنجینه ادب پارسی شعر فارسی منطق الطیر منطق‌الطیر عطار سیمرغ هفت وادی شاهنامه حافظ سعدی مولوی نظامی خیام literature library Persian poetry Attar Conference of the Birds',

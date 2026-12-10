@@ -14,7 +14,6 @@ import { EMPTY_READING, type ReadingState } from '../../lib/progress/reading'
 import { progressStore } from '../../lib/progress/store'
 import { EMPTY_QUIZ, QUIZ_STORE_KEY, parseQuizState } from '../../lib/retention/quiz'
 import { isoDate, tehranToday } from '../../lib/daily/calendar'
-import { announce } from './announce'
 import { installPassportSync } from './sync'
 import { PassportToasts } from './PassportToasts'
 import './passport.css'
@@ -50,7 +49,10 @@ export function PassportTracker() {
       if (!isEngaged(rule, { activeMs, depth })) return
       window.clearInterval(timer)
       window.removeEventListener('scroll', seen)
-      void announce(passportStore.earn([rule.id]), document.title.replace(SUFFIX, '').trim())
+      const r = passportStore.earn([rule.id])
+      const title = document.title.replace(SUFFIX, '').trim()
+      // the badges and catalog code loads only when a stamp is earned, not with every page
+      void import('./announce').then((m) => m.announce(r, title)).catch(() => {})
     }, TICK)
     window.addEventListener('scroll', seen, { passive: true })
     return () => { window.clearInterval(timer); window.removeEventListener('scroll', seen) }

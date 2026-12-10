@@ -1,8 +1,6 @@
 import { defineConfig } from 'nitro/config'
 import { isLocaleEnabled } from './src/lib/locales'
-
-const MONTH = 60 * 60 * 24 * 30
-const PRIVATE = 'private, no-store'
+import { CACHE_BY_PATH, cacheControl } from './src/server/cachePolicy'
 
 /** Telegram Web (web.telegram.org/k and /a) shows a Mini App in an iframe; the phone and desktop apps use a webview,
  * which needs no frame permission. Only the Mini App's own paths may be framed, and only by Telegram Web. */
@@ -26,7 +24,7 @@ export function csp({ frameAncestors = [] as string[], scripts = [] as string[] 
 /** The Mini App: framable by Telegram Web, allowed to load Telegram's script, and kept by no shared cache (it is
  * a per-reader surface: a verified Telegram user, their own game; its HTML never needs the edge). */
 const MINI_APP_HEADERS = {
-  'Cache-Control': PRIVATE,
+  'Cache-Control': cacheControl('/tg'),
   'Content-Security-Policy': csp({ frameAncestors: TELEGRAM_FRAME_ANCESTORS, scripts: [TELEGRAM_SCRIPT_ORIGIN] }),
   // X-Frame-Options has no allow-list form, and route rules can only override /**'s SAMEORIGIN, not drop it: it is
   // emptied here. Browsers ignore X-Frame-Options anyway once a CSP frame-ancestors is present (HTML standard,
@@ -43,10 +41,10 @@ export default defineConfig({
           '/en/**': { redirect: { to: '/**', status: 302 } },
         }
       : {}),
-    // HTML and routes: always revalidate, but without `no-store`, which bars the back/forward cache
+    // Cache-Control comes from src/server/cachePolicy.ts (the reasons are there); this file only applies it by path
     '/**': {
       headers: {
-        'Cache-Control': 'public, max-age=0, s-maxage=120, stale-while-revalidate=60',
+        'Cache-Control': cacheControl('/**'),
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'SAMEORIGIN',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -54,36 +52,11 @@ export default defineConfig({
         'Content-Security-Policy': csp(),
       },
     },
-    // Anything that depends on who is asking is private: server functions, the admin pages, and the pages whose HTML
-    // is rendered for the signed-in reader (the account forms, the panel, profiles: a profile shows its owner more).
-    // Note: Cloudflare's own cache rule may ignore these headers; docs/accounts.md says which paths it must bypass.
-    '/_serverFn/**': { headers: { 'Cache-Control': PRIVATE } },
-    '/admin/**': { headers: { 'Cache-Control': PRIVATE } },
-    '/account/**': { headers: { 'Cache-Control': PRIVATE } },
-    '/me': { headers: { 'Cache-Control': PRIVATE } },
-    '/u/**': { headers: { 'Cache-Control': PRIVATE } },
-    // the anniversary calendar (docs/following.md): the same for everyone who asks with the same link; calendars poll
-    // it about daily, and the edge may keep a copy for a few hours
-    '/calendar/**': { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600' } },
+    // every other path of the policy (private: server functions, admin, account, profiles; immutable assets; …).
+    // Cloudflare's own cache rule may ignore these headers; docs/accounts.md says which paths it must bypass.
+    ...Object.fromEntries(Object.keys(CACHE_BY_PATH).filter((p) => p !== '/**' && !p.startsWith('/tg')).map((p) => [p, { headers: { 'Cache-Control': cacheControl(p) } }])),
     '/tg': { headers: MINI_APP_HEADERS },
     '/tg/**': { headers: MINI_APP_HEADERS },
-    // Immutable cache for hashed assets
-    '/assets/**': {
-      headers: {
-        'Cache-Control': 'public, max-age=31536000, immutable',
-      },
-    },
-    // Fonts and media keep their names when edited, so cache them for a month and refresh in the background
-    '/fonts/**': {
-      headers: {
-        'Cache-Control': `public, max-age=${MONTH}, stale-while-revalidate=${MONTH}`,
-      },
-    },
-    '/media/**': {
-      headers: {
-        'Cache-Control': `public, max-age=${MONTH}, stale-while-revalidate=${MONTH}`,
-      },
-    },
   },
   // Return 404 for missing assets instead of serving HTML
   errorHandler: './server/error.ts',

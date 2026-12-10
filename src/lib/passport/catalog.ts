@@ -19,6 +19,7 @@ export const SPECIAL_LABELS: Record<SpecialStamp, { name: string; hint: string; 
   today: { name: 'امروز در تاریخ ایران', hint: 'رویدادهای همین روز سال را بخوان', href: '/today' },
   quiz: { name: 'آزمونک روز', hint: 'به پرسش یک روز پاسخ بده', href: '/quiz' },
   'quiz-week': { name: 'هفت روز پیاپی', hint: 'هفت روز پشت هم به آزمونک روز درست پاسخ بده', href: '/quiz' },
+  caravan: { name: 'نخستین منزل کاروان', hint: 'در صفحهٔ اول راهی برگزین و نخستین منزلش را به پایان ببر', href: '/' },
 }
 
 export const allDynasties = (c: PassportCatalog): PassportDynasty[] => c.eras.flatMap((e) => e.dynasties)

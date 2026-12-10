@@ -1,22 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { rubaiAnchor } from '../../../data/library/khayyam'
-import type { HedayatEdition, HedayatQuatrain, QuatrainNotes } from '../../../data/library/khayyam/types'
+import type { HedayatEdition, QuatrainNotes } from '../../../data/library/khayyam/types'
 import { Crumb, Note, Rubai, Status, TEXT_CREDIT, fa } from './parts'
+import { STATUS_FILTERS, type StatusFilter } from './statusFilters'
 import '../naskh.css'
 import './khayyam.css'
-
-export const STATUS_FILTERS = {
-  all: { label: 'همه', test: () => true },
-  core: { label: 'بی‌ستاره', test: (q: HedayatQuatrain) => !q.doubtful },
-  doubtful: { label: 'ستاره‌دار (مشکوک)', test: (q: HedayatQuatrain) => q.doubtful },
-  both: { label: 'در هر دو گزینش', test: (q: HedayatQuatrain) => q.fg !== null },
-} as const
 
 /** a chip is marked by our own state, not by the router's partial match on the search */
 const EXACT = { exact: true, includeSearch: true } as const
 
-export type StatusFilter = keyof typeof STATUS_FILTERS
 
 export function RubaiyatPage({ edition, notes, theme, status }: { edition: HedayatEdition; notes: QuatrainNotes; theme?: string; status: StatusFilter }) {
   const [open, setOpen] = useState(false)

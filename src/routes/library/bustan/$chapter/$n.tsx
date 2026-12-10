@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../../components/library/head'
 import { SectionPage } from '../../../../components/library/saadi/SectionPage'
-import { BOOKS, chapterPath, sectionPath } from '../../../../data/library/saadi'
+import { BOOK_HEADS } from '../../../../data/library/saadi/heads'
+import { chapterPath, sectionPath } from '../../../../data/library/saadi/paths'
 import { saadiSectionDescription, saadiSectionTitle } from '../../../../data/library/seoText'
 import { loadSection } from '../../../../data/library/saadi/load'
 import meta from '../../../../data/library/saadi/text/meta.json'
@@ -15,10 +16,10 @@ export const Route = createFileRoute('/library/bustan/$chapter/$n')({
     if (!m) return {}
     const first = m.s.blocks[0]
     const line = 'p' in first ? first.p.split(/\s+/).slice(0, 14).join(' ') : `${first.l[0]} / ${first.l[1]}`
-    const title = saadiSectionTitle(BOOKS.bustan.title, m.s.title, m.chapterTitle, first)
+    const title = saadiSectionTitle(BOOK_HEADS.bustan.title, m.s.title, m.chapterTitle, first)
     const s = seo({
       title,
-      description: composeDescription(...saadiSectionDescription(BOOKS.bustan.title, m.chapterTitle, m.s)),
+      description: composeDescription(...saadiSectionDescription(BOOK_HEADS.bustan.title, m.chapterTitle, m.s)),
       path: sectionPath('bustan', m.s.chapter, m.s.n),
       image: ogImage('bustan', `${m.s.chapter}-${m.s.n}`),
     })

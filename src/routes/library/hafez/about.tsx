@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../components/library/head'
 import { AboutPage } from '../../../components/library/hafez/AboutPage'
-import { ABOUT_PATH } from '../../../data/library/hafez'
+import { ABOUT_PATH } from '../../../data/library/hafez/paths'
 import { seo } from '../../../lib/seo'
 
 export const Route = createFileRoute('/library/hafez/about')({

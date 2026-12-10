@@ -12,7 +12,6 @@ const jsonLd = (page: Page): Promise<Array<Record<string, any>>> => page.evaluat
     return d['@graph'] ?? [d]
   }))
 
-const isPhone = (testInfo: { project: { name: string } }) => testInfo.project.name === 'mobile'
 
 test('landing: every festival has a card, the ring marks the dated ones, the countdown runs after hydration', async ({ page }) => {
   await page.goto('/festivals')
@@ -76,18 +75,15 @@ test('an unknown festival is a 404', async ({ page }) => {
   expect(res?.status()).toBe(404)
 })
 
-test('the home box and the menu lead to the festivals', async ({ page }, testInfo) => {
-  await page.goto('/')
+test('the explore box and the explore list lead to the festivals', async ({ page }) => {
+  await page.goto('/explore')
   await hydrated(page)
   const box = page.getByRole('region', { name: 'جشن‌های ایرانی' })
   await box.scrollIntoViewIfNeeded()
   await box.getByRole('link', { name: /همهٔ جشن‌ها/ }).click()
   await expect(page).toHaveURL(/\/festivals$/)
-  if (!isPhone(testInfo)) {
-    const nav = page.getByRole('navigation', { name: 'ناوبری اصلی' })
-    await nav.getByRole('button', { name: 'تاریخ' }).click()
-    await expect(nav.getByTestId('nav-history').getByRole('menuitem', { name: /جشن‌های ایرانی/ })).toBeVisible()
-  }
+  await page.goto('/explore')
+  await expect(page.getByTestId('explore-catalog').getByRole('link', { name: /جشن‌های ایرانی/ }).first()).toHaveAttribute('href', '/festivals')
 })
 
 test('with reduced motion the ring is drawn still', async ({ browser }) => {

@@ -1,0 +1,7 @@
+.ex-catalog { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.ex-group { border: 1px solid rgb(217 180 90 / .18); border-radius: 1.25rem; padding: 1.1rem 1.1rem .6rem; background: rgb(246 239 225 / .02); }
+.ex-title { font-weight: 900; font-size: 1.15rem; color: #f2d68b; }
+.ex-blurb { margin-block: .25rem .5rem; font-size: .85rem; color: rgb(246 239 225 / .6); }
+.ex-links a { display: flex; flex-direction: column; justify-content: center; min-block-size: 2.75rem; padding: .35rem .5rem; border-radius: .7rem; color: rgb(246 239 225 / .88); }
+.ex-links a:hover, .ex-links a:focus-visible { background: rgb(217 180 90 / .1); color: #f2d68b; outline: none; }
+.ex-links small { font-size: .74rem; color: rgb(246 239 225 / .5); }

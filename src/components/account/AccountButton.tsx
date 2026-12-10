@@ -82,25 +82,3 @@ export function AccountButton({ open, onOpenChange }: { open: boolean; onOpenCha
     </Dropdown>
   )
 }
-
-/** The account part of the mobile drawer. */
-export function AccountDrawer({ onNavigate }: { onNavigate: () => void }) {
-  const { me, loaded } = useSession()
-  const out = useSignOut(onNavigate)
-  if (!loaded || !me) {
-    return (
-      <div className="ih-drawer-account" aria-label="حساب کاربری" role="group">
-        <NavLink href="/account/login" className="ih-drawer-primary" onClick={onNavigate}>ورود</NavLink>
-        <NavLink href="/account/register" onClick={onNavigate}>ثبت‌نام</NavLink>
-      </div>
-    )
-  }
-  const name = shownName(me)
-  return (
-    <div className="ih-drawer-account" aria-label="حساب کاربری" role="group">
-      <p className="ih-drawer-who"><Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={34} /><span className="truncate">{name}</span></p>
-      {accountLinks(me).map((l) => <NavLink key={l.href} href={l.href} onClick={onNavigate}>{l.label}</NavLink>)}
-      <button type="button" className="ih-a-menu-out" onClick={out}>خروج</button>
-    </div>
-  )
-}

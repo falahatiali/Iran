@@ -2,8 +2,9 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { type Para, type SourceId, SOURCES, sourceById } from '../../../data/library/hafez'
 import type { Bayt, Meaning } from '../../../data/library/hafez/types'
+import { fa } from './num'
 
-export const fa = (n: number) => n.toLocaleString('fa-IR')
+export { fa }
 
 /** A bayt, each hemistich on its own half of the line. */
 export function BaytLines({ b, className = '' }: { b: Pick<Bayt, 'l'>; className?: string }) {

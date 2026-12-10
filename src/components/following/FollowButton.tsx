@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { followKey, type FollowKind } from '../../lib/following/keys'
 import { useSession } from '../comments/session'
 import { toggleFollow } from './sync'
+import { trackEvent } from '../../lib/metrics'
 import { useIsFollowing } from './useFollows'
 import './following.css'
 
@@ -16,6 +17,7 @@ export function FollowButton({ kind, slug, name }: { kind: FollowKind; slug: str
     const next = !on
     const ok = await toggleFollow(key, next)
     setHint(!ok ? 'failed' : next ? (me ? 'account' : 'local') : null)
+    if (ok && next) trackEvent('follow_add', { kind })
   }
   return (
     <span className="fw-follow" data-testid="follow-button">

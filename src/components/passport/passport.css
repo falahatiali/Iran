@@ -130,7 +130,7 @@
 .pp-hint-sub a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 4px; }
 
 /* the notices: small, at the top, never in the way */
-.pp-toasts { position: fixed; z-index: 45; inset-block-start: 4.75rem; inset-inline: .75rem; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: .5rem; pointer-events: none; }
+.pp-toasts { position: fixed; z-index: 46; inset-block-end: calc(var(--bottom-nav-h, 0px) + .75rem); inset-inline: .75rem; margin-inline: auto; max-inline-size: 26rem; display: grid; gap: .5rem; pointer-events: none; }
 .pp-toast {
   pointer-events: auto; display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem .55rem .9rem; border-radius: 1.1rem;
   background: rgb(15 31 75 / .96); border: 1px solid rgb(217 180 90 / .55); box-shadow: 0 18px 40px -16px rgb(0 0 0 / .85);

@@ -6,6 +6,12 @@ export const gaEnabled = (prod: boolean = import.meta.env?.PROD ?? false, id: st
 
 type Gtag = (...args: unknown[]) => void
 
+/** A page view is a new path or query; a move to an anchor on the same page (/#river, /#d-elam) is not. */
+export function isPageChange(from: { pathname: string; searchStr?: string } | undefined, to: { pathname: string; searchStr?: string }): boolean {
+  if (!from) return false
+  return from.pathname !== to.pathname || (from.searchStr ?? '') !== (to.searchStr ?? '')
+}
+
 /** Client-side navigations; the first page_view comes from the config call in /ga-init.js. */
 export function trackPageView(href: string) {
   const gtag = (window as unknown as { gtag?: Gtag }).gtag

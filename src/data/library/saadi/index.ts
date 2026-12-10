@@ -2,8 +2,10 @@
  * Texts and meanings are from Ganjoor's open data (./text, see scripts/extract-ganjoor-saadi.py);
  * every sentence of prose below carries the ids of the sources it rests on. «نگاه ما» is kept apart, in `ourView`. */
 import type { SaadiBook } from './paths'
+import { BOOK_HEADS } from './heads'
 
 export * from './paths'
+export * from './heads'
 
 export interface SdSource {
   id: string
@@ -56,11 +58,11 @@ export const SAADI_NAME = 'ابومحمد مشرف‌الدین مصلح بن ع
 export const BOOKS: Record<SaadiBook, BookContent> = {
   bustan: {
     slug: 'bustan',
-    title: 'بوستان سعدی',
+    title: BOOK_HEADS.bustan.title,
     kicker: 'مثنوی · اخلاق · حکایت',
-    description: 'بوستان سعدی کامل: دیباچه و هر ده باب، ۲۳۰ بخش با متن کامل از گنجور، معنی بیت به بیت و خلاصهٔ هر بخش؛ با درآمدی مستند دربارهٔ کتاب و زندگی سعدی.',
+    description: BOOK_HEADS.bustan.description,
     opening: { chapter: 'niyayesh', n: 1 },
-    unit: 'بخش',
+    unit: BOOK_HEADS.bustan.unit,
     facts: [
       { label: 'سروده', value: '۶۵۵ ق / ۱۲۵۷ م' },
       { label: 'قالب', value: 'مثنوی، نزدیک به ۴۱۰۰ بیت' },
@@ -79,11 +81,11 @@ export const BOOKS: Record<SaadiBook, BookContent> = {
   },
   golestan: {
     slug: 'golestan',
-    title: 'گلستان سعدی',
+    title: BOOK_HEADS.golestan.title,
     kicker: 'نثر مسجّع · حکایت · حکمت',
-    description: 'گلستان سعدی کامل: دیباچه و هر هشت باب، حکایت به حکایت با متن کامل از گنجور، معنی بند به بند و خلاصهٔ هر حکایت؛ با درآمدی مستند دربارهٔ کتاب.',
+    description: BOOK_HEADS.golestan.description,
     opening: { chapter: 'dibache', n: 1, starts: 'به چه کار آیدت' },
-    unit: 'حکایت',
+    unit: BOOK_HEADS.golestan.unit,
     facts: [
       { label: 'نوشته', value: '۶۵۶ ق / ۱۲۵۸ م' },
       { label: 'قالب', value: 'نثر آمیخته با شعر' },

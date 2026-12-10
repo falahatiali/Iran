@@ -4,6 +4,7 @@ import { dualLabel, isoDate, parseIso } from '../../lib/daily/calendar'
 import { applyGuess, archiveDates, candlesLeft, dayBefore, EMPTY_STATE, MAX_GUESSES, potentialScore, puzzleNumber, runOn, shareText, streakMultiplier, visibleClues, type ChistanState, type Puzzle, type Reveal } from '../../lib/chistan/game'
 import { play, setSoundOn, soundOn } from '../../lib/chistan/sound'
 import { fa } from '../../lib/format'
+import { trackEvent } from '../../lib/metrics'
 import { SITE_URL } from '../../lib/seo'
 import { track } from '../../lib/engagement'
 import { useProgress } from '../../lib/progress/useProgress'
@@ -118,6 +119,7 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
       else if (next.done) { setShake((s) => s + 1); play('lose'); setSaid('آخرین شمع هم خاموش شد. بازی تمام شد.') }
       else { setShake((s) => s + 1); setFresh(next.guesses.length); play('wrong'); window.setTimeout(() => play('open'), 380); setSaid(`${f.name} نبود. سرنخ ${fa(next.guesses.length + 1)} گشوده شد.`) }
       if (next.done) track('game_finish', { game: 'chistan', puzzle: puzzleNumber(date), won: next.won ? 1 : 0, guesses: next.guesses.length })
+      if (next.done && next.won) trackEvent('chistan_solved', { guesses: next.guesses.length, where: 'game' })
     } finally { setBusy(false) }
   }
   return (

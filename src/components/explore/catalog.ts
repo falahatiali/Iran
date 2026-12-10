@@ -1,0 +1,75 @@
+/* «کاوش»: every door of the site, grouped, in one list. The header keeps five destinations; whatever used to sit in
+ * its dropdowns (and on the old home page) is reachable from here. A test checks that every page the old menu and
+ * the footer linked to is still listed. */
+export interface ExploreLink { href: string; label: string; hint?: string }
+export interface ExploreGroup { id: string; title: string; blurb: string; links: readonly ExploreLink[] }
+
+export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
+  {
+    id: 'daily', title: 'هر روز', blurb: 'آنچه هر روز تازه می‌شود.',
+    links: [
+      { href: '/today', label: 'امروز در تاریخ ایران', hint: 'رویدادهای همین روز سال، با منبع' },
+      { href: '/chistan', label: 'چیستان تاریخ', hint: 'هر روز یک معما: «من کیستم؟»' },
+      { href: '/quiz', label: 'آزمونک روز', hint: 'یک پرسش کوتاه هر روز' },
+      { href: '/festivals', label: 'جشن‌های ایرانی', hint: 'از نوروز تا سده' },
+    ],
+  },
+  {
+    id: 'me', title: 'سفر من', blurb: 'آنچه فقط مال توست و در همین مرورگر می‌ماند.',
+    links: [
+      { href: '/passport', label: 'گذرنامهٔ تاریخ', hint: 'مُهر هر دودمانی که می‌خوانی' },
+      { href: '/birthday', label: 'تولد تو در تاریخ', hint: 'روز تولدت در تاریخ ایران' },
+      { href: '/birthday/compare', label: 'تولدت را با دیگران بسنج' },
+      { href: '/following', label: 'دنبال‌شده‌ها', hint: 'سالگردها در تقویم شما' },
+      { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
+      { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
+    ],
+  },
+  {
+    id: 'history', title: 'تاریخ', blurb: 'دودمان‌ها، فرمانروایان و گاه‌شمار.',
+    links: [
+      { href: '/timeline', label: 'گاه‌شمار سراسری' },
+      { href: '/kings', label: 'فرمانروایان در یک نگاه' },
+      { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
+      { href: '/king/darius-i', label: 'داریوش بزرگ' },
+      { href: '/darius', label: 'نیایش داریوش' },
+      { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
+      { href: '/property', label: 'حقوق مالکیت' },
+    ],
+  },
+  {
+    id: 'events', title: 'رویدادها', blurb: 'پرونده‌های بلند دربارهٔ چند رویداد کلیدی.',
+    links: [
+      { href: '/event/dey-1404', label: 'جاویدنامان ۱۸ و ۱۹ دی' },
+      { href: '/event/mashruteh', label: 'انقلاب مشروطه' },
+      { href: '/event/28-mordad', label: '۲۸ مرداد ۱۳۳۲' },
+      { href: '/event/jashn-2500', label: 'جشن‌های ۲۵۰۰ ساله' },
+      { href: '/battle/carrhae', label: 'نبرد حران' },
+    ],
+  },
+  {
+    id: 'library', title: 'ادبیات و اسناد', blurb: 'متن‌ها و سندها، با معنی و منبع.',
+    links: [
+      { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، خیام، عطار' },
+      { href: '/shahnameh', label: 'شاهنامه' },
+      { href: '/cylinder', label: 'استوانهٔ کوروش' },
+      { href: '/archives', label: 'بایگانی تخت‌جمشید' },
+    ],
+  },
+  {
+    id: 'places', title: 'جاها', blurb: 'تاریخ از دریچهٔ شهر و استان.',
+    links: [
+      { href: '/provinces', label: 'ایران من', hint: '۳۱ استان' },
+      { href: '/place/bisotun', label: 'بیستون' },
+    ],
+  },
+  {
+    id: 'about', title: 'دربارهٔ سایت', blurb: 'روش کار، منابع و حریم خصوصی.',
+    links: [
+      { href: '/about', label: 'روش‌شناسی و منابع' },
+      { href: '/about#privacy', label: 'حریم خصوصی' },
+    ],
+  },
+]
+
+export const exploreHrefs = (): string[] => EXPLORE_GROUPS.flatMap((g) => g.links.map((l) => l.href))

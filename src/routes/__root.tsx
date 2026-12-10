@@ -1,15 +1,13 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute, redirect, useRouter, useRouterState } from '@tanstack/react-router'
-import { MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import appCss from '../styles/app.css?url'
 import { BackToTop, Footer, Header } from '../components/Layout'
 import { Shamseh } from '../components/Ornament'
-import { ReadingTool } from '../components/ReadingTool'
 import { AccountSync } from '../components/account/AccountSync'
 import { FollowSync } from '../components/following/FollowSync'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
 import { VERSE_BOOT_SCRIPT } from '../lib/verseReader'
-import { GA_ID, gaEnabled, trackPageView } from '../lib/analytics'
+import { GA_ID, gaEnabled, isPageChange, trackPageView } from '../lib/analytics'
 import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
@@ -20,9 +18,15 @@ import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
 import { isMiniAppPath } from '../lib/telegram/links'
 import { TelegramBridge } from '../components/tg/TelegramBridge'
 import { TELEGRAM_SCRIPT } from '../lib/telegram/webapp'
+import { installReducedMotion } from '../lib/reducedMotion'
+
+// before the first render, so no animation starts before the reader's «reduce motion» setting is known
+installReducedMotion()
 
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
+// The reading settings button is not needed for the first paint (the boot script already applied the settings).
+const ReadingTool = lazy(() => import('../components/ReadingTool').then((m) => ({ default: m.ReadingTool })))
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
@@ -61,8 +65,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!gaEnabled()) return
     return router.subscribe('onResolved', (e) => {
-      // the initial load is counted by the config call; only count real client-side moves
-      if (!e.fromLocation || e.fromLocation.href === e.toLocation.href) return
+      // the initial load is counted by the config call; only a new path or query is a page view (not a hash move)
+      if (!isPageChange(e.fromLocation, e.toLocation)) return
       requestAnimationFrame(() => trackPageView(e.toLocation.href))
     })
   }, [router])
@@ -129,25 +133,25 @@ function RootLayout() {
   // the Telegram Mini App's own screens draw their own frame: no site header, footer, reading tool or comments
   if (miniApp) {
     return (
-      <MotionConfig reducedMotion="user">
+      <>
         <TelegramBridge />
         <main id="main"><Outlet /></main>
-      </MotionConfig>
+      </>
     )
   }
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <TelegramBridge />
       <Header />
       <main id="main"><Outlet /><ClientComments /></main>
       <Footer />
       <BackToTop />
-      <ReadingTool locale={isEn ? 'en' : 'fa'} />
+      <IdleReadingTool locale={isEn ? 'en' : 'fa'} />
       <ReadingTracker />
       <AccountSync />
       <PassportTracker />
       <FollowSync />
-    </MotionConfig>
+    </>
   )
 }
 
@@ -175,12 +179,26 @@ function RootError() {
   )
 }
 
-function ClientComments() {
+/** pages with nothing to comment on: the home page is the caravan's welcome, not an article */
+const NO_COMMENTS = new Set(['/'])
+
+/** true once the browser is idle after hydration: for UI that must never compete with the first paint */
+function useIdle(): boolean {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
     if (w.requestIdleCallback) w.requestIdleCallback(() => setReady(true), { timeout: 2500 })
     else setTimeout(() => setReady(true), 600)
   }, [])
-  return ready ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+  return ready
+}
+
+function ClientComments() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const ready = useIdle()
+  return ready && !NO_COMMENTS.has(pathname) ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+}
+
+function IdleReadingTool({ locale }: { locale: 'fa' | 'en' }) {
+  return useIdle() ? <Suspense fallback={null}><ReadingTool locale={locale} /></Suspense> : null
 }

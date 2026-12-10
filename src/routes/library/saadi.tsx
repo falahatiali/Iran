@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../components/library/head'
 import { AboutPage } from '../../components/library/saadi/AboutPage'
-import { SAADI_PATH } from '../../data/library/saadi'
+import { SAADI_PATH } from '../../data/library/saadi/paths'
 import { seo } from '../../lib/seo'
 
 export const Route = createFileRoute('/library/saadi')({

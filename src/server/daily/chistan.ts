@@ -150,3 +150,22 @@ export const guessable = (): Guessable[] => [...rulerIndex.values()]
     return { id: ruler.id, name: ruler.name, dynasty: dynasty.name, start: ruler.start, ...(other && other !== ruler.name ? { aliases: [other] } : {}) }
   })
   .sort((a, b) => a.start - b.start)
+
+export interface ChoiceQuiz { date: string; number: number; clue: Clue; options: { id: string; name: string }[] }
+
+/** The home page's short form of the day's riddle: its first clue and three names, one of them the answer. The other
+ * two come from the same pool of answers, from other dynasties (so the dynasty alone does not give it away), chosen
+ * and ordered by the date: every reader sees the same three. The answer is judged by `judge`, as in the game. */
+export function choiceQuiz(date: string): ChoiceQuiz {
+  const puzzle = buildPuzzle(date)
+  const answer = figureFor(puzzle.number)
+  const others = FIGURES.filter((f) => f.dynasty.slug !== answer.dynasty.slug)
+  const a = pickIndex(others.length, puzzle.number, 'chistan-choice-a')
+  const rest = others.filter((_, i) => i !== a)
+  const b = pickIndex(rest.length, puzzle.number, 'chistan-choice-b')
+  const names = [answer, others[a], rest[b]].map((f) => ({ id: f.ruler.id, name: f.ruler.name }))
+  const at = pickIndex(3, puzzle.number, 'chistan-choice-at')
+  const options = [names[1], names[2]]
+  options.splice(at, 0, names[0])
+  return { date, number: puzzle.number, clue: puzzle.clues[0], options }
+}

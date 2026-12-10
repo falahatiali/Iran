@@ -1,8 +1,8 @@
 import { test, expect, hydrated } from './fixtures'
 
-test.describe('«امروز با تاریخ ایران» on the home page', () => {
+test.describe('«امروز با تاریخ ایران» on /explore (it left the light home page)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/explore')
     await hydrated(page)
     await page.locator('#daily').scrollIntoViewIfNeeded()
   })
