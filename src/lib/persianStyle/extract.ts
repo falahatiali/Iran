@@ -37,7 +37,8 @@ export function extractUnits(file: string, source: string, opts: ExtractOptions)
       if (name !== undefined) {
         if (opts.verbatimKeys.has(name) || opts.ignoredKeys.has(name)) return
         nextKeys = [...keys, name]
-        nextMeta = meta || (name === 'description' && isSeoArgument(node))
+        // only a whole literal is the description; text inside a builder call (composeDescription …) is a part of one
+        nextMeta = name === 'description' && !!node.initializer && isWholeLiteral(node.initializer) && isSeoArgument(node)
         // the key itself is not text: visit only the value
         if (node.initializer) visit(node.initializer, nextKeys, nextMeta)
         return
@@ -83,6 +84,8 @@ function isSeoArgument(prop: ts.Node): boolean {
   if (!call || !ts.isObjectLiteralExpression(obj) || !ts.isCallExpression(call) || !ts.isIdentifier(call.expression) || call.expression.text !== 'seo') return false
   return !obj.properties.some((p) => ts.isPropertyAssignment(p) && propName(p.name) === 'noindex' && p.initializer.kind === ts.SyntaxKind.TrueKeyword)
 }
+
+const isWholeLiteral = (n: ts.Node) => ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)
 
 /** Code that can hold Persian characters without being prose: regexes, and `new RegExp('…')`. */
 function isIgnoredCode(node: ts.Node): boolean {
