@@ -6,6 +6,7 @@ import { followParam, FOLLOW_KIND_LABEL, slugOf, type FollowKey } from '../../li
 import type { Followable, FollowedEntry, FollowingView, Occurrence } from '../../lib/following/types'
 import { getFollowingView } from '../../server/followingApi'
 import { AddToCalendar } from './AddToCalendar'
+import { AnniversaryReminder } from './AnniversaryReminder'
 import { FollowButton } from './FollowButton'
 import { daysInCalendar, daysLabel, nthLabel } from './labels'
 import { useFollows } from './useFollows'
@@ -88,6 +89,7 @@ function Followed({ view }: { view: FollowingView }) {
       )}
       <AddToCalendar keys={keys} testId="calendar-followed" title="این سالگردها در تقویم شما"
         lead="تقویمتان این فهرست را دنبال می‌کند و هر روز به‌روز می‌شود. اگر بعداً چیزی را دنبال کنید یا کنار بگذارید، دوباره از همین‌جا بیفزایید." />
+      <AnniversaryReminder />
       <section aria-labelledby="fw-mine">
         <h2 id="fw-mine" className="fw-h2 fw-h2-out">آنچه دنبال می‌کنید</h2>
         <ul className="fw-grid">{view.followed.map((f) => <Entry key={f.key} f={f} />)}</ul>

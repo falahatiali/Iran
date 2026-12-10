@@ -7,7 +7,9 @@ import { errorText, num, strings } from '../comments/strings'
 
 const t = strings('fa')
 type Report = Extract<Awaited<ReturnType<typeof adminRetentionStats>>, { ok: true }>
-const KIND = { birthday: 'یادآوری تولد', daily: 'امروز در تاریخ ایران' } as const
+const KIND = { birthday: 'یادآوری تولد', daily: 'امروز در تاریخ ایران', anniversary: 'یادآوری سالگردها' } as const
+/** each reminder and the channels it can use («سالگردها» is email only: it belongs to a site account) */
+const CHANNELS = { birthday: ['email', 'telegram'], daily: ['email', 'telegram'], anniversary: ['email'] } as const
 const CHANNEL = { email: 'ایمیل', telegram: 'تلگرام' } as const
 
 const subs = (s: RetentionStats, kind: keyof typeof KIND, channel: keyof typeof CHANNEL) =>
@@ -33,7 +35,7 @@ export function AdminRetention() {
           <section className="ih-admin-panel" aria-labelledby="rt-subs-h">
             <h2 id="rt-subs-h" className="ih-admin-h2">مشترکان</h2>
             <ul className="ih-admin-stats ih-admin-stats-wide">
-              {(['birthday', 'daily'] as const).flatMap((k) => (['email', 'telegram'] as const).map((c) => (
+              {(['birthday', 'daily', 'anniversary'] as const).flatMap((k) => CHANNELS[k].map((c) => (
                 <li key={`${k}-${c}`} className="ih-admin-stat"><span className="ih-admin-stat-value">{num(subs(data.month, k, c), 'fa')}</span><span className="ih-admin-stat-label">{KIND[k]} · {CHANNEL[c]}</span></li>
               )))}
             </ul>
@@ -41,7 +43,7 @@ export function AdminRetention() {
           <section className="ih-admin-panel" aria-labelledby="rt-sent-h">
             <h2 id="rt-sent-h" className="ih-admin-h2">پیام‌های فرستاده‌شده</h2>
             <ul className="ih-admin-stats ih-admin-stats-wide">
-              {(['birthday', 'daily'] as const).flatMap((k) => [
+              {(['birthday', 'daily', 'anniversary'] as const).flatMap((k) => [
                 <li key={`${k}-d`} className="ih-admin-stat"><span className="ih-admin-stat-value">{num(sent(data.day, k), 'fa')}</span><span className="ih-admin-stat-label">{KIND[k]} · ۲۴ ساعت</span></li>,
                 <li key={`${k}-m`} className="ih-admin-stat"><span className="ih-admin-stat-value">{num(sent(data.month, k), 'fa')}</span><span className="ih-admin-stat-label">{KIND[k]} · ۳۰ روز</span></li>,
               ])}
