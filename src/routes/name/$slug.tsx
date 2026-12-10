@@ -1,3 +1,4 @@
+import { nameDescription } from '../../data/names/meta'
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { NamePage } from '../../components/names/NamePage'
 import { seo } from '../../lib/seo'
@@ -16,7 +17,7 @@ export const Route = createFileRoute('/name/$slug')({
     const n = loaderData.entry
     return seo({
       title: `معنی نام ${n.name}${n.meaning ? `: ${n.meaning}` : ''}`,
-      description: `نام ${n.name}${n.meaning ? ` یعنی «${n.meaning}»` : ''}. ریشهٔ آن${n.cuneiform ? '، صورتش به خط میخی پارسی باستان' : ''}${n.pahlavi ? '، صورت پهلوی‌اش' : ''}${n.shahnameh ? '، جایش در شاهنامه' : ''} و هم‌نام‌هایش در تاریخ ایران، با منبع.`,
+      description: nameDescription(n, loaderData.people),
       path: namePath(n.slug),
       image: nameCardImage(n.slug),
     })

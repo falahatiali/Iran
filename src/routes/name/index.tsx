@@ -1,3 +1,4 @@
+import { composeDescription, firstFitting } from '../../lib/metaDescription'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { NameHome } from '../../components/names/NameHome'
 import { seo } from '../../lib/seo'
@@ -20,7 +21,10 @@ export const Route = createFileRoute('/name/')({
   },
   head: ({ loaderData }) => seo({
     title: 'نام تو در تاریخ: معنا و ریشهٔ نام‌های ایرانی',
-    description: `نامت را بنویس و ببین چه معنایی دارد، از کدام زبان کهن ایرانی آمده، به خط میخی یا پهلوی چگونه نوشته می‌شد، کجای شاهنامه آمده و چه کسانی در تاریخ ایران هم‌نام تو بوده‌اند. ${fa(loaderData?.index.length ?? '')} نام، هر کدام با منبع.`,
+    description: composeDescription(
+      'نامت را بنویس و ببین چه معنایی دارد، از کدام زبان کهن ایرانی آمده و چه کسانی در تاریخ ایران هم‌نام تو بوده‌اند.',
+      { fill: firstFitting(`${fa(loaderData?.index.length ?? 0)} نام، هر کدام با منبع.`) },
+    ),
     path: NAME_HOME,
     image: NAME_COVER,
     noindex: !!loaderData?.q,

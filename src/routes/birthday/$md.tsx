@@ -5,6 +5,7 @@ import { parseKey } from '../../lib/birthday/date'
 import { birthdayPath } from '../../lib/birthday/share'
 import { seo } from '../../lib/seo'
 import { getBirthdayDay } from '../../server/birthdayApi'
+import { birthdayDescription } from '../../lib/birthday/meta'
 import { hasOwnDay } from '../../lib/birthday/ownDay'
 
 /** One day of the year (Solar Hijri MM-DD), the page a shared birthday opens. No year: it is never in the link. */
@@ -19,11 +20,9 @@ export const Route = createFileRoute('/birthday/$md')({
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
     const d = loaderData
-    const a = d.ancient.named ? `${d.ancient.rooz} در گاه‌شمار باستان` : `${d.labels.jalali}`
-    const first = d.festivals[0]?.name ?? d.births.find((x) => x.offset === 0)?.title
     return seo({
       title: `${d.labels.jalali} در تاریخ ایران`,
-      description: `زادروز ${d.labels.jalali}، ${a}${first ? `؛ هم‌روز با ${first}` : ''}. نامداران و رویدادهای همین روز به ترتیب اهمیت، و معنای ماه ${d.month?.name ?? ''}، همه با منبع.`,
+      description: birthdayDescription(d),
       path: birthdayPath(params.md),
       image: `/og/birthday/${params.md}.jpg`,
       // only days with something of their own are for search engines; the rest show the nearest days
