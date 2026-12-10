@@ -43,6 +43,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Persian style
+        run: npm run check:persian
+
       - name: Type check
         run: npm run typecheck
 
