@@ -1,0 +1,5024 @@
+[
+ {
+  "slug": "aban",
+  "name": "آبان",
+  "latin": [
+   "Aban"
+  ],
+  "variants": [],
+  "meaning": "نام ماه هشتم و روز دهم هر ماه؛ هم‌ریشه با «آب»",
+  "meaningBasis": "8th month; 10th day … water",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭡𐭠𐭭",
+    "tr": "ābān",
+    "gloss": "8th month; 10th day"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%A8%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "atousa",
+  "name": "آتوسا",
+  "latin": [
+   "Atousa",
+   "Atossa"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "بسیار بخشنده",
+  "meaningBasis": "bestowing very richly",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Utauθa"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Atossa",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "azar",
+  "name": "آذر",
+  "latin": [
+   "Azar"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "آتش",
+  "meaningBasis": "fire",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B0%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "azin",
+  "name": "آذین",
+  "latin": [
+   "Azin"
+  ],
+  "variants": [],
+  "meaning": "آرایش، زیور",
+  "meaningBasis": "ornament, decoration",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B0%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "arezoo",
+  "name": "آرزو",
+  "latin": [
+   "Arezoo",
+   "Arezou",
+   "Arezu",
+   "Arzu",
+   "Arizo",
+   "Arzo"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "آرزو، خواست",
+  "meaningBasis": "desire … wish",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "ārzōg",
+    "gloss": "desire, lust"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B1%D8%B2%D9%88#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "arsam",
+  "name": "آرسام",
+  "latin": [
+   "Arsam",
+   "Arsham"
+  ],
+  "gender": "male",
+  "variants": [
+   "ارشام",
+   "آرشام"
+  ],
+  "meaning": "دارای نیروی دلیرانه",
+  "meaningBasis": "bull; male … power, force",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Aršāma"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎠𐎼𐏁𐎠𐎶",
+   "tr": "R̥šāmaʰ",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8F%81%F0%90%8E%A0%F0%90%8E%B6"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Arsames",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8F%81%F0%90%8E%A0%F0%90%8E%B6",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "arman",
+  "name": "آرمان",
+  "latin": [
+   "Arman"
+  ],
+  "gender": "male",
+  "variants": [
+   "ارمان"
+  ],
+  "meaning": "آرزو، امید، هدف",
+  "meaningBasis": "hope, desire … ideal, will, goal",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B1%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "arya",
+  "name": "آریا",
+  "latin": [
+   "Arya"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "ایرانی، آریایی",
+  "meaningBasis": "Aryan … Iranian",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "𐎠𐎼𐎡𐎹",
+    "tr": "Aryaʰ"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎠𐎼𐎡𐎹",
+   "tr": "Aryaʰ",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%A1%F0%90%8E%B9"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B1%DB%8C%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%A1%F0%90%8E%B9",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "azarmidokht",
+  "name": "آزرمیدخت",
+  "latin": [
+   "Azarmidokht"
+  ],
+  "gender": "female",
+  "variants": [
+   "آزرم‌دخت"
+  ],
+  "meaning": "دختر آن ارجمند",
+  "meaningBasis": "daughter of the respected one",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Āzarmīgdukht"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Azarmidokht",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی آزرم دخت",
+    "part": "پادشاهی آزرم دخت",
+    "url": "https://ganjoor.net/ferdousi/shahname/azarmdokht/sh1#bn1"
+   },
+   "couplets": 2,
+   "within": "پادشاهی آزرم دخت"
+  }
+ },
+ {
+  "slug": "aseman",
+  "name": "آسمان",
+  "latin": [
+   "Aseman"
+  ],
+  "gender": "female",
+  "variants": [
+   "آسمون"
+  ],
+  "meaning": "آسمان",
+  "meaningBasis": "sky",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭮𐭬𐭠𐭭",
+    "tr": "āsmān"
+   },
+   {
+    "lang": "peo",
+    "form": "𐎠𐎿𐎶𐎠𐎴𐎶",
+    "tr": "asmānam"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D8%B3%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "afarin",
+  "name": "آفرین",
+  "latin": [
+   "Afarin"
+  ],
+  "variants": [
+   "آفری"
+  ],
+  "meaning": "آفرین، ستایش",
+  "meaningBasis": "praise, blessing",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭯𐭥𐭩𐭭",
+    "tr": "āfrīn",
+    "gloss": "praise, blessing"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D9%81%D8%B1%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "amitis",
+  "name": "آمیتیس",
+  "latin": [
+   "Amitis",
+   "Amytis"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نیک‌اندیش",
+  "meaningBasis": "having good thought",
+  "meaningNote": "منبع این ریشه را با قید «شاید» آورده است.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Amytis_of_Media",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "anahita",
+  "name": "آناهیتا",
+  "latin": [
+   "Anahita"
+  ],
+  "gender": "female",
+  "variants": [
+   "اناهیتا",
+   "اناهید",
+   "اناهیته"
+  ],
+  "meaning": "بی‌آلایش، پاک",
+  "meaningBasis": "who is not defiled … pure, immaculate",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "𐎠𐎴𐏃𐎡𐎫",
+    "tr": "Anahita"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎠𐎴𐏃𐎡𐎫",
+   "tr": "Anāhitā",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%B4%F0%90%8F%83%F0%90%8E%A1%F0%90%8E%AB"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D9%86%D8%A7%D9%87%DB%8C%D8%AA%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Anahita",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%B4%F0%90%8F%83%F0%90%8E%A1%F0%90%8E%AB",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "ava",
+  "name": "آوا",
+  "latin": [
+   "Ava"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "آوا، صدا",
+  "meaningBasis": "voice",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A2%D9%88%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "ardeshir",
+  "name": "اردشیر",
+  "latin": [
+   "Ardeshir",
+   "Ardashir",
+   "Ardasher"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "فرمانروایی راستی",
+  "meaningBasis": "Asha; truth … realm; reign",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭥𐭲𐭧𐭱𐭲𐭥",
+    "tr": "Ardaxšīr"
+   },
+   {
+    "lang": "peo",
+    "form": "𐎠𐎼𐎫𐎧𐏁𐏂𐎠",
+    "tr": "Artaxšaçā"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎠𐎼𐎫𐎧𐏁𐏂𐎠",
+   "tr": "R̥taxšaçāʰ⁠",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%AB%F0%90%8E%A7%F0%90%8F%81%F0%90%8F%82%F0%90%8E%A0"
+  },
+  "pahlavi": {
+   "text": "𐭠𐭥𐭲𐭧𐭱𐭲𐭥",
+   "source": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D8%AF%D8%B4%DB%8C%D8%B1"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D8%AF%D8%B4%DB%8C%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%AB%F0%90%8E%A7%F0%90%8F%81%F0%90%8F%82%F0%90%8E%A0",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی گشتاسپ صد و بیست سال بود",
+    "part": "بخش ۱۰",
+    "url": "https://ganjoor.net/ferdousi/shahname/goshtasp/sh10#bn30"
+   },
+   "couplets": 182
+  }
+ },
+ {
+  "slug": "ardavan",
+  "name": "اردوان",
+  "latin": [
+   "Ardavan",
+   "Artabanus"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Ardawān"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Artabanus",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی اشکانیان",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/ashkanian/sh2#bn14"
+   },
+   "couplets": 59
+  }
+ },
+ {
+  "slug": "arghavan",
+  "name": "ارغوان",
+  "latin": [
+   "Arghavan",
+   "Arghawan"
+  ],
+  "gender": "female",
+  "variants": [
+   "ارجوان"
+  ],
+  "meaning": "ارغوان؛ رنگ ارغوانی",
+  "meaningBasis": "purple",
+  "meaningNote": "ریشهٔ دورتر این واژه اکدی است و از راه پارسی میانه رسیده است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "argawān",
+    "gloss": "purple"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D8%B1%D8%BA%D9%88%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "esfandiyar",
+  "name": "اسفندیار",
+  "latin": [
+   "Esfandiyar",
+   "Esfandyar",
+   "Esfandiar"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دادهٔ سپند (امشاسپند)",
+  "meaningBasis": "given by Amesha Spenta",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "spandadāt"
+   },
+   {
+    "lang": "ae",
+    "form": "𐬯𐬞𐬆𐬥𐬙𐬋𐬜𐬁𐬙𐬀",
+    "gloss": "given by Amesha Spenta"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D8%B3%D9%81%D9%86%D8%AF%DB%8C%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی گشتاسپ صد و بیست سال بود",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/goshtasp/sh2#bn19"
+   },
+   "couplets": 258
+  }
+ },
+ {
+  "slug": "afsaneh",
+  "name": "افسانه",
+  "latin": [
+   "Afsaneh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "افسانه، داستان",
+  "meaningBasis": "tale, story",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "afsānag",
+    "gloss": "fable"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%81%D8%B3%D8%A7%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "afshin",
+  "name": "افشین",
+  "latin": [
+   "Afshin"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "برگرفته از اوستایی؛ ریشهٔ دقیقش روشن نیست.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%81%D8%B4%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Afshin",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "omid",
+  "name": "امید",
+  "latin": [
+   "Omid",
+   "Umed",
+   "Umid",
+   "Ummed"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "امید",
+  "meaningBasis": "hope",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "ummēd",
+    "gloss": "hope"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%85%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "anushiravan",
+  "name": "انوشیروان",
+  "latin": [
+   "Anushiravan",
+   "Anoushiravan",
+   "Anooshiravan"
+  ],
+  "gender": "male",
+  "variants": [
+   "انوشروان",
+   "نوشیروان",
+   "نوشینروان"
+  ],
+  "meaning": "روان جاوید",
+  "meaningBasis": "immortal soul",
+  "meaningNote": "در سده‌های نخست اسلامی جزء نخست با «نوشین» یکی گرفته شد و «روان شیرین» معنا شد، که درست نیست.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭭𐭥𐭱𐭪𐭩 𐭫𐭥𐭡𐭠𐭭",
+    "tr": "anōšag ruwān",
+    "gloss": "immortal soul"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%86%D9%88%D8%B4%DB%8C%D8%B1%D9%88%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "داستان دوازده رخ",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/12rokh/sh1#bn17"
+   },
+   "couplets": 102
+  }
+ },
+ {
+  "slug": "ormazd",
+  "name": "اورمزد",
+  "latin": [
+   "Ormazd"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "اورمزد همان اهورامزداست؛ نیز نام روز نخست هر ماه.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭥𐭧𐭥𐭬𐭦𐭣𐭩",
+    "tr": "ōhrmazdē"
+   },
+   {
+    "lang": "ae",
+    "form": "𐬀𐬵𐬎𐬭𐬀 𐬨𐬀𐬰𐬛𐬁"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%88%D8%B1%D9%85%D8%B2%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی گشتاسپ صد و بیست سال بود",
+    "part": "بخش ۱۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/goshtasp/sh12#bn20"
+   },
+   "couplets": 26
+  }
+ },
+ {
+  "slug": "ahura",
+  "name": "اهورا",
+  "latin": [
+   "Ahura",
+   "Ahoura",
+   "Ahoora"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "سرور",
+  "meaningBasis": "\"lord\"",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "𐬀𐬵𐬎𐬭𐬀",
+    "tr": "ahura"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%D9%87%D9%88%D8%B1%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Ahura_Mazda",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "iraj",
+  "name": "ایرج",
+  "latin": [
+   "Iraj"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "ایرانی",
+  "meaningBasis": "mean Iranian",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A7%DB%8C%D8%B1%D8%AC#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Iraj",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "فریدون",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh5#bn10"
+   },
+   "couplets": 56
+  }
+ },
+ {
+  "slug": "babak",
+  "name": "بابک",
+  "latin": [
+   "Babak"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پدر (در اصل «پدرک»)",
+  "meaningBasis": "a little father … meaning \"father\"",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭯𐭠𐭯𐭪𐭩",
+    "tr": "Pābag"
+   },
+   {
+    "lang": "peo",
+    "form": "*Pāpakah"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭯𐭠𐭯𐭪𐭩",
+   "source": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D8%A8%DA%A9"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D8%A8%DA%A9#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Babak_Khorramdin",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی اشکانیان",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/ashkanian/sh2#bn18"
+   },
+   "couplets": 35
+  }
+ },
+ {
+  "slug": "bamdad",
+  "name": "بامداد",
+  "latin": [
+   "Bamdad"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "سپیده‌دم، بامداد",
+  "meaningBasis": "dawn, morning",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭡𐭠𐭬𐭣𐭠𐭲",
+    "tr": "bāmdād",
+    "gloss": "dawn, morning"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭡𐭠𐭬𐭣𐭠𐭲",
+   "source": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%85%D8%AF%D8%A7%D8%AF"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D8%A7%D9%85%D8%AF%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "bardia",
+  "name": "بردیا",
+  "latin": [
+   "Bardia",
+   "Bardiya"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "بلند، والا",
+  "meaningBasis": "high … adjectival suffix",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Bardiya"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎲𐎼𐎮𐎡𐎹",
+   "tr": "Br̥diyaʰ",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%B2%F0%90%8E%BC%F0%90%8E%AE%F0%90%8E%A1%F0%90%8E%B9"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Bardiya",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%B2%F0%90%8E%BC%F0%90%8E%AE%F0%90%8E%A1%F0%90%8E%B9",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "balash",
+  "name": "بلاش",
+  "latin": [
+   "Balash",
+   "Vologases"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "xpr",
+    "form": "Walagash"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Vologases",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی یزدگرد هجده سال بود",
+    "part": "بخش ۳",
+    "url": "https://ganjoor.net/ferdousi/shahname/yazdgerd/sh3#bn45"
+   },
+   "couplets": 11
+  }
+ },
+ {
+  "slug": "banafsheh",
+  "name": "بنفشه",
+  "latin": [
+   "Banafsheh"
+  ],
+  "gender": "female",
+  "variants": [
+   "بنبشه"
+  ],
+  "meaning": "بنفشه (گل)",
+  "meaningBasis": "violet",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "wnpšk'",
+    "tr": "wanafšag",
+    "gloss": "violet"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%86%D9%81%D8%B4%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "bahar",
+  "name": "بهار",
+  "latin": [
+   "Bahar"
+  ],
+  "gender": "female",
+  "variants": [
+   "باهار"
+  ],
+  "meaning": "بهار؛ نیز شکوفه",
+  "meaningBasis": "spring … blossom",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "whʾl",
+    "tr": "wahār"
+   },
+   {
+    "lang": "peo",
+    "form": "𐎺𐎠𐏃𐎼"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎺𐎠𐏃𐎼",
+   "tr": "vāhara",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%BA%F0%90%8E%A0%F0%90%8F%83%F0%90%8E%BC"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%87%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%BA%F0%90%8E%A0%F0%90%8F%83%F0%90%8E%BC",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "bahram",
+  "name": "بهرام",
+  "latin": [
+   "Bahram"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پیروزمند؛ در اوستا «درهم‌شکنندهٔ ایستادگی»",
+  "meaningBasis": "smiting of resistance, victorious",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭥𐭫𐭧𐭫𐭠𐭭",
+    "tr": "Wahrām"
+   },
+   {
+    "lang": "ae",
+    "form": "𐬬𐬆𐬭𐬆𐬚𐬭𐬀𐬖𐬥𐬀",
+    "gloss": "smiting of resistance, victorious"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭥𐭫𐭧𐭫𐭠𐭭",
+   "source": "https://en.wiktionary.org/wiki/%D8%A8%D9%87%D8%B1%D8%A7%D9%85"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%87%D8%B1%D8%A7%D9%85#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی نوذر",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/nozar/sh1#bn11"
+   },
+   "couplets": 718
+  }
+ },
+ {
+  "slug": "behzad",
+  "name": "بهزاد",
+  "latin": [
+   "Behzad"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "نیک‌زاد، نیکوتبار",
+  "meaningBasis": "well-born",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%87%D8%B2%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "bahman",
+  "name": "بهمن",
+  "latin": [
+   "Bahman"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "منش نیک، اندیشهٔ نیک",
+  "meaningBasis": "Good Mind",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "wahman"
+   },
+   {
+    "lang": "peo",
+    "form": "*Vahumanāh"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%87%D9%85%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Vohu_Manah",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی بهمن اسفندیار صد و دوازده سال بود",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/bahman/sh1#bn1"
+   },
+   "couplets": 19,
+   "within": "پادشاهی بهمن اسفندیار صد و دوازده سال بود"
+  }
+ },
+ {
+  "slug": "bijan",
+  "name": "بیژن",
+  "latin": [
+   "Bijan",
+   "Bizhhan",
+   "Bejan",
+   "Bezhan"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "xpr",
+    "form": ""
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%A8%DB%8C%DA%98%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "داستان سیاوش",
+    "part": "بخش ۱۷",
+    "url": "https://ganjoor.net/ferdousi/shahname/siavosh/sh17#bn43"
+   },
+   "couplets": 283
+  }
+ },
+ {
+  "slug": "parsa",
+  "name": "پارسا",
+  "latin": [
+   "Parsa"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پرهیزگار، پاک‌دامن",
+  "meaningBasis": "pious … devout",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%A7%D8%B1%D8%B3%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "pedram",
+  "name": "پدرام",
+  "latin": [
+   "Pedram"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "شاد، خرم",
+  "meaningBasis": "joyous … happy",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%AF%D8%B1%D8%A7%D9%85#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "parastu",
+  "name": "پرستو",
+  "latin": [
+   "Parastu",
+   "Parastou",
+   "Parastoo"
+  ],
+  "gender": "female",
+  "variants": [
+   "پرستوک"
+  ],
+  "meaning": "پرستو (پرنده)",
+  "meaningBasis": "swallow",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "*paristōg",
+    "gloss": "swallow"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%B1%D8%B3%D8%AA%D9%88#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "parvaneh",
+  "name": "پروانه",
+  "latin": [
+   "Parvaneh",
+   "Parwana"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "پروانه؛ در پارسی میانه «راهنما»",
+  "meaningBasis": "butterfly … guide, leader",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "plwʾnk'",
+    "tr": "parwānag",
+    "gloss": "guide, leader"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%B1%D9%88%D8%A7%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "parviz",
+  "name": "پرویز",
+  "latin": [
+   "Parviz",
+   "Parwez"
+  ],
+  "gender": "male",
+  "variants": [
+   "اپرویز"
+  ],
+  "meaning": "پیروز، پیروزمند",
+  "meaningBasis": "triumphant, victorious",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "abarwēz",
+    "gloss": "triumphant, victorious"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%B1%D9%88%DB%8C%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی خسرو پرویز",
+    "part": "بخش ۴۶",
+    "url": "https://ganjoor.net/ferdousi/shahname/parviz/sh46#bn31"
+   },
+   "couplets": 18,
+   "within": "پادشاهی خسرو پرویز"
+  }
+ },
+ {
+  "slug": "parvin",
+  "name": "پروین",
+  "latin": [
+   "Parvin"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "پروین (خوشهٔ ثریا)",
+  "meaningBasis": "Pleiades",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Parwēz"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%B1%D9%88%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "pari",
+  "name": "پری",
+  "latin": [
+   "Pari",
+   "Paree"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "پری، موجود فراسویی در اسطوره‌های ایرانی",
+  "meaningBasis": "supernatural being in Iranian/Persian mythology",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "parīg",
+    "gloss": "witch"
+   },
+   {
+    "lang": "peo",
+    "form": "*parikā"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%B1%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "pagah",
+  "name": "پگاه",
+  "latin": [
+   "Pagah",
+   "Pegah"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "سپیده‌دم، بامداد",
+  "meaningBasis": "dawn … morning",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%DA%AF%D8%A7%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "poopak",
+  "name": "پوپک",
+  "latin": [
+   "Poopak",
+   "Poupak"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "هدهد",
+  "meaningBasis": "hoopoe",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D9%88%D9%BE%DA%A9#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "pooran",
+  "name": "پوران",
+  "latin": [
+   "Pooran"
+  ],
+  "gender": "female",
+  "variants": [
+   "پوراندخت",
+   "بوران"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Bōrān"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D9%88%D8%B1%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی پوران دخت",
+    "part": "پادشاهی پوران دخت",
+    "url": "https://ganjoor.net/ferdousi/shahname/pooran/sh1#bn1"
+   },
+   "couplets": 3
+  }
+ },
+ {
+  "slug": "pune",
+  "name": "پونه",
+  "latin": [
+   "Pune",
+   "Puneh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "پونه (گیاه)",
+  "meaningBasis": "pennyroyal",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%D9%88%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "piruz",
+  "name": "پیروز",
+  "latin": [
+   "Piruz",
+   "Pirooz",
+   "Pirouz",
+   "Peroz"
+  ],
+  "gender": "male",
+  "variants": [
+   "فیروز"
+  ],
+  "meaning": "پیروز، پیروزمند",
+  "meaningBasis": "victorious",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭯𐭩𐭫𐭥𐭰",
+    "tr": "pērōz",
+    "gloss": "victorious"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭯𐭩𐭫𐭥𐭰",
+   "source": "https://en.wiktionary.org/wiki/%D9%BE%DB%8C%D8%B1%D9%88%D8%B2"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%DB%8C%D8%B1%D9%88%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "payman",
+  "name": "پیمان",
+  "latin": [
+   "Payman",
+   "Peyman",
+   "Paymon"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پیمان، عهد",
+  "meaningBasis": "pledge … agreement",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "paymān",
+    "gloss": "measure, period; moderation; treaty"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%BE%DB%8C%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "taraneh",
+  "name": "ترانه",
+  "latin": [
+   "Taraneh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "ترانه، سرود",
+  "meaningBasis": "song",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%D8%B1%D8%A7%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "termeh",
+  "name": "ترمه",
+  "latin": [
+   "Termeh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "ترمه (پارچه)",
+  "meaningBasis": "cashmere",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%D8%B1%D9%85%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "touraj",
+  "name": "تورج",
+  "latin": [
+   "Touraj",
+   "Turaj"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "تورانی",
+  "meaningBasis": "meaning Turanian",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Tur_(Shahnameh)",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "tahmina",
+  "name": "تهمینه",
+  "latin": [
+   "Tahmina",
+   "Tamina",
+   "Tahmineh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نیرومند",
+  "meaningBasis": "strong",
+  "etymology": [
+   {
+    "lang": "fa-cls",
+    "form": "تهم",
+    "tr": "taham",
+    "gloss": "strong"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%87%D9%85%DB%8C%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "سهراب",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/sohrab/sh5#bn3"
+   },
+   "couplets": 1
+  }
+ },
+ {
+  "slug": "tirdad",
+  "name": "تیرداد",
+  "latin": [
+   "Tirdad"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "*Tīrīdātah"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AA%DB%8C%D8%B1%D8%AF%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "jamasb",
+  "name": "جاماسب",
+  "latin": [
+   "Jamasb",
+   "Jamasp"
+  ],
+  "gender": "male",
+  "variants": [
+   "جاماسپ"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭩𐭠𐭬𐭠𐭮𐭯"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭩𐭠𐭬𐭠𐭮𐭯",
+   "source": "https://en.wikipedia.org/wiki/Jamasp"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Jamasp",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی گشتاسپ صد و بیست سال بود",
+    "part": "بخش ۶",
+    "url": "https://ganjoor.net/ferdousi/shahname/goshtasp/sh6#bn16"
+   },
+   "couplets": 53
+  }
+ },
+ {
+  "slug": "javeed",
+  "name": "جاوید",
+  "latin": [
+   "Javeed",
+   "Jawed",
+   "Javid",
+   "Javed"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "جاوید، همیشگی",
+  "meaningBasis": "eternal",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭩𐭠𐭥𐭩𐭲𐭠",
+    "tr": "jāwēd",
+    "gloss": "eternal"
+   },
+   {
+    "lang": "peo",
+    "form": "*yāvaitat"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭩𐭠𐭥𐭩𐭲𐭠",
+   "source": "https://en.wiktionary.org/wiki/%D8%AC%D8%A7%D9%88%DB%8C%D8%AF"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AC%D8%A7%D9%88%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "jamshid",
+  "name": "جمشید",
+  "latin": [
+   "Jamshid",
+   "Jamsheed"
+  ],
+  "gender": "male",
+  "variants": [
+   "جم"
+  ],
+  "meaning": "جمِ درخشان",
+  "meaningBasis": "Yama … bright, shining",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "jamšēd"
+   },
+   {
+    "lang": "peo",
+    "form": "*Yamaxšaitah"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AC%D9%85%D8%B4%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "جمشید",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/jamshid/sh1#bn1"
+   },
+   "couplets": 65
+  }
+ },
+ {
+  "slug": "jahan",
+  "name": "جهان",
+  "latin": [
+   "Jahan"
+  ],
+  "variants": [],
+  "meaning": "جهان، گیتی",
+  "meaningBasis": "world",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "gēhān",
+    "gloss": "worldly creatures; world"
+   },
+   {
+    "lang": "peo",
+    "form": "*gaiθānām"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AC%D9%87%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "jahangir",
+  "name": "جهانگیر",
+  "latin": [
+   "Jahangir"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "جهان‌گشا",
+  "meaningBasis": "world-conquering",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AC%D9%87%D8%A7%D9%86%DA%AF%DB%8C%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "khosrow",
+  "name": "خسرو",
+  "latin": [
+   "Khosrow",
+   "Khusro",
+   "Khosrau",
+   "Khusrau",
+   "Khosro",
+   "Khusraw",
+   "Chosroes",
+   "Osroes"
+  ],
+  "gender": "male",
+  "variants": [
+   "کسری"
+  ],
+  "meaning": "نیک‌نام، بلندآوازه",
+  "meaningBasis": "renowned, famous",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭧𐭥𐭮𐭫𐭥𐭣𐭩",
+    "tr": "Husrōy"
+   },
+   {
+    "lang": "xme-old",
+    "form": "*Husravah"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭧𐭥𐭮𐭫𐭥𐭣𐭩",
+   "source": "https://en.wiktionary.org/wiki/%D8%AE%D8%B3%D8%B1%D9%88"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%B3%D8%B1%D9%88#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی خسرو پرویز",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/parviz/sh1#bn2"
+   },
+   "couplets": 257,
+   "within": "پادشاهی خسرو پرویز"
+  }
+ },
+ {
+  "slug": "khashayar",
+  "name": "خشایار",
+  "latin": [
+   "Khashayar",
+   "Xerxes"
+  ],
+  "gender": "male",
+  "variants": [
+   "خشایارشا"
+  ],
+  "meaning": "فرمانروای دلیران",
+  "meaningBasis": "ruling over heroes",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Xšaya-ṛšā"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎧𐏁𐎹𐎠𐎼𐏁𐎠",
+   "tr": "Xšayāršā",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A7%F0%90%8F%81%F0%90%8E%B9%F0%90%8E%A0%F0%90%8E%BC%F0%90%8F%81%F0%90%8E%A0"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Xerxes_I",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A7%F0%90%8F%81%F0%90%8E%B9%F0%90%8E%A0%F0%90%8E%BC%F0%90%8F%81%F0%90%8E%A0",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "khorshid",
+  "name": "خورشید",
+  "latin": [
+   "Khorshid",
+   "Khurshed"
+  ],
+  "gender": "unisex",
+  "variants": [
+   "هورشید",
+   "خرشید",
+   "خرشد"
+  ],
+  "meaning": "خورشید",
+  "meaningBasis": "the sun",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "dara",
+  "name": "دارا",
+  "latin": [
+   "Dara"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "کوتاه‌شدهٔ نام داریوش.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭣𐭠𐭫𐭠𐭡",
+    "tr": "dārāy"
+   },
+   {
+    "lang": "peo",
+    "form": "𐎭𐎠𐎼𐎹𐎢𐏁",
+    "tr": "dārayauš"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D8%B1%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی دارای داراب چهارده سال بود",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/dara/sh1#bn1"
+   },
+   "couplets": 34,
+   "within": "پادشاهی دارای داراب چهارده سال بود"
+  }
+ },
+ {
+  "slug": "daryush",
+  "name": "داریوش",
+  "latin": [
+   "Daryush",
+   "Daryoush",
+   "Daryoosh"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دارندهٔ نیکی",
+  "meaningBasis": "to hold, have … good",
+  "meaningNote": "صورت امروزی نام را نخستین بار میرزا آقاخان کرمانی از روی خوانش راولینسون از کتیبه‌ها به کار برد.",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "𐎭𐎠𐎼𐎹𐎺𐎢𐏁",
+    "tr": "Dārayavaʰuš"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎭𐎠𐎼𐎹𐎺𐎢𐏁",
+   "tr": "Dārayavaʰuš",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%AD%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%B9%F0%90%8E%BA%F0%90%8E%A2%F0%90%8F%81"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D8%B1%DB%8C%D9%88%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%AD%F0%90%8E%A0%F0%90%8E%BC%F0%90%8E%B9%F0%90%8E%BA%F0%90%8E%A2%F0%90%8F%81",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "dana",
+  "name": "دانا",
+  "latin": [
+   "Dana"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "دانا، فرزانه",
+  "meaningBasis": "wise … educated",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "d’n’k'",
+    "tr": "dānāg"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%A7%D9%86%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "darya",
+  "name": "دریا",
+  "latin": [
+   "Darya"
+  ],
+  "gender": "female",
+  "variants": [
+   "دریاب"
+  ],
+  "meaning": "دریا",
+  "meaningBasis": "sea",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D8%B1%DB%8C%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "delavar",
+  "name": "دلاور",
+  "latin": [
+   "Delavar"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دلیر، دلاور",
+  "meaningBasis": "valiant",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%AF%D9%84%D8%A7%D9%88%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "rakhshan",
+  "name": "رخشان",
+  "latin": [
+   "Rakhshan"
+  ],
+  "variants": [],
+  "meaning": "درخشان",
+  "meaningBasis": "bright … luminous",
+  "etymology": [
+   {
+    "lang": "sog",
+    "form": "roxšan",
+    "gloss": "bright"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D8%AE%D8%B4%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "rostam",
+  "name": "رستم",
+  "latin": [
+   "Rostam",
+   "Rustam"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "نیرومند چون رود",
+  "meaningBasis": "strong as a river",
+  "meaningNote": "شاهنامه برای این نام ریشه‌ای عامیانه آورده است: «رستم» یعنی «رَستم» (رها شدم)، چون زادنش با شکافتن پهلوی مادر بود.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "lwtsthm",
+    "tr": "rōdstahm"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D8%B3%D8%AA%D9%85#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "منوچهر",
+    "part": "بخش ۲۶",
+    "url": "https://ganjoor.net/ferdousi/shahname/manoochehr/sh26#bn20"
+   },
+   "couplets": 797
+  }
+ },
+ {
+  "slug": "rudabeh",
+  "name": "رودابه",
+  "latin": [
+   "Rudabeh",
+   "Roodabeh",
+   "Roudabeh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "فرزند درخشان (به نقل از لغت‌نامهٔ دهخدا)",
+  "meaningBasis": "shining child",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%AF%D8%A7%D8%A8%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Rudaba",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "منوچهر",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/manoochehr/sh5#bn5"
+   },
+   "couplets": 36
+  }
+ },
+ {
+  "slug": "roozbeh",
+  "name": "روزبه",
+  "latin": [
+   "Roozbeh",
+   "Rouzbeh",
+   "Ruzbeh"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "خوش‌روز، هر روز بهتر",
+  "meaningBasis": "happier every day",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "rōzweh"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B2%D8%A8%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "roshan",
+  "name": "روشن",
+  "latin": [
+   "Roshan"
+  ],
+  "variants": [],
+  "meaning": "روشن، روشنایی",
+  "meaningBasis": "light … bright",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "lwšn'",
+    "tr": "rōšn",
+    "gloss": "light; bright, light"
+   },
+   {
+    "lang": "peo",
+    "form": "*rauxšnā"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%88%D8%B4%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "raha",
+  "name": "رها",
+  "latin": [
+   "Raha"
+  ],
+  "gender": "female",
+  "variants": [
+   "رهی"
+  ],
+  "meaning": "آزاد، رها",
+  "meaningBasis": "free … liberated",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%87%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "zal",
+  "name": "زال",
+  "latin": [
+   "Zal"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "سپیدموی",
+  "meaningBasis": "grey-haired",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%A7%D9%84#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "منوچهر",
+    "part": "بخش ۳",
+    "url": "https://ganjoor.net/ferdousi/shahname/manoochehr/sh3#bn19"
+   },
+   "couplets": 239
+  }
+ },
+ {
+  "slug": "zartosht",
+  "name": "زرتشت",
+  "latin": [
+   "Zartosht",
+   "Zarathustra"
+  ],
+  "gender": "male",
+  "variants": [
+   "زردشت"
+  ],
+  "meaning": "به احتمال «کسی که شتران را می‌پاید»",
+  "meaningBasis": "he who manages camels",
+  "meaningNote": "برای ریشهٔ این نام خوانش‌های گوناگونی هست.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B2%D8%B1%D8%AA%D8%B4%D8%AA#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Zoroaster",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی گشتاسپ صد و بیست سال بود",
+    "part": "بخش ۴",
+    "url": "https://ganjoor.net/ferdousi/shahname/goshtasp/sh4#bn2"
+   },
+   "couplets": 9
+  }
+ },
+ {
+  "slug": "jaleh",
+  "name": "ژاله",
+  "latin": [
+   "Jaleh",
+   "Zhaleh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "ژاله، شبنم",
+  "meaningBasis": "hail … dew",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%98%D8%A7%D9%84%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "jila",
+  "name": "ژیلا",
+  "latin": [
+   "Jila",
+   "Zhila",
+   "Zheela"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaningNote": "معمولاً با «ژاله» پیوند داده می‌شود، اما شاید هم‌ریشه با «جیل» خراسانی (درخشان) باشد.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%98%DB%8C%D9%84%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sasan",
+  "name": "ساسان",
+  "latin": [
+   "Sasan",
+   "Sassan"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭮𐭠𐭮𐭠𐭭",
+    "tr": "Sāsān"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭮𐭠𐭮𐭠𐭭",
+   "source": "https://en.wiktionary.org/wiki/%D8%B3%D8%A7%D8%B3%D8%A7%D9%86"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%A7%D8%B3%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی بهمن اسفندیار صد و دوازده سال بود",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/bahman/sh5#bn1"
+   },
+   "couplets": 20
+  }
+ },
+ {
+  "slug": "saman",
+  "name": "سامان",
+  "latin": [
+   "Saman"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "مرز، کرانه",
+  "meaningBasis": "limit, boundary",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "sʾmʾn'",
+    "tr": "sāmān",
+    "gloss": "limit, boundary"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%A7%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sepanta",
+  "name": "سپنتا",
+  "latin": [
+   "Sepanta",
+   "Spenta"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پاک، مقدس",
+  "meaningBasis": "holy",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "𐬯𐬞𐬆𐬧𐬙𐬀"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%BE%D9%86%D8%AA%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sepehr",
+  "name": "سپهر",
+  "latin": [
+   "Sepehr"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "آسمان، سپهر",
+  "meaningBasis": "sphere, sky",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "spyhl"
+   },
+   {
+    "lang": "peo",
+    "form": "*spiθrah"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%BE%D9%87%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sepideh",
+  "name": "سپیده",
+  "latin": [
+   "Sepideh",
+   "Sapeda",
+   "Sepide",
+   "Sapida",
+   "Sapeida"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "سپیده‌دم",
+  "meaningBasis": "dawn, first light",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%BE%DB%8C%D8%AF%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "setareh",
+  "name": "ستاره",
+  "latin": [
+   "Setareh",
+   "Sitara",
+   "Setare",
+   "Sitora"
+  ],
+  "gender": "female",
+  "variants": [
+   "ستار",
+   "استاره"
+  ],
+  "meaning": "ستاره",
+  "meaningBasis": "star",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%AA%D8%A7%D8%B1%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "soroosh",
+  "name": "سروش",
+  "latin": [
+   "Soroosh"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "ایزد پیام‌آور مژده؛ از ریشهٔ «شنیدن»",
+  "meaningBasis": "messenger angel … to hear",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "slwš",
+    "tr": "Srōš"
+   },
+   {
+    "lang": "ae",
+    "form": "𐬯𐬀𐬭𐬊𐬱𐬀",
+    "tr": "sraoša",
+    "gloss": "Sraosha"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D8%B1%D9%88%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Sraosha",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sorena",
+  "name": "سورنا",
+  "latin": [
+   "Sorena"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دلاور، قهرمان",
+  "meaningBasis": "the heroic one",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%88%D8%B1%D9%86%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Surena",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sosan",
+  "name": "سوسن",
+  "latin": [
+   "Sosan",
+   "Sousan",
+   "Susan",
+   "Soosan",
+   "Sawsan"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "سوسن (گل)",
+  "meaningBasis": "lily",
+  "meaningNote": "ریشهٔ دورتر این واژه مصری است و از راه یونانی و پارسی میانه رسیده است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "sōsan"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%88%D8%B3%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sogand",
+  "name": "سوگند",
+  "latin": [
+   "Sogand"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "سوگند",
+  "meaningBasis": "oath",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "swknd",
+    "tr": "sōgand",
+    "gloss": "oath"
+   },
+   {
+    "lang": "ae",
+    "form": "saokanta",
+    "gloss": "sulphur"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%88%DA%AF%D9%86%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "sohrab",
+  "name": "سهراب",
+  "latin": [
+   "Sohrab",
+   "Suhrab"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "چهرهٔ زیبا و درخشان",
+  "meaningBasis": "beautiful and illustrious/shining face",
+  "meaningNote": "در منبع معنای «آب سرخ و گرم» هم آمده است.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%D9%87%D8%B1%D8%A7%D8%A8#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Sohrab",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "رزم کاووس با شاه هاماوران",
+    "part": "بخش ۱۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/hamavaran/sh12#bn21"
+   },
+   "couplets": 81
+  }
+ },
+ {
+  "slug": "siamak",
+  "name": "سیامک",
+  "latin": [
+   "Siamak",
+   "Siyamak"
+  ],
+  "gender": "male",
+  "variants": [
+   "سیا"
+  ],
+  "meaningNote": "برای معنای این نام چند پیشنهاد هست، از جمله «سیاه‌موی».",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A7%D9%85%DA%A9#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Siamak",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "کیومرث",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/qmars/sh1#bn18"
+   },
+   "couplets": 10
+  }
+ },
+ {
+  "slug": "siyavash",
+  "name": "سیاوش",
+  "latin": [
+   "Siyavash",
+   "Siavash",
+   "Syavash"
+  ],
+  "gender": "male",
+  "variants": [
+   "سیاووش",
+   "سیاوخش"
+  ],
+  "meaning": "دارندهٔ اسبان سیاه",
+  "meaningBasis": "having black stallions",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "siyāwaxš"
+   },
+   {
+    "lang": "peo",
+    "form": "*Θyāvaršā"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D8%A7%D9%88%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "رزم کاووس با شاه هاماوران",
+    "part": "بخش ۸",
+    "url": "https://ganjoor.net/ferdousi/shahname/hamavaran/sh8#bn44"
+   },
+   "couplets": 441
+  }
+ },
+ {
+  "slug": "sima",
+  "name": "سیما",
+  "latin": [
+   "Sima"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "چهره، سیما",
+  "meaningBasis": "face",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D9%85%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "simin",
+  "name": "سیمین",
+  "latin": [
+   "Simin"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "سیمین، نقره‌گون",
+  "meaningBasis": "silver, silvery",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "(a)sēmēn"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B3%DB%8C%D9%85%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shapur",
+  "name": "شاپور",
+  "latin": [
+   "Shapur",
+   "Shapour",
+   "Shapoor",
+   "Shāpūr"
+  ],
+  "gender": "male",
+  "variants": [
+   "شاهپور"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭱𐭧𐭯𐭥𐭧𐭥𐭩",
+    "tr": "Šāpuhr, Šābūr"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭱𐭧𐭯𐭥𐭧𐭥𐭩",
+   "source": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D9%BE%D9%88%D8%B1"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D9%BE%D9%88%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "فریدون",
+    "part": "بخش ۱۳",
+    "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh13#bn44"
+   },
+   "couplets": 142
+  }
+ },
+ {
+  "slug": "shad",
+  "name": "شاد",
+  "latin": [
+   "Shad"
+  ],
+  "variants": [],
+  "meaning": "شاد",
+  "meaningBasis": "glad, happy",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "šād"
+   },
+   {
+    "lang": "peo",
+    "form": "𐏁𐎡𐎹𐎠𐎫",
+    "tr": "šiyāta-"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shadman",
+  "name": "شادمان",
+  "latin": [
+   "Shadman"
+  ],
+  "variants": [],
+  "meaning": "شاد، شادمان",
+  "meaningBasis": "happy … jubilant",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shadi",
+  "name": "شادی",
+  "latin": [
+   "Shadi",
+   "Shadee",
+   "Shahdee"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "شادی",
+  "meaningBasis": "joy",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D8%AF%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shahin",
+  "name": "شاهین",
+  "latin": [
+   "Shahin",
+   "Shaahin",
+   "Shaheen"
+  ],
+  "gender": "male",
+  "variants": [
+   "شهین"
+  ],
+  "meaning": "شاهین (پرندهٔ شکاری)",
+  "meaningBasis": "falcon",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%D9%87%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shayan",
+  "name": "شایان",
+  "latin": [
+   "Shayan"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "شایسته، سزاوار",
+  "meaningBasis": "worthy, deserving",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A7%DB%8C%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shabnam",
+  "name": "شبنم",
+  "latin": [
+   "Shabnam"
+  ],
+  "gender": "female",
+  "variants": [
+   "شونم"
+  ],
+  "meaning": "شبنم",
+  "meaningBasis": "dew",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D8%A8%D9%86%D9%85#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shokoufeh",
+  "name": "شکوفه",
+  "latin": [
+   "Shokoufeh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "شکوفه",
+  "meaningBasis": "flower, blossom",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "škōfag",
+    "gloss": "flower, blossom"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%DA%A9%D9%88%D9%81%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shahrzad",
+  "name": "شهرزاد",
+  "latin": [
+   "Shahrzad"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "زادهٔ شهر یا سرزمین",
+  "meaningBasis": "born of",
+  "meaningNote": "ریشهٔ دیگری هم پیشنهاد شده است: «چهرآزاد».",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%87%D8%B1%D8%B2%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Scheherazade",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shahryar",
+  "name": "شهریار",
+  "latin": [
+   "Shahryar"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "فرمانروا، پادشاه",
+  "meaningBasis": "lord, sovereign, ruler",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭱𐭲𐭥𐭣𐭠𐭫",
+    "tr": "šahryār",
+    "gloss": "lord, sovereign, ruler"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭱𐭲𐭥𐭣𐭠𐭫",
+   "source": "https://en.wiktionary.org/wiki/%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shahnaz",
+  "name": "شهناز",
+  "latin": [
+   "Shahnaz",
+   "Shehnaz"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نام گوشه‌ای در دستگاه شور",
+  "meaningBasis": "The name of a melody",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%D9%87%D9%86%D8%A7%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shirin",
+  "name": "شیرین",
+  "latin": [
+   "Shirin",
+   "Shireen",
+   "Sheereen"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "شیرین، خوشایند",
+  "meaningBasis": "sweet … pleasant",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "shiva",
+  "name": "شیوا",
+  "latin": [
+   "Shiva"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "رسا، شیوا",
+  "meaningBasis": "eloquent",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B4%DB%8C%D9%88%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "tahmooras",
+  "name": "طهمورث",
+  "latin": [
+   "Tahmooras",
+   "Tahmoores"
+  ],
+  "gender": "male",
+  "variants": [
+   "تهمورث"
+  ],
+  "meaning": "روباه نیرومند",
+  "meaningBasis": "Strong Fox",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "Taxma Urupi"
+   },
+   {
+    "lang": "pal",
+    "form": "Tahmōref"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%87%D9%85%D9%88%D8%B1%D8%AB#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Tahmuras",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "طهمورث",
+    "part": "تَهمورِث(تَخمورِپ، تَخمه اورپه)",
+    "url": "https://ganjoor.net/ferdousi/shahname/tahmoores/sh1#bn1"
+   },
+   "couplets": 10
+  }
+ },
+ {
+  "slug": "faranak",
+  "name": "فرانک",
+  "latin": [
+   "Faranak"
+  ],
+  "gender": "female",
+  "variants": [
+   "فرانه"
+  ],
+  "meaningNote": "منبع آن را «شاید» از صورتی از «پروانگ» (راهنما) می‌داند.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "plwʾnk'",
+    "tr": "parwānag"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%A7%D9%86%DA%A9#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "ضحاک",
+    "part": "بخش ۴",
+    "url": "https://ganjoor.net/ferdousi/shahname/zahak/sh4#bn17"
+   },
+   "couplets": 5
+  }
+ },
+ {
+  "slug": "farrokh",
+  "name": "فرخ",
+  "latin": [
+   "Farrokh"
+  ],
+  "variants": [],
+  "meaning": "فرخنده، خجسته",
+  "meaningBasis": "auspicious, fortunate",
+  "meaningNote": "ریشهٔ عامیانهٔ «فَر + رُخ» (چهرهٔ باشکوه) درست نیست.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "farrox"
+   },
+   {
+    "lang": "xme-old",
+    "form": "*farnahvāh"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%AE#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "farkhondeh",
+  "name": "فرخنده",
+  "latin": [
+   "Farkhondeh",
+   "Farkhonde",
+   "Farkhunda"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "خجسته، فرخنده",
+  "meaningBasis": "lucky, fortunate",
+  "etymology": [
+   {
+    "lang": "sog",
+    "form": "farnxundē",
+    "tr": "prnxwnty"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%AE%D9%86%D8%AF%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "farzaneh",
+  "name": "فرزانه",
+  "latin": [
+   "Farzaneh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "دانا، فرزانه",
+  "meaningBasis": "wise, learned",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "frazānag",
+    "gloss": "wise, intelligent"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%B2%D8%A7%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "farzin",
+  "name": "فرزین",
+  "latin": [
+   "Farzin"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "نگهبان؛ نیز وزیر شطرنج",
+  "meaningBasis": "guard, (chess) queen",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "frazēn",
+    "gloss": "guard, (chess) queen"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%B2%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "fereshteh",
+  "name": "فرشته",
+  "latin": [
+   "Fereshteh",
+   "Fereshte",
+   "Farishtah",
+   "Farishta",
+   "Fareshta",
+   "Firishta"
+  ],
+  "gender": "female",
+  "variants": [
+   "فریشته"
+  ],
+  "meaning": "فرشته؛ در اصل «پیام‌آور»",
+  "meaningBasis": "angel … messenger",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "plystk'",
+    "tr": "frēstag",
+    "gloss": "apostle; angel"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D8%B4%D8%AA%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "farangis",
+  "name": "فرنگیس",
+  "latin": [
+   "Farangis"
+  ],
+  "gender": "female",
+  "variants": [
+   "فریگیس"
+  ],
+  "meaningNote": "«فرنگیس» از لغزش کاتبان در نسخه‌های کهن شاهنامه آمده؛ صورت درست‌تر آن «فریگیس» است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "wispān-fryā"
+   },
+   {
+    "lang": "xme-old",
+    "form": "",
+    "gloss": "she who is dear to all"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D9%86%DA%AF%DB%8C%D8%B3#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "داستان سیاوش",
+    "part": "بخش ۹",
+    "url": "https://ganjoor.net/ferdousi/shahname/siavosh/sh9#bn250"
+   },
+   "couplets": 51
+  }
+ },
+ {
+  "slug": "forough",
+  "name": "فروغ",
+  "latin": [
+   "Forough"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "روشنی، فروغ",
+  "meaningBasis": "brightness, lustre",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "frōg"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D9%88%D8%BA#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "farhad",
+  "name": "فرهاد",
+  "latin": [
+   "Farhad"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "به‌دست‌آورده",
+  "meaningBasis": "gained, earned",
+  "etymology": [
+   {
+    "lang": "xpr",
+    "form": "𐭐𐭓𐭇𐭕",
+    "tr": "frahāt"
+   },
+   {
+    "lang": "ira-old",
+    "form": ""
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%D9%87%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "PERSONAL NAMES, IRANIAN iv. PARTHIAN PERIOD",
+    "url": "https://iranicaonline.org/articles/personal-names-iranian-iv-parthian"
+   }
+  ]
+ },
+ {
+  "slug": "fariba",
+  "name": "فریبا",
+  "latin": [
+   "Fariba"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "دلربا، فریبنده",
+  "meaningBasis": "charming",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%DB%8C%D8%A8%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "faredun",
+  "name": "فریدون",
+  "latin": [
+   "Faredun",
+   "Fareydun",
+   "Feridun",
+   "Firedun",
+   "Faredoon",
+   "Firedoon"
+  ],
+  "gender": "male",
+  "variants": [
+   "فریدن",
+   "افریدون",
+   "آفریدون"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "plytwn'",
+    "tr": "Frēdōn"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%81%D8%B1%DB%8C%D8%AF%D9%88%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "ضحاک",
+    "part": "بخش ۳",
+    "url": "https://ganjoor.net/ferdousi/shahname/zahak/sh3#bn49"
+   },
+   "couplets": 201
+  }
+ },
+ {
+  "slug": "ghobad",
+  "name": "قباد",
+  "latin": [
+   "Ghobad",
+   "Kavad"
+  ],
+  "gender": "male",
+  "variants": [
+   "کیقباد"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Kawād"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭪𐭥𐭠𐭲",
+   "source": "https://en.wikipedia.org/wiki/Kavad_I"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Kavad_I",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "فریدون",
+    "part": "بخش ۱۴",
+    "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh14#bn32"
+   },
+   "couplets": 172
+  }
+ },
+ {
+  "slug": "kamran",
+  "name": "کامران",
+  "latin": [
+   "Kamran",
+   "Cumrun"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "کامروا، کامیاب",
+  "meaningBasis": "successful … fortunate",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%A9%D8%A7%D9%85%D8%B1%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "kavous",
+  "name": "کاووس",
+  "latin": [
+   "Kavous",
+   "Kavus"
+  ],
+  "gender": "male",
+  "variants": [
+   "کیکاووس",
+   "کاوس"
+  ],
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "Kauui Usan"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Kay_K%C4%81vus",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "کیقباد",
+    "part": "بخش ۵ - پادشاهی کیقباد در اسطخر و فرمان او به دادگری و بخشش و واگذاری پادشاهی به کاووس پیش از مرگ",
+    "url": "https://ganjoor.net/ferdousi/shahname/kqobad/sh5#bn17"
+   },
+   "couplets": 328
+  }
+ },
+ {
+  "slug": "kambujiya",
+  "name": "کمبوجیه",
+  "latin": [
+   "Kambujiya",
+   "Cambyses"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "معنا و ریشهٔ این نام روشن نیست و میان پژوهشگران مورد اختلاف است.",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Kaᵐbūjiya"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎣𐎲𐎢𐎪𐎡𐎹",
+   "tr": "Kaᵐbūjiyaʰ",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A3%F0%90%8E%B2%F0%90%8E%A2%F0%90%8E%AA%F0%90%8E%A1%F0%90%8E%B9"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Cambyses_II",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A3%F0%90%8E%B2%F0%90%8E%A2%F0%90%8E%AA%F0%90%8E%A1%F0%90%8E%B9",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "kourosh",
+  "name": "کوروش",
+  "latin": [
+   "Kourosh",
+   "Kurosh"
+  ],
+  "gender": "male",
+  "variants": [
+   "کورش",
+   "کیرش",
+   "کورس"
+  ],
+  "meaningNote": "ریشهٔ این نام در منبع «مورد اختلاف» دانسته شده است.",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "𐎤𐎢𐎽𐎢𐏁",
+    "tr": "kuruš"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎤𐎢𐎽𐎢𐏁",
+   "tr": "Kuruš",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%A4%F0%90%8E%A2%F0%90%8E%BD%F0%90%8E%A2%F0%90%8F%81"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%A9%D9%88%D8%B1%D9%88%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%A4%F0%90%8E%A2%F0%90%8E%BD%F0%90%8E%A2%F0%90%8F%81",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "keykhosrow",
+  "name": "کیخسرو",
+  "latin": [
+   "Keykhosrow",
+   "Kay Khosrow"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "کیِ نیک‌نام",
+  "meaningBasis": "who has good fame",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "Kauui Haosrauuaŋha"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Kay_Khosrow",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "داستان سیاوش",
+    "part": "بخش ۱۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/siavosh/sh11#bn92"
+   },
+   "couplets": 129
+  }
+ },
+ {
+  "slug": "keyvan",
+  "name": "کیوان",
+  "latin": [
+   "Keyvan",
+   "Kayvan"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "کیوان (سیارهٔ زحل)",
+  "meaningBasis": "Saturn",
+  "meaningNote": "ریشهٔ دورتر این واژه اکدی است و از راه پارسی میانه به فارسی رسیده است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "kywʾn'",
+    "tr": "kēwān"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%A9%DB%8C%D9%88%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "kiumars",
+  "name": "کیومرث",
+  "latin": [
+   "Kiumars",
+   "Keyumars"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "زندهٔ میرا",
+  "meaningBasis": "the living mortal",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Keyumars",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "کیومرث",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/qmars/sh1#bn6"
+   },
+   "couplets": 10
+  }
+ },
+ {
+  "slug": "keyhan",
+  "name": "کیهان",
+  "latin": [
+   "Keyhan",
+   "Kayhan",
+   "Kaihan",
+   "Keihan"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "گیتی، جهان",
+  "meaningBasis": "universe … cosmos",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭢𐭩𐭧𐭠𐭭𐭩",
+    "tr": "gēhān"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%A9%DB%8C%D9%87%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "goshtasb",
+  "name": "گشتاسب",
+  "latin": [
+   "Goshtasb",
+   "Vishtaspa"
+  ],
+  "gender": "male",
+  "variants": [
+   "گشتاسپ"
+  ],
+  "meaning": "دارندهٔ اسبان رها",
+  "meaningBasis": "free, unbridled … horse",
+  "meaningNote": "معنای این نام قطعی نیست؛ خوانش دیگر «کسی که اسبان ورزیده دارد» است.",
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "Vištāspa"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐎻𐏁𐎫𐎠𐎿𐎱",
+   "tr": "Vištāspaʰ",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8E%BB%F0%90%8F%81%F0%90%8E%AB%F0%90%8E%A0%F0%90%8E%BF%F0%90%8E%B1"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Vishtaspa",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8E%BB%F0%90%8F%81%F0%90%8E%AB%F0%90%8E%A0%F0%90%8E%BF%F0%90%8E%B1",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی لهراسپ",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/lohrasp/sh2#bn2"
+   },
+   "couplets": 206
+  }
+ },
+ {
+  "slug": "gelareh",
+  "name": "گلاره",
+  "latin": [
+   "Gelareh",
+   "Glareh"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "مردمک چشم",
+  "meaningBasis": "eye, pupil",
+  "etymology": [
+   {
+    "lang": "sdh",
+    "form": "گِلارە",
+    "gloss": "eye, pupil"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%AF%D9%84%D8%A7%D8%B1%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "golbarg",
+  "name": "گلبرگ",
+  "latin": [
+   "Golbarg",
+   "Gulbarg"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "گلبرگ",
+  "meaningBasis": "petal",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%AF%D9%84%D8%A8%D8%B1%DA%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "golnar",
+  "name": "گلنار",
+  "latin": [
+   "Golnar"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "گل انار",
+  "meaningBasis": "pomegranate flower",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%AF%D9%84%D9%86%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "goodarz",
+  "name": "گودرز",
+  "latin": [
+   "Goodarz",
+   "Goudarz",
+   "Gudarz"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "کوبندهٔ گاو (به گفتهٔ مکنزی)",
+  "meaningBasis": "MacKenzie … Ox-crusher",
+  "etymology": [
+   {
+    "lang": "ira-mid",
+    "form": ""
+   },
+   {
+    "lang": "ira-old",
+    "form": ""
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%AF%D9%88%D8%AF%D8%B1%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی کی‌کاووس و رفتن او به مازندران",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/kkavoos/sh1#bn43"
+   },
+   "couplets": 353
+  }
+ },
+ {
+  "slug": "giti",
+  "name": "گیتی",
+  "latin": [
+   "Giti",
+   "Geti",
+   "Geeti"
+  ],
+  "gender": "female",
+  "variants": [
+   "گیتا"
+  ],
+  "meaning": "گیتی، جهان مادی",
+  "meaningBasis": "the material world",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "gytyḵ",
+    "tr": "gētīg",
+    "gloss": "the material world; worldly"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DA%AF%DB%8C%D8%AA%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "laleh",
+  "name": "لاله",
+  "latin": [
+   "Laleh",
+   "Lala",
+   "Lale",
+   "Lalah",
+   "Lola"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "لاله (گل)",
+  "meaningBasis": "tulip",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%84%D8%A7%D9%84%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mazyar",
+  "name": "مازیار",
+  "latin": [
+   "Mazyar",
+   "Maziyar",
+   "Maziar"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پیشکار، کارگزار",
+  "meaningBasis": "steward",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "m'tgd'l",
+    "tr": "mādayār",
+    "gloss": "steward"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%B2%DB%8C%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mandana",
+  "name": "ماندانا",
+  "latin": [
+   "Mandana"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "شادمان، شادی‌بخش",
+  "meaningBasis": "delighting, cheerful",
+  "meaningNote": "در منبع با قید «به احتمال».",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Mandane_of_Media",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mani",
+  "name": "مانی",
+  "latin": [
+   "Mani"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "معنای دقیق این نام هنوز روشن نیست.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐫖𐫀𐫗𐫏",
+    "tr": "mānī"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%86%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Mani_(prophet)",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mazdak",
+  "name": "مزدک",
+  "latin": [
+   "Mazdak"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "برگرفته از واژهٔ «مزدا».",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B2%D8%AF%DA%A9#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Mazdak",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی قباد چهل و سه سال بود",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/qobad/sh2#bn1"
+   },
+   "couplets": 24
+  }
+ },
+ {
+  "slug": "manuchehr",
+  "name": "منوچهر",
+  "latin": [
+   "Manuchehr",
+   "Manouchehr",
+   "Manoochehr"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "ae",
+    "form": "𐬨𐬀𐬥𐬎𐬱𐬗𐬌𐬚𐬭𐬀"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%86%D9%88%DA%86%D9%87%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "فریدون",
+    "part": "بخش ۱۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh12#bn20"
+   },
+   "couplets": 91
+  }
+ },
+ {
+  "slug": "mahtab",
+  "name": "مهتاب",
+  "latin": [
+   "Mahtab"
+  ],
+  "gender": "female",
+  "variants": [
+   "ماهتاب"
+  ],
+  "meaning": "مهتاب",
+  "meaningBasis": "moonlight",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D8%AA%D8%A7%D8%A8#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mehran",
+  "name": "مهران",
+  "latin": [
+   "Mehran"
+  ],
+  "gender": "male",
+  "variants": [],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "mtrʾn",
+    "tr": "Mihrān"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D8%B1%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی اسکندر",
+    "part": "بخش ۵",
+    "url": "https://ganjoor.net/ferdousi/shahname/eskandar/sh5#bn10"
+   },
+   "couplets": 26
+  }
+ },
+ {
+  "slug": "mehrdad",
+  "name": "مهرداد",
+  "latin": [
+   "Mehrdad"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دادهٔ مهر",
+  "meaningBasis": "given by Mithra",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭬𐭲𐭥𐭣𐭠𐭲",
+    "tr": "Mihrdāt"
+   },
+   {
+    "lang": "xpr",
+    "form": "𐭌𐭕𐭓𐭃𐭕",
+    "tr": "Mihrdāt"
+   },
+   {
+    "lang": "ira-old",
+    "form": ""
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭬𐭲𐭥𐭣𐭠𐭲",
+   "source": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D8%B1%D8%AF%D8%A7%D8%AF"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D8%B1%D8%AF%D8%A7%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Mithridates",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mahshid",
+  "name": "مهشید",
+  "latin": [
+   "Mahshid"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "ماه، مهتاب",
+  "meaningBasis": "the moon … moonlight",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D8%B4%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mahvash",
+  "name": "مهوش",
+  "latin": [
+   "Mahvash"
+  ],
+  "gender": "female",
+  "variants": [
+   "مه‌وش",
+   "ماهوش"
+  ],
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "Māhwaš",
+    "gloss": "a female given name"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%D9%87%D9%88%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mitra",
+  "name": "میترا",
+  "latin": [
+   "Mitra"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "مهر، ایزد پیمان و دوستی",
+  "meaningBasis": "covenants … friendship",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%DB%8C%D8%AA%D8%B1%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Mithra",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "mina",
+  "name": "مینا",
+  "latin": [
+   "Mina"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "مینا (لعاب)؛ نیز گل مینا",
+  "meaningBasis": "enamel … daisy",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%85%DB%8C%D9%86%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "naz",
+  "name": "ناز",
+  "latin": [
+   "Naz"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "ناز، خوشی",
+  "meaningBasis": "pleasure, delight",
+  "etymology": [
+   {
+    "lang": "xpr",
+    "form": "nʾz",
+    "tr": "nāz",
+    "gloss": "pleasure, delight"
+   },
+   {
+    "lang": "pal",
+    "form": "nāz-",
+    "gloss": "to take pleasure, to delight"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%A7%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "namdar",
+  "name": "نامدار",
+  "latin": [
+   "Namdar"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "نامدار، بلندآوازه",
+  "meaningBasis": "famous",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%A7%D9%85%D8%AF%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "nahid",
+  "name": "ناهید",
+  "latin": [
+   "Nahid"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "آناهیتا؛ نیز سیارهٔ ناهید (زهره)",
+  "meaningBasis": "Anahita … Venus",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "ʾnʾhyt'",
+    "tr": "anāhīd"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%A7%D9%87%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "narsi",
+  "name": "نرسی",
+  "latin": [
+   "Narsi",
+   "Narseh"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "ستایش مردان",
+  "meaningBasis": "men's praise",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭭𐭥𐭮𐭧𐭩"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭭𐭥𐭮𐭧𐭩",
+   "source": "https://en.wikipedia.org/wiki/Narseh"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Narseh",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی اشکانیان",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/ashkanian/sh2#bn13"
+   },
+   "couplets": 27
+  }
+ },
+ {
+  "slug": "narges",
+  "name": "نرگس",
+  "latin": [
+   "Narges",
+   "Nargis"
+  ],
+  "gender": "female",
+  "variants": [
+   "نرجس"
+  ],
+  "meaning": "نرگس (گل)",
+  "meaningBasis": "narcissus",
+  "meaningNote": "ریشهٔ دورتر این واژه یونانی است و از راه پارسی میانه رسیده است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "nargis"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%B1%DA%AF%D8%B3#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "nariman",
+  "name": "نریمان",
+  "latin": [
+   "Nariman",
+   "Nareeman",
+   "Narreeman",
+   "Narriman",
+   "Neriman"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دلاورمنش، مردانه‌دل",
+  "meaningBasis": "manly-hearted",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": ""
+   },
+   {
+    "lang": "ae",
+    "form": "𐬥𐬀𐬌𐬭𐬈⸱𐬨𐬀𐬥𐬀𐬢𐬵",
+    "gloss": "manly-hearted"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%B1%DB%8C%D9%85%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "فریدون",
+    "part": "بخش ۱۳",
+    "url": "https://ganjoor.net/ferdousi/shahname/fereydoon/sh13#bn71"
+   },
+   "couplets": 16
+  }
+ },
+ {
+  "slug": "nastaran",
+  "name": "نسترن",
+  "latin": [
+   "Nastaran"
+  ],
+  "gender": "female",
+  "variants": [
+   "نسترون",
+   "نستر"
+  ],
+  "meaning": "نسترن (گل)",
+  "meaningBasis": "dog rose",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "nastaran",
+    "gloss": "dog rose"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D8%B3%D8%AA%D8%B1%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "nava",
+  "name": "نوا",
+  "latin": [
+   "Nava"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نوا، آهنگ",
+  "meaningBasis": "sound, tone",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "niwāg"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D9%88%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "noushin",
+  "name": "نوشین",
+  "latin": [
+   "Noushin",
+   "Noshin",
+   "Nooshin",
+   "Nosheen",
+   "Nushin"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نوشین، شیرین و گوارا",
+  "meaningBasis": "ambrosial, sweet",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "anōšēn",
+    "gloss": "ambrosial, sweet"
+   },
+   {
+    "lang": "peo",
+    "form": "*anauša-",
+    "gloss": "immortal"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D9%88%D8%B4%DB%8C%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "navid",
+  "name": "نوید",
+  "latin": [
+   "Navid",
+   "Nawid",
+   "Naveed",
+   "Naweed"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "مژده، خبر خوش",
+  "meaningBasis": "good news",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "nwyk'",
+    "tr": "*niwē"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%D9%88%DB%8C%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "niayesh",
+  "name": "نیایش",
+  "latin": [
+   "Niayesh"
+  ],
+  "variants": [],
+  "meaning": "نیایش، ستایش",
+  "meaningBasis": "prayer, praise",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭭𐭩𐭣𐭠𐭣𐭱𐭭",
+    "tr": "niyāyišn",
+    "gloss": "prayer, praise"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%DB%8C%D8%A7%DB%8C%D8%B4#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "niki",
+  "name": "نیکی",
+  "latin": [
+   "Niki"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نیکی، مهربانی",
+  "meaningBasis": "goodness, kindness",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%DB%8C%DA%A9%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "nilufar",
+  "name": "نیلوفر",
+  "latin": [
+   "Nilufar",
+   "Niloofar"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "نیلوفر آبی",
+  "meaningBasis": "water lily",
+  "meaningNote": "ریشهٔ دورتر این واژه سنسکریت است و از راه پارسی میانه رسیده است.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "nylw(k)pl",
+    "tr": "nīlōpal",
+    "gloss": "lotus, water-lily"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%DB%8C%D9%84%D9%88%D9%81%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "nima",
+  "name": "نیما",
+  "latin": [
+   "nima"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaningNote": "به گفتهٔ منبع، نامی مازندرانی.",
+  "etymology": [
+   {
+    "lang": "mzn",
+    "form": "نیما"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%DB%8C%D9%85%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "niusha",
+  "name": "نیوشا",
+  "latin": [
+   "Niusha",
+   "Niosha",
+   "Niyusha",
+   "Niyosha",
+   "Niyousha",
+   "Niyoosha"
+  ],
+  "gender": "female",
+  "variants": [
+   "نغوشا"
+  ],
+  "meaning": "پذیرا، شنوا",
+  "meaningBasis": "receptive",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%86%DB%8C%D9%88%D8%B4%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "hamoon",
+  "name": "هامون",
+  "latin": [
+   "Hamoon",
+   "Hamoun"
+  ],
+  "gender": "male",
+  "variants": [
+   "هامن"
+  ],
+  "meaning": "دشت، زمین هموار",
+  "meaningBasis": "level, flat",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "hʾmwn'",
+    "tr": "hāmōn",
+    "gloss": "level, flat"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D8%A7%D9%85%D9%88%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "hakhamanesh",
+  "name": "هخامنش",
+  "latin": [
+   "Hakhamanesh",
+   "Achaemenes"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "دارای منش دوستانه",
+  "meaningBasis": "friend, companion … thought, mind",
+  "etymology": [
+   {
+    "lang": "peo",
+    "form": "Haxāmaniš"
+   }
+  ],
+  "cuneiform": {
+   "text": "𐏃𐎧𐎠𐎶𐎴𐎡𐏁",
+   "tr": "Haxāmaniš",
+   "source": "https://en.wiktionary.org/wiki/%F0%90%8F%83%F0%90%8E%A7%F0%90%8E%A0%F0%90%8E%B6%F0%90%8E%B4%F0%90%8E%A1%F0%90%8F%81"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Achaemenes",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌واژه: مدخل پارسی باستان",
+    "url": "https://en.wiktionary.org/wiki/%F0%90%8F%83%F0%90%8E%A7%F0%90%8E%A0%F0%90%8E%B6%F0%90%8E%B4%F0%90%8E%A1%F0%90%8F%81",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "hormuz",
+  "name": "هرمز",
+  "latin": [
+   "Hormuz",
+   "Hormoz",
+   "Hurmuz"
+  ],
+  "gender": "male",
+  "variants": [
+   "هرمزد",
+   "هورمزد"
+  ],
+  "meaningNote": "صورت میانه‌ای از نام اهورامزدا؛ نیز نام روز نخست هر ماه.",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D8%B1%D9%85%D8%B2#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "جمشید",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/jamshid/sh1#bn53"
+   },
+   "couplets": 93
+  }
+ },
+ {
+  "slug": "hasti",
+  "name": "هستی",
+  "latin": [
+   "Hasti"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "هستی",
+  "meaningBasis": "existence",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D8%B3%D8%AA%DB%8C#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "homa",
+  "name": "هما",
+  "latin": [
+   "Homa"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "هما، پرندهٔ افسانه‌ای",
+  "meaningBasis": "Huma bird",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "hwmʾy",
+    "tr": "humāy"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%85%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی همای چهرزاد سی و دو سال بود",
+    "part": "بخش ۷",
+    "url": "https://ganjoor.net/ferdousi/shahname/homa/sh7#bn14"
+   },
+   "couplets": 1,
+   "within": "پادشاهی همای چهرزاد سی و دو سال بود"
+  }
+ },
+ {
+  "slug": "hushang",
+  "name": "هوشنگ",
+  "latin": [
+   "Hushang",
+   "Houshang",
+   "Hooshang",
+   "Hoshang"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "پدیدآورندهٔ خانه‌های نیک",
+  "meaningBasis": "he who produces good dwellings",
+  "meaningNote": "خوانش‌های دیگری هم از این نام هست.",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "hwšng",
+    "tr": "Hōšang"
+   },
+   {
+    "lang": "ira-old",
+    "form": ""
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%B4%D9%86%DA%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Hushang",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "کیومرث",
+    "part": "بخش ۲",
+    "url": "https://ganjoor.net/ferdousi/shahname/qmars/sh2#bn2"
+   },
+   "couplets": 23
+  }
+ },
+ {
+  "slug": "houshyar",
+  "name": "هوشیار",
+  "latin": [
+   "Houshyar"
+  ],
+  "gender": "male",
+  "variants": [
+   "هشیار"
+  ],
+  "meaning": "هشیار، آگاه",
+  "meaningBasis": "aware, alert",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭠𐭥𐭱𐭣𐭠𐭫",
+    "tr": "ōšyār",
+    "gloss": "conscious"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D8%B4%DB%8C%D8%A7%D8%B1#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "houman",
+  "name": "هومن",
+  "latin": [
+   "Houman"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "نیک‌اندیش",
+  "meaningBasis": "“good” … “to think”",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": ""
+   },
+   {
+    "lang": "ae",
+    "form": ""
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%D9%88%D9%85%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "hirbod",
+  "name": "هیربد",
+  "latin": [
+   "Hirbod"
+  ],
+  "variants": [],
+  "meaning": "آموزگار دینی",
+  "meaningBasis": "religious scholar",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "hērbed",
+    "gloss": "religious scholar"
+   },
+   {
+    "lang": "ae",
+    "form": "𐬀𐬉𐬚𐬭𐬀𐬞𐬀𐬌𐬙𐬌",
+    "gloss": "teacher priest"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%DB%8C%D8%B1%D8%A8%D8%AF#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "hiva",
+  "name": "هیوا",
+  "latin": [
+   "Hiva"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "امید",
+  "meaningBasis": "hope",
+  "etymology": [
+   {
+    "lang": "ckb",
+    "form": "ھیوا",
+    "gloss": "hope"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%D9%87%DB%8C%D9%88%D8%A7#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "yas",
+  "name": "یاس",
+  "latin": [
+   "Yas"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "یاس (گل)",
+  "meaningBasis": "jasmine",
+  "etymology": [],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DB%8C%D8%A7%D8%B3#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "yasaman",
+  "name": "یاسمن",
+  "latin": [
+   "Yasaman"
+  ],
+  "gender": "female",
+  "variants": [
+   "یاسمین",
+   "سمن"
+  ],
+  "meaning": "یاسمن (گل)",
+  "meaningBasis": "jasmine",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭩𐭠𐭮𐭬𐭭𐭠",
+    "tr": "yāsaman",
+    "gloss": "jasmine"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DB%8C%D8%A7%D8%B3%D9%85%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "yazdan",
+  "name": "یزدان",
+  "latin": [
+   "Yazdan"
+  ],
+  "variants": [],
+  "meaning": "ایزد، خدا",
+  "meaningBasis": "god",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "yẕdʾn'",
+    "tr": "yazdān",
+    "gloss": "gods, spirits"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DB%8C%D8%B2%D8%AF%D8%A7%D9%86#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ {
+  "slug": "yazdgerd",
+  "name": "یزدگرد",
+  "latin": [
+   "Yazdgerd",
+   "Yazdegerd"
+  ],
+  "gender": "male",
+  "variants": [],
+  "meaning": "ایزدآفریده",
+  "meaningBasis": "\"God-made\"",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "𐭩𐭦𐭣𐭪𐭥𐭲𐭩"
+   }
+  ],
+  "pahlavi": {
+   "text": "𐭩𐭦𐭣𐭪𐭥𐭲𐭩",
+   "source": "https://en.wikipedia.org/wiki/Yazdegerd_I"
+  },
+  "sources": [
+   {
+    "label": "ویکی‌پدیا (انگلیسی)",
+    "url": "https://en.wikipedia.org/wiki/Yazdegerd_I",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "shahnameh": {
+   "first": {
+    "story": "پادشاهی یزدگرد بزه‌گر",
+    "part": "بخش ۱",
+    "url": "https://ganjoor.net/ferdousi/shahname/bezehgar/sh1#bn1"
+   },
+   "couplets": 48
+  }
+ },
+ {
+  "slug": "yeganeh",
+  "name": "یگانه",
+  "latin": [
+   "Yeganeh",
+   "Yaganah"
+  ],
+  "gender": "female",
+  "variants": [],
+  "meaning": "یگانه، بی‌همتا",
+  "meaningBasis": "unique",
+  "etymology": [
+   {
+    "lang": "pal",
+    "form": "ēkānag"
+   }
+  ],
+  "sources": [
+   {
+    "label": "ویکی‌واژه (انگلیسی)",
+    "url": "https://en.wiktionary.org/wiki/%DB%8C%DA%AF%D8%A7%D9%86%D9%87#Persian",
+    "license": "CC BY-SA 4.0"
+   }
+  ]
+ }
+]
