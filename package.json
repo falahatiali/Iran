@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.7",
@@ -45,7 +46,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
-    "@resvg/resvg-js": "^2.6.2",
     "@tanstack/router-cli": "^1.168.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.10.2",

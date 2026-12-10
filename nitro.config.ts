@@ -65,6 +65,9 @@ export default defineConfig({
     // the anniversary calendar (docs/following.md): the same for everyone who asks with the same link; calendars poll
     // it about daily, and the edge may keep a copy for a few hours
     '/calendar/**': { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600' } },
+    // the birthday share cards (server/birthday/cardRender.ts): an image per day, size and name, the same for whoever
+    // opens the link; a day's card changes only with the site's data
+    '/card/**': { headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' } },
     '/tg': { headers: MINI_APP_HEADERS },
     '/tg/**': { headers: MINI_APP_HEADERS },
     // Immutable cache for hashed assets

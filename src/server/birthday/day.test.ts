@@ -63,12 +63,35 @@ test('coverage: every day of the Solar Hijri year shows something real, exact or
 
 test('a share card for each of the 366 days, with real text only', async () => {
   const { birthdayCards } = await import('./og')
-  const cards = birthdayCards(today)
+  const cards = await birthdayCards(today)
   assert.equal(cards.length, 366)
   assert.equal(new Set(cards.map((c) => c.id)).size, 366)
   const sadeh = cards.find((c) => c.id === '11-10')!
   assert.match(sadeh.sub!, /سده/)
+  assert.match(cards.find((c) => c.id === '08-10')!.sub!, /زادهٔ جشن آبانگان/)
   for (const c of cards) assert.ok(c.title && c.sub && c.kicker, c.id)
+})
+
+test('the share card text: the ancient day name, its feast, a twin of that very day, and no year', async () => {
+  const { dayCardText } = await import('../../lib/birthday/cardText')
+  const aban10 = dayCardText(await birthdayDay(fromKey('08-10', today)!, today), 'سارا')
+  assert.equal(aban10.big, 'من آبان\u200Cروزم')
+  assert.equal(aban10.name, 'سارا')
+  assert.equal(aban10.lines[0], 'زادهٔ جشن آبانگان')
+  assert.match(aban10.lines[1], /^هم‌روز با /)
+  const unnamed = dayCardText(await birthdayDay(fromKey('06-31', today)!, today), null)
+  assert.equal(unnamed.big, 'من زادهٔ ۳۱ شهریورم')
+  assert.equal(unnamed.lines[0], 'روزی که در گاه‌شمار باستان نامی نداشت')
+  const mehr1 = dayCardText(await birthdayDay(fromKey('07-01', today)!, today), null)
+  assert.equal(mehr1.big, 'من هرمزدروزم')
+  assert.match(mehr1.lines[0], /^هرمزدروز: روزِ /)
+  for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
+    const t = dayCardText(await birthdayDay(fromKey(keyOf({ m, d }), today)!, today), null)
+    const all = [t.big, ...t.lines].join(' ')
+    assert.doesNotMatch(all, /[0-9]/, `${m}-${d}: Latin digits`)
+    assert.doesNotMatch(all, /۱[۳۴]\d\d|undefined|null/, `${m}-${d}: ${all}`)
+    assert.ok(t.lines.length >= 2 && t.lines.length <= 3, `${m}-${d}`)
+  }
 })
 
 test('every day of the year: its own births on that very day, each with a source link; events by importance; deaths apart', async () => {
