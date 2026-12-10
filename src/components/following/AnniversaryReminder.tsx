@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import type { AnniversaryReminderState } from '../../lib/retention/remind'
 import { getAnniversaryReminder, setAnniversaryReminder } from '../../server/followingApi'
+import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 
 export function AnniversaryReminder() {
@@ -21,11 +22,10 @@ export function AnniversaryReminder() {
   async function toggle(on: boolean) {
     setBusy(true)
     setFailed(false)
-    try {
-      const r = await setAnniversaryReminder({ data: { on } })
-      if (r.ok) setState({ available: r.available, signedIn: r.signedIn, on: r.on })
-      else setFailed(true)
-    } catch { setFailed(true) } finally { setBusy(false) }
+    const r = await mutate(setAnniversaryReminder, { on })
+    if (r.ok) setState({ available: r.available, signedIn: r.signedIn, on: r.on })
+    else setFailed(true)
+    setBusy(false)
   }
   return (
     <section className="fw-card" aria-labelledby="fw-remind" data-testid="anniversary-reminder">
