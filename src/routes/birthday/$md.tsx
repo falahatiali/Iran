@@ -3,6 +3,7 @@ import { BirthdayExperience } from '../../components/birthday/BirthdayExperience
 import { BirthdayHero } from '../../components/birthday/BirthdayHero'
 import { parseKey } from '../../lib/birthday/date'
 import { birthdayPath } from '../../lib/birthday/share'
+import { composeDescription, firstFitting, listFitting } from '../../lib/metaDescription'
 import { seo } from '../../lib/seo'
 import { getBirthdayDay } from '../../server/birthdayApi'
 
@@ -18,10 +19,21 @@ export const Route = createFileRoute('/birthday/$md')({
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
     const d = loaderData
-    const first = d.festivals[0]?.name ?? (d.history.match === 'exact' ? d.history.entries[0]?.title : undefined)
+    const exact = d.history.match === 'exact' ? d.history.entries.map((e) => e.title) : []
+    const festival = d.festivals[0]
+    const born = d.notables.births[0]
     return seo({
       title: `${d.labels.jalali} در تاریخ ایران`,
-      description: `زادروز ${d.labels.jalali} (${d.labels.gregorian}) در تاریخ ایران${first ? `: ${first}` : ''}. رویدادهای چنین روزی، معنای ماه ${d.month?.name ?? ''} و جشن‌های نزدیک آن، با منبع.`,
+      description: composeDescription(
+        `زادروز ${d.labels.jalali} (${d.labels.gregorian}) در تاریخ ایران.`,
+        festival ? listFitting('در همین روز: ', d.festivals.map((f) => f.name)) : listFitting('در چنین روزی: ', exact),
+        d.month
+          ? firstFitting(`رویدادهای چنین روزی، معنای ماه ${d.month.name} و جشن‌های نزدیک آن، با منبع.`, `با معنای ماه ${d.month.name} و جشن‌های نزدیک، با منبع.`)
+          : 'رویدادهای چنین روزی و جشن‌های نزدیک آن، با منبع.',
+        festival && { fill: `${festival.name}: ${festival.tagline}` },
+        festival && { fill: listFitting('در چنین روزی: ', exact) },
+        born && { fill: firstFitting(born.about && `${born.name}، ${born.about}، در چنین روزی زاده شد.`, `${born.name} در چنین روزی زاده شد.`) },
+      ),
       path: birthdayPath(params.md),
       image: `/og/birthday/${params.md}.jpg`,
       // only days with something of their own are for search engines; the rest show the nearest days

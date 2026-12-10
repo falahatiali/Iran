@@ -2,6 +2,8 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { TwinPage, dayLabel } from '../../../components/retention/TwinPage'
 import { parseKey } from '../../../lib/birthday/date'
 import { twinCard, twinPath } from '../../../lib/retention/twin'
+import { fa } from '../../../lib/format'
+import { composeDescription, firstFitting, listFitting } from '../../../lib/metaDescription'
 import { seo } from '../../../lib/seo'
 import { getTwins } from '../../../server/retentionApi'
 
@@ -15,10 +17,21 @@ export const Route = createFileRoute('/birthday/twin/$md')({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
-    const first = loaderData.twins.find((t) => t.match !== 'near')
+    const born = loaderData.twins.filter((t) => t.match !== 'near')
     return seo({
       title: `هم‌زادروزهای ${dayLabel(params.md)} در تاریخ ایران`,
-      description: `چه کسانی ${dayLabel(params.md)} به دنیا آمده‌اند؟${first ? ` ${first.name}، ${first.role}` : ''}؛ چهره‌های سرشناس ایرانی با منبع تاریخ تولدشان.`,
+      description: composeDescription(
+        `چه کسانی ${dayLabel(params.md)} به دنیا آمده‌اند؟`,
+        firstFitting(
+          born[0] && (born.length > 1
+            ? `${born[0].name}، ${born[0].role}، و ${fa(born.length - 1)} چهرهٔ دیگر در این روز زاده شده‌اند`
+            : `${born[0].name}، ${born[0].role}، در این روز زاده شده است`),
+          born[0] && `${born[0].name} در این روز زاده شده است`,
+        ),
+        'چهره‌های سرشناس ایرانی با منبع تاریخ تولدشان.',
+        born.length > 1 && { fill: listFitting('از جمله: ', born.slice(1).map((t) => t.name)) },
+        born[0] && born[0].born.y > 0 && { fill: `${born[0].name} در سال ${fa(born[0].born.y)} میلادی زاده شد.` },
+      ),
       path: twinPath(params.md),
       image: twinCard(loaderData),
       noindex: !loaderData.twins.some((t) => t.match === 'jalali'),

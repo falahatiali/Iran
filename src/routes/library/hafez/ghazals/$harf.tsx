@@ -4,7 +4,7 @@ import { GhazalsPage } from '../../../../components/library/hafez/GhazalsPage'
 import { fa } from '../../../../components/library/hafez/parts'
 import { GHAZALS_PATH, letterPath } from '../../../../data/library/hafez'
 import { divan } from '../../../../data/library/hafez/repository'
-import { composeDescription } from '../../../../lib/metaDescription'
+import { composeDescription, firstFitting } from '../../../../lib/metaDescription'
 import { seo } from '../../../../lib/seo'
 
 export const Route = createFileRoute('/library/hafez/ghazals/$harf')({
@@ -24,7 +24,7 @@ export const Route = createFileRoute('/library/hafez/ghazals/$harf')({
         entry.count === 1
           ? `تنها یک غزل حافظ، «${entry.mutla[0]}»، مصراع نخستش به «${entry.letter}» ختم می‌شود؛ با متن گنجور و معنی بیت به بیت.`
           : `${fa(entry.count)} غزل حافظ که مصراع نخستشان به «${entry.letter}» ختم می‌شود، از «${entry.mutla[0]}»؛ هر کدام با متن گنجور و معنی بیت به بیت.`,
-        { fill: `مصراع دوم این مطلع: «${entry.mutla[1]}».` },
+        { fill: firstFitting(`مصراع دوم این مطلع: «${entry.mutla[1]}».`, `مصراع دوم: «${entry.mutla[1]}».`, `این غزل شمارهٔ ${fa(entry.first)} دیوان است.`) },
       ),
       path: letterPath(entry.slug),
       image: '/media/library/og-hafez.jpg',
