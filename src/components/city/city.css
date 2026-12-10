@@ -25,9 +25,22 @@
 .dig-body { position: relative; margin-top: 2rem; display: grid; gap: 0; }
 @media (min-width: 60rem) { .dig-body { grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.5rem; } .dig-gauge { order: 2; } }
 
+/* Sticky offsets. The site header is 4rem plus its 1px border (67px); on phones the depth bar sticks right under it.
+   --dig-top is where anchored layers, cards and sections must stop so nothing lands behind the header (and the bar). */
+.dig { --site-header-h: calc(4rem + 1px); --dig-gauge-h: 2.35rem; --dig-top: calc(var(--site-header-h) + var(--dig-gauge-h) + .6rem); }
+@media (min-width: 60rem) { .dig { --dig-top: calc(var(--site-header-h) + 1.5rem); } }
+.dig :target, .dig-layer, .dig-bedrock, .dig-find, .dig-q, .dig-sec, .dig-poster, .dig-poster .dig-sizes { scroll-margin-top: var(--dig-top); }
+/* the site header is 70% opaque glass; on the dig it is solid, so labels never peek through it while scrolling */
+body:has(.dig) .site-header { background-color: var(--color-night); }
+
 /* depth gauge: a sticky pill on phones, a scale beside the dig on wide screens */
-.dig-gauge { position: sticky; top: 4.4rem; z-index: 5; align-self: start; }
-.dig-gauge-now { display: flex; align-items: baseline; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .4); background: rgb(7 13 31 / .92); backdrop-filter: blur(10px); font-size: .85rem; border-radius: .9rem .9rem 0 0; }
+.dig-gauge { position: sticky; top: var(--site-header-h); z-index: 5; align-self: start; }
+/* phones: an opaque strip the full width of the screen, from the header's edge down past the pill */
+@media (max-width: 59.99rem) {
+  .dig-gauge::before { content: ''; position: absolute; z-index: -1; top: -1px; bottom: -.35rem; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--color-night); border-bottom: 1px solid rgb(217 180 90 / .18); }
+}
+.dig-gauge-now { display: flex; align-items: baseline; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .4); background: #070d1f; font-size: .85rem; border-radius: .9rem .9rem 0 0; }
 .dig-gauge-label { font-size: .7rem; color: rgb(246 239 225 / .55); }
 .dig-gauge-now b { color: var(--color-gold-bright); font-weight: 900; }
 .dig-gauge-now small { font-size: .72rem; color: rgb(246 239 225 / .6); }
@@ -44,7 +57,7 @@
 
 /* the layers: soil bands with a faint scatter of pebbles (one tiny inline SVG, tiled) */
 .dig-layers { display: grid; }
-.dig-layer, .dig-bedrock { position: relative; padding: 1.4rem 1rem 1.6rem; scroll-margin-top: 7rem; color: var(--ink);
+.dig-layer, .dig-bedrock { position: relative; padding: 1.4rem 1rem 1.6rem; color: var(--ink);
   background-color: var(--soil);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cg fill='%23000' fill-opacity='.09'%3E%3Cellipse cx='14' cy='20' rx='4' ry='3'/%3E%3Cellipse cx='70' cy='12' rx='2.5' ry='2'/%3E%3Cellipse cx='98' cy='54' rx='5' ry='3.5'/%3E%3Cellipse cx='40' cy='70' rx='3' ry='2.2'/%3E%3Cellipse cx='86' cy='82' rx='2' ry='1.5'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.08'%3E%3Cellipse cx='52' cy='38' rx='3' ry='2'/%3E%3Cellipse cx='110' cy='24' rx='2' ry='1.4'/%3E%3Cellipse cx='22' cy='52' rx='2.2' ry='1.6'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(180deg, transparent 70%, var(--soil-edge));
