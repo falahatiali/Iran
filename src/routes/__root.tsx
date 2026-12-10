@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import appCss from '../styles/app.css?url'
 import { BackToTop, Footer, Header } from '../components/Layout'
 import { Shamseh } from '../components/Ornament'
-import { ReadingTool } from '../components/ReadingTool'
 import { AccountSync } from '../components/account/AccountSync'
 import { FollowSync } from '../components/following/FollowSync'
 import { READING_BOOT_SCRIPT } from '../lib/reading'
@@ -26,6 +25,8 @@ installReducedMotion()
 
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
+// The reading settings button is not needed for the first paint (the boot script already applied the settings).
+const ReadingTool = lazy(() => import('../components/ReadingTool').then((m) => ({ default: m.ReadingTool })))
 
 export const Route = createRootRoute({
   beforeLoad: ({ location }) => {
@@ -145,7 +146,7 @@ function RootLayout() {
       <main id="main"><Outlet /><ClientComments /></main>
       <Footer />
       <BackToTop />
-      <ReadingTool locale={isEn ? 'en' : 'fa'} />
+      <IdleReadingTool locale={isEn ? 'en' : 'fa'} />
       <ReadingTracker />
       <AccountSync />
       <PassportTracker />
@@ -178,12 +179,26 @@ function RootError() {
   )
 }
 
-function ClientComments() {
+/** pages with nothing to comment on: the home page is the caravan's welcome, not an article */
+const NO_COMMENTS = new Set(['/'])
+
+/** true once the browser is idle after hydration: for UI that must never compete with the first paint */
+function useIdle(): boolean {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
     if (w.requestIdleCallback) w.requestIdleCallback(() => setReady(true), { timeout: 2500 })
     else setTimeout(() => setReady(true), 600)
   }, [])
-  return ready ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+  return ready
+}
+
+function ClientComments() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const ready = useIdle()
+  return ready && !NO_COMMENTS.has(pathname) ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+}
+
+function IdleReadingTool({ locale }: { locale: 'fa' | 'en' }) {
+  return useIdle() ? <Suspense fallback={null}><ReadingTool locale={locale} /></Suspense> : null
 }
