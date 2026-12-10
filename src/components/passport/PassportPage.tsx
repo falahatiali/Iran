@@ -91,7 +91,7 @@ function Cover({ view, ready }: { view: PassportView; ready: boolean }) {
           <div><dt>نشان</dt><dd data-testid="passport-badges">{n(ready ? view.earnedBadges : null)} از {fa(view.badges.length)}</dd></div>
           <div><dt>پروندهٔ فرمانروا</dt><dd>{n(ready ? view.figures.have : null)} از {fa(view.figures.total)}</dd></div>
         </dl>
-        {ready && (
+        {ready && have > 0 && (
           <div className="pp-share">
             <ShareLinks what="passport" path={passportSharePath(have)} title="گذرنامهٔ تاریخ ایران" text={passportShareText(have, total)} />
           </div>

@@ -29,6 +29,10 @@
 .pp-cover-stats dt { font-size: .8rem; color: rgb(246 239 225 / .6); }
 .pp-cover-stats dd { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); }
 .pp-share .bd-share-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+/* the shared share bar (components/retention/ShareLinks) in the passport's own look */
+.pp-share .bd-btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px; font-weight: 800; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
+.pp-share .bd-btn:hover { background: rgb(217 180 90 / .14); }
+.pp-share .bd-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); }
 @media (min-width: 760px) {
   .pp-cover { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: start; padding: 2.25rem 2.5rem; }
   .pp-cover-emblem { inline-size: 10rem; block-size: 10rem; }

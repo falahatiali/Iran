@@ -28,7 +28,7 @@ export function PassportHint({ catalog: given, where, wrap }: { catalog?: Passpo
           <p className="pp-hint-title">هر دودمانی که بخوانی، مُهرش در گذرنامه‌ات می‌خورد.</p>
         </div>
         <a className="pp-btn" href="/passport">گذرنامه‌ات را ببین</a>
-      </aside>
+      </aside>,
     )
   }
   if (!view) return null
@@ -38,13 +38,19 @@ export function PassportHint({ catalog: given, where, wrap }: { catalog?: Passpo
     <aside className="pp-hint" data-testid="passport-hint" data-state={near ? 'near' : 'progress'}>
       <Medal glyph={near ? near.badge.glyph : fa(view.earnedBadges)} earned={false} size={56} />
       <div className="pp-hint-text">
-        <p className="pp-hint-kicker">گذرنامهٔ تاریخ · {fa(view.dynasties.have)} از {fa(view.dynasties.total)} مُهر</p>
+        <p className="pp-hint-kicker">{where === 'home' ? 'گذرنامهٔ تاریخ' : 'نزدیک‌ترین نشان'}</p>
         <p className="pp-hint-title">
           {near ? <>{fa(near.need - near.have)} مُهر تا نشان «{near.badge.name}»</> : <>{fa(view.earnedBadges)} نشان گرفته‌ای</>}
         </p>
-        {go && <p className="pp-hint-sub">مُهر بعدی: <a href={`/dynasty/${go.dynasty.slug}`}>{go.dynasty.name}</a></p>}
+        {where === 'home' && (
+          <p className="pp-hint-sub">
+            {fa(view.dynasties.have)} از {fa(view.dynasties.total)} مُهر دودمان‌ها
+            {go && <>؛ مُهر بعدی: <a href={`/dynasty/${go.dynasty.slug}`}>{go.dynasty.name}</a></>}
+          </p>
+        )}
+        {where === 'passport' && near && <p className="pp-hint-sub">{near.badge.hint}</p>}
       </div>
       {where === 'home' && <a className="pp-btn" href="/passport">گذرنامه</a>}
-    </aside>
+    </aside>,
   )
 }
