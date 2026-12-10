@@ -10,7 +10,7 @@ import { FollowButton } from '../following/FollowButton'
 export function JashnPage({ locale }: { locale: Locale }) {
   const isFa = locale === 'fa'
   const t = isFa
-    ? { home: 'خانه', mrs: 'محمدرضا شاه', here: 'جشن‌های ۲۵۰۰ ساله', other: 'English', idea: 'ایده', days: 'روزشمار', gallery: 'تصویرها', bib: 'منابع', src: 'منابع:', reading: 'نگاه ما', ourReading: 'نگاه ما', photoNote: 'همهٔ عکس‌ها از ویکی‌انبار است و برچسب پروانهٔ هر پرونده بررسی شده؛ فهرست کامل در public/media/ATTRIBUTION.txt.', back: 'بازگشت به محمدرضا شاه' }
+    ? { home: 'خانه', mrs: 'محمدرضاشاه', here: 'جشن‌های ۲۵۰۰ ساله', other: 'English', idea: 'ایده', days: 'روزشمار', gallery: 'تصویرها', bib: 'منابع', src: 'منابع:', reading: 'نگاه ما', ourReading: 'نگاه ما', photoNote: 'همهٔ عکس‌ها از ویکی‌انبار است و برچسب پروانهٔ هر پرونده بررسی شده؛ فهرست کامل در public/media/ATTRIBUTION.txt.', back: 'بازگشت به محمدرضاشاه' }
     : { home: 'Home', mrs: 'Mohammad Reza Shah', here: 'The 2,500-year celebrations', other: 'فارسی', idea: 'The idea', days: 'Day by day', gallery: 'Images', bib: 'Sources', src: 'Sources:', reading: 'Our reading', ourReading: 'Our reading', photoNote: 'All photos are from Wikimedia Commons; each file’s licence tag was checked. Full list in public/media/ATTRIBUTION.txt.', back: 'Back to Mohammad Reza Shah' }
   const sep = isFa ? '‹' : '/'
   const author = (id: string) => jashnSources.find((s) => s.id === id)?.author.split(',')[0] ?? id

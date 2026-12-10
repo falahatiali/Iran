@@ -16,7 +16,7 @@ const tg = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt
 const year = (y: number) => (y < 0 ? `${fa(-y)} پ.م` : `${fa(y)} م`)
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)
 const source = (e: Event) => (e.sources[0] ? `منبع: ${e.sources[0].title}` : null)
-const NEAR = 'برای خود این روز رویدادی در داده‌های ما نیست؛ اینها نزدیک‌ترین‌اند.'
+const NEAR = 'برای خود این روز رویدادی در داده‌های ما نیست؛ این‌ها نزدیک‌ترین‌اند.'
 const MATCH_NOTE = { exact: null, near: 'در روزهای نزدیک به امروز', month: 'در همین ماه' } as const
 
 function compose(o: {

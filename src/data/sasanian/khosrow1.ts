@@ -273,7 +273,7 @@ export const khosrowI: FeaturedKing = {
       [['دادگری‌ای که به خواست یک شاه بسته است، با رفتن او می‌رود. زنجیر عدل افسانه است، اما پرسش آن واقعی است: آیا ناتوان‌ترین کس راهی دارد که شکایتش به گوش قدرت برسد؟ پاسخ پایدار به این پرسش، قانونی است که شاه هم زیر آن باشد، نه زنگی که شاه بشنود. این برداشت ماست.'],
         ['Justice that hangs on one king’s will leaves with him. The chain of justice is a legend, but its question is real: does the weakest person have a way to make power hear his complaint? The lasting answer to that question is a law the king himself stands under, not a bell the king may hear. This is our reading.']],
       ['ir-sasdyn', 'siyasat', 'nf-chain'], {
-        quotes: [{ text: 'We have not rejected anyone because they belonged to a different religion or people.', fa: 'ما هیچ کس را از آن رو که از دین یا مردمی دیگر بود، رد نکرده‌ایم.', ref: 'Kār-nāmag ī Anōšīravān, as quoted by A. Sh. Shahbazi, “Sasanian dynasty”, Encyclopaedia Iranica (2005)', source: 'ir-sasdyn' }],
+        quotes: [{ text: 'We have not rejected anyone because they belonged to a different religion or people.', fa: 'ما هیچ‌کس را از آن رو که از دین یا مردمی دیگر بود، رد نکرده‌ایم.', ref: 'Kār-nāmag ī Anōšīravān, as quoted by A. Sh. Shahbazi, “Sasanian dynasty”, Encyclopaedia Iranica (2005)', source: 'ir-sasdyn' }],
         folk: {
           title: B('افسانه: زنجیر عدل', 'Legend: the chain of justice'),
           story: {

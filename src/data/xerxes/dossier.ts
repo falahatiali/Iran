@@ -52,7 +52,7 @@ export const xerxesDossier: DossierSection[] = [
       { text: 'On the fourteenth(?) day of the month Ab, Xerxes — his son murdered him.', fa: 'در روز چهاردهم(؟) ماه آب، خشایارشا را پسرش کشت.', ref: 'BM 32234, tr. C. B. F. Walker', source: 'bm32234' },
     ],
     interpretation: {
-      fa: ['همهٔ روایت‌های یونانی دیرهنگام‌اند و رنگ داستان درباری دارند: خواجهٔ دسیسه‌گر، فرزند فریب‌خورده، نیرنگ زره. تنها سند هم‌روزگار، لوح بابلی، از «پسرش» سخن می‌گوید و با آنها ناسازگار است؛ شاید منظور اردشیر باشد، شاید ولیعهد داریوش، و شاید نویسندهٔ بابلی خود روایت رسمی را بازتاب داده باشد. آنچه قطعی است الگوست: جانشینی در نظامی که قدرت و مالکیت دارایی شخص شاه است، قاعده‌ای شفاف ندارد و به خشونت حل می‌شود.'],
+      fa: ['همهٔ روایت‌های یونانی دیرهنگام‌اند و رنگ داستان درباری دارند: خواجهٔ دسیسه‌گر، فرزند فریب‌خورده، نیرنگ زره. تنها سند هم‌روزگار، لوح بابلی، از «پسرش» سخن می‌گوید و با آن‌ها ناسازگار است؛ شاید منظور اردشیر باشد، شاید ولیعهد داریوش، و شاید نویسندهٔ بابلی خود روایت رسمی را بازتاب داده باشد. آنچه قطعی است الگوست: جانشینی در نظامی که قدرت و مالکیت دارایی شخص شاه است، قاعده‌ای شفاف ندارد و به خشونت حل می‌شود.'],
       en: ['All the Greek versions are late and read like court romance: the scheming eunuch, the deceived son, the cuirass trick. The only contemporary document, the Babylonian tablet, speaks of “his son” and does not fit them; it may mean Artaxerxes, the crown prince Darius, or reflect an official story. What is certain is the pattern: in a system where power and property belong to the king’s person, succession has no transparent rule and is settled by violence.'],
     },
     modern: {
