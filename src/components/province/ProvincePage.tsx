@@ -2,6 +2,7 @@ import { CENSUS_YEAR, PROVINCES_PATH, PROVINCES_TABLE_REV, provincePath, wikiUrl
 import { fa, year } from '../../lib/format'
 import type { ProvinceView } from '../../server/provincesApi'
 import './province.css'
+import { FollowButton } from '../following/FollowButton'
 
 const REPO = 'https://github.com/falahatiali/Iran'
 const num = (n: number) => n.toLocaleString('fa-IR')
@@ -19,6 +20,7 @@ export function ProvincePage({ view, others }: { view: ProvinceView; others: { s
         <p className="prov-kicker">ایران من · استان</p>
         <h1 className="prov-title">{p.name}</h1>
         <p className="prov-lede">مرکز استان: <b>{p.capital}</b></p>
+        <div className="prov-follow"><FollowButton kind="province" slug={p.slug} name={p.name} /></div>
         <dl className="prov-facts">
           <div><dt>جمعیت</dt><dd>{num(p.population)}</dd><small>سرشماری {CENSUS_YEAR.fa}</small></div>
           <div><dt>مساحت</dt><dd>{num(p.area)}</dd><small>کیلومتر مربع</small></div>

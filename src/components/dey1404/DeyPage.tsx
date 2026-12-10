@@ -4,6 +4,7 @@ import { PageTransition, Reveal } from '../Reveal'
 import { fa, NameWall } from './NameWall'
 import { AnniversaryNote } from './memorial/AnniversaryNote'
 import { SuggestForm } from './memorial/SuggestForm'
+import { FollowButton } from '../following/FollowButton'
 
 const FA = '۰۱۲۳۴۵۶۷۸۹'
 
@@ -88,6 +89,7 @@ export function DeyPage() {
             <p className="mt-6 text-rose-200/80 text-sm md:text-base">{hero.kicker}</p>
             <h1 className="dey-title mt-4 text-6xl font-black leading-none md:text-8xl lg:text-9xl">{hero.title}</h1>
             <p className="mt-3 text-4xl font-black text-rose-300/90 md:text-5xl">{hero.year}</p>
+            <div className="mt-6"><FollowButton kind="event" slug="dey-1404" name={hero.title} /></div>
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-9 text-ivory/80 md:text-xl">{hero.sub}</p>
             <a href="#names" className="mt-10 inline-flex items-center gap-2 rounded-full border border-rose-300/40 bg-rose-900/30 px-6 py-3 font-bold text-rose-50 hover:bg-rose-800/40">نام‌ها را بخوانید ↓</a>
           </div>

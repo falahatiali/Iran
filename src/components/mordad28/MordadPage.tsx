@@ -8,6 +8,7 @@ import { SectionNav } from '../SectionNav'
 import { MordadDossier } from './MordadDossier'
 import { MordadAnalysis } from './MordadAnalysis'
 import { isLocaleEnabled } from '../../lib/locales'
+import { FollowButton } from '../following/FollowButton'
 
 const CERT: Record<Certainty, { fa: string; en: string; tone: string }> = {
   secure: { fa: 'قطعی', en: 'Secure', tone: 'border-turquoise/50 bg-turquoise/10 text-turquoise-soft' },
@@ -60,6 +61,7 @@ export function MordadPage({ locale }: { locale: Locale }) {
             </nav>
             <p className="text-turquoise-soft font-bold">{page.kicker[locale]}</p>
             <h1 className="mt-2 text-4xl md:text-7xl font-black text-gilded leading-tight max-w-4xl">{page.title[locale]}</h1>
+            {isFa && <div className="mt-6"><FollowButton kind="event" slug="28-mordad" name={page.title.fa} /></div>}
             {page.lede[locale].map((p, k) => <p key={k} className={`read mt-6 max-w-3xl ${k === 0 ? 'read-lede text-ivory/90' : 'text-ivory/80'}`}>{p}</p>)}
             <dl className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
               {facts.map(([k, v]) => <div key={k.en} className="glass rounded-2xl p-4"><dt className="text-xs text-ivory/50">{k[locale]}</dt><dd className="font-bold text-gold-bright mt-1">{v[locale]}</dd></div>)}

@@ -12,6 +12,7 @@ import { SITE_URL, seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { ERA_LINKS } from '../../data/library/eraLinks'
 import { ogImage } from '../../lib/og/card'
+import { FollowButton } from '../../components/following/FollowButton'
 
 /** Pages that already exist for this dynasty. Labels match those pages' titles. */
 const DYNASTY_READING: Record<string, { href: string; label: string }[]> = {
@@ -85,6 +86,7 @@ function DynastyPage() {
             <span className="glass rounded-full px-4 py-1.5">📜 {fa(events.length)} رویداد</span>
           </div>
           <p className="read mt-6 max-w-3xl text-ivory/85 read-lede">{d.summary}</p>
+          <div className="mt-6"><FollowButton kind="dynasty" slug={d.slug} name={d.name} /></div>
           {DYNASTY_READING[d.slug] && (
             <ul className="mt-6 flex flex-wrap gap-3">
               {DYNASTY_READING[d.slug].map((item) => (
