@@ -21,7 +21,7 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `copy_text` | the reader copies text (e.g. a bayt) | `chars`, `book`, `section`, `bayt`, `page` |
 | `share` | a copy-link / copy-citation / copy-text / image-card button | `method` (`copy_link`, `copy_citation`, `copy_text`, `image_card`), `content_type` (`page`, `bayt`, `line`, `bayt_of_day`, `fal_of_day`, `game_result`, `quote_card`); for `quote_card`, `item_id` is the king's slug |
 | `search` | a search box, after the reader pauses typing (1.2 s, 2+ characters) | `search_term` (first 100 characters), `where` (`site`, `hafez-ghazals`, `timeline`, `shahnameh`) |
-| `daily_view` | the homepage's daily corner («امروز با تاریخ ایران») scrolls into view, once per page | `feature` (`home`) |
+| `daily_view` | the daily corner («امروز با تاریخ ایران», now on `/explore`) scrolls into view, once per page | `feature` (`home`) |
 | `daily_click` | a click inside the daily features: an on-this-day entry, opening a bayt's meaning, reading the bayt or fal of the day | `feature` (`today`, `bayt`, `fal`, `game`, `continue` (a «ادامه بده» card), `journey`, `start`), `to` (the link, or `meaning`) |
 | `game_start` | the first guess of a «چیستان تاریخ» puzzle | `game` (`chistan`), `puzzle` (number) |
 | `game_finish` | a «چیستان تاریخ» puzzle ends (won or out of guesses) | `game`, `puzzle`, `won` (1/0), `guesses` |
@@ -30,9 +30,31 @@ GA4 is on in production builds. The measurement ID comes from `VITE_GA_ID` (defa
 | `miniapp_open` | the Telegram Mini App (`/tg`) opens, once per launch | `in_telegram` (true/false), `tg_platform` (Telegram's `platform`, or `web` outside Telegram), `entry` (the deep-link target: `home`, `chistan`, `festival`, `kings`…) |
 | `memorial_suggest` | a narrative or source suggestion is saved for review on the Dey 1404 memorial | `kind` (`narrative`, `source`) |
 
+### The caravan and retention events (typed)
+
+These go through `trackEvent()` in `src/lib/metrics.ts`: the names and parameters are a TypeScript type, so a call site cannot misspell one, and `src/lib/metrics.test.ts` fails if an event is missing here or never sent. They use the same `track()` (same consent, DNT and GPC rules; nothing without gtag); in development each is also printed to the console. No parameter holds a name, an email or anything the reader typed. Together they answer: how many start a path, finish the first stop, come back the next day (D1), after a week (D7) or a month (D30), and keep a fire going.
+
+| Event | When | Parameters |
+| --- | --- | --- |
+| `journey_start` | a path is chosen on the home page («سفرت را از کجا آغاز کنیم؟») | `path` (`kings`, `shahnameh`, `roots`) |
+| `first_stop_answer` | the first stop's question is answered (this also finishes the first stop and lights the fire) | `path`, `correct` (true/false) |
+| `stamp_earned` | any new passport stamp, wherever it was earned (page reads, the quiz, the first stop) | `stamp` (the stamp id, e.g. `dynasty:sasanian`, `caravan`), `where` (the page path) |
+| `badge_earned` | a passport badge completed by a new stamp | `badge` (the badge id) |
+| `visit_return` | a returning traveller opens the home page on a new local day | `days_since` (1 = came yesterday; 7 and 30 give D7 and D30), `streak` (days in a row, the fire) |
+| `continue_click` | «از همان‌جا ادامه بده» on the returning home page | `to` (the page path), `path` (the caravan path, when there is one) |
+| `chistan_answer` | the home page's three-choice riddle is answered | `correct`, `where` (`home`) |
+| `chistan_solved` | the full riddle game is won | `guesses`, `where` (`game`) |
+| `home_section_click` | a link in a home card is followed | `section` (`first-stop`, `chistan`, `fresh`, `leaf`), `to` |
+| `follow_add` | «دنبال کردن» turned on for a ruler, dynasty, event, place or province | `kind` (`king`, `dynasty`, `event`, `place`, `province`) |
+| `reminder_subscribe` | a reminder is requested: by email (after the form is accepted; it still needs the confirmation link) or turned on in Telegram | `channel` (`email`, `telegram`), `kind` (`daily`, `birthday`) |
+
+Sharing is the existing `share` event above (it is the `share_click` of the plan). For D1/D7/D30 in GA4: Explore → Free form, event `visit_return`, breakdown by `days_since`; or a cohort exploration on `journey_start`.
+
+Register for these, as above (scope: Event): `path` (Caravan path), `correct` (Correct), `stamp` (Stamp), `badge` (Badge), `section` (already listed), `kind` (already listed), `channel` (already listed); and custom metrics `days_since` and `streak`.
+
 Every hit from the Mini App carries the content group **`telegram_miniapp`** (`public/ga-init.js` sets it before the first `page_view` on `/tg…`; `setContentGroup()` keeps it for the rest of the session, including site pages opened inside Telegram). In GA4: Reports → Engagement → Pages and screens → dimension *Content group*. No property setting changes. See `docs/telegram-miniapp.md`.
 
-`page_view` is sent by gtag itself on the first load and by `trackPageView()` on client-side navigation.
+`page_view` is sent by gtag itself on the first load and by `trackPageView()` on client-side navigation, only when the path or the query changes (a move to `#section` on the same page is not a new page; `isPageChange()` in `src/lib/analytics.ts`).
 
 ## Register in GA4 (Admin → Custom definitions → Create custom dimension, scope: Event)
 

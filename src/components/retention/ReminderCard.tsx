@@ -10,6 +10,7 @@ import { miniAppLink } from '../../lib/telegram/startParam'
 import { supports, type TelegramWebApp } from '../../lib/telegram/webapp'
 import { MONTHS } from '../../data/festivals/calendar'
 import { fa } from '../../lib/format'
+import { trackEvent } from '../../lib/metrics'
 import { mutate } from '../comments/call'
 import { useMiniApp } from '../tg/MiniApp'
 import { useServerRead } from './useServerRead'
@@ -60,6 +61,7 @@ function WebForm({ options, target }: { options: ReminderOptions; target: Remind
     setState({ step: 'busy' })
     const r = await mutate(requestReminder, { ...target, email })
     setState(r.ok ? { step: 'sent' } : { step: 'error', text: errorOf(r.error) })
+    if (r.ok) trackEvent('reminder_subscribe', { channel: 'email', kind: target.kind })
   }
 
   if (state.step === 'sent') {
@@ -111,7 +113,7 @@ function TelegramSwitch({ wa, target }: { wa: TelegramWebApp; target: ReminderFo
     try {
       if (next && !(await askWriteAccess(wa))) { setNote('بدون اجازهٔ پیام، ربات نمی‌تواند برایت بفرستد.'); return }
       const r = await setTelegramReminder({ data: { initData: wa.initData, ...target, on: next } })
-      if (r.ok) setMine(r); else setNote(errorOf(r.error))
+      if (r.ok) { setMine(r); if (next) trackEvent('reminder_subscribe', { channel: 'telegram', kind: target.kind }) } else setNote(errorOf(r.error))
     } catch { setNote(errorOf(undefined)) } finally { setBusy(false) }
   }
 
