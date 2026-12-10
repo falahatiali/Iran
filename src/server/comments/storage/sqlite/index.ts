@@ -422,6 +422,33 @@ export function sqliteStorage(db: Store): Storage {
         return String((await db.get<{ value: string }>('SELECT value FROM app_secrets WHERE name = ?', [name]))!.value)
       },
     },
+    cityRequests: {
+      async add(row) {
+        await db.run('INSERT INTO city_requests (created_at, kind, city_slug, query) VALUES (?, ?, ?, ?)', [row.createdAt, row.kind, row.citySlug, row.query])
+      },
+      async topCities(q) {
+        const since = q.since != null ? ' AND created_at >= ?' : ''
+        const rows = await db.all<Row>(`SELECT city_slug AS slug, COUNT(*) AS c, MAX(created_at) AS last FROM city_requests WHERE kind = 'view' AND city_slug IS NOT NULL${since} GROUP BY city_slug ORDER BY c DESC, last DESC LIMIT ?`,
+          [...(q.since != null ? [q.since] : []), q.limit])
+        return rows.map((r) => ({ slug: String(r.slug), count: Number(r.c), lastAt: Number(r.last) }))
+      },
+      async topUnmatched(q) {
+        const since = q.since != null ? ' AND created_at >= ?' : ''
+        const rows = await db.all<Row>(`SELECT query, COUNT(*) AS c, MAX(created_at) AS last FROM city_requests WHERE kind = 'unmatched' AND query IS NOT NULL${since} GROUP BY query ORDER BY c DESC, last DESC LIMIT ?`,
+          [...(q.since != null ? [q.since] : []), q.limit])
+        return rows.map((r) => ({ query: String(r.query), count: Number(r.c), lastAt: Number(r.last) }))
+      },
+      async recent(q) {
+        return (await db.all<Row>('SELECT * FROM city_requests ORDER BY created_at DESC, id DESC LIMIT ?', [q.limit]))
+          .map((r) => ({ id: Number(r.id), createdAt: Number(r.created_at), kind: String(r.kind) as 'view' | 'unmatched', citySlug: s(r.city_slug), query: s(r.query) }))
+      },
+      async totals(q) {
+        const since = q.since != null ? ' WHERE created_at >= ?' : ''
+        const rows = await db.all<Row>(`SELECT kind, COUNT(*) AS c FROM city_requests${since} GROUP BY kind`, q.since != null ? [q.since] : [])
+        const get = (k: string) => Number(rows.find((r) => r.kind === k)?.c ?? 0)
+        return { views: get('view'), unmatched: get('unmatched') }
+      },
+    },
     close: () => db.close(),
   }
 }

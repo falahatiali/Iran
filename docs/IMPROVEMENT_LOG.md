@@ -2,6 +2,18 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-10 — «زادگاه من»: Borazjan, dug layer by layer
+
+**Directive:** owner (the «شهر من» spec). A city page read as an excavation from today's street down to the oldest layer, with Borazjan first, and share posters for story, post and X.
+
+**Done in this pass**
+
+- Data model `src/data/cities/` (one file per city; finds with period, type, summary, sources, verified; open questions; poster lines that point at a find). Borazjan: 16 finds from Encyclopaedia Iranica, the excavation literature (Sarfaraz via Zehbari 2020, Yaghmaie 2019, the Parseh geophysics paper, Matin 2020), RICHT via IRNA, UNESCO and Wikidata; 4 open questions (Tamukkan, Charkhab's purpose and date, the unexcavated nine tenths of Sang-e Siah, the undated town near Shahzadeh Ebrahim).
+- `/city`, `/city/<slug>` (depth gauge, finds that open with their sources, silent layers, open questions) and `/city/<slug>/poster/<story|post|x>` (noindex landing). Province pages link to their cities.
+- Posters drawn at build time by `scripts/og.ts` (`src/lib/city/poster.ts`): 1080×1920, 1080×1350, 1200×675 and the 1200×630 link preview. The reader's optional name is drawn on their device only; links carry the city and size, never the name.
+
+**Left out (no source we could open):** a Seleucid «تل خندق» (tourism site only), the year Borazjan became a city (uncited infobox), anything for the Safavid, early Islamic and prehistoric layers.
+
 ## 2026-10-30 — The late Achaemenids, Artaxerxes I to Bessus
 
 **Directive:** owner. Present every king after Artaxerxes I to the end of the Achaemenids, in order and with their data, each on its canonical `/king/<slug>` page (+ `/en`).

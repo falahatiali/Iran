@@ -49,3 +49,11 @@
 .ih-admin-rank b { color: #f2d68b; font-weight: 800; }
 .ih-admin-mini { block-size: .45rem; border-radius: 999px; background: linear-gradient(90deg, #2ec4b6 var(--w), rgb(246 239 225 / .08) var(--w)); }
 @media (max-width: 40rem) { .ih-admin-stats-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.admin-cities h1 { font-size: 1.6rem; font-weight: 900; }
+.admin-cities h2 { margin-top: 1.8rem; font-size: 1.15rem; font-weight: 900; }
+.admin-cities-totals { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; }
+.admin-cities-totals li { display: grid; gap: .2rem; padding: .8rem 1rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .3); }
+.admin-cities-totals b { font-size: 1.5rem; color: var(--color-gold-bright); }
+.admin-cities table { width: 100%; margin-top: .6rem; border-collapse: collapse; font-size: .9rem; }
+.admin-cities th, .admin-cities td { padding: .45rem .5rem; border-bottom: 1px solid rgb(217 180 90 / .18); text-align: start; }

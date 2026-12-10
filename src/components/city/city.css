@@ -1,0 +1,168 @@
+/* «زادگاه من»: a city as a dig. Only transform and opacity animate; reduced motion keeps everything still. */
+.dig { max-width: 68rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; }
+.dig-crumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .8rem; color: rgb(246 239 225 / .55); }
+.dig-crumb a { color: var(--color-gold); }
+
+.dig-hero { position: relative; margin-top: 1rem; min-height: clamp(15rem, 42vw, 21rem); border-radius: 1.75rem 1.75rem 0 0; overflow: hidden;
+  background: radial-gradient(circle at 78% 18%, rgb(242 214 139 / .22), transparent 32%), linear-gradient(180deg, #070d1f 0%, #14224d 62%, #2a3a6e 100%); }
+.dig-sky { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 72%; }
+.dig-hero-text { position: relative; padding: 2rem 1rem 0; text-align: center; }
+.dig-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.dig-title { margin-top: .2rem; font-size: clamp(2.8rem, 12vw, 5.2rem); font-weight: 900; line-height: 1.25; background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dig-underfoot { margin-top: .2rem; font-size: clamp(.95rem, 3.6vw, 1.2rem); font-weight: 700; color: rgb(246 239 225 / .88); }
+.dig-ground { height: .9rem; background: linear-gradient(180deg, #c9a46c, #b38d57); border-radius: 0 0 .5rem .5rem; }
+
+.dig-intro { margin: 1.5rem auto 0; max-width: 46rem; }
+.dig-lede, .dig-p, .dig-how { line-height: 2.1; color: rgb(246 239 225 / .82); text-align: justify; }
+.dig-lede { font-size: 1.05rem; }
+.dig-how { margin-top: 1rem; font-size: .9rem; color: rgb(246 239 225 / .62); }
+.dig-facts { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; }
+.dig-facts div { padding: .8rem .9rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .25); background: rgb(246 239 225 / .03); }
+.dig-facts dt { font-size: .75rem; color: rgb(246 239 225 / .55); }
+.dig-facts dd { margin-top: .15rem; font-weight: 800; color: var(--color-gold-bright); line-height: 1.8; }
+.dig-facts small a { font-size: .7rem; color: var(--color-turquoise-soft); }
+
+.dig-body { position: relative; margin-top: 2rem; display: grid; gap: 0; }
+@media (min-width: 60rem) { .dig-body { grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.5rem; } .dig-gauge { order: 2; } }
+
+/* Sticky offsets. The site header is 4rem plus its 1px border (67px); on phones the depth bar sticks right under it.
+   --dig-top is where anchored layers, cards and sections must stop so nothing lands behind the header (and the bar). */
+.dig { --site-header-h: calc(4rem + 1px); --dig-gauge-h: 2.35rem; --dig-top: calc(var(--site-header-h) + var(--dig-gauge-h) + .6rem); }
+@media (min-width: 60rem) { .dig { --dig-top: calc(var(--site-header-h) + 1.5rem); } }
+.dig :target, .dig-layer, .dig-bedrock, .dig-find, .dig-q, .dig-sec, .dig-poster, .dig-poster .dig-sizes { scroll-margin-top: var(--dig-top); }
+/* the site header is 70% opaque glass; on the dig it is solid, so labels never peek through it while scrolling */
+body:has(.dig) .site-header { background-color: var(--color-night); }
+
+/* depth gauge: a sticky pill on phones, a scale beside the dig on wide screens */
+.dig-gauge { position: sticky; top: var(--site-header-h); z-index: 5; align-self: start; }
+/* phones: an opaque strip the full width of the screen, from the header's edge down past the pill */
+@media (max-width: 59.99rem) {
+  .dig-gauge::before { content: ''; position: absolute; z-index: -1; top: -1px; bottom: -.35rem; left: 50%; width: 100vw; transform: translateX(-50%);
+    background: var(--color-night); border-bottom: 1px solid rgb(217 180 90 / .18); }
+}
+.dig-gauge-now { display: flex; align-items: baseline; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .4); background: #070d1f; font-size: .85rem; border-radius: .9rem .9rem 0 0; }
+.dig-gauge-label { font-size: .7rem; color: rgb(246 239 225 / .55); }
+.dig-gauge-now b { color: var(--color-gold-bright); font-weight: 900; }
+.dig-gauge-now small { font-size: .72rem; color: rgb(246 239 225 / .6); }
+.dig-gauge-bar, .dig-gauge-scale { display: none; }
+@media (min-width: 60rem) {
+  .dig-gauge { top: 6rem; display: grid; grid-template-columns: .35rem 1fr; gap: .2rem .8rem; }
+  .dig-gauge-now { grid-column: 1 / -1; margin: 0 0 .8rem; border-radius: 1rem; flex-direction: column; gap: 0; }
+  .dig-gauge-bar { display: block; position: relative; border-radius: 999px; background: linear-gradient(180deg, #c9a46c, #3f291b); opacity: .35; }
+  .dig-gauge-bar span { position: absolute; inset: 0; border-radius: inherit; background: var(--color-gold); transform-origin: top; transition: transform .5s var(--ease-silk); }
+  .dig-gauge-scale { display: grid; gap: .1rem; font-size: .8rem; }
+  .dig-gauge-scale a { display: block; padding: .25rem 0; color: rgb(246 239 225 / .5); }
+  .dig-gauge-scale .is-on a { color: var(--color-gold-bright); font-weight: 800; }
+}
+
+/* the layers: soil bands with a faint scatter of pebbles (one tiny inline SVG, tiled) */
+.dig-layers { display: grid; }
+.dig-layer, .dig-bedrock { position: relative; padding: 1.4rem 1rem 1.6rem; color: var(--ink);
+  background-color: var(--soil);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cg fill='%23000' fill-opacity='.09'%3E%3Cellipse cx='14' cy='20' rx='4' ry='3'/%3E%3Cellipse cx='70' cy='12' rx='2.5' ry='2'/%3E%3Cellipse cx='98' cy='54' rx='5' ry='3.5'/%3E%3Cellipse cx='40' cy='70' rx='3' ry='2.2'/%3E%3Cellipse cx='86' cy='82' rx='2' ry='1.5'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.08'%3E%3Cellipse cx='52' cy='38' rx='3' ry='2'/%3E%3Cellipse cx='110' cy='24' rx='2' ry='1.4'/%3E%3Cellipse cx='22' cy='52' rx='2.2' ry='1.6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, transparent 70%, var(--soil-edge));
+  border-top: 2px solid rgb(0 0 0 / .18); }
+.dig-layer:first-child { border-top: 0; }
+.dig-layer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.dig-layer-head h2 { font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 900; }
+.dig-layer-head span { font-size: .82rem; opacity: .75; }
+.dig-layer-head a { margin-inline-start: auto; font-size: .78rem; color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: .25em; }
+.dig-silent-note { margin-top: .6rem; font-size: .88rem; line-height: 2; opacity: .75; text-align: justify; }
+.dig-layer.is-silent { padding-block: 1rem; }
+
+.dig-finds { margin-top: 1rem; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+.dig-find-wrap { transition: transform .7s var(--ease-silk), opacity .7s var(--ease-silk); }
+.dig-find-wrap.is-buried, .dig-q.is-buried { transform: translateY(1.6rem) scale(.97); opacity: 0; }
+.dig-find { border-radius: 1rem; background: rgb(250 244 232 / .93); color: #2a1d0e; box-shadow: 0 6px 18px -10px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .5); }
+.dig-find summary { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 1.2rem; gap: .7rem; align-items: center; padding: .85rem .9rem; cursor: pointer; list-style: none; min-height: 3.2rem; }
+.dig-find summary::-webkit-details-marker { display: none; }
+.dig-find-icon { width: 2.4rem; height: 2.4rem; padding: .45rem; border-radius: .8rem; background: #3a2a18; fill: #e8c873; }
+.dig-find-head { display: grid; gap: .1rem; }
+.dig-find-type { font-size: .72rem; color: #6b5233; }
+.dig-find-head b { font-size: 1rem; font-weight: 900; line-height: 1.7; }
+.dig-pending { justify-self: start; margin-top: .2rem; padding: 0 .5rem; border-radius: 999px; font-size: .7rem; background: #9b1c31; color: #fff; }
+.dig-find-more { font-size: 1.3rem; color: #8a6a3a; transition: transform .25s; }
+.dig-find[open] .dig-find-more { transform: rotate(45deg); }
+.dig-find-body { padding: 0 1rem 1rem; }
+.dig-find-body p { line-height: 2.05; text-align: justify; font-size: .95rem; }
+.dig-find-links { margin-top: .4rem; font-size: .85rem !important; }
+.dig-find-links a, .dig-find-src a { color: #0f6b62; text-decoration: underline; text-underline-offset: .2em; }
+.dig-find-src-h { margin-top: .6rem; font-size: .75rem !important; font-weight: 800; color: #6b5233; }
+.dig-find-src { display: grid; gap: .2rem; font-size: .8rem; line-height: 1.9; }
+
+.dig-bedrock { --soil: #24170f; --soil-edge: #140c07; --ink: #f6efe1; border-radius: 0 0 1.5rem 1.5rem; }
+.dig-qs { margin-top: 1rem; display: grid; gap: .8rem; }
+.dig-q { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: .9rem 1rem; border-radius: 1rem; border: 1px dashed rgb(232 200 115 / .45); background: rgb(0 0 0 / .2); transition: transform .7s var(--ease-silk), opacity .7s var(--ease-silk); }
+.dig-q svg { width: 2rem; height: 2rem; fill: var(--color-gold); }
+.dig-q h3 { font-weight: 900; color: var(--color-gold-bright); line-height: 1.8; }
+.dig-q p { margin-top: .2rem; line-height: 2.05; text-align: justify; color: rgb(246 239 225 / .85); font-size: .95rem; }
+.dig-q-src { font-size: .78rem !important; color: rgb(246 239 225 / .6) !important; }
+.dig-q-src a { color: var(--color-turquoise-soft); }
+
+.dig-sec, .dig-poster { margin-top: 3rem; }
+.dig-h { font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 900; color: var(--color-ivory); }
+.dig-p { margin-top: .5rem; max-width: 48rem; }
+.dig-p a, .dig-poster-link a { color: var(--color-gold); }
+.dig-src ol { margin-top: .8rem; padding-inline-start: 1.2rem; list-style: decimal; display: grid; gap: .35rem; font-size: .85rem; line-height: 2; color: rgb(246 239 225 / .7); }
+.dig-src a { color: rgb(246 239 225 / .8); text-decoration: underline; text-decoration-color: rgb(217 180 90 / .4); text-underline-offset: .2em; }
+.dig-next { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.dig-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .55); color: var(--color-gold); font-weight: 800; background: transparent; cursor: pointer; transition: transform .2s; }
+.dig-btn:active { transform: scale(.97); }
+.dig-btn.is-primary { background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold)); color: #1b1305; border-color: transparent; }
+.dig-btn:disabled { opacity: .6; cursor: progress; }
+
+/* the poster */
+.dig-poster-grid { margin-top: 1rem; display: grid; gap: 1.2rem; }
+@media (min-width: 48rem) { .dig-poster-grid { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: start; } }
+.dig-poster-fig { margin: 0 auto; width: min(100%, 18rem); }
+.dig-poster-fig[data-size='x'] { width: min(100%, 26rem); }
+.dig-poster-fig img, .dig-landing-fig img { display: block; width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 18px 40px -20px rgb(0 0 0 / .8); background: #1b2c5e; }
+.dig-poster-ctl { display: grid; gap: 1rem; }
+.dig-sizes { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0; }
+.dig-sizes legend { font-size: .8rem; color: rgb(246 239 225 / .6); margin-bottom: .4rem; }
+.dig-sizes label { display: grid; justify-items: center; min-width: 6.2rem; padding: .5rem .8rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .18); cursor: pointer; font-size: .85rem; }
+.dig-sizes label.is-on { border-color: var(--color-gold); background: rgb(217 180 90 / .12); color: var(--color-gold-bright); }
+.dig-sizes input { position: absolute; opacity: 0; pointer-events: none; }
+.dig-sizes label:has(input:focus-visible) { outline: 2px solid var(--color-turquoise); outline-offset: 2px; }
+.dig-sizes small { font-size: .7rem; opacity: .6; }
+.dig-name { display: grid; gap: .35rem; font-size: .85rem; color: rgb(246 239 225 / .7); }
+.dig-name input { min-height: 2.9rem; padding: 0 1rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .2); background: rgb(246 239 225 / .05); color: var(--color-ivory); font: inherit; font-size: 1rem; }
+.dig-poster-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.dig-poster-btns .dig-btn { flex: 1 1 8rem; }
+.dig-poster-status { min-height: 1.6rem; font-size: .85rem; color: var(--color-turquoise-soft); }
+.dig-poster-link { font-size: .8rem; color: rgb(246 239 225 / .6); overflow-wrap: anywhere; }
+
+/* index and landing */
+.dig-index-head, .dig-landing { text-align: center; }
+.dig-index-head .dig-lede { margin: .8rem auto 0; max-width: 40rem; text-align-last: center; }
+.dig-cities { margin-top: 2rem; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.dig-cities a { display: grid; gap: .3rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: 1.25rem; background: linear-gradient(180deg, #c9a46c 0 .5rem, #533622 .5rem 100%); color: #f6efe1; }
+.dig-cities b { font-size: 1.5rem; font-weight: 900; color: var(--color-gold-bright); }
+.dig-cities small { font-size: .8rem; opacity: .7; }
+.dig-cities span { font-size: .9rem; line-height: 2; text-align: justify; opacity: .9; }
+.dig-cities em { font-style: normal; font-size: .78rem; color: var(--color-turquoise-soft); }
+.dig-index-more { margin-inline: auto; text-align: center !important; }
+.dig-landing-fig { margin: 1.2rem auto; width: min(100%, 20rem); }
+.dig-landing-fig[data-size='x'] { width: min(100%, 34rem); }
+.dig-landing .dig-p { margin-inline: auto; margin-bottom: 1rem; }
+.dig-landing .dig-poster { text-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dig-find-wrap, .dig-q, .dig-gauge-bar span, .dig-find-more, .dig-btn { transition: none; }
+  .dig-find-wrap.is-buried, .dig-q.is-buried { transform: none; opacity: 1; }
+}
+.dig-more-sites { margin-top: .8rem; font-size: .82rem; opacity: .8; line-height: 2; }
+
+/* city search on /city */
+.dig-search { margin: 1.6rem auto 0; max-width: 40rem; display: grid; gap: .5rem; }
+.dig-search-label { font-weight: 800; color: var(--color-gold-bright); }
+.dig-search input { min-height: 3.2rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: rgb(246 239 225 / .06); color: var(--color-ivory); font: inherit; font-size: 1.05rem; }
+.dig-search input:focus-visible { outline: 2px solid var(--color-turquoise); outline-offset: 2px; }
+.dig-search-results { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.dig-search-results a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; min-height: 3rem; padding: .55rem 1rem; border-radius: .9rem; border: 1px solid rgb(217 180 90 / .25); background: rgb(246 239 225 / .04); }
+.dig-search-results b { font-size: 1.1rem; color: var(--color-gold-bright); }
+.dig-search-results small { font-size: .78rem; color: rgb(246 239 225 / .65); }
+.dig-search-note { margin-top: .4rem; font-size: .88rem; line-height: 2; color: rgb(246 239 225 / .7); }
+.dig-index-curated { margin-top: 2.5rem; }
+.dig-poster-wait { width: 100%; border-radius: 1rem; background: linear-gradient(180deg, #1b2c5e, #533622); }

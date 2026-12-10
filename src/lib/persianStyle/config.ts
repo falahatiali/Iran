@@ -15,6 +15,8 @@ export const STYLE_CONFIG = {
     /^src\/data\/names\/text\//,
     // portrait credits are the Commons authors' own words (names, licences), verbatim
     /^src\/data\/portraits\//,
+    // the «زادگاه من» city dataset is Wikidata's labels and aliases, verbatim (scripts/cities-dataset.py)
+    /^src\/data\/cities\/generated\//,
     /^src\/data\/library\/mantiq\/sections\.gen\.ts$/,
     // the 28 Mordad dossier is ported word for word from its source repository (see the file's header)
     /^src\/data\/mordad28\/dossier\.ts$/,

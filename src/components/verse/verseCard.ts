@@ -62,10 +62,15 @@ export async function shareOrDownload(blob: Blob | null, fileName: string, text:
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], text }); return 'shared' } catch { /* cancelled: fall through to a download */ }
   }
+  downloadBlob(blob, fileName)
+  return 'downloaded'
+}
+
+/** Saves an image to the reader's device. Browser only. */
+export function downloadBlob(blob: Blob, fileName: string) {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
   a.download = fileName
   a.click()
   window.setTimeout(() => URL.revokeObjectURL(a.href), 4000)
-  return 'downloaded'
 }

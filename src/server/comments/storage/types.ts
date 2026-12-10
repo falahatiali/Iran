@@ -361,6 +361,7 @@ export interface Storage {
   aiCache: AiCacheRepository
   retention: RetentionRepository
   passport: PassportRepository
+  cityRequests: CityRequestRepository
   close(): void
 }
 
@@ -428,4 +429,22 @@ export interface PassportRepository {
   /** oldest first */
   list(userId: number): Promise<PassportStamp[]>
   clear(userId: number): Promise<void>
+}
+
+/** «زادگاه من» request log: a city page view, or a search that matched no city. Nothing about the visitor. */
+export interface CityRequest {
+  id: number
+  createdAt: number
+  kind: 'view' | 'unmatched'
+  citySlug: string | null
+  query: string | null
+}
+export interface CityRequestRepository {
+  add(row: { createdAt: number; kind: 'view' | 'unmatched'; citySlug: string | null; query: string | null }): Promise<void>
+  /** views per city, most first */
+  topCities(q: { since?: number; limit: number }): Promise<{ slug: string; count: number; lastAt: number }[]>
+  /** unmatched searches grouped by their text, most first */
+  topUnmatched(q: { since?: number; limit: number }): Promise<{ query: string; count: number; lastAt: number }[]>
+  recent(q: { limit: number }): Promise<CityRequest[]>
+  totals(q: { since?: number }): Promise<{ views: number; unmatched: number }>
 }

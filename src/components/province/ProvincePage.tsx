@@ -68,6 +68,14 @@ export function ProvincePage({ view, others }: { view: ProvinceView; others: { s
         </section>
       )}
 
+      {links.cities.length > 0 && (
+        <section className="prov-sec" aria-labelledby="prov-cities">
+          <h2 id="prov-cities" className="prov-h">زادگاه من: کاوش شهرها</h2>
+          <p className="prov-p">شهرهایی از این استان که لایه‌به‌لایه کاویده شده‌اند، از امروز تا کهن‌ترین لایه، هر یافته با منبعش.</p>
+          <ul className="prov-places">{links.cities.map((c) => <li key={c.href}><a href={c.href}><b>{c.name}</b><span>{c.lede} ({fa(c.finds)} یافته)</span></a></li>)}</ul>
+        </section>
+      )}
+
       {links.dey && (
         <section className="prov-sec prov-dey" aria-labelledby="prov-dey">
           <h2 id="prov-dey" className="prov-h">به یاد جاویدنامان</h2>
@@ -89,7 +97,7 @@ export function ProvincePage({ view, others }: { view: ProvinceView; others: { s
         <ol>
           <li>مرکز آمار ایران، سرشماری عمومی نفوس و مسکن {CENSUS_YEAR.fa} ({fa(CENSUS_YEAR.en)})؛ جمعیت استان، به نقل از <a href={wikiUrl(p)} target="_blank" rel="noopener noreferrer">ویکی‌پدیا، «{p.wiki}»</a>.</li>
           <li>مساحت، شمار شهرستان‌ها و دگرگونی‌های نام و مرز: <a href={wikiUrl(p)} target="_blank" rel="noopener noreferrer">ویکی‌پدیا، «{p.wiki}»</a> و <a href={`https://en.wikipedia.org/w/index.php?title=Provinces_of_Iran&oldid=${PROVINCES_TABLE_REV}`} target="_blank" rel="noopener noreferrer">«Provinces of Iran»</a> (نسخهٔ خوانده‌شده در آذر ۱۴۰۵).</li>
-          <li>پیوندهای «پایتخت‌ها»، «گاه‌شمار» و «مکان‌ها» از پرونده‌های خود سایت ساخته شده‌اند و منبع هر کدام در صفحهٔ خودش آمده است.</li>
+          <li>پیوندهای «پایتخت‌ها»، «گاه‌شمار»، «مکان‌ها» و «زادگاه من» از پرونده‌های خود سایت ساخته شده‌اند و منبع هر کدام در صفحهٔ خودش آمده است.</li>
         </ol>
       </section>
 

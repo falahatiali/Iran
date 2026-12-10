@@ -2,6 +2,7 @@
  * set there, place pages, and the Dey 1404 memorial. Derived from the data modules; nothing is written here. */
 import { dynasties } from '../data/dynasties'
 import { places } from '../data/places'
+import { citiesInProvince, cityPath } from '../data/cities'
 import { PROVINCE_COUNTS, PROVINCE_SLUGS } from '../data/dey1404'
 import { provinces, type ProvinceEntry } from '../data/provinces'
 import { range } from '../lib/format'
@@ -10,6 +11,8 @@ export interface ProvinceLinks {
   dynasties: { slug: string; name: string; capital: string; range: string; accent: string }[]
   events: { year: number; title: string; description?: string; dynasty: string; dynastyName: string }[]
   places: { slug: string; name: string; lede: string }[]
+  /** «زادگاه من» digs of cities in this province */
+  cities: { href: string; name: string; lede: string; finds: number }[]
   dey: { count: number; href: string } | null
 }
 export interface ProvinceView { province: ProvinceEntry; links: ProvinceLinks; thin: boolean }
@@ -38,13 +41,14 @@ export function provinceLinks(p: ProvinceEntry): ProvinceLinks {
     dynasties: dyn.map((d) => ({ slug: d.slug, name: d.name, capital: d.capital, range: range(d.start, d.end), accent: d.accent })),
     events,
     places: pl.map((x) => ({ slug: x.slug, name: x.name.fa, lede: x.lede.fa })),
+    cities: citiesInProvince(p.slug).map((c) => ({ href: cityPath(c.slug), name: c.name, lede: c.lede, finds: c.finds.length })),
     dey: count > 0 ? { count, href: `/event/dey-1404/${PROVINCE_SLUGS[p.name]}` } : null,
   }
 }
 
 export function provinceView(p: ProvinceEntry): ProvinceView {
   const links = provinceLinks(p)
-  return { province: p, links, thin: links.dynasties.length + links.events.length + links.places.length < THIN_BELOW }
+  return { province: p, links, thin: links.dynasties.length + links.events.length + links.places.length + links.cities.length < THIN_BELOW }
 }
 
 export const allProvinceViews = () => provinces.map(provinceView)

@@ -17,5 +17,5 @@ export const getProvincePage = createServerFn({ method: 'GET' })
 export const listProvinces = createServerFn({ method: 'GET' }).handler(async (): Promise<ProvinceSummary[]> =>
   allProvinceViews().map((v) => ({
     slug: v.province.slug, name: v.province.name, capital: v.province.capital, population: v.province.population,
-    links: v.links.dynasties.length + v.links.events.length + v.links.places.length, thin: v.thin, dey: v.links.dey?.count ?? 0,
+    links: v.links.dynasties.length + v.links.events.length + v.links.places.length + v.links.cities.length, thin: v.thin, dey: v.links.dey?.count ?? 0,
   })))

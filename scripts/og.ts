@@ -10,6 +10,7 @@ import { historyCards, libraryCards, type GhazalIndexEntry, type SaadiIndex } fr
 import { birthdayCards } from '../src/server/birthday/og'
 import { compareCard, twinCards } from '../src/server/retention/og'
 import { passportCards } from '../src/server/passport/og'
+import { cityPosterJobs, genericCityPosterJob } from '../src/lib/city/posterModel'
 import { tehranToday } from '../src/data/festivals/upcoming'
 import { nameCards, nameCoverCard } from '../src/server/names/og'
 import { NAME_CARD_LAYOUT, SHARE_SIZES, nameCardSvg, nameShareSvg } from '../src/lib/og/nameCard'
@@ -72,11 +73,24 @@ async function main() {
       drawn++
     }
   }
+  // «زادگاه من» posters: their own sizes and layout (src/lib/city/poster.ts), same fonts, same manifest
+  const posters = [...cityPosterJobs(new Date().getFullYear()), genericCityPosterJob()]
+  for (const job of posters) {
+    const file = path.join(outDir, job.rel)
+    const digest = createHash('sha1').update(VERSION + job.canvas + JSON.stringify(job.model)).digest('hex')
+    next[job.rel] = digest
+    if (old[job.rel] === digest && fs.existsSync(file)) continue
+    const img = new Resvg(job.svg(measure), { font, fitTo: { mode: 'original' } }).render()
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    pending.push(sharp(img.pixels, { raw: { width: img.width, height: img.height, channels: 4 } }).jpeg({ quality: 86 }).toFile(file))
+    if (pending.length >= 16) await Promise.all(pending.splice(0))
+    drawn++
+  }
   await Promise.all(pending)
   for (const rel of Object.keys(old)) if (!next[rel]) fs.rmSync(path.join(outDir, rel), { force: true })
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(manifestFile, JSON.stringify(next))
-  console.log(`og: ${cards.length} cards, ${drawn} drawn in ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+  console.log(`og: ${cards.length + posters.length} cards, ${drawn} drawn in ${((Date.now() - t0) / 1000).toFixed(1)}s`)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })

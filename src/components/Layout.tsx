@@ -218,7 +218,7 @@ export function Footer() {
   return (
     <footer className="site-footer mt-24 relative border-t border-gold/20 bg-gradient-to-b from-lapis/25 via-[#0a1733] to-[#070f24]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-gold/60 to-transparent" aria-hidden="true" />
-      <div className="mx-auto max-w-7xl px-4 pt-14 pb-10">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-40 sm:pb-28">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm text-ivory/65">
           <div>
             <p className="flex items-center gap-2.5 text-gilded font-black text-lg">
