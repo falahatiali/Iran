@@ -20,6 +20,8 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/passport', label: 'گذرنامهٔ تاریخ', hint: 'مُهر هر دودمانی که می‌خوانی' },
       { href: '/birthday', label: 'تولد تو در تاریخ', hint: 'روز تولدت در تاریخ ایران' },
       { href: '/birthday/compare', label: 'تولدت را با دیگران بسنج' },
+      { href: '/name', label: 'نام تو در تاریخ', hint: 'معنا، ریشه و صورت کهن نامت، با منبع' },
+      { href: '/city', label: 'زادگاه من', hint: 'شهرت را لایه‌به‌لایه بکاو' },
       { href: '/following', label: 'دنبال‌شده‌ها', hint: 'سالگردها در تقویم شما' },
       { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
       { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },

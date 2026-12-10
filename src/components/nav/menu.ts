@@ -16,7 +16,7 @@ const FA: NavEntry[] = [
   { kind: 'link', href: '/today', label: 'امروز', icon: 'today' },
   { kind: 'link', href: '/', label: 'کاروان', icon: 'caravan' },
   { kind: 'link', href: '/explore', label: 'کاوش', icon: 'explore' },
-  { kind: 'link', href: '/passport', label: 'من', icon: 'me', hint: 'گذرنامه، تولد و دنبال‌شده‌ها', also: ['/birthday', '/following', '/me'] },
+  { kind: 'link', href: '/passport', label: 'من', icon: 'me', hint: 'گذرنامه، تولد و دنبال‌شده‌ها', also: ['/birthday', '/name', '/city', '/following', '/me'] },
 ]
 
 const EN: NavEntry[] = [
