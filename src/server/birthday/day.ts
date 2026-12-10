@@ -1,18 +1,24 @@
-/* What the site's sourced data holds for one birthday: the dated entries of «امروز در تاریخ», the notables and events
- * of that day (Wikidata), the festivals of that day, the next festival, the month's name-day feast and the meaning of
- * its name, and, with a year, who reigned then. Nothing here is new text: every line is read from a data module with its sources. Server only. */
+/* «شناسنامهٔ تاریخی روز تو»: what the site's sourced data holds for one birthday. The day's ancient name, the births,
+ * events and deaths on that very day (./items.ts), the festivals of that day and the next one, the month's name-day
+ * feast and the meaning of its name, one computed «لحظهٔ شگفت», and, with a year, who reigned then. Nothing here is
+ * new text: every line is read from a data module with its sources, or built from them by a template. Server only. */
 import { dynasties } from '../../data/dynasties'
 import { dynastySources, sources as allSources } from '../../data/sources'
 import { CATALOG } from '../../data/festivals/catalog'
 import { festivals as festivalRepo } from '../../data/festivals/repository'
 import { SOURCES as FESTIVAL_SOURCES } from '../../data/festivals/sources'
-import { MONTHS, GREGORIAN_MONTHS, startIn, type JalaliDate } from '../../data/festivals/calendar'
+import { MONTHS, GREGORIAN_MONTHS, startIn, toGregorian, type JalaliDate } from '../../data/festivals/calendar'
 import { upcoming } from '../../data/festivals/upcoming'
 import type { FestivalSummary } from '../../data/festivals/types'
 import { onThisDay } from '../daily/onThisDay'
-import { birthdayNotables } from './notables'
+import { dayItems } from './items'
+import { wonder } from './wonder'
+import { ancientDay } from '../../lib/birthday/ancientDay'
+import { storyLines } from '../../lib/birthday/story'
+import { monthVerse } from '../../data/calendar/monthVerses'
+import { hasOwnDay } from '../../lib/birthday/ownDay'
 import { daysIn, fromKey, keyOf, type ResolvedBirthday } from '../../lib/birthday/date'
-import type { BirthdayDay, BirthdayFestival, BirthYear, Cited } from '../../lib/birthday/types'
+import type { BirthdayAncientDay, BirthdayDay, BirthdayFestival, BirthYear, Cited } from '../../lib/birthday/types'
 import { fa } from '../../lib/format'
 
 /** The rulers of this dynasty are not listed as "who reigned the year you were born"; see docs/birthday.md. */
@@ -69,10 +75,17 @@ export async function birthdayDay(b: ResolvedBirthday, today: JalaliDate): Promi
       month = {
         m: j.m, name: MONTHS[j.m - 1], feast: lite(feast), meaning: page.name_meaning.text,
         sources: page.name_meaning.cites.map((c) => festivalCite(c.id, c.at)).filter((c): c is Cited => !!c),
+        // a couplet checked against Ganjoor, with the poem's link (data/calendar/monthVerses.ts)
+        verse: monthVerse(j.m),
       }
     }
   }
   const after = festivalAfter(j)
+  const a = ancientDay(j.m, j.d)
+  const ancient: BirthdayAncientDay = { ...a, festival: a.named && a.feast && feast ? lite(feast) : null }
+  const items = dayItems({ jm: j.m, jd: j.d, gm: b.gregorian.m, gd: b.gregorian.d })
+  const thisYear = toGregorian(today).y
+  const w = wonder(b.gregorian.y, thisYear)
   return {
     birthday: b,
     labels: { jalali: `${fa(j.d)} ${MONTHS[j.m - 1]}`, gregorian: `${fa(b.gregorian.d)} ${GREGORIAN_MONTHS[b.gregorian.m - 1]}` },
@@ -81,17 +94,21 @@ export async function birthdayDay(b: ResolvedBirthday, today: JalaliDate): Promi
     nextFestival: after ? { festival: lite(after.festival), days: after.days } : null,
     month,
     year: b.jalali.y != null && b.gregorian.y != null ? birthYear(b.gregorian.y, b.jalali.y) : null,
-    notables: birthdayNotables(b.gregorian.m, b.gregorian.d),
+    ancient,
+    ...items,
+    wonder: w,
+    story: storyLines({ ancient, ...items, wonder: w }),
   }
 }
 
-/** The days with something of their own (a dated entry on that day, or a festival): the ones in the sitemap.
- * The other days are still pages, but they show the nearest days, so they stay out of search (noindex). */
+/** The days with something of their own: the ones in the sitemap. The other days are still pages, but they show
+ * the nearest days, so they stay out of search (noindex). */
 export function indexableBirthdayKeys(today: JalaliDate): string[] {
   const out: string[] = []
   for (let m = 1; m <= 12; m++) for (let d = 1; d <= daysIn('jalali', m); d++) {
     const b = fromKey(keyOf({ m, d }), today)!
-    if (onThisDay(b.gregorian.m, b.gregorian.d).match === 'exact' || festivalsOn({ m, d }, today.y).length) out.push(b.key)
+    const items = dayItems({ jm: m, jd: d, gm: b.gregorian.m, gd: b.gregorian.d })
+    if (hasOwnDay({ festivals: festivalsOn({ m, d }, today.y).map(lite), ...items })) out.push(b.key)
   }
   return out
 }

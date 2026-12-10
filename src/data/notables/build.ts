@@ -25,6 +25,9 @@ const NAMES: Record<string, string> = {
 
 const DESC_MAX = 140
 
+/** a Wikipedia page outside the article namespace (ویکی‌پدیا:…, Wikipedia:…, رده:…) */
+export const NAMESPACED = /^(?:ویکی\u200c?پدیا|Wikipedia|رده|الگو|پرونده|کاربر|درگاه|Category|Template|Portal|User):/i
+
 /** "1950-03-21T00:00:00Z" / "-0329-01-15T00:00:00Z" → [y, m, d]. Wikidata RDF times are proleptic Gregorian with
  * astronomical years (0 = 1 BCE), so -0329 is 330 BCE, written -330 like the rest of the site. */
 export function parseWikidataDay(time: string): [number, number, number] | null {
@@ -67,6 +70,8 @@ export function cleanNotables(rows: RawRow[], thisYear = new Date().getUTCFullYe
     const about = r.desc && r.kind !== 'event' ? clip(prose(r.desc), DESC_MAX) : undefined
     const article = plain(r.fa)
     if (!name || /^Q\d+$/.test(name) || [name, about, article].some((s) => s && NEVER.test(s))) continue
+    // a project page (ویکی‌پدیا:…), not an article about the person or event
+    if (NAMESPACED.test(article)) continue
     out.push({ q, kind: r.kind, y: day[0], m: day[1], d: day[2], name, ...(about ? { about } : {}), article, links: r.links })
   }
   return out.sort((a, b) => a.m - b.m || a.d - b.d || b.links - a.links || a.q.localeCompare(b.q))

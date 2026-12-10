@@ -95,6 +95,6 @@ export const PRIVATE_PATHS: readonly string[] = [
   // each reader's own followed list, read in the browser (docs/following.md)
   '/following',
 ]
-/** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles and shared
- * passports are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/']
+/** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
+ * passports and shared birthday cards are noindex) */
+export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/']

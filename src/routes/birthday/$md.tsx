@@ -3,9 +3,9 @@ import { BirthdayExperience } from '../../components/birthday/BirthdayExperience
 import { BirthdayHero } from '../../components/birthday/BirthdayHero'
 import { parseKey } from '../../lib/birthday/date'
 import { birthdayPath } from '../../lib/birthday/share'
-import { composeDescription, firstFitting, listFitting } from '../../lib/metaDescription'
 import { seo } from '../../lib/seo'
 import { getBirthdayDay } from '../../server/birthdayApi'
+import { hasOwnDay } from '../../lib/birthday/ownDay'
 
 /** One day of the year (Solar Hijri MM-DD), the page a shared birthday opens. No year: it is never in the link. */
 export const Route = createFileRoute('/birthday/$md')({
@@ -19,25 +19,15 @@ export const Route = createFileRoute('/birthday/$md')({
   head: ({ loaderData, params }) => {
     if (!loaderData) return {}
     const d = loaderData
-    const exact = d.history.match === 'exact' ? d.history.entries.map((e) => e.title) : []
-    const festival = d.festivals[0]
-    const born = d.notables.births[0]
+    const a = d.ancient.named ? `${d.ancient.rooz} در گاه‌شمار باستان` : `${d.labels.jalali}`
+    const first = d.festivals[0]?.name ?? d.births.find((x) => x.offset === 0)?.title
     return seo({
       title: `${d.labels.jalali} در تاریخ ایران`,
-      description: composeDescription(
-        `زادروز ${d.labels.jalali} (${d.labels.gregorian}) در تاریخ ایران.`,
-        festival ? listFitting('در همین روز: ', d.festivals.map((f) => f.name)) : listFitting('در چنین روزی: ', exact),
-        d.month
-          ? firstFitting(`رویدادهای چنین روزی، معنای ماه ${d.month.name} و جشن‌های نزدیک آن، با منبع.`, `با معنای ماه ${d.month.name} و جشن‌های نزدیک، با منبع.`)
-          : 'رویدادهای چنین روزی و جشن‌های نزدیک آن، با منبع.',
-        festival && { fill: `${festival.name}: ${festival.tagline}` },
-        festival && { fill: listFitting('در چنین روزی: ', exact) },
-        born && { fill: firstFitting(born.about && `${born.name}، ${born.about}، در چنین روزی زاده شد.`, `${born.name} در چنین روزی زاده شد.`) },
-      ),
+      description: `زادروز ${d.labels.jalali}، ${a}${first ? `؛ هم‌روز با ${first}` : ''}. نامداران و رویدادهای همین روز به ترتیب اهمیت، و معنای ماه ${d.month?.name ?? ''}، همه با منبع.`,
       path: birthdayPath(params.md),
       image: `/og/birthday/${params.md}.jpg`,
       // only days with something of their own are for search engines; the rest show the nearest days
-      noindex: d.history.match !== 'exact' && d.festivals.length === 0,
+      noindex: !hasOwnDay(d),
     })
   },
   component: function BirthdayDayPage() {

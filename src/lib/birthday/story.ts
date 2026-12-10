@@ -1,25 +1,21 @@
-/* «روایت هوش مصنوعی» of a birthday, as the page receives it: generated text grounded on the day's sourced facts, each
- * item pointing back at the facts it uses. Shared by the server (schema) and the client (rendering). */
-import { z } from 'zod'
+/* «روایت روز تو»: at most four plain sentences, written by a template, never by a model. Each sentence is built from
+ * one item already on the page (the ancient day name, the first birth, the first event, the wonder line) and links
+ * to it; when an item is missing its sentence is simply left out. Pure. */
+import type { BirthdayAncientDay, BirthdayWonder, DayItem, StoryLine } from './types'
 
-const text = (max: number) => z.string().trim().min(1).max(max)
-const refs = z.array(z.string().max(40)).min(1).max(6)
+export const STORY_MAX = 4
 
-export const birthdayStorySchema = z.object({
-  title: text(90),
-  /** the narrative of the day across the centuries */
-  narrative: text(1400),
-  /** what a day like this looked like back then, only from the supplied facts */
-  scene: text(700).optional(),
-  narrativeRefs: refs,
-  connections: z.array(z.object({ text: text(400), refs })).max(4).default([]),
-  funFacts: z.array(z.object({ text: text(280), refs })).max(5).default([]),
-})
-export type BirthdayStory = z.infer<typeof birthdayStorySchema>
-
-/** one fact the model may use, with the link a reader can follow to its sourced page */
-export interface StoryFact { id: string; label: string; href: string }
-
-export type BirthdayStoryResult =
-  | { ok: true; story: BirthdayStory; facts: StoryFact[]; cached: boolean }
-  | { ok: false; reason: 'disabled' | 'unavailable' | 'busy' }
+export function storyLines(o: { ancient: BirthdayAncientDay; births: DayItem[]; events: DayItem[]; wonder: BirthdayWonder | null }): StoryLine[] {
+  const out: StoryLine[] = []
+  const a = o.ancient
+  if (a.named) {
+    const feast = a.feast && a.festival ? ` جشن ${a.festival.name} هم در همین روز است.` : ''
+    out.push({ text: `در گاه‌شمار ایران باستان، روز تو «${a.rooz}» است، روزِ ${a.meaning}.${feast}`, href: '#bd-ancient' })
+  }
+  const birth = o.births.find((b) => b.offset === 0)
+  if (birth) out.push({ text: `${birth.title} هم در همین روز به دنیا آمد، در ${birth.date}.`, href: birth.href })
+  const event = o.events.find((e) => e.offset === 0)
+  if (event) out.push({ text: `در همین روز، در ${event.date}: ${event.title.replace(/[.،؛]+$/, '')}.`, href: event.href })
+  if (o.wonder) out.push({ text: o.wonder.text, href: o.wonder.href })
+  return out.slice(0, STORY_MAX)
+}

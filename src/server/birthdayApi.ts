@@ -7,9 +7,8 @@ import type { BirthdayRequestFacts } from './birthday/lookups'
 import { verifyInitData } from './telegram/initData'
 import { checkCsrf, current, facts, guard, obj } from './http'
 import { resolveBirthday } from '../lib/birthday/date'
+import type { ShareMethod } from '../lib/birthday/share'
 import type { BirthdayDay, BirthdayReport } from '../lib/birthday/types'
-import type { BirthdayStoryResult } from '../lib/birthday/story'
-import type { BirthdayAiEventsResult } from '../lib/birthday/aiEvents'
 import { tehranToday } from '../data/festivals/upcoming'
 
 /** BIRTHDAY_LOG=off turns the log off (a staging copy, a load test); every other run keeps it. */
@@ -44,7 +43,7 @@ export const recordBirthdayLookup = createServerFn({ method: 'POST' })
     return s.recordBirthdayLookup(await current(s), data, lookupFacts(data.initData))
   }))
 
-type ShareIn = { id: number; method: 'web_share' | 'copy' | 'telegram' }
+type ShareIn = { id: number; method: ShareMethod }
 export const markBirthdayShared = createServerFn({ method: 'POST' })
   .validator((d: ShareIn) => obj<ShareIn>(d))
   .handler(async ({ data }) => guard(async (s): Promise<{ marked: boolean }> => {
@@ -58,28 +57,3 @@ export const adminBirthdayReport = createServerFn({ method: 'POST' })
 
 export const adminBirthdayCsv = createServerFn({ method: 'POST' })
   .handler(async () => guard(async (s): Promise<{ csv: string; rows: number }> => s.birthdayCsv(await current(s))))
-
-/** «روایت هوش مصنوعی»: generated later than the page, grounded on the day's sourced facts; never throws to the page. */
-export const getBirthdayStory = createServerFn({ method: 'POST' })
-  .validator((d: { birthday: unknown }) => ({ birthday: obj<{ birthday?: unknown }>(d).birthday ?? null }))
-  .handler(async ({ data }) => guard(async (s): Promise<BirthdayStoryResult> => {
-    checkCsrf()
-    try {
-      return await s.birthdayStory(data, facts())
-    } catch {
-      return { ok: false, reason: 'unavailable' }
-    }
-  }))
-
-/** «بیشتر از این روز»: more events of the day written by the AI from its own knowledge, labelled unverified on the
- * page; never throws to the page. */
-export const getBirthdayAiEvents = createServerFn({ method: 'POST' })
-  .validator((d: { birthday: unknown }) => ({ birthday: obj<{ birthday?: unknown }>(d).birthday ?? null }))
-  .handler(async ({ data }) => guard(async (s): Promise<BirthdayAiEventsResult> => {
-    checkCsrf()
-    try {
-      return await s.birthdayAiEvents(data, facts())
-    } catch {
-      return { ok: false, reason: 'unavailable' }
-    }
-  }))

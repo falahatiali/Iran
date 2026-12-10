@@ -1,3 +1,5 @@
+Portraits of people on the birthday pages (public/portraits/*.webp) are credited one by one in public/portraits/CREDITS.txt.
+
 cyrus-cylinder-daderot-cc0.jpg
 Photograph: Daderot
 Object: Cyrus Cylinder, BM 90920, British Museum

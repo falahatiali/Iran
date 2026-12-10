@@ -13,6 +13,8 @@ export const STYLE_CONFIG = {
     /^src\/data\/shahnameh\/poems\//,
     // «نام تو در تاریخ» quotes one Shahnameh couplet per name from Ganjoor, verbatim (scripts/names.ts)
     /^src\/data\/names\/text\//,
+    // portrait credits are the Commons authors' own words (names, licences), verbatim
+    /^src\/data\/portraits\//,
     /^src\/data\/library\/mantiq\/sections\.gen\.ts$/,
     // the 28 Mordad dossier is ported word for word from its source repository (see the file's header)
     /^src\/data\/mordad28\/dossier\.ts$/,

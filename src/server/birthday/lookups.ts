@@ -8,6 +8,7 @@ import type { BirthdayLookup, NewBirthdayLookup } from '../comments/storage/type
 import type { AccountContext } from '../accounts/context'
 import { ADMIN_TIMEZONE, startOfDayInZone } from '../accounts/adminUsers'
 import { resolveBirthday } from '../../lib/birthday/date'
+import { isShareMethod } from '../../lib/birthday/share'
 import { parseUserAgent } from '../../lib/userAgent'
 import type { AdminBirthdayRow, BirthdayClientFacts, BirthdayReport } from '../../lib/birthday/types'
 import { toJalali } from '../../data/festivals/calendar'
@@ -146,7 +147,7 @@ export function birthdayLookups(ctx: AccountContext) {
     /** The share button was used: only the visitor who made the lookup can mark it. */
     async markBirthdayShared(raw: { id?: unknown; method?: unknown }, req: BirthdayRequestFacts): Promise<{ marked: boolean }> {
       const id = num(raw?.id, 1, Number.MAX_SAFE_INTEGER)
-      const method = raw?.method === 'web_share' || raw?.method === 'copy' || raw?.method === 'telegram' ? raw.method : null
+      const method = isShareMethod(raw?.method) ? raw.method : null
       if (!id || !method || !req.deviceId) return { marked: false }
       return { marked: await db.birthdays.markShared(id, visitorKey(req.deviceId), req.now ?? now(), method) }
     },

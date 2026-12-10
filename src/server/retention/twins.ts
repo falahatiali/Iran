@@ -2,9 +2,10 @@
  * with its Persian Wikipedia article and its Wikidata item as sources) and the births the dossiers themselves date.
  * A twin is someone born on the same Solar Hijri day, or the same Gregorian day; with none, the nearest within a few
  * days, labelled as such. Server only. */
+import { ISLAMIC_REPUBLIC_OFFICE } from '../../lib/birthday/political'
 import { articleUrl, notables, wikidataUrl } from '../../data/notables'
 import { dayOfYear, toJalali } from '../../data/festivals/calendar'
-import { allDayEntries } from '../daily/onThisDay'
+import { exactDayEntries } from '../daily/onThisDay'
 import type { Twin, TwinMatch, TwinsResult } from '../../lib/retention/twin'
 import { daysIn, fromKey, keyOf, type MonthDay } from '../../lib/birthday/date'
 import type { JalaliDate } from '../../data/festivals/calendar'
@@ -15,7 +16,7 @@ const MAX = 6
 
 /** «تو با … هم‌زادروزی» is a celebratory line, so it is not offered with people known first for an office of the
  * Islamic Republic, its armed forces or its clergy. They stay, as facts, in the birthday page's notables. */
-export const NOT_A_TWIN = /جمهوری اسلامی|سپاه|پاسدار|نیروی قدس|شورای نگهبان|مجلس خبرگان|رئیس‌جمهور ایران|روحانی|آیت‌الله|مرجع تقلید|خمینی|خامنه‌ای/
+export const NOT_A_TWIN = ISLAMIC_REPUBLIC_OFFICE
 
 let cache: Twin[] | null = null
 /** every person who can be a twin, the most notable first (Common Era births only: the Solar Hijri day needs one) */
@@ -30,7 +31,7 @@ export function people(): Twin[] {
     }))
   const held = new Set(fromNotables.map((t) => `${t.name}@${t.born.y}-${t.born.m}-${t.born.d}`))
   // a dossier's own birth entry, unless the notables already hold the same person born that very day
-  const fromDossiers: Twin[] = allDayEntries().filter((e) => e.kind === 'birth' && e.y > 0 && !held.has(`${e.page}@${e.y}-${e.m}-${e.d}`))
+  const fromDossiers: Twin[] = exactDayEntries().filter((e) => e.kind === 'birth' && e.y > 0 && !held.has(`${e.page}@${e.y}-${e.m}-${e.d}`))
     .map((e) => ({ id: `site:${e.id}`, name: e.page, role: e.title, born: { y: e.y, m: e.m, d: e.d }, jalali: toJalali(e), sources: e.sources, href: e.href }))
   cache = [...fromDossiers, ...fromNotables]
   return cache

@@ -15,7 +15,7 @@ import { fa } from '../../lib/format'
 import type { DayEntry } from '../../lib/daily/types'
 import { followKey, type FollowKey } from '../../lib/following/keys'
 import type { Anniversary } from '../../lib/following/types'
-import { allDayEntries } from '../daily/onThisDay'
+import { exactDayEntries } from '../daily/onThisDay'
 import { mentions } from '../provinces'
 import { featuredKings } from '../../data/featured'
 import { figureBySlug } from '../accounts/catalog'
@@ -51,7 +51,7 @@ export interface AnniversaryIndex {
   all: Anniversary[]
 }
 
-export function buildIndex(entries: DayEntry[] = allDayEntries(), people: Notable[] = notables, wikidata: Readonly<Record<string, string>> = RULER_WIKIDATA): AnniversaryIndex {
+export function buildIndex(entries: DayEntry[] = exactDayEntries(), people: Notable[] = notables, wikidata: Readonly<Record<string, string>> = RULER_WIKIDATA): AnniversaryIndex {
   const map = new Map<FollowKey, Anniversary[]>()
   const add = (key: FollowKey, a: Anniversary) => { const l = map.get(key); if (l) l.push(a); else map.set(key, [a]) }
   const events = new Map<string, string>()

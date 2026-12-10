@@ -4,7 +4,8 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { Resvg } from '@resvg/resvg-js'
 import sharp from 'sharp'
-import { cardSvg, type FontFace, type Measure, type OgCard } from '../src/lib/og/card'
+import { cardSvg, type OgCard } from '../src/lib/og/card'
+import { cardFonts, resvgMeasure } from '../src/server/og/resvg'
 import { historyCards, libraryCards, type GhazalIndexEntry, type SaadiIndex } from '../src/lib/og/targets'
 import { birthdayCards } from '../src/server/birthday/og'
 import { compareCard, twinCards } from '../src/server/retention/og'
@@ -16,32 +17,12 @@ import { NAME_CARD_LAYOUT, SHARE_SIZES, nameCardSvg, nameShareSvg } from '../src
 const root = path.resolve(import.meta.dirname, '..')
 const pub = path.join(root, 'public')
 const outDir = path.join(pub, 'og')
-const fontDir = path.join(import.meta.dirname, 'og', 'fonts')
-const fontFiles = fs.readdirSync(fontDir).filter((f) => f.endsWith('.ttf')).map((f) => path.join(fontDir, f))
-const font = { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Vazirmatn' }
+const font = cardFonts(path.join(import.meta.dirname, 'og', 'fonts'))
 const VERSION = 'og-2'
 
 const readJson = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')) as T
 
-/* Width of a run of text, measured by resvg itself; cached per word so a run costs a few lookups. */
-const FACE: Record<FontFace, string> = { regular: 'font-family="Vazirmatn" font-weight="400"', bold: 'font-family="Vazirmatn" font-weight="700"', black: 'font-family="Vazirmatn" font-weight="900"', nastaliq: 'font-family="Noto Nastaliq Urdu" font-weight="500"' }
-const wordCache = new Map<string, number>()
-function rawWidth(s: string, face: FontFace): number {
-  const key = `${face}|${s}`
-  const hit = wordCache.get(key)
-  if (hit !== undefined) return hit
-  const esc = s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="200"><text x="10" y="150" ${FACE[face]} font-size="100" direction="rtl">\u200F${esc}</text></svg>`
-  const box = new Resvg(svg, { font }).getBBox()
-  const w = box ? box.width : 0
-  wordCache.set(key, w)
-  return w
-}
-const measure: Measure = (s, face, size) => {
-  const words = s.split(' ')
-  const space = rawWidth('ا ا', face) - 2 * rawWidth('ا', face)
-  return (words.reduce((n, w) => n + rawWidth(w, face), 0) + space * (words.length - 1)) * (size / 100)
-}
+const measure = resvgMeasure(Resvg, font)
 
 async function photoHref(src?: string): Promise<string | undefined> {
   if (!src) return undefined
@@ -55,7 +36,7 @@ async function main() {
   const ghazals = readJson<{ ghazals: GhazalIndexEntry[] }>('src/data/library/hafez/text/index.json').ghazals
   const bustan = readJson<SaadiIndex>('src/data/library/saadi/text/bustan/index.json')
   const golestan = readJson<SaadiIndex>('src/data/library/saadi/text/golestan/index.json')
-  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...birthdayCards(tehranToday(new Date())), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards(), nameCoverCard()]
+  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...(await birthdayCards(tehranToday(new Date()))), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards(), nameCoverCard()]
 
   const manifestFile = path.join(outDir, 'manifest.json')
   const old: Record<string, string> = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {}

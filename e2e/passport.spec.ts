@@ -39,7 +39,8 @@ test.describe('history passport, anonymous', () => {
     expect(await stamps(page)).toEqual([])
     await page.clock.runFor(10_000)
     await page.evaluate(() => window.scrollTo(0, 0))
-    await page.clock.runFor(10_000)
+    // 21 s in front: the stamp comes at 20 s, and its notice stays four seconds
+    await page.clock.runFor(6_000)
     await expect.poll(() => stamps(page)).toEqual(['dynasty:medes'])
     const toast = page.getByTestId('passport-toasts').locator('.pp-toast').first()
     await expect(toast).toContainText('ماد')
@@ -56,7 +57,7 @@ test.describe('history passport, anonymous', () => {
 
   test('the stamp that completes an era brings its badge', async ({ page }) => {
     await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify({ v: 1, stamps: { 'dynasty:elam': T, 'dynasty:achaemenids': T } })] as const)
-    await read(page, '/dynasty/medes', { seconds: 25, depth: 1 })
+    await read(page, '/dynasty/medes', { seconds: 21, depth: 1 })
     const toasts = page.getByTestId('passport-toasts')
     await expect(toasts).toContainText('ماد')
     // one notice at a time: the badge waits for the stamp's notice to go

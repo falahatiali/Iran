@@ -23,6 +23,9 @@ export const CACHE = {
   page: 'public, max-age=0, s-maxage=300, stale-while-revalidate=300',
   /** the anniversary calendar: the same for everyone with the link; calendar apps poll it about daily */
   calendar: 'public, max-age=3600, s-maxage=21600',
+  /** the birthday share cards (server/birthday/cardRender.ts): an image per day, size and name, the same for whoever
+   *  opens the link; a day's card changes only with the site's data */
+  card: 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
   /** fonts and media: stable names, rarely edited, refreshed in the background */
   longLived: `public, max-age=${MONTH}, stale-while-revalidate=${MONTH}`,
 } as const
@@ -39,6 +42,7 @@ export const CACHE_BY_PATH: Readonly<Record<string, CacheClass>> = {
   '/tg': 'private',
   '/tg/**': 'private',
   '/calendar/**': 'calendar',
+  '/card/**': 'card',
   '/assets/**': 'immutable',
   '/fonts/**': 'longLived',
   '/media/**': 'longLived',

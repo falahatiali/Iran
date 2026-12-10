@@ -1,38 +1,18 @@
-/* The reveal: everything the site's sourced data holds for a birthday, section by section. Every line here is read
- * from the data with its sources; this file only arranges it. The age block uses the reader's own clock. */
+/* «شناسنامهٔ تاریخی روز تو»: the reveal, from the happiest and most personal to the details. The day in three
+ * calendars and its ancient name; the month; who was born on that day; what happened on it, by importance; one
+ * computed moment of wonder; the year (with a year); and, folded away, who died on it. Every line is read from the
+ * data with its sources; this file only arranges it. The age block uses the reader's own clock. */
 import { Link } from '@tanstack/react-router'
 import type { CSSProperties, ReactNode } from 'react'
-import { MONTHS, formatJalali } from '../../data/festivals/calendar'
+import { formatJalali } from '../../data/festivals/calendar'
 import { ageOn, dayNumberDate, nextBirthday } from '../../lib/birthday/age'
-import { hijriLunar } from '../../lib/birthday/moment'
 import type { BirthdayDay, Cited } from '../../lib/birthday/types'
-import type { DayEntry } from '../../lib/daily/types'
 import { fa, range } from '../../lib/format'
 import { FestivalIcon } from '../festivals/FestivalIcon'
-import { Shamseh } from '../Ornament'
-import { BirthdayNotables } from './BirthdayNotables'
+import { DayHeader } from './DayHeader'
+import { EventList, Remembered, TwinCards } from './DayItems'
 
-const KIND = { event: 'رویداد', birth: 'زادروز', death: 'درگذشت' } as const
-const MATCH = {
-  exact: 'در چنین روزی',
-  near: 'در چنین روزی چیزی در پرونده‌ها نیست؛ نزدیک‌ترین رویدادها:',
-  month: 'نزدیک‌ترین رویدادهای همین ماه:',
-  none: '',
-} as const
 const big = (n: number) => fa(n.toLocaleString('en-US').replace(/,/g, '٬'))
-
-function yearText(y: number) { return y < 0 ? `${fa(-y)} پ.م` : `${fa(y)} م` }
-
-/** «۲٬۵۶۵ سال پیش از تولدت» against the birth year, or «… سال پیش» against today */
-function distance(y: number, birthYear: number | null, thisYear: number) {
-  if (birthYear == null) {
-    const n = y < 0 ? thisYear - y - 1 : thisYear - y
-    return n <= 0 ? 'امسال' : `${big(n)} سال پیش`
-  }
-  const n = y < 0 ? birthYear - y - 1 : birthYear - y
-  if (n === 0) return 'در سال تولدت'
-  return n > 0 ? `${big(n)} سال پیش از تولدت` : `${big(-n)} سال پس از تولدت`
-}
 
 function Sources({ list, label = 'منبع' }: { list: Cited[]; label?: string }) {
   if (!list.length) return null
@@ -48,23 +28,6 @@ function Section({ i, className = '', label, children }: { i: number; className?
   return <section className={`bd-card ${className}`} aria-label={label} style={{ '--i': i } as CSSProperties}>{children}</section>
 }
 
-function EventItem({ e, birthYear, thisYear }: { e: DayEntry; birthYear: number | null; thisYear: number }) {
-  return (
-    <li className="bd-event" data-kind={e.kind}>
-      <div className="bd-event-year">
-        <span className="bd-event-y">{yearText(e.y)}</span>
-        <span className="bd-event-ago">{distance(e.y, birthYear, thisYear)}</span>
-      </div>
-      <div className="bd-event-body">
-        <p className="bd-event-meta"><span className="bd-chip">{KIND[e.kind]}</span> {e.when}</p>
-        <a className="bd-event-title" href={e.href}><span className="bd-event-page">{e.page}:</span> {e.title}</a>
-        {e.body && <p className="bd-text">{e.body}</p>}
-        <Sources list={e.sources} />
-      </div>
-    </li>
-  )
-}
-
 export interface BirthdayResultProps {
   day: BirthdayDay
   /** the reader's Tehran day (Solar Hijri), once mounted; the age and countdown need it */
@@ -72,38 +35,28 @@ export interface BirthdayResultProps {
   share?: ReactNode
   /** the exact moment card (a year and a time were given) */
   moment?: ReactNode
-  /** «روایت هوش مصنوعی», after the sourced sections */
-  ai?: ReactNode
 }
 
-export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResultProps) {
+export function BirthdayResult({ day, today, share, moment }: BirthdayResultProps) {
   const b = day.birthday
   const birth = b.jalali.y != null ? { y: b.jalali.y, m: b.jalali.m, d: b.jalali.d } : null
   const age = birth && today ? ageOn(birth, today) : null
   const next = today ? nextBirthday(b.jalali, today) : null
-  const thisYearG = today ? today.y + 621 : new Date().getFullYear()
-  const fest = day.festivals[0]
-  const lunar = b.gregorian.y != null ? hijriLunar({ y: b.gregorian.y, m: b.gregorian.m, d: b.gregorian.d }) : null
+  const exactBirths = day.births.filter((x) => x.offset === 0).length
+  const exactEvents = day.events.filter((x) => x.offset === 0).length
   let i = 0
 
   return (
     <div className="bd-result" aria-live="polite">
-      <header className="bd-reveal" style={{ '--i': i++ } as CSSProperties}>
-        <div className="bd-seal" aria-hidden="true">
-          <Shamseh className="bd-seal-sun" />
-          <span className="bd-seal-d">{fa(b.jalali.d)}</span>
-          <span className="bd-seal-m">{MONTHS[b.jalali.m - 1]}</span>
-        </div>
-        <p className="bd-kicker">زادروز تو در تاریخ ایران</p>
-        <h2 className="bd-title">{day.labels.jalali}{b.jalali.y != null && <span className="bd-title-y"> {fa(b.jalali.y)}</span>}</h2>
-        <p className="bd-sub">
-          {day.labels.gregorian}{b.gregorian.y != null ? ` ${fa(b.gregorian.y)}` : ''}
-          {b.approximate && <span className="bd-approx" title="بی سال، روز میلادی در برخی سال‌ها یک روز جابه‌جا می‌شود"> · در بیشتر سال‌ها</span>}
-          {age && <span> · زاده‌شده در روز {age.weekday}</span>}
-        </p>
-        {lunar && <p className="bd-sub bd-lunar">{lunar.label} <span className="bd-approx" title="به حساب گاه‌شماری قمری حسابی؛ تاریخ رسمی قمری در ایران با رؤیت ماه است و ممکن است یک روز جابه‌جا باشد">(قمری، تقریبی)</span></p>}
-        {fest && <p className="bd-banner" style={{ '--c': fest.accent } as CSSProperties}>✦ زادروزت هم‌روز با <Link to="/festivals/$slug" params={{ slug: fest.slug }}>{fest.name}</Link> است ✦</p>}
-      </header>
+      <DayHeader day={day} weekday={age?.weekday ?? null} i={i++} />
+
+      {day.story.length > 0 && (
+        <Section i={i++} className="bd-story" label="روایت روز تو">
+          <p className="bd-kicker">روایت روز تو</p>
+          <p className="bd-story-text">{day.story.map((s, k) => <a key={k} href={s.href} {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{s.text}</a>).reduce<ReactNode[]>((acc, el, k) => (k ? [...acc, ' ', el] : [el]), [])}</p>
+          <p className="bd-foot">هر جمله از یکی از موردهای منبع‌دار همین صفحه ساخته شده و به آن پیوند دارد؛ هیچ‌کدام نوشتهٔ هوش مصنوعی نیست.</p>
+        </Section>
+      )}
 
       {(age || next) && (
         <Section i={i++} className="bd-life" label="سن و زادروز بعدی">
@@ -117,22 +70,6 @@ export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResult
 
       {moment}
 
-      {day.history.entries.length > 0 && (
-        <Section i={i++} className="bd-history" label="رویدادهای این روز">
-          <h3 className="bd-h3">{MATCH[day.history.match]}</h3>
-          <ol className="bd-events">
-            {day.history.entries.map((e) => <EventItem key={e.id} e={e} birthYear={b.gregorian.y} thisYear={thisYearG} />)}
-          </ol>
-          <p className="bd-foot">تاریخ‌ها همان‌گونه آمده‌اند که پرونده‌ها و منابعشان نوشته‌اند؛ تاریخ‌های باستانی به گاه‌شماری منبع است.</p>
-        </Section>
-      )}
-
-      {day.notables.total > 0 && (
-        <Section i={i++} className="bd-notables" label="نامداران و رویدادهای این روز">
-          <BirthdayNotables notables={day.notables} />
-        </Section>
-      )}
-
       {day.month && (
         <Section i={i++} className="bd-month-card" label={`ماه ${day.month.name}`}>
           <div className="bd-month-head" style={{ '--c': day.month.feast.accent } as CSSProperties}>
@@ -143,32 +80,42 @@ export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResult
             </div>
           </div>
           <p className="bd-text">{day.month.meaning}</p>
+          {day.month.verse && (
+            <figure className="bd-verse">
+              <blockquote><p>{day.month.verse.a}</p><p>{day.month.verse.b}</p></blockquote>
+              <figcaption><a href={day.month.verse.url} target="_blank" rel="noopener noreferrer">{day.month.verse.poet}، {day.month.verse.ref} (گنجور)</a></figcaption>
+            </figure>
+          )}
           <p className="bd-more"><Link to="/festivals/$slug" params={{ slug: day.month.feast.slug }}>جشن این ماه: {day.month.feast.name} ({day.month.feast.dateLabel}) ←</Link></p>
+          {day.nextFestival && (
+            <p className="bd-more"><Link to="/festivals/$slug" params={{ slug: day.nextFestival.festival.slug }}>نخستین جشن پس از زادروزت: {day.nextFestival.festival.name}، {fa(day.nextFestival.days)} روز بعد ←</Link></p>
+          )}
           <Sources list={day.month.sources} />
         </Section>
       )}
 
-      {(day.festivals.length > 0 || day.nextFestival) && (
-        <Section i={i++} className="bd-fests" label="جشن‌ها">
-          <h3 className="bd-h3">جشن‌ها</h3>
-          <ul className="bd-fest-list">
-            {day.festivals.map((f) => (
-              <li key={f.slug}>
-                <Link to="/festivals/$slug" params={{ slug: f.slug }} className="bd-fest is-same" style={{ '--c': f.accent } as CSSProperties}>
-                  <FestivalIcon name={f.icon} className="bd-fest-icon" />
-                  <span><b>{f.name}</b><small>همان روز زادروزت · {f.dateLabel}</small><em>{f.tagline}</em></span>
-                </Link>
-              </li>
-            ))}
-            {day.nextFestival && (
-              <li>
-                <Link to="/festivals/$slug" params={{ slug: day.nextFestival.festival.slug }} className="bd-fest" style={{ '--c': day.nextFestival.festival.accent } as CSSProperties}>
-                  <FestivalIcon name={day.nextFestival.festival.icon} className="bd-fest-icon" />
-                  <span><b>{day.nextFestival.festival.name}</b><small>{fa(day.nextFestival.days)} روز پس از زادروزت · {day.nextFestival.festival.dateLabel}</small><em>{day.nextFestival.festival.tagline}</em></span>
-                </Link>
-              </li>
-            )}
-          </ul>
+      {day.births.length > 0 && (
+        <Section i={i++} className="bd-births" label="هم‌روزهای تو">
+          <p className="bd-kicker">هم‌روزهای تو</p>
+          <h3 className="bd-h3">{exactBirths ? `${fa(exactBirths)} نامدار ایرانی که همین روز به دنیا آمدند` : 'نامداران ایرانی که نزدیک روز تو به دنیا آمدند'}</h3>
+          <TwinCards items={day.births} />
+          <p className="bd-foot">از ویکی‌داده و پرونده‌های همین سایت، هر کدام با مقالهٔ ویکی‌پدیای فارسی یا منبع خودش؛ فقط تاریخ‌های دقیق تا روز. از ۱۸۰۰ میلادی به این سو، «همین روز» یعنی همین روز خورشیدی؛ پیش از آن، همان روز میلادی که منبع نوشته است.</p>
+        </Section>
+      )}
+
+      {day.events.length > 0 && (
+        <Section i={i++} className="bd-history" label="در همین روز">
+          <p className="bd-kicker">در همین روز</p>
+          <h3 className="bd-h3">{exactEvents ? 'رویدادهای تاریخ ایران در همین روز، به ترتیب اهمیت' : 'در همین روز رویدادی در پرونده‌ها نیست؛ نزدیک‌ترین‌ها'}</h3>
+          <EventList items={day.events} />
+        </Section>
+      )}
+
+      {day.wonder && (
+        <Section i={i++} className="bd-wonder" label="لحظهٔ شگفت">
+          <p className="bd-kicker">لحظهٔ شگفت</p>
+          <p className="bd-wonder-text"><a href={day.wonder.href}>{day.wonder.text}</a></p>
+          <Sources list={day.wonder.sources} />
         </Section>
       )}
 
@@ -197,7 +144,12 @@ export function BirthdayResult({ day, today, share, moment, ai }: BirthdayResult
         </Section>
       )}
 
-      {ai}
+      {day.deaths.length > 0 && (
+        <Section i={i++} className="bd-deaths" label="یادشان گرامی">
+          <Remembered items={day.deaths} />
+        </Section>
+      )}
+
       {share && <div className="bd-share-wrap" style={{ '--i': i } as CSSProperties}>{share}</div>}
     </div>
   )
