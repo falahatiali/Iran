@@ -165,8 +165,17 @@ function neighbour(s: string, from: number, step: 1 | -1): string {
 const isLtr = (c: string) => isLatinLetter(c) || /[=²³^*<>]/.test(c)
 const isPersianish = (c: string) => isPersianLetter(c) || PERSIAN_DIGITS.includes(c)
 
+export const bceAbbreviation = regexRule({
+  id: 'bce-abbreviation',
+  summary: '«پیش از میلاد» در متن کوتاه‌شده «پ.م.» با نقطهٔ پایانی: «۵۵۰ پ.م.»، نه «۵۵۰ پ.م»',
+  message: 'BCE written پ.م without its closing dot; write پ.م.',
+  // a template chunk that ends right after پ.م is a computed label (src/lib/format.ts), not prose
+  pattern: /پ\.م(?=[^.\u200C\u0600-\u06FF])/g,
+  replacement: 'پ.م.',
+})
+
 export const MECHANICAL_RULES: readonly Rule[] = [
-  arabicYehKaf, arabicDigits, hehYehLigature, ezafeYeh, spaceBeforePunct, spaceAfterPunct, straightQuotes, zwnjMi, zwnjPlural, latinDigits,
+  arabicYehKaf, arabicDigits, hehYehLigature, ezafeYeh, spaceBeforePunct, spaceAfterPunct, straightQuotes, zwnjMi, zwnjPlural, latinDigits, bceAbbreviation,
 ]
 
 /** Every mechanical fix, for generated data (scripts that write Persian text call this so their output passes the check). */

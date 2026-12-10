@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { straightQuotes, arabicDigits, arabicYehKaf, ezafeYeh, hehYehLigature, latinDigits, spaceAfterPunct, spaceBeforePunct, zwnjMi, zwnjPlural } from './rules'
+import { straightQuotes, arabicDigits, arabicYehKaf, ezafeYeh, hehYehLigature, latinDigits, spaceAfterPunct, spaceBeforePunct, zwnjMi, zwnjPlural, normalizePersian } from './rules'
 import type { Rule } from './types'
 
 const Z = '\u200C'
@@ -63,4 +63,11 @@ test('Persian is quoted with «», not straight double quotes; Latin quotes stay
   assert.deepEqual(flags(straightQuotes, 'the "sea" مثال'), [])
   assert.deepEqual(flags(straightQuotes, 'dl[aria-label="زمان مانده"], :text("امروز جشن است")'), [])
   assert.deepEqual(flags(straightQuotes, '<p style="a:b">اگر دکمه کار نکرد</p>'), [])
+})
+
+test('BCE takes its closing dot in prose; a computed label that ends at پ.م is left alone', () => {
+  assert.equal(normalizePersian('با صلح شاه (۳۸۷ پ.م) شهرها'), 'با صلح شاه (۳۸۷ پ.م.) شهرها')
+  assert.equal(normalizePersian('از حدود ۱۴۰ پ.م تا ۲۲۴ م'), 'از حدود ۱۴۰ پ.م. تا ۲۲۴ م')
+  assert.equal(normalizePersian('۵۵۰ پ.م. بود'), '۵۵۰ پ.م. بود')
+  assert.equal(normalizePersian(' پ.م'), ' پ.م')
 })
