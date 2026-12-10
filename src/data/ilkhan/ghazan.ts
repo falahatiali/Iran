@@ -42,7 +42,7 @@ export const ghazanDossier: DossierSection[] = [
 
 export const ghazan: FeaturedKing = {
   slug: 'ghazan',
-  name: B('غازان خان', 'Ghazan Khan'),
+  name: B('غازان‌خان', 'Ghazan Khan'),
   dynastyName: B('ایلخانان', 'The Ilkhanids'),
   reign: B('۱۲۹۵–۱۳۰۴ م', '1295–1304 CE'),
   title: B('غازان و رشیدالدین؛ اسلام، اصلاحات و جامع‌التواریخ', 'Ghazan and Rashid al-Din: Islam, reform and the Jāmeʿ al-tawāriḵ'),

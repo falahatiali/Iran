@@ -1,5 +1,6 @@
 /* Pure cleaning for scripts/notables.ts: Wikidata rows → one dated entry per person-and-kind or event. No I/O, so the
  * rules are unit-tested (./notables.test.ts). */
+import { normalizePersian } from '../../lib/persianStyle/rules'
 import type { Notable, NotableKind } from './types'
 
 /** Iran and the states the site treats as Iran across the centuries (citizenship / country on Wikidata) */
@@ -37,9 +38,11 @@ export function parseWikidataDay(time: string): [number, number, number] | null 
   return [y, mo, d]
 }
 
-/** the site's typography (src/lib/typography.test.ts): Persian yeh and kaf, no space before Persian punctuation */
+/** bidi marks and runs of white space out; Persian yeh and kaf in */
 const plain = (s: string) => s.replace(/[\u200e\u200f\u202a-\u202e]/g, '').replace(/\s+/g, ' ').trim()
-  .replace(/\u064A/g, '\u06CC').replace(/\u0643/g, '\u06A9').replace(/ ([،؛؟])/g, '$1')
+  .replace(/\u064A/g, '\u06CC').replace(/\u0643/g, '\u06A9')
+/** shown text also follows the site's style guide (docs/STYLE_GUIDE.md); an article title is a link target and keeps its form */
+const prose = (s: string) => normalizePersian(plain(s))
 
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1)).trim()}…`)
 
@@ -59,9 +62,9 @@ export function cleanNotables(rows: RawRow[], thisYear = new Date().getUTCFullYe
     const day = parseWikidataDay(list[0].time)
     if (!day || day[0] > thisYear) continue
     const r = list[0]
-    const name = NAMES[q] ?? plain(r.label)
+    const name = NAMES[q] ?? prose(r.label)
     // an event's description on Wikidata is often another item's (a battle described as a landmark): people only
-    const about = r.desc && r.kind !== 'event' ? clip(plain(r.desc), DESC_MAX) : undefined
+    const about = r.desc && r.kind !== 'event' ? clip(prose(r.desc), DESC_MAX) : undefined
     const article = plain(r.fa)
     if (!name || /^Q\d+$/.test(name) || [name, about, article].some((s) => s && NEVER.test(s))) continue
     out.push({ q, kind: r.kind, y: day[0], m: day[1], d: day[2], name, ...(about ? { about } : {}), article, links: r.links })

@@ -3,6 +3,8 @@ import { libraryHead } from '../../../../components/library/head'
 import { ChapterPage } from '../../../../components/library/saadi/ChapterPage'
 import { BOOKS, chapterPath } from '../../../../data/library/saadi'
 import { loadChapter } from '../../../../data/library/saadi/load'
+import { saadiChapterDescription } from '../../../../data/library/seoText'
+import { composeDescription } from '../../../../lib/metaDescription'
 import { seo } from '../../../../lib/seo'
 
 export const Route = createFileRoute('/library/bustan/$chapter/')({
@@ -11,7 +13,7 @@ export const Route = createFileRoute('/library/bustan/$chapter/')({
     if (!m) return {}
     const s = seo({
       title: `${m.chapter.title} · ${BOOKS.bustan.title}`,
-      description: `${BOOKS.bustan.title}، ${m.chapter.title}: فهرست ${m.chapter.sections.length.toLocaleString('fa-IR')} ${BOOKS.bustan.unit} با متن کامل و معنی.`,
+      description: composeDescription(...saadiChapterDescription(BOOKS.bustan.title, m.chapter.title, BOOKS.bustan.unit, m.chapter.sections)),
       path: chapterPath('bustan', m.chapter.slug),
       image: '/media/library/og-bustan.jpg',
     })

@@ -146,7 +146,7 @@ export const artaxerxesDossier: DossierSection[] = [
       en: ['In Ctesias, the fate of generals and rebels hangs on their standing with the women and eunuchs of the court, not on law. Even if the details are fiction, the overall picture fits a system in which security of life and property depends on proximity to the king.'],
     },
     modern: {
-      fa: ['بسیاری از تصویرهای امروزی «حرمسرای شرقی» از همین منابع یونانی آمده؛ آنها را باید با همان احتیاطی خواند که هرودوت را.'],
+      fa: ['بسیاری از تصویرهای امروزی «حرمسرای شرقی» از همین منابع یونانی آمده؛ آن‌ها را باید با همان احتیاطی خواند که هرودوت را.'],
       en: ['Much of the modern image of the “oriental harem” comes from these Greek sources; they need the same caution as Herodotus.'],
     },
     sources: ['ctesias', 'iranica', 'briant'],

@@ -4,6 +4,7 @@ import { getEntry, isStory, photoById } from '../../data/shahnameh'
 import { parseStoryViewSearch } from '../../data/shahnameh/storyView'
 import { localeAlternates } from '../../lib/locales'
 import { seo } from '../../lib/seo'
+import { shahnamehDescription } from '../../lib/pageDescriptions'
 
 export const Route = createFileRoute('/shahnameh/$slug')({
   validateSearch: parseStoryViewSearch,
@@ -21,7 +22,7 @@ export const Route = createFileRoute('/shahnameh/$slug')({
     if (loaderData.status === 'ready') { // not isStory(): head must not import the data module
       return seo({
         title: `${loaderData.title} در شاهنامه`,
-        description: loaderData.summary,
+        description: shahnamehDescription(loaderData),
         path: `/shahnameh/${loaderData.slug}`,
         image,
         alternates: localeAlternates(`/shahnameh/${loaderData.slug}`, '/en/shahnameh'),

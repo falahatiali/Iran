@@ -15,11 +15,11 @@ export const page = {
   title: B('جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران', 'The 2,500-year celebrations of the Persian monarchy'),
   kicker: B('رویداد · مهر ۱۳۵۰ / اکتبر ۱۹۷۱', 'Event · Mehr 1350 / October 1971'),
   description: B(
-    'جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران در مهر ۱۳۵۰: سخن شاه بر سر آرامگاه کوروش، شهر چادری تخت جمشید، رژه، ضیافت، کنگرهٔ ایران‌شناسی و گشایش شهیاد، با منبع برای هر ادعا.',
+    'جشن‌های ۲۵۰۰ سالهٔ شاهنشاهی ایران در مهر ۱۳۵۰: سخن شاه بر آرامگاه کوروش، شهر چادری تخت‌جمشید، رژه، ضیافت، کنگرهٔ ایران‌شناسی و گشایش شهیاد؛ با منبع.',
     'Iran’s 2,500-year celebrations of the Persian monarchy in October 1971: the speech at Cyrus’s tomb, the tent city at Persepolis, the parade, the banquet, the congress of Iranology and the opening of Shahyad, with a source for every claim.',
   ),
   lede: P([
-    'در مهر ۱۳۵۰ ایران بنیان‌گذاری شاهنشاهی پارس را گرامی داشت. جشن با آیینی بر سر آرامگاه کوروش در پاسارگاد آغاز شد، در تخت جمشید ادامه یافت و در تهران با گشایش برج شهیاد به امروز پیوست.',
+    'در مهر ۱۳۵۰ ایران بنیان‌گذاری شاهنشاهی پارس را گرامی داشت. جشن با آیینی بر سر آرامگاه کوروش در پاسارگاد آغاز شد، در تخت‌جمشید ادامه یافت و در تهران با گشایش برج شهیاد به امروز پیوست.',
     'این صفحه برنامه، مهمانان، آیین‌ها و میراث آن روزها را از گزارش‌های هم‌زمان و پژوهش‌های بعدی روایت می‌کند. هر ادعا منبع دارد. نگاه خودمان جدا و با برچسب آمده است.',
   ], [
     'In Mehr 1350 Iran marked the founding of the Persian monarchy. The celebrations opened with a ceremony at Cyrus’s tomb in Pasargadae, continued at Persepolis and closed in Tehran with the inauguration of the Shahyad tower.',
@@ -29,7 +29,7 @@ export const page = {
 
 export const facts: [Bi, Bi][] = [
   [B('تاریخ', 'Date'), B('۱۲ تا ۱۶ اکتبر ۱۹۷۱ (۲۰ تا ۲۴ مهر ۱۳۵۰)', '12–16 October 1971 (20–24 Mehr 1350)')],
-  [B('جا', 'Place'), B('پاسارگاد، تخت جمشید و تهران', 'Pasargadae, Persepolis and Tehran')],
+  [B('جا', 'Place'), B('پاسارگاد، تخت‌جمشید و تهران', 'Pasargadae, Persepolis and Tehran')],
   [B('مهمانان', 'Guests'), B('۶۹ سران کشورها یا نمایندگانشان', '69 heads of state or their representatives')],
   [B('نماد', 'Symbol'), B('نمایش استوانهٔ کوروش در شهیاد', 'The Cyrus Cylinder shown at Shahyad')],
 ]
@@ -48,10 +48,10 @@ export const photos: JashnPhoto[] = [
   { id: 'ceremony', src: '/media/jashn2500/ceremony.webp', caption: B('شاه در آیین پاسارگاد، ۱۲ اکتبر ۱۹۷۱.', 'The shah at the Pasargadae ceremony, 12 October 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ShahanshahAriamehrFest2500ShahanshahiIran.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
   { id: 'pasargadae-1', src: '/media/jashn2500/pasargadae-1.webp', caption: B('حاضران آیین پاسارگاد در ۱۲ اکتبر ۱۹۷۱.', 'Those present at Pasargadae on 12 October 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ShahanshahiIran2500YearsPasargad1.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
   { id: 'pasargadae-7', src: '/media/jashn2500/pasargadae-7.webp', caption: B('آرامگاه کوروش و آیین ۱۲ اکتبر ۱۹۷۱.', 'Cyrus’s tomb and the ceremony of 12 October 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ShahanshahiIran2500YearsPasargad7.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
-  { id: 'tent-city', src: '/media/jashn2500/tent-city.webp', caption: B('یکی از چادرهای شهر چادری تخت جمشید، ۱۹۷۱.', 'A tent in the Persepolis tent city, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ZeltPersepolis.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
-  { id: 'reception', src: '/media/jashn2500/reception.webp', caption: B('آیین پیشواز مهمانان در تخت جمشید، ۱۹۷۱.', 'A welcome for guests at Persepolis, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:EmpfangPersepolis.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
+  { id: 'tent-city', src: '/media/jashn2500/tent-city.webp', caption: B('یکی از چادرهای شهر چادری تخت‌جمشید، ۱۹۷۱.', 'A tent in the Persepolis tent city, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ZeltPersepolis.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
+  { id: 'reception', src: '/media/jashn2500/reception.webp', caption: B('آیین پیشواز مهمانان در تخت‌جمشید، ۱۹۷۱.', 'A welcome for guests at Persepolis, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:EmpfangPersepolis.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
   { id: 'guests', src: '/media/jashn2500/guests.webp', caption: B('مهمانان جشن‌های ۲۵۰۰ ساله، اکتبر ۱۹۷۱.', 'Guests at the 2,500-year celebrations, October 1971.'), page: 'https://commons.wikimedia.org/wiki/File:ShahanshahiIran2500YearsGuest16m.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
-  { id: 'parade', src: '/media/jashn2500/parade.webp', caption: B('رژهٔ تاریخ نظامی ایران در تخت جمشید، ۱۹۷۱.', 'The historical military parade at Persepolis, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:2500_year_celebration_(3).jpg', author: 'Government of Iran', license: 'PD-Iran' },
+  { id: 'parade', src: '/media/jashn2500/parade.webp', caption: B('رژهٔ تاریخ نظامی ایران در تخت‌جمشید، ۱۹۷۱.', 'The historical military parade at Persepolis, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:2500_year_celebration_(3).jpg', author: 'Government of Iran', license: 'PD-Iran' },
   { id: 'shahyad-opening', src: '/media/jashn2500/shahyad-opening.webp', caption: B('گشایش برج شهیاد آریامهر، ۲۴ مهر ۱۳۵۰؛ شاه در میان حاضران.', 'The inauguration of Shahyad Aryamehr, 24 Mehr 1350; the shah among those present.'), page: 'https://commons.wikimedia.org/wiki/File:ShahyadAryamehrOpening24Mehr1350.jpg', author: 'Bellavista', license: 'PD-Iran' },
   { id: 'shahyad-aerial', src: '/media/jashn2500/shahyad-aerial.webp', caption: B('نمای هوایی میدان و برج شهیاد، ۱۹۷۱.', 'Aerial view of Shahyad square and tower, 1971.'), page: 'https://commons.wikimedia.org/wiki/File:Azadi_Square_%26_Azadi_Tower,_aerial_view_1971.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
   { id: 'shahyad-build', src: '/media/jashn2500/shahyad-build.webp', caption: B('ساخت برج شهیاد پیش از گشایش.', 'The Shahyad tower under construction before its opening.'), page: 'https://commons.wikimedia.org/wiki/File:Construction_of_the_Azadi_Tower.jpg', author: 'Unknown photographer', license: 'PD-Iran' },
@@ -74,7 +74,7 @@ export const sections: JashnSection[] = [
     id: 'idea',
     title: B('ایده و نام', 'The idea and the name'),
     body: P([
-      'نام رسمی این رویداد جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران بود: بزرگداشت بنیان‌گذاری شاهنشاهی پارس به دست کوروش. گاه‌شمار ایرانیکا آن را جشن ۲۵۰۰ سالهٔ پادشاهی ایران می‌خواند که در تخت جمشید برگزار شد.',
+      'نام رسمی این رویداد جشن‌های ۲۵۰۰ ساله شاهنشاهی ایران بود: بزرگداشت بنیان‌گذاری شاهنشاهی پارس به دست کوروش. گاه‌شمار ایرانیکا آن را جشن ۲۵۰۰ سالهٔ پادشاهی ایران می‌خواند که در تخت‌جمشید برگزار شد.',
       'به نوشتهٔ رابرت استیل، تا سال ۱۹۶۹ برنامه بیشتر ملی و علمی دیده می‌شد؛ از آن سال دعوت از سران کشورها نیز به آن افزوده شد. شجاع‌الدین شفا در سامان‌دادن کارهای فرهنگی و دانشگاهی این جشن نقش داشت.',
     ], [
       'The official name was the 2,500-year celebrations of the Iranian monarchy: a commemoration of the founding of the Persian empire by Cyrus. The Iranica chronology calls it the 2,500th anniversary of the Persian monarchy, marked at Persepolis.',
@@ -86,7 +86,7 @@ export const sections: JashnSection[] = [
     id: 'preparations',
     title: B('تدارک و شهر چادری', 'Preparations and the tent city'),
     body: P([
-      'برای اقامت مهمانان، کنار تخت جمشید شهری چادری ساخته شد. آرتور اپهام پوپ، ایران‌شناس آمریکایی، سال‌ها پیش پیشنهاد کرده بود چنین شهری «اندکی به سوی شکوه» طراحی شود تا برای میهمانان خارجی مناسب باشد، و رژه و نمایش شبانه نیز در برنامه باشد.',
+      'برای اقامت مهمانان، کنار تخت‌جمشید شهری چادری ساخته شد. آرتور اپهام پوپ، ایران‌شناس آمریکایی، سال‌ها پیش پیشنهاد کرده بود چنین شهری «اندکی به سوی شکوه» طراحی شود تا برای میهمانان خارجی مناسب باشد، و رژه و نمایش شبانه نیز در برنامه باشد.',
       'استیل می‌نویسد طراحی این شهر چادری را شرکت یانسن انجام داد: پنج بال، به نشان پنج قاره. هر سر دولت آپارتمانی با اتاق نشیمن، دو اتاق خواب و دو حمام داشت. نیویورک‌تایمز در ۱۲ اکتبر ۱۹۷۱ از آماده شدن همین شهر چادری خبر داد.',
     ], [
       'A purpose-built tent city beside Persepolis housed the guests. Years earlier the American Iranologist Arthur Upham Pope had encouraged a tent city that should “err a bit on the luxurious side for the sake of foreign visitors”, together with a military parade and a night display on a large scale.',
@@ -125,7 +125,7 @@ export const sections: JashnSection[] = [
     id: 'guests',
     title: B('مهمانان', 'The guests'),
     body: P([
-      'گاه‌شمار ایرانیکا شمار کسانی را که در آیین‌های تخت جمشید شرکت کردند ۶۹ تن از سران کشورها یا نمایندگانشان می‌داند. استیل، با تکیه بر روایت اقامت در شهر چادری، می‌نویسد ۶۲ سر دولت یا نماینده به تخت جمشید آمدند و در آن شهر چادری جای گرفتند.',
+      'گاه‌شمار ایرانیکا شمار کسانی را که در آیین‌های تخت‌جمشید شرکت کردند ۶۹ تن از سران کشورها یا نمایندگانشان می‌داند. استیل، با تکیه بر روایت اقامت در شهر چادری، می‌نویسد ۶۲ سر دولت یا نماینده به تخت‌جمشید آمدند و در آن شهر چادری جای گرفتند.',
       'از بریتانیا پرنس فیلیپ و شاهدخت آن آمدند. ریچارد نیکسون و ملکه الیزابت در جشن حاضر نشدند. استیل می‌نویسد شاه با خودروی روباز در شهر چادری می‌گشت، به پیشواز مهمانان می‌رفت و بر کارها نظارت می‌کرد.',
     ], [
       'The Iranica chronology records that 69 heads of state or their representatives took part in the ceremonies at Persepolis. Steele, writing of those housed in the tent city, says 62 heads of state or their representatives came to Persepolis and stayed there.',
@@ -150,9 +150,9 @@ export const sections: JashnSection[] = [
     id: 'banquet',
     title: B('۱۴ اکتبر: ضیافت و نمایش شبانه', '14 October: the banquet and the night display'),
     body: P([
-      'شامگاه پنجشنبه ۱۴ اکتبر ضیافت رسمی در تخت جمشید برگزار شد. به روایت گاردین، شاه در گشایش گفت در این گردهمایی تاریخ گذشته با واقعیت امروز پیوند خورده است و چنین پیوندی که با دوستی حاصل شود فال نیک است.',
+      'شامگاه پنجشنبه ۱۴ اکتبر ضیافت رسمی در تخت‌جمشید برگزار شد. به روایت گاردین، شاه در گشایش گفت در این گردهمایی تاریخ گذشته با واقعیت امروز پیوند خورده است و چنین پیوندی که با دوستی حاصل شود فال نیک است.',
       'غذا را رستوران ماکسیم پاریس آماده کرد. استیل به گزارش ۵ اکتبر نیویورک‌تایمز استناد می‌کند که ۳۰ آشپز، ۲۲ تن تدارکات و ۲۰۰ پیشخدمت در کار بودند.',
-      'پس از ضیافت، مهمانان در میان ویرانه‌های تخت جمشید نمایش نور و صدا دیدند. یانیس گزنakis قطعه‌ای تازه برای آن شب ساخت. به نوشتهٔ استیل، نقش‌های نور در ویرانه‌ها نماد زردشتی نور چون زندگی جاوید را به یاد می‌آورد و کسانی با جامهٔ هخامنشی با شمع در محوطه راه می‌رفتند.',
+      'پس از ضیافت، مهمانان در میان ویرانه‌های تخت‌جمشید نمایش نور و صدا دیدند. یانیس گزنakis قطعه‌ای تازه برای آن شب ساخت. به نوشتهٔ استیل، نقش‌های نور در ویرانه‌ها نماد زردشتی نور چون زندگی جاوید را به یاد می‌آورد و کسانی با جامهٔ هخامنشی با شمع در محوطه راه می‌رفتند.',
     ], [
       'On the evening of Thursday 14 October the royal banquet was held at Persepolis. According to The Guardian, the shah opened it by saying that in that gathering past history was linked with the reality of today, and that such a bond of past and present, achieved by an understanding of friendship, was surely an omen of good.',
       'The food was prepared by Maxim’s of Paris. Steele, citing the New York Times of 5 October, writes that Maxim’s provided 30 cooks, 22 tons of provisions and 200 waiters.',
@@ -214,8 +214,8 @@ export interface TimelineBeat { id: string; when: Bi; title: Bi; body: Bi; photo
 
 export const timeline: TimelineBeat[] = [
   { id: 't12', when: B('۱۲ اکتبر / ۲۰ مهر', '12 October'), title: B('پاسارگاد', 'Pasargadae'), body: B('آیین ستایش کوروش و سخن شاه بر سر آرامگاه.', 'The Glorification of Cyrus and the shah’s speech at the tomb.'), photo: 'speech', sources: ['nyt-1971-10-13', 'steele-2014'] },
-  { id: 't13', when: B('۱۳ اکتبر / ۲۱ مهر', '13 October'), title: B('کنگره و ورود مهمانان', 'The congress and the guests’ arrival'), body: B('گشایش کنگرهٔ ایران‌شناسی و رسیدن سران کشورها به شهر چادری تخت جمشید.', 'The congress of Iranology opens and heads of state arrive at the Persepolis tent city.'), photo: 'tent-city', sources: ['steele-2014', 'nyt-1971-10-12'] },
-  { id: 't14', when: B('۱۴ اکتبر / ۲۲ مهر', '14 October'), title: B('ضیافت رسمی', 'The royal banquet'), body: B('ضیافت رسمی و نمایش نور و صدا در ویرانه‌های تخت جمشید.', 'The royal banquet and a son et lumière among the ruins of Persepolis.'), photo: 'reception', sources: ['guardian-1971-10-15', 'steele-2014'] },
+  { id: 't13', when: B('۱۳ اکتبر / ۲۱ مهر', '13 October'), title: B('کنگره و ورود مهمانان', 'The congress and the guests’ arrival'), body: B('گشایش کنگرهٔ ایران‌شناسی و رسیدن سران کشورها به شهر چادری تخت‌جمشید.', 'The congress of Iranology opens and heads of state arrive at the Persepolis tent city.'), photo: 'tent-city', sources: ['steele-2014', 'nyt-1971-10-12'] },
+  { id: 't14', when: B('۱۴ اکتبر / ۲۲ مهر', '14 October'), title: B('ضیافت رسمی', 'The royal banquet'), body: B('ضیافت رسمی و نمایش نور و صدا در ویرانه‌های تخت‌جمشید.', 'The royal banquet and a son et lumière among the ruins of Persepolis.'), photo: 'reception', sources: ['guardian-1971-10-15', 'steele-2014'] },
   { id: 't15', when: B('۱۵ اکتبر / ۲۳ مهر', '15 October'), title: B('رژه', 'The parade'), body: B('رژهٔ تاریخ نظامی ایران و شب ایرانی برای مهمانان ویژه.', 'The historical military parade and a Persian evening for special guests.'), photo: 'parade', sources: ['steele-2014'] },
   { id: 't16', when: B('۱۶ اکتبر / ۲۴ مهر', '16 October'), title: B('تهران', 'Tehran'), body: B('تاج گل بر آرامگاه رضاشاه، گشایش شهیاد و ورزشگاه آریامهر.', 'A wreath at Reza Shah’s tomb, and the opening of Shahyad and Aryamehr Stadium.'), photo: 'shahyad-opening', sources: ['steele-2014'] },
 ]

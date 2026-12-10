@@ -17,7 +17,7 @@ export const Route = createFileRoute('/kings')({
   loader: () => getOverview(),
   head: ({ match }) => seo({
     title: 'فرمانروایان ایران در یک نگاه',
-    description: 'نوار زمانی همهٔ فرمانروایان ایران، از ایلام تا امروز، دودمان به دودمان؛ با مقایسهٔ دو فرمانروایی روی یک محور.',
+    description: 'نوار زمانی همهٔ فرمانروایان ایران، از ایلام تا امروز، دودمان به دودمان روی یک محور؛ با بزرگ‌نمایی و مقایسهٔ دو فرمانروایی کنار هم.',
     path: '/kings',
     noindex: Object.keys(match.search).length > 0,
   }),

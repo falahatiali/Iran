@@ -9,7 +9,7 @@ import { seo } from '../../../lib/seo'
 export const Route = createFileRoute('/library/hafez/robaiyat')({
   loader: async () => ({ poems: await divan.robaiyat() }),
   head: () => {
-    const s = seo({ title: 'رباعیات حافظ با معنی', description: 'رباعی‌های منسوب به حافظ در گنجور، هر کدام با معنی بیت به بیت و خلاصه.', path: ROBAIYAT_PATH, image: '/media/library/og-hafez.jpg' })
+    const s = seo({ title: 'رباعیات حافظ با معنی', description: '۴۲ رباعی منسوب به حافظ به روایت گنجور، هر کدام با متن کامل، معنی بیت به بیت و خلاصه؛ همهٔ رباعی‌ها در یک صفحه کنار هم آمده‌اند.', path: ROBAIYAT_PATH, image: '/media/library/og-hafez.jpg' })
     return libraryHead(s)
   },
   component: function Page() {

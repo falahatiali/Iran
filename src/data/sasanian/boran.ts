@@ -79,7 +79,7 @@ export const boran: FeaturedKing = {
         ['The major event of Boran’s reign, Chaumont says, was an embassy led by the catholicos Išoʿyahb to Heraclius. Tradition says this embassy restored the True Cross. Boran died in autumn 631. Two Christian chronicles say she was strangled.']],
       [['شومون و بازورث می‌گویند صلیب را پیش‌تر قباد دوم بازگردانده بود. پس سفارت بوران بیشتر برای پایان دادن به مسائل باقی‌ماندهٔ صلح بود. اینکه چه کسی و چرا او را کشت، روشن نیست.'],
         ['Chaumont and Bosworth say the Cross had already been restored by Kavad II. So Boran’s embassy was mainly about settling the remaining issues of the peace. Who killed her, and why, is unclear.']],
-      [['بوران کوشید با صلح، بخشش مالیات و فرستادن یک روحانی مسیحی به عنوان سفیر، کشور را آرام کند. اما بزرگانی که شاه را می‌ساختند، می‌توانستند او را از میان هم ببرند.'],
+      [['بوران کوشید با صلح، بخشش مالیات و فرستادن یک روحانی مسیحی به‌عنوان سفیر، کشور را آرام کند. اما بزرگانی که شاه را می‌ساختند، می‌توانستند او را از میان هم ببرند.'],
         ['Boran tried to calm the realm with peace, tax relief and a Christian churchman as her envoy. But the nobles who made rulers could also remove them.']],
       ['ir-boran', 'tabari5']),
   ],

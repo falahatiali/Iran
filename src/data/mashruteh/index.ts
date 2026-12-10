@@ -17,7 +17,7 @@ export const page = {
   title: B('انقلاب مشروطه', 'The Constitutional Revolution'),
   kicker: B('رویداد · ۱۲۸۴ تا ۱۲۹۰ خورشیدی / ۱۹۰۵ تا ۱۹۱۱', 'Event · 1905–1911'),
   description: B(
-    'انقلاب مشروطهٔ ایران از زمینه‌های دورهٔ ناصری تا مظفرالدین‌شاه، بست‌ها، فرمان ۱۴ جمادی‌الثانی ۱۳۲۴، مجلس اول، قانون اساسی و متمم آن، به توپ بستن مجلس، ایستادگی تبریز، فتح تهران، قرارداد ۱۹۰۷، شوستر و اولتیماتوم ۱۹۱۱؛ با منبع برای هر ادعا.',
+    'انقلاب مشروطهٔ ایران از زمینه‌های دورهٔ ناصری تا فرمان ۱۴ جمادی‌الثانی ۱۳۲۴، مجلس اول، قانون اساسی، به توپ بستن مجلس، فتح تهران و اولتیماتوم ۱۹۱۱؛ با منبع.',
     'Iran’s Constitutional Revolution from its roots under Naser al-Din Shah to Mozaffar al-Din Shah, the sanctuaries, the rescript of August 1906, the First Majles, the Fundamental Law and its Supplement, the bombardment of the Majles, the resistance of Tabriz, the taking of Tehran, the 1907 partition, Shuster and the 1911 ultimatum, with a source for every claim.',
   ),
   lede: P([

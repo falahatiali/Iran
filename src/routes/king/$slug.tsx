@@ -9,6 +9,7 @@ import { Epithets } from '../../components/Epithets'
 import { EventIcon } from '../../components/EventIcon'
 import { eventTypeNames, fa, range, shRange, year } from '../../lib/format'
 import { kingAlternates, kingJsonLd, seo } from '../../lib/seo'
+import { featuredKingDescription } from '../../lib/pageDescriptions'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 import { placesForKing } from '../../data/places'
 import { FeaturedDossier, FeaturedHero } from '../../components/featured/FeaturedDossier'
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/king/$slug')({
     const fk = loaderData.featured
     const base = seo({
       title: fk ? fk.title.fa : loaderData.ruler.name,
-      description: `${loaderData.ruler.name} (${loaderData.dynasty.name}): ${loaderData.ruler.description}`,
+      description: fk ? featuredKingDescription(loaderData.ruler, loaderData.dynasty.name, fk) : `${loaderData.ruler.name} (${loaderData.dynasty.name}): ${loaderData.ruler.description}`,
       path: `/king/${params.slug}`,
       alternates: fk ? kingAlternates(params.slug) : undefined,
       image: ogImage('king', params.slug),

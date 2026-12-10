@@ -179,7 +179,7 @@ export const bisotun: Place = {
     { id: 'kent', author: 'R. G. Kent', title: 'Old Persian: Grammar, Texts, Lexicon', year: '1953' },
     { id: 'king-thompson', author: 'L. W. King, R. C. Thompson', title: 'The Sculptures and Inscription of Darius the Great on the Rock of Behistûn in Persia (public domain)', year: '1907', url: 'https://archive.org/details/sculpturesinscri00brituoft' },
   ],
-  eventTitles: ['نگارش کتیبه‌ی بیستون'],
+  eventTitles: ['نگارش کتیبهٔ بیستون'],
   kings: ['darius-i', 'gotarzes-ii'],
   wikipedia: 'https://en.wikipedia.org/wiki/Behistun_Inscription',
 }

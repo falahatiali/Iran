@@ -33,7 +33,7 @@ export const Route = createFileRoute('/')({
   head: ({ match }) => ({
     ...seo({
       title: 'تاریخ ایران',
-      description: 'تاریخ ایران از ایلام و هخامنشیان تا امروز: همه‌ی دودمان‌ها و پادشاهان به ترتیب زمانی، با رویدادها، شجره‌نامه و منابع.',
+      description: 'تاریخ ایران از ایلام و هخامنشیان تا امروز: همهٔ دودمان‌ها و پادشاهان به ترتیب زمانی، با رود دودمان‌ها، رویدادها، شجره‌نامه و منابع.',
       noindex: hasNonDefaultSearch({ ...HOME_DEFAULTS, ...match.search }, HOME_DEFAULTS),
     }),
     scripts: [websiteJsonLd()],

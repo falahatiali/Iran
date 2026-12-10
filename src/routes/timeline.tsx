@@ -29,7 +29,7 @@ export const Route = createFileRoute('/timeline')({
   loader: () => getTimeline(),
   head: ({ match }) => seo({
     title: 'گاه‌شمار سراسری',
-    description: 'همه‌ی رویدادهای تاریخ ایران از ایلام تا امروز، با فیلتر دوران، دودمان و نوع رویداد.',
+    description: 'همهٔ رویدادهای تاریخ ایران از ایلام تا امروز روی یک گاه‌شمار سراسری، با فیلتر دوران، دودمان و نوع رویداد و نشان قطعیت برای تاریخ‌های مورد تردید.',
     path: '/timeline',
     noindex: hasNonDefaultSearch({ ...TIMELINE_DEFAULTS, ...match.search }, TIMELINE_DEFAULTS),
   }),
@@ -74,15 +74,15 @@ function TimelinePage() {
           <label><span className="sr-only">جست‌وجو</span><input value={draft} onChange={(e) => { setDraft(e.target.value); trackSearch(e.target.value, 'timeline') }} placeholder="جست‌وجوی رویداد…" className={sel} /></label>
           <label><span className="sr-only">دوران</span>
             <select value={search.era} onChange={(e) => { const era = e.target.value as TimelineSearch['era']; const r = eraRanges.find((x) => x.id === era); patch({ era, dynasty: '', from: r?.from ?? TIMELINE_DEFAULTS.from, to: r?.to ?? TIMELINE_DEFAULTS.to }, false) }} className={sel}>
-              <option value="">همه‌ی دوران‌ها</option>{Object.entries(eraNames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <option value="">همهٔ دوران‌ها</option>{Object.entries(eraNames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select></label>
           <label><span className="sr-only">دودمان</span>
             <select value={search.dynasty} onChange={(e) => patch({ dynasty: e.target.value }, false)} className={sel}>
-              <option value="">همه‌ی دودمان‌ها</option>{dynasties.filter((d) => !search.era || d.era === search.era).map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
+              <option value="">همهٔ دودمان‌ها</option>{dynasties.filter((d) => !search.era || d.era === search.era).map((d) => <option key={d.slug} value={d.slug}>{d.name}</option>)}
             </select></label>
           <label><span className="sr-only">نوع</span>
             <select value={search.type} onChange={(e) => patch({ type: e.target.value as TimelineSearch['type'] }, false)} className={sel}>
-              <option value="">همه‌ی انواع</option>{Object.entries(eventTypeNames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <option value="">همهٔ انواع</option>{Object.entries(eventTypeNames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select></label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={search.major} onChange={(e) => patch({ major: e.target.checked }, false)} className="accent-[#d9b45a] size-4" /> فقط رویدادهای کلیدی</label>
           <label><span className="sr-only">چینش</span>

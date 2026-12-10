@@ -6,6 +6,8 @@ import { GHAZALS_PATH, ghazalPath } from '../../../../data/library/hafez'
 import indexMeta from '../../../../data/library/hafez/text/meta.json'
 import { relatedGhazals } from '../../../../data/library/hafez/related'
 import { divan } from '../../../../data/library/hafez/repository'
+import { poemDescription } from '../../../../data/library/seoText'
+import { composeDescription } from '../../../../lib/metaDescription'
 import { seo } from '../../../../lib/seo'
 import { ogImage } from '../../../../lib/og/card'
 
@@ -26,7 +28,12 @@ export const Route = createFileRoute('/library/hafez/ghazal/$n')({
     const first = `${g.bayts[0].l[0]} / ${g.bayts[0].l[1]}`
     const s = seo({
       title: `غزل ${fa(g.n)} حافظ: ${g.bayts[0].l[0]}`,
-      description: `${first}. متن کامل غزل ${fa(g.n)} حافظ با معنی بیت به بیت${g.summary ? ' و خلاصهٔ غزل' : ''}${m.sharh ? '، و شرحی کوتاه و مستند از نکته‌های شارحان' : ''}.`,
+      description: composeDescription(...poemDescription({
+        couplets: g.bayts.map((b) => b.l),
+        what: `مطلع غزل ${fa(g.n)} حافظ`,
+        offers: `متن کامل با معنی بیت به بیت${g.summary ? ' و خلاصهٔ غزل' : ''}${m.sharh ? '، و شرحی کوتاه و مستند از نکته‌های شارحان' : ''}.`,
+        metre: g.metre,
+      })),
       path: ghazalPath(g.n),
       image: ogImage('ghazal', g.n),
     })

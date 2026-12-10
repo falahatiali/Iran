@@ -216,7 +216,7 @@ export const archiveClaims: Claim[] = [
     'cit-stolper-pf',
     'well-supported',
     'Iranica 2017 i: most Fortification tablets (ca. 70% or more) are Elamite cuneiform; ca. 5% Aramaic; ca. 20% seal impressions only. Unique items include Old Persian, Greek, Akkadian, and Phrygian. Hallock 1969 independently notes Aramaic tablets (Bowman), one Greek tablet (Fort. 1771), one Neo-Babylonian tablet, and many uninscribed sealed labels.',
-    'ایرانیکا ۲۰۱۷ i: بیشتر الواح بارو (حدود ۷۰٪ یا بیشتر) میخ‌خط عیلامی‌اند؛ حدود ۵٪ آرامی؛ حدود ۲۰٪ فقط مهر. موارد منفرد به پارسی باستان، یونانی، اکدی و فریگی نیز هست. هالوک ۱۹۶۹ جداگانه الواح آرامی (بومن)، یک لوح یونانی (Fort. 1771)، یک لوح نوبابلی، و برچسب‌های مهرخوردهٔ بی‌متن را ذکر می‌کند.',
+    'ایرانیکا ۲۰۱۷ i: بیشتر الواح بارو (حدود ۷۰٪ یا بیشتر) میخ‌خط ایلامی‌اند؛ حدود ۵٪ آرامی؛ حدود ۲۰٪ فقط مهر. موارد منفرد به پارسی باستان، یونانی، اکدی و فریگی نیز هست. هالوک ۱۹۶۹ جداگانه الواح آرامی (بومن)، یک لوح یونانی (Fort. 1771)، یک لوح نوبابلی، و برچسب‌های مهرخوردهٔ بی‌متن را ذکر می‌کند.',
   ),
   ...pair(
     'cl-pf-dates',
@@ -225,7 +225,7 @@ export const archiveClaims: Claim[] = [
     'cit-hallock-intro-rations',
     'well-supported',
     'The published Elamite Fortification texts deal with transfers of food commodities in 509–494 BCE, years 13–28 of Darius I (Hallock 1969; Dandamayev 2002). Iranica 2017 i gives April 509 to March/April 493 for the same regnal span.',
-    'متون عیلامی منتشرشدهٔ بارو جابه‌جایی کالاهای خوراکی را در ۵۰۹–۴۹۴ پ.م.، سال‌های ۱۳ تا ۲۸ داریوش یکم، ثبت می‌کنند (هالوک ۱۹۶۹؛ داندمایف ۲۰۰۲). ایرانیکا ۲۰۱۷ i برای همین بازهٔ سلطنتی آوریل ۵۰۹ تا مارس/آوریل ۴۹۳ می‌گذارد.',
+    'متون ایلامی منتشرشدهٔ بارو جابه‌جایی کالاهای خوراکی را در ۵۰۹–۴۹۴ پ.م.، سال‌های ۱۳ تا ۲۸ داریوش یکم، ثبت می‌کنند (هالوک ۱۹۶۹؛ داندمایف ۲۰۰۲). ایرانیکا ۲۰۱۷ i برای همین بازهٔ سلطنتی آوریل ۵۰۹ تا مارس/آوریل ۴۹۳ می‌گذارد.',
   ),
   ...pair(
     'cl-pf-what',
@@ -234,7 +234,7 @@ export const archiveClaims: Claim[] = [
     'cit-dandamayev-elamite',
     'well-supported',
     'The Fortification records concern distribution of foodstuffs, management of flocks, provisioning of workers (kurtaš) of the royal economy and of travelers, transport of commodities, state reserves and seed, journals of barley, flour, dates, fruit, beer, and receipt of livestock and grain turned over as royal taxes in Persis and Elam (Dandamayev 2002; Hallock’s A–W categories).',
-    'اسناد بارو توزیع خواربار، مدیریت گله، توشهٔ کارگران (kurtaš) اقتصاد شاهی و مسافران، حمل کالا، ذخایر و بذر دولتی، دفترروزنامه‌های جو، آرد، خرما، میوه و آبجو، و دریافت دام و غله به‌عنوان مالیات شاهی در پارس و عیلام را در بر دارند (داندمایف ۲۰۰۲؛ طبقه‌های A تا W هالوک).',
+    'اسناد بارو توزیع خواربار، مدیریت گله، توشهٔ کارگران (kurtaš) اقتصاد شاهی و مسافران، حمل کالا، ذخایر و بذر دولتی، دفترروزنامه‌های جو، آرد، خرما، میوه و آبجو، و دریافت دام و غله به‌عنوان مالیات شاهی در پارس و ایلام را در بر دارند (داندمایف ۲۰۰۲؛ طبقه‌های A تا W هالوک).',
   ),
   ...pair(
     'cl-labor',
@@ -270,7 +270,7 @@ export const archiveClaims: Claim[] = [
     'cit-stolper-pt',
     'disputed',
     'Iranica 2017 ii: 198 cuneiform tablets and substantial fragments plus 548 smaller fragments (746 pieces) and 199 sealings. Dandamayev 2002: 753 tablets and fragments, 128 published (Cameron 1948, 1958, 1965). ISAC’s OIP 65 page: Cameron 1948 publishes 103 Elamite tablets and one Akkadian tablet — the first volume, not the later JNES supplements.',
-    'ایرانیکا ۲۰۱۷ ii: ۱۹۸ لوح میخ‌خط و قطعات عمده به‌علاوهٔ ۵۴۸ قطعهٔ کوچک‌تر (۷۴۶ قطعه) و ۱۹۹ مهر. داندمایف ۲۰۰۲: ۷۵۳ لوح و قطعه، ۱۲۸ منتشرشده (کامرون ۱۹۴۸، ۱۹۵۸، ۱۹۶۵). صفحهٔ OIP 65 در ISAC: کامرون ۱۹۴۸ تعداد ۱۰۳ لوح عیلامی و یک لوح اکدی را منتشر می‌کند — جلد نخست، نه تکمله‌های بعدی JNES.',
+    'ایرانیکا ۲۰۱۷ ii: ۱۹۸ لوح میخ‌خط و قطعات عمده به‌علاوهٔ ۵۴۸ قطعهٔ کوچک‌تر (۷۴۶ قطعه) و ۱۹۹ مهر. داندمایف ۲۰۰۲: ۷۵۳ لوح و قطعه، ۱۲۸ منتشرشده (کامرون ۱۹۴۸، ۱۹۵۸، ۱۹۶۵). صفحهٔ OIP 65 در ISAC: کامرون ۱۹۴۸ تعداد ۱۰۳ لوح ایلامی و یک لوح اکدی را منتشر می‌کند — جلد نخست، نه تکمله‌های بعدی JNES.',
   ),
   ...pair(
     'cl-pt-silver',
@@ -279,7 +279,7 @@ export const archiveClaims: Claim[] = [
     'cit-treasury-silver',
     'well-supported',
     'Almost all Treasury texts deal with payments of silver from a treasury at Persepolis made in lieu of partial or full rations of sheep, wine, or grain, to workers and craftsmen at or near Persepolis (Iranica 2017 ii; Hallock 1969 intro). Letters are addressed to successive men sometimes titled treasurer (Elamite kapnuškir / Iranian *ganzabara). Dandamayev: in 509–494 pay was in kind; in 492–458 unminted silver was added. Coin wages are not attested in these texts.',
-    'تقریباً همهٔ متون خزانه پرداخت نقره از خزانه‌ای در تخت‌جمشید به‌جای تمام یا بخشی از جیرهٔ گوسفند، شراب یا غله به کارگران و صنعتگران همان ناحیه است (ایرانیکا ۲۰۱۷ ii؛ مقدمهٔ هالوک ۱۹۶۹). نامه‌ها خطاب به مردانی پیاپی است که گاه عنوان خزانه‌دار دارند (عیلامی kapnuškir / ایرانی *ganzabara). داندمایف: در ۵۰۹–۴۹۴ فقط جنسی؛ در ۴۹۲–۴۵۸ نقرهٔ ضرب‌نشده افزوده شد. مزد سکه در این متون نیست.',
+    'تقریباً همهٔ متون خزانه پرداخت نقره از خزانه‌ای در تخت‌جمشید به‌جای تمام یا بخشی از جیرهٔ گوسفند، شراب یا غله به کارگران و صنعتگران همان ناحیه است (ایرانیکا ۲۰۱۷ ii؛ مقدمهٔ هالوک ۱۹۶۹). نامه‌ها خطاب به مردانی پیاپی است که گاه عنوان خزانه‌دار دارند (ایلامی kapnuškir / ایرانی *ganzabara). داندمایف: در ۵۰۹–۴۹۴ فقط جنسی؛ در ۴۹۲–۴۵۸ نقرهٔ ضرب‌نشده افزوده شد. مزد سکه در این متون نیست.',
   ),
   ...pair(
     'cl-tax',
@@ -288,7 +288,7 @@ export const archiveClaims: Claim[] = [
     'cit-taxation-pf',
     'well-supported',
     'Fortification documents record receipt of livestock and grain as royal/state taxes in Persis and Elam (Dandamayev 2002; Hallock category C 4 “Small Cattle as Tax”; Iranica Taxation citing Hallock 1969, pp. 16, 136–38). This is institutional intake, not a published tariff of private land-tax. Herodotus’s satrapal silver totals are a separate Greek report, not a tablet sum.',
-    'اسناد بارو دریافت دام و غله را به‌عنوان مالیات شاهی/دولتی در پارس و عیلام ثبت می‌کنند (داندمایف ۲۰۰۲؛ طبقهٔ C 4 هالوک «دام خرد به‌عنوان مالیات»؛ ایرانیکا Taxation به هالوک ۱۹۶۹ صص ۱۶ و ۱۳۶–۳۸). این ورودی نهادی است، نه تعرفهٔ منتشرشدهٔ مالیات ارضی خصوصی. ارقام نقرهٔ ساتراپی هرودوت گزارش یونانی جداگانه‌اند، نه جمع الواح.',
+    'اسناد بارو دریافت دام و غله را به‌عنوان مالیات شاهی/دولتی در پارس و ایلام ثبت می‌کنند (داندمایف ۲۰۰۲؛ طبقهٔ C 4 هالوک «دام خرد به‌عنوان مالیات»؛ ایرانیکا Taxation به هالوک ۱۹۶۹ صص ۱۶ و ۱۳۶–۳۸). این ورودی نهادی است، نه تعرفهٔ منتشرشدهٔ مالیات ارضی خصوصی. ارقام نقرهٔ ساتراپی هرودوت گزارش یونانی جداگانه‌اند، نه جمع الواح.',
   ),
   ...pair(
     'cl-institutional',
@@ -315,7 +315,7 @@ export const archiveClaims: Claim[] = [
     null,
     'interpretive',
     'For Iranians today the tablets matter as proof that the Achaemenid heartland kept ordinary names, rations, and travel in writing — a memory of administration, not a substitute for reading Hallock or Cameron. Pride in that archive is cultural meaning; it must not overwrite the Elamite wording or invent a liberal payroll.',
-    'برای ایرانیان امروز این الواح از آن جهت مهم‌اند که نشان می‌دهند قلب هخامنشی نام‌های عادی، جیره و سفر را می‌نوشت — حافظهٔ اداره، نه جایگزین خواندن هالوک یا کامرون. افتخار به این بایگانی معنای فرهنگی است؛ نباید واژه‌های عیلامی را بپوشاند یا فهرست حقوقی لیبرال بسازد.',
+    'برای ایرانیان امروز این الواح از آن جهت مهم‌اند که نشان می‌دهند قلب هخامنشی نام‌های عادی، جیره و سفر را می‌نوشت — حافظهٔ اداره، نه جایگزین خواندن هالوک یا کامرون. افتخار به این بایگانی معنای فرهنگی است؛ نباید واژه‌های ایلامی را بپوشاند یا فهرست حقوقی لیبرال بسازد.',
   ),
 ]
 

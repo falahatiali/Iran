@@ -133,7 +133,7 @@ export function PersepolisSite({ locale }: { locale: Locale }) {
         <h2 className="text-3xl font-black text-gilded">{isFa ? 'تخت‌جمشید: پارسه' : 'Persepolis: Pārsa'}</h2>
         <EvidenceBadge layer="historical" locale={locale} />
         <p className="read text-ivory/80">{isFa
-          ? 'داریوش یکم حدود ۵۱۸ پ.م. این صفه را بر دامنهٔ کوه مهر برگزید. خشایارشا و اردشیر یکم کار را ادامه دادند. در ۳۳۰ پ.م. سپاه اسکندر آن را غارت کرد و سوزاند. جغرافی‌دانان مسلمان آن را تخت جمشید، صدستون و چهل‌منار نامیدند. اودوریک حدود ۱۳۲۵ م. از آن گذشت و گروتفند با خواندن کتیبه‌هایش راه خط میخی را گشود.'
+          ? 'داریوش یکم حدود ۵۱۸ پ.م. این صفه را بر دامنهٔ کوه مهر برگزید. خشایارشا و اردشیر یکم کار را ادامه دادند. در ۳۳۰ پ.م. سپاه اسکندر آن را غارت کرد و سوزاند. جغرافی‌دانان مسلمان آن را تخت‌جمشید، صدستون و چهل‌منار نامیدند. اودوریک حدود ۱۳۲۵ م. از آن گذشت و گروتفند با خواندن کتیبه‌هایش راه خط میخی را گشود.'
           : 'Darius I chose this terrace on the slope of the Kuh-e Mehr around 518 BCE. Xerxes and Artaxerxes I continued the work. In 330 BCE Alexander’s army looted and burned it. Muslim geographers called it Takht-e Jamshid, Sad Sotun and Chehel Minar. Odoric passed by around 1325, and Grotefend opened the way to cuneiform by reading its inscriptions.'}</p>
         <Cite ids={['shahbazi']} locale={locale} />
         <h3 className="text-xl font-bold text-gold pt-4">{isFa ? 'گالری: امروز و دیروز' : 'Gallery: today and yesterday'}</h3>

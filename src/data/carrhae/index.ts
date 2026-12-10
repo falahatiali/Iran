@@ -231,7 +231,7 @@ export const page = {
     'این صفحه نبرد را گام‌به‌گام، تنها با آنچه منابع می‌گویند، دنبال می‌کند. هر جا شمار یا انگیزه‌ای محل بحث است، آن را نشان می‌دهیم.'],
   ['On a spring afternoon in 53 BCE, on a treeless plain south of Carrhae, ten thousand Parthian horsemen destroyed an army four times their size. Their commander was not yet thirty, and we do not even know his personal name; only his clan name, Sūrēn, survives. Marcus Licinius Crassus, the richest man in Rome, lost his son, his army and finally his life.',
     'This page follows the battle step by step, using only what the sources say. Wherever a figure or a motive is disputed, we say so.']),
-  description: B('نبرد حران (۵۳ پ.م.): نمایش متحرک گام‌به‌گام، نقشهٔ لشکرکشی، شمار سپاه‌ها و اختلاف منابع، چرا پارتیان پیروز شدند، مرگ کراسوس و پیامدها، با نقل مستقیم پلوتارک.', 'The Battle of Carrhae (53 BCE): a step-by-step animated battle, the campaign map, the numbers and their disputes, why the Parthians won, the death of Crassus and the aftermath, with Plutarch quoted verbatim.'),
+  description: B('نبرد حران (۵۳ پ.م.): نمایش متحرک گام‌به‌گام، نقشهٔ لشکرکشی، شمار سپاه‌ها و اختلاف منابع، چرا پارتیان پیروز شدند و مرگ کراسوس، با نقل مستقیم پلوتارک.', 'The Battle of Carrhae (53 BCE): a step-by-step animated battle, the campaign map, the numbers and their disputes, why the Parthians won, the death of Crassus and the aftermath, with Plutarch quoted verbatim.'),
   clip: {
     gif: { fa: '/media/carrhae/battle-fa.gif', en: '/media/carrhae/battle-en.gif' },
     /** a light 640px GIF for sharing in chats */

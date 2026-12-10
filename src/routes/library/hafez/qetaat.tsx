@@ -9,7 +9,7 @@ import { seo } from '../../../lib/seo'
 export const Route = createFileRoute('/library/hafez/qetaat')({
   loader: async () => ({ poems: await divan.qetaat() }),
   head: () => {
-    const s = seo({ title: 'قطعات حافظ با معنی', description: 'قطعه‌های حافظ در گنجور، از جمله ماده‌تاریخ‌ها و شعرهای مناسبتی، هر کدام با معنی بیت به بیت و خلاصه.', path: QETAAT_PATH, image: '/media/library/og-hafez.jpg' })
+    const s = seo({ title: 'قطعات حافظ با معنی', description: '۳۴ قطعهٔ حافظ به روایت گنجور، از جمله ماده‌تاریخ‌ها و شعرهای مناسبتی، هر کدام با متن کامل، معنی بیت به بیت و خلاصهٔ شعر.', path: QETAAT_PATH, image: '/media/library/og-hafez.jpg' })
     return libraryHead(s)
   },
   component: function Page() {

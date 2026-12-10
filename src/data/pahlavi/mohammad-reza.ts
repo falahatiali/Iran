@@ -39,7 +39,7 @@ export const mrsEvents = [
   ev('white-revolution', 1963, B('ژانویهٔ ۱۹۶۳ م', 'January 1963 CE'), 'admin', P.TEHRAN, B('انقلاب سفید', 'The White Revolution'), B('شاه برنامهٔ اصلاحات ارضی، حق رأی زنان، ملی شدن جنگل‌ها و سپاه دانش را آغاز کرد. اعتراض آیت‌الله خمینی و زندانی شدنش به شورش‌هایی انجامید که سرکوب شد.', 'The shah launched land reform, votes for women, the nationalisation of forests and the Education Corps. Ayatollah Khomeini’s protest and imprisonment led to riots, which were crushed.'), 'secure', [...Y6, ...C3]),
   ev('exile', 1964, B('۱۹۶۴ م', '1964 CE'), 'religion', P.QOM, B('کاپیتولاسیون و تبعید خمینی', 'Immunity law; Khomeini exiled'), B('قانونی به نظامیان آمریکایی در ایران مصونیت سیاسی داد. خمینی آن را سخت نقد کرد و به ترکیه و سپس نجف تبعید شد.', 'A law extended diplomatic immunity to American servicemen in Iran. Khomeini attacked it and was exiled to Turkey and later Najaf.'), 'secure', C3),
   ev('iran-national', 1967, B('۱۹۶۷ م', '1967 CE'), 'building', P.TEHRAN, B('پیکان و جشن هنر شیراز', 'The Peykan and the Shiraz Arts Festival'), B('ایران ناسیونال برادران خیامی تولید پیکان را آغاز کرد و نخستین جشن هنر شیراز برگزار شد.', 'The Khayami brothers’ Iran National began making the Peykan, and the first Shiraz Arts Festival was held.'), 'secure', ['wp-khayami', 'wp-shiraz-festival']),
-  ev('persepolis', 1971, B('۱۹۷۱ م', '1971 CE'), 'building', P.PERSEPOLIS, B('جشن‌های ۲۵۰۰ ساله', 'The 2,500-year celebrations'), B('جشن ۲۵۰۰ سالهٔ پادشاهی ایران در تخت جمشید برگزار شد و ۶۹ سران کشورها یا نمایندگانشان آمدند.', 'The 2,500th anniversary of the Persian monarchy was celebrated at Persepolis, with 69 heads of state or their representatives.'), 'secure', C3),
+  ev('persepolis', 1971, B('۱۹۷۱ م', '1971 CE'), 'building', P.PERSEPOLIS, B('جشن‌های ۲۵۰۰ ساله', 'The 2,500-year celebrations'), B('جشن ۲۵۰۰ سالهٔ پادشاهی ایران در تخت‌جمشید برگزار شد و ۶۹ سران کشورها یا نمایندگانشان آمدند.', 'The 2,500th anniversary of the Persian monarchy was celebrated at Persepolis, with 69 heads of state or their representatives.'), 'secure', C3),
   ev('oil-boom', 1973, B('۱۹۷۳ م', '1973 CE'), 'admin', P.ABADAN, B('چهار برابر شدن بهای نفت', 'Oil price quadruples'), B('پس از تحریم نفتی کشورهای عرب، بهای نفت چهار برابر شد و درآمد نفت ایران از ۲۰ میلیارد دلار گذشت.', 'After the Arab oil embargo the price of oil quadrupled and Iran’s oil revenue rose to over $20 billion.'), 'secure', C3),
   ev('f14', 1974, B('ژانویه و ژوئن ۱۹۷۴ م', 'January and June 1974 CE'), 'admin', P.ISFAHAN, B('خرید اف‑۱۴', 'The F-14 purchase'), B('ایران ۳۰ و سپس ۵۰ فروند دیگر اف‑۱۴ سفارش داد و پایگاه خاتمی در نزدیکی اصفهان ساخته شد.', 'Iran ordered 30 and then 50 more F-14s, and Khatami Air Base was built near Isfahan.'), 'secure', ['wp-f14', 'frus-1974-61']),
   ev('rastakhiz', 1975, B('۱۹۷۵ م', '1975 CE'), 'admin', P.TEHRAN, B('حزب رستاخیز', 'The Rastakhiz party'), B('شاه حزب رستاخیز را ساخت و کشور تک‌حزبی شد؛ عضویت در آن وظیفهٔ هر شهروند شمرده می‌شد.', 'The shah founded the Rastakhiz party, making Iran a one-party state; membership was treated as every citizen’s duty.'), 'secure', C4),
@@ -219,7 +219,7 @@ const mrsDossier: DossierSection[] = [
   sec('culture', 'اوج موسیقی و ادبیات', 'The high tide of music and literature',
     [[
       'برنامهٔ «گل‌ها» به بنیان‌گذاری داوود پیرنیا از ۱۹۵۶ تا ۱۹۷۹ در رادیو پخش شد: ۱٬۵۷۸ برنامه، نزدیک ۸۴۷ ساعت موسیقی و شعر. بنان از ۱۹۴۲ در رادیو می‌خواند؛ دلکش از ۱۹۴۵ در رادیو ایران بود؛ شجریان در ۱۹۵۹ در رادیو خراسان آغاز کرد و در دههٔ ۱۹۶۰ نام‌آور شد؛ گوگوش در پایان دههٔ ۱۹۷۰ در اوج شهرت بود.',
-      'جشن هنر شیراز از ۱۹۶۷ تا ۱۹۷۷ هنرمندان شرق و غرب را در شیراز و تخت جمشید گرد آورد. کانون پرورش فکری کودکان و نوجوانان در ۱۹۶۵ با کتابخانه‌های ثابت و سیار در سراسر کشور آغاز شد.',
+      'جشن هنر شیراز از ۱۹۶۷ تا ۱۹۷۷ هنرمندان شرق و غرب را در شیراز و تخت‌جمشید گرد آورد. کانون پرورش فکری کودکان و نوجوانان در ۱۹۶۵ با کتابخانه‌های ثابت و سیار در سراسر کشور آغاز شد.',
       'شاملو با «هوای تازه» (۱۹۵۷) نام‌آور شد؛ فروغ فرخزاد «تولدی دیگر» را در ۱۹۶۴ منتشر کرد و فیلم «خانه سیاه است» (۱۹۶۲) را ساخت؛ «هشت کتاب» سهراب سپهری در ۱۹۷۶ درآمد.',
     ], [
       'The radio programme Golha, founded by Davoud Pirnia, ran from 1956 to 1979: 1,578 programmes, about 847 hours of music and poetry. Banan sang on the radio from 1942; Delkash joined Radio Iran in 1945; Shajarian began at Radio Khorasan in 1959 and rose to fame in the 1960s; Googoosh was at the height of her fame in the late 1970s.',
@@ -239,7 +239,7 @@ const mrsDossier: DossierSection[] = [
     ['wp-golha', 'wp-banan', 'wp-delkash', 'wp-shajarian', 'wp-googoosh', 'wp-shiraz-festival', 'wp-kanoon', 'wp-forough', 'wp-shamlou', 'wp-sepehri'], { photos: ['mrs-forough', 'mrs-shiraz-festival'] }),
   sec('jashn-2500', 'جشن‌های ۲۵۰۰ ساله شاهنشاهی', 'The 2,500-year celebrations of the monarchy',
     [[
-      'در اکتبر ۱۹۷۱ جشن ۲۵۰۰ سالهٔ پادشاهی ایران برگزار شد. آیین گشایش در ۱۲ اکتبر بر سر آرامگاه کوروش در پاسارگاد بود. گردهمایی اصلی در تخت جمشید شکل گرفت و گاه‌شمار ایرانیکا می‌نویسد ۶۹ سران کشورها یا نمایندگانشان در آن شرکت کردند.',
+      'در اکتبر ۱۹۷۱ جشن ۲۵۰۰ سالهٔ پادشاهی ایران برگزار شد. آیین گشایش در ۱۲ اکتبر بر سر آرامگاه کوروش در پاسارگاد بود. گردهمایی اصلی در تخت‌جمشید شکل گرفت و گاه‌شمار ایرانیکا می‌نویسد ۶۹ سران کشورها یا نمایندگانشان در آن شرکت کردند.',
       'در ۱۶ اکتبر برج شهیاد آریامهر، طرح حسین امانت، در تهران گشوده شد و استوانهٔ کوروش، که موزهٔ بریتانیا به امانت داده بود، در موزهٔ درون برج به نمایش درآمد.',
     ], [
       'In October 1971 the 2,500th anniversary of the Persian monarchy was marked. The opening ceremony was held on 12 October at Cyrus’s tomb in Pasargadae. The main gatherings were at Persepolis, and the Iranica chronology records that 69 heads of state or their representatives took part.',
@@ -261,7 +261,7 @@ const mrsDossier: DossierSection[] = [
         kicker: { fa: 'صفحهٔ ویژه', en: 'Dedicated page' },
         label: { fa: 'جشن‌های ۲۵۰۰ ساله شاهنشاهی', en: 'The 2,500-year celebrations' },
         blurb: {
-          fa: 'از سخن پاسارگاد تا شهر چادری تخت جمشید، رژه، کنگرهٔ ایران‌شناسی و گشایش شهیاد.',
+          fa: 'از سخن پاسارگاد تا شهر چادری تخت‌جمشید، رژه، کنگرهٔ ایران‌شناسی و گشایش شهیاد.',
           en: 'From the speech at Pasargadae to the tent city at Persepolis, the parade, the congress of Iranology and the opening of Shahyad.',
         },
         thumb: '/media/jashn2500/speech.webp',
@@ -377,7 +377,7 @@ export const mohammadReza: FeaturedKing = {
   span: [1941, 1979],
   lifeMap: { view: [44, 28, 61, 39.5], places: [
     { name: B('تهران', 'Tehran'), c: P.TEHRAN, dy: -0.5 }, { name: B('تبریز', 'Tabriz'), c: P.TABRIZ, left: true }, { name: B('آبادان', 'Abadan'), c: P.ABADAN, left: true },
-    { name: B('قم', 'Qom'), c: P.QOM, left: true }, { name: B('تخت جمشید', 'Persepolis'), c: P.PERSEPOLIS },
+    { name: B('قم', 'Qom'), c: P.QOM, left: true }, { name: B('تخت‌جمشید', 'Persepolis'), c: P.PERSEPOLIS },
   ] },
   campaign: {
     id: 'campaigns',
