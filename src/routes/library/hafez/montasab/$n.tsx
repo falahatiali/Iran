@@ -4,6 +4,8 @@ import { PoemsPage } from '../../../../components/library/hafez/PoemsPage'
 import { fa } from '../../../../components/library/hafez/parts'
 import { MONTASAB_COUNT, MONTASAB_PATH, montasabPath } from '../../../../data/library/hafez'
 import { divan } from '../../../../data/library/hafez/repository'
+import { poemDescription } from '../../../../data/library/seoText'
+import { composeDescription } from '../../../../lib/metaDescription'
 import { seo } from '../../../../lib/seo'
 
 export const Route = createFileRoute('/library/hafez/montasab/$n')({
@@ -18,7 +20,13 @@ export const Route = createFileRoute('/library/hafez/montasab/$n')({
     const first = m.p.bayts.find((b) => 'l' in b)
     const line = first && 'l' in first ? `${first.l[0]} / ${first.l[1]}` : ''
     const title = `شعر منتسب به حافظ، شمارهٔ ${fa(m.p.n)}: ${first && 'l' in first ? first.l[0] : ''}`
-    const s = seo({ title, description: `${line}. متن کامل با معنی بیت به بیت.`, path: montasabPath(m.p.n), image: '/media/library/og-hafez.jpg' })
+    const description = composeDescription(...poemDescription({
+      couplets: m.p.bayts.flatMap((b) => ('l' in b ? [b.l] : [])),
+      what: `شعر شمارهٔ ${fa(m.p.n)} از شعرهای منسوب به حافظ`,
+      offers: 'متن کامل با معنی بیت به بیت.',
+      metre: m.p.metre,
+    }))
+    const s = seo({ title, description, path: montasabPath(m.p.n), image: '/media/library/og-hafez.jpg' })
     return libraryHead(s, {
       crumbs: [{ name: 'اشعار منتسب', path: MONTASAB_PATH }],
       leaf: `شمارهٔ ${fa(m.p.n)}`,
