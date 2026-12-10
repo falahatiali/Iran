@@ -1,0 +1,87 @@
+/* «نام تو در تاریخ»: the birthday pages' night sky and cards (birthday.css), plus the name's own pieces. */
+@font-face { font-family: 'Noto Sans Old Persian'; src: url('/fonts/NotoSansOldPersian-Regular.woff2') format('woff2'); font-display: swap; unicode-range: U+103A0-103DF; }
+@font-face { font-family: 'Noto Sans Inscriptional Pahlavi'; src: url('/fonts/NotoSansInscriptionalPahlavi-Regular.woff2') format('woff2'); font-display: swap; unicode-range: U+10B60-10B7F; }
+
+.nm-crumbs { display: flex; gap: .4rem; padding-top: 1.25rem; font-size: .82rem; color: rgb(246 239 225 / .55); }
+.nm-crumbs a { color: var(--color-turquoise-soft); }
+.nm-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.nm-stack > * { min-width: 0; }
+
+/* search */
+.nm-search { position: relative; display: flex; gap: .5rem; max-width: 34rem; margin-inline: auto; }
+.nm-input { flex: 1; min-width: 0; width: 100%; min-height: 3.4rem; border-radius: 999px; padding: 0 1.3rem; font-size: 1.2rem; font-weight: 800; color: var(--color-gold-bright); background: rgb(7 13 31 / .8); border: 1px solid rgb(217 180 90 / .35); }
+.nm-input::placeholder { color: rgb(246 239 225 / .35); font-weight: 500; }
+.nm-input:focus { outline: 2px solid var(--color-turquoise); outline-offset: 2px; }
+.nm-go { min-height: 3.4rem; padding: 0 1.5rem; border-radius: 999px; font-weight: 900; color: var(--color-night); background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); }
+.nm-suggest { position: absolute; inset-inline: 0; top: calc(100% + .4rem); z-index: 20; display: grid; padding: .35rem; border-radius: 1.25rem; background: rgb(7 13 31 / .97); border: 1px solid rgb(217 180 90 / .3); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9); }
+.nm-suggest a { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .9rem; border-radius: .9rem; }
+.nm-suggest a:hover, .nm-suggest a:focus-visible, .nm-suggest a[aria-selected="true"] { background: rgb(217 180 90 / .12); }
+.nm-suggest b { color: var(--color-ivory); }
+.nm-suggest small { color: rgb(246 239 225 / .55); }
+.nm-hint { margin-top: .8rem; font-size: .8rem; text-align: center; color: rgb(246 239 225 / .5); }
+
+/* lists of names */
+.nm-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.nm-chip { display: inline-flex; align-items: baseline; gap: .4rem; min-height: 2.6rem; padding: .45rem 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .035); color: var(--color-ivory); font-weight: 800; transition: border-color .2s, background .2s; }
+.nm-chip:hover { border-color: rgb(217 180 90 / .7); background: rgb(217 180 90 / .1); }
+.nm-chip small { font-weight: 500; font-size: .75rem; color: rgb(246 239 225 / .5); }
+.nm-letters { display: grid; gap: .9rem; margin-top: .9rem; }
+.nm-letter { display: grid; grid-template-columns: 2.2rem 1fr; gap: .6rem; align-items: start; }
+.nm-letter > b { display: grid; place-items: center; height: 2.2rem; border-radius: .7rem; color: var(--color-night); background: var(--color-gold); font-weight: 900; }
+.nm-letter ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; padding-top: .3rem; }
+.nm-letter a { color: var(--color-ivory); }
+.nm-letter a:hover { color: var(--color-gold-bright); }
+
+/* a name's page */
+.nm-hero { text-align: center; padding: 2.25rem 0 1rem; }
+.nm-name { margin-top: .4rem; font-size: clamp(3.4rem, 16vw, 6.5rem); font-weight: 900; line-height: 1.3; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nm-latin { font-weight: 700; letter-spacing: .25em; color: var(--color-turquoise-soft); text-transform: uppercase; font-size: .95rem; }
+.nm-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1rem; }
+.nm-tag { font-size: .78rem; font-weight: 800; padding: .3rem .8rem; border-radius: 999px; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .35); background: rgb(217 180 90 / .07); }
+.nm-meaning { margin-top: .6rem; font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 900; line-height: 1.7; color: var(--color-ivory); }
+.nm-basis { display: inline-block; direction: ltr; unicode-bidi: isolate; font-style: italic; }
+.nm-layer { display: inline-block; margin-inline-end: .4rem; font-size: .7rem; font-weight: 800; padding: .1rem .55rem; border-radius: 999px; vertical-align: middle; color: var(--color-turquoise-soft); border: 1px solid rgb(155 231 223 / .35); }
+
+.nm-ancient { display: grid; gap: 1rem; margin-top: .9rem; }
+@media (min-width: 640px) { .nm-ancient { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
+.nm-glyphs { display: grid; gap: .5rem; place-items: center; padding: 1.4rem 1rem; border-radius: 1.4rem; border: 1px solid rgb(217 180 90 / .3); background: radial-gradient(circle at 50% 30%, rgb(217 180 90 / .14), transparent 70%), rgb(7 13 31 / .55); text-align: center; }
+.nm-glyphs-text { font-size: clamp(2.4rem, 10vw, 3.6rem); line-height: 1.4; color: var(--color-gold-bright); }
+.nm-glyphs-text.is-cuneiform { font-family: 'Noto Sans Old Persian', sans-serif; direction: ltr; }
+.nm-glyphs-text.is-pahlavi { font-family: 'Noto Sans Inscriptional Pahlavi', sans-serif; direction: rtl; }
+.nm-glyphs figcaption { font-size: .85rem; line-height: 1.9; color: rgb(246 239 225 / .7); }
+.nm-glyphs i { direction: ltr; unicode-bidi: isolate; color: var(--color-turquoise-soft); }
+
+.nm-chain { display: grid; gap: .55rem; margin-top: .9rem; padding: 0; counter-reset: step; }
+.nm-step { position: relative; display: grid; grid-template-columns: minmax(7.5rem, auto) 1fr; gap: .9rem; align-items: baseline; padding: .75rem 1rem; border-radius: 1.1rem; background: rgb(246 239 225 / .035); border: 1px solid rgb(217 180 90 / .16); }
+.nm-step + .nm-step::before { content: '↑'; position: absolute; top: -1.05rem; inset-inline-start: 2.5rem; color: rgb(217 180 90 / .6); font-size: .9rem; }
+.nm-step-lang { font-size: .82rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.nm-step-form { direction: ltr; unicode-bidi: isolate; text-align: start; font-size: 1.1rem; color: var(--color-ivory); }
+.nm-step-form small { display: block; font-size: .78rem; color: rgb(246 239 225 / .55); }
+
+.nm-verse { margin: 1rem auto .4rem; max-width: 30rem; display: grid; gap: .35rem; font-size: clamp(1.1rem, 4.5vw, 1.35rem); line-height: 2.1; color: var(--color-ivory); }
+.nm-verse span:first-child { text-align: right; }
+.nm-verse span:last-child { text-align: left; }
+.nm-verse mark { background: none; color: var(--color-gold-bright); font-weight: 800; }
+
+.nm-people { display: grid; gap: .55rem; margin-top: .8rem; }
+@media (min-width: 640px) { .nm-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nm-person { display: grid; gap: .15rem; padding: .8rem 1rem; border-radius: 1.1rem; border: 1px solid rgb(217 180 90 / .18); background: rgb(246 239 225 / .03); transition: border-color .2s; }
+.nm-person:hover { border-color: rgb(217 180 90 / .6); }
+.nm-person b { color: var(--color-ivory); }
+.nm-person small { font-size: .78rem; line-height: 1.8; color: rgb(246 239 225 / .58); }
+.nm-sub { margin-top: 1.1rem; font-size: .9rem; font-weight: 800; color: var(--color-gold-bright); }
+
+
+.nm-sources { display: grid; gap: .45rem; margin-top: .8rem; font-size: .86rem; }
+.nm-sources a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.nm-sources small { color: rgb(246 239 225 / .5); }
+
+.nm-unknown h2 { font-size: 1.4rem; font-weight: 900; color: var(--color-gold-bright); line-height: 1.8; }
+.nm-stack .bd-btn, .nm-share .bd-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+.nm-sizes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.nm-size { display: grid; gap: .1rem; min-height: 3rem; padding: .4rem 1.1rem; border-radius: 1.1rem; text-align: center; color: var(--color-ivory); border: 1px solid rgb(217 180 90 / .25); background: rgb(246 239 225 / .035); }
+.nm-size small { font-size: .72rem; color: rgb(246 239 225 / .55); }
+.nm-size.is-on { border-color: var(--color-gold-bright); background: rgb(217 180 90 / .14); box-shadow: 0 0 0 2px rgb(217 180 90 / .2); }
+.nm-preview { display: grid; place-items: center; margin-top: .9rem; }
+.nm-preview img { width: auto; height: auto; max-width: 100%; max-height: 34rem; border-radius: 1.1rem; border: 1px solid rgb(217 180 90 / .25); }
