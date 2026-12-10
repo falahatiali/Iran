@@ -74,6 +74,17 @@ function QuizTeaser() {
   )
 }
 
+function NameTeaser() {
+  return (
+    <section className="bd-card" aria-label="نام تو در تاریخ">
+      <p className="bd-kicker">نامی که سه هزار سال راه آمده</p>
+      <h3 className="bd-h3">نام تو در تاریخ</h3>
+      <p className="bd-text">معنا و ریشهٔ نامت، صورت میخی یا پهلوی‌اش آن‌جا که گواهی دارد، جایش در شاهنامه و هم‌نام‌هایت در تاریخ ایران؛ با منبع.</p>
+      <div className="rt-actions"><a className="bd-btn is-primary" href="/name">نامت را بنویس</a></div>
+    </section>
+  )
+}
+
 export function BirthdayRetention({ day }: { day: BirthdayDay }) {
   return (
     <div className="rt-hub" data-testid="retention-hub">
@@ -84,6 +95,7 @@ export function BirthdayRetention({ day }: { day: BirthdayDay }) {
         <BirthYearCard day={day} />
         <CompareCta day={day} />
         <QuizTeaser />
+        <NameTeaser />
         <ReminderCard kind="daily" />
       </div>
     </div>

@@ -11,6 +11,8 @@ export const STYLE_CONFIG = {
     // verbatim Ganjoor text: the poets' spelling is not ours to correct (scripts/extract-ganjoor-*.py)
     /^src\/data\/library\/[^/]+\/text\//,
     /^src\/data\/shahnameh\/poems\//,
+    // «نام تو در تاریخ» quotes one Shahnameh couplet per name from Ganjoor, verbatim (scripts/names.ts)
+    /^src\/data\/names\/text\//,
     /^src\/data\/library\/mantiq\/sections\.gen\.ts$/,
     // the 28 Mordad dossier is ported word for word from its source repository (see the file's header)
     /^src\/data\/mordad28\/dossier\.ts$/,

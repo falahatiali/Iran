@@ -17,6 +17,8 @@ import { twinDays } from '../server/retention/twins'
 import { tehranToday } from '../data/festivals/upcoming'
 import { isEnglishPath, isLocaleEnabled } from './locales'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
+import { names } from '../data/names'
+import { namePath } from './names/labels'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -37,6 +39,8 @@ function allIndexablePaths(): string[] {
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
     ...festivals.list().map((f) => `/festivals/${f.slug}`),
+    // «نام تو در تاریخ»: every name of the sourced dataset has its page
+    ...names.map((n) => namePath(n.slug)),
     // birthday days with an entry or a festival of their own; the rest are noindex
     ...indexableBirthdayKeys(tehranToday(new Date())).map((k) => `/birthday/${k}`),
     // twin pages of the days someone notable was born on; the rest show the nearest days and are noindex

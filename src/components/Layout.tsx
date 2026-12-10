@@ -187,6 +187,7 @@ export function Footer() {
         { href: '/start', label: 'از اینجا شروع کنید' },
         { href: '/chistan', label: 'چیستان تاریخ' },
         { href: '/birthday', label: 'تولد تو در تاریخ ایران' },
+        { href: '/name', label: 'نام تو در تاریخ' },
         { href: '/journeys', label: 'سفرها' },
         { href: '/provinces', label: 'ایران من' },
         { href: '/library', label: 'کتابخانهٔ ادبیات' },

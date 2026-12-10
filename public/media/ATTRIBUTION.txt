@@ -626,6 +626,8 @@ Text of the Nowruz-nama and its meanings (/library/khayyam/nowruzname): from Gan
   ganjoor/ganjoor-data pull request #4) or «نوشتهٔ خوانندگان گنجور». Khayyam's Arabic verse is described from Encyclopaedia Iranica only; no text is copied.
 Typeface on the library pages: Noto Naskh Arabic Bold (Google, SIL Open Font License 1.1), subset to Persian letters: /fonts/NotoNaskhArabic-Bold-fa.woff2.
 Optional verse typeface in the poetry reader (loaded only when a reader picks «نستعلیق»): Noto Nastaliq Urdu, weight 500 instance (Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1, https://github.com/notofonts/nastaliq), subset to Persian letters: /fonts/NotoNastaliqUrdu-Medium-fa.woff2.
+Typefaces of the ancient forms on «نام تو در تاریخ» (/name): Noto Sans Old Persian and Noto Sans Inscriptional Pahlavi, Regular (Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1, https://github.com/notofonts/old-persian and https://github.com/notofonts/inscriptional-pahlavi), subset to their own Unicode blocks: /fonts/NotoSansOldPersian-Regular.woff2, /fonts/NotoSansInscriptionalPahlavi-Regular.woff2; the full fonts draw the share cards at build time (scripts/og/fonts).
+Names of «نام تو در تاریخ» (/name/*): meanings and etymologies drawn from English Wiktionary and English Wikipedia (CC BY-SA 4.0), each linked on its page; Shahnameh couplets verbatim from Ganjoor (https://ganjoor.net).
 
 ancient civilizations of Iran (/civilizations; local webp in public/media/civ/{slug}/{key}.webp; licences read from the Commons file pages and the Met Open Access API, 2026-11-27)
 - civ/shahr-e-sukhteh/site.webp ← Shahr-e Sukhteh 20160329 01.jpg — Amin Berenjkar — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Shahr-e_Sukhteh_20160329_01.jpg
