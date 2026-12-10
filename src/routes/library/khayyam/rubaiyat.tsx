@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../components/library/head'
-import { RubaiyatPage, STATUS_FILTERS, type StatusFilter } from '../../../components/library/khayyam/RubaiyatPage'
-import { RUBAIYAT_PATH } from '../../../data/library/khayyam'
+import { RubaiyatPage } from '../../../components/library/khayyam/RubaiyatPage'
+import { STATUS_FILTERS, type StatusFilter } from '../../../components/library/khayyam/statusFilters'
+import { RUBAIYAT_PATH } from '../../../data/library/khayyam/paths'
 import { rubaiyat } from '../../../data/library/khayyam/repository'
 import { seo } from '../../../lib/seo'
 
