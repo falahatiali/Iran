@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildPuzzle, FIGURES, figureFor, judge, LEADS, leadFor, pickEvents, reveal } from './chistan'
+import { buildPuzzle, FIGURES, figureFor, guessable, judge, LEADS, leadFor, pickEvents, reveal } from './chistan'
 import { dateOfNumber, HIDDEN } from '../../lib/chistan/game'
+import { findGuessable } from '../../lib/chistan/pick'
 
 test('the pool is large and a figure never repeats within a cycle', () => {
   assert.ok(FIGURES.length >= 60, `pool ${FIGURES.length}`)
@@ -61,4 +62,28 @@ test('a hidden name becomes a blacked-out mark, a guess learns how many years it
     if (p) { assert.ok(p.license && p.author && p.page.startsWith('http'), `photo without licence: ${p.src}`) }
   }
   assert.ok(!JSON.stringify(buildPuzzle(date)).includes(r.photo?.src ?? '\u0000'), 'the picture never travels with the puzzle')
+})
+
+/* The pool cycles through every figure (`figureFor`), so puzzles 1…pool size are every answer there can ever be:
+ * whichever day it is, the answer can be found by typing the name the list shows or the one the reveal shows. */
+test('every possible answer is found by typing its name: the list’s name and the one the reveal shows', () => {
+  const list = guessable()
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const f = figureFor(n)
+    const shown = reveal(dateOfNumber(n))
+    assert.equal(shown.id, f.ruler.id)
+    assert.ok(findGuessable(list, f.ruler.name).some((g) => g.id === f.ruler.id), `${f.ruler.id}: not found by the list's name «${f.ruler.name}»`)
+    assert.ok(findGuessable(list, shown.name).some((g) => g.id === shown.id), `${shown.id}: not found by the revealed name «${shown.name}»`)
+  }
+})
+
+test('every ruler in the list is found by its own name, however common the name is', () => {
+  const list = guessable()
+  for (const g of list) assert.ok(findGuessable(list, g.name).some((x) => x.id === g.id), `${g.id}: not found by «${g.name}»`)
+})
+
+test('the guessable list is in time order and every alias differs from the name', () => {
+  const list = guessable()
+  assert.ok(list.every((g, i) => i === 0 || list[i - 1].start <= g.start))
+  assert.ok(list.every((g) => !g.aliases || g.aliases.every((a) => a !== g.name)))
 })
