@@ -1,5 +1,4 @@
 import { HeadContent, Link, Outlet, Scripts, createRootRoute, redirect, useRouter, useRouterState } from '@tanstack/react-router'
-import { MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import appCss from '../styles/app.css?url'
 import { BackToTop, Footer, Header } from '../components/Layout'
@@ -20,6 +19,10 @@ import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
 import { isMiniAppPath } from '../lib/telegram/links'
 import { TelegramBridge } from '../components/tg/TelegramBridge'
 import { TELEGRAM_SCRIPT } from '../lib/telegram/webapp'
+import { installReducedMotion } from '../lib/reducedMotion'
+
+// before the first render, so no animation starts before the reader's «reduce motion» setting is known
+installReducedMotion()
 
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
@@ -129,14 +132,14 @@ function RootLayout() {
   // the Telegram Mini App's own screens draw their own frame: no site header, footer, reading tool or comments
   if (miniApp) {
     return (
-      <MotionConfig reducedMotion="user">
+      <>
         <TelegramBridge />
         <main id="main"><Outlet /></main>
-      </MotionConfig>
+      </>
     )
   }
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <TelegramBridge />
       <Header />
       <main id="main"><Outlet /><ClientComments /></main>
@@ -147,7 +150,7 @@ function RootLayout() {
       <AccountSync />
       <PassportTracker />
       <FollowSync />
-    </MotionConfig>
+    </>
   )
 }
 
