@@ -63,6 +63,8 @@ import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
+import { Route as NameIndexRouteImport } from './routes/name/index'
+import { Route as NameSlugRouteImport } from './routes/name/$slug'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
@@ -384,6 +386,16 @@ const LibrarySaadiRoute = LibrarySaadiRouteImport.update({
   path: '/library/saadi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NameIndexRoute = NameIndexRouteImport.update({
+  id: '/name/',
+  path: '/name/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NameSlugRoute = NameSlugRouteImport.update({
+  id: '/name/$slug',
+  path: '/name/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PassportIndexRoute = PassportIndexRouteImport.update({
   id: '/passport/',
   path: '/passport/',
@@ -688,6 +700,7 @@ export interface FileRoutesByFullPath {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -701,6 +714,7 @@ export interface FileRoutesByFullPath {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/name/': typeof NameIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
@@ -791,6 +805,7 @@ export interface FileRoutesByTo {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -804,6 +819,7 @@ export interface FileRoutesByTo {
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
+  '/name': typeof NameIndexRoute
   '/passport': typeof PassportIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
@@ -897,6 +913,7 @@ export interface FileRoutesById {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -910,6 +927,7 @@ export interface FileRoutesById {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/name/': typeof NameIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
@@ -1004,6 +1022,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1017,6 +1036,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
+    | '/name/'
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
@@ -1107,6 +1127,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1120,6 +1141,7 @@ export interface FileRouteTypes {
     | '/civilizations'
     | '/festivals'
     | '/library'
+    | '/name'
     | '/passport'
     | '/shahnameh'
     | '/tg'
@@ -1212,6 +1234,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1225,6 +1248,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
+    | '/name/'
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
@@ -1314,6 +1338,7 @@ export interface RootRouteChildren {
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
+  NameSlugRoute: typeof NameSlugRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
@@ -1324,6 +1349,7 @@ export interface RootRouteChildren {
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
+  NameIndexRoute: typeof NameIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
@@ -1744,6 +1770,20 @@ declare module '@tanstack/react-router' {
       path: '/library/saadi'
       fullPath: '/library/saadi'
       preLoaderRoute: typeof LibrarySaadiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/name/': {
+      id: '/name/'
+      path: '/name'
+      fullPath: '/name/'
+      preLoaderRoute: typeof NameIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/name/$slug': {
+      id: '/name/$slug'
+      path: '/name/$slug'
+      fullPath: '/name/$slug'
+      preLoaderRoute: typeof NameSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/passport/': {
@@ -2173,6 +2213,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsSlugRoute: FestivalsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
+  NameSlugRoute: NameSlugRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
   RemindConfirmRoute: RemindConfirmRoute,
@@ -2183,6 +2224,7 @@ const rootRouteChildren: RootRouteChildren = {
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
+  NameIndexRoute: NameIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
@@ -2227,3 +2269,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
