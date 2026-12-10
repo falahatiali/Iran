@@ -15,7 +15,7 @@ export const Route = createFileRoute('/birthday/compare')({
   },
   head: ({ loaderData }) => seo({
     title: 'تولدهای ما در تاریخ ایران',
-    description: 'زادروز خودت و دوستان و خانواده‌ات را کنار هم بگذار و ببین هر روز در تاریخ ایران چه دیده است؛ با منبع.',
+    description: 'زادروز خودت و دوستان و خانواده‌ات را کنار هم بگذار و ببین هر کدام از این روزها در تاریخ ایران چه دیده است؛ همه از رویدادهای منبع‌دار سایت.',
     path: '/birthday/compare',
     image: '/og/compare/all.jpg',
     noindex: !!loaderData?.people,

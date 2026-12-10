@@ -21,7 +21,7 @@ export const Route = createFileRoute('/birthday/year')({
   },
   head: ({ loaderData }) => seo({
     title: loaderData?.data ? `سال ${fa(loaderData.data.year)} در تاریخ ایران` : 'سال تولدت در تاریخ ایران',
-    description: 'سال تولدت را بنویس و ببین در آن سال در تاریخ ایران چه گذشت و چه کسی فرمان می‌راند؛ همه از داده‌های منبع‌دار سایت.',
+    description: 'سال تولدت را بنویس و ببین در آن سال در تاریخ ایران چه گذشت و چه کسی بر ایران فرمان می‌راند؛ همه از رویدادها و فرمانروایان منبع‌دار سایت.',
     path: '/birthday/year',
     noindex: !!loaderData?.query,
   }),

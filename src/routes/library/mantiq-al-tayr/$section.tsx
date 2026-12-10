@@ -4,6 +4,8 @@ import { libraryHead } from '../../../components/library/head'
 import { mantiq } from '../../../data/library/mantiq'
 import { groupTitle, legacySection, loadMantiqNotes, loadMantiqText, sectionBySlug, sectionPath } from '../../../data/library/mantiq/sections'
 import { seo } from '../../../lib/seo'
+import { coupletQuote } from '../../../data/library/seoText'
+import { composeDescription } from '../../../lib/metaDescription'
 
 export const Route = createFileRoute('/library/mantiq-al-tayr/$section')({
   // text and notes are one lazy chunk each per section, so a page carries only its own verses
@@ -22,7 +24,11 @@ export const Route = createFileRoute('/library/mantiq-al-tayr/$section')({
       text,
       notes,
       title: `${meta.title} · ${mantiq.title} عطار`,
-      description: `${mantiq.title} عطار، ${groupTitle(meta.group)}: ${meta.title}. متن کامل ${meta.coupletCount.toLocaleString('fa-IR')} بیت با معنی هر بیت.${first ? ` «${first.a} / ${first.b}»` : ''}`,
+      description: composeDescription(
+        `${mantiq.title} عطار، ${groupTitle(meta.group)}: ${meta.title}.`,
+        `متن کامل ${meta.coupletCount.toLocaleString('fa-IR')} بیت با معنی هر بیت.`,
+        first && { fill: `آغاز بخش: ${coupletQuote([first.a, first.b])}.` },
+      ),
       path: sectionPath(meta.slug),
     }
   },

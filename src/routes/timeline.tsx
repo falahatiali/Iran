@@ -29,7 +29,7 @@ export const Route = createFileRoute('/timeline')({
   loader: () => getTimeline(),
   head: ({ match }) => seo({
     title: 'گاه‌شمار سراسری',
-    description: 'همهٔ رویدادهای تاریخ ایران از ایلام تا امروز، با فیلتر دوران، دودمان و نوع رویداد.',
+    description: 'همهٔ رویدادهای تاریخ ایران از ایلام تا امروز روی یک گاه‌شمار سراسری، با فیلتر دوران، دودمان و نوع رویداد و نشان قطعیت برای تاریخ‌های مورد تردید.',
     path: '/timeline',
     noindex: hasNonDefaultSearch({ ...TIMELINE_DEFAULTS, ...match.search }, TIMELINE_DEFAULTS),
   }),

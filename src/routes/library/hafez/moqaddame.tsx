@@ -9,7 +9,7 @@ import { seo } from '../../../lib/seo'
 export const Route = createFileRoute('/library/hafez/moqaddame')({
   loader: async () => ({ poems: await divan.moqaddame() }),
   head: () => {
-    const s = seo({ title: 'مقدمهٔ جمع‌آورندهٔ دیوان حافظ، با معنی', description: 'مقدمه‌ای که در نسخه‌ها پیش از دیوان حافظ آمده است، به روایت گنجور، با معنی بند به بند و خلاصه.', path: MOQADDAME_PATH, image: '/media/library/og-hafez.jpg' })
+    const s = seo({ title: 'مقدمهٔ جمع‌آورندهٔ دیوان حافظ، با معنی', description: 'مقدمه‌ای که در نسخه‌ها پیش از دیوان حافظ آمده و جمع‌آورندهٔ دیوان نوشته است، به روایت گنجور، با متن کامل، معنی بند به بند و خلاصه.', path: MOQADDAME_PATH, image: '/media/library/og-hafez.jpg' })
     return libraryHead(s)
   },
   component: function Page() {
