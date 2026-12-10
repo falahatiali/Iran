@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../../components/library/head'
 import { MontasabPage } from '../../../../components/library/hafez/MontasabPage'
-import { MONTASAB_PATH } from '../../../../data/library/hafez'
+import { MONTASAB_PATH } from '../../../../data/library/hafez/paths'
 import { divan } from '../../../../data/library/hafez/repository'
 import { seo } from '../../../../lib/seo'
 

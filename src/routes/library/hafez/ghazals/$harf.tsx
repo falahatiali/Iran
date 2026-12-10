@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { libraryHead } from '../../../../components/library/head'
 import { GhazalsPage } from '../../../../components/library/hafez/GhazalsPage'
-import { fa } from '../../../../components/library/hafez/parts'
-import { GHAZALS_PATH, letterPath } from '../../../../data/library/hafez'
+import { fa } from '../../../../components/library/hafez/num'
+import { GHAZALS_PATH, letterPath } from '../../../../data/library/hafez/paths'
 import { divan } from '../../../../data/library/hafez/repository'
 import { seo } from '../../../../lib/seo'
 

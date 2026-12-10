@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../components/library/head'
 import { PoemsPage } from '../../../components/library/hafez/PoemsPage'
-import { fa } from '../../../components/library/hafez/parts'
-import { ROBAIYAT_PATH } from '../../../data/library/hafez'
+import { fa } from '../../../components/library/hafez/num'
+import { ROBAIYAT_PATH } from '../../../data/library/hafez/paths'
 import { divan } from '../../../data/library/hafez/repository'
 import { seo } from '../../../lib/seo'
 

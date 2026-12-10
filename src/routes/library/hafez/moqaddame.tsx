@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Shamseh } from '../../../components/library/Emblems'
 import { libraryHead } from '../../../components/library/head'
 import { PoemsPage } from '../../../components/library/hafez/PoemsPage'
-import { MOQADDAME_PATH } from '../../../data/library/hafez'
+import { MOQADDAME_PATH } from '../../../data/library/hafez/paths'
 import { divan } from '../../../data/library/hafez/repository'
 import { seo } from '../../../lib/seo'
 

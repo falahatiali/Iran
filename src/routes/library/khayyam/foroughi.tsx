@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../components/library/head'
 import { ForoughiPage } from '../../../components/library/khayyam/ForoughiPage'
-import { FOROUGHI_PATH } from '../../../data/library/khayyam'
+import { FOROUGHI_PATH } from '../../../data/library/khayyam/paths'
 import { rubaiyat } from '../../../data/library/khayyam/repository'
 import { seo } from '../../../lib/seo'
 

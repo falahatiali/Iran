@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { libraryHead } from '../../../components/library/head'
 import { ArabicPage } from '../../../components/library/khayyam/NowruzPages'
-import { ARABIC_PATH } from '../../../data/library/khayyam'
+import { ARABIC_PATH } from '../../../data/library/khayyam/paths'
 import { seo } from '../../../lib/seo'
 
 export const Route = createFileRoute('/library/khayyam/arabic')({

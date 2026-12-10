@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { libraryHead } from '../../../../components/library/head'
 import { NowruzSectionPage } from '../../../../components/library/khayyam/NowruzPages'
-import { NOWRUZ_COUNT, NOWRUZ_PATH, nowruzPath } from '../../../../data/library/khayyam'
+import { NOWRUZ_COUNT, NOWRUZ_PATH, nowruzPath } from '../../../../data/library/khayyam/paths'
 import { nowruz } from '../../../../data/library/khayyam/nowruz-repository'
 import { opening } from '../../../../data/library/seoText'
 import { seo } from '../../../../lib/seo'
