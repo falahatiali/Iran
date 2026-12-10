@@ -6,7 +6,7 @@ import { parseKey } from '../../../lib/birthday/date'
 import { birthdayPath } from '../../../lib/birthday/share'
 import { seo, SITE_URL } from '../../../lib/seo'
 import { getBirthdayDay } from '../../../server/birthdayApi'
-import '../../components/birthday/birthday.css'
+import '../../../components/birthday/birthday.css'
 
 /** The page behind a shared card: its link preview is the card itself (the X size), name and all, and it leads to
  * the day's page and to the reader's own. One per day and name, so it stays out of search. */
