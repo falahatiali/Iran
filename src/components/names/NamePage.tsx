@@ -15,7 +15,7 @@ import './names.css'
 function Ancient({ kind, form, name }: { kind: 'cuneiform' | 'pahlavi'; form: ScriptForm; name: string }) {
   return (
     <figure className="nm-glyphs">
-      <span className={`nm-glyphs-text is-${kind}`} lang={kind === 'cuneiform' ? 'peo-Xpeo' : 'pal-Phli'}>{form.text}</span>
+      <span className={`nm-glyphs-text is-${kind}`} lang={kind === 'cuneiform' ? 'peo-Xpeo' : 'pal-Phli'} dir={kind === 'cuneiform' ? 'ltr' : 'rtl'}>{form.text}</span>
       <figcaption>
         {name} {SCRIPT_LABEL[kind]}{form.tr && <> · <i>{form.tr}</i></>}
         <br /><a href={form.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">گواهی این صورت در منبع ↗</a>

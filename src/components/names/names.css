@@ -46,7 +46,7 @@
 @media (min-width: 640px) { .nm-ancient { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
 .nm-glyphs { display: grid; gap: .5rem; place-items: center; padding: 1.4rem 1rem; border-radius: 1.4rem; border: 1px solid rgb(217 180 90 / .3); background: radial-gradient(circle at 50% 30%, rgb(217 180 90 / .14), transparent 70%), rgb(7 13 31 / .55); text-align: center; }
 .nm-glyphs-text { font-size: clamp(2.4rem, 10vw, 3.6rem); line-height: 1.4; color: var(--color-gold-bright); }
-.nm-glyphs-text.is-cuneiform { font-family: 'Noto Sans Old Persian', sans-serif; direction: ltr; }
+.nm-glyphs-text.is-cuneiform { font-family: 'Noto Sans Old Persian', sans-serif; direction: ltr; unicode-bidi: isolate; }
 .nm-glyphs-text.is-pahlavi { font-family: 'Noto Sans Inscriptional Pahlavi', sans-serif; direction: rtl; }
 .nm-glyphs figcaption { font-size: .85rem; line-height: 1.9; color: rgb(246 239 225 / .7); }
 .nm-glyphs i { direction: ltr; unicode-bidi: isolate; color: var(--color-turquoise-soft); }
