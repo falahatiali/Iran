@@ -20,6 +20,7 @@
     "e2e": "playwright test",
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",
+    "check:persian": "tsx scripts/check-persian.ts",
     "typecheck": "tsc --noEmit",
     "predev": "npm run db:migrate --silent && npm run db:seed --silent",
     "sitemap": "tsx scripts/sitemap.ts",

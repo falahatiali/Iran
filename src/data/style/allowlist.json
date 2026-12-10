@@ -1,0 +1,142 @@
+{
+ "$comment": "Justified exceptions to npm run check:persian. Each entry names the file, the rule, a substring of the text it covers (omit for the whole file) and why. An entry that stops matching fails the check, so the list cannot rot.",
+ "entries": [
+  {
+   "file": "e2e/retention.spec.ts",
+   "rule": "latin-digits",
+   "text": "من~08-09",
+   "reason": "قالب پارامتر نشانی صفحهٔ مقایسه (نام~ماه-روز) با رقم لاتین است، نه متن"
+  },
+  {
+   "file": "src/data/library/hafez/sharh/159.json",
+   "rule": "zwnj-mi",
+   "text": "آزمایش میکنند",
+   "reason": "نقل‌قول کلمه‌به‌کلمه از ترجمهٔ شرح سودی با املای همان چاپ"
+  },
+  {
+   "file": "src/data/library/hafez/sharh/35.json",
+   "rule": "zwnj-mi",
+   "text": "ملامتم میکنی",
+   "reason": "نقل‌قول کلمه‌به‌کلمه از ترجمهٔ شرح سودی با املای همان چاپ"
+  },
+  {
+   "file": "src/data/property/content.ts",
+   "rule": "zwnj-mi",
+   "text": "نمیتوان",
+   "reason": "متن اصل‌های متمم قانون اساسی (۱۲۸۶) به همان املای چاپ مجلس نقل شده است"
+  },
+  {
+   "file": "src/data/timurid/timur.ts",
+   "rule": "zwnj-mi",
+   "text": "میرسید شریف جرجانی",
+   "reason": "«میرسید» لقب است (میر سید)، نه فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/kay-khosrow.ts",
+   "rule": "zwnj-mi",
+   "text": "می آورد و رامشگران را خواند",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/rostam-esfandiar.ts",
+   "rule": "zwnj-mi",
+   "text": "جامی می خواست و زبان",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/rostam-esfandiar.ts",
+   "rule": "zwnj-mi",
+   "text": "میگسار جامی می آورد",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/rostam-esfandiar.ts",
+   "rule": "zwnj-mi",
+   "text": "می آورد و رامشگران را بخواند",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/siyavash.ts",
+   "rule": "zwnj-mi",
+   "text": "گاه رود و می بود",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/sohrab.ts",
+   "rule": "zwnj-mi",
+   "text": "باز می آورد و کاووس",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/sohrab.ts",
+   "rule": "zwnj-mi",
+   "text": "از ساقی جامی می خواست",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/sohrab.ts",
+   "rule": "zwnj-mi",
+   "text": "رود و می خواستند",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/sohrab.ts",
+   "rule": "zwnj-mi",
+   "text": "با می روی گرفته",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/zal.ts",
+   "rule": "zwnj-mi",
+   "text": "می کشیدند تا جهان تیره شد",
+   "reason": "«می» در این‌جا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/shahnameh/commentary/jamshid.ts",
+   "rule": "lexicon",
+   "text": "روی به تخت جمشید نهاد",
+   "reason": "«تخت جمشید» این‌جا تخت پادشاهی جمشید در اسطوره است، نه نام تخت‌جمشید (پارسه)"
+  },
+  {
+   "file": "src/data/shahnameh/stories/jamshid.ts",
+   "rule": "lexicon",
+   "text": "تخت جمشید را به آسمان می‌برند",
+   "reason": "«تخت جمشید» این‌جا تخت پادشاهی جمشید در اسطوره است، نه نام تخت‌جمشید (پارسه)"
+  },
+  {
+   "file": "src/data/festivals/content/nowruz.ts",
+   "rule": "lexicon",
+   "text": "جهان گرد تخت جمشید انجمن شد",
+   "reason": "«تخت جمشید» این‌جا تخت پادشاهی جمشید در اسطوره است، نه نام تخت‌جمشید (پارسه)"
+  },
+  {
+   "file": "src/data/persepolis/site.ts",
+   "rule": "lexicon",
+   "text": "معماری و راز ساخت تخت جمشید",
+   "reason": "عنوان ویدیوی یوتیوب، همان‌گونه که سازنده‌اش نوشته است"
+  },
+  {
+   "file": "src/data/persepolis/site.ts",
+   "rule": "lexicon",
+   "text": "معمای تخت جمشید",
+   "reason": "عنوان ویدیوی یوتیوب، همان‌گونه که سازنده‌اش نوشته است"
+  },
+  {
+   "file": "src/data/provinces/index.ts",
+   "rule": "lexicon",
+   "reason": "`places` فهرست واژه‌هایی است که در دادهٔ سایت جست‌وجو می‌شوند، نه متن؛ هر دو املا باید بمانند"
+  },
+  {
+   "file": "src/data/arsacid/mithridates2.ts",
+   "rule": "lexicon",
+   "text": "بازگشت به عنوان هخامنشی",
+   "reason": "«به عنوانِ هخامنشی» یعنی «به لقب هخامنشی»، نه حرف اضافهٔ «به‌عنوان»"
+  },
+  {
+   "file": "src/data/epithets.ts",
+   "rule": "lexicon",
+   "text": "بازگشت به عنوان هخامنشی",
+   "reason": "«به عنوانِ هخامنشی» یعنی «به لقب هخامنشی»، نه حرف اضافهٔ «به‌عنوان»"
+  }
+ ]
+}
