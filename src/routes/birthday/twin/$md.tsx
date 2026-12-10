@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
-import { TwinPage, dayLabel } from '../../../components/retention/TwinPage'
+import { TwinPage } from '../../../components/retention/TwinPage'
+import { dayLabel } from '../../../lib/retention/dayLabel'
 import { parseKey } from '../../../lib/birthday/date'
 import { twinCard, twinPath } from '../../../lib/retention/twin'
 import { seo } from '../../../lib/seo'

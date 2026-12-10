@@ -1,15 +1,13 @@
 /* /birthday/twin/<MM-DD>: the notable Iranians born on a day, and a card to share it. */
-import { MONTHS } from '../../data/festivals/calendar'
-import { fa } from '../../lib/format'
 import { birthdayPath } from '../../lib/birthday/share'
 import { twinCard, twinPath, type TwinsResult } from '../../lib/retention/twin'
+import { dayLabel } from '../../lib/retention/dayLabel'
 import { BirthdayHero } from '../birthday/BirthdayHero'
 import { ShareLinks } from './ShareLinks'
 import { TwinList } from './TwinList'
 import '../birthday/birthday.css'
 import './retention.css'
 
-export const dayLabel = (key: string) => { const [m, d] = key.split('-').map(Number); return `${fa(d)} ${MONTHS[m - 1]}` }
 
 export function TwinPage({ data }: { data: TwinsResult }) {
   const label = dayLabel(data.key)
