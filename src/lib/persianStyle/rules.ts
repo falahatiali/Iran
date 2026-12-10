@@ -159,3 +159,6 @@ const isPersianish = (c: string) => isPersianLetter(c) || PERSIAN_DIGITS.include
 export const MECHANICAL_RULES: readonly Rule[] = [
   arabicYehKaf, arabicDigits, hehYehLigature, ezafeYeh, spaceBeforePunct, spaceAfterPunct, zwnjMi, zwnjPlural, latinDigits,
 ]
+
+/** Every mechanical fix, for generated data (scripts that write Persian text call this so their output passes the check). */
+export const normalizePersian = (text: string) => MECHANICAL_RULES.reduce((t, r) => (r.fix ? r.fix(t) : t), text)
