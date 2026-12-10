@@ -1,17 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { normalize } from '../../lib/search'
+import { findGuessable, type Guessable } from '../../lib/chistan/pick'
 
-export type Guessable = { id: string; name: string; dynasty: string; start: number }
+export type { Guessable }
 
 /** The name box: type part of a ruler's name, pick from the matches with the mouse or the arrow keys. */
 export function Picker({ list, used, onPick, disabled }: { list: Guessable[]; used: Set<string>; onPick: (g: Guessable) => void; disabled: boolean }) {
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
-  const hits = useMemo(() => {
-    const n = normalize(q)
-    if (!n) return []
-    return list.filter((g) => !used.has(g.id) && normalize(g.name).includes(n)).slice(0, 8)
-  }, [q, list, used])
+  const hits = useMemo(() => findGuessable(list, q, used), [q, list, used])
   useEffect(() => setActive(0), [q])
   const pick = (g: Guessable) => { onPick(g); setQ('') }
   return (

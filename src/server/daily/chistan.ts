@@ -8,6 +8,7 @@ import { dynasties } from '../../data/dynasties'
 import type { Dynasty, Ruler } from '../../data/types'
 import { pickIndex } from '../../lib/daily/pick'
 import { range } from '../../lib/format'
+import type { Guessable } from '../../lib/chistan/pick'
 import { HIDDEN, puzzleNumber, type Clue, type Feedback, type Puzzle, type Reveal, type RevealPhoto } from '../../lib/chistan/game'
 
 interface Figure { king: FeaturedKing; ruler: Ruler; dynasty: Dynasty }
@@ -141,6 +142,11 @@ export function reveal(date: string): Reveal {
   return { id: f.ruler.id, name: f.king.name.fa, reign: range(f.ruler.start, f.ruler.end), dynasty: f.dynasty.name, href: `/king/${f.ruler.id}`, photo: photoOf(f.king) }
 }
 
-/** Every ruler a reader may guess: id, name and dynasty, in time order. */
-export const guessable = () => [...rulerIndex.values()].map(({ ruler, dynasty }) => ({ id: ruler.id, name: ruler.name, dynasty: dynasty.name, start: ruler.start }))
+/** Every ruler a reader may guess: id, name and dynasty, in time order. A ruler the dossiers head with another name
+ * (the revealed answer shows that one) is found by it too. */
+export const guessable = (): Guessable[] => [...rulerIndex.values()]
+  .map(({ ruler, dynasty }) => {
+    const other = featuredKings[ruler.id]?.name.fa
+    return { id: ruler.id, name: ruler.name, dynasty: dynasty.name, start: ruler.start, ...(other && other !== ruler.name ? { aliases: [other] } : {}) }
+  })
   .sort((a, b) => a.start - b.start)
