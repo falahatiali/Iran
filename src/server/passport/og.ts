@@ -23,7 +23,7 @@ export function passportCards(): OgCard[] {
     kicker: 'گذرنامهٔ تاریخ ایران',
     title: `${fa(have)} مُهر از ${fa(total)}`,
     sub: have > 0 ? `مُهر ${fa(have)} دودمان از تاریخ ایران در این گذرنامه خورده است. گذرنامهٔ تو چند مُهر دارد؟` : 'گذرنامه‌ای تازه: نخستین مُهرش با خواندن نخستین دودمان می‌خورد.',
-    chips: [`${fa(Math.round((have / total) * 100))}٪ از تاریخ`, 'iiraan.com/passport'],
+    chips: [`${fa(Math.round((have / total) * 100))}٪ دودمان‌ها`, 'iiraan.com/passport'],
   }))
   return [cover, ...counts]
 }
