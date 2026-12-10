@@ -10,7 +10,8 @@ type Flexible = (room: number) => string | null
 interface Filler { fill: string | Flexible }
 export type Part = Fixed | Flexible | Filler | false | null | undefined
 
-const SENTENCE_END = /[.!؟?»)]$/
+/** a closing «» or () ends a sentence only after its own end mark */
+const SENTENCE_END = /[.!؟?][»)]?$/
 const sentence = (s: string) => {
   const t = s.replace(/\s+/g, ' ').trim()
   return !t || SENTENCE_END.test(t) ? t : `${t}.`
@@ -79,4 +80,34 @@ export function leadingClauses(text: string, room: number): string | null {
     out = next
   }
   return out ? `${out}.` : null
+}
+
+/** As many of `items` as fit the room, in order, after `lead` and before `tail`: a Persian list («الف، ب و ج») or,
+ * with `sep`, items joined by it; null when not one fits. */
+export const listFitting = (lead: string, items: readonly string[], { sep, tail = '' }: { sep?: string; tail?: string } = {}): Flexible => (room) => {
+  let best: string | null = null
+  for (let n = 1; n <= items.length; n++) {
+    const shown = items.slice(0, n)
+    const list = sep || n === 1 ? shown.join(sep ?? '') : `${shown.slice(0, -1).join('، ')} و ${shown[n - 1]}`
+    const text = sentence(`${lead}${list}${tail}`)
+    if (text.length > room) break
+    best = text
+  }
+  return best
+}
+
+/** `text` whole if it fits the room, else its leading «؛» clauses that do. */
+export const wholeOrLeading = (text: string): Flexible => (room) => {
+  const t = sentence(text)
+  return t.length <= room ? t : leadingClauses(text, room)
+}
+
+/** `text` whole if it fits the room, else its longest run of opening sentences, else its leading «؛» clauses. */
+export const opening = (text: string): Flexible => (room) => {
+  const all = sentences(text)
+  for (let n = all.length; n > 0; n--) {
+    const t = sentence(all.slice(0, n).join(' '))
+    if (t.length <= room) return t
+  }
+  return leadingClauses(text, room)
 }

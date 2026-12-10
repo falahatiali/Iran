@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { composeDescription, firstFitting, leadingClauses, quotedOpening, sentences } from './metaDescription'
+import { composeDescription, firstFitting, leadingClauses, listFitting, opening, quotedOpening, sentences, wholeOrLeading } from './metaDescription'
 import { metaDescriptionProblem } from './persianStyle/meta'
 
 const s40 = 'کوروش بزرگ بنیان‌گذار شاهنشاهی هخامنشی بود.' // 43
@@ -41,4 +41,27 @@ test('leading clauses keep whole «؛» clauses only', () => {
 test('firstFitting falls back to a shorter sentence when the long one has no room', () => {
   assert.equal(firstFitting('یک جملهٔ بلند که جا نمی‌شود', 'کوتاه')(10), 'کوتاه.')
   assert.equal(firstFitting('بلند بلند بلند')(5), null)
+})
+
+test('listFitting names as many items as fit, joined the Persian way', () => {
+  const list = listFitting('در این روز: ', ['کوروش', 'داریوش', 'خشایارشا'])
+  assert.equal(list(200), 'در این روز: کوروش، داریوش و خشایارشا.')
+  assert.equal(list(27), 'در این روز: کوروش و داریوش.')
+  assert.equal(list(5), null)
+})
+
+test('listFitting can join with its own separator and close with a tail', () => {
+  assert.equal(listFitting('پایتخت ', ['صفویان', 'افشاریان'], { tail: ' در این استان بود' })(200), 'پایتخت صفویان و افشاریان در این استان بود.')
+  assert.equal(listFitting('', ['بلندی: ۵۲ متر', 'مصالح: آجر'], { sep: '؛ ' })(200), 'بلندی: ۵۲ متر؛ مصالح: آجر.')
+})
+
+test('wholeOrLeading keeps a fitting text whole and otherwise its first clauses', () => {
+  assert.equal(wholeOrLeading('برج آجری است؛ کتیبه دارد.')(100), 'برج آجری است؛ کتیبه دارد.')
+  assert.equal(wholeOrLeading('برج آجری است؛ کتیبه دارد.')(15), 'برج آجری است.')
+})
+
+test('opening keeps whole sentences that fit, else leading clauses', () => {
+  const text = 'نخستین جمله است. دومین جمله بلندتر است.'
+  assert.equal(opening(text)(100), text)
+  assert.equal(opening(text)(20), 'نخستین جمله است.')
 })
