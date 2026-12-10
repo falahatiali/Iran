@@ -2,7 +2,8 @@
  * Keep the top level short; a new page goes into a group, not next to «خانه». */
 import type { Locale } from '../../lib/i18n'
 
-export interface NavLinkItem { href: string; label: string; isNew?: boolean; hint?: string; /** sub-pages that live under another path, as path segments, e.g. ['province'] for /province/… */ under?: string[] }
+export type NavIcon = 'today' | 'caravan' | 'explore' | 'me'
+export interface NavLinkItem { href: string; label: string; isNew?: boolean; hint?: string; /** sub-pages that live under another path, as path segments, e.g. ['province'] for /province/… */ under?: string[]; /** other sections this destination stands for (marked current there too) */ also?: string[]; icon?: NavIcon }
 export type NavEntry =
   | ({ kind: 'link'; special?: boolean } & NavLinkItem)
   | { kind: 'group'; id: string; label: string; special?: boolean; items: NavLinkItem[] }
@@ -10,39 +11,12 @@ export type NavEntry =
 /** At most this many entries sit in the top row. */
 export const MAX_TOP_LEVEL = 6
 
+/** The Persian header: exactly the four destinations (search is the fifth, a button). Everything else is on /explore. */
 const FA: NavEntry[] = [
-  { kind: 'link', href: '/', label: 'خانه' },
-  { kind: 'group', id: 'explore', label: 'کاوش', items: [
-    { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
-    { href: '/chistan', label: 'چیستان تاریخ', isNew: true, hint: 'هر روز یک معما' },
-    { href: '/birthday', label: 'تولد تو در تاریخ', isNew: true, hint: 'روز تولدت در تاریخ ایران' },
-    { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
-    { href: '/passport', label: 'گذرنامهٔ تاریخ', isNew: true, hint: 'مُهر هر دودمانی که می‌خوانی' },
-    { href: '/provinces', label: 'ایران من', hint: '۳۱ استان', under: ['province'] },
-    { href: '/following', label: 'دنبال‌شده‌ها', isNew: true, hint: 'سالگردها در تقویم شما' },
-  ] },
-  { kind: 'group', id: 'library', label: 'ادبیات و اسناد', special: true, items: [
-    { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، مولوی…' },
-    { href: '/shahnameh', label: 'شاهنامه' },
-    { href: '/cylinder', label: 'استوانهٔ کوروش' },
-    { href: '/archives', label: 'بایگانی تخت‌جمشید' },
-  ] },
-  { kind: 'group', id: 'history', label: 'تاریخ', items: [
-    { href: '/timeline', label: 'گاه‌شمار سراسری' },
-    { href: '/kings', label: 'فرمانروایان', under: ['king'] },
-    { href: '/king/darius-i', label: 'داریوش بزرگ' },
-    { href: '/civilizations', label: 'تمدن‌های کهن' },
-    { href: '/festivals', label: 'جشن‌های ایرانی', isNew: true, hint: 'از نوروز تا سده' },
-    { href: '/property', label: 'حقوق مالکیت' },
-  ] },
-  { kind: 'group', id: 'events', label: 'رویدادها', items: [
-    { href: '/event/dey-1404', label: 'جاویدنامان ۱۸ و ۱۹ دی' },
-    { href: '/event/mashruteh', label: 'انقلاب مشروطه' },
-    { href: '/event/28-mordad', label: '۲۸ مرداد ۱۳۳۲' },
-    { href: '/event/jashn-2500', label: 'جشن‌های ۲۵۰۰ ساله' },
-    { href: '/battle/carrhae', label: 'نبرد حران' },
-  ] },
-  { kind: 'link', href: '/about', label: 'درباره' },
+  { kind: 'link', href: '/today', label: 'امروز', icon: 'today' },
+  { kind: 'link', href: '/', label: 'کاروان', icon: 'caravan' },
+  { kind: 'link', href: '/explore', label: 'کاوش', icon: 'explore' },
+  { kind: 'link', href: '/passport', label: 'من', icon: 'me', hint: 'گذرنامه، تولد و دنبال‌شده‌ها', also: ['/birthday', '/following', '/me'] },
 ]
 
 const EN: NavEntry[] = [
@@ -80,6 +54,9 @@ export function isActive(href: string, pathname: string): boolean {
   if (h === '/' || h === '/en') return p === h
   return p === h || p.startsWith(`${h}/`)
 }
+
+/** Whether a top-level link is the current destination: its own page or one of the sections it stands for. */
+export const isCurrent = (e: NavLinkItem, pathname: string) => isActive(e.href, pathname) || (e.also ?? []).some((h) => isActive(h, pathname))
 
 /** A group is active when one of its links is. */
 export function activeGroup(entries: NavEntry[], pathname: string): string | null {

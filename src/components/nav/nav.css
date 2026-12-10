@@ -27,8 +27,19 @@
 .ih-acc-list a { display: flex; align-items: center; min-block-size: 2.75rem; padding: .25rem .6rem; color: rgb(246 239 225 / .75); font-size: .95rem; }
 .ih-acc-list a[aria-current="page"] { color: #f2d68b; }
 .ih-acc-section { border-block-end: 1px solid rgb(217 180 90 / .1); }
-.ih-drawer-account { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: .6rem .8rem; border-block-end: 1px solid rgb(217 180 90 / .15); margin-block-end: .25rem; }
-.ih-drawer-account a, .ih-drawer-account button { flex: 1 1 auto; display: inline-flex; justify-content: center; align-items: center; min-block-size: 2.75rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .35); font-size: .9rem; }
-.ih-drawer-account .ih-drawer-primary { background: linear-gradient(135deg, #e9c46a, #b8862f); color: #070d1f; font-weight: 700; border-color: transparent; }
-.ih-drawer-account .ih-drawer-who { flex-basis: 100%; display: flex; align-items: center; gap: .6rem; font-weight: 700; padding-inline: .25rem; }
 @media (prefers-reduced-motion: reduce) { .ih-dd-panel { animation: none; } .ih-dd-chev { transition: none; } }
+
+/* Persian: the current destination in gold, icons beside the labels */
+.ih-dd-trigger .ih-ico { inline-size: 1.15rem; block-size: 1.15rem; opacity: .85; }
+.ih-dd-trigger[aria-current="page"] { color: #e9c46a; }
+
+/* phones: the five destinations as a bottom bar; the page keeps room for it */
+.ih-bottom { position: fixed; z-index: 45; inset-inline: 0; inset-block-end: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding-block-end: env(safe-area-inset-bottom, 0px); background: rgb(7 13 31 / .94); border-block-start: 1px solid rgb(217 180 90 / .2); backdrop-filter: blur(14px); }
+.ih-bottom-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-block-size: 3.5rem; font-size: .72rem; color: rgb(246 239 225 / .7); outline: none; }
+.ih-bottom-item:focus-visible { box-shadow: inset 0 0 0 2px #e9c46a; border-radius: .75rem; }
+.ih-bottom-item[aria-current="page"] { color: #e9c46a; font-weight: 700; }
+@media (min-width: 1024px) { .ih-bottom { display: none; } }
+@media (max-width: 1023.98px) {
+  :root:has(.ih-bottom) { --bottom-nav-h: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
+  body:has(.ih-bottom) { padding-block-end: var(--bottom-nav-h); }
+}

@@ -1,57 +1,40 @@
-/* The header menu: a short top row with grouped dropdowns on desktop, an accordion in the drawer on a phone, and the
- * account entry (guest: ورود / ثبت‌نام; signed in: the reader's name with پنل من … خروج). */
+/* The header: four destinations («امروز»، «کاروان»، «کاوش»، «من») and search. On a phone they sit in a bottom bar with
+ * icons and labels; on desktop in the top bar. The current one is gold. The account entry stays in the header
+ * (guest: ورود / ثبت‌نام; signed in: the reader's name with پنل من … خروج). Everything the old dropdowns held is on
+ * /explore. */
 import { accountTrigger, asNewVisitor, expect, openAccountMenu, registerAndVerify, test, unique } from './accounts'
 import { hydrated } from './fixtures'
 
 const isPhone = (testInfo: { project: { name: string } }) => testInfo.project.name === 'mobile'
+const DESTINATIONS = ['امروز', 'کاروان', 'کاوش', 'من']
 
 test.beforeEach(async ({ page }) => { await asNewVisitor(page) })
 
-test('desktop: a short top row; a group opens on click and by keyboard, and closes on Escape and outside clicks', async ({ page }, testInfo) => {
+test('desktop: the top bar has the four destinations and search; the current one is gold', async ({ page }, testInfo) => {
   test.skip(isPhone(testInfo), 'desktop header')
   await page.goto('/')
   await hydrated(page)
   const nav = page.getByRole('navigation', { name: 'ناوبری اصلی' })
-  await expect(nav).toBeVisible()
-  // top row: two links and four groups, nothing else
-  await expect(nav.locator(':scope > a, :scope > .ih-dd')).toHaveCount(6)
+  await expect(nav.getByRole('link')).toHaveText(DESTINATIONS)
+  await expect(page.getByRole('button', { name: 'جست‌وجو (Ctrl+K)' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'ناوبری پایین' })).toBeHidden()
   const box = await nav.boundingBox()
   expect(box!.height, 'the top row fits on one line').toBeLessThan(60)
-
-  const history = nav.getByRole('button', { name: 'تاریخ' })
-  await history.click()
-  await expect(history).toHaveAttribute('aria-expanded', 'true')
-  const menu = nav.getByTestId('nav-history').getByRole('menu')
-  await expect(menu.getByRole('menuitem', { name: 'فرمانروایان' })).toBeVisible()
-  // opening another group closes the first
-  await nav.getByRole('button', { name: 'رویدادها' }).click()
-  await expect(history).toHaveAttribute('aria-expanded', 'false')
-  await page.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
-  await expect(nav.getByRole('button', { name: 'رویدادها' })).toHaveAttribute('aria-expanded', 'false')
-
-  // keyboard: ArrowDown opens on the first item, arrows move, Escape returns to the trigger
-  await history.focus()
-  await page.keyboard.press('ArrowDown')
-  await expect(menu.getByRole('menuitem').first()).toBeFocused()
-  await page.keyboard.press('ArrowDown')
-  await expect(menu.getByRole('menuitem').nth(1)).toBeFocused()
-  await page.keyboard.press('End')
-  await expect(menu.getByRole('menuitem').last()).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(history).toBeFocused()
-  await expect(menu).toBeHidden()
-  // Enter on a focused trigger opens it on the first item, and Enter follows the link
-  await page.keyboard.press('Enter')
-  await expect(menu.getByRole('menuitem').first()).toBeFocused()
-  await page.keyboard.press('ArrowDown')
-  await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/kings$/)
-  await expect(menu).toBeHidden()
-  await expect(history).toHaveClass(/ih-dd-active/)
+  const caravan = nav.getByRole('link', { name: 'کاروان' })
+  await expect(caravan).toHaveAttribute('aria-current', 'page')
+  const gold = await caravan.evaluate((el) => getComputedStyle(el).color)
+  const plain = await nav.getByRole('link', { name: 'کاوش' }).evaluate((el) => getComputedStyle(el).color)
+  expect(gold).not.toBe(plain)
+  await nav.getByRole('link', { name: 'کاوش' }).click()
+  await expect(page).toHaveURL(/\/explore$/)
+  await expect(nav.getByRole('link', { name: 'کاوش' })).toHaveAttribute('aria-current', 'page')
+  await expect(caravan).not.toHaveAttribute('aria-current', 'page')
+  // «من» is current on the reader's own pages
+  await page.goto('/birthday')
+  await expect(nav.getByRole('link', { name: 'من' })).toHaveAttribute('aria-current', 'page')
 })
 
-test('desktop: the guest account menu offers ورود and ثبت‌نام', async ({ page }, testInfo) => {
-  test.skip(isPhone(testInfo), 'desktop header')
+test('the guest account menu (desktop and phone) offers ورود and ثبت‌نام', async ({ page }) => {
   await page.goto('/')
   await hydrated(page)
   await expect(accountTrigger(page)).toHaveAccessibleName('ورود یا ثبت‌نام')
@@ -61,38 +44,42 @@ test('desktop: the guest account menu offers ورود and ثبت‌نام', asyn
   await expect(page).toHaveURL(/\/account\/register$/)
 })
 
-test('phone: the drawer is an accordion with the account links on top', async ({ page }, testInfo) => {
-  test.skip(!isPhone(testInfo), 'mobile drawer')
-  await page.goto('/')
+test('phone: a bottom bar with icons and labels, 44px targets, nothing hidden under it', async ({ page }, testInfo) => {
+  test.skip(!isPhone(testInfo), 'mobile bar')
+  await page.goto('/explore')
   await hydrated(page)
   await expect(page.getByRole('navigation', { name: 'ناوبری اصلی' })).toBeHidden()
-  const toggle = page.getByRole('button', { name: 'منو', exact: true })
-  await toggle.click()
-  const drawer = page.locator('#mobile-nav')
-  await expect(drawer.getByRole('link', { name: 'ورود', exact: true })).toBeVisible()
-  await expect(drawer.getByRole('link', { name: 'ثبت‌نام' })).toBeVisible()
-  const events = drawer.getByRole('button', { name: 'رویدادها' })
-  await expect(events).toHaveAttribute('aria-expanded', 'false')
-  await expect(drawer.getByRole('link', { name: 'انقلاب مشروطه' })).toBeHidden()
-  await events.tap()
-  await expect(events).toHaveAttribute('aria-expanded', 'true')
-  // only one section open at a time
-  await drawer.getByRole('button', { name: 'کاوش' }).tap()
-  await expect(events).toHaveAttribute('aria-expanded', 'false')
-  await drawer.getByRole('link', { name: 'ایران من' }).tap()
-  await expect(page).toHaveURL(/\/provinces$/)
-  await expect(drawer).toBeHidden()
-  // the drawer reopens with the current section expanded; Escape closes it
-  await toggle.click()
-  await expect(drawer.getByRole('button', { name: 'کاوش' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'منو', exact: true })).toHaveCount(0)
+  const bar = page.getByRole('navigation', { name: 'ناوبری پایین' })
+  await expect(bar).toBeVisible()
+  await expect(bar.getByRole('link')).toHaveText(DESTINATIONS)
+  for (const el of await bar.locator('a, button').all()) {
+    const b = (await el.boundingBox())!
+    expect(b.height).toBeGreaterThanOrEqual(44)
+    expect(b.width).toBeGreaterThanOrEqual(44)
+    await expect(el.locator('svg')).toHaveCount(1)
+  }
+  const vp = page.viewportSize()!
+  const barBox = (await bar.boundingBox())!
+  expect(Math.round(barBox.y + barBox.height)).toBe(vp.height)
+  await expect(bar.getByRole('link', { name: 'کاوش' })).toHaveAttribute('aria-current', 'page')
+  // the page's end is not covered: the body leaves room for the bar
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  const footer = page.locator('footer.site-footer')
+  const fb = (await footer.boundingBox())!
+  expect(fb.y + fb.height).toBeLessThanOrEqual(barBox.y + 2)
+  // search opens from the bar
+  await bar.getByRole('button', { name: 'جست‌وجو' }).tap()
+  await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(drawer).toBeHidden()
-  // the whole drawer fits the phone's width
+  await bar.getByRole('link', { name: 'امروز' }).tap()
+  await expect(page).toHaveURL(/\/today$/)
+  await expect(bar.getByRole('link', { name: 'امروز' })).toHaveAttribute('aria-current', 'page')
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
 
-test('signed in: the header shows the reader\'s name and the account links, on desktop and in the drawer', async ({ page }, testInfo) => {
+test('signed in: the header shows the reader\'s name and the account links, on desktop and on a phone', async ({ page }, testInfo) => {
   const name = 'مریم منو'
   await registerAndVerify(page, unique('menu'), 'menu-gardens-2026', name)
   await page.goto('/')
@@ -113,15 +100,7 @@ test('signed in: the header shows the reader\'s name and the account links, on d
   await page.getByRole('menuitem', { name: 'پروفایل' }).click()
   await expect(page).toHaveURL(/\/u\/[^/]+$/)
   await expect(page.locator('h1.ih-p-name')).toHaveText(name)
-  if (isPhone(testInfo)) {
-    await page.getByRole('button', { name: 'منو', exact: true }).click()
-    const who = page.locator('#mobile-nav .ih-drawer-account')
-    await expect(who).toContainText(name)
-    await expect(who.getByRole('link', { name: 'پنل من' })).toBeVisible()
-    await who.getByRole('button', { name: 'خروج' }).tap()
-  } else {
-    await openAccountMenu(page)
-    await page.getByRole('menuitem', { name: 'خروج' }).click()
-  }
+  await openAccountMenu(page)
+  await page.getByRole('menuitem', { name: 'خروج' }).click()
   await expect(trigger).toHaveAccessibleName('ورود یا ثبت‌نام')
 })
