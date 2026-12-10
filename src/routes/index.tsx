@@ -18,6 +18,7 @@ import { DynastyRiver } from '../components/home/DynastyRiver'
 import { FeaturedPicks } from '../components/home/FeaturedPicks'
 import { DailySection } from '../components/daily/DailySection'
 import { YourPath } from '../components/progress/YourPath'
+import { PassportHint } from '../components/passport/PassportHint'
 import { FollowCta } from '../components/follow/FollowCta'
 import { getJourneys } from '../server/engageApi'
 
@@ -119,6 +120,7 @@ function Home() {
       <DeyBanner />
       <DailySection />
       <YourPath journeys={data.journeys} />
+      <PassportHint where="home" wrap="mx-auto max-w-7xl px-4 pt-8" />
       <section id="river" aria-labelledby="river-h" className="scroll-mt-20 mx-auto max-w-7xl px-4 pt-20">
         <Reveal>
           <p className="text-center text-sm font-bold tracking-[0.2em] text-turquoise-soft">پنج هزار سال در یک نگاه</p>
