@@ -3,7 +3,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { onThisDay } from './daily/onThisDay'
 import type { OnThisDay } from '../lib/daily/types'
-import { buildPuzzle, guessable, judge, reveal } from './daily/chistan'
+import { buildPuzzle, choiceQuiz, guessable, judge, reveal, type ChoiceQuiz } from './daily/chistan'
 import { FIRST_DAY, type Feedback, type Reveal } from '../lib/chistan/game'
 import { isoDate, parseIso, tehranToday } from '../lib/daily/calendar'
 
@@ -40,3 +40,8 @@ export const judgeChistan = createServerFn({ method: 'GET' })
 export const revealChistan = createServerFn({ method: 'GET' })
   .validator(dateInput)
   .handler(async ({ data }): Promise<Reveal | null> => (data.date ? reveal(data.date) : null))
+
+/** the home page's three-choice form of the day's riddle (the answer stays on the server; judge it with judgeChistan) */
+export const getChistanChoice = createServerFn({ method: 'GET' })
+  .validator(dateInput)
+  .handler(async ({ data }): Promise<ChoiceQuiz | null> => (data.date ? choiceQuiz(data.date) : null))

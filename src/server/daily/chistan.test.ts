@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildPuzzle, FIGURES, figureFor, guessable, judge, LEADS, leadFor, pickEvents, reveal } from './chistan'
+import { buildPuzzle, choiceQuiz, FIGURES, figureFor, guessable, judge, LEADS, leadFor, pickEvents, reveal } from './chistan'
 import { dateOfNumber, HIDDEN } from '../../lib/chistan/game'
 import { findGuessable } from '../../lib/chistan/pick'
 
@@ -86,4 +86,18 @@ test('the guessable list is in time order and every alias differs from the name'
   const list = guessable()
   assert.ok(list.every((g, i) => i === 0 || list[i - 1].start <= g.start))
   assert.ok(list.every((g) => !g.aliases || g.aliases.every((a) => a !== g.name)))
+})
+
+test('the home page\'s three choices: one answer, two from other dynasties, the same for everyone on a day', () => {
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const date = dateOfNumber(n)
+    const q = choiceQuiz(date)
+    assert.equal(q.options.length, 3)
+    assert.equal(new Set(q.options.map((o) => o.id)).size, 3, date)
+    const right = q.options.filter((o) => judge(date, o.id)?.correct)
+    assert.equal(right.length, 1, `${date}: exactly one right answer`)
+    for (const o of q.options) if (o !== right[0]) assert.equal(judge(date, o.id)?.sameDynasty, false, `${date}: ${o.name} shares the answer's dynasty`)
+    assert.deepEqual(choiceQuiz(date), q)
+    assert.ok(!q.clue.text.includes(right[0].name), 'the clue does not name the answer')
+  }
 })
