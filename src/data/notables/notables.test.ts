@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { cleanNotables, parseWikidataDay, type RawRow } from './build'
+import { NAMESPACED, cleanNotables, parseWikidataDay, type RawRow } from './build'
 import { articleUrl, notables, notablesOn, wikidataUrl } from '.'
 
 const row = (o: Partial<RawRow>): RawRow => ({ item: 'http://www.wikidata.org/entity/Q1', label: 'نام', desc: 'شاعر ایرانی', kind: 'birth', time: '1950-03-21T00:00:00Z', links: 10, fa: 'نام', ...o })
@@ -62,4 +62,10 @@ test('a day\'s notables: most notable first; the source links are the Wikipedia 
   for (let i = 1; i < day.length; i++) assert.ok(day[i - 1].links >= day[i].links)
   assert.equal(articleUrl({ article: 'محمدرضا پهلوی' }), 'https://fa.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7_%D9%BE%D9%87%D9%84%D9%88%DB%8C')
   assert.equal(wikidataUrl({ q: 'Q1' }), 'https://www.wikidata.org/wiki/Q1')
+})
+
+test('a Wikipedia project page is never a notable: the build drops it, and none is in the data', () => {
+  const out = cleanNotables([row({ item: 'http://www.wikidata.org/entity/Q9', kind: 'event', label: 'مسابقه', fa: 'ویکی\u200cپدیا:مسابقه مقاله\u200cنویسی' })], 2026)
+  assert.deepEqual(out, [])
+  assert.deepEqual(notables.filter((n) => NAMESPACED.test(n.article)).map((n) => n.q), [])
 })
