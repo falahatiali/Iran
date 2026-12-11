@@ -4,8 +4,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { choosePath } from '../../lib/home/caravan'
 import { PATH_IDS, PATHS, type PathId } from '../../lib/home/caravanPaths'
 import { localDay } from '../../lib/home/localDay'
-import { fa } from '../../lib/format'
-import type { GatewayCounts } from '../../lib/home/gateway'
+import { count, type GatewayCounts } from '../../lib/home/gateway'
 import { trackEvent } from '../../lib/metrics'
 import { CaravanRoute } from './CaravanRoute'
 import { caravanStore } from './caravanStore'
@@ -43,7 +42,7 @@ export function NewVisitor({ counts }: { counts: GatewayCounts }) {
             <p className="hm-sub">مسافر کاروانی شو که از شوش راه افتاده است. هر روز یک منزل، یک داستان، یک مُهر.</p>
             <ul className="hm-stats" aria-label="آنچه در این سایت هست">
               {STATS.map(([key, label, href]) => (
-                <li key={key}><a href={href} onClick={() => trackEvent('home_section_click', { section: 'hero', to: href })}><b>{fa(counts[key])}</b><span>{label}</span></a></li>
+                <li key={key}><a href={href} onClick={() => trackEvent('home_section_click', { section: 'hero', to: href })}><b>{count(counts[key])}</b><span>{label}</span></a></li>
               ))}
             </ul>
             <div className="hm-hero-cta">

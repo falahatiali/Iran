@@ -4,7 +4,7 @@
  * credited where it is shown. */
 import type { CSSProperties } from 'react'
 import { fa, range, year } from '../../lib/format'
-import type { Gateway as GatewayData, GatewayCard, GatewayLink, GatewayPhoto } from '../../lib/home/gateway'
+import { count, type Gateway as GatewayData, type GatewayCard, type GatewayLink, type GatewayPhoto } from '../../lib/home/gateway'
 import { trackEvent } from '../../lib/metrics'
 import { sitePage } from '../../lib/sitePages'
 import { TodayLeaf } from './TodayLeaf'
@@ -30,7 +30,7 @@ function SectionHead({ id, kicker, title, more }: { id: string; kicker: string; 
 function DynastyRiver({ g }: { g: GatewayData }) {
   return (
     <section className="gw-sec gw-river" aria-labelledby="gw-river-h">
-      <SectionHead id="gw-river-h" kicker={`${fa(g.counts.dynasties)} دودمان، به ترتیب زمان`} title="رود دودمان‌ها" more={{ href: '/explore', label: 'همه با فرمانروایانشان', section: 'river' }} />
+      <SectionHead id="gw-river-h" kicker={`${count(g.counts.dynasties)} دودمان، به ترتیب زمان`} title="رود دودمان‌ها" more={{ href: '/explore', label: 'همه با فرمانروایانشان', section: 'river' }} />
       <ol className="gw-river-list">
         {g.dynasties.map((d, i) => (
           <li key={d.slug} style={{ '--c': d.accent } as CSSProperties}>
@@ -69,7 +69,7 @@ function Journeys({ g }: { g: GatewayData }) {
 function Mosaic({ g }: { g: GatewayData }) {
   return (
     <section className="gw-sec gw-mosaic-sec" aria-labelledby="gw-mosaic-h">
-      <SectionHead id="gw-mosaic-h" kicker={`${fa(g.counts.dossiers)} پروندهٔ فرمانروا، با نقشه و منبع`} title="پرونده‌های برگزیده، از هر دودمان یکی" more={{ href: '/kings', label: 'همهٔ فرمانروایان', section: 'mosaic' }} />
+      <SectionHead id="gw-mosaic-h" kicker={`${count(g.counts.dossiers)} پروندهٔ فرمانروا، با نقشه و منبع`} title="پرونده‌های برگزیده، از هر دودمان یکی" more={{ href: '/kings', label: 'همهٔ فرمانروایان', section: 'mosaic' }} />
       <ul className="gw-mosaic">
         {g.dossiers.map((d) => (
           <li key={d.slug}>
@@ -94,7 +94,7 @@ function Aside({ g }: { g: GatewayData }) {
     <aside className="gw-aside" aria-label="امروز و راه‌های کوتاه">
       <TodayLeaf />
       <section className="gw-card gw-events" aria-labelledby="gw-ev-h">
-        <p className="gw-kicker" id="gw-ev-h">نقطه‌های عطف، از {fa(g.counts.events)} رویداد</p>
+        <p className="gw-kicker" id="gw-ev-h">نقطه‌های عطف، از {count(g.counts.events)} رویداد</p>
         <ol>
           {g.events.map((e) => (
             <li key={e.id}>
@@ -130,18 +130,18 @@ interface Room { key: string; count?: string; links?: GatewayLink[]; accent: str
 function Rooms({ g }: { g: GatewayData }) {
   const c = g.counts
   const rooms: Room[] = [
-    { key: 'kings', accent: '#d9b45a', count: `${fa(c.dynasties)} دودمان · ${fa(c.rulers)} فرمانروا`, links: g.dynasties.filter((d) => d.rulers >= 8).slice(0, 4).map((d) => ({ href: `/dynasty/${d.slug}`, title: d.name })) },
-    { key: 'timeline', accent: '#c8402a', count: `${fa(c.events)} رویداد`, links: g.events.slice(0, 3).map((e) => ({ href: `/timeline?ev=${encodeURIComponent(e.id)}`, title: e.title })) },
-    { key: 'civilizations', accent: '#8fbf6a', count: `${fa(c.civilizations)} تمدن`, links: g.civilizations.slice(0, 4) },
-    { key: 'festivals', accent: '#ffb35c', count: `${fa(c.festivals)} جشن`, links: g.festivals },
-    { key: 'shahnameh', accent: '#2ec4b6', count: `${fa(c.stories)} داستان`, links: g.stories.slice(0, 4) },
-    { key: 'library', accent: '#b9a7ff', count: `${fa(c.books)} کتاب`, links: g.books.slice(0, 4) },
-    { key: 'name', accent: '#e8c766', count: `${fa(c.names)} نام`, links: g.names.slice(0, 5) },
-    { key: 'cities', accent: '#62c6ff', count: `${fa(c.cities)} شهر`, links: g.cities.slice(0, 5) },
-    { key: 'provinces', accent: '#4fd1c5', count: `${fa(c.provinces)} استان` },
+    { key: 'kings', accent: '#d9b45a', count: `${count(c.dynasties)} دودمان · ${count(c.rulers)} فرمانروا`, links: g.dynasties.filter((d) => d.rulers >= 8).slice(0, 4).map((d) => ({ href: `/dynasty/${d.slug}`, title: d.name })) },
+    { key: 'timeline', accent: '#c8402a', count: `${count(c.events)} رویداد`, links: g.events.slice(0, 3).map((e) => ({ href: `/timeline?ev=${encodeURIComponent(e.id)}`, title: e.title })) },
+    { key: 'civilizations', accent: '#8fbf6a', count: `${count(c.civilizations)} تمدن`, links: g.civilizations.slice(0, 4) },
+    { key: 'festivals', accent: '#ffb35c', count: `${count(c.festivals)} جشن`, links: g.festivals },
+    { key: 'shahnameh', accent: '#2ec4b6', count: `${count(c.stories)} داستان`, links: g.stories.slice(0, 4) },
+    { key: 'library', accent: '#b9a7ff', count: `${count(c.books)} کتاب`, links: g.books.slice(0, 4) },
+    { key: 'name', accent: '#e8c766', count: `${count(c.names)} نام`, links: g.names.slice(0, 5) },
+    { key: 'cities', accent: '#62c6ff', count: `${count(c.cities)} شهر`, links: g.cities.slice(0, 5) },
+    { key: 'provinces', accent: '#4fd1c5', count: `${count(c.provinces)} استان` },
     { key: 'cylinder', accent: '#d9b45a' },
     { key: 'today', accent: '#c8402a' },
-    { key: 'journeys', accent: '#2ec4b6', count: `${fa(g.journeys.length)} سفر` },
+    { key: 'journeys', accent: '#2ec4b6', count: `${count(g.journeys.length)} سفر` },
   ]
   return (
     <section className="gw-sec" id="hm-all" aria-labelledby="gw-rooms-h">
@@ -199,8 +199,8 @@ export function Gateway({ g }: { g: GatewayData }) {
       </div>
       <Rooms g={g} />
       <div className="gw-pair">
-        <PhotoRow id="gw-civ-h" section="civ" kicker="پیش از دودمان‌ها" title={sitePage('civilizations').fa.label} more={{ href: '/civilizations', label: `هر ${fa(g.counts.civilizations)} تمدن` }} cards={g.civilizations} />
-        <PhotoRow id="gw-fest-h" section="festivals" kicker="گاه‌شمار شادی" title={sitePage('festivals').fa.label} more={{ href: '/festivals', label: `هر ${fa(g.counts.festivals)} جشن` }} cards={g.festivals} />
+        <PhotoRow id="gw-civ-h" section="civ" kicker="پیش از دودمان‌ها" title={sitePage('civilizations').fa.label} more={{ href: '/civilizations', label: `هر ${count(g.counts.civilizations)} تمدن` }} cards={g.civilizations} />
+        <PhotoRow id="gw-fest-h" section="festivals" kicker="گاه‌شمار شادی" title={sitePage('festivals').fa.label} more={{ href: '/festivals', label: `هر ${count(g.counts.festivals)} جشن` }} cards={g.festivals} />
       </div>
       <Journeys g={g} />
     </div>

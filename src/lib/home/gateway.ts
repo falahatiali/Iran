@@ -27,6 +27,9 @@ export interface Gateway {
   journeys: GatewayJourney[]
 }
 
+/** a count in Persian digits with the Persian thousands separator: 1287 → «۱٬۲۸۷» */
+export const count = (n: number) => n.toLocaleString('fa-IR')
+
 /** `n` items spread evenly over a list (first and last included), keeping order */
 export function spread<T>(items: readonly T[], n: number): T[] {
   if (items.length <= n) return [...items]

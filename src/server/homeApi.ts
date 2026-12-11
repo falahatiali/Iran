@@ -49,7 +49,7 @@ export async function buildGateway(): Promise<Gateway> {
       const p = CIV_PHOTOS[c.slug]?.[0]
       return p ? [{ href: `/civilizations/${c.slug}`, title: c.name, sub: c.spanLabel, photo: { src: p.src, alt: p.caption, credit: credit(p.author, p.license) } }] : []
     }).slice(0, 6),
-    festivals: FESTIVALS.filter((f) => f.kind === 'great').flatMap((f) => {
+    festivals: [...FESTIVALS].sort((a, b) => Number(b.kind === 'great') - Number(a.kind === 'great')).flatMap((f) => {
       const p = FESTIVAL_PHOTOS[f.slug]?.[0]
       return p ? [{ href: `/festivals/${f.slug}`, title: f.name, sub: f.dateLabel, photo: { src: p.src.replace(/\.webp$/, '-640.webp'), alt: p.caption, credit: credit(p.author, p.license) } }] : []
     }).slice(0, 4),
