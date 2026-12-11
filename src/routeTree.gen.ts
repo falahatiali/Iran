@@ -18,6 +18,7 @@ import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FollowingRouteImport } from './routes/following'
+import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as MeRouteImport } from './routes/me'
@@ -165,6 +166,11 @@ const ExploreRoute = ExploreRouteImport.update({
 const FollowingRoute = FollowingRouteImport.update({
   id: '/following',
   path: '/following',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthzRoute = HealthzRouteImport.update({
+  id: '/healthz',
+  path: '/healthz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneysRoute = JourneysRouteImport.update({
@@ -703,6 +709,7 @@ export interface FileRoutesByFullPath {
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -815,6 +822,7 @@ export interface FileRoutesByTo {
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -930,6 +938,7 @@ export interface FileRoutesById {
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
@@ -1046,6 +1055,7 @@ export interface FileRouteTypes {
     | '/darius'
     | '/explore'
     | '/following'
+    | '/healthz'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -1158,6 +1168,7 @@ export interface FileRouteTypes {
     | '/darius'
     | '/explore'
     | '/following'
+    | '/healthz'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -1272,6 +1283,7 @@ export interface FileRouteTypes {
     | '/darius'
     | '/explore'
     | '/following'
+    | '/healthz'
     | '/journeys'
     | '/kings'
     | '/me'
@@ -1387,6 +1399,7 @@ export interface RootRouteChildren {
   DariusRoute: typeof DariusRoute
   ExploreRoute: typeof ExploreRoute
   FollowingRoute: typeof FollowingRoute
+  HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   MeRoute: typeof MeRoute
@@ -1545,6 +1558,13 @@ declare module '@tanstack/react-router' {
       path: '/following'
       fullPath: '/following'
       preLoaderRoute: typeof FollowingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/healthz': {
+      id: '/healthz'
+      path: '/healthz'
+      fullPath: '/healthz'
+      preLoaderRoute: typeof HealthzRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journeys': {
@@ -2319,6 +2339,7 @@ const rootRouteChildren: RootRouteChildren = {
   DariusRoute: DariusRoute,
   ExploreRoute: ExploreRoute,
   FollowingRoute: FollowingRoute,
+  HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   MeRoute: MeRoute,
@@ -2416,12 +2437,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
