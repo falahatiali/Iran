@@ -2,6 +2,23 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-11 — Navigation: the sections named in the header, a «فهرست» sheet on phones, a footer in columns
+
+**Directive:** owner («the menus can be much better»). The header showed four words and hid everything else behind «کاوش»; a reader could not see that the site has a timeline, a library, the Shahnameh, festivals, names or cities, and did not know where they were once inside one of them.
+
+**Done in this pass**
+
+- One list for every menu (`src/components/nav/menu.ts`): three groups, «تاریخ»، «فرهنگ و ادب» and «من», each made of titled sections. Labels and hints come from the `/explore` catalog, so a page has one name everywhere. The header panels, the phone's sheet and the footer columns are all drawn from it.
+- Desktop header: «امروز»، «کاروان», the three groups, «کاوش». A group opens a panel with its sections side by side and a way out to the full list. The current place carries a gold lozenge, also on pages that are in no list (`/king/…`, `/dynasty/…`, `/event/…`, `/province/…`). A panel that would leave the window slides back inside it (1024px checked). Keyboard as before: arrows, Home/End, Escape.
+- Phones: the bottom bar is «امروز»، «کاروان»، «فهرست», search, «من». «فهرست» opens a sheet from the bottom with every section (a modal dialog: focus held inside, Escape and the shade close it, the page behind does not scroll, focus returns to the button). The current page is marked in it, and «فهرست» itself is lit on any page that is none of the bar's own.
+- Footer (Persian): the single list of sixteen links became four titled columns («تاریخ»، «فرهنگ و ادب»، «سفر من»، «هر روز») beside the key events; the licence line and cookie settings moved to a strip below. No link was removed; the dynasties list, «امروز», the passport, following, the quiz, «کاوش» and the privacy note were added.
+- `/explore`: the list of all dynasties has the anchor `#dynasties`, the target of «دودمان‌ها و فرمانروایان».
+- Motion is transform and opacity only and stops under `prefers-reduced-motion`. No new dependency; the sheet is rendered only while open.
+
+**Tests:** `src/components/nav/menu.test.ts` (no catalog page is missing from the header or the sheet, one label per page, footer keeps its old links, which group a path lights); `e2e/menu.spec.ts` (top row on one line at 1280 and 1024, panels inside the window, every major section reachable, keyboard walk, the bar's 44px targets, the sheet's content, focus trap, scroll lock and closing, footer columns).
+
+**Not touched:** the home page and its own footer, the caravan, the account menu's entries, the English menu (same data shape, same look).
+
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
 **Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.

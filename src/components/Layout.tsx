@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react'
 import { localeFromPath, siblingLocalePath } from '../lib/i18n'
 import { isLocaleEnabled } from '../lib/locales'
 import { ScrollProgress } from './ScrollProgress'
@@ -11,7 +11,8 @@ import { AccountButton } from './account/AccountButton'
 import { NavIcon } from './nav/NavIcon'
 import { Dropdown } from './nav/Dropdown'
 import { NavLink } from './nav/NavLink'
-import { activeGroup, isActive, isCurrent, navFor } from './nav/menu'
+import { NavSheet, SHEET_ID } from './nav/NavSheet'
+import { activeGroup, FA_BAR, footerColumns, groupItems, isActive, isCurrent, navFor, sheetSections, type NavLinkItem } from './nav/menu'
 import './nav/nav.css'
 
 // The search dialog and its index (all dynasties, rulers, events and places) load on first use, not with every page.
@@ -34,13 +35,14 @@ export function Header() {
     return () => window.removeEventListener('keydown', k)
   }, [])
   const nav = navFor(locale)
-  // Persian: five destinations, a bottom bar on phones instead of the drawer
+  // Persian: a bottom bar on phones instead of the drawer; its «فهرست» button opens every section in a sheet
   const bottomBar = locale === 'fa'
   const current = activeGroup(nav, pathname)
   const [dd, setDd] = useState<string | null>(null)
   const [acc, setAcc] = useState<string | null>(current)
+  const [sheet, setSheet] = useState(false)
   // a page change closes every menu
-  useEffect(() => { setDd(null); setMenu(false) }, [pathname])
+  useEffect(() => { setDd(null); setMenu(false); setSheet(false) }, [pathname])
   useEffect(() => {
     if (!menu) return
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); document.getElementById('mobile-nav-toggle')?.focus() } }
@@ -48,6 +50,11 @@ export function Header() {
     return () => window.removeEventListener('keydown', esc)
   }, [menu])
   const here = (href: string) => (isActive(href, pathname) ? ('page' as const) : undefined)
+  const topLinks = nav.filter((e): e is Extract<typeof e, { kind: 'link' }> => e.kind === 'link')
+  // the sheet's large tiles: the plain destinations of the top row
+  const doors: NavLinkItem[] = topLinks
+  // on a page that none of the bar's destinations stands for, «فهرست» is the lit one: the reader is somewhere in the list
+  const inList = bottomBar && !FA_BAR.some((l) => isCurrent(l, pathname))
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] glass rounded-lg px-6 py-3 min-w-11 min-h-11">{locale === 'en' ? 'Skip to content' : 'پرش به محتوا'}</a>
@@ -58,13 +65,21 @@ export function Header() {
             {nav.map((e) => e.kind === 'link' ? (
               <NavLink key={e.href} href={e.href} title={e.hint} aria-current={isCurrent(e, pathname) ? 'page' : undefined} className={`ih-dd-trigger ${isCurrent(e, pathname) ? 'ih-dd-active' : ''}`}>{e.icon && <NavIcon kind={e.icon} />}{e.label}</NavLink>
             ) : (
-              <Dropdown key={e.id} testId={`nav-${e.id}`} label={e.label} special={e.special} active={current === e.id} open={dd === e.id} onOpenChange={(o) => setDd(o ? e.id : null)}>
-                {e.items.map((i) => (
-                  <NavLink key={i.href} role="menuitem" tabIndex={-1} href={i.href} aria-current={here(i.href)} className="ih-dd-item" onClick={() => setDd(null)}>
-                    <span>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</span>
-                    {i.hint && <small>{i.hint}</small>}
-                  </NavLink>
-                ))}
+              <Dropdown key={e.id} testId={`nav-${e.id}`} label={<>{e.icon && <NavIcon kind={e.icon} />}{e.label}</>} special={e.special} active={current === e.id} open={dd === e.id} onOpenChange={(o) => setDd(o ? e.id : null)} panelClassName={e.sections.length > 1 ? 'ih-mega' : ''}>
+                <div className="ih-mega-grid" style={{ '--cols': e.sections.length } as CSSProperties}>
+                  {e.sections.map((sec, n) => (
+                    <div key={sec.title ?? n} role="group" aria-label={sec.title} className="ih-mega-sec">
+                      {sec.title && <p className="ih-mega-title" aria-hidden="true">{sec.title}</p>}
+                      {sec.items.map((i) => (
+                        <NavLink key={i.href} role="menuitem" tabIndex={-1} href={i.href} aria-current={here(i.href)} className="ih-dd-item" onClick={() => setDd(null)}>
+                          <span>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</span>
+                          {i.hint && <small>{i.hint}</small>}
+                        </NavLink>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                {locale === 'fa' && <NavLink role="menuitem" tabIndex={-1} href="/explore" className="ih-mega-all" onClick={() => setDd(null)}>همهٔ بخش‌های سایت در «کاوش»</NavLink>}
               </Dropdown>
             ))}
           </nav>
@@ -80,7 +95,7 @@ export function Header() {
               </a>
             )}
             <button onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} className={`${bottomBar ? 'hidden lg:flex' : 'flex'} glass rounded-full px-5 py-2.5 text-sm items-center gap-2 hover:border-gold/60 transition-colors min-h-11 min-w-11`} aria-label={locale === 'en' ? 'Search (Ctrl+K)' : 'جست‌وجو (Ctrl+K)'}>
-              <span aria-hidden="true">⌕</span><span className="hidden sm:inline text-ivory/70">{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden lg:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
+              <span aria-hidden="true">⌕</span><span className={`hidden ${bottomBar ? 'xl:inline' : 'sm:inline'} text-ivory/70`}>{locale === 'en' ? 'Search' : 'جست‌وجو'}</span><kbd className="hidden xl:inline text-[0.65rem] text-ivory/40">Ctrl K</kbd>
             </button>
             {locale === 'fa' && <AccountButton open={dd === 'account'} onOpenChange={(o) => setDd(o ? 'account' : null)} />}
             {!bottomBar && <button id="mobile-nav-toggle" type="button" className="lg:hidden glass rounded-full size-11" aria-expanded={menu} aria-controls="mobile-nav" aria-label={locale === 'en' ? 'Menu' : 'منو'} onClick={() => setMenu((m) => !m)}>☰</button>}
@@ -97,7 +112,7 @@ export function Header() {
                   <svg className="ih-dd-chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </button>
                 <ul id={`acc-${e.id}`} className="ih-acc-list" hidden={acc !== e.id}>
-                  {e.items.map((i) => (
+                  {groupItems(e).map((i) => (
                     <li key={i.href}><NavLink href={i.href} aria-current={here(i.href)} onClick={() => setMenu(false)}>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</NavLink></li>
                   ))}
                 </ul>
@@ -109,16 +124,25 @@ export function Header() {
       </header>
       {bottomBar && (
         <nav aria-label="ناوبری پایین" className="ih-bottom lg:hidden">
-          {nav.map((e) => e.kind === 'link' && (
+          {FA_BAR.slice(0, 2).map((e) => (
             <NavLink key={e.href} href={e.href} aria-current={isCurrent(e, pathname) ? 'page' : undefined} className="ih-bottom-item">
               {e.icon && <NavIcon kind={e.icon} />}<span>{e.label}</span>
             </NavLink>
           ))}
+          <button id="nav-sheet-toggle" type="button" className="ih-bottom-item ih-bottom-list" data-active={inList || undefined} aria-haspopup="dialog" aria-expanded={sheet} aria-controls={SHEET_ID} onClick={() => setSheet(true)}>
+            <NavIcon kind="menu" /><span>فهرست</span>
+          </button>
           <button type="button" className="ih-bottom-item" onClick={openSearch} onPointerEnter={prefetchSearch} onFocus={prefetchSearch} aria-label="جست‌وجو">
             <NavIcon kind="search" /><span aria-hidden="true">جست‌وجو</span>
           </button>
+          {FA_BAR.slice(2).map((e) => (
+            <NavLink key={e.href} href={e.href} aria-current={isCurrent(e, pathname) ? 'page' : undefined} className="ih-bottom-item">
+              {e.icon && <NavIcon kind={e.icon} />}<span>{e.label}</span>
+            </NavLink>
+          ))}
         </nav>
       )}
+      {sheet && bottomBar && <NavSheet title="فهرست سایت" closeLabel="بستن فهرست" doors={doors} sections={sheetSections(locale)} pathname={pathname} onClose={() => setSheet(false)} returnTo="nav-sheet-toggle" />}
       {searchUsed && <Suspense fallback={null}><SearchDialog open={open} onClose={() => setOpen(false)} /></Suspense>}
     </>
   )
@@ -186,24 +210,9 @@ export function Footer() {
         { href: '/en/property', label: 'Property rights' },
         { href: '/en/about', label: 'Method and sources' },
       ]
-    : [
-        { href: '/start', label: 'از اینجا شروع کنید' },
-        { href: '/chistan', label: 'چیستان تاریخ' },
-        { href: '/birthday', label: 'تولد تو در تاریخ ایران' },
-        { href: '/name', label: 'نام تو در تاریخ' },
-        { href: '/journeys', label: 'سفرها' },
-        { href: '/provinces', label: 'ایران من' },
-        { href: '/library', label: 'کتابخانهٔ ادبیات' },
-        { href: '/civilizations', label: 'تمدن‌های کهن' },
-        { href: '/festivals', label: 'جشن‌های ایرانی' },
-        { href: '/shahnameh', label: 'شاهنامه' },
-        { href: '/cylinder', label: 'استوانهٔ کوروش' },
-        { href: '/archives', label: 'بایگانی تخت‌جمشید' },
-        { href: '/timeline', label: 'گاه‌شمار سراسری' },
-        { href: '/kings', label: 'فرمانروایان در یک نگاه' },
-        { href: '/property', label: 'حقوق مالکیت' },
-        { href: '/about', label: 'روش‌شناسی و منابع' },
-      ]
+    : []
+  // Persian: the same sections as the header's panels and the phone's list, as columns
+  const columns = isEn ? [] : footerColumns()
   const events = isEn
     ? [
         { href: '/en/event/mashruteh', title: 'The Constitutional Revolution', kicker: '1905–1911' },
@@ -218,11 +227,16 @@ export function Footer() {
         { href: '/event/jashn-2500', title: 'جشن‌های ۲۵۰۰ ساله', kicker: 'مهر ۱۳۵۰' },
         { href: '/battle/carrhae', title: 'نبرد حران', kicker: '۵۳ پیش از میلاد' },
       ]
+  const cookies = (gaEnabled() || clarityEnabled()) && (
+    <button type="button" onClick={openConsent} className="hover:text-gold py-2 min-h-11 text-start shrink-0">
+      {t.cookies}
+    </button>
+  )
   return (
     <footer className="site-footer mt-24 relative border-t border-gold/20 bg-gradient-to-b from-lapis/25 via-[#0a1733] to-[#070f24]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-gold/60 to-transparent" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-40 sm:pb-28">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 text-sm text-ivory/65">
+        <div className={`grid gap-10 sm:grid-cols-2 text-sm text-ivory/65 ${isEn ? 'lg:grid-cols-4' : 'lg:grid-cols-[1.15fr_1fr_1fr_1fr_1.15fr]'}`}>
           <div>
             <p className="flex items-center gap-2.5 text-gilded font-black text-lg">
               <Shamseh className="size-8 opacity-90" />
@@ -232,16 +246,33 @@ export function Footer() {
             <p className="mt-4 leading-8 max-w-xs">{t.contact}</p>
             <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="mt-2 inline-flex min-h-11 items-center break-all text-gold hover:underline">{CONTACT_EMAIL}</a>
           </div>
-          <nav aria-label={t.exploreAria}>
-            <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.explore}</p>
-            <ul className="flex flex-col">
-              {explore.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="hover:text-gold py-2 inline-block min-h-11 transition-colors">{l.label}</a>
-                </li>
+          {isEn ? (
+            <nav aria-label={t.exploreAria}>
+              <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.explore}</p>
+              <ul className="flex flex-col">
+                {explore.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="hover:text-gold py-2 inline-block min-h-11 transition-colors">{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : (
+            <nav aria-label={t.exploreAria} className="ft-cols sm:col-span-2 lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
+              {columns.map((c) => (
+                <div key={c.title}>
+                  <p className="ft-title text-[0.78rem] font-extrabold text-gold mb-3">{c.title}</p>
+                  <ul className="flex flex-col">
+                    {c.items.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} aria-current={isActive(l.href, pathname) ? 'page' : undefined} className="ft-link inline-flex items-center min-h-11 py-1.5 leading-7 hover:text-gold aria-[current=page]:text-gold-bright transition-colors">{l.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-          </nav>
+            </nav>
+          )}
           <nav aria-label={t.eventsAria}>
             <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.events}</p>
             <ul className="flex flex-col gap-2">
@@ -255,16 +286,20 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div>
-            <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.about}</p>
-            <p className="leading-8">{t.license}</p>
-            {(gaEnabled() || clarityEnabled()) && (
-              <button type="button" onClick={openConsent} className="hover:text-gold mt-4 py-2 min-h-11 text-start">
-                {t.cookies}
-              </button>
-            )}
-          </div>
+          {isEn && (
+            <div>
+              <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.about}</p>
+              <p className="leading-8">{t.license}</p>
+              {cookies}
+            </div>
+          )}
         </div>
+        {!isEn && (
+          <div className="mt-12 flex flex-col gap-2 border-t border-gold/15 pt-6 text-[0.8rem] leading-7 text-ivory/55 md:flex-row md:items-center md:justify-between md:gap-8">
+            <p className="max-w-3xl">{t.license}</p>
+            {cookies}
+          </div>
+        )}
       </div>
     </footer>
   )
