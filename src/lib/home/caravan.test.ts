@@ -36,7 +36,11 @@ test('stops: the first counts once answered; the rest from the reading log or a 
   let c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'roots', '2026-12-10'), true, '2026-12-10').state
   assert.equal(stopSeen(c, {}, '/archives', 0), true)
   assert.equal(stopSeen(c, {}, '/province/fars', 1), false)
-  assert.equal(stopSeen(c, { '/province/fars': { pct: 0.2 } }, '/province/fars', 1), true)
+  // a page the reading log follows earns its seal half-way down, not on a stray tap, even if it was opened from here
+  assert.equal(stopSeen(c, { '/province/fars': { pct: 0.2 } }, '/province/fars', 1), false)
+  assert.equal(stopSeen(openStop(c, '/province/fars'), { '/province/fars': { pct: 0.49 } }, '/province/fars', 1), false)
+  assert.equal(stopSeen(c, { '/province/fars': { pct: 0.5 } }, '/province/fars', 1), true)
+  assert.equal(stopSeen(c, { '/province/fars': {} }, '/province/fars', 1), false)
   c = openStop(c, '/civilizations')
   assert.equal(stopSeen(c, {}, '/civilizations', 3), true)
   assert.equal(openStop(c, '/civilizations'), c)

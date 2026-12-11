@@ -2,6 +2,7 @@
  * the day of the last visit. Pure transitions here; storage access goes through safeStorage. */
 import { isPathId, type PathId } from './caravanPaths'
 import { EMPTY_FIRE, parseFire, visit, type FireState, type FireView } from './fire'
+import { READ_PCT } from '../progress/reading'
 import { readJson, remove, writeJson, type KeyValue } from '../safeStorage'
 
 export const CARAVAN_KEY = 'iiraan-caravan'
@@ -58,11 +59,14 @@ export function arrive(c: CaravanState, today: string): { state: CaravanState; f
 /** a stop followed from the home page */
 export const openStop = (c: CaravanState, href: string): CaravanState => (c.opened.includes(href) ? c : { ...c, opened: [...c.opened, href].slice(-100) })
 
-/** Has the reader opened this stop? The first stop is told on the home page; the others count once the reading log
- * has them or they were followed from here. */
+/** Has the reader read this stop? The first stop is told on the home page. A page the reading log follows counts
+ * once the reader got half-way down it (READ_PCT), so a stray tap earns no seal; a page the log does not follow
+ * (a list, a map) counts once it was opened from the home page. */
 export function stopSeen(c: CaravanState, seenPaths: Record<string, unknown>, href: string, index: number): boolean {
   if (index === 0 && c.firstStop) return true
-  return href in seenPaths || c.opened.includes(href)
+  const logged = seenPaths[href]
+  if (logged && typeof logged === 'object') return ((logged as { pct?: unknown }).pct as number) >= READ_PCT
+  return c.opened.includes(href)
 }
 
 /** Standing at the camp with `reached` stops of the path behind: says whether the caravan has come to a new
