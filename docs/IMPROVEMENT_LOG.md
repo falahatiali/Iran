@@ -2,6 +2,23 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-11 — Achaemenid pages, first of all Cyrus: the life told plainly
+
+**Directive:** owner. Texts that a ten-year-old and a ninety-year-old can both read, short yet complete and exact; the site's own analysis through property and liberty as a separate layer; pages in the spirit of the new home page. Cyrus first, as the model for the other Achaemenid kings.
+
+**Done in this pass**
+
+- `/king/cyrus-ii` now opens, right after the key facts, with «داستان کوروش، ساده و کوتاه»: nine short chapters (Anshan, the end of Media, Sardis, the east, Babylon, the Cylinder, wife and children, death, the tomb) in plain Persian, each with its sources. It adds no fact of its own: every sentence rests on a source the dossier cites; Greek accounts carry the teller's name and the childhood tale is called legend. Data in `src/data/cyrus/story.ts`, shown by `src/components/featured/KingStory.tsx` on a leaf with the home page's dashed road and tilework band (`story.css`, no script, no image).
+- «کوروش از عینک مالکیت و آزادی»: the site's reading in its own lapis frame under the label «برداشت ما», after the story and apart from it. It argues from the wording of the sources (peaceful entry, people sent home, gifts in place of fixed tribute), says plainly that this is not yet a right of property in today's sense, and does not hide the booty of Ecbatana and Opis.
+- New, sourced: Cyrus' wife Cassandane and his children (Herodotus 2.1, 3.2, 3.88; Dandamayev's Iranica entries «Cyrus iii» and «Cassandane»; the Nabonidus Chronicle iii.23 for the public mourning of 21 to 26 March 538 BCE, with the identification marked as probable). Two key facts and a dossier section `family` were added.
+- More exact: the month of Cyrus' death is no longer given as settled. The Kish tablet of 4 December 530 is Dandamayev's argument for the end of the year; Parker and Dubberstein's July or August is named beside it.
+- Plainer words in the dossier, same facts: «کتیبهٔ بنایی», «طرح‌وار», «دست‌نشانده», «استنباط», «ساتراپی», «لچکی» and «مسح‌شده» are replaced or explained where they stand. The short biography line of Cyrus in the rulers list was rewritten, and the link «صفحهٔ پرچم» now reads «صفحهٔ ویژه».
+- `FeaturedKing` gained two optional fields, `story` and `lens`, so every other king can receive the same treatment; kings without them are unchanged.
+
+**Tests.** Unit: story and lens cite only the king's own sources in both languages; the Cyrus story stays short, names its tellers, keeps Opis and the twentieth-century label; the family section's dates and its «قطعی نیست». E2E (`e2e/king-story.spec.ts`): nine sourced chapters before the timeline and the dossier, the reading under its label, the door to the dossier, no sideways scroll on a phone, and a king without a story unchanged.
+
+**Left for later:** the same treatment for the Achaemenid dynasty page and the other Achaemenid kings (Cambyses II and Bardiya still have one sentence each); the English texts of the changed Persian passages were updated only where a fact changed.
+
 ## 2026-12-11 — Home page: «راه شاهی», the road of every dynasty
 
 **Directive:** owner. A home page that holds a first-time reader, always shows the next step, never loses them, and brings them back; a look rooted in Iran's own material, not generic ornament; light and fast; works fully without an account, and a signed-in reader's path follows them.
