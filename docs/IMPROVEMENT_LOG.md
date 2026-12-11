@@ -31,6 +31,33 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Left for later:** the same treatment for the Achaemenid dynasty page and the other Achaemenid kings (Cambyses II and Bardiya still have one sentence each); the English texts of the changed Persian passages were updated only where a fact changed.
 
+## 2026-12-11 — CI/CD: a faster pipeline, same gates
+
+**Directive:** owner. A run to production took about half an hour (end-to-end about 11 minutes, each build 6 to 7); make it much faster without loosening anything that guards a deploy.
+
+**Where the time went** (measured on a 4-core machine; the hosted runners are slower)
+
+- The og cards: `scripts/og.ts` drew all 3,129 cards on every build (100 s here), and one run built three times: in `check`, in `e2e`, and again inside the Docker image.
+- End-to-end: 330 tests against one server took 10 minutes with 2 workers and still 8 with 4, because the single Node server is the limit, not the browsers.
+- The jobs ran in a chain: checks and e2e, then the image, then the deploy.
+
+**Done in this pass** (`.github/workflows/ci.yml` only; no application code, Dockerfile, deploy script or server setting changed)
+
+- The drawn cards are carried between runs (`actions/cache` on `public/og`). The script already skips a card whose manifest digest is unchanged, so a build redraws only what changed: 100 s became 3 s here. The cache key follows the card-drawing code, so a change there redraws everything. The Docker build gets the same cards through its build context.
+- End-to-end runs on four machines (`--shard=n/4`), each with its own build and server: one shard took 2 min 43 s here against 10 min for the whole suite. Traces of failed tests are kept as an artifact for 7 days.
+- `check` is split into `check` (lint, Persian style, types, db smoke, unit tests, sitemap fail-closed) and `build` (build and the prerender checks), which run side by side.
+- The image is built while the checks run, under a `candidate-<sha>` tag that no deploy path accepts (the manual deploy takes only `latest` or a bare sha). A new `promote` job gives it the `<sha>` and `latest` tags only after `check`, `build`, every e2e shard and the deployment dry-run are green; `deploy` waits for `promote`. The deployed bytes are the ones the dry-run tested.
+- The deployment dry-run now gates the deploy. Before, it ran beside the deploy and could not stop it.
+- Trivy moved to its own report-only job, so it no longer sits between the image and the deploy; its table now reaches the run summary (the file it was read from was never written).
+- Docker layer cache `mode=min`: the build stage changes with every commit, so exporting its large layers each run was time spent for nothing.
+- A newer push to a feature branch or pull request cancels the run it replaces. Runs on `main` are never cancelled.
+
+**Checked:** `actionlint` clean; lint, Persian style, types, db smoke, unit tests, build, the prerender checks and the full e2e suite pass on this commit; one shard run with the exact CI command; the og script with a warm cache.
+
+**Not verified:** the timings on GitHub's own runners, the image, promote and deploy jobs (they run only on `main`), and the first run, which starts with an empty card cache and is therefore not yet fast. Expected from the second run on: about 6 to 7 minutes to a green feature branch and about 10 to a finished deploy.
+
+**Left as it is, on purpose:** `deploy/deploy.sh` and its waits (about 20 s of zero-downtime safety), the post-deploy crawler (it runs after the site is already live), the Dockerfile (the image still builds itself from source), and the Playwright browser download (caching it would save seconds and cost 300 MB of cache).
+
 ## 2026-12-11 — Home page: «راه شاهی», the road of every dynasty
 
 **Directive:** owner. A home page that holds a first-time reader, always shows the next step, never loses them, and brings them back; a look rooted in Iran's own material, not generic ornament; light and fast; works fully without an account, and a signed-in reader's path follows them.
