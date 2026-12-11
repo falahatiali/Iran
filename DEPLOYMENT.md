@@ -698,12 +698,13 @@ docker compose -p iran-history -f docker-compose.prod.yml up -d
 
 Every time you push to `main`:
 
-1. **Quality checks** run (lint, typecheck, smoke test, build)
-2. **Docker image** is built and pushed to GHCR with tags:
+1. **Quality checks** run side by side (lint, typecheck, unit tests, smoke test; the build and its prerender checks; the end-to-end suite on four machines)
+2. **Docker image** is built at the same time and pushed to GHCR as `ghcr.io/falahatiali/iran:candidate-<commit-sha>`; a dry-run starts it and checks its pages. A candidate tag is never deployed.
+3. **Promotion**: once every check and the dry-run are green, the same image gets its deployable tags:
    - `ghcr.io/falahatiali/iran:<commit-sha>`
    - `ghcr.io/falahatiali/iran:latest`
-3. **Vulnerability scan** runs with Trivy
-4. **Deploy to production** happens:
+4. **Vulnerability scan** runs with Trivy (report only)
+5. **Deploy to production** happens:
    - New image is pulled
    - Current container stops
    - New container starts

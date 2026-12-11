@@ -14,19 +14,41 @@ on:
 permissions:
   contents: read
 
+# A newer push to a feature branch or pull request cancels the run it replaces. Runs on main are never
+# cancelled: each gets a group of its own, so every commit on main is checked and deployed in turn.
+concurrency:
+  group: ci-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 # Public origin baked into canonical / og:url / sitemap / robots. Override with
 # repository variables PRODUCTION_URL (full origin) or APP_DOMAIN (hostname).
 env:
   PUBLIC_SITE_URL: ${{ vars.PRODUCTION_URL || 'https://iiraan.com' }}
   PUBLIC_APP_DOMAIN: ${{ vars.APP_DOMAIN || 'iiraan.com' }}
 
+# How the pipeline is laid out (everything in the first row starts at once):
+#
+#   check ─────────────┐
+#   build ─────────────┤
+#   e2e (4 shards) ────┼─► promote ─► deploy
+#   image ─► deploy-test ┘
+#          └► scan (reports only)
+#
+# The image is built while the checks run, but only under a `candidate-<sha>` tag that nothing deploys.
+# `promote` gives it the `<sha>` and `latest` tags once every gate is green, and `deploy` waits for that.
+#
+# The og cards (scripts/og.ts) are the slowest part of a build. The script skips every card whose manifest
+# digest is unchanged, so public/og is carried between runs: `build` saves it, the other jobs only read it.
+# The cache key changes with the card-drawing code, so a change there redraws everything.
+
 jobs:
-  # Quality gates
+  # Quality gates that need no build
   check:
     name: Lint, Type Check, and Test
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -65,6 +87,42 @@ jobs:
             exit 1
           fi
           echo "✅ sitemap fails closed without a public origin"
+
+  # The production build and what it must contain
+  build:
+    name: Build and Prerender Checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # the one job that saves the cards; the key's last part follows the data, so new content refreshes the cache
+      - name: Drawn og cards (restore, and save when the data changed)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/og
+          key: og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-${{ hashFiles('src/data/**') }}
+          restore-keys: |
+            og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-
+
+      - name: Build application
+        env:
+          VITE_SITE_URL: ${{ env.PUBLIC_SITE_URL }}
+          APP_DOMAIN: ${{ env.PUBLIC_APP_DOMAIN }}
+        run: npm run build
+
 
       - name: Build application
         env:
@@ -114,13 +172,17 @@ jobs:
           print(f'prerender ok ({len(htmls)} html files) origin={origin}')
           PY
 
-  # End-to-end tests: the production build in a real browser (mobile and desktop)
+  # End-to-end tests: the production build in a real browser (mobile and desktop), split over four machines
   e2e:
-    name: End-to-end (Playwright)
+    name: End-to-end (Playwright) ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
     permissions:
       contents: read
     timeout-minutes: 25
+    strategy:
+      fail-fast: false  # a failing shard does not hide what the others found
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -137,31 +199,57 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 
+      - name: Drawn og cards (restore)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/og
+          key: og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-${{ hashFiles('src/data/**') }}
+          restore-keys: |
+            og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-
+
       - name: Build application
         env:
           VITE_SITE_URL: ${{ env.PUBLIC_SITE_URL }}
           APP_DOMAIN: ${{ env.PUBLIC_APP_DOMAIN }}
         run: npm run build
 
-      - name: End-to-end tests
-        run: npm run e2e
+      - name: End-to-end tests (shard ${{ matrix.shard }} of 4)
+        run: npm run e2e -- --shard=${{ matrix.shard }}/4
 
-  # Build and push Docker image
-  build-push:
-    name: Build and Push Docker Image
+      - name: Keep traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-traces-${{ matrix.shard }}
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Build the Docker image while the checks run. It is pushed only as `candidate-<sha>`: no deploy path accepts
+  # that tag, so an image whose checks later fail can never reach production.
+  image:
+    name: Build Docker Image (candidate)
     runs-on: ubuntu-latest
-    needs: [check, e2e]  # the image is built, and so deployed, only after the full suite (incl. e2e) passes
     permissions:
       contents: read
       packages: write
-      security-events: write
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 30
     outputs:
       digest: ${{ steps.build.outputs.digest }}
       version: ${{ steps.meta.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # public/og goes into the build context, so the build inside the image redraws only the cards that changed
+      - name: Drawn og cards (restore)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: public/og
+          key: og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-${{ hashFiles('src/data/**') }}
+          restore-keys: |
+            og-${{ hashFiles('scripts/og.ts', 'scripts/og/**', 'src/lib/og/**', 'src/server/og/**', 'src/server/**/og.ts', 'src/lib/city/poster*', 'package-lock.json') }}-
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -179,13 +267,14 @@ jobs:
         with:
           images: ghcr.io/falahatiali/iran
           tags: |
-            type=sha,prefix=,format=short
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=candidate-,format=short
           labels: |
             org.opencontainers.image.title=Iran History
             org.opencontainers.image.description=Persian (RTL) Iran history website
             org.opencontainers.image.vendor=falahatiali
 
+      # cache mode=min: only the layers of the final image are kept (the runtime stage's apt and npm ci, which
+      # rarely change). The build stage changes with every commit, so exporting its large layers only cost time.
       - name: Build and push
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -195,28 +284,43 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: type=gha,mode=min
           platforms: linux/amd64
           provenance: true
           sbom: true
           build-args: |
             VITE_SITE_URL=${{ env.PUBLIC_SITE_URL }}
             APP_DOMAIN=${{ env.PUBLIC_APP_DOMAIN }}
-          
+
       - name: Output image references
         run: |
           echo "Image digest: ${{ steps.build.outputs.digest }}"
           echo "Image tags: ${{ steps.meta.outputs.tags }}"
-          echo "Short SHA: ${{ steps.meta.outputs.version }}"
+          echo "Candidate tag: ${{ steps.meta.outputs.version }}"
+
+  # Vulnerability report on the candidate image. It reports only and never holds a deploy back.
+  scan:
+    name: Trivy Scan (report only)
+    runs-on: ubuntu-latest
+    needs: image
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
-        continue-on-error: true  # Never block deploy on scan failures
-        env:
-          SHORT_SHA: ${{ steps.meta.outputs.version }}
+        continue-on-error: true  # Never fail the run on scan failures
         with:
-          image-ref: ghcr.io/falahatiali/iran:${{ steps.meta.outputs.version }}
+          image-ref: ghcr.io/falahatiali/iran:${{ needs.image.outputs.version }}
           format: 'table'
+          output: trivy-results.txt
           severity: 'CRITICAL,HIGH'
           exit-code: '0'  # Report findings but don't fail
           ignore-unfixed: true
@@ -235,11 +339,11 @@ jobs:
             echo "Scan output not available" >> $GITHUB_STEP_SUMMARY
           fi
 
-  # Dry-run deployment test
+  # Dry-run deployment test (on the candidate image, while the e2e shards are still running)
   deploy-test:
     name: Deployment Dry-Run
     runs-on: ubuntu-latest
-    needs: build-push
+    needs: image
     permissions:
       contents: read
       packages: read
@@ -272,10 +376,10 @@ jobs:
           # Copy compose file
           cp docker-compose.prod.yml /tmp/mock-deploy/
           
-          # Create deploy env (use short SHA to match metadata-action output)
+          # Create deploy env (the candidate tag of this commit, as the image job pushed it)
           SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
           cat > /tmp/mock-deploy/.env << EOF
-          IMAGE_TAG=$SHORT_SHA
+          IMAGE_TAG=candidate-$SHORT_SHA
           APP_DOMAIN=iiraan.com
           APP_ENV_FILE=/tmp/mock-deploy/envFiles/.env.iran-history
           EOF
@@ -432,11 +536,46 @@ jobs:
           docker network rm traefik-network 2>/dev/null || true
           rm -rf /tmp/mock-deploy
 
+  # Every gate is green: the candidate becomes the deployable image (`<sha>`) and `latest`. Same bytes, new names.
+  promote:
+    name: Promote Image
+    runs-on: ubuntu-latest
+    needs: [check, build, e2e, image, deploy-test]  # the image is deployable only after the full suite (incl. e2e) and the dry-run pass
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag the tested image as <sha> and latest
+        env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          case "$DIGEST" in
+            sha256:*) ;;
+            *) echo "❌ no image digest from the image job: '$DIGEST'"; exit 1 ;;
+          esac
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+          docker buildx imagetools create \
+            -t "ghcr.io/falahatiali/iran:$SHORT_SHA" \
+            -t "ghcr.io/falahatiali/iran:latest" \
+            "ghcr.io/falahatiali/iran@$DIGEST"
+          echo "✅ ghcr.io/falahatiali/iran:$SHORT_SHA and :latest now point at $DIGEST"
+
   # Deploy to production
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-latest
-    needs: build-push
+    needs: promote  # promote itself waits for check, build, e2e and the dry-run
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
