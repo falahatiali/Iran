@@ -741,3 +741,8 @@ ancient civilizations of Iran (/civilizations; local webp in public/media/civ/{s
 - festivals/azargan/yazd.webp (+ yazd-640.webp) ← Fire Temple of Yazd, Iran 1999 VB (1).jpg — Valdemar Bednarz — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fire_Temple_of_Yazd,_Iran_1999_VB_(1).jpg
 - festivals/abrizgan/peroz.webp (+ peroz-640.webp) ← Coin of Peroz I, 459-484 CE, from Iraq, Sulaymaniyah Museum.jpg — Osama Shukir Muhammed Amin FRCP(Glasg) — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coin_of_Peroz_I,_459-484_CE,_from_Iraq,_Sulaymaniyah_Museum.jpg
 - festivals/abangan/taq-e-bostan.webp (+ taq-e-bostan-640.webp) ← Taq-e Bostan - High-relief of Anahita, Khosro II, Ahura Mazda.jpg — Philippe Chavin — CC BY 2.5 — https://commons.wikimedia.org/wiki/File:Taq-e_Bostan_-_High-relief_of_Anahita,_Khosro_II,_Ahura_Mazda.jpg
+
+## Home page «راه شاهی» (2026-12-11)
+- home/apadana-720.avif, home/apadana-1200.avif, home/apadana-720.webp, home/apadana-1200.webp — the home page hero; the upper 1200×640 of persepolis/stairs-1200.webp, re-encoded ← Persepolis stairs of the Apadana relief.jpg — Phillip Maiwald (Nikopol) — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Persepolis_stairs_of_the_Apadana_relief.jpg (shown in grey tones under a dark overlay, credited on the hero itself)
+- persepolis/gate-640.webp, persepolis/gate-1200.webp — the Achaemenid station of the road (Skot, CC BY-SA 4.0, as above)
+- cyrus-cylinder-daderot-cc0.avif / .jpg — the home page's «عینک ما» section (Daderot, CC0, as above)
