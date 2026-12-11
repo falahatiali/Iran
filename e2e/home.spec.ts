@@ -246,3 +246,20 @@ test('weight: the home page HTML stays small and loads no comments or reading-to
   await hydrated(page)
   expect(scripts.some((s) => /CommentsRoot|FirstStop|ReturningView|TestPanel/.test(s.url)), scripts.map((s) => s.url).join('\n')).toBe(false)
 })
+
+test('the gateway: live counts lead into every part of the site, and the river lists every dynasty in order', async ({ page }) => {
+  await page.goto('/')
+  await hydrated(page)
+  const stat = page.locator('.hm-stats a[href="/explore"] b')
+  const dynasties = Number((await stat.innerText()).replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/\D/g, ''))
+  expect(dynasties).toBeGreaterThan(0)
+  const gw = page.getByTestId('home-gateway')
+  await expect(gw.locator('.gw-river-list > li')).toHaveCount(dynasties)
+  await expect(gw.locator('.gw-river-list a').first()).toHaveAttribute('href', /^\/dynasty\//)
+  for (const href of ['/kings', '/timeline', '/civilizations', '/festivals', '/shahnameh', '/library', '/name', '/city', '/provinces', '/cylinder', '/today', '/journeys']) {
+    await expect(gw.locator(`#hm-all .gw-room-main[href="${href}"]`)).toHaveCount(1)
+  }
+  await expect(gw.locator('.gw-mosaic a[href^="/king/"]').first()).toBeVisible()
+  await expect(gw.locator('.gw-mosaic .gw-credit').first()).toContainText('عکس:')
+  await expect(gw.getByTestId('today-leaf')).toBeVisible()
+})
