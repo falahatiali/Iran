@@ -30,7 +30,7 @@ Readers can comment on any paragraph, verse, heading, or list item of any page, 
 
 The data lives in a separate SQLite file, `comments.db`, next to `DATABASE_URL`, which is `/data/comments.db` in the container on the `iran-history-data` volume. Override it with `COMMENTS_DATABASE_URL`. It is kept apart from `iran.db` because the content database is rolled back and reseeded on every build and boot, and readers' data must never be. The schema is versioned in `src/server/comments/storage/sqlite/schema.ts` and applied automatically on first use.
 
-**Backups.** Use `sqlite3 /data/comments.db ".backup /data/comments-$(date +%F).db"` inside the container, or copy the volume.
+**Backups.** The app copies `comments.db` and `engage.db` once a day into `backups/` beside them and keeps the newest 14; backing up by hand and restoring are in [OPERATIONS.md](./OPERATIONS.md).
 
 ## Storage adapters
 
