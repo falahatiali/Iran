@@ -400,6 +400,7 @@ export function sqliteStorage(db: Store): Storage {
           sent: sent.map((r) => ({ kind: String(r.kind) as SubscriptionKind, count: Number(r.c) })),
         }
       },
+      async pruneSendsBefore(t) { return db.run('DELETE FROM retention_sends WHERE claimed_at < ?', [t]) },
     },
     passport: {
       async merge(userId, stamps) {
@@ -448,6 +449,12 @@ export function sqliteStorage(db: Store): Storage {
         const get = (k: string) => Number(rows.find((r) => r.kind === k)?.c ?? 0)
         return { views: get('view'), unmatched: get('unmatched') }
       },
+    },
+    async maintain() {
+      // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
+      // write-ahead log into the main file without ever waiting on a reader or a writer
+      await db.run('PRAGMA optimize').catch(() => undefined)
+      await db.all('PRAGMA wal_checkpoint(PASSIVE)').catch(() => undefined)
     },
     close: () => db.close(),
   }

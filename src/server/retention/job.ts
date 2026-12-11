@@ -15,6 +15,9 @@ import { anniversaryMessage, birthdayMessage, dailyMessage } from './messages'
 import type { TokenSigner } from './tokens'
 import type { ReminderChannel } from '../../lib/retention/remind'
 import type { Anniversary } from '../../lib/following/types'
+import { createLogger } from '../log'
+
+const jobLog = createLogger('retention')
 
 export interface JobDeps {
   repo: RetentionRepository
@@ -56,7 +59,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 export function retentionJob(deps: JobDeps) {
   const now = deps.now ?? Date.now
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)))
-  const log = deps.log ?? ((line: string) => console.info(`[retention] ${line}`))
+  const log = deps.log ?? ((line: string) => jobLog.info(line))
   const stopLink = (s: Subscription) =>
     `${deps.siteUrl}/remind/stop?t=${deps.tokens.seal({ use: 'unsubscribe', kind: s.kind, channel: s.channel, address: s.address })}`
 

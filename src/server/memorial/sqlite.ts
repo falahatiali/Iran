@@ -84,6 +84,7 @@ export async function sqliteRepo(url: string): Promise<MemorialRepo> {
     },
     async prune(before) {
       await db.batch([{ sql: 'DELETE FROM candle_marks WHERE at < ?', args: [before] }, { sql: 'DELETE FROM rate_events WHERE at < ?', args: [before] }], 'write')
+      await db.execute('PRAGMA optimize').catch(() => undefined)
     },
   }
 }

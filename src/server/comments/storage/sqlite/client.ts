@@ -30,6 +30,8 @@ export async function openStore(url: string): Promise<Store> {
   if (!url.includes(':memory:')) await client.execute('PRAGMA journal_mode = WAL').catch(() => undefined)
   await client.execute('PRAGMA busy_timeout = 5000')
   await client.execute('PRAGMA foreign_keys = ON')
+  // after a checkpoint the write-ahead log file shrinks back to at most 8 MB instead of keeping its largest size
+  await client.execute('PRAGMA journal_size_limit = 8388608').catch(() => undefined)
   const store: Store = {
     async all<T>(sql: string, args: unknown[] = []) {
       const r = await client.execute({ sql, args: args as InValue[] })

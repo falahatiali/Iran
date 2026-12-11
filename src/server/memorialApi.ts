@@ -6,6 +6,9 @@ import names from '../data/dey1404/names.json'
 import { readConfig } from './comments/config'
 import { createMemorial, MemorialError, type Memorial } from './memorial/service'
 import { engageDbUrl, sqliteRepo } from './memorial/sqlite'
+import { createLogger, describeError } from './log'
+
+const log = createLogger('memorial')
 
 const proxyHops = readConfig().proxyHops
 const ids = new Set((names as unknown as [string][]).map((r) => r[0]))
@@ -16,8 +19,9 @@ function memorial(): Promise<Memorial> {
     // A restart with no configured secret only lets a visitor light again that day; nothing else depends on it.
     const secret = process.env.MEMORIAL_SECRET?.trim() || process.env.AUTH_SECRET?.trim() || randomBytes(32).toString('base64url')
     const m = createMemorial({ repo: await sqliteRepo(engageDbUrl()), now: Date.now, secret, isPerson: (id) => ids.has(id) })
-    m.housekeeping().catch(() => undefined)
-    setInterval(() => m.housekeeping().catch(() => undefined), 6 * 3600_000).unref?.()
+    const keepHouse = () => m.housekeeping().catch((e) => log.warn('housekeeping failed', describeError(e)))
+    void keepHouse()
+    setInterval(() => { void keepHouse() }, 6 * 3600_000).unref?.()
     return m
   })()
   memo.catch(() => { memo = null })
@@ -46,7 +50,7 @@ type Result<T> = ({ ok: true } & T) | { ok: false; error: string }
 async function run<T extends object>(f: () => Promise<T>): Promise<Result<T>> {
   try { return { ok: true, ...(await f()) } } catch (e) {
     if (e instanceof MemorialError) return { ok: false, error: e.code }
-    console.error('memorial error', e)
+    log.error('server function failed', e)
     return { ok: false, error: 'server' }
   }
 }
