@@ -16,6 +16,7 @@
     "db:seed": "tsx scripts/db.ts seed",
     "db:reset": "tsx scripts/db.ts reset",
     "db:smoke": "tsx scripts/db.ts smoke",
+    "db:backup": "tsx scripts/backup.ts",
     "test": "tsx --test \"src/**/*.test.ts\"",
     "e2e": "playwright test",
     "start": "node .output/server/index.mjs",
