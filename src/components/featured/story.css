@@ -1,0 +1,48 @@
+/* The plain story on a king's page: a leaf of paper with one dashed road down its start edge, in the manner of
+ * the home page's «راه شاهی». Follows the reader's colour scheme, as the home page does. */
+.ks {
+  --ks-bg: rgb(246 239 225 / .05); --ks-ink: #f6efe1; --ks-muted: rgb(246 239 225 / .7); --ks-gold: #c9962c; --ks-gold-ink: #e3b850; --ks-line: rgb(201 150 44 / .32); --ks-seal: #0a1024;
+  position: relative; overflow: hidden; border-radius: 1.25rem; border: 1px solid var(--ks-line); color: var(--ks-ink); background-color: var(--ks-bg);
+  padding: 0 clamp(1rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.75rem);
+}
+@media (prefers-color-scheme: light) {
+  .ks { --ks-bg: #fffaf0; --ks-ink: #14203f; --ks-muted: #4a5573; --ks-gold-ink: #7a5710; --ks-line: rgb(122 87 16 / .3); --ks-seal: #fffaf0; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
+}
+/* the band of tilework along the top, as on the road's stations */
+.ks::before { content: ''; display: block; block-size: .6rem; margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem)); background-color: var(--ks-gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath d='M0 4.5 4.5 0 9 4.5 13.5 0 18 4.5 13.5 9 9 4.5 4.5 9Z' fill='none' stroke='%23fff' stroke-opacity='.55'/%3E%3C/svg%3E"); }
+.ks-head { display: grid; gap: .4rem; padding-block: clamp(1.5rem, 4vw, 2.5rem) 1.5rem; max-inline-size: 46rem; margin-inline: auto; }
+.ks-kicker { font-size: .82rem; font-weight: 800; letter-spacing: .04em; color: var(--ks-gold-ink); }
+.ks-h2 { font-size: clamp(1.6rem, 4.6vw, 2.6rem); font-weight: 900; line-height: 1.5; text-wrap: balance; }
+.ks-note { font-size: .9rem; line-height: 1.9; color: var(--ks-muted); }
+.ks-road { position: relative; list-style: none; margin: 0 auto; padding: 0; max-inline-size: 46rem; --ks-x: 1.375rem; }
+.ks-road::before { content: ''; position: absolute; inset-block: .5rem; inset-inline-start: calc(var(--ks-x) - 1px); inline-size: 2px;
+  background: repeating-linear-gradient(180deg, var(--ks-gold) 0 10px, transparent 10px 20px); opacity: .7; }
+.ks-ch { position: relative; padding-inline-start: 3.75rem; padding-block-end: 2rem; scroll-margin-block-start: 5rem; }
+.ks-ch:last-child { padding-block-end: .5rem; }
+.ks-seal { position: absolute; inset-inline-start: 0; inset-block-start: 0; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%;
+  font-weight: 900; color: var(--ks-gold-ink); background: var(--ks-seal); border: 2px solid var(--ks-gold); }
+.ks-h3 { font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 900; line-height: 1.8; padding-block-start: .15rem; }
+.ks .ks-p { margin-block-start: .6rem; color: var(--ks-ink); }
+.ks a, .ks-lens a { color: var(--ks-gold-ink); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.ks a:hover, .ks-lens a:hover { text-decoration-thickness: 2px; }
+.ks-refs { margin-block-start: .6rem; font-size: .74rem; line-height: 1.7; color: var(--ks-muted); }
+.ks-more { max-inline-size: 46rem; margin: 1rem auto 0; padding-block-start: 1.1rem; border-block-start: 1px solid var(--ks-line); font-weight: 800; }
+.ks-more a { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: none; }
+
+/* the site's own reading: a lapis frame with an eight-cornered tag, kept visibly apart from the story */
+.ks-lens { --ks-gold-ink: #f2d68b; --ks-muted: rgb(246 239 225 / .7); position: relative; border-radius: 1.25rem; border: 1px solid rgb(227 184 80 / .55); color: #f6efe1;
+  background: linear-gradient(160deg, #1a3478, #0a1024 70%); padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 4vw, 3rem); }
+.ks-lens > * { max-inline-size: 46rem; margin-inline: auto; }
+.ks-lens-tag { inline-size: fit-content; margin-inline: auto; margin-inline-start: max(0px, calc((100% - 46rem) / 2)); padding: .3rem 1rem; font-size: .82rem; font-weight: 900; color: #0a1024; background: linear-gradient(120deg, #f2d68b, #c9962c);
+  clip-path: polygon(.5rem 0, calc(100% - .5rem) 0, 100% .5rem, 100% calc(100% - .5rem), calc(100% - .5rem) 100%, .5rem 100%, 0 calc(100% - .5rem), 0 .5rem); }
+.ks-lens-h2 { margin-block-start: .9rem; font-size: clamp(1.4rem, 4vw, 2.1rem); font-weight: 900; line-height: 1.6; color: #f2d68b; text-wrap: balance; }
+.ks-lens-note { margin-block-start: .3rem; font-size: .85rem; color: var(--ks-muted); }
+.ks-lens .ks-lens-p { margin-block-start: .9rem; color: rgb(246 239 225 / .92); }
+.ks-lens-more { margin-block-start: 1rem; font-weight: 800; }
+.ks-lens-more a { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: none; }
+@media (max-width: 480px) {
+  .ks-road { --ks-x: 1.125rem; }
+  .ks-ch { padding-inline-start: 3rem; }
+  .ks-seal { inline-size: 2.25rem; block-size: 2.25rem; font-size: .9rem; }
+}

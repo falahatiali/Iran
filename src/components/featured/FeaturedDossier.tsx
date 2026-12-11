@@ -20,7 +20,7 @@ const CyrusTombReconstruction = lazyPiece(() => import('../cyrus/CyrusTombRecons
 const MrsEconomyChart = lazyPiece(() => import('../pahlavi/MrsEconomyChart').then((m) => m.MrsEconomyChart))
 
 /** Turn `[label](href)` markers in dossier body text into gold underlined links. */
-function withInlineLinks(text: string): ReactNode {
+export function withInlineLinks(text: string): ReactNode {
   const parts: ReactNode[] = []
   const re = /\[([^\]]+)\]\(([^)]+)\)/g
   let last = 0

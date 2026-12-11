@@ -72,6 +72,12 @@ export interface FolkTradition { title: Bi; story: BiParas; origin: BiParas; sou
 export interface Person { id: string; name: Bi; years: Bi; role: Bi; bio: Bi; fate: Bi; fateKind: 'natural' | 'killed' | 'suicide' | 'exile' | 'dismissed'; photo?: string; sources: string[] }
 export interface DossierSection { id: string; title: Bi; historical: BiParas; interpretation: BiParas; modern: BiParas; quotes?: DossierQuote[]; sources: string[]; /** ids into FeaturedKing.photos */ photos?: string[]; folk?: FolkTradition; /** an animated figure (e.g. a battle clip) shown after the quotes */ clip?: { media: CampaignClip; caption: Bi }; /** an interactive figure shown after the quotes, in place of a clip */ embed?: 'carrhae' | 'cyrus-tomb' | 'mrs-economy'; /** a call-out link to a topic page; optional kicker/blurb/thumb make a CTA card */ link?: { href: Bi; label: Bi; kicker?: Bi; blurb?: Bi; thumb?: string; thumbAlt?: Bi }; /** portrait cards shown after the quotes */ people?: Person[]; /** show this section's photos one per row, large */ wide?: boolean; /** a short dated list shown after the evidence layer */ timeline?: { when: Bi; text: Bi }[] }
 export interface Synthesis { title: Bi; paras: BiParas; sources: string[] }
+/** One short chapter of the plain-language life story: a few simple paragraphs, every fact from the listed sources. */
+export interface StoryChapter { id: string; title: Bi; paras: BiParas; sources: string[] }
+/** The king's life told simply, for a first-time reader of any age. It adds no fact the dossier does not source. */
+export interface Story { title: Bi; note: Bi; chapters: StoryChapter[] }
+/** The site's own reading through property and liberty: always shown apart from the story, under its own label. */
+export interface Lens { title: Bi; paras: BiParas; sources: string[]; link?: { href: Bi; label: Bi } }
 
 export interface FeaturedKing {
   /** ruler id, i.e. the /king/$slug param */
@@ -106,6 +112,10 @@ export interface FeaturedKing {
   keyFacts?: KeyFact[]
   /** verbatim passages from a public-domain translation, set as large pull quotes under the header */
   pullQuotes?: { title: Bi; intro?: Bi; quotes: DossierQuote[]; image?: CommonsPhoto }
+  /** the life told simply, shown before the timeline and the dossier */
+  story?: Story
+  /** the site's own reading (property and liberty), shown after the story in its own labelled frame */
+  lens?: Lens
   /** og:image path for social cards */
   shareImage?: string
 }

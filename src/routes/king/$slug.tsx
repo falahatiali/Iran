@@ -95,7 +95,7 @@ function KingPage() {
               <p className="read read-lede text-ivory/90">{r.description}</p>
               {r.id === 'cyrus-ii' && (
                 <p className="mt-4">
-                  <Link to="/cylinder" className="text-gold hover:underline min-h-11 inline-flex items-center">صفحهٔ پرچم: استوانهٔ کوروش (BM 90920)</Link>
+                  <Link to="/cylinder" className="text-gold hover:underline min-h-11 inline-flex items-center">صفحهٔ ویژه: متن کامل استوانهٔ کوروش (BM 90920) ←</Link>
                 </p>
               )}
               {['naser-al-din', 'mozaffar-al-din', 'mohammad-ali-shah', 'ahmad-shah'].includes(r.id) && (

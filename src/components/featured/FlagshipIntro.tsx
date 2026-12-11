@@ -2,6 +2,7 @@ import type { FeaturedKing, KeyFact, MapEvent } from '../../data/featured/types'
 import type { Locale } from '../../lib/i18n'
 import { CERTAINTY_LABEL } from '../../lib/certainty'
 import { QuoteCardButton } from '../og/QuoteCardButton'
+import { KingLens, KingStory } from './KingStory'
 
 const T = {
   fa: { facts: 'در یک نگاه', life: 'گاه‌شمار زندگی', lifeNote: 'هر گام با درجهٔ اطمینان و منبعش؛ برای جزئیات به نقشهٔ متحرک و بخش‌های پرونده بروید.', src: 'منبع', scroll: 'گاه‌شمار زندگی؛ برای دیدن همه، به پهلو بلغزانید', quoteNote: 'ترجمهٔ انگلیسی منتشرشده؛ برگردان فارسی از ماست.' },
@@ -98,12 +99,14 @@ function PullQuotes({ pq, locale, author, slug, name }: { pq: NonNullable<Featur
   )
 }
 
-/** Flagship opening for a featured king: key facts, the sourced life path and pull quotes, each only when the data has it. */
+/** Flagship opening for a featured king: key facts, the plain story and the site's reading, the sourced life path and pull quotes, each only when the data has it. */
 export function FlagshipIntro({ king, locale, accent }: { king: FeaturedKing; locale: Locale; accent: string }) {
   const author = (id: string) => king.sources.find((x) => x.id === id)?.author.split(',')[0] ?? id
   return (
     <div lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
       {king.keyFacts?.length ? <Facts facts={king.keyFacts} locale={locale} author={author} /> : null}
+      {king.story && <KingStory story={king.story} locale={locale} author={author} />}
+      {king.lens && <KingLens lens={king.lens} locale={locale} author={author} />}
       {king.events.length >= 4 && <LifePath events={king.events} locale={locale} author={author} accent={accent} />}
       {king.pullQuotes && <PullQuotes pq={king.pullQuotes} locale={locale} author={author} slug={king.slug} name={king.name.fa} />}
     </div>

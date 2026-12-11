@@ -80,3 +80,32 @@ test('the dossier covers the Cylinder text and Cyrus’ legacy, with layers kept
   assert.match(sec('legacy').interpretation.en.join(' '), /In our view/)
   assert.match(sec('cylinder').modern.en.join(' '), /twentieth century/)
 })
+
+test('the plain story stays short, names its tellers and keeps legend and label apart', () => {
+  const story = king.story!
+  const lens = king.lens!
+  assert.equal(story.chapters.length, 9)
+  // short enough to read in about five minutes: no paragraph runs long
+  for (const c of story.chapters) for (const p of c.paras.fa) assert.ok(p.length <= 520, `${c.id}: ${p.length}`)
+  const ch = (id: string) => story.chapters.find((c) => c.id === id)!.paras.fa.join(' ')
+  assert.match(ch('anshan'), /به گفتهٔ هرودوت/)
+  assert.match(ch('anshan'), /افسانه است/)
+  assert.match(ch('babylon'), /۱۲ اکتبر/)
+  assert.match(ch('babylon'), /۲۹ اکتبر/)
+  assert.match(ch('babylon'), /کشته شدند/) // Opis is not left out
+  assert.match(ch('cylinder'), /سدهٔ بیستم/)
+  assert.match(ch('death'), /هرودوت/)
+  assert.match(ch('death'), /کتسیاس/)
+  assert.match(ch('death'), /گزنفون/)
+  // the reading says it is a reading, and does not claim a modern right of property
+  assert.match(lens.paras.fa.join(' '), /برداشت ما/)
+  assert.match(lens.paras.fa.join(' '), /هنوز «حق مالکیت» به معنای امروزی نیست/)
+})
+
+test('wife and children: Cassandane from Herodotus and Iranica, the chronicle link marked as probable', () => {
+  const fam = dossier.find((s) => s.id === 'family')!
+  assert.ok(fam.sources.includes('ir-cassandane') && fam.sources.includes('hdt') && fam.sources.includes('abc7'))
+  assert.match(fam.historical.fa.join(' '), /۲۱ تا ۲۶ مارس ۵۳۸ پ\.م\./)
+  assert.match(fam.interpretation.fa.join(' '), /قطعی نیست/)
+  assert.ok(king.keyFacts?.some((f) => f.label.en === 'Wife') && king.keyFacts.some((f) => f.label.en === 'Children'))
+})
