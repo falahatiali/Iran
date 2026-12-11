@@ -2,6 +2,23 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-11 — Home page: «راه شاهی», the road of every dynasty
+
+**Directive:** owner. A home page that holds a first-time reader, always shows the next step, never loses them, and brings them back; a look rooted in Iran's own material, not generic ornament; light and fast; works fully without an account, and a signed-in reader's path follows them.
+
+**Done in this pass**
+
+- Hero: the gift-bearers of the Apadana stairs (the site's own Persepolis photo, shown in grey tones under a lapis overlay, credited on the hero), inside the gilded double rule of a manuscript page, with the Old Persian line of CMa («من کوروش شاه، هخامنشی», already cited in the Cyrus dossier) and the live counts as one strip. New files `public/media/home/apadana-{720,1200}.{avif,webp}` (20 KB on a phone), listed in `ATTRIBUTION.txt`.
+- «راه شاهی» (`src/components/home/Road.tsx`, `road.css`, `src/lib/home/road.ts`): every dynasty of the site once, in the order of time, on one road in five eras. Fifteen great stations (number, years, the opening sentence of the dynasty's own summary, capital, ruler count, up to three dossiers, one door); the 32 smaller dynasties are named between them as «میان‌راه». On wide screens the road runs down the middle, stations alternate sides and each faces its own name in nastaliq. No sentence was written for the road: each line is cut from the summary already on the dynasty's page (`firstSentence`, tested).
+- The road remembers. It reads the existing reading log (`iiraan-progress:reading`): a station is sealed once its page or one of its rulers' dossiers was read, the next great station is marked «منزل بعدی تو», and the guide above the road says how far the reader has come and where to go next. A first-time reader is sent to the Achaemenid station. Signed-in readers need nothing new: the account already syncs the reading log (`reading_progress`, `components/account/sync.ts`), so their road continues on any device; the guide says so and links to sign-in otherwise.
+- After the first stop's question the reader is no longer left at a disabled «منزل بعدی» button: the caravan's next stop still opens tomorrow, and the button now leads to the road.
+- «عینک ما»: the site's lens said once and plainly (a question about the safety of people's home, land and earnings; the three layers kept apart), with doors to `/property` and `/cylinder`.
+- Below: today's leaf with the turning points and the daily doors, the other rooms of the site, the journeys. The dossier mosaic and the photo rows (a dozen hot-linked Commons images) were removed.
+
+**Weight.** The gateway commits of earlier the same day (not yet pushed) had put the site's data modules into the home route's browser chunk: 2.6 MB of script, about 800 KB compressed. The builder now lives in `src/server/home/buildGateway.ts` and is loaded inside the server function's handler; a test keeps `homeApi.ts` free of other imports. The home route chunk is 32 KB (11 KB compressed); all script and style of the page together about 233 KB compressed, of which the shared entry bundle is 178 KB.
+
+**Left for later:** a photo for each great station (each dynasty gets one as its pages are rewritten, the Achaemenids first); the shared entry bundle (178 KB compressed) and the cookie banner's size on phones are site-wide and were not touched (the banner waits for the owner's decision on analytics consent).
+
 ## 2026-12-10 — «زادگاه من»: Borazjan, dug layer by layer
 
 **Directive:** owner (the «شهر من» spec). A city page read as an excavation from today's street down to the oldest layer, with Borazjan first, and share posters for story, post and X.
