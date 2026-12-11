@@ -37,3 +37,22 @@ test('every campaign map window is a real box that contains its event markers', 
     }
   }
 })
+
+test('a plain story and the site’s reading cite only the king’s own sources, in both languages', () => {
+  const filled = (s: string | undefined) => typeof s === 'string' && s.trim().length > 0
+  for (const [slug, k] of Object.entries(featuredKings)) {
+    const ids = new Set(k.sources.map((s) => s.id))
+    const blocks = [...(k.story?.chapters ?? []).map((c) => ({ at: `${slug}/story/${c.id}`, ...c })), ...(k.lens ? [{ at: `${slug}/lens`, ...k.lens }] : [])]
+    for (const b of blocks) {
+      assert.ok(filled(b.title.fa) && filled(b.title.en), b.at)
+      assert.ok(b.sources.length > 0, `${b.at} has no source`)
+      for (const s of b.sources) assert.ok(ids.has(s), `${b.at} → ${s}`)
+      assert.ok(b.paras.fa.length > 0 && b.paras.fa.length === b.paras.en.length, b.at)
+      for (const p of [...b.paras.fa, ...b.paras.en]) assert.ok(filled(p), b.at)
+    }
+    if (k.story) {
+      assert.equal(new Set(k.story.chapters.map((c) => c.id)).size, k.story.chapters.length, slug)
+      assert.ok(filled(k.story.title.fa) && filled(k.story.note.fa), slug)
+    }
+  }
+})
