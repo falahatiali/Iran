@@ -1,17 +1,18 @@
-/* The home page: one HTML for everyone (light and cacheable). A first-time reader gets the caravan's welcome and a
- * first stop; a returning traveller, recognised in the browser (lib/home/visitor), gets «امروز در کاروان». Both end
- * with «برگ امروز». */
+/* The home page: one HTML for everyone (cacheable). A first-time reader gets the caravan's welcome, with what the site
+ * holds, and a first stop; a returning traveller, recognised in the browser (lib/home/visitor), gets a compact
+ * «امروز در کاروان». Both then get the gateway: the whole site at a glance, with «برگ امروز» beside it. */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { VISITOR_BOOT_SCRIPT } from '../../lib/home/visitor'
+import type { Gateway as GatewayData } from '../../lib/home/gateway'
+import { Gateway } from './Gateway'
 import { NewVisitor } from './NewVisitor'
-import { TodayLeaf } from './TodayLeaf'
 import { useVisitorMode } from './useVisitorMode'
 import './home.css'
 
 const ReturningView = lazy(() => import('./ReturningView'))
 const TestPanel = lazy(() => import('./TestPanel'))
 
-export function HomePage({ test }: { test: boolean }) {
+export function HomePage({ test, gateway }: { test: boolean; gateway: GatewayData }) {
   const mode = useVisitorMode()
   // the HTML of / is prerendered without the query, so the panel appears only after hydration
   const [showTest, setShowTest] = useState(false)
@@ -20,14 +21,14 @@ export function HomePage({ test }: { test: boolean }) {
     <div className="hm" data-mode={mode ?? 'pending'}>
       {/* before the first paint: mark a returning reader so CSS hides the welcome and holds the returning view's space */}
       <script dangerouslySetInnerHTML={{ __html: VISITOR_BOOT_SCRIPT }} />
-      {mode !== 'returning' && <NewVisitor />}
+      {mode !== 'returning' && <NewVisitor counts={gateway.counts} />}
       {mode === null && <div className="hm-ret-slot" aria-hidden="true" />}
       {mode === 'returning' && (
         <Suspense fallback={<div className="hm-ret-slot is-on" aria-busy="true" />}>
-          <ReturningView />
+          <ReturningView picks={gateway} />
         </Suspense>
       )}
-      <TodayLeaf />
+      <Gateway g={gateway} />
       {showTest && <Suspense fallback={null}><TestPanel /></Suspense>}
     </div>
   )

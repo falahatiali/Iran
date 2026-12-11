@@ -1,9 +1,11 @@
-/* The first visit: the hero with the caravan's road, and «سفرت را از کجا آغاز کنیم؟». Server-rendered as is; the
+/* The first visit: the hero with the caravan's road and the site's live counts, and «سفرت را از کجا آغاز کنیم؟». Server-rendered as is; the
  * first stop is loaded only once a path is chosen. */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { choosePath } from '../../lib/home/caravan'
 import { PATH_IDS, PATHS, type PathId } from '../../lib/home/caravanPaths'
 import { localDay } from '../../lib/home/localDay'
+import { fa } from '../../lib/format'
+import type { GatewayCounts } from '../../lib/home/gateway'
 import { trackEvent } from '../../lib/metrics'
 import { CaravanRoute } from './CaravanRoute'
 import { caravanStore } from './caravanStore'
@@ -11,7 +13,13 @@ import { PathIcon } from './PathIcon'
 
 const FirstStop = lazy(() => import('./FirstStop'))
 
-export function NewVisitor() {
+/** the hero's live counts: each a door into its part of the site */
+const STATS: readonly [keyof GatewayCounts, string, string][] = [
+  ['dynasties', 'دودمان', '/explore'], ['rulers', 'فرمانروا', '/kings'], ['events', 'رویداد', '/timeline'],
+  ['dossiers', 'پرونده', '/kings'], ['cities', 'شهر', '/city'], ['names', 'نام', '/name'],
+]
+
+export function NewVisitor({ counts }: { counts: GatewayCounts }) {
   const [chosen, setChosen] = useState<PathId | null>(null)
   const [locked, setLocked] = useState(false)
   // a path picked on an earlier visit and left half-way: keep it
@@ -28,9 +36,23 @@ export function NewVisitor() {
   return (
     <div className="hm-new" data-testid="home-new">
       <section className="hm-hero" aria-labelledby="hm-title">
-        <CaravanRoute />
-        <h1 id="hm-title" className="hm-title">پنج هزار سال تاریخ ایران، روزی پنج دقیقه</h1>
-        <p className="hm-sub">مسافر کاروانی شو که از شوش راه افتاده است. هر روز یک منزل، یک داستان، یک مُهر.</p>
+        <div className="hm-hero-in">
+          <div className="hm-hero-text">
+            <p className="hm-hero-kicker">دانشنامهٔ منبع‌دار تاریخ ایران</p>
+            <h1 id="hm-title" className="hm-title">پنج هزار سال تاریخ ایران، روزی پنج دقیقه</h1>
+            <p className="hm-sub">مسافر کاروانی شو که از شوش راه افتاده است. هر روز یک منزل، یک داستان، یک مُهر.</p>
+            <ul className="hm-stats" aria-label="آنچه در این سایت هست">
+              {STATS.map(([key, label, href]) => (
+                <li key={key}><a href={href} onClick={() => trackEvent('home_section_click', { section: 'hero', to: href })}><b>{fa(counts[key])}</b><span>{label}</span></a></li>
+              ))}
+            </ul>
+            <div className="hm-hero-cta">
+              <a className="hm-btn" href="#hm-choose" onClick={() => trackEvent('home_section_click', { section: 'hero', to: '#hm-choose' })}>سفرت را آغاز کن</a>
+              <a className="hm-btn hm-btn-ghost" href="#hm-all" onClick={() => trackEvent('home_section_click', { section: 'hero', to: '#hm-all' })}>همهٔ سایت را ببین</a>
+            </div>
+          </div>
+          <CaravanRoute />
+        </div>
         <a className="hm-down" href="#hm-choose" aria-label="رفتن به انتخاب راه">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
         </a>

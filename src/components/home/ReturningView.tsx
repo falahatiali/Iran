@@ -6,6 +6,7 @@ import { fa } from '../../lib/format'
 import { arrive, openStop, stopSeen, type CaravanState } from '../../lib/home/caravan'
 import { PATHS, pathProgress } from '../../lib/home/caravanPaths'
 import { flameStage, type FireView } from '../../lib/home/fire'
+import type { Gateway } from '../../lib/home/gateway'
 import { dayPart, daysBetween, localDay } from '../../lib/home/localDay'
 import { trackEvent } from '../../lib/metrics'
 import { EMPTY_READING, resumeHref, type ReadingState } from '../../lib/progress/reading'
@@ -18,7 +19,7 @@ import { StampStrip } from './StampStrip'
 
 const GREETING = { morning: 'صبح بخیر، مسافر', afternoon: 'عصر بخیر، مسافر', night: 'شب بخیر، مسافر' } as const
 
-export default function ReturningView() {
+export default function ReturningView({ picks }: { picks: Gateway }) {
   const [visit, setVisit] = useState<{ fire: FireView; previous: string | null; today: string } | null>(null)
   const once = useRef(false)
   useEffect(() => {
@@ -51,7 +52,7 @@ export default function ReturningView() {
       <div className="hm-cards">
         <ContinueCard c={c} reading={reading ?? EMPTY_READING} />
         <ChistanChoice />
-        <FreshCard previous={visit.previous} today={visit.today} />
+        <FreshCard previous={visit.previous} today={visit.today} picks={picks} />
       </div>
       {c.path && <StampStrip path={PATHS[c.path]} seen={(h, i) => stopSeen(c, (reading ?? EMPTY_READING).seen, h, i)} />}
     </div>
