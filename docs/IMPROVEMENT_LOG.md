@@ -2,6 +2,31 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Home page: one hero for every reader, and the caravan's camp at a caravanserai
+
+**Directive:** owner. The same hero for a returning or signed-in reader as for a first-time one; the caravan feature rebuilt around the caravanserai, where travellers rested: graphic, light, exact, with fine motion; never force an account, keep the journey in the browser and say so.
+
+**Done in this pass**
+
+- The hero (`Hero.tsx`) is rendered for everyone. For a returning traveller only its first button changes («سفرت را ادامه بده», to «امروز در کاروان» under the hero).
+- «امروز در کاروان» is now a camp at night (`ReturningView.tsx`, `CampScene.tsx`, `Caravanserai.tsx`, `Camel.tsx`, `caravan.css`): a caravanserai drawn after the Safavid roadside inns (long wall, pointed-arch niches, round corner towers, a tall gate with its deep arch and a low dome behind it), the fire standing in the gate, stars, a crescent and dunes. On each visit the caravan walks in once and passes out of sight at the gate. All of it is inline SVG and CSS: no image, no library.
+- The آتشدان is redrawn as a stepped stone fire-holder (three steps below, three above) with a flame of three tongues and rising embers; the six sizes and the dimmed state are unchanged.
+- A step forward is shown: the camp remembers how many stops of the path the reader had reached (`camp` in the caravan key, `settle()` in `lib/home/caravan.ts`). A stop further than last time is announced once on the plaque («به کاروانسرای تازه رسیدی»), and the niches are lit one after another; otherwise the plaque says where the caravan rests («اتراق در منزل ۳ از ۹»). A niche is lit for each part of the path walked.
+- The reader's last seven days as seven lamps, and how many days until the flame grows a size (`lastDays`, `daysToNextFlame` in `lib/home/fire.ts`).
+- The path is drawn stop by stop with names: an eight-point seal on each stop seen, a line that is gold as far as the reader has come, a camel waiting at the next stop. On a phone the row scrolls sideways to the next stop without moving the page.
+- A plain line says where the journey is kept: in this browser, no account needed; signing in is offered, never required.
+- Motion: transform and opacity only. The entrance plays once, when the camp is first seen (`useInView.ts`); loops rest while the camp is off screen; everything is still under reduced motion.
+
+**Checks**
+
+- Unit: the next flame, the week at the camp, settling at a caravanserai. e2e: the plaque and a first arrival, the week's lamps, a step forward announced once, the camel at the next stop, the line about where the journey is kept, no sideways overflow.
+
+**Open**
+
+- What counts as "read" for a stop of the path (now: the page was opened; proposed: half-way down the page).
+- The journey itself (path, fire, camp) is kept in the browser only; carrying it into the account on sign-in, merged without loss, is the next step. The pages read are already synced.
+- The first stop's own arrival at a caravanserai, and the end of a path, still use the earlier drawings.
+
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
 **Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.
