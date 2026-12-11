@@ -1,10 +1,11 @@
-/* The home page: one HTML for everyone (cacheable). A first-time reader gets the caravan's welcome, with what the site
- * holds, and a first stop; a returning traveller, recognised in the browser (lib/home/visitor), gets a compact
+/* The home page: one HTML for everyone (cacheable), and one hero for everyone. Under it a first-time reader gets the
+ * three ways in and a first stop; a returning traveller, recognised in the browser (lib/home/visitor), gets a compact
  * «امروز در کاروان». Both then get «راه شاهی», the road of every dynasty, and the rest of the gateway. */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { VISITOR_BOOT_SCRIPT } from '../../lib/home/visitor'
 import type { Gateway as GatewayData } from '../../lib/home/gateway'
 import { Gateway } from './Gateway'
+import { Hero } from './Hero'
 import { NewVisitor } from './NewVisitor'
 import { useVisitorMode } from './useVisitorMode'
 import './home.css'
@@ -23,7 +24,8 @@ export function HomePage({ test, gateway }: { test: boolean; gateway: GatewayDat
     <div className="hm" data-mode={mode ?? 'pending'}>
       {/* before the first paint: mark a returning reader so CSS hides the welcome and holds the returning view's space */}
       <script dangerouslySetInnerHTML={{ __html: VISITOR_BOOT_SCRIPT }} />
-      {mode !== 'returning' && <NewVisitor counts={gateway.counts} />}
+      <Hero counts={gateway.counts} returning={mode === 'returning'} />
+      {mode !== 'returning' && <NewVisitor />}
       {mode === null && <div className="hm-ret-slot" aria-hidden="true" />}
       {mode === 'returning' && (
         <Suspense fallback={<div className="hm-ret-slot is-on" aria-busy="true" />}>

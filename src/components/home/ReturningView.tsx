@@ -39,8 +39,8 @@ export default function ReturningView({ picks }: { picks: Gateway }) {
 
   return (
     <div className="hm-ret" data-testid="home-returning">
-      <section className="hm-today" aria-labelledby="hm-greet">
-        <h1 id="hm-greet" className="hm-greet">{GREETING[part]}</h1>
+      <section id="hm-today" className="hm-today" aria-labelledby="hm-greet">
+        <h2 id="hm-greet" className="hm-greet">{GREETING[part]}</h2>
         <div className="hm-fire-box" data-testid="fire" data-streak={fire.streak} data-dimmed={fire.dimmed || undefined}>
           <Flame streak={fire.streak} stage={flameStage(fire.streak)} dimmed={fire.dimmed} change={fire.change} />
           <p className="hm-streak">{fa(fire.streak)} روز پیوسته در کاروان</p>
