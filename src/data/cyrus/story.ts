@@ -116,7 +116,7 @@ export const cyrusStory: Story = {
           'Cyrus had two sons: Cambyses, who succeeded him, and Bardiya. Of his daughters we know Atossa and Artystone by name. Both later married Darius the Great, and Atossa became the mother of Xerxes.',
         ],
       },
-      sources: ['hdt', 'ir-cassandane', 'abc7', 'dandamayev'],
+      sources: ['hdt', 'ir-cassandane', 'abc7', 'dandamayev'], // the two Iranica entries share an author and show as one name
     },
     {
       id: 'death',

@@ -12,9 +12,11 @@ const T = {
 type Author = (id: string) => string
 
 function Refs({ ids, author, label }: { ids: string[]; author: Author; label: string }) {
+  // two works of one author read as one name: keep the first, which the bibliography lists beside the other
+  const shown = ids.filter((id, k) => ids.findIndex((x) => author(x) === author(id)) === k)
   return (
     <p className="ks-refs">
-      {label}: {ids.map((id, k) => <span key={id}>{k > 0 && ' · '}<a href={`#src-${id}`}>{author(id)}</a></span>)}
+      {label}: {shown.map((id, k) => <span key={id}>{k > 0 && ' · '}<a href={`#src-${id}`}>{author(id)}</a></span>)}
     </p>
   )
 }
