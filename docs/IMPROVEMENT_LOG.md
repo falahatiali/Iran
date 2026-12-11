@@ -14,6 +14,7 @@ A running record of substantial product and research work. Older infrastructure 
 - A step forward is shown: the camp remembers how many stops of the path the reader had reached (`camp` in the caravan key, `settle()` in `lib/home/caravan.ts`). A stop further than last time is announced once on the plaque («به کاروانسرای تازه رسیدی»), and the niches are lit one after another; otherwise the plaque says where the caravan rests («اتراق در منزل ۳ از ۹»). A niche is lit for each part of the path walked.
 - The reader's last seven days as seven lamps, and how many days until the flame grows a size (`lastDays`, `daysToNextFlame` in `lib/home/fire.ts`).
 - The path is drawn stop by stop with names: an eight-point seal on each stop seen, a line that is gold as far as the reader has come, a camel waiting at the next stop. On a phone the row scrolls sideways to the next stop without moving the page.
+- A stop of the path earns its seal once the reader is half-way down its page (the reading log's own `READ_PCT`), not on a tap; a page the log does not follow (a list, a map) counts once opened from the home page.
 - A plain line says where the journey is kept: in this browser, no account needed; signing in is offered, never required.
 - Motion: transform and opacity only. The entrance plays once, when the camp is first seen (`useInView.ts`); loops rest while the camp is off screen; everything is still under reduced motion.
 
@@ -23,7 +24,6 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Open**
 
-- What counts as "read" for a stop of the path (now: the page was opened; proposed: half-way down the page).
 - The journey itself (path, fire, camp) is kept in the browser only; carrying it into the account on sign-in, merged without loss, is the next step. The pages read are already synced.
 - The first stop's own arrival at a caravanserai, and the end of a path, still use the earlier drawings.
 
