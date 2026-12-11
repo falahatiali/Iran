@@ -660,8 +660,9 @@ jobs:
           
           EXPLICIT=$'/cylinder\n/en/cylinder\n/archives\n/en/archives\n/timeline\n/about'
           
-          # Combine all URLs (dedupe). Skip asset/hash-only paths.
-          ALL_URLS=$(echo -e "$SITEMAP_PATHS\n$HOMEPAGE_LINKS\n$CYL_LINKS\n$EN_CYL_LINKS\n$ARC_LINKS\n$EN_ARC_LINKS\n$EXPLICIT" | grep -E '^/' | grep -Ev '\.(css|js|svg|png|jpg|woff2?)$' | sort -u)
+          # Combine all URLs (dedupe). Skip asset/hash-only paths, and /cdn-cgi/: those links are Cloudflare's own
+          # (it rewrites a mailto: into /cdn-cgi/l/email-protection on the live site), not routes of the app.
+          ALL_URLS=$(echo -e "$SITEMAP_PATHS\n$HOMEPAGE_LINKS\n$CYL_LINKS\n$EN_CYL_LINKS\n$ARC_LINKS\n$EN_ARC_LINKS\n$EXPLICIT" | grep -E '^/' | grep -Ev '^/cdn-cgi(/|$)' | grep -Ev '\.(css|js|svg|png|jpg|woff2?)$' | sort -u)
           
           TOTAL=0
           SUCCESS=0

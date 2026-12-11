@@ -2,6 +2,14 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
+
+**Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.
+
+- The crawler now skips `/cdn-cgi/` paths (`.github/workflows/ci.yml`, one filter). Nothing else in the pipeline changed.
+- Checked: the filter against the failing list (the `/cdn-cgi/` line goes, every app route stays); `actionlint` clean.
+- The owner's alternative, not taken here: turn off Email Address Obfuscation in Cloudflare, which leaves the plain `mailto:` in the page.
+
 ## 2026-12-11 — Footer: contact by email instead of the open-source note
 
 **Directive:** owner. The footer no longer says the project is open source and no longer links to the GitHub repository; readers are invited to write to `hi@iiraan.com`.
