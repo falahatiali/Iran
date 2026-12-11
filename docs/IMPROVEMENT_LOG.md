@@ -16,7 +16,7 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Measured.** Query plans of 34 real queries of the comments store were read with `EXPLAIN QUERY PLAN`; the seven that scanned a table are the ones indexed. Every other query already used an index.
 
-**Tests.** Unit: logger and redaction (10), error response (4), backup and restore round trip through the real store, rotation, same-night second run, broken source, damaged backup (8), alerts (6), health (3), upgrade of a c0007 database with rows to c0008 with query plans checked, send-log pruning on both storage adapters, and housekeeping as a whole.
+**Tests.** Unit: logger and redaction (10), error response (4), backup and restore round trip through the real store, rotation, same-night second run, broken source, damaged backup (8), alerts (6), health (3), upgrade of a c0007 database with rows to c0008 with query plans checked, send-log pruning on both storage adapters, and housekeeping as a whole. E2E (`e2e/ops.spec.ts`): `/healthz`, a malformed address as a 400 with the fixed text, and the site's own 404 page unchanged.
 
 **Left untouched on purpose:** `birthday_lookups` and `city_requests` are never deleted (owner's statistics); the admin pages; the `console` mail transport of development; the content database, whose queries already use its indexes and which is rebuilt on every start.
 
