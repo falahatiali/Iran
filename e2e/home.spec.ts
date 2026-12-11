@@ -1,4 +1,4 @@
-/* The home page in both modes: a first visit (hero → three ways in → first stop → answer → stamp → fire) and a
+/* The home page in both modes: a first visit (hero → three ways in → first stop → answer → stamp → fire → the road) and a
  * returning traveller («امروز در کاروان»: greeting, fire, continue, riddle, what is new, seals), plus the fallbacks
  * (no storage, reduced motion, 360px), the test panel and the weight budget. Days are the browser's local days. */
 import { PATHS } from '../src/lib/home/caravanPaths'
@@ -29,7 +29,11 @@ test('first visit: hero, three ways in, a first stop told and answered, the firs
   const hero = page.locator('.hm-hero')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('پنج هزار سال تاریخ ایران، روزی پنج دقیقه')
   await expect(hero).toContainText('مسافر کاروانی شو که از شوش راه افتاده است. هر روز یک منزل، یک داستان، یک مُهر.')
-  await expect(hero.getByRole('img', { name: /راه کاروان از شوش/ })).toBeVisible()
+  // the photo behind the words is credited on the hero itself, and the cuneiform line says what it is
+  await expect(hero.locator('.hm-hero-photo img')).toHaveAttribute('src', '/media/home/apadana-1200.webp')
+  await expect(hero.locator('.hm-hero-credit')).toContainText('پلکان آپادانا')
+  await expect(hero.locator('.hm-hero-credit')).toContainText('CC BY-SA 3.0')
+  await expect(hero).toContainText('کتیبهٔ CMa، پاسارگاد')
   if (isPhone(testInfo)) {
     // the hero fills the first screen: the choice starts below the fold
     const vp = page.viewportSize()!
@@ -67,9 +71,9 @@ test('first visit: hero, three ways in, a first stop told and answered, the firs
   await expect(done.getByRole('img', { name: /مُهر طلایی/ })).toBeVisible()
   await expect(done.getByRole('img', { name: /آتشدان/ })).toBeVisible()
   await expect(done).toContainText('آتش سفرت روشن شد. فردا برگرد تا شعله‌اش بزرگ‌تر شود.')
-  await expect(done.getByRole('button', { name: 'منزل بعدی' })).toBeDisabled()
-  await expect(done).toContainText('فردا باز می‌شود')
-  await expect(done.getByRole('link', { name: 'همهٔ سایت را بگرد' })).toHaveAttribute('href', '/explore')
+  // the caravan's next stop waits for tomorrow, but the reader is never left at a locked door
+  await expect(done).toContainText('منزل بعدی این راه فردا باز می‌شود.')
+  await expect(done.getByRole('link', { name: 'حالا راه شاهی را ببین' })).toHaveAttribute('href', '#road')
   // the answer cannot be changed
   await expect(stop.getByRole('button', { name: q.options[q.answer], exact: true })).toBeDisabled()
 
@@ -207,14 +211,13 @@ test('360px, reduced motion, and the dark and light schemes: nothing overflows, 
   await hydrated(page)
   const over = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(await over()).toBeLessThanOrEqual(0)
-  expect(await page.locator('.hm-route-walk').evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
-  expect(await page.locator('.hm').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(246, 240, 226)')
+  expect(await page.locator('.hm').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(245, 238, 221)')
   await page.locator('.hm-path').first().click()
   await page.getByTestId('first-stop').locator('.hm-opt').first().click()
   expect(await page.locator('.hm-seal').evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
   expect(await over()).toBeLessThanOrEqual(0)
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' })
-  expect(await page.locator('.hm').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(7, 27, 29)')
+  expect(await page.locator('.hm').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(10, 16, 36)')
   await page.reload()
   await hydrated(page)
   await expect(page.getByTestId('home-returning')).toBeVisible()
@@ -247,19 +250,52 @@ test('weight: the home page HTML stays small and loads no comments or reading-to
   expect(scripts.some((s) => /CommentsRoot|FirstStop|ReturningView|TestPanel/.test(s.url)), scripts.map((s) => s.url).join('\n')).toBe(false)
 })
 
-test('the gateway: live counts lead into every part of the site, and the river lists every dynasty in order', async ({ page }) => {
+test('the road: every dynasty once in the order of time, great stations with their doors, and the other rooms after it', async ({ page }) => {
   await page.goto('/')
   await hydrated(page)
   const stat = page.locator('.hm-stats a[href="/explore"] b')
   const dynasties = Number((await stat.innerText()).replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/\D/g, ''))
   expect(dynasties).toBeGreaterThan(0)
+  const road = page.getByTestId('home-road')
+  await expect(road.getByRole('heading', { level: 2 })).toHaveText('از ایلام تا امروز، منزل به منزل')
+  const doors = road.locator('.rd-name a, .rd-between li a')
+  await expect(doors).toHaveCount(dynasties)
+  const hrefs = await doors.evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+  expect(new Set(hrefs).size).toBe(dynasties)
+  expect(hrefs[0]).toBe('/dynasty/elam')
+  expect(hrefs.every((h) => /^\/dynasty\/[a-z-]+$/.test(h!))).toBe(true)
+  await expect(road.locator('.rd-era')).toHaveText([/ایران باستان/, /دوران کلاسیک/, /سده‌های میانه/, /آغاز دوران نو/, /دوران معاصر/])
+  // a first-time reader is told where to begin, and nothing is marked as seen
+  const guide = page.getByTestId('road-guide')
+  await expect(guide).toContainText('از منزل هخامنشیان')
+  await expect(guide.getByRole('link', { name: 'ورود به منزل هخامنشیان' })).toHaveAttribute('href', '/dynasty/achaemenids')
+  await expect(road.locator('.rd-st[data-seen]')).toHaveCount(0)
+  const gate = road.locator('.rd-st[data-slug="achaemenids"]')
+  await expect(gate.locator('.rd-kings a').first()).toHaveAttribute('href', '/king/cyrus-ii')
+  await expect(gate.locator('.rd-credit')).toContainText('CC BY-SA 4.0')
+  // every door on the road is big enough for a thumb
+  for (const a of await road.locator('.rd-enter, .rd-between li a, .rd-eras a').all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   const gw = page.getByTestId('home-gateway')
-  await expect(gw.locator('.gw-river-list > li')).toHaveCount(dynasties)
-  await expect(gw.locator('.gw-river-list a').first()).toHaveAttribute('href', /^\/dynasty\//)
-  for (const href of ['/kings', '/timeline', '/civilizations', '/festivals', '/shahnameh', '/library', '/name', '/city', '/provinces', '/cylinder', '/today', '/journeys']) {
+  for (const href of ['/kings', '/timeline', '/civilizations', '/festivals', '/shahnameh', '/library', '/name', '/city', '/provinces', '/cylinder', '/archives', '/journeys']) {
     await expect(gw.locator(`#hm-all .gw-room-main[href="${href}"]`)).toHaveCount(1)
   }
-  await expect(gw.locator('.gw-mosaic a[href^="/king/"]').first()).toBeVisible()
-  await expect(gw.locator('.gw-mosaic .gw-credit').first()).toContainText('عکس:')
+  await expect(gw.locator('.gw-lens')).toContainText('شواهد تاریخی، تفسیر ما، و معنای امروزی')
+  await expect(gw.locator('.gw-lens a[href="/property"]')).toBeVisible()
   await expect(gw.getByTestId('today-leaf')).toBeVisible()
+})
+
+test('the road remembers: stations read are sealed, the guide points at the next one, and a dossier counts for its dynasty', async ({ page }) => {
+  await page.goto('/about')
+  await progress.set(page, 'reading', { v: 1, recent: [], seen: { '/dynasty/elam': { at: 1, pct: 0.9 }, '/king/cyrus-ii': { at: 2, pct: 0.6 }, '/dynasty/seleucids': { at: 3, pct: 0.2 } } })
+  await page.goto('/')
+  await hydrated(page)
+  const road = page.getByTestId('home-road')
+  await expect(road.locator('.rd-st[data-seen]')).toHaveCount(2)
+  await expect(road.locator('.rd-st[data-slug="achaemenids"]')).toHaveAttribute('data-seen', 'true')
+  await expect(road.locator('.rd-between li[data-seen]')).toHaveCount(1)
+  await expect(road.locator('.rd-st[data-next]')).toHaveAttribute('data-slug', 'parthians')
+  const guide = page.getByTestId('road-guide')
+  await expect(guide).toContainText('۲ منزل از ۱۵ منزل بزرگ را دیده‌ای')
+  await expect(guide.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+  await expect(guide.getByRole('link', { name: 'ادامهٔ راه: اشکانیان' })).toHaveAttribute('href', '/dynasty/parthians')
 })
