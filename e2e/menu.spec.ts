@@ -104,3 +104,16 @@ test('signed in: the header shows the reader\'s name and the account links, on d
   await page.getByRole('menuitem', { name: 'خروج' }).click()
   await expect(trigger).toHaveAccessibleName('ورود یا ثبت‌نام')
 })
+
+test('the footers: contact is a letter to the site address; no word of open source and no GitHub link', async ({ page }) => {
+  await page.goto('/explore')
+  const footer = page.locator('footer.site-footer')
+  await expect(footer).toContainText('مرجعی آزاد و منبع‌دار برای تاریخ ایران، از ایلام تا امروز.')
+  await expect(footer.getByRole('link', { name: 'hi@iiraan.com' })).toHaveAttribute('href', 'mailto:hi@iiraan.com')
+  await expect(footer).not.toContainText('متن‌باز')
+  await expect(footer.locator('a[href*="github.com"]')).toHaveCount(0)
+  await page.goto('/')
+  const home = page.locator('footer.home-footer')
+  await expect(home.getByRole('link', { name: 'تماس' })).toHaveAttribute('href', 'mailto:hi@iiraan.com')
+  await expect(home.locator('a[href*="github.com"]')).toHaveCount(0)
+})

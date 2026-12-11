@@ -143,6 +143,9 @@ export function BackToTop() {
   )
 }
 
+/** Where readers write to the site. */
+export const CONTACT_EMAIL = 'hi@iiraan.com'
+
 export function Footer() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isEn = pathname.startsWith('/en')
@@ -155,7 +158,7 @@ export function Footer() {
         events: 'Key events',
         about: 'About this site',
         license: 'Text under the MIT licence. Map lines from Natural Earth (public domain). Vazirmatn typeface by Saber Rastikerdar (rest in peace; OFL).',
-        opensource: 'This project is open source. If you have ideas to improve it, please raise them on GitHub:',
+        contact: 'A thought, a suggestion or a correction? We would be glad to hear from you. Write to us:',
         cookies: 'Cookie settings',
         exploreAria: 'Footer links',
         eventsAria: 'Key events',
@@ -167,7 +170,7 @@ export function Footer() {
         events: 'رویدادهای کلیدی',
         about: 'دربارهٔ سایت',
         license: 'متن تحت مجوز MIT. خطوط نقشه از Natural Earth (مالکیت عمومی). قلم وزیرمتن از صابر راستی‌کردار (روحش شاد؛ مجوز OFL).',
-        opensource: 'این پروژه متن‌باز است. اگر ایده‌هایی برای بهبودش دارید، حتماً در گیت‌هاب مطرح کنید:',
+        contact: 'حرفی، پیشنهادی یا نکته‌ای دارید؟ خوشحال می‌شویم از شما بشنویم. برای تماس با ما ایمیل بزنید:',
         cookies: 'تنظیمات کوکی',
         exploreAria: 'پیوندهای پانویس',
         eventsAria: 'رویدادهای کلیدی',
@@ -226,8 +229,8 @@ export function Footer() {
               <span>{t.brand}</span>
             </p>
             <p className="mt-4 leading-8 max-w-xs">{t.blurb}</p>
-            <p className="mt-4 leading-8 max-w-xs">{t.opensource}</p>
-            <a href="https://github.com/falahatiali/Iran" target="_blank" rel="noopener" className="mt-2 inline-block break-all text-gold hover:underline">github.com/falahatiali/Iran</a>
+            <p className="mt-4 leading-8 max-w-xs">{t.contact}</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="mt-2 inline-flex min-h-11 items-center break-all text-gold hover:underline">{CONTACT_EMAIL}</a>
           </div>
           <nav aria-label={t.exploreAria}>
             <p className="text-[0.7rem] font-bold tracking-[0.18em] uppercase text-gold mb-4">{t.explore}</p>
@@ -268,13 +271,13 @@ export function Footer() {
 }
 
 /** The home page's own footer: five doors and nothing more (the full list lives on /explore). There is no contact
- * page; «تماس» goes where the site already sends feedback, the project's GitHub issues. */
+ * page; «تماس» opens a letter to the site's address. */
 export const HOME_FOOTER_LINKS = [
   { href: '/explore', label: 'کاوش' },
   { href: '/about', label: 'دربارهٔ ما' },
   { href: '/about#refs-h', label: 'منابع' },
   { href: '/about#privacy', label: 'حریم خصوصی' },
-  { href: 'https://github.com/falahatiali/Iran/issues', label: 'تماس', external: true },
+  { href: `mailto:${CONTACT_EMAIL}`, label: 'تماس' },
 ] as const
 
 function HomeFooter() {
@@ -282,7 +285,7 @@ function HomeFooter() {
     <footer className="site-footer home-footer border-t border-gold/20 bg-[#071b1d]">
       <nav aria-label="پیوندهای پانویس" className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-2 px-4 py-6 text-sm text-ivory/75">
         {HOME_FOOTER_LINKS.map((l) => (
-          <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center px-3 hover:text-gold" {...('external' in l ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+          <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center px-3 hover:text-gold">{l.label}</a>
         ))}
         {(gaEnabled() || clarityEnabled()) && <button type="button" onClick={openConsent} className="inline-flex min-h-11 items-center px-3 hover:text-gold">تنظیمات کوکی</button>}
       </nav>

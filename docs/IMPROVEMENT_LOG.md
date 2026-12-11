@@ -2,6 +2,18 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-11 — Footer: contact by email instead of the open-source note
+
+**Directive:** owner. The footer no longer says the project is open source and no longer links to the GitHub repository; readers are invited to write to `hi@iiraan.com`.
+
+**Done in this pass**
+
+- Site footer (`src/components/Layout.tsx`): the open-source sentence and the repository link are replaced by a short invitation and a `mailto:` link, in Persian and in the (switched-off) English text. The first line of the footer is unchanged.
+- Home page footer: «تماس» now opens a letter to the same address instead of the repository's issue list.
+- Test: `e2e/menu.spec.ts` checks both footers (the address, no «متن‌باز», no GitHub link).
+
+**Left for the owner's decision:** other pages still mention the repository: `/start` («این سایت متن‌باز است»), the city, city-index and province pages (links for sending sources), the about and Cyrus Cylinder pages (link to the project charter), and the footer's licence line («متن تحت مجوز MIT»).
+
 ## 2026-12-11 — Home page: «راه شاهی», the road of every dynasty
 
 **Directive:** owner. A home page that holds a first-time reader, always shows the next step, never loses them, and brings them back; a look rooted in Iran's own material, not generic ornament; light and fast; works fully without an account, and a signed-in reader's path follows them.
