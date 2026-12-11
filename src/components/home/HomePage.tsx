@@ -1,6 +1,6 @@
 /* The home page: one HTML for everyone (cacheable). A first-time reader gets the caravan's welcome, with what the site
  * holds, and a first stop; a returning traveller, recognised in the browser (lib/home/visitor), gets a compact
- * «امروز در کاروان». Both then get the gateway: the whole site at a glance, with «برگ امروز» beside it. */
+ * «امروز در کاروان». Both then get «راه شاهی», the road of every dynasty, and the rest of the gateway. */
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { VISITOR_BOOT_SCRIPT } from '../../lib/home/visitor'
 import type { Gateway as GatewayData } from '../../lib/home/gateway'
@@ -8,6 +8,7 @@ import { Gateway } from './Gateway'
 import { NewVisitor } from './NewVisitor'
 import { useVisitorMode } from './useVisitorMode'
 import './home.css'
+import './road.css'
 import './gateway.css'
 
 const ReturningView = lazy(() => import('./ReturningView'))

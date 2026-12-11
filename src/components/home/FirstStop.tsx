@@ -79,9 +79,8 @@ export default function FirstStop({ path }: { path: PathId }) {
             </div>
           </div>
           <div className="hm-next">
-            <button type="button" className="hm-btn" disabled aria-describedby="hm-next-when">منزل بعدی</button>
-            <span id="hm-next-when" className="hm-small">فردا باز می‌شود</span>
-            <a className="hm-link" href="/explore" onClick={() => trackEvent('home_section_click', { section: 'first-stop', to: '/explore' })}>همهٔ سایت را بگرد</a>
+            <a className="hm-btn" href="#road" onClick={() => trackEvent('home_section_click', { section: 'first-stop', to: '#road' })}>حالا راه شاهی را ببین</a>
+            <span className="hm-small">منزل بعدی این راه فردا باز می‌شود.</span>
             <a className="hm-link" href={p.stops[0].href} onClick={() => trackEvent('home_section_click', { section: 'first-stop', to: p.stops[0].href })}>پروندهٔ کامل: {p.stops[0].title}</a>
           </div>
           <p className="hm-small hm-route-count">این راه {fa(p.stops.length)} منزل دارد.</p>
