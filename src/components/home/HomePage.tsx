@@ -8,6 +8,7 @@ import { Gateway } from './Gateway'
 import { NewVisitor } from './NewVisitor'
 import { useVisitorMode } from './useVisitorMode'
 import './home.css'
+import './gateway.css'
 
 const ReturningView = lazy(() => import('./ReturningView'))
 const TestPanel = lazy(() => import('./TestPanel'))

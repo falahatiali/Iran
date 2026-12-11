@@ -12,7 +12,7 @@
 @media (prefers-color-scheme: light) {
   .hm { --hm-bg: #f6f0e2; --hm-ink: #11292b; --hm-muted: #3e5658; --hm-card: #fffaf0; --hm-line: rgb(12 107 112 / .24); --hm-gold-ink: #7a5710; --hm-right: #1f7a5e; --hm-opt: rgb(12 107 112 / .06); }
 }
-.hm a:not(.hm-btn):not(.hm-path) { color: var(--hm-gold-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.hm a:not(.hm-btn, .hm-path, .gw *, .hm-stats *) { color: var(--hm-gold-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .hm :where(a, button, summary, input):focus-visible { outline: 3px solid var(--hm-gold); outline-offset: 2px; border-radius: .6rem; }
 .hm p { text-align: justify; text-justify: inter-word; }
 .hm .hm-title, .hm .hm-sub, .hm .hm-h2, .hm .hm-greet, .hm .hm-streak, .hm .hm-kicker, .hm .hm-fire-note, .hm .hm-dim-note, .hm .hm-grew-note, .hm .hm-ret-sub { text-align: center; }
@@ -38,7 +38,7 @@
 @keyframes hm-bob { 50% { transform: translateY(5px); } }
 
 /* the three ways in */
-.hm-choose { padding: 2rem 1rem 1rem; max-inline-size: 64rem; margin-inline: auto; }
+.hm-choose { padding: 2rem 1rem 1rem; max-inline-size: 88rem; margin-inline: auto; }
 .hm-h2 { font-size: 1.4rem; font-weight: 900; margin-block-end: 1rem; }
 .hm-paths { display: grid; gap: .8rem; }
 @media (min-width: 768px) { .hm-paths { grid-template-columns: repeat(3, 1fr); } }
@@ -124,7 +124,7 @@
 @keyframes hm-rise { from { opacity: 0; transform: scale(.2); } }
 
 /* returning */
-.hm-ret, .hm-ret-slot { max-inline-size: 64rem; margin-inline: auto; padding: 1.25rem 1rem 0; }
+.hm-ret, .hm-ret-slot { max-inline-size: 88rem; margin-inline: auto; padding: 1.25rem 1rem 0; }
 .hm-ret-slot { display: none; min-block-size: 46rem; }
 .hm-ret-slot.is-on, html[data-visitor="returning"] .hm[data-mode="pending"] .hm-ret-slot { display: block; }
 html[data-visitor="returning"] .hm[data-mode="pending"] .hm-new { display: none; }
@@ -181,4 +181,12 @@ html[data-visitor="returning"] .hm[data-mode="pending"] .hm-new { display: none;
   .hm *, .hm *::before, .hm *::after { animation: none !important; transition: none !important; }
   .hm-route-stop { opacity: 1; }
   .hm-sparks { display: none; }
+}
+
+/* returning, on wide screens: the greeting and fire in a narrow column, the day's cards beside it */
+@media (min-width: 1100px) {
+  .hm-ret { display: grid; grid-template-columns: 19rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+  .hm-ret > .hm-today { grid-row: span 3; }
+  .hm-ret > .hm-ret-sub { margin-block-start: 0; text-align: start; }
+  .hm-ret > :not(.hm-today) { grid-column: 2; }
 }
