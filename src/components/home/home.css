@@ -122,60 +122,35 @@
 @keyframes hm-spark { 0% { opacity: 1; transform: rotate(calc(var(--k) * 60deg)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(calc(var(--k) * 60deg)) translateY(-4.2rem) scale(.4); } }
 
 /* the fire */
-.hm-fire { display: block; }
+.hm-fire { display: block; overflow: visible; }
 .hm-fire-sm { inline-size: 5.5rem; } .hm-fire-lg { inline-size: 8.5rem; }
-.hm-fire-bowl, .hm-fire-stem, .hm-fire-base { fill: #6b4a2b; } .hm-fire-band { stroke: #c9962c; stroke-width: 2; }
-@media (prefers-color-scheme: light) { .hm-fire-bowl, .hm-fire-stem, .hm-fire-base { fill: #8a6640; } }
-.hm-fire-flame, .hm-fire-glow { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .8s ease, opacity .8s ease; }
+.hm-fire-band { fill: none; stroke: #e3b850; stroke-width: 1; stroke-opacity: .75; }
+.hm-fire-flame, .hm-fire-glow, .hm-fire-tongue, .hm-fire-mid, .hm-fire-core { transform-box: fill-box; transform-origin: 50% 100%; }
+.hm-fire-flame, .hm-fire-glow { transition: transform .8s ease, opacity .8s ease; }
 .hm-fire-glow { transform-origin: 50% 50%; }
 .hm-fire[data-stage="1"] .hm-fire-flame { transform: scale(.42); } .hm-fire[data-stage="2"] .hm-fire-flame { transform: scale(.55); }
 .hm-fire[data-stage="3"] .hm-fire-flame { transform: scale(.68); } .hm-fire[data-stage="4"] .hm-fire-flame { transform: scale(.8); }
 .hm-fire[data-stage="5"] .hm-fire-flame { transform: scale(.92); } .hm-fire[data-stage="6"] .hm-fire-flame { transform: scale(1.04); }
 .hm-fire[data-stage="1"] .hm-fire-glow, .hm-fire[data-stage="2"] .hm-fire-glow { opacity: .45; }
 .hm-fire[data-dimmed] .hm-fire-flame { opacity: .5; transform: scale(.4); } .hm-fire[data-dimmed] .hm-fire-glow { opacity: .15; }
-.hm-fire-core { transform-box: fill-box; transform-origin: 50% 100%; animation: hm-flicker 1.8s ease-in-out infinite; }
-@keyframes hm-flicker { 50% { transform: scaleY(1.08) scaleX(.95); opacity: .85; } }
+/* three tongues, each breathing at its own pace, so the flame never repeats itself to the eye */
+.hm-fire-tongue { animation: hm-sway 3.1s ease-in-out infinite; }
+.hm-fire-mid { animation: hm-sway 2.3s ease-in-out -.8s infinite reverse; }
+.hm-fire-core { animation: hm-flicker 1.7s ease-in-out infinite; }
+@keyframes hm-sway { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(.96, 1.05) skewX(-2.5deg); } 65% { transform: scale(1.03, .96) skewX(2deg); } }
+@keyframes hm-flicker { 50% { transform: scaleY(1.1) scaleX(.93); opacity: .86; } }
+.hm-fire-embers circle { fill: #f6c35a; opacity: 0; transform-box: fill-box; animation: hm-ember 3s ease-out infinite; }
+.hm-fire[data-dimmed] .hm-fire-embers, .hm-fire[data-stage="1"] .hm-fire-embers { display: none; }
+@keyframes hm-ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(5px, -58px) scale(.3); } }
 .hm-fire[data-change="grew"] .hm-fire-glow, .hm-fire[data-change="first"] .hm-fire-glow { animation: hm-glow 1.4s ease-out both; }
 @keyframes hm-glow { 0% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; transform: scale(1.12); } }
 .hm-fire[data-change="grew"] .hm-fire-flame, .hm-fire[data-change="first"] .hm-fire-flame { animation: hm-rise 1.2s ease-out both; }
 @keyframes hm-rise { from { opacity: 0; transform: scale(.2); } }
 
-/* returning */
-.hm-ret, .hm-ret-slot { max-inline-size: 72rem; margin-inline: auto; padding: 2.5rem 1rem 0; }
-.hm-today { scroll-margin-block-start: 5rem; }
-.hm-ret-slot { display: none; min-block-size: 40rem; }
+/* the returning traveller's camp: only its place is held here (before its own code and styles arrive, see caravan.css) */
+.hm-ret-slot { display: none; min-block-size: 80rem; background: #0a1024; }
 .hm-ret-slot.is-on, html[data-visitor="returning"] .hm[data-mode="pending"] .hm-ret-slot { display: block; }
 html[data-visitor="returning"] .hm[data-mode="pending"] .hm-new { display: none; }
-.hm-today { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: 1.25rem 1rem; border-radius: 1.5rem;
-  color: #f6efe1; background: radial-gradient(90% 80% at 50% 10%, rgb(26 52 120 / .85), transparent 75%), linear-gradient(180deg, #14265a, #0a1024); border: 1px solid rgb(227 184 80 / .35); }
-.hm-greet { font-size: 1.6rem; font-weight: 900; }
-.hm-fire-box { display: flex; flex-direction: column; align-items: center; }
-.hm-streak { font-weight: 800; font-size: 1.1rem; color: #f2d68b; }
-.hm-dim-note { color: rgb(246 239 225 / .85); }
-.hm-grew-note { color: #f2d68b; font-size: .9rem; }
-.hm-ret-sub { margin-block: 1.25rem .6rem; font-weight: 900; font-size: 1.2rem; }
-.hm-cards { display: grid; gap: .8rem; }
-@media (min-width: 900px) { .hm-cards { grid-template-columns: repeat(3, 1fr); } }
-.hm-card { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.1rem; border-radius: 1.25rem; border: 1px solid var(--hm-line); background: var(--hm-card); min-inline-size: 0; }
-.hm-card .hm-btn { align-self: flex-start; margin-block-start: auto; }
-.hm-card-text { line-height: 2; }
-.hm-clue-label { display: inline-block; font-size: .8rem; color: var(--hm-gold-ink); font-weight: 800; }
-.hm-card-wait { min-block-size: 7rem; border-radius: .9rem; background: var(--hm-opt); }
-.hm-q-opts-sm { grid-template-columns: 1fr !important; }
-.hm-bar { block-size: .55rem; border-radius: 99px; background: var(--hm-opt); overflow: hidden; }
-.hm-bar span { display: block; block-size: 100%; background: linear-gradient(270deg, #e3b850, #c9962c); transform-origin: right; transition: transform .8s ease; }
-.hm-fresh-list { display: grid; gap: .3rem; }
-.hm-fresh-list a { display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: center; min-block-size: 2.75rem; }
-
-/* the seals strip */
-.hm-strip { margin-block-start: 1.25rem; }
-.hm-strip-row { display: flex; gap: .55rem; overflow-x: auto; padding: .5rem .2rem .6rem; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
-.hm-strip-row li { flex: none; scroll-snap-align: start; }
-.hm-stamp { display: grid; place-items: center; inline-size: 2.9rem; block-size: 2.9rem; border-radius: 50%; border: 2px dashed var(--hm-line); color: var(--hm-muted); font-weight: 800; background: transparent; }
-.hm-stamp.is-on { border: 2px solid #f2d68b; background: radial-gradient(circle at 35% 30%, #f2d68b, #c9962c 70%); color: #6b4a14; }
-.hm-stamp svg { inline-size: 1.3rem; fill: currentColor; }
-.hm-stamp[aria-pressed="true"] { outline: 2px solid var(--hm-verm); outline-offset: 2px; }
-.hm-strip-name { min-block-size: 1.8rem; text-align: center !important; }
 
 /* برگ امروز */
 .hm-leaf { padding: 1.1rem 1.2rem 1.25rem; min-block-size: 11rem; border: 1px solid var(--hm-line); border-radius: 1.1rem; background: var(--hm-card); }
@@ -198,12 +173,4 @@ html[data-visitor="returning"] .hm[data-mode="pending"] .hm-new { display: none;
 @media (prefers-reduced-motion: reduce) {
   .hm *, .hm *::before, .hm *::after { animation: none !important; transition: none !important; }
   .hm-sparks { display: none; }
-}
-
-/* returning, on wide screens: the greeting and fire in a narrow column, the day's cards beside it */
-@media (min-width: 1100px) {
-  .hm-ret { display: grid; grid-template-columns: 19rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
-  .hm-ret > .hm-today { grid-row: span 3; }
-  .hm-ret > .hm-ret-sub { margin-block-start: 0; text-align: start; }
-  .hm-ret > :not(.hm-today) { grid-column: 2; }
 }

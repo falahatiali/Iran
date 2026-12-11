@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { arrive, CARAVAN_KEY, choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney, openStop, parseCaravan, readCaravan, stopSeen, writeCaravan } from './caravan'
+import { arrive, CARAVAN_KEY, choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney, openStop, parseCaravan, readCaravan, settle, stopSeen, writeCaravan } from './caravan'
 import { runEnding } from './fire'
 import type { KeyValue } from '../safeStorage'
 
@@ -51,4 +51,20 @@ test('storage round trip, and anything broken in storage reads as a new visitor'
   assert.deepEqual(readCaravan(s), EMPTY_CARAVAN)
   assert.deepEqual(parseCaravan({ path: 'pirates', fire: { days: [1] }, opened: ['/x', 'javascript:1', 4] }), { ...EMPTY_CARAVAN, opened: ['/x'] })
   assert.deepEqual(readCaravan(null), EMPTY_CARAVAN)
+})
+
+test('settling at the camp: a stop further is an arrival, once; the same place or a step back is not', () => {
+  const c = { ...EMPTY_CARAVAN, path: 'kings' as const }
+  const a = settle(c, 2)
+  assert.equal(a.arrived, true)
+  assert.equal(a.state.camp, 2)
+  const again = settle(a.state, 2)
+  assert.equal(again.arrived, false)
+  assert.equal(again.state, a.state, 'nothing to write when nothing changed')
+  const back = settle(a.state, 1)
+  assert.equal(back.arrived, false)
+  assert.equal(back.state.camp, 1)
+  assert.equal(parseCaravan({ camp: 3.7 }).camp, 3)
+  assert.equal(parseCaravan({ camp: -2 }).camp, 0)
+  assert.equal(parseCaravan({ camp: 'x' }).camp, 0)
 })

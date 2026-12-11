@@ -18,9 +18,11 @@ export interface CaravanState {
   lastVisit: string | null
   /** stops opened from the home page (list pages are not in the reading log, so they are counted here) */
   opened: string[]
+  /** how many stops of the path the reader had reached when they last stood at the camp (to notice a new arrival) */
+  camp: number
 }
 
-export const EMPTY_CARAVAN: CaravanState = { v: 1, path: null, startedOn: null, firstStop: null, fire: EMPTY_FIRE, lastVisit: null, opened: [] }
+export const EMPTY_CARAVAN: CaravanState = { v: 1, path: null, startedOn: null, firstStop: null, fire: EMPTY_FIRE, lastVisit: null, opened: [], camp: 0 }
 
 export function parseCaravan(raw: unknown): CaravanState {
   const o = raw && typeof raw === 'object' ? (raw as Partial<CaravanState>) : null
@@ -28,7 +30,8 @@ export function parseCaravan(raw: unknown): CaravanState {
   const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null)
   const fs = o.firstStop && typeof o.firstStop === 'object' && day(o.firstStop.answeredOn) ? { answeredOn: o.firstStop.answeredOn, correct: !!o.firstStop.correct } : null
   return { v: 1, path: isPathId(o.path) ? o.path : null, startedOn: day(o.startedOn), firstStop: fs, fire: parseFire(o.fire), lastVisit: day(o.lastVisit),
-    opened: Array.isArray(o.opened) ? o.opened.filter((h): h is string => typeof h === 'string' && h.startsWith('/')).slice(0, 100) : [] }
+    opened: Array.isArray(o.opened) ? o.opened.filter((h): h is string => typeof h === 'string' && h.startsWith('/')).slice(0, 100) : [],
+    camp: typeof o.camp === 'number' && o.camp > 0 && Number.isFinite(o.camp) ? Math.floor(o.camp) : 0 }
 }
 
 export const readCaravan = (s: KeyValue | null) => parseCaravan(readJson(s, CARAVAN_KEY))
@@ -60,6 +63,13 @@ export const openStop = (c: CaravanState, href: string): CaravanState => (c.open
 export function stopSeen(c: CaravanState, seenPaths: Record<string, unknown>, href: string, index: number): boolean {
   if (index === 0 && c.firstStop) return true
   return href in seenPaths || c.opened.includes(href)
+}
+
+/** Standing at the camp with `reached` stops of the path behind: says whether the caravan has come to a new
+ * caravanserai since the last time, and remembers where it now rests. */
+export function settle(c: CaravanState, reached: number): { state: CaravanState; arrived: boolean } {
+  const n = Math.max(0, Math.floor(reached))
+  return n === c.camp ? { state: c, arrived: false } : { state: { ...c, camp: n }, arrived: n > c.camp }
 }
 
 /** someone the home page should greet as a returning traveller: the first stop done or a day of the fire lit

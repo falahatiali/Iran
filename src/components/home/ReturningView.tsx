@@ -1,21 +1,26 @@
-/* «امروز در کاروان»: the returning traveller's page. A greeting by the local hour, the fire (grown, or dimmed after
- * a missed day, never out), and three cards: continue, today's riddle, what is new since the last visit; then the
- * path's seals. Loaded only for returning readers. */
+/* «امروز در کاروان»: the returning traveller's camp, under the hero. A night scene with the caravan passing, a
+ * greeting by the local hour, the fire (grown, or dimmed after a missed day, never out), the reader's last seven days
+ * and how far the next flame is; then three cards (continue, today's riddle, what is new since the last visit) and
+ * the path drawn stop by stop with its seals. Loaded only for returning readers. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fa } from '../../lib/format'
-import { arrive, openStop, stopSeen, type CaravanState } from '../../lib/home/caravan'
+import { arrive, openStop, settle, stopSeen, type CaravanState } from '../../lib/home/caravan'
 import { PATHS, pathProgress } from '../../lib/home/caravanPaths'
-import { flameStage, type FireView } from '../../lib/home/fire'
+import { daysToNextFlame, flameStage, lastDays, type CampDay, type FireView } from '../../lib/home/fire'
 import type { Gateway } from '../../lib/home/gateway'
-import { dayPart, daysBetween, localDay } from '../../lib/home/localDay'
+import { dayPart, daysBetween, localDay, weekdayName } from '../../lib/home/localDay'
 import { trackEvent } from '../../lib/metrics'
 import { EMPTY_READING, resumeHref, type ReadingState } from '../../lib/progress/reading'
 import { useProgress } from '../../lib/progress/useProgress'
+import { useSession } from '../comments/session'
+import { CampScene } from './CampScene'
 import { caravanStore, useCaravan } from './caravanStore'
 import { ChistanChoice } from './ChistanChoice'
 import { Flame } from './flame'
 import { FreshCard } from './FreshCard'
 import { StampStrip } from './StampStrip'
+import { useInView } from './useInView'
+import './caravan.css'
 
 const GREETING = { morning: 'صبح بخیر، مسافر', afternoon: 'عصر بخیر، مسافر', night: 'شب بخیر، مسافر' } as const
 
@@ -33,29 +38,86 @@ export default function ReturningView({ picks }: { picks: Gateway }) {
   }, [])
   const c = useCaravan()
   const [reading] = useProgress<ReadingState>('reading', EMPTY_READING)
+  const view = useInView<HTMLDivElement>()
+  const session = useSession()
+  // where the caravan rests: the furthest stop of the path already seen; a stop further than last time is an arrival
+  const path = c?.path ? PATHS[c.path] : null
+  const seen = path && c && reading ? path.stops.map((s, i) => stopSeen(c, reading.seen, s.href, i)) : null
+  const reached = seen ? seen.filter(Boolean).length : 0
+  const [arrived, setArrived] = useState(false)
+  const settled = useRef(false)
+  useEffect(() => {
+    if (settled.current || !seen || !visit) return
+    settled.current = true
+    const r = settle(caravanStore.get(), reached)
+    if (r.arrived) setArrived(true)
+    if (r.state !== caravanStore.get()) caravanStore.set(r.state)
+  }, [seen, reached, visit])
   if (!visit || !c) return <div className="hm-ret-slot is-on" aria-busy="true" />
   const { fire } = visit
   const part = dayPart(new Date())
+  const more = daysToNextFlame(fire.streak)
 
   return (
-    <div className="hm-ret" data-testid="home-returning">
+    <div ref={view.ref} className="hm-ret cv" data-testid="home-returning" data-seen={view.seen || undefined} data-live={view.live || undefined} data-arrived={arrived || undefined}>
       <section id="hm-today" className="hm-today" aria-labelledby="hm-greet">
+        <CampScene lit={path ? Math.round((reached / path.stops.length) * 8) : 0} />
         <h2 id="hm-greet" className="hm-greet">{GREETING[part]}</h2>
         <div className="hm-fire-box" data-testid="fire" data-streak={fire.streak} data-dimmed={fire.dimmed || undefined}>
           <Flame streak={fire.streak} stage={flameStage(fire.streak)} dimmed={fire.dimmed} change={fire.change} />
-          <p className="hm-streak">{fa(fire.streak)} روز پیوسته در کاروان</p>
+          <p className="hm-streak"><b>{fa(fire.streak)}</b> روز پیوسته در کاروان</p>
           {fire.dimmed && <p className="hm-dim-note">آتشت کم‌سو شده بود؛ خوش برگشتی.</p>}
           {fire.change === 'grew' && <p className="hm-grew-note">شعله‌ات یک روز بزرگ‌تر شد.</p>}
         </div>
+        {path && seen && <Inn path={path} at={seen.lastIndexOf(true)} arrived={arrived} />}
+        <Week days={lastDays(c.fire, visit.today)} />
+        <p className="cv-next" data-testid="next-flame">{more > 0 ? `${fa(more)} روز دیگر بیا تا شعله‌ات یک پله بلندتر شود.` : 'شعله‌ات به بلندترین پله رسیده است.'}</p>
       </section>
-      <p className="hm-ret-sub">امروز در کاروان</p>
-      <div className="hm-cards">
-        <ContinueCard c={c} reading={reading ?? EMPTY_READING} />
-        <ChistanChoice />
-        <FreshCard previous={visit.previous} today={visit.today} picks={picks} />
+      <div className="cv-body">
+        <p className="hm-ret-sub"><span>امروز در کاروان</span></p>
+        <div className="hm-cards">
+          <ContinueCard c={c} reading={reading ?? EMPTY_READING} />
+          <ChistanChoice />
+          <FreshCard previous={visit.previous} today={visit.today} picks={picks} />
+        </div>
+        {c.path && <StampStrip path={PATHS[c.path]} seen={(h, i) => stopSeen(c, (reading ?? EMPTY_READING).seen, h, i)} />}
+        {/* where the journey is kept: said plainly, and an account is never required */}
+        <p className="cv-kept" data-testid="camp-kept">
+          {session.loaded && session.me ? 'منزل‌هایی که می‌خوانی در حساب تو می‌ماند و روی هر دستگاهی همراهت است.'
+            : <>سفرت در همین مرورگر نگه داشته می‌شود و حسابی لازم ندارد. اگر بخواهی روی دستگاه‌های دیگر هم همراهت باشد، <a href="/account/login">وارد حساب شو</a>.</>}
+        </p>
       </div>
-      {c.path && <StampStrip path={PATHS[c.path]} seen={(h, i) => stopSeen(c, (reading ?? EMPTY_READING).seen, h, i)} />}
     </div>
+  )
+}
+
+/** the plaque of the caravanserai the caravan rests in: the furthest stop of the path the reader has seen */
+function Inn({ path, at, arrived }: { path: (typeof PATHS)[keyof typeof PATHS]; at: number; arrived: boolean }) {
+  if (at < 0) return null
+  const stop = path.stops[at]
+  return (
+    <p className="cv-plaque" data-testid="camp-inn" role={arrived ? 'status' : undefined}>
+      <span>{arrived ? 'به کاروانسرای تازه رسیدی' : `اتراق در منزل ${fa(at + 1)} از ${fa(path.stops.length)}`}</span>
+      <a href={stop.href}>{stop.title}</a>
+    </p>
+  )
+}
+
+/** the reader's last seven days at the camp: a lamp for each, lit on the days they came */
+function Week({ days }: { days: CampDay[] }) {
+  return (
+    <ol className="cv-week" aria-label="هفت روز گذشتهٔ تو" data-testid="camp-week">
+      {days.map((d, i) => {
+        const name = weekdayName(d.day)
+        return (
+          <li key={d.day} className="cv-day" data-lit={d.lit || undefined} data-today={d.today || undefined} style={{ ['--i' as string]: i }}
+            aria-label={`${d.today ? 'امروز' : name}: ${d.lit ? 'در کاروان بودی' : 'نیامدی'}`}>
+            <i aria-hidden="true" />
+            <span aria-hidden="true">{d.today ? 'امروز' : name.charAt(0)}</span>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
@@ -85,6 +147,7 @@ function ContinueCard({ c, reading }: { c: CaravanState; reading: ReadingState }
   return (
     <article className="hm-card hm-cont" aria-labelledby="hm-cont-h" data-testid="continue-card">
       <p className="hm-kicker" id="hm-cont-h">از همان‌جا ادامه بده</p>
+      {target && <p className="cv-target" aria-hidden="true"><span>منزل بعدی</span>{target.title}</p>}
       <p className="hm-card-text">منزل {fa(Math.min(prog.done + (target ? 1 : 0), prog.total))} از {fa(prog.total)} در مسیر {path.title}</p>
       <div className="hm-bar" role="progressbar" aria-label={`پیشرفت در مسیر ${path.title}`} aria-valuemin={0} aria-valuemax={prog.total} aria-valuenow={prog.done} aria-valuetext={`${fa(prog.done)} منزل از ${fa(prog.total)}`}>
         <span style={{ transform: `scaleX(${pct / 100})` }} />
