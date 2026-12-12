@@ -671,3 +671,16 @@ These passes were committed without a log entry. Each one is listed here with it
 - Wording: the Afshartus line now says "according to Gasiorowski"; the trial entry separates the 1953 verdict from Fatemi's execution in November 1954.
 - Tests: the old dossier test is replaced by one for the guide (sources resolve, both languages, no working notes or excluded names).
 - Not verified: Mahdi Tadayyoni's Telegram posts were read as page text only (not his audio talks); the Kashani 41–31 vote and the figure of 548 Tudeh officers are carried over from the earlier sources and were not re-checked.
+
+## 2026-12-12 — «انجمن»: an X-style space for readers
+
+**Done in this pass**
+
+- New `/anjoman`: short posts (500 characters), answers that nest, likes, bookmarks, #tags, @names, a «دربارهٔ» card for a page of the site, notices (answers and likes), a hot tab and a following tab. Details and rules: `docs/agora.md`.
+- Deep threads: one table with `root_id`, `depth` and `path`; the page shows the post in focus with the chain above it (folded when long) and the best answers with their best two beneath; three levels open in place, then «ادامهٔ گفت‌وگو». No page ever renders a whole thread.
+- Abuse: rate limits per reader and per address, duplicate and flood checks, no links for accounts under a day, reports that hide a post at 3 distinct reporters (2 for new authors), admin queue at `/anjoman/mod`. `/admin` untouched.
+- Storage: migration `c0013_agora` (additive), sqlite and memory adapters, 12 service tests per adapter, 5 e2e flows on both viewports. Menu: «انجمن» in the «من» group (marked new) and in the explore catalog; profiles link to a reader's posts.
+- Not verified: behaviour under real traffic; moderation load.
+
+**Open for the owner:** a paragraph in the privacy policy about public posts; whether search engines may index `/anjoman`; whether the home page should point to it.
+

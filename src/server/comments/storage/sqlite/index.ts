@@ -2,6 +2,7 @@
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
+import { postsRepo } from './posts'
 
 type Row = Record<string, unknown>
 const n = (v: unknown) => (v == null ? null : Number(v))
@@ -536,6 +537,7 @@ export function sqliteStorage(db: Store): Storage {
         return { views: get('view'), unmatched: get('unmatched') }
       },
     },
+    posts: postsRepo(db),
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
       // write-ahead log into the main file without ever waiting on a reader or a writer

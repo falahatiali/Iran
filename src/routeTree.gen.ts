@@ -58,6 +58,9 @@ import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdviceIndexRouteImport } from './routes/advice/index'
 import { Route as AdviceSlugRouteImport } from './routes/advice/$slug'
+import { Route as AnjomanIndexRouteImport } from './routes/anjoman/index'
+import { Route as AnjomanModRouteImport } from './routes/anjoman/mod'
+import { Route as AnjomanNoticesRouteImport } from './routes/anjoman/notices'
 import { Route as AnswersIndexRouteImport } from './routes/answers/index'
 import { Route as AnswersSlugRouteImport } from './routes/answers/$slug'
 import { Route as ArchitectureIndexRouteImport } from './routes/architecture/index'
@@ -181,6 +184,7 @@ import { Route as WomenIndexRouteImport } from './routes/women/index'
 import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
 import { Route as WordsSlugRouteImport } from './routes/words/$slug'
+import { Route as AnjomanPIdRouteImport } from './routes/anjoman/p/$id'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as CitySlugIndexRouteImport } from './routes/city/$slug/index'
@@ -468,6 +472,21 @@ const AdviceIndexRoute = AdviceIndexRouteImport.update({
 const AdviceSlugRoute = AdviceSlugRouteImport.update({
   id: '/advice/$slug',
   path: '/advice/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnjomanIndexRoute = AnjomanIndexRouteImport.update({
+  id: '/anjoman/',
+  path: '/anjoman/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnjomanModRoute = AnjomanModRouteImport.update({
+  id: '/anjoman/mod',
+  path: '/anjoman/mod',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnjomanNoticesRoute = AnjomanNoticesRouteImport.update({
+  id: '/anjoman/notices',
+  path: '/anjoman/notices',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnswersIndexRoute = AnswersIndexRouteImport.update({
@@ -1086,6 +1105,11 @@ const WordsSlugRoute = WordsSlugRouteImport.update({
   path: '/words/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnjomanPIdRoute = AnjomanPIdRouteImport.update({
+  id: '/anjoman/p/$id',
+  path: '/anjoman/p/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BirthdayCardMdRoute = BirthdayCardMdRouteImport.update({
   id: '/birthday/card/$md',
   path: '/birthday/card/$md',
@@ -1358,6 +1382,8 @@ export interface FileRoutesByFullPath {
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/answers/$slug': typeof AnswersSlugRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -1432,6 +1458,7 @@ export interface FileRoutesByFullPath {
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/advice/': typeof AdviceIndexRoute
+  '/anjoman/': typeof AnjomanIndexRoute
   '/answers/': typeof AnswersIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/bazaars/': typeof BazaarsIndexRoute
@@ -1483,6 +1510,7 @@ export interface FileRoutesByFullPath {
   '/water/': typeof WaterIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1573,6 +1601,8 @@ export interface FileRoutesByTo {
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/answers/$slug': typeof AnswersSlugRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -1647,6 +1677,7 @@ export interface FileRoutesByTo {
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/advice': typeof AdviceIndexRoute
+  '/anjoman': typeof AnjomanIndexRoute
   '/answers': typeof AnswersIndexRoute
   '/architecture': typeof ArchitectureIndexRoute
   '/bazaars': typeof BazaarsIndexRoute
@@ -1698,6 +1729,7 @@ export interface FileRoutesByTo {
   '/water': typeof WaterIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1791,6 +1823,8 @@ export interface FileRoutesById {
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/answers/$slug': typeof AnswersSlugRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -1865,6 +1899,7 @@ export interface FileRoutesById {
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/advice/': typeof AdviceIndexRoute
+  '/anjoman/': typeof AnjomanIndexRoute
   '/answers/': typeof AnswersIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/bazaars/': typeof BazaarsIndexRoute
@@ -1916,6 +1951,7 @@ export interface FileRoutesById {
   '/water/': typeof WaterIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -2010,6 +2046,8 @@ export interface FileRouteTypes {
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/answers/$slug'
     | '/architecture/$slug'
     | '/battle/carrhae'
@@ -2084,6 +2122,7 @@ export interface FileRouteTypes {
     | '/words/$slug'
     | '/admin/'
     | '/advice/'
+    | '/anjoman/'
     | '/answers/'
     | '/architecture/'
     | '/bazaars/'
@@ -2135,6 +2174,7 @@ export interface FileRouteTypes {
     | '/water/'
     | '/women/'
     | '/words/'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2225,6 +2265,8 @@ export interface FileRouteTypes {
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/answers/$slug'
     | '/architecture/$slug'
     | '/battle/carrhae'
@@ -2299,6 +2341,7 @@ export interface FileRouteTypes {
     | '/words/$slug'
     | '/admin'
     | '/advice'
+    | '/anjoman'
     | '/answers'
     | '/architecture'
     | '/bazaars'
@@ -2350,6 +2393,7 @@ export interface FileRouteTypes {
     | '/water'
     | '/women'
     | '/words'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2442,6 +2486,8 @@ export interface FileRouteTypes {
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/answers/$slug'
     | '/architecture/$slug'
     | '/battle/carrhae'
@@ -2516,6 +2562,7 @@ export interface FileRouteTypes {
     | '/words/$slug'
     | '/admin/'
     | '/advice/'
+    | '/anjoman/'
     | '/answers/'
     | '/architecture/'
     | '/bazaars/'
@@ -2567,6 +2614,7 @@ export interface FileRouteTypes {
     | '/water/'
     | '/women/'
     | '/words/'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2654,6 +2702,8 @@ export interface RootRouteChildren {
   AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
   AdviceSlugRoute: typeof AdviceSlugRoute
+  AnjomanModRoute: typeof AnjomanModRoute
+  AnjomanNoticesRoute: typeof AnjomanNoticesRoute
   AnswersSlugRoute: typeof AnswersSlugRoute
   ArchitectureSlugRoute: typeof ArchitectureSlugRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
@@ -2725,6 +2775,7 @@ export interface RootRouteChildren {
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
   AdviceIndexRoute: typeof AdviceIndexRoute
+  AnjomanIndexRoute: typeof AnjomanIndexRoute
   AnswersIndexRoute: typeof AnswersIndexRoute
   ArchitectureIndexRoute: typeof ArchitectureIndexRoute
   BazaarsIndexRoute: typeof BazaarsIndexRoute
@@ -2775,6 +2826,7 @@ export interface RootRouteChildren {
   WaterIndexRoute: typeof WaterIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
+  AnjomanPIdRoute: typeof AnjomanPIdRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -3163,6 +3215,27 @@ declare module '@tanstack/react-router' {
       path: '/advice/$slug'
       fullPath: '/advice/$slug'
       preLoaderRoute: typeof AdviceSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anjoman/': {
+      id: '/anjoman/'
+      path: '/anjoman'
+      fullPath: '/anjoman/'
+      preLoaderRoute: typeof AnjomanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anjoman/mod': {
+      id: '/anjoman/mod'
+      path: '/anjoman/mod'
+      fullPath: '/anjoman/mod'
+      preLoaderRoute: typeof AnjomanModRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anjoman/notices': {
+      id: '/anjoman/notices'
+      path: '/anjoman/notices'
+      fullPath: '/anjoman/notices'
+      preLoaderRoute: typeof AnjomanNoticesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/answers/': {
@@ -4026,6 +4099,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WordsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anjoman/p/$id': {
+      id: '/anjoman/p/$id'
+      path: '/anjoman/p/$id'
+      fullPath: '/anjoman/p/$id'
+      preLoaderRoute: typeof AnjomanPIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/birthday/card/$md': {
       id: '/birthday/card/$md'
       path: '/birthday/card/$md'
@@ -4411,6 +4491,8 @@ const rootRouteChildren: RootRouteChildren = {
   AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
   AdviceSlugRoute: AdviceSlugRoute,
+  AnjomanModRoute: AnjomanModRoute,
+  AnjomanNoticesRoute: AnjomanNoticesRoute,
   AnswersSlugRoute: AnswersSlugRoute,
   ArchitectureSlugRoute: ArchitectureSlugRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
@@ -4482,6 +4564,7 @@ const rootRouteChildren: RootRouteChildren = {
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
   AdviceIndexRoute: AdviceIndexRoute,
+  AnjomanIndexRoute: AnjomanIndexRoute,
   AnswersIndexRoute: AnswersIndexRoute,
   ArchitectureIndexRoute: ArchitectureIndexRoute,
   BazaarsIndexRoute: BazaarsIndexRoute,
@@ -4532,6 +4615,7 @@ const rootRouteChildren: RootRouteChildren = {
   WaterIndexRoute: WaterIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
+  AnjomanPIdRoute: AnjomanPIdRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,

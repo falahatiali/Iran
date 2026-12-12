@@ -1,6 +1,7 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import { memoryPosts } from './posts'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -23,6 +24,7 @@ export function memoryStorage(): Storage {
   const games = new Map<number, Map<string, GameDay>>()
   const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
+  const agora = memoryPosts(users, follows)
   const contributions: Contribution[] = []
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
@@ -123,6 +125,7 @@ export function memoryStorage(): Storage {
         for (let i = contributions.length - 1; i >= 0; i--) if (contributions[i].userId === id) contributions.splice(i, 1)
         games.delete(id)
         caravan.delete(id)
+        agora.dropUser(id)
       },
       async listForAdmin(q) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search))
@@ -436,6 +439,7 @@ export function memoryStorage(): Storage {
         return { views: rows.filter((r) => r.kind === 'view').length, unmatched: rows.filter((r) => r.kind === 'unmatched').length }
       },
     },
+    posts: agora.repo,
     async maintain() {},
     close() {},
   }
