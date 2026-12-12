@@ -95,4 +95,10 @@ test.describe('the map on /provinces', () => {
     await page.locator('[data-city-chip="yazd"]').click()
     await expect(page).toHaveURL(/\/city\/yazd$/)
   })
+
+  test('the city list leads to the map', async ({ page }) => {
+    await page.goto('/city')
+    await page.locator('[data-city-map-link]').click()
+    await expect(page).toHaveURL(/\/provinces$/)
+  })
 })

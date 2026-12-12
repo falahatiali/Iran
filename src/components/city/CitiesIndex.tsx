@@ -18,6 +18,7 @@ export function CitiesIndex() {
         <p className="dig-lede">هر شهر یک کاوش است: از خیابان امروز تا کهن‌ترین لایهٔ خاک، هر یافته با منبعش. نام هر یک از {fa(GENERATED_CITY_COUNT)} شهر ایران را در جست‌وجو بنویس تا کاوشش را ببینی. برازجان کاوش دست‌نویس و کامل‌تر است.</p>
       </header>
       <CitySearch />
+      <p className="dig-p dig-index-map">یا روی <a href="/provinces" data-city-map-link>نقشهٔ ایران</a> یک استان را بزن و شهرهایش را یکی‌یکی ببین.</p>
       <h2 className="dig-h dig-index-curated">کاوش دست‌نویس</h2>
       <ul className="dig-cities">
         {cities.map((c) => {
