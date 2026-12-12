@@ -163,6 +163,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'سفر مسیر گام به گام برنامه مطالعه روزانه ۳۰ روز journey reading plan',
   },
   {
+    key: 'pocket', searchable: true,
+    fa: { path: '/pocket', label: 'ایران در جیب', sub: 'نصب روی گوشی و خواندن بی‌اینترنت' },
+    keywords: 'نصب برنامه گوشی بی اینترنت آفلاین صفحه اصلی pwa install offline app',
+  },
+  {
     key: 'start', searchable: true,
     fa: { path: '/start', label: 'از اینجا شروع کنید', sub: 'راهنمای پنج‌دقیقه‌ای سایت برای تازه‌واردها' },
     keywords: 'شروع راهنما تازه وارد معرفی start here guide welcome',

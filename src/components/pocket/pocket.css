@@ -1,0 +1,26 @@
+/* «ایران در جیب»: the install and offline hub, in the site's night colours. */
+.pk-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.pk-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.pk-lede { max-inline-size: 42rem; line-height: 2; color: rgb(246 239 225 / .82); }
+.pk-card { margin-block-start: 2rem; padding: 1.5rem; border: 1px solid rgb(217 180 90 / .3); border-radius: 1.25rem; background: rgb(246 239 225 / .05); }
+.pk-card p { line-height: 2; color: rgb(246 239 225 / .85); }
+.pk-h2 { font-size: 1.4rem; font-weight: 900; color: var(--color-gold); margin-block-end: .75rem; }
+.pk-h3 { font-size: 1rem; font-weight: 800; margin-block: 1.25rem .5rem; color: var(--color-gold-bright); }
+.pk-note { min-block-size: 1.5rem; font-size: .9rem; }
+.pk-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.pk-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .9rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .12); }
+.pk-name { display: grid; gap: .1rem; min-inline-size: 0; }
+.pk-name span { font-size: .8rem; color: rgb(246 239 225 / .65); }
+.pk-btn { min-block-size: 2.75rem; min-inline-size: 2.75rem; padding-inline: 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.pk-btn:hover:not(:disabled), .pk-btn:focus-visible { border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+.pk-btn:disabled { opacity: .55; cursor: progress; }
+.pk-primary { background: var(--color-gold); color: var(--color-night); font-weight: 800; border-color: var(--color-gold); }
+.pk-primary:hover:not(:disabled) { color: var(--color-night); background: var(--color-gold-bright); }
+.pk-kept { border-color: var(--color-turquoise-soft, #7fe0d4); }
+@media (max-width: 30rem) { .pk-row { flex-direction: column; align-items: stretch; } }
+@media (prefers-color-scheme: light) {
+  .pk-card { background: #fffaf0; }
+  .pk-card p, .pk-lede { color: #1f2a4a; }
+  .pk-name span { color: #4a5573; }
+  .pk-kicker, .pk-h2, .pk-h3 { color: #7a5710; }
+}

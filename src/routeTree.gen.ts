@@ -22,6 +22,7 @@ import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as PocketRouteImport } from './routes/pocket'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as QuizRouteImport } from './routes/quiz'
@@ -186,6 +187,11 @@ const KingsRoute = KingsRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PocketRoute = PocketRouteImport.update({
+  id: '/pocket',
+  path: '/pocket',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PropertyRoute = PropertyRouteImport.update({
@@ -713,6 +719,7 @@ export interface FileRoutesByFullPath {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
@@ -826,6 +833,7 @@ export interface FileRoutesByTo {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
@@ -942,6 +950,7 @@ export interface FileRoutesById {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
@@ -1059,6 +1068,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
@@ -1172,6 +1182,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
@@ -1287,6 +1298,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
@@ -1403,6 +1415,7 @@ export interface RootRouteChildren {
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   MeRoute: typeof MeRoute
+  PocketRoute: typeof PocketRoute
   PropertyRoute: typeof PropertyRoute
   ProvincesRoute: typeof ProvincesRoute
   QuizRoute: typeof QuizRoute
@@ -1586,6 +1599,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pocket': {
+      id: '/pocket'
+      path: '/pocket'
+      fullPath: '/pocket'
+      preLoaderRoute: typeof PocketRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/property': {
@@ -2343,6 +2363,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   MeRoute: MeRoute,
+  PocketRoute: PocketRoute,
   PropertyRoute: PropertyRoute,
   ProvincesRoute: ProvincesRoute,
   QuizRoute: QuizRoute,
@@ -2437,12 +2458,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

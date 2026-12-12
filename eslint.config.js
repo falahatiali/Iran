@@ -17,6 +17,8 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
+  // the service worker runs in its own scope
+  { files: ['public/sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
   // Playwright fixtures call their continuation `use`; it is not React's hook
   { files: ['e2e/**/*.ts'], rules: { 'react-hooks/rules-of-hooks': 'off' } },
 )

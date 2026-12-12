@@ -1,0 +1,21 @@
+{
+  "name": "تاریخ ایران",
+  "short_name": "تاریخ ایران",
+  "description": "پنج هزار سال، روزی پنج دقیقه: دانشنامهٔ منبع‌دار تاریخ ایران",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070d1f",
+  "theme_color": "#070d1f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "امروز در تاریخ", "url": "/today" },
+    { "name": "کاروان", "url": "/journeys" }
+  ]
+}

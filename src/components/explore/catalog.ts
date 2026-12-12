@@ -24,6 +24,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/city', label: 'زادگاه من', hint: 'شهرت را لایه‌به‌لایه بکاو' },
       { href: '/following', label: 'دنبال‌شده‌ها', hint: 'سالگردها در تقویم شما' },
       { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
+      { href: '/pocket', label: 'ایران در جیب', hint: 'نصب روی گوشی و خواندن بی‌اینترنت' },
       { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
     ],
   },
