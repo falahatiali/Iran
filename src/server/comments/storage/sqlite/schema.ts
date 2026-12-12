@@ -339,7 +339,7 @@ CREATE TABLE IF NOT EXISTS posts (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_posts_parent ON posts (parent_id, id);
-CREATE INDEX IF NOT EXISTS idx_posts_top ON posts (id DESC) WHERE parent_id IS NULL;
+CREATE INDEX IF NOT EXISTS idx_posts_best ON posts (parent_id, like_count DESC, reply_count DESC, id);
 CREATE INDEX IF NOT EXISTS idx_posts_hot ON posts (created_at) WHERE parent_id IS NULL;
 CREATE INDEX IF NOT EXISTS idx_posts_user ON posts (user_id, id DESC);
 CREATE INDEX IF NOT EXISTS idx_posts_hash ON posts (body_hash, created_at);

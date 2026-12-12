@@ -38,6 +38,13 @@ const textKey = (body: string) => sha256(body.toLowerCase().replace(/[\s‌]+/g,
 export function agoraService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl' | 'ipKey' | 'mailer' | 'config' | 'notify'>) {
   const { db, now, rl, ipKey, mailer, config, notify } = ctx
   const posts = db.posts
+  /** the trending tags are the same for everyone and change slowly: one query a minute, not one per page view */
+  let tagCache: { at: number; tags: { tag: string; count: number }[] } | null = null
+  const trending = async () => {
+    const t = now()
+    if (!tagCache || t - tagCache.at > MIN || t < tagCache.at) tagCache = { at: t, tags: await posts.topTags(t - AGORA_LIMITS.tagsWindow, AGORA_LIMITS.tagsShown) }
+    return tagCache.tags
+  }
 
   const needUser = (u: SessionUser | null): SessionUser => {
     if (!u) throw new AppError('unauthorized')
@@ -119,7 +126,7 @@ export function agoraService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl' | 'ip
         posts: await list(rows, viewer),
         next: rows.length < limit ? null : paged ? (q.offset ?? 0) + limit : rows[rows.length - 1].id,
       }
-      if (!at && (scope === 'latest' || scope === 'hot' || scope === 'following')) page.tags = await posts.topTags(now() - AGORA_LIMITS.tagsWindow, AGORA_LIMITS.tagsShown)
+      if (!at && (scope === 'latest' || scope === 'hot' || scope === 'following')) page.tags = await trending()
       return page
     },
 

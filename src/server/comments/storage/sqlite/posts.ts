@@ -78,6 +78,8 @@ export function postsRepo(db: Store): PostRepository {
           where.push('b.user_id = ?'); args.push(q.viewerId ?? 0); order = 'b.created_at DESC, p.id DESC'; top = false
           break
         case 'hot':
+          // the time-ordered partial index of top-level posts: a look-back of seven days touches only those rows
+          from = `SELECT ${COLS} FROM posts p INDEXED BY idx_posts_hot ${JOINS}`
           where.push('p.created_at >= ?'); args.push(q.since ?? 0); order = '(p.like_count + 2 * p.reply_count) DESC, p.id DESC'
           break
         default: break
@@ -158,7 +160,7 @@ export function postsRepo(db: Store): PostRepository {
       return Number(r!.n)
     },
     async topTags(since, limit) {
-      return (await db.all<Row>(`SELECT t.tag, COUNT(*) AS n FROM post_tags t JOIN posts p ON p.id = t.post_id WHERE t.created_at >= ? AND p.state = 'visible'
+      return (await db.all<Row>(`SELECT t.tag, COUNT(*) AS n FROM post_tags t INDEXED BY idx_post_tags_recent JOIN posts p ON p.id = t.post_id WHERE t.created_at >= ? AND p.state = 'visible'
         GROUP BY t.tag ORDER BY n DESC, MAX(t.created_at) DESC LIMIT ?`, [since, limit])).map((r) => ({ tag: String(r.tag), count: Number(r.n) }))
     },
     async countByUser(userId) {

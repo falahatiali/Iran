@@ -29,6 +29,8 @@ One table `posts`; an answer points at its parent and keeps `root_id`, `depth` a
 
 A page of posts is one query with authors and the author of the post being answered joined in, then one query for the reader's likes and one for bookmarks. Indexes: top-level posts by id, by time (hot), parent+id, user+id, body hash. No new client library; the routes are lazy chunks. Data is fetched after mount (the HTML stays cacheable).
 
+Checked with `EXPLAIN QUERY PLAN`: the newest feed walks `idx_posts_parent` in id order (no sort); «hot» is forced onto the partial time index so only the last seven days are read; answers use `idx_posts_best (parent_id, like_count DESC, reply_count DESC, id)` so «best first» needs no sort, also for the window query that picks the best two beneath each answer; trending tags use the time index and are cached in the service for a minute. Counters are kept on the post, so no count queries at read time. A thread page costs about seven queries however deep it is. The client code is split per route (the post card chunk is 8 KB, 3 KB gzipped, plus 15 KB of CSS loaded only on `/anjoman`).
+
 ## Storage
 
 Migration `c0013_agora` (additive): `posts`, `post_likes`, `post_bookmarks`, `post_tags`, `post_reports`, `post_seen`. Contract: `PostRepository` in `server/comments/storage/postTypes.ts`, adapters `sqlite/posts.ts` and `memory/posts.ts` (both run by `server/agora/service.test.ts`).
