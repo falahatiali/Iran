@@ -21,6 +21,7 @@ import { MILITARY } from './military'
 import { BAZAARS } from './bazaars'
 import { GEOGRAPHY } from './geography'
 import { PLACENAMES } from './placenames'
+import { FIRSTS } from './firsts'
 
 /** key → intro and entries, one file per door */
 export const DOOR_DATA: Record<string, DoorData> = {
@@ -46,4 +47,5 @@ export const DOOR_DATA: Record<string, DoorData> = {
   bazaars: BAZAARS,
   geography: GEOGRAPHY,
   placenames: PLACENAMES,
+  firsts: FIRSTS,
 }

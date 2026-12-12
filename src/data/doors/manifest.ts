@@ -46,4 +46,6 @@ export const DOOR_METAS: readonly DoorMeta[] = [
     keywords: 'سرزمین جغرافیا دماوند زاگرس البرز دشت کویر لوت خلیج فارس خزر کارون ارومیه geography mountains desert Persian Gulf Karun' },
   { key: 'placenames', path: '/placenames', label: 'نام جاها', sub: 'ایران، فارس، خوزستان، آذربایجان، خراسان و ریشهٔ نام‌ها', explore: 'places',
     keywords: 'نام جاها ریشه نام ایران فارس خوزستان آذربایجان خراسان همدان اصفهان سیستان کرمان شیراز place names etymology' },
+  { key: 'firsts', path: '/firsts', label: 'نخستین‌ها', sub: 'ادعاهای «نخستین» دربارهٔ ایران و درجهٔ درستی هر کدام', explore: 'library',
+    keywords: 'نخستین ها اولین چاپخانه روزنامه راه آهن فیلم گویا نوبل اسکار فیلدز بزرگترین شاهنشاهی firsts first newspaper railway Nobel Oscar' },
 ]

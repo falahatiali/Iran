@@ -2,6 +2,7 @@
  * its dropdowns (and on the old home page) is reachable from here. A test checks that every page the old menu and
  * the footer linked to is still listed. */
 import { DOOR_METAS } from '../../data/doors/manifest'
+import { PLAY_PAGES } from '../../data/play/pages'
 export interface ExploreLink { href: string; label: string; hint?: string }
 export interface ExploreGroup { id: string; title: string; blurb: string; links: readonly ExploreLink[] }
 
@@ -92,6 +93,10 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
   {
     id: 'treasures', title: 'گنجینه‌ها', blurb: 'فهرست‌های منبع‌دار: هر ردیف صفحهٔ خودش را دارد.',
     links: DOOR_METAS.map((m) => ({ href: m.path, label: m.label, hint: m.sub })),
+  },
+  {
+    id: 'play', title: 'بازی و ابزار', blurb: 'بازی، آزمون و راهنما، همه از داده‌های خود سایت.',
+    links: PLAY_PAGES.map((m) => ({ href: m.path, label: m.label, hint: m.sub })),
   },
   {
     id: 'about', title: 'دربارهٔ سایت', blurb: 'روش کار، منابع و حریم خصوصی.',

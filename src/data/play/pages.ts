@@ -1,0 +1,19 @@
+/* Light list of the play pages (games, tools and guides): what the search dialog and the explore page need. */
+export interface PlayPage { key: string; path: string; label: string; sub: string; keywords: string }
+
+export const PLAY_PAGES: readonly PlayPage[] = [
+  { key: 'records', path: '/records', label: 'رکوردها', sub: 'درازترین پادشاهی‌ها، بلندعمرترین دودمان‌ها و پرحادثه‌ترین سده‌ها، از داده‌های خود سایت',
+    keywords: 'رکوردها رکورد درازترین پادشاهی کوتاه ترین بلندعمرترین دودمان آمار records longest reign dynasty statistics' },
+  { key: 'order', path: '/order', label: 'ردیف‌کن', sub: 'پنج رویداد را به ترتیب زمان بچین؛ هر روز یک بازی تازه',
+    keywords: 'ردیف کن بازی ترتیب رویدادها زمان بچین game order timeline puzzle' },
+  { key: 'whoami', path: '/whoami', label: 'کدام فرمانروا؟', sub: 'شش پرسش و یک فرمانروای نزدیک به سلیقهٔ تو',
+    keywords: 'کدام فرمانروا آزمون شخصیت پادشاه سلیقه whoami quiz ruler personality' },
+  { key: 'surprise', path: '/surprise', label: 'شگفتی', sub: 'یک دکمه که تو را به چیزی تصادفی و جالب در سایت می‌برد',
+    keywords: 'شگفتی تصادفی یک چیز تازه کشف surprise random discover' },
+  { key: 'mapgame', path: '/mapgame', label: 'نقشه‌بازی', sub: 'استان‌ها را روی نقشهٔ ایران پیدا کن',
+    keywords: 'نقشه بازی استان ها جغرافیا بازی map game provinces geography' },
+  { key: 'course', path: '/course', label: 'هفت روز با ایران', sub: 'دورهٔ هفت‌روزه برای تازه‌وارد: هر روز یک راه کوتاه در سایت',
+    keywords: 'هفت روز با ایران دوره آموزش مبتدی شروع راهنما course beginner guide seven days' },
+  { key: 'classroom', path: '/classroom', label: 'برای معلم‌ها', sub: 'جدول دودمان‌ها و برگهٔ پرسش چاپی برای کلاس، با پاسخنامه',
+    keywords: 'معلم کلاس چاپ برگه جدول دودمان پرسش آموزش teacher classroom printable worksheet quiz' },
+]

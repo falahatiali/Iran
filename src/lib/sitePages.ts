@@ -5,6 +5,7 @@
 
 import { localeAlternates } from './locales'
 import { DOOR_METAS } from '../data/doors/manifest'
+import { PLAY_PAGES } from '../data/play/pages'
 
 export interface SitePage {
   key: string
@@ -20,6 +21,7 @@ export interface SitePage {
 export const SITE_PAGES: readonly SitePage[] = [
   // «گنجینه‌ها»: the catalogue doors, from their light manifest
   ...DOOR_METAS.map((m): SitePage => ({ key: m.key, searchable: true, fa: { path: m.path, label: m.label, sub: m.sub }, keywords: m.keywords })),
+  ...PLAY_PAGES.map((m): SitePage => ({ key: m.key, searchable: true, fa: { path: m.path, label: m.label, sub: m.sub }, keywords: m.keywords })),
   { key: 'home', fa: { path: '/', label: 'خانه', sub: 'تاریخ ایران' } },
   {
     key: 'explore', searchable: true,

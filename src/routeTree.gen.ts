@@ -15,9 +15,11 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ChistanRouteImport } from './routes/chistan'
+import { Route as ClassroomRouteImport } from './routes/classroom'
 import { Route as CoinsRouteImport } from './routes/coins'
 import { Route as CompassRouteImport } from './routes/compass'
 import { Route as ContributeRouteImport } from './routes/contribute'
+import { Route as CourseRouteImport } from './routes/course'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
 import { Route as ExploreRouteImport } from './routes/explore'
@@ -25,16 +27,21 @@ import { Route as FollowingRouteImport } from './routes/following'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
+import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as NotebookRouteImport } from './routes/notebook'
+import { Route as OrderRouteImport } from './routes/order'
 import { Route as PocketRouteImport } from './routes/pocket'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as RecordsRouteImport } from './routes/records'
 import { Route as RoadsRouteImport } from './routes/roads'
 import { Route as StartRouteImport } from './routes/start'
+import { Route as SurpriseRouteImport } from './routes/surprise'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as WhoamiRouteImport } from './routes/whoami'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
@@ -89,6 +96,8 @@ import { Route as FaithsIndexRouteImport } from './routes/faiths/index'
 import { Route as FaithsSlugRouteImport } from './routes/faiths/$slug'
 import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
 import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
+import { Route as FirstsIndexRouteImport } from './routes/firsts/index'
+import { Route as FirstsSlugRouteImport } from './routes/firsts/$slug'
 import { Route as FoodIndexRouteImport } from './routes/food/index'
 import { Route as FoodSlugRouteImport } from './routes/food/$slug'
 import { Route as GeographyIndexRouteImport } from './routes/geography/index'
@@ -229,6 +238,11 @@ const ChistanRoute = ChistanRouteImport.update({
   path: '/chistan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClassroomRoute = ClassroomRouteImport.update({
+  id: '/classroom',
+  path: '/classroom',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoinsRoute = CoinsRouteImport.update({
   id: '/coins',
   path: '/coins',
@@ -242,6 +256,11 @@ const CompassRoute = CompassRouteImport.update({
 const ContributeRoute = ContributeRouteImport.update({
   id: '/contribute',
   path: '/contribute',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CourseRoute = CourseRouteImport.update({
+  id: '/course',
+  path: '/course',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CylinderRoute = CylinderRouteImport.update({
@@ -279,6 +298,11 @@ const KingsRoute = KingsRouteImport.update({
   path: '/kings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapgameRoute = MapgameRouteImport.update({
+  id: '/mapgame',
+  path: '/mapgame',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
@@ -287,6 +311,11 @@ const MeRoute = MeRouteImport.update({
 const NotebookRoute = NotebookRouteImport.update({
   id: '/notebook',
   path: '/notebook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderRoute = OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PocketRoute = PocketRouteImport.update({
@@ -309,6 +338,11 @@ const QuizRoute = QuizRouteImport.update({
   path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecordsRoute = RecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoadsRoute = RoadsRouteImport.update({
   id: '/roads',
   path: '/roads',
@@ -319,6 +353,11 @@ const StartRoute = StartRouteImport.update({
   path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SurpriseRoute = SurpriseRouteImport.update({
+  id: '/surprise',
+  path: '/surprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TgRouteRoute = TgRouteRouteImport.update({
   id: '/tg',
   path: '/tg',
@@ -327,6 +366,11 @@ const TgRouteRoute = TgRouteRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoamiRoute = WhoamiRouteImport.update({
+  id: '/whoami',
+  path: '/whoami',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
@@ -598,6 +642,16 @@ const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
 const FestivalsSlugRoute = FestivalsSlugRouteImport.update({
   id: '/festivals/$slug',
   path: '/festivals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirstsIndexRoute = FirstsIndexRouteImport.update({
+  id: '/firsts/',
+  path: '/firsts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirstsSlugRoute = FirstsSlugRouteImport.update({
+  id: '/firsts/$slug',
+  path: '/firsts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodIndexRoute = FoodIndexRouteImport.update({
@@ -1162,9 +1216,11 @@ export interface FileRoutesByFullPath {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
+  '/course': typeof CourseRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -1172,15 +1228,20 @@ export interface FileRoutesByFullPath {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
+  '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
+  '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1221,6 +1282,7 @@ export interface FileRoutesByFullPath {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
@@ -1271,6 +1333,7 @@ export interface FileRoutesByFullPath {
   '/everyday/': typeof EverydayIndexRoute
   '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -1351,9 +1414,11 @@ export interface FileRoutesByTo {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
+  '/course': typeof CourseRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -1361,15 +1426,20 @@ export interface FileRoutesByTo {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
+  '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
+  '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1410,6 +1480,7 @@ export interface FileRoutesByTo {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
@@ -1460,6 +1531,7 @@ export interface FileRoutesByTo {
   '/everyday': typeof EverydayIndexRoute
   '/faiths': typeof FaithsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
+  '/firsts': typeof FirstsIndexRoute
   '/food': typeof FoodIndexRoute
   '/geography': typeof GeographyIndexRoute
   '/heritage': typeof HeritageIndexRoute
@@ -1543,9 +1615,11 @@ export interface FileRoutesById {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
+  '/course': typeof CourseRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -1553,15 +1627,20 @@ export interface FileRoutesById {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
+  '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
+  '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1602,6 +1681,7 @@ export interface FileRoutesById {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
@@ -1652,6 +1732,7 @@ export interface FileRoutesById {
   '/everyday/': typeof EverydayIndexRoute
   '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -1736,9 +1817,11 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/classroom'
     | '/coins'
     | '/compass'
     | '/contribute'
+    | '/course'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -1746,15 +1829,20 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/mapgame'
     | '/me'
     | '/notebook'
+    | '/order'
     | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/records'
     | '/roads'
     | '/start'
+    | '/surprise'
     | '/timeline'
+    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1795,6 +1883,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/firsts/$slug'
     | '/food/$slug'
     | '/geography/$slug'
     | '/heritage/$slug'
@@ -1845,6 +1934,7 @@ export interface FileRouteTypes {
     | '/everyday/'
     | '/faiths/'
     | '/festivals/'
+    | '/firsts/'
     | '/food/'
     | '/geography/'
     | '/heritage/'
@@ -1925,9 +2015,11 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/classroom'
     | '/coins'
     | '/compass'
     | '/contribute'
+    | '/course'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -1935,15 +2027,20 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/mapgame'
     | '/me'
     | '/notebook'
+    | '/order'
     | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/records'
     | '/roads'
     | '/start'
+    | '/surprise'
     | '/timeline'
+    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1984,6 +2081,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/firsts/$slug'
     | '/food/$slug'
     | '/geography/$slug'
     | '/heritage/$slug'
@@ -2034,6 +2132,7 @@ export interface FileRouteTypes {
     | '/everyday'
     | '/faiths'
     | '/festivals'
+    | '/firsts'
     | '/food'
     | '/geography'
     | '/heritage'
@@ -2116,9 +2215,11 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/classroom'
     | '/coins'
     | '/compass'
     | '/contribute'
+    | '/course'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -2126,15 +2227,20 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/mapgame'
     | '/me'
     | '/notebook'
+    | '/order'
     | '/pocket'
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/records'
     | '/roads'
     | '/start'
+    | '/surprise'
     | '/timeline'
+    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -2175,6 +2281,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/firsts/$slug'
     | '/food/$slug'
     | '/geography/$slug'
     | '/heritage/$slug'
@@ -2225,6 +2332,7 @@ export interface FileRouteTypes {
     | '/everyday/'
     | '/faiths/'
     | '/festivals/'
+    | '/firsts/'
     | '/food/'
     | '/geography/'
     | '/heritage/'
@@ -2308,9 +2416,11 @@ export interface RootRouteChildren {
   ArchivesRoute: typeof ArchivesRoute
   AtlasRoute: typeof AtlasRoute
   ChistanRoute: typeof ChistanRoute
+  ClassroomRoute: typeof ClassroomRoute
   CoinsRoute: typeof CoinsRoute
   CompassRoute: typeof CompassRoute
   ContributeRoute: typeof ContributeRoute
+  CourseRoute: typeof CourseRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
   ExploreRoute: typeof ExploreRoute
@@ -2318,15 +2428,20 @@ export interface RootRouteChildren {
   HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
+  MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
   NotebookRoute: typeof NotebookRoute
+  OrderRoute: typeof OrderRoute
   PocketRoute: typeof PocketRoute
   PropertyRoute: typeof PropertyRoute
   ProvincesRoute: typeof ProvincesRoute
   QuizRoute: typeof QuizRoute
+  RecordsRoute: typeof RecordsRoute
   RoadsRoute: typeof RoadsRoute
   StartRoute: typeof StartRoute
+  SurpriseRoute: typeof SurpriseRoute
   TimelineRoute: typeof TimelineRoute
+  WhoamiRoute: typeof WhoamiRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
@@ -2361,6 +2476,7 @@ export interface RootRouteChildren {
   EverydaySlugRoute: typeof EverydaySlugRoute
   FaithsSlugRoute: typeof FaithsSlugRoute
   FestivalsSlugRoute: typeof FestivalsSlugRoute
+  FirstsSlugRoute: typeof FirstsSlugRoute
   FoodSlugRoute: typeof FoodSlugRoute
   GeographySlugRoute: typeof GeographySlugRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
@@ -2408,6 +2524,7 @@ export interface RootRouteChildren {
   EverydayIndexRoute: typeof EverydayIndexRoute
   FaithsIndexRoute: typeof FaithsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
+  FirstsIndexRoute: typeof FirstsIndexRoute
   FoodIndexRoute: typeof FoodIndexRoute
   GeographyIndexRoute: typeof GeographyIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
@@ -2526,6 +2643,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChistanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/classroom': {
+      id: '/classroom'
+      path: '/classroom'
+      fullPath: '/classroom'
+      preLoaderRoute: typeof ClassroomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/coins': {
       id: '/coins'
       path: '/coins'
@@ -2545,6 +2669,13 @@ declare module '@tanstack/react-router' {
       path: '/contribute'
       fullPath: '/contribute'
       preLoaderRoute: typeof ContributeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course': {
+      id: '/course'
+      path: '/course'
+      fullPath: '/course'
+      preLoaderRoute: typeof CourseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cylinder': {
@@ -2596,6 +2727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mapgame': {
+      id: '/mapgame'
+      path: '/mapgame'
+      fullPath: '/mapgame'
+      preLoaderRoute: typeof MapgameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/me': {
       id: '/me'
       path: '/me'
@@ -2608,6 +2746,13 @@ declare module '@tanstack/react-router' {
       path: '/notebook'
       fullPath: '/notebook'
       preLoaderRoute: typeof NotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order': {
+      id: '/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof OrderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pocket': {
@@ -2638,6 +2783,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/records': {
+      id: '/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roads': {
       id: '/roads'
       path: '/roads'
@@ -2652,6 +2804,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/surprise': {
+      id: '/surprise'
+      path: '/surprise'
+      fullPath: '/surprise'
+      preLoaderRoute: typeof SurpriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tg': {
       id: '/tg'
       path: '/tg'
@@ -2664,6 +2823,13 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whoami': {
+      id: '/whoami'
+      path: '/whoami'
+      fullPath: '/whoami'
+      preLoaderRoute: typeof WhoamiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/confirm-email': {
@@ -3042,6 +3208,20 @@ declare module '@tanstack/react-router' {
       path: '/festivals/$slug'
       fullPath: '/festivals/$slug'
       preLoaderRoute: typeof FestivalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/firsts/': {
+      id: '/firsts/'
+      path: '/firsts'
+      fullPath: '/firsts/'
+      preLoaderRoute: typeof FirstsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/firsts/$slug': {
+      id: '/firsts/$slug'
+      path: '/firsts/$slug'
+      fullPath: '/firsts/$slug'
+      preLoaderRoute: typeof FirstsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/food/': {
@@ -3857,9 +4037,11 @@ const rootRouteChildren: RootRouteChildren = {
   ArchivesRoute: ArchivesRoute,
   AtlasRoute: AtlasRoute,
   ChistanRoute: ChistanRoute,
+  ClassroomRoute: ClassroomRoute,
   CoinsRoute: CoinsRoute,
   CompassRoute: CompassRoute,
   ContributeRoute: ContributeRoute,
+  CourseRoute: CourseRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
   ExploreRoute: ExploreRoute,
@@ -3867,15 +4049,20 @@ const rootRouteChildren: RootRouteChildren = {
   HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
+  MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,
   NotebookRoute: NotebookRoute,
+  OrderRoute: OrderRoute,
   PocketRoute: PocketRoute,
   PropertyRoute: PropertyRoute,
   ProvincesRoute: ProvincesRoute,
   QuizRoute: QuizRoute,
+  RecordsRoute: RecordsRoute,
   RoadsRoute: RoadsRoute,
   StartRoute: StartRoute,
+  SurpriseRoute: SurpriseRoute,
   TimelineRoute: TimelineRoute,
+  WhoamiRoute: WhoamiRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
@@ -3910,6 +4097,7 @@ const rootRouteChildren: RootRouteChildren = {
   EverydaySlugRoute: EverydaySlugRoute,
   FaithsSlugRoute: FaithsSlugRoute,
   FestivalsSlugRoute: FestivalsSlugRoute,
+  FirstsSlugRoute: FirstsSlugRoute,
   FoodSlugRoute: FoodSlugRoute,
   GeographySlugRoute: GeographySlugRoute,
   HeritageSlugRoute: HeritageSlugRoute,
@@ -3957,6 +4145,7 @@ const rootRouteChildren: RootRouteChildren = {
   EverydayIndexRoute: EverydayIndexRoute,
   FaithsIndexRoute: FaithsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
+  FirstsIndexRoute: FirstsIndexRoute,
   FoodIndexRoute: FoodIndexRoute,
   GeographyIndexRoute: GeographyIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
