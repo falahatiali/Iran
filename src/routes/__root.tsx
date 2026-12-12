@@ -185,8 +185,9 @@ function RootError() {
   )
 }
 
-/** pages with nothing to comment on: the home page is the caravan's welcome, not an article */
-const NO_COMMENTS = new Set(['/'])
+/** pages with nothing to comment on: the home page is the caravan's welcome, not an article; under the puzzle game a
+ * thread would be the place where answers get passed around */
+const NO_COMMENTS = new Set(['/', '/ganjnameh', '/ganjnameh/rah'])
 
 /** true once the browser is idle after hydration: for UI that must never compete with the first paint */
 function useIdle(): boolean {

@@ -15,6 +15,7 @@ const NAV = [
   { to: '/admin/cities' as const, label: 'درخواست‌های شهرها' },
   { to: '/admin/contributions' as const, label: 'پیشنهادهای اصلاح' },
   { to: '/admin/retention' as const, label: 'یادآوری‌ها' },
+  { to: '/admin/ganjnameh' as const, label: 'گنج‌نامه' },
   { to: '/admin/comments' as const, label: 'مدیریت نظرها' },
 ]
 

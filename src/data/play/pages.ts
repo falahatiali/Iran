@@ -2,6 +2,8 @@
 export interface PlayPage { key: string; path: string; label: string; sub: string; keywords: string }
 
 export const PLAY_PAGES: readonly PlayPage[] = [
+  { key: 'ganjnameh', path: '/ganjnameh', label: 'گنج‌نامه', sub: 'بازی معما: از درِ خانه تا دل کوه، هفت خان و معماهایی که برای هر مسافر جدا ساخته می‌شود',
+    keywords: 'گنج نامه گنجنامه بازی معما نقشه گنج هفت خان الوند چیستان منطق رمز treasure map puzzle game ganjnameh riddle' },
   { key: 'records', path: '/records', label: 'رکوردها', sub: 'درازترین پادشاهی‌ها، بلندعمرترین دودمان‌ها و پرحادثه‌ترین سده‌ها، از داده‌های خود سایت',
     keywords: 'رکوردها رکورد درازترین پادشاهی کوتاه ترین بلندعمرترین دودمان آمار records longest reign dynasty statistics' },
   { key: 'order', path: '/order', label: 'ردیف‌کن', sub: 'پنج رویداد را به ترتیب زمان بچین؛ هر روز یک بازی تازه',

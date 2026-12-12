@@ -135,6 +135,8 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/contribute',
   // readers' own words: the feed, notices and the admin's queue (docs/agora.md)
   '/anjoman', '/anjoman/notices', '/anjoman/mod',
+  // each traveller's own road in «گنج‌نامه» and the admin's view of it (docs/ganjnameh.md)
+  '/ganjnameh/rah', '/admin/ganjnameh',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */

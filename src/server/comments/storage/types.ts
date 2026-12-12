@@ -367,6 +367,7 @@ export interface Storage {
   contributions: ContributionRepository
   medals: MedalRepository
   games: GamesRepository
+  ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
   posts: PostRepository
@@ -528,5 +529,48 @@ export interface GamesRepository {
   merge(userId: number, days: GameDay[]): Promise<void>
   /** by game, then oldest day first */
   list(userId: number): Promise<GameDay[]>
+  clear(userId: number): Promise<void>
+}
+
+/* «گنج‌نامه»: a traveller's place on the road, one row per stage they have opened, every answer they gave (for the
+ * limits, the admin's numbers and spotting cheats), and the admin's switch for each stage (rules in server/ganj). */
+export interface GanjPlayer {
+  userId: number; startedAt: number; lastAt: number
+  /** the stage they stand on (1..7; 8 = the khan is finished) */
+  stage: number
+  finishedAt: number | null
+  /** a solve came faster than a person can read the puzzle */
+  flagged: boolean
+  /** kept out of the hall by the admin */
+  excluded: boolean
+}
+export interface GanjStage {
+  stage: number
+  /** which copy of the puzzle: it changes after the long lock */
+  variant: number
+  openedAt: number; solvedAt: number | null
+  wrong: number
+  /** wrong answers since the copy last changed */
+  streak: number
+  hints: number
+  lockedUntil: number | null
+}
+export interface GanjAttempt { userId: number; stage: number; at: number; ok: boolean; ms: number }
+export interface GanjSetting { stage: number; level: number; closed: boolean }
+export interface GanjRepository {
+  getPlayer(userId: number): Promise<GanjPlayer | null>
+  putPlayer(p: GanjPlayer): Promise<void>
+  /** newest activity first */
+  listPlayers(): Promise<GanjPlayer[]>
+  listStages(userId: number): Promise<GanjStage[]>
+  putStage(userId: number, s: GanjStage): Promise<void>
+  allStages(): Promise<(GanjStage & { userId: number })[]>
+  addAttempt(a: GanjAttempt): Promise<void>
+  /** newest first */
+  recentAttempts(limit: number): Promise<GanjAttempt[]>
+  attemptsSince(since: number): Promise<{ ok: number; wrong: number }>
+  listSettings(): Promise<GanjSetting[]>
+  putSetting(s: GanjSetting): Promise<void>
+  /** forgets the traveller's road (their answers stay in the log) */
   clear(userId: number): Promise<void>
 }

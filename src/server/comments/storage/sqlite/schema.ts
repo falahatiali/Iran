@@ -377,4 +377,46 @@ CREATE TABLE IF NOT EXISTS post_seen (
   seen_at INTEGER NOT NULL
 )`,
   },
+  {
+    // «گنج‌نامه»: the traveller's place, one row per opened stage, the answer log, and the admin's stage switches.
+    // Additive (blue/green safe). Everything goes with the account.
+    version: 'c0014_ganj',
+    up: `
+CREATE TABLE IF NOT EXISTS ganj_players (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  started_at INTEGER NOT NULL,
+  last_at INTEGER NOT NULL,
+  stage INTEGER NOT NULL DEFAULT 1,
+  finished_at INTEGER,
+  flagged INTEGER NOT NULL DEFAULT 0,
+  barred INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_ganj_players_last ON ganj_players (last_at);
+CREATE TABLE IF NOT EXISTS ganj_stages (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  stage INTEGER NOT NULL,
+  variant INTEGER NOT NULL DEFAULT 0,
+  opened_at INTEGER NOT NULL,
+  solved_at INTEGER,
+  wrong INTEGER NOT NULL DEFAULT 0,
+  streak INTEGER NOT NULL DEFAULT 0,
+  hints INTEGER NOT NULL DEFAULT 0,
+  locked_until INTEGER,
+  PRIMARY KEY (user_id, stage)
+);
+CREATE TABLE IF NOT EXISTS ganj_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  stage INTEGER NOT NULL,
+  at INTEGER NOT NULL,
+  ok INTEGER NOT NULL,
+  ms INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ganj_attempts_at ON ganj_attempts (at);
+CREATE TABLE IF NOT EXISTS ganj_settings (
+  stage INTEGER PRIMARY KEY,
+  level INTEGER NOT NULL,
+  closed INTEGER NOT NULL DEFAULT 0
+)`,
+  },
 ]

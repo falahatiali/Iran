@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { memoryPosts } from './posts'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
@@ -22,6 +22,10 @@ export function memoryStorage(): Storage {
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
   const games = new Map<number, Map<string, GameDay>>()
+  const ganjPlayers = new Map<number, GanjPlayer>()
+  const ganjStages = new Map<number, Map<number, GanjStage>>()
+  const ganjAttempts: GanjAttempt[] = []
+  const ganjSettings = new Map<number, GanjSetting>()
   const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
   const agora = memoryPosts(users, follows)
@@ -124,6 +128,9 @@ export function memoryStorage(): Storage {
         medals.delete(id)
         for (let i = contributions.length - 1; i >= 0; i--) if (contributions[i].userId === id) contributions.splice(i, 1)
         games.delete(id)
+        ganjPlayers.delete(id)
+        ganjStages.delete(id)
+        for (let i = ganjAttempts.length - 1; i >= 0; i--) if (ganjAttempts[i].userId === id) ganjAttempts.splice(i, 1)
         caravan.delete(id)
         agora.dropUser(id)
       },
@@ -404,6 +411,35 @@ export function memoryStorage(): Storage {
           .sort((a, b) => (a.game < b.game ? -1 : a.game > b.game ? 1 : a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
       },
       async clear(userId) { games.delete(userId) },
+    },
+    ganj: {
+      async getPlayer(userId) { const p = ganjPlayers.get(userId); return p ? { ...p } : null },
+      async putPlayer(p) {
+        if (!users.has(p.userId)) return
+        const held = ganjPlayers.get(p.userId)
+        ganjPlayers.set(p.userId, { ...p, startedAt: held?.startedAt ?? p.startedAt })
+      },
+      async listPlayers() { return [...ganjPlayers.values()].map((p) => ({ ...p })).sort((a, b) => b.lastAt - a.lastAt || a.userId - b.userId) },
+      async listStages(userId) { return [...(ganjStages.get(userId)?.values() ?? [])].map((x) => ({ ...x })).sort((a, b) => a.stage - b.stage) },
+      async putStage(userId, x) {
+        if (!users.has(userId)) return
+        const m = ganjStages.get(userId) ?? new Map<number, GanjStage>()
+        m.set(x.stage, { ...x, openedAt: m.get(x.stage)?.openedAt ?? x.openedAt })
+        ganjStages.set(userId, m)
+      },
+      async allStages() {
+        return [...ganjStages].sort((a, b) => a[0] - b[0]).flatMap(([userId, m]) => [...m.values()].sort((a, b) => a.stage - b.stage).map((x) => ({ ...x, userId })))
+      },
+      async addAttempt(a) { if (users.has(a.userId)) ganjAttempts.push({ ...a }) },
+      async recentAttempts(limit) { return ganjAttempts.map((a, i) => ({ a, i })).sort((x, y) => y.a.at - x.a.at || y.i - x.i).slice(0, limit).map(({ a }) => ({ ...a })) },
+      async attemptsSince(since) {
+        const list = ganjAttempts.filter((a) => a.at >= since)
+        const ok = list.filter((a) => a.ok).length
+        return { ok, wrong: list.length - ok }
+      },
+      async listSettings() { return [...ganjSettings.values()].map((x) => ({ ...x })).sort((a, b) => a.stage - b.stage) },
+      async putSetting(x) { ganjSettings.set(x.stage, { ...x }) },
+      async clear(userId) { ganjStages.delete(userId); ganjPlayers.delete(userId) },
     },
     caravan: {
       async get(userId) { return caravan.get(userId) ?? null },

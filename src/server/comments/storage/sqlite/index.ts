@@ -1,6 +1,6 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 import { postsRepo } from './posts'
 
@@ -32,6 +32,15 @@ LEFT JOIN sessions s ON s.id_hash = (
 const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blocked, u.created_at, u.last_login_at, u.email_verified_at,
   s.last_seen_at, s.auth_method AS last_auth_method ${adminUserFrom}`
 
+
+const toGanjPlayer = (r: Row): GanjPlayer => ({
+  userId: Number(r.user_id), startedAt: Number(r.started_at), lastAt: Number(r.last_at), stage: Number(r.stage),
+  finishedAt: n(r.finished_at), flagged: Number(r.flagged) === 1, excluded: Number(r.barred) === 1,
+})
+const toGanjStage = (r: Row): GanjStage => ({
+  stage: Number(r.stage), variant: Number(r.variant), openedAt: Number(r.opened_at), solvedAt: n(r.solved_at),
+  wrong: Number(r.wrong), streak: Number(r.streak), hints: Number(r.hints), lockedUntil: n(r.locked_until),
+})
 
 const toSubscription = (r: Row): Subscription => ({
   id: Number(r.id), kind: String(r.kind) as SubscriptionKind, channel: String(r.channel) as SubscriptionChannel, address: String(r.address),
@@ -492,6 +501,41 @@ export function sqliteStorage(db: Store): Storage {
           .map((r) => ({ game: String(r.game), day: String(r.day), progress: Number(r.progress), done: Number(r.done) === 1, data: String(r.data), updatedAt: Number(r.updated_at) }))
       },
       async clear(userId) { await db.run('DELETE FROM game_days WHERE user_id = ?', [userId]) },
+    },
+    ganj: {
+      async getPlayer(userId) {
+        const r = await db.get<Row>('SELECT * FROM ganj_players WHERE user_id = ?', [userId])
+        return r ? toGanjPlayer(r) : null
+      },
+      async putPlayer(p) {
+        await db.run(`INSERT INTO ganj_players (user_id, started_at, last_at, stage, finished_at, flagged, barred) VALUES (?, ?, ?, ?, ?, ?, ?)
+                      ON CONFLICT (user_id) DO UPDATE SET last_at = excluded.last_at, stage = excluded.stage, finished_at = excluded.finished_at, flagged = excluded.flagged, barred = excluded.barred`,
+          [p.userId, p.startedAt, p.lastAt, p.stage, p.finishedAt, p.flagged ? 1 : 0, p.excluded ? 1 : 0])
+      },
+      async listPlayers() { return (await db.all<Row>('SELECT * FROM ganj_players ORDER BY last_at DESC, user_id')).map(toGanjPlayer) },
+      async listStages(userId) { return (await db.all<Row>('SELECT * FROM ganj_stages WHERE user_id = ? ORDER BY stage', [userId])).map(toGanjStage) },
+      async putStage(userId, x) {
+        await db.run(`INSERT INTO ganj_stages (user_id, stage, variant, opened_at, solved_at, wrong, streak, hints, locked_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                      ON CONFLICT (user_id, stage) DO UPDATE SET variant = excluded.variant, solved_at = excluded.solved_at, wrong = excluded.wrong, streak = excluded.streak, hints = excluded.hints, locked_until = excluded.locked_until`,
+          [userId, x.stage, x.variant, x.openedAt, x.solvedAt, x.wrong, x.streak, x.hints, x.lockedUntil])
+      },
+      async allStages() { return (await db.all<Row>('SELECT * FROM ganj_stages ORDER BY user_id, stage')).map((r) => ({ ...toGanjStage(r), userId: Number(r.user_id) })) },
+      async addAttempt(a) { await db.run('INSERT INTO ganj_attempts (user_id, stage, at, ok, ms) VALUES (?, ?, ?, ?, ?)', [a.userId, a.stage, a.at, a.ok ? 1 : 0, a.ms]) },
+      async recentAttempts(limit) {
+        return (await db.all<Row>('SELECT user_id, stage, at, ok, ms FROM ganj_attempts ORDER BY at DESC, id DESC LIMIT ?', [limit]))
+          .map((r) => ({ userId: Number(r.user_id), stage: Number(r.stage), at: Number(r.at), ok: Number(r.ok) === 1, ms: Number(r.ms) }))
+      },
+      async attemptsSince(since) {
+        const r = await db.get<Row>('SELECT IFNULL(SUM(ok), 0) AS ok, COUNT(*) AS n FROM ganj_attempts WHERE at >= ?', [since])
+        return { ok: Number(r?.ok ?? 0), wrong: Number(r?.n ?? 0) - Number(r?.ok ?? 0) }
+      },
+      async listSettings() { return (await db.all<Row>('SELECT stage, level, closed FROM ganj_settings ORDER BY stage')).map((r) => ({ stage: Number(r.stage), level: Number(r.level), closed: Number(r.closed) === 1 })) },
+      async putSetting(x) {
+        await db.run('INSERT INTO ganj_settings (stage, level, closed) VALUES (?, ?, ?) ON CONFLICT (stage) DO UPDATE SET level = excluded.level, closed = excluded.closed', [x.stage, x.level, x.closed ? 1 : 0])
+      },
+      async clear(userId) {
+        await db.tx([{ sql: 'DELETE FROM ganj_stages WHERE user_id = ?', args: [userId] }, { sql: 'DELETE FROM ganj_players WHERE user_id = ?', args: [userId] }])
+      },
     },
     caravan: {
       async get(userId) {

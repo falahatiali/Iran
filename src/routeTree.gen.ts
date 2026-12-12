@@ -54,6 +54,7 @@ import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
 import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
+import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdviceIndexRouteImport } from './routes/advice/index'
@@ -112,6 +113,8 @@ import { Route as FirstsIndexRouteImport } from './routes/firsts/index'
 import { Route as FirstsSlugRouteImport } from './routes/firsts/$slug'
 import { Route as FoodIndexRouteImport } from './routes/food/index'
 import { Route as FoodSlugRouteImport } from './routes/food/$slug'
+import { Route as GanjnamehIndexRouteImport } from './routes/ganjnameh/index'
+import { Route as GanjnamehRahRouteImport } from './routes/ganjnameh/rah'
 import { Route as GeographyIndexRouteImport } from './routes/geography/index'
 import { Route as GeographySlugRouteImport } from './routes/geography/$slug'
 import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
@@ -454,6 +457,11 @@ const AdminContributionsRoute = AdminContributionsRouteImport.update({
   path: '/contributions',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminGanjnamehRoute = AdminGanjnamehRouteImport.update({
+  id: '/ganjnameh',
+  path: '/ganjnameh',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminRetentionRoute = AdminRetentionRouteImport.update({
   id: '/retention',
   path: '/retention',
@@ -743,6 +751,16 @@ const FoodIndexRoute = FoodIndexRouteImport.update({
 const FoodSlugRoute = FoodSlugRouteImport.update({
   id: '/food/$slug',
   path: '/food/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GanjnamehIndexRoute = GanjnamehIndexRouteImport.update({
+  id: '/ganjnameh/',
+  path: '/ganjnameh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GanjnamehRahRoute = GanjnamehRahRouteImport.update({
+  id: '/ganjnameh/rah',
+  path: '/ganjnameh/rah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GeographyIndexRoute = GeographyIndexRouteImport.update({
@@ -1379,6 +1397,7 @@ export interface FileRoutesByFullPath {
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -1417,6 +1436,7 @@ export interface FileRoutesByFullPath {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
@@ -1477,6 +1497,7 @@ export interface FileRoutesByFullPath {
   '/festivals/': typeof FestivalsIndexRoute
   '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
+  '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
@@ -1598,6 +1619,7 @@ export interface FileRoutesByTo {
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -1636,6 +1658,7 @@ export interface FileRoutesByTo {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
@@ -1696,6 +1719,7 @@ export interface FileRoutesByTo {
   '/festivals': typeof FestivalsIndexRoute
   '/firsts': typeof FirstsIndexRoute
   '/food': typeof FoodIndexRoute
+  '/ganjnameh': typeof GanjnamehIndexRoute
   '/geography': typeof GeographyIndexRoute
   '/heritage': typeof HeritageIndexRoute
   '/historians': typeof HistoriansIndexRoute
@@ -1820,6 +1844,7 @@ export interface FileRoutesById {
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -1858,6 +1883,7 @@ export interface FileRoutesById {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/firsts/$slug': typeof FirstsSlugRoute
   '/food/$slug': typeof FoodSlugRoute
+  '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
@@ -1918,6 +1944,7 @@ export interface FileRoutesById {
   '/festivals/': typeof FestivalsIndexRoute
   '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
+  '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
@@ -2043,6 +2070,7 @@ export interface FileRouteTypes {
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/ganjnameh'
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
@@ -2081,6 +2109,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/firsts/$slug'
     | '/food/$slug'
+    | '/ganjnameh/rah'
     | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
@@ -2141,6 +2170,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/firsts/'
     | '/food/'
+    | '/ganjnameh/'
     | '/geography/'
     | '/heritage/'
     | '/historians/'
@@ -2262,6 +2292,7 @@ export interface FileRouteTypes {
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/ganjnameh'
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
@@ -2300,6 +2331,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/firsts/$slug'
     | '/food/$slug'
+    | '/ganjnameh/rah'
     | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
@@ -2360,6 +2392,7 @@ export interface FileRouteTypes {
     | '/festivals'
     | '/firsts'
     | '/food'
+    | '/ganjnameh'
     | '/geography'
     | '/heritage'
     | '/historians'
@@ -2483,6 +2516,7 @@ export interface FileRouteTypes {
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/ganjnameh'
     | '/admin/retention'
     | '/admin/users'
     | '/advice/$slug'
@@ -2521,6 +2555,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/firsts/$slug'
     | '/food/$slug'
+    | '/ganjnameh/rah'
     | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
@@ -2581,6 +2616,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/firsts/'
     | '/food/'
+    | '/ganjnameh/'
     | '/geography/'
     | '/heritage/'
     | '/historians/'
@@ -2737,6 +2773,7 @@ export interface RootRouteChildren {
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   FirstsSlugRoute: typeof FirstsSlugRoute
   FoodSlugRoute: typeof FoodSlugRoute
+  GanjnamehRahRoute: typeof GanjnamehRahRoute
   GeographySlugRoute: typeof GeographySlugRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
   HistoriansSlugRoute: typeof HistoriansSlugRoute
@@ -2794,6 +2831,7 @@ export interface RootRouteChildren {
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   FirstsIndexRoute: typeof FirstsIndexRoute
   FoodIndexRoute: typeof FoodIndexRoute
+  GanjnamehIndexRoute: typeof GanjnamehIndexRoute
   GeographyIndexRoute: typeof GeographyIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
   HistoriansIndexRoute: typeof HistoriansIndexRoute
@@ -3187,6 +3225,13 @@ declare module '@tanstack/react-router' {
       path: '/contributions'
       fullPath: '/admin/contributions'
       preLoaderRoute: typeof AdminContributionsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/ganjnameh': {
+      id: '/admin/ganjnameh'
+      path: '/ganjnameh'
+      fullPath: '/admin/ganjnameh'
+      preLoaderRoute: typeof AdminGanjnamehRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/retention': {
@@ -3593,6 +3638,20 @@ declare module '@tanstack/react-router' {
       path: '/food/$slug'
       fullPath: '/food/$slug'
       preLoaderRoute: typeof FoodSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ganjnameh/': {
+      id: '/ganjnameh/'
+      path: '/ganjnameh'
+      fullPath: '/ganjnameh/'
+      preLoaderRoute: typeof GanjnamehIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ganjnameh/rah': {
+      id: '/ganjnameh/rah'
+      path: '/ganjnameh/rah'
+      fullPath: '/ganjnameh/rah'
+      preLoaderRoute: typeof GanjnamehRahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/geography/': {
@@ -4415,6 +4474,7 @@ interface AdminRouteRouteChildren {
   AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminContributionsRoute: typeof AdminContributionsRoute
+  AdminGanjnamehRoute: typeof AdminGanjnamehRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -4425,6 +4485,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCitiesRoute: AdminCitiesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   AdminContributionsRoute: AdminContributionsRoute,
+  AdminGanjnamehRoute: AdminGanjnamehRoute,
   AdminRetentionRoute: AdminRetentionRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -4526,6 +4587,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsSlugRoute: FestivalsSlugRoute,
   FirstsSlugRoute: FirstsSlugRoute,
   FoodSlugRoute: FoodSlugRoute,
+  GanjnamehRahRoute: GanjnamehRahRoute,
   GeographySlugRoute: GeographySlugRoute,
   HeritageSlugRoute: HeritageSlugRoute,
   HistoriansSlugRoute: HistoriansSlugRoute,
@@ -4583,6 +4645,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsIndexRoute: FestivalsIndexRoute,
   FirstsIndexRoute: FirstsIndexRoute,
   FoodIndexRoute: FoodIndexRoute,
+  GanjnamehIndexRoute: GanjnamehIndexRoute,
   GeographyIndexRoute: GeographyIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
   HistoriansIndexRoute: HistoriansIndexRoute,
@@ -4663,3 +4726,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

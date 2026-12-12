@@ -2,6 +2,21 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — «گنج‌نامه»: a hard puzzle journey, first khan
+
+**Directive:** owner, a very hard treasure-map game: the player starts at their own door and the road opens stop by stop, drawn like a cartoon; sign-in required; a landing page; an admin view for the owner alone.
+
+**Done in this pass**
+
+- `/ganjnameh` (landing) and `/ganjnameh/rah` (the game). First khan «دامنه» with seven stops and seven kinds of puzzle: cipher letter, code lock, weighing grid, lying guards, water skins, night bridge, and a seal built from the digits of the six tools won on the way (`docs/ganjnameh.md`).
+- Puzzles are made on the server for each traveller from a keyed seed, checked to have one answer, and judged on the server. The secret is created inside the database; no setting is needed.
+- Wrong answers lock a stop for 1 minute, 5, 30, then 6 hours with a fresh copy of the puzzle; three hints a khan; answers are rate limited; very fast solves are marked for review.
+- The road is one hand-drawn SVG scene (house, alley, bazaar, gate, caravanserai, bridge, mountain) that clears and brightens from night to dawn as the traveller walks. No image files and no new dependency.
+- Admin tab `/admin/ganjnameh`: counts, a funnel per stop, level and open/closed per stop, a sample with its answer, travellers with search and actions, latest answers. Server calls answer `not_found` to anyone who is not an admin.
+- Data: additive migration `c0014_ganj` (four tables, removed with the account), in both storage adapters.
+- Tests: puzzle moulds (every mould, five levels, forty seeds each), the rules on both adapters (16), three browser tests.
+- Open: khans 2 to 7, hall of finders, share card. The puzzle wording needs the owner's read. The first khan is set gentle on purpose (levels 1 to 3 of 5) so that ordinary players get through the early stops; the levels are a first guess and can be tuned from the admin tab.
+
 ## 2026-12-12 — Ten more doors: liberty, debates, primary sources, taxes, water, advice, concessions, answers, name tool, glossary
 
 **Done in this pass**
