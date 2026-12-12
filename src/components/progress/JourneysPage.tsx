@@ -5,6 +5,7 @@ import { EMPTY_JOURNEYS, EMPTY_READING, isRead, journeyProgress, toggleMark, typ
 import { useProgress } from '../../lib/progress/useProgress'
 import type { Journey } from '../../server/engageApi'
 import { JourneyCards } from './JourneyCards'
+import { WeeklyLink } from './WeeklyLink'
 import './progress.css'
 
 /** /journeys: every journey's steps with a tick for each page read (or marked by hand). */
@@ -26,6 +27,7 @@ export function JourneysPage({ journeys }: { journeys: Journey[] }) {
             <h2 id={`h-${j.slug}`} className="prog-full-title">{j.title}</h2>
             <p className="read text-ivory/75 mt-2">{j.pitch}</p>
             {p && <p className="prog-meta mt-2">{fa(p.done)} از {fa(p.total)} {j.unit}</p>}
+            <WeeklyLink slug={j.slug} unit={j.unit} />
             <ol className="prog-steps">
               {j.steps.map((s, i) => {
                 const done = reading && marks ? isRead(reading, marks, j.slug, s.path) : false
