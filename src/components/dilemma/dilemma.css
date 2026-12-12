@@ -1,0 +1,34 @@
+/* «دوراهی تاریخ»: two doors, the way the road-end doors look. */
+.dl-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.dl-kicker a { color: inherit; }
+.dl-h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.55; text-wrap: balance; margin-block: .35rem 1rem; }
+.dl-h2 { font-size: 1.35rem; font-weight: 900; color: var(--color-gold); margin-block-end: .5rem; }
+.dl-h3 { font-size: 1rem; font-weight: 800; margin-block: 1.1rem .3rem; color: var(--color-gold-bright); }
+.dl-lede, .dl-p { line-height: 2.05; color: rgb(246 239 225 / .85); max-inline-size: 42rem; }
+.dl-p { margin-block: .6rem; }
+.dl-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+.dl-card { display: grid; gap: .3rem; padding: 1.25rem 1.5rem; border: 1px solid rgb(217 180 90 / .35); border-radius: 1.25rem; background: rgb(246 239 225 / .05); text-decoration: none; color: inherit; min-block-size: 2.75rem; }
+.dl-card:hover, .dl-card:focus-visible { border-color: var(--color-gold-bright); }
+.dl-when { font-size: .85rem; color: rgb(246 239 225 / .65); }
+.dl-title { font-size: 1.25rem; font-weight: 900; line-height: 1.7; }
+.dl-roads { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-block: 1.75rem; }
+.dl-road { min-block-size: 8rem; padding: 2rem 1.25rem 1.25rem; border: 1px solid rgb(217 180 90 / .45); border-radius: 6rem 6rem 1rem 1rem; background: rgb(246 239 225 / .05);
+  color: inherit; font: inherit; font-weight: 800; line-height: 1.8; cursor: pointer; }
+.dl-road:hover:not(:disabled), .dl-road:focus-visible { border-color: var(--color-gold-bright); background: rgb(246 239 225 / .09); }
+.dl-road[aria-pressed='true'] { border-color: var(--color-gold-bright); background: rgb(217 180 90 / .16); }
+.dl-road:disabled { cursor: default; }
+.dl-road:disabled:not([aria-pressed='true']) { opacity: .6; }
+.dl-answer { margin-block-start: 1rem; padding: 1.5rem; border: 1px solid rgb(217 180 90 / .3); border-radius: 1.25rem; background: rgb(246 239 225 / .04); }
+.dl-caution { margin-block: 1rem; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(217 180 90 / .6); line-height: 2; color: rgb(246 239 225 / .8); }
+.dl-reading { line-height: 2; }
+.dl-tag { display: inline-block; padding: .05rem .6rem; margin-inline-end: .4rem; border-radius: 999px; background: var(--color-gold); color: var(--color-night); font-size: .8rem; font-weight: 800; }
+.dl-read { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .25rem; }
+.dl-read a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); }
+.dl-again { min-block-size: 2.75rem; padding-inline: 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: none; color: inherit; font: inherit; cursor: pointer; }
+.dl-note { margin-block-start: 1.25rem; font-size: .85rem; color: rgb(246 239 225 / .6); }
+@media (prefers-color-scheme: light) {
+  .dl-lede, .dl-p, .dl-caution { color: #1f2a4a; }
+  .dl-card, .dl-road, .dl-answer { background: #fffaf0; }
+  .dl-kicker, .dl-h2, .dl-h3, .dl-read a { color: #7a5710; }
+  .dl-when, .dl-note { color: #4a5573; }
+}

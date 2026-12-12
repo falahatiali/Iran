@@ -21,6 +21,7 @@ import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 import { names } from '../data/names'
 import { namePath } from './names/labels'
 import { YEAR_KEYS, leafPath } from './today/day'
+import { DILEMMAS } from '../data/dilemmas'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -51,6 +52,8 @@ function allIndexablePaths(): string[] {
     ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
     // «برگ امروز»: one leaf per day of the year, each with dated, sourced items of that very day
     ...YEAR_KEYS.map(leafPath),
+    // «دوراهی تاریخ»: one page per choice
+    ...DILEMMAS.map((d) => `/dilemma/${d.slug}`),
     // «زادگاه من»: one dig per city (its poster links are noindex)
     ...cities.map((c) => cityPath(c.slug)),
   ])]

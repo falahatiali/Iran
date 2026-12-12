@@ -163,6 +163,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'سفر مسیر گام به گام برنامه مطالعه روزانه ۳۰ روز journey reading plan',
   },
   {
+    key: 'dilemma', searchable: true,
+    fa: { path: '/dilemma', label: 'دوراهی تاریخ', sub: 'جای فرمانروا بنشین و ببین منبع‌ها چه می‌گویند' },
+    keywords: 'دوراهی تصمیم انتخاب بازی کراسوس آنتونیوس تاریخ جای فرمانروا dilemma choice decision',
+  },
+  {
     key: 'pocket', searchable: true,
     fa: { path: '/pocket', label: 'ایران در جیب', sub: 'نصب روی گوشی و خواندن بی‌اینترنت' },
     keywords: 'نصب برنامه گوشی بی اینترنت آفلاین صفحه اصلی pwa install offline app',
