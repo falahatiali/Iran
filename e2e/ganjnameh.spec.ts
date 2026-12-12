@@ -16,6 +16,18 @@ test('the landing page invites, and the road asks a guest to sign in', async ({ 
   await expect(page.locator('.gj input[type=email]')).toBeVisible()
 })
 
+test('the home page shows the game in plain sight and leaves the caravan scene alone', async ({ page }) => {
+  await asNewVisitor(page)
+  await page.goto('/')
+  await dismissConsent(page)
+  const card = page.getByTestId('ganj-teaser')
+  await expect(card).toBeVisible()
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('گنج‌نامه')
+  await card.getByRole('link', { name: 'کوله را بردار' }).click()
+  await expect(page).toHaveURL(/\/ganjnameh$/)
+  await expect(page.getByText('هر هفت خان باز است')).toBeVisible()
+})
+
 test('a traveller takes the pack, sees the first puzzle, and a wrong answer locks it for a minute', async ({ page }) => {
   await asNewVisitor(page)
   await registerAndVerify(page, unique('traveller'), password, 'مسافر آزمون')

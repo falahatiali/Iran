@@ -2,6 +2,22 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-13 — «گنج‌نامه»: all seven khans, and a card on the home page
+
+**Directive:** owner, build the rest of the road, easy at first and hard only near the end, and put the game somewhere very visible on the home page.
+
+**Done in this pass**
+
+- Khans 2 to 7 (42 more stops, 49 in all) and the last door, which takes the six seals in order. Each stop has its place, its story and its puzzle (`src/server/ganj/stages.ts`, table in `docs/ganjnameh.md`).
+- Five new kinds of puzzle (`src/server/ganj/moulds2.ts`): cheapest path through a number grid, linked ages, a count known by its remainders, a tile pattern from its edge numbers, and who came from where with what. With the first seven that makes twelve, each with five levels.
+- The climb is kept by a test: the first khan stays at levels 1 to 3, a new kind is first met at a gentle level, every khan is harder on average than the one before, and levels 4 and 5 appear only in the last two khans.
+- In each khan the six tools get that khan's digits and the seventh stop gives its seal; hints are three per khan. A made puzzle is kept in memory for a while so a page view does not make it again.
+- A scene for every khan (valley, pass, snow, cave, hall, treasure room) from one backdrop and a small set of landmarks; boards for the new puzzles.
+- Admin tab: the stops are shown khan by khan, with a sample and its answer for each of the 49.
+- Home page: a card for the game right under the first block (`GanjTeaser`), for new and returning readers. The caravan night scene is not touched. The card adds about 1.5 KB to the home HTML.
+- Tests: all twelve kinds at five levels and forty seeds each; the whole road of 49 stops played on both storage adapters; one more browser test for the home card.
+- Open: the owner's read of the 49 stories and of the puzzle wording; the hall of finders and a share card.
+
 ## 2026-12-12 — «گنج‌نامه»: a hard puzzle journey, first khan
 
 **Directive:** owner, a very hard treasure-map game: the player starts at their own door and the road opens stop by stop, drawn like a cartoon; sign-in required; a landing page; an admin view for the owner alone.

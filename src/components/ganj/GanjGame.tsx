@@ -1,7 +1,7 @@
 /* «راه»: the game itself. The road scene on top, the puzzle of the stage the traveller stands on, and the pack. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { GEAR, HINTS_PER_KHAN, STAGE_COUNT, type GanjState } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, STOPS, type GanjState } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
 import { answerGanj, getGanjState, hintGanj, startGanj } from '../../server/ganjApi'
 import { AuthForm } from '../comments/AuthForm'
@@ -9,7 +9,7 @@ import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { RoadScene, STOPS_X, Tool } from './art'
-import { ASK, Board } from './Puzzles'
+import { ask, Board } from './Puzzles'
 import './ganj.css'
 
 const ERRORS: Record<string, string> = {
@@ -58,11 +58,11 @@ export function GanjGame() {
   }, [lockedUntil, take])
 
   // keep the traveller in sight on a narrow screen
-  const stage = state?.stage ?? 0
+  const stage = state?.started ? state.pos : 0
   useEffect(() => {
     const el = scroller.current
     if (!el || !stage) return
-    const x = STOPS_X[Math.min(stage, STAGE_COUNT) - 1] / 1600
+    const x = STOPS_X[Math.min(stage, STOPS) - 1] / 1600
     el.scrollTo({ left: x * el.scrollWidth - el.clientWidth / 2, behavior: 'smooth' })
   }, [stage])
 
@@ -88,18 +88,21 @@ export function GanjGame() {
   }
 
   const places = STOPS_X.map((_, i) => state?.road.find((s) => s.id === i + 1)?.place)
-  const here = state?.road.find((s) => s.id === state.stage)
-  const finished = !!state && state.stage > STAGE_COUNT
-  const won = result === 'right' && state?.tale
+  const here = state?.road.find((s) => s.id === state.pos)
+  const finished = !!state?.finished
+  const won = result === 'right' && state?.tale && state.prize
+  const khan = KHANS[(state?.khan ?? 1) - 1]
+  const prize = state?.prize
+  const prizeTitle = !prize ? '' : prize.kind === 'treasure' ? 'گنج‌نامه را یافتی' : prize.kind === 'seal' ? `${prize.name} از آن توست` : state.khan === 1 ? `${prize.name} به کوله‌ات آمد` : `بر ${prize.name} رقم تازه‌ای کنده شد`
 
   return (
     <div className="gj gj-game" dir="rtl">
       <header className="gj-top">
-        <p className="gj-kicker"><Link to="/ganjnameh">گنج‌نامه</Link> · خان یکم: دامنه</p>
-        <h1 className="gj-h1">{finished ? 'مُهر دامنه از آن توست' : here ? `منزل ${fa(here.id)}: ${here.title}` : 'از درِ خانه تا پای الوند'}</h1>
+        <p className="gj-kicker"><Link to="/ganjnameh">گنج‌نامه</Link> · خان {fa(khan.id)} از {fa(KHANS.length)}: {khan.name}</p>
+        <h1 className="gj-h1">{finished ? 'گنج‌نامه را یافتی' : here ? `منزل ${fa(here.id)}: ${here.title}` : 'از درِ خانه تا دل الوند'}</h1>
       </header>
 
-      <div className="gj-scroller" ref={scroller} dir="ltr"><RoadScene at={state?.started ? state.stage : 1} places={places} /></div>
+      <div className="gj-scroller" ref={scroller} dir="ltr"><RoadScene khan={khan.id} name={khan.name} at={state?.started ? state.pos : 1} places={places} /></div>
 
       {error && <p className="gj-error" role="alert">{error}</p>}
 
@@ -112,25 +115,25 @@ export function GanjGame() {
       ) : !state ? <p className="gj-wait">در حال بارگیری…</p> : !state.started ? (
         <section className="gj-card gj-door">
           <h2>کوله‌ات هنوز خالی است</h2>
-          <p>هفت منزل تا پای الوند راه است. در هر منزل یک معما هست و با هر معما یک ابزار به کوله‌ات می‌آید. معمای تو را فقط برای تو ساخته‌اند. پس از هر پاسخ غلط باید کمی صبر کنی، پس پیش از فرستادن خوب فکر کن.</p>
+          <p>هفت خان در پیش است و هر خان هفت منزل دارد. خان یکم تا پای الوند می‌رود و آسان‌تر است. در هر منزل یک معما هست و با هر معما یک ابزار به کوله‌ات می‌آید. معمای تو را فقط برای تو ساخته‌اند. پس از هر پاسخ غلط باید کمی صبر کنی، پس پیش از فرستادن خوب فکر کن.</p>
           <button type="button" className="gj-btn is-big" disabled={busy} onClick={start}>کوله را بردار</button>
         </section>
       ) : (
         <div className="gj-cols">
           <section className="gj-card gj-puzzle" aria-live="polite">
-            {won ? (
+            {won && prize ? (
               <div className="gj-won">
-                <div className="gj-prize"><Tool id={state.stage - 1 > GEAR.length ? 'seal' : GEAR[state.stage - 2].id} size={84} /></div>
-                <h2>{state.stage - 1 > GEAR.length ? 'مُهر دامنه از آن توست' : `${GEAR[state.stage - 2].name} به کوله‌ات آمد`}</h2>
+                <div className="gj-prize"><Tool id={prize.id} size={84} /></div>
+                <h2>{prizeTitle}</h2>
                 <p>{state.tale}</p>
-                {!finished && <button type="button" className="gj-btn is-big" onClick={() => setResult(null)}>ادامهٔ راه</button>}
+                {!finished && <button type="button" className="gj-btn is-big" onClick={() => setResult(null)}>{prize.kind === 'seal' ? `به خان ${khan.name}` : 'ادامهٔ راه'}</button>}
               </div>
             ) : finished ? (
               <div className="gj-won">
-                <div className="gj-prize"><Tool id="seal" size={84} /></div>
-                <h2>خان یکم را پشت سر گذاشتی</h2>
+                <div className="gj-prize"><Tool id="treasure" size={84} /></div>
+                <h2>هفت خان را پشت سر گذاشتی</h2>
                 <p>{state.tale}</p>
-                <p className="gj-fine">خان دوم، «درّه»، به‌زودی باز می‌شود. کوله و مُهرت همین‌جا می‌ماند.</p>
+                <p className="gj-fine">کمتر کسی تا این‌جا می‌آید. نام تو در شمار یابندگان گنج‌نامه است.</p>
               </div>
             ) : state.closed ? (
               <p className="gj-wait">این منزل برای مدتی بسته است. کمی بعد دوباره بیا.</p>
@@ -138,7 +141,7 @@ export function GanjGame() {
               <>
                 <p className="gj-place">{here?.place}</p>
                 <p className="gj-intro">{state.intro}</p>
-                <p className="gj-ask">{ASK[state.puzzle.kind]}</p>
+                <p className="gj-ask">{ask(state.puzzle)}</p>
                 {left > 0 ? (
                   <div className="gj-locked" role="status">
                     <b>پاسخ درست نبود.</b>
@@ -156,12 +159,18 @@ export function GanjGame() {
           <aside className="gj-side">
             <section className="gj-card gj-pack">
               <h2>کوله</h2>
+              {state.khan > 1 && <p className="gj-fine">رقم‌های خان {khan.name}</p>}
               <ul>
                 {GEAR.map((g) => {
                   const mine = state.gear.find((x) => x.id === g.id)
                   return <li key={g.id} className={mine ? 'is-mine' : undefined}><Tool id={g.id} size={40} /><span>{g.name}</span>{mine ? <b title="رقم کنده بر ابزار">{fa(mine.digit)}</b> : <small>هنوز نه</small>}</li>
                 })}
               </ul>
+              {state.seals.length > 0 && (
+                <ul className="gj-seals" aria-label="مُهرها">
+                  {state.seals.map((x) => <li key={x.khan} className="is-mine"><Tool id="seal" size={32} /><span>{x.name}</span><b title="رقم مُهر">{fa(x.digit)}</b></li>)}
+                </ul>
+              )}
             </section>
             {!finished && (
               <section className="gj-card gj-lamps">

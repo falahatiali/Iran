@@ -2,7 +2,7 @@
  * copy with its answer), the travellers and what can be done for each, and the latest answers. */
 import { useCallback, useEffect, useState } from 'react'
 import type { AdminGanjAttempt, AdminGanjOverview, AdminGanjPlayer, PuzzleView } from '../../lib/ganj/types'
-import { STAGE_COUNT } from '../../lib/ganj/types'
+import { KHANS, STAGE_COUNT, STOPS, khanOf } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
 import { adminGanjAttempts, adminGanjOverview, adminGanjPlayer, adminGanjPlayers, adminGanjPreview, adminGanjStage } from '../../server/ganjApi'
 import { mutate } from '../comments/call'
@@ -13,7 +13,9 @@ import './adminGanj.css'
 const when = (ts: number) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(ts)
 const span = (ms: number | null) => (ms == null ? '—' : ms < 90_000 ? `${fa(Math.round(ms / 1000))} ثانیه` : ms < 5_400_000 ? `${fa(Math.round(ms / 60_000))} دقیقه` : `${fa(Math.round(ms / 3_600_000))} ساعت`)
 const pct = (a: number, b: number) => (b ? `${fa(Math.round((a / b) * 100))}٪` : '—')
-type Preview = { stage: number; view: PuzzleView; solution: string; hints: string[]; gear: { id: string; digit: number }[] }
+type Preview = { stage: number; view: PuzzleView; solution: string; hints: string[] }
+/** «خان ۳، منزل ۵» for a stop counted over the whole road */
+const stop = (stage: number) => (stage > STAGE_COUNT ? 'گنج' : `خان ${fa(khanOf(stage))}، منزل ${fa(((stage - 1) % STOPS) + 1)}`)
 type Action = 'unlock' | 'reset' | 'exclude' | 'include' | 'unflag'
 
 export function AdminGanj() {
@@ -24,6 +26,7 @@ export function AdminGanj() {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
   const [preview, setPreview] = useState<Preview | null>(null)
+  const [khan, setKhan] = useState(1)
   const [error, setError] = useState<string | null>(null)
   const SIZE = 25
 
@@ -50,7 +53,7 @@ export function AdminGanj() {
   }
 
   if (!o) return <p role={error ? 'alert' : undefined}>{error ?? 'در حال بارگیری…'}</p>
-  const tiles: [string, number][] = [['مسافر', o.players], ['فعال در ۲۴ ساعت', o.active24h], ['مُهر دامنه گرفته‌اند', o.finished], ['پاسخ درستِ ۲۴ ساعت', o.okToday], ['پاسخ غلطِ ۲۴ ساعت', o.wrongToday], ['حساب نشان‌خورده', o.flagged]]
+  const tiles: [string, number][] = [['مسافر', o.players], ['فعال در ۲۴ ساعت', o.active24h], ['به گنج رسیده‌اند', o.finished], ['پاسخ درستِ ۲۴ ساعت', o.okToday], ['پاسخ غلطِ ۲۴ ساعت', o.wrongToday], ['حساب نشان‌خورده', o.flagged]]
   return (
     <section className="ag" data-testid="admin-ganj">
       <h1 className="ag-h1">گنج‌نامه</h1>
@@ -61,18 +64,21 @@ export function AdminGanj() {
 
       <h2 className="ih-admin-h2">منزل‌ها و معماها</h2>
       <p className="ag-note">«رسیده» یعنی مسافرانی که به این منزل پا گذاشته‌اند. سختی از ۱ تا ۵ است و برای مسافرانی که در همان منزل‌اند معمای تازه می‌سازد. منزلِ بسته برای همه «به‌زودی» نشان داده می‌شود.</p>
+      <div className="ag-khans" role="group" aria-label="خان">
+        {KHANS.map((k) => <button key={k.id} type="button" className="ih-c-btn" aria-pressed={khan === k.id} onClick={() => setKhan(k.id)}>{fa(k.id)}. {k.name} <small>({fa(o.stages.find((s) => s.id === (k.id - 1) * STOPS + 1)?.opened ?? 0)})</small></button>)}
+      </div>
       <div className="ih-admin-table-wrap">
         <table className="ih-admin-table">
           <thead><tr><th>منزل</th><th>رسیده</th><th>حل کرده</th><th>درصد حل</th><th>قیف</th><th>خطا</th><th>چراغ</th><th>میانهٔ زمان</th><th>سختی</th><th>وضع</th><th>نمونه</th></tr></thead>
           <tbody>
-            {o.stages.map((s) => (
+            {o.stages.filter((s) => s.khan === khan).map((s) => (
               <tr key={s.id}>
-                <th scope="row">{fa(s.id)}. {s.title}<br /><small>{s.place}</small></th>
+                <th scope="row">{fa(((s.id - 1) % STOPS) + 1)}. {s.title}<br /><small>{s.place}</small></th>
                 <td>{fa(s.opened)}</td><td>{fa(s.solved)}</td><td>{pct(s.solved, s.opened)}</td>
                 <td><span className="ag-bar" style={{ '--w': `${o.players ? (s.solved / o.players) * 100 : 0}%` } as React.CSSProperties} title="سهم همهٔ مسافران که این منزل را حل کرده‌اند" /></td>
                 <td>{fa(s.wrong)}</td><td>{fa(s.hints)}</td><td>{span(s.medianMs)}</td>
                 <td>
-                  <select className="ih-c-input ag-select" value={s.level} aria-label={`سختی منزل ${fa(s.id)}`} onChange={(e) => setStage(s.id, Number(e.target.value), s.closed)}>
+                  <select className="ih-c-input ag-select" value={s.level} aria-label={`سختی ${stop(s.id)}`} onChange={(e) => setStage(s.id, Number(e.target.value), s.closed)}>
                     {[1, 2, 3, 4, 5].map((l) => <option key={l} value={l}>{fa(l)}</option>)}
                   </select>
                 </td>
@@ -87,10 +93,10 @@ export function AdminGanj() {
       {preview && (
         <div className="ag-preview gj" data-testid="ganj-preview">
           <div className="ag-preview-head">
-            <h2 className="ih-admin-h2">نمونهٔ منزل {fa(preview.stage)}</h2>
+            <h2 className="ih-admin-h2">نمونه: {stop(preview.stage)}، {o.stages[preview.stage - 1].title}</h2>
             <div><button type="button" className="ih-c-btn" onClick={() => show(preview.stage, o.stages[preview.stage - 1].level)}>نمونهٔ دیگر</button> <button type="button" className="ih-c-btn" onClick={() => setPreview(null)}>ببند</button></div>
           </div>
-          <div className="gj-card"><fieldset className="gj-board" disabled><Board view={preview.view} send={() => {}} busy={false} gear={preview.gear} /></fieldset></div>
+          <div className="gj-card"><fieldset className="gj-board" disabled><Board view={preview.view} send={() => {}} busy={false} gear={[]} /></fieldset></div>
           <p className="ag-answer"><b>جواب:</b> {preview.solution}</p>
           <ul className="ag-hints">{preview.hints.map((h) => <li key={h}>{h}</li>)}</ul>
         </div>
@@ -109,7 +115,7 @@ export function AdminGanj() {
             {players.map((p) => (
               <tr key={p.userId}>
                 <th scope="row">{p.name || '—'}<br /><small dir="ltr">{p.email}</small></th>
-                <td>{p.stage > STAGE_COUNT ? 'مُهر دامنه' : fa(p.stage)}</td><td>{fa(p.wrong)}</td><td>{fa(p.hints)}</td>
+                <td>{stop(p.stage)}</td><td>{fa(p.wrong)}</td><td>{fa(p.hints)}</td>
                 <td>{when(p.startedAt)}</td><td>{when(p.lastAt)}</td>
                 <td className="ag-flags">
                   {p.lockedUntil && <span className="ag-chip">قفل تا {when(p.lockedUntil)}</span>}
@@ -139,7 +145,7 @@ export function AdminGanj() {
           <tbody>
             {log.length === 0 && <tr><td colSpan={5}>هنوز پاسخی نیامده است.</td></tr>}
             {log.map((a, i) => (
-              <tr key={i}><td>{when(a.at)}</td><td>{a.name || fa(a.userId)}</td><td>{fa(a.stage)}</td>
+              <tr key={i}><td>{when(a.at)}</td><td>{a.name || fa(a.userId)}</td><td>{stop(a.stage)}</td>
                 <td>{a.ok ? <span className="ag-chip is-ok">درست</span> : <span className="ag-chip is-off">غلط</span>} {a.fast && <span className="ag-chip is-warn">بسیار تند</span>}</td><td>{span(a.ms)}</td></tr>
             ))}
           </tbody>

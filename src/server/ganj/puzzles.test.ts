@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { GEAR, type PuzzleKind } from '../../lib/ganj/types'
+import { GEAR, KHANS, STAGE_COUNT, STOPS, type PuzzleKind } from '../../lib/ganj/types'
 import { makePuzzle, normalise } from './puzzles'
 import { seeded } from './rng'
 import { STAGE_DEFS } from './stages'
 
-const KINDS: PuzzleKind[] = ['cipher', 'lock', 'scales', 'guards', 'skins', 'bridge', 'seal']
+const KINDS: PuzzleKind[] = ['cipher', 'lock', 'scales', 'guards', 'skins', 'bridge', 'seal', 'paths', 'ages', 'cycles', 'tiles', 'zebra']
 const DIGITS = [3, 1, 4, 1, 5, 9]
 
 test('the same seed gives the same puzzle, another seed another one', () => {
@@ -49,10 +49,34 @@ test('the pouring puzzle refuses a list of pours that is too long or does not re
   assert.ok(!m.judge('09 99'), 'not a skin')
 })
 
-test('the road has seven stops, one mould each, and six tools before the seal', () => {
-  assert.equal(STAGE_DEFS.length, 7)
-  assert.deepEqual(STAGE_DEFS.map((d) => d.id), [1, 2, 3, 4, 5, 6, 7])
-  assert.equal(new Set(STAGE_DEFS.map((d) => d.kind)).size, 7)
-  assert.equal(STAGE_DEFS[6].kind, 'seal')
-  assert.equal(GEAR.length, 6)
+test('the road: seven khans of seven stops, a seal at the end of each, and a slow climb', () => {
+  assert.equal(STAGE_DEFS.length, STAGE_COUNT)
+  assert.equal(STAGE_COUNT, 49)
+  assert.deepEqual(STAGE_DEFS.map((d) => d.id), STAGE_DEFS.map((_, i) => i + 1))
+  assert.equal(GEAR.length, STOPS - 1)
+  const khans = KHANS.map((k) => STAGE_DEFS.slice((k.id - 1) * STOPS, k.id * STOPS))
+  for (const [i, stops] of khans.entries()) {
+    assert.equal(stops[STOPS - 1].kind, 'seal', `khan ${i + 1} ends with its seal`)
+    assert.equal(new Set(stops.map((d) => d.kind)).size, STOPS, `khan ${i + 1} repeats a kind of puzzle`)
+    assert.ok(stops.every((d) => d.intro.length > 40 && d.tale.length > 20 && d.level >= 1 && d.level <= 5))
+  }
+  assert.deepEqual(STAGE_DEFS.filter((d) => d.final).map((d) => d.id), [STAGE_COUNT])
+  // the first khan is the gentle one, a new kind of puzzle is first met at a gentle level, and the hardest come last
+  assert.ok(khans[0].every((d) => d.level <= 3) && khans[0].slice(0, 4).every((d) => d.level === 1))
+  const seen = new Set<PuzzleKind>()
+  for (const d of STAGE_DEFS) { if (!seen.has(d.kind)) assert.ok(d.level <= 2 || d.kind === 'seal', `${d.kind} is first met at level ${d.level}`); seen.add(d.kind) }
+  const mean = khans.map((stops) => stops.reduce((s, d) => s + d.level, 0) / STOPS)
+  for (let i = 1; i < mean.length; i++) assert.ok(mean[i] > mean[i - 1], `khan ${i + 1} is not harder than khan ${i}`)
+  assert.ok(STAGE_DEFS.slice(0, 5 * STOPS).every((d) => d.level <= 4) && khans[6].filter((d) => d.level === 5).length >= 4)
+})
+
+test('a tile pattern that fits the edge numbers is right, whichever it is; the last door reads the seals', () => {
+  const m = makePuzzle('tiles', seeded('s', 't'), 3, DIGITS)
+  assert.ok(m.view.kind === 'tiles')
+  assert.ok(!m.judge(m.answer.replace(/1/, '0')))
+  assert.ok(!m.judge(m.answer.slice(1)))
+  const seals = KHANS.slice(0, 6).map((k) => ({ id: `seal${k.id}`, name: `مُهر ${k.name}` }))
+  const door = makePuzzle('seal', seeded('s', 'door'), 5, DIGITS, { items: seals, word: 'مُهر' })
+  assert.ok(door.view.kind === 'seal' && door.view.clues.every((c) => c.includes('مُهر') && !c.includes('ابزار') && !c.includes('ریسمان')))
+  assert.ok(door.judge(door.answer))
 })

@@ -1,9 +1,10 @@
-/* The seven puzzle moulds of the first khan. Each takes a seeded generator and a level (1..5) and gives back what the
+/* The seven puzzle moulds of the first khan (five more are in moulds2.ts). Each takes a seeded generator and a level (1..5) and gives back what the
  * browser may see, a judge for the answer, the worked answer (for the admin's preview only) and the hints. Every
  * mould checks, by trying every candidate, that its puzzle has exactly one answer. Server-only: never import from a
  * route or a component. */
 import { GEAR, type PuzzleKind, type PuzzleView } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
+import { ages, cycles, paths, tiles, zebra } from './moulds2'
 import type { Rng } from './rng'
 
 export interface Made {
@@ -31,8 +32,17 @@ const STONES = ['سرخ', 'سیاه', 'سپید', 'کبود', 'سبز', 'زرد'
 const TREES = ['چنار', 'سرو', 'بید', 'گردو', 'توت', 'نارون']
 const LOOKS = ['کهن', 'بلند', 'خمیده', 'تنها', 'جوان']
 const STEPS = ['سه', 'پنج', 'هفت', 'نه', 'ده']
-function cipher(r: Rng, level: number): Made {
-  const plain = `فانوس زیر سنگ ${r.pick(STONES)} کنار ${r.pick(TREES)} ${r.pick(LOOKS)} است ${r.pick(STEPS)} گام بشمار`
+const WAYS = ['چشمه', 'آبشار', 'تخته‌سنگ', 'گردنه', 'برج سنگی']
+const SIDES = ['خاور', 'باختر', 'شمال', 'جنوب']
+function cipher(r: Rng, level: number, flavor = 0): Made {
+  // the first letter is the grandfather's; the later ones are way-marks left on the mountain
+  const plain = flavor === 0
+    ? `فانوس زیر سنگ ${r.pick(STONES)} کنار ${r.pick(TREES)} ${r.pick(LOOKS)} است ${r.pick(STEPS)} گام بشمار`
+    : r.pick([
+      `از ${r.pick(WAYS)} ${r.pick(STEPS)} گام رو به ${r.pick(SIDES)} برو و زیر سنگ ${r.pick(STONES)} را بکاو`,
+      `راه از کنار ${r.pick(TREES)} ${r.pick(LOOKS)} می‌گذرد پس از ${r.pick(WAYS)} رو به ${r.pick(SIDES)} بپیچ`,
+      `نشانه بر سنگ ${r.pick(STONES)} کنده شده است از ${r.pick(WAYS)} ${r.pick(STEPS)} گام بالا برو`,
+    ])
   // the first level is a short step along the alphabet; from the second on it can be any step
   const shift = level <= 1 ? r.between(1, 4) : r.between(3, 29)
   const turn = (w: string, k: number) => [...w].map((ch) => { const i = ALPHABET.indexOf(ch); return i < 0 ? ch : ALPHABET[(i + k) % 32] }).join('')
@@ -304,9 +314,12 @@ function bridge(r: Rng, level: number): Made {
 
 /* ---------- ۷. مُهر دامنه: the order of the six tools ---------- */
 const ORDINAL = ['یکم', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم']
-function seal(r: Rng, _level: number, digits: number[]): Made {
-  const n = GEAR.length
-  const name = (g: number) => `«${GEAR[g].name}»`
+export interface MouldOptions { flavor?: number; items?: { id: string; name: string }[]; word?: string }
+function seal(r: Rng, _level: number, digits: number[], opt: MouldOptions = {}): Made {
+  const things = opt.items ?? GEAR, word = opt.word ?? 'ابزار'
+  const hung = word === 'ابزار' ? 'آویخته' : 'نشسته', line = word === 'ابزار' ? 'ریسمان' : 'ردیف'
+  const n = things.length
+  const name = (g: number) => `«${things[g].name}»`
   const perms: number[][] = []
   const go = (p: number[]) => { if (p.length === n) { perms.push(p); return } for (let g = 0; g < n; g++) if (!p.includes(g)) go([...p, g]) }
   go([])
@@ -318,14 +331,14 @@ function seal(r: Rng, _level: number, digits: number[]): Made {
   for (let x = 0; x < n; x++) {
     for (let y = 0; y < n; y++) {
       if (x === y) continue
-      pool.push({ text: `${name(x)} جایی پیش از ${name(y)} آویخته است.`, holds: (p) => at(p, x) < at(p, y) })
+      pool.push({ text: `${name(x)} جایی پیش از ${name(y)} ${hung} است.`, holds: (p) => at(p, x) < at(p, y) })
       if (x < y) {
         pool.push({ text: `${name(x)} و ${name(y)} کنار هم نیستند.`, holds: (p) => Math.abs(at(p, x) - at(p, y)) !== 1 })
-        for (let gap = 1; gap <= 3; gap++) pool.push({ text: `میان ${name(x)} و ${name(y)} درست ${fa(gap)} ابزار آویخته است.`, holds: (p) => Math.abs(at(p, x) - at(p, y)) === gap + 1 })
+        for (let gap = 1; gap <= 3; gap++) pool.push({ text: `میان ${name(x)} و ${name(y)} درست ${fa(gap)} ${word} ${hung} است.`, holds: (p) => Math.abs(at(p, x) - at(p, y)) === gap + 1 })
       }
     }
     for (let k = 0; k < n; k++) pool.push({ text: `${name(x)} در جایگاه ${ORDINAL[k]} نیست.`, holds: (p) => at(p, x) !== k })
-    pool.push({ text: `${name(x)} در هیچ‌یک از دو سر ریسمان نیست.`, holds: (p) => at(p, x) !== 0 && at(p, x) !== n - 1 })
+    pool.push({ text: `${name(x)} در هیچ‌یک از دو سر ${line} نیست.`, holds: (p) => at(p, x) !== 0 && at(p, x) !== n - 1 })
   }
   const truths = r.shuffle(pool.filter((c) => c.holds(order)))
   const clues: Clue[] = []
@@ -344,16 +357,19 @@ function seal(r: Rng, _level: number, digits: number[]): Made {
   }
   const code = order.map((g) => digits[g]).join('')
   return {
-    view: { kind: 'seal', clues: r.shuffle(clues).map((c) => c.text) },
+    view: { kind: 'seal', clues: r.shuffle(clues).map((c) => c.text), items: things.map((g, i) => ({ id: g.id, name: g.name, digit: digits[i] })), word },
     judge: (a) => digitsOnly(a) === code,
     answer: code,
-    solution: `${order.map((g) => GEAR[g].name).join('، ')} ← ${code}`,
+    solution: `${order.map((g) => things[g].name).join('، ')} ← ${code}`,
     hints: [
-      'شش جایگاه بکش و برای هر ابزار جایگاه‌هایی را که نمی‌تواند باشد خط بزن.',
-      'سرنخ‌هایی که می‌گویند میان دو ابزار چند ابزار دیگر است کمترین چیدمان را می‌پذیرند. از آن‌ها آغاز کن.',
+      `شش جایگاه بکش و برای هر ${word} جایگاه‌هایی را که نمی‌تواند باشد خط بزن.`,
+      `سرنخ‌هایی که می‌گویند میان دو ${word} چند ${word} دیگر است کمترین چیدمان را می‌پذیرند. از آن‌ها آغاز کن.`,
     ],
   }
 }
 
-const MOULDS: Record<PuzzleKind, (r: Rng, level: number, digits: number[]) => Made> = { cipher, lock, scales, guards, skins, bridge, seal }
-export const makePuzzle = (kind: PuzzleKind, r: Rng, level: number, digits: number[]): Made => MOULDS[kind](r, clamp(level, 1, 5), digits)
+const MOULDS: Record<PuzzleKind, (r: Rng, level: number, digits: number[], opt: MouldOptions) => Made> = {
+  cipher: (r, level, _d, opt) => cipher(r, level, opt.flavor), lock, scales, guards, skins, bridge, seal,
+  paths, ages, cycles: (r, level, _d, opt) => cycles(r, level, opt.flavor), tiles, zebra,
+}
+export const makePuzzle = (kind: PuzzleKind, r: Rng, level: number, digits: number[], opt: MouldOptions = {}): Made => MOULDS[kind](r, clamp(level, 1, 5), digits, opt)

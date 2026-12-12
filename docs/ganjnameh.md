@@ -1,8 +1,9 @@
 # گنج‌نامه (`/ganjnameh`)
 
-A hard puzzle journey. The traveller leaves their own front door, crosses the town at night and reaches the foot of
-Mount Alvand at dawn. Each stop («منزل») holds one puzzle; solving it opens the next stretch of the road and puts a
-tool in the pack. Seven «خان» are planned, each with seven stops. The first one, «دامنه», is built.
+A hard puzzle journey. The traveller leaves their own front door, crosses the town at night, reaches the foot of
+Mount Alvand at dawn and then climbs: valley, pass, snowfield, cave mouth, stone hall, treasure room. Each stop
+(«منزل») holds one puzzle; solving it opens the next stretch of the road. There are seven «خان» of seven stops:
+49 puzzles.
 
 The puzzles are logic, cipher and arithmetic puzzles. They need no knowledge of history; the names and places come
 from the site's world (Rostam and Ardashir Babakan stand guard at the same gate), the reasoning is the player's own.
@@ -14,25 +15,47 @@ from the site's world (Rostam and Ardashir Babakan stand guard at the same gate)
 | `/ganjnameh` | landing page: what the game is, the rules, the pack, the seven khans, live counts | yes |
 | `/ganjnameh/rah` | the game itself; asks for an account | no |
 | `/admin/ganjnameh` | the admin's view | no |
+| `/` | a card for the game under the first block of the home page (`GanjTeaser`) | |
 
-## The first khan
+## The road
 
-| Stop | Place | Puzzle | Tool won |
+| Khan | Name | Stops 1 to 6 | Levels |
 | --- | --- | --- | --- |
-| 1 | درِ خانه | a letter in a shifted alphabet | فانوس |
-| 2 | کوچهٔ کهنه | a box lock: find the code from "right digit, right place" clues | کلید |
-| 3 | بازار زرگران | a grid of signs with row and column sums; find each sign's weight | ترازو |
-| 4 | دروازهٔ شهر | guards who always lie or always tell the truth; who lies, and who holds the key | قطب‌نما |
-| 5 | کاروان‌سرا | three water skins, measure an exact amount by pouring | مشک |
-| 6 | پل شبانه | cross a bridge with one lantern in the least time | طناب |
-| 7 | پای الوند | put the six tools in order from clues; their digits make the seal | مُهر دامنه |
+| 1 | دامنه | cipher, lock, scales, guards, skins, bridge | 1 1 1 1 2 2, seal 3 |
+| 2 | درّه | paths, ages, cycles, tiles, zebra, cipher | 1 1 2 1 2 2, seal 3 |
+| 3 | گردنه | lock, scales, paths, guards, ages, skins | 2 2 2 2 2 3, seal 3 |
+| 4 | برف‌گیر | tiles, cycles, bridge, zebra, cipher, lock | 2 3 3 3 3 3, seal 4 |
+| 5 | دهانهٔ غار | scales, guards, paths, ages, tiles, skins | 3 3 3 3 3 4, seal 4 |
+| 6 | تالار سنگی | zebra, cycles, lock, cipher, guards, bridge | 4 4 4 4 4 4, seal 5 |
+| 7 | گنج‌خانه | scales, paths, ages, tiles, zebra, lock | all 5, then the last door |
 
-Difficulty climbs slowly. Every mould has five levels. The first khan starts at level 1 (a short alphabet shift, a
-three-digit lock, four signs on the scales, five guards) and ends at level 3; the later khans go up to level 5
-(mirrored words, five-digit locks with the fewest clues, six guards, longer pourings). The admin can move any stop
-up or down.
+The twelve kinds of puzzle (`src/server/ganj/puzzles.ts`, `moulds2.ts`):
 
-Each tool carries a digit that belongs to this traveller alone. The last stop uses them, so nobody can skip ahead.
+- `cipher`: a sentence in a shifted alphabet; from level 3 each word is also written backwards.
+- `lock`: a code of 3, 4 or 5 different digits from "right digit, right place" clues; higher levels keep fewer clues.
+- `scales`: a grid of signs with row and column sums; find each sign's digit.
+- `guards`: each always lies or always tells the truth; who lies, and who holds the key.
+- `skins`: three water skins, measure an exact amount by pouring.
+- `bridge`: cross with one lantern, two at a time, in the least time.
+- `paths`: the cheapest way through a grid of numbers, stepping down or left; from level 4 some cells are closed.
+- `ages`: ages of three or four heroes tied by sums, differences, and "years ago" and "years from now" clues.
+- `cycles`: a count known only by what is left when it is counted in threes, sevens and so on.
+- `tiles`: a tile pattern rebuilt from the run lengths at the edge of each row and column, 5×5 to 8×8.
+- `zebra`: who came from which city with which gift (and on which day), from direct, linked and negative clues.
+- `seal`: put six things in order from clues and read their digits.
+
+How the pack works: the six tools (lantern, key, scale, compass, skin, rope) are won in the first khan. In every
+khan each of the first six stops cuts that khan's digit into one tool, and the seventh stop asks for the tools in
+the right order: their digits are the code of that khan's seal. The last stop of the road asks for the six seals
+in order; their digits open the treasure room. The digits belong to one traveller alone, so nobody can skip ahead.
+
+Difficulty climbs slowly, as the owner asked: the first stops are for everyone, a new kind of puzzle is first met at
+a gentle level, every khan is harder on average than the one before, and only the last two khans use levels 4 and
+5. A test keeps this true (`puzzles.test.ts`). The admin can move any stop up or down.
+
+Each khan has its own cartoon scene (`RoadScene` in `src/components/ganj/art.tsx`): the town at night for the first,
+then a backdrop and seven landmarks coloured for the valley, the pass, the snow, the cave, the hall and the
+treasure room. All of it is inline SVG.
 
 ## Why it cannot be copied from a friend
 
@@ -50,7 +73,7 @@ Each tool carries a digit that belongs to this traveller alone. The last stop us
 - A wrong answer closes the stop for 1 minute, then 5, then 30, then 6 hours. With the 6-hour lock the traveller
   also gets a fresh copy of the puzzle, so guessing by elimination does not pay. While a stop is locked an answer
   is not read at all.
-- Three hints («چراغ») for the whole khan, at most two at one stop.
+- Three hints («چراغ») in each khan, at most two at one stop.
 - At most 40 answers an hour per account.
 - A solve faster than a person can read the puzzle marks the account («نشان‌خورده») for the admin to look at. It
   does not block the player.
@@ -82,5 +105,5 @@ with the account when it is deleted. Both storage adapters implement `GanjReposi
 
 ## Not built yet
 
-Khans 2 to 7, the hall of finders, a share card, seasons (a new secret name starts a new season), puzzles that tie
-a myth to a historical place.
+The hall of finders (a public list of those who reached the treasure), a share card, seasons (a new secret name
+starts a new season).

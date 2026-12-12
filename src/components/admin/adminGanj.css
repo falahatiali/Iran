@@ -17,3 +17,5 @@
 .ag-preview .gj-board .gj-btn { display: none; }
 .ag-answer { margin: 0; padding: .6rem .9rem; border-radius: .7rem; background: rgb(46 196 182 / .15); border: 1px solid #2ec4b6; line-height: 1.9; }
 .ag-hints { margin: 0; padding-inline-start: 1.3rem; font-size: .9rem; line-height: 1.9; color: rgb(246 239 225 / .8); }
+.ag-khans { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .6rem; }
+.ag-khans button[aria-pressed='true'] { border-color: var(--color-gold, #d9b25f); color: var(--color-gold, #d9b25f); }

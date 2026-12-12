@@ -1,22 +1,28 @@
-/* The seven puzzle boards of the first khan. A board only shows what the server sent and builds an answer string;
+/* The puzzle boards, one for each kind of puzzle on the road. A board only shows what the server sent and builds an answer string;
  * whether the answer is right is decided on the server. */
-import { useState, type ReactNode } from 'react'
-import { GEAR, type PuzzleView } from '../../lib/ganj/types'
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
+import type { PuzzleView } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
 import { Sign, signName, Tool } from './art'
 
 type Send = (answer: string) => void
 interface BoardProps<K extends PuzzleView['kind']> { view: Extract<PuzzleView, { kind: K }>; send: Send; busy: boolean; gear: { id: string; digit: number }[] }
 
-export const ASK: Record<PuzzleView['kind'], string> = {
-  cipher: 'حرف‌های نامه جابه‌جا شده‌اند. نامه را به فارسی برگردان و همهٔ جمله را بنویس.',
-  lock: 'رمز صندوقچه را بنویس. رقم‌های رمز تکراری نیستند.',
+const ASK: Record<PuzzleView['kind'], string> = {
+  cipher: 'حرف‌های نوشته جابه‌جا شده‌اند. آن را به فارسی برگردان و همهٔ جمله را بنویس.',
+  lock: 'رمز قفل را بنویس. رقم‌های رمز تکراری نیستند.',
   scales: 'هر نشانه یک رقم از ۱ تا ۹ است و هیچ دو نشانه‌ای یک رقم ندارند. رقم هر نشانه را بنویس.',
-  guards: 'برای هر نگهبان بگو راست می‌گوید یا دروغ، و نشان بده کلید نزد کیست.',
+  guards: 'هر کدام یا همیشه راست می‌گوید یا همیشه دروغ. برای هر یک بگو راست می‌گوید یا دروغ، و نشان بده کلید نزد کیست.',
   skins: 'با ریختن از مشکی در مشک دیگر، اندازهٔ خواسته را در یکی از مشک‌ها جدا کن.',
-  bridge: 'کمترین زمانی که همه از پل بگذرند چند دقیقه است؟',
+  bridge: 'کمترین زمانی که همه بگذرند چند دقیقه است؟',
   seal: 'ابزارها را از راست به چپ به ترتیب درست بیاویز. رقم‌های آن‌ها رمز مُهر را می‌سازد.',
+  paths: 'کم‌هزینه‌ترین راه را پیدا کن و جمع عددهای آن را بنویس.',
+  ages: 'سن هر کس را بنویس.',
+  cycles: 'شمار درست را بنویس.',
+  tiles: 'خانه‌های پُر را با زدن روی آن‌ها نشان بده تا همهٔ عددها درست دربیاید.',
+  zebra: 'برای هر نفر همهٔ خانه‌ها را پر کن.',
 }
+export const ask = (view: PuzzleView) => (view.kind === 'seal' && view.word !== 'ابزار' ? 'مُهرها را از راست به چپ به ترتیب درست بنشان. رقم‌های آن‌ها رمز در را می‌سازد.' : ASK[view.kind])
 
 const Go = ({ busy, off, children = 'پاسخ را بفرست' }: { busy: boolean; off?: boolean; children?: ReactNode }) => (
   <button type="submit" className="gj-btn" disabled={busy || off}>{busy ? 'در حال سنجیدن…' : children}</button>
@@ -156,23 +162,119 @@ function Bridge({ view, send, busy }: BoardProps<'bridge'>) {
   )
 }
 
-function Seal({ view, send, busy, gear }: BoardProps<'seal'>) {
+function Seal({ view, send, busy }: BoardProps<'seal'>) {
   const [order, setOrder] = useState<string[]>([])
-  const digit = (id: string) => gear.find((g) => g.id === id)?.digit ?? 0
+  const item = (id: string) => view.items.find((g) => g.id === id)!
+  const icon = (id: string) => (view.word === 'ابزار' ? id : 'seal')
   return (
-    <form onSubmit={(e) => { e.preventDefault(); send(order.map(digit).join('')) }}>
+    <form onSubmit={(e) => { e.preventDefault(); send(order.map((id) => item(id).digit).join('')) }}>
       <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
-      <p className="gj-label">ریسمان، از راست به چپ</p>
+      <p className="gj-label">{view.word === 'ابزار' ? 'ریسمان' : 'ردیف مُهرها'}، از راست به چپ</p>
       <ol className="gj-pegsrow">
-        {GEAR.map((_, i) => {
+        {view.items.map((_, i) => {
           const id = order[i]
-          return <li key={i}>{id ? <button type="button" onClick={() => setOrder(order.filter((x) => x !== id))} aria-label={`برداشتن ${GEAR.find((g) => g.id === id)!.name}`}><Tool id={id} size={38} /><b>{fa(digit(id))}</b></button> : <span>{fa(i + 1)}</span>}</li>
+          return <li key={i}>{id ? <button type="button" onClick={() => setOrder(order.filter((x) => x !== id))} aria-label={`برداشتن ${item(id).name}`}><Tool id={icon(id)} size={38} /><b>{fa(item(id).digit)}</b></button> : <span>{fa(i + 1)}</span>}</li>
         })}
       </ol>
       <div className="gj-pick">
-        {GEAR.filter((g) => !order.includes(g.id)).map((g) => <button key={g.id} type="button" onClick={() => setOrder([...order, g.id])}><Tool id={g.id} size={30} />{g.name}</button>)}
+        {view.items.filter((g) => !order.includes(g.id)).map((g) => <button key={g.id} type="button" onClick={() => setOrder([...order, g.id])}><Tool id={icon(g.id)} size={30} />{g.name}<b>{fa(g.digit)}</b></button>)}
       </div>
-      <Go busy={busy} off={order.length !== GEAR.length}>مُهر را بزن</Go>
+      <Go busy={busy} off={order.length !== view.items.length}>مُهر را بزن</Go>
+    </form>
+  )
+}
+
+const onlyDigits = (v: string) => v.replace(/[^\d۰-۹]/g, '')
+
+function Paths({ view, send, busy }: BoardProps<'paths'>) {
+  const [n, setN] = useState('')
+  const size = view.grid.length
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); send(n) }}>
+      <div className="gj-grid" dir="ltr" style={{ '--n': size } as CSSProperties} role="img" aria-label="جدول عددها">
+        {view.grid.flatMap((row, y) => row.map((v, x) => <span key={`${y}:${x}`} className={v == null ? 'is-wall' : y === 0 && x === size - 1 ? 'is-start' : y === size - 1 && x === 0 ? 'is-end' : undefined}>{v == null ? '' : fa(v)}</span>))}
+      </div>
+      <p className="gj-fine">خانهٔ سبز آغاز و خانهٔ زرد پایان است. عدد این دو خانه هم شمرده می‌شود.{view.grid.some((row) => row.includes(null)) ? ' خانه‌های سیاه بسته‌اند.' : ''}</p>
+      <label className="gj-label" htmlFor="gj-paths">کمترین جمع</label>
+      <input id="gj-paths" className="gj-input gj-code" dir="ltr" inputMode="numeric" maxLength={4} value={n} onChange={(e) => setN(onlyDigits(e.target.value))} autoComplete="off" />
+      <Go busy={busy} off={!n} />
+    </form>
+  )
+}
+
+function Ages({ view, send, busy }: BoardProps<'ages'>) {
+  const [v, setV] = useState<string[]>(view.names.map(() => ''))
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); send(v.join(' ')) }}>
+      <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
+      <div className="gj-fields">
+        {view.names.map((name, i) => (
+          <label key={name}><span>{name}</span>
+            <input className="gj-input gj-code" dir="ltr" inputMode="numeric" maxLength={2} value={v[i]} onChange={(e) => setV(v.map((x, k) => (k === i ? onlyDigits(e.target.value) : x)))} autoComplete="off" />
+          </label>
+        ))}
+      </div>
+      <Go busy={busy} off={v.some((x) => !x)} />
+    </form>
+  )
+}
+
+function Cycles({ view, send, busy }: BoardProps<'cycles'>) {
+  const [n, setN] = useState('')
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); send(n) }}>
+      <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
+      <label className="gj-label" htmlFor="gj-cycles">شمار {view.unit}‌ها</label>
+      <input id="gj-cycles" className="gj-input gj-code" dir="ltr" inputMode="numeric" maxLength={6} value={n} onChange={(e) => setN(onlyDigits(e.target.value))} autoComplete="off" />
+      <Go busy={busy} off={!n} />
+    </form>
+  )
+}
+
+function Tiles({ view, send, busy }: BoardProps<'tiles'>) {
+  const n = view.rows.length
+  const [g, setG] = useState<number[]>(() => Array<number>(n * n).fill(0))
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); send(g.join('')) }}>
+      <div className="gj-tiles" dir="ltr" style={{ '--n': n } as CSSProperties}>
+        <span />
+        {view.cols.map((c, x) => <span key={x} className="gj-tc">{c.map((k, i) => <i key={i}>{fa(k)}</i>)}</span>)}
+        {view.rows.map((c, y) => (
+          <Fragment key={y}>
+            <span className="gj-tr">{c.map((k, i) => <i key={i}>{fa(k)}</i>)}</span>
+            {view.cols.map((_, x) => {
+              const i = y * n + x
+              return <button key={x} type="button" className={g[i] ? 'is-on' : undefined} aria-pressed={!!g[i]} aria-label={`ردیف ${fa(y + 1)}، ستون ${fa(x + 1)}`} onClick={() => setG(g.map((v, k) => (k === i ? 1 - v : v)))} />
+            })}
+          </Fragment>
+        ))}
+      </div>
+      <p className="gj-fine">عددهای هر ردیف از چپ به راست و عددهای هر ستون از بالا به پایین خوانده می‌شود. میان دو رشته دست‌کم یک خانهٔ خالی هست.</p>
+      <Go busy={busy} off={!g.includes(1)}>نقش را بفرست</Go>
+    </form>
+  )
+}
+
+function Zebra({ view, send, busy }: BoardProps<'zebra'>) {
+  const [v, setV] = useState<number[][]>(() => view.people.map(() => view.cats.map(() => -1)))
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); send(v.map((row) => row.join('')).join('')) }}>
+      <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
+      <p className="gj-fine">{view.cats.map((cat) => `هر ${cat.name}`).join('، ')} فقط از آنِ یک نفر است.</p>
+      <ul className="gj-zebra">
+        {view.people.map((name, p) => (
+          <li key={name}>
+            <b>{name}</b>
+            {view.cats.map((cat, k) => (
+              <select key={cat.name} className="gj-input" aria-label={`${cat.name} ${name}`} value={v[p][k]} onChange={(e) => setV(v.map((row, i) => (i === p ? row.map((x, j) => (j === k ? Number(e.target.value) : x)) : row)))}>
+                <option value={-1}>{cat.name}؟</option>
+                {cat.items.map((item, i) => <option key={item} value={i}>{item}</option>)}
+              </select>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <Go busy={busy} off={v.some((row) => row.includes(-1))} />
     </form>
   )
 }
@@ -186,5 +288,10 @@ export function Board({ view, send, busy, gear }: { view: PuzzleView; send: Send
     case 'skins': return <Skins view={view} send={send} busy={busy} gear={gear} />
     case 'bridge': return <Bridge view={view} send={send} busy={busy} gear={gear} />
     case 'seal': return <Seal view={view} send={send} busy={busy} gear={gear} />
+    case 'paths': return <Paths view={view} send={send} busy={busy} gear={gear} />
+    case 'ages': return <Ages view={view} send={send} busy={busy} gear={gear} />
+    case 'cycles': return <Cycles view={view} send={send} busy={busy} gear={gear} />
+    case 'tiles': return <Tiles view={view} send={send} busy={busy} gear={gear} />
+    case 'zebra': return <Zebra view={view} send={send} busy={busy} gear={gear} />
   }
 }

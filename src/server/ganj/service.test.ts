@@ -1,20 +1,17 @@
 /* «گنج‌نامه»: the rules of the road, once per storage adapter. */
 import assert from 'node:assert/strict'
-import { GEAR, HINTS_PER_KHAN } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, STAGE_COUNT } from '../../lib/ganj/types'
 import { eachDriver, registered, rejects, setup, type T } from '../accounts/testkit'
-import { makePuzzle } from './puzzles'
-import { seeded } from './rng'
-import { GANJ, GANJ_SECRET, gearLabel, puzzleLabel } from './service'
+import { GANJ, GANJ_SECRET, puzzleFor } from './service'
 import { STAGE_DEFS } from './stages'
 
-/** what only the server can work out: the answer of the stage a traveller stands on */
+/** what only the server can work out: the answer of the stop a traveller stands on */
 async function answerOf(t: T, userId: number): Promise<string> {
   const secret = await t.storage.secrets.getOrCreate(GANJ_SECRET, 'never-used')
   const player = (await t.storage.ganj.getPlayer(userId))!
   const row = (await t.storage.ganj.listStages(userId)).find((r) => r.stage === player.stage)!
   const level = (await t.storage.ganj.listSettings()).find((x) => x.stage === player.stage)?.level ?? STAGE_DEFS[player.stage - 1].level
-  const g = seeded(secret, gearLabel(userId))
-  return makePuzzle(STAGE_DEFS[player.stage - 1].kind, seeded(secret, puzzleLabel(userId, row.stage, row.variant, level)), level, GEAR.map(() => g.between(1, 9))).answer
+  return puzzleFor(secret, userId, row.stage, row.variant, level).answer
 }
 const MINUTE = 60_000
 
@@ -35,7 +32,7 @@ eachDriver((it, driver) => {
     t.tick(5000)
     const b = (await t.s.ganjStart(me)).state
     assert.deepEqual(b.puzzle, a.puzzle)
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 0 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 0, found: 0 })
   })
 
   it('ganj: what the browser gets never holds the answer, and two travellers get two puzzles', async () => {
@@ -69,28 +66,56 @@ eachDriver((it, driver) => {
     await rejects(t.s.ganjAnswer(me, { answer: 'x'.repeat(401) }), 'invalid_input')
   })
 
-  it('ganj: the whole khan: seven stops, six tools with their digits, the seal, and the hall counts it', async () => {
+  it('ganj: the whole road: seven khans of seven stops, a seal for each, six seals for the last door, and the hall counts it', async () => {
     const t = await setup(driver)
     const { me } = await registered(t)
     await t.s.ganjStart(me)
-    for (let stage = 1; stage <= 7; stage++) {
+    for (let stage = 1; stage <= STAGE_COUNT; stage++) {
       t.tick(10 * MINUTE)
+      const khan = Math.ceil(stage / 7), pos = ((stage - 1) % 7) + 1
+      const before = (await t.s.ganjState(me)).state
+      assert.deepEqual([before.khan, before.pos, before.road.length], [khan, pos, pos], `stop ${stage}`)
+      assert.equal(before.puzzle?.kind, STAGE_DEFS[stage - 1].kind)
+      assert.equal(before.gear.length, Math.min(pos - 1, 6), 'the digits of a khan are cut one stop at a time')
+      assert.equal(before.seals.length, khan - 1)
       const r = await t.s.ganjAnswer(me, { answer: await answerOf(t, me.id) })
-      assert.equal(r.result, 'right', `stage ${stage}`)
+      assert.equal(r.result, 'right', `stop ${stage}`)
       assert.equal(r.state.stage, stage + 1)
       assert.equal(r.state.tale, STAGE_DEFS[stage - 1].tale)
-      assert.equal(r.state.gear.length, Math.min(stage, 6))
+      assert.equal(r.state.prize?.kind, stage === STAGE_COUNT ? 'treasure' : pos === 7 ? 'seal' : 'tool')
+      if (pos < 7) assert.equal(r.state.prize?.id, GEAR[pos - 1].id)
+      if (stage === 7) assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 0 })
     }
     const end = (await t.s.ganjState(me)).state
+    assert.equal(end.finished, true)
     assert.equal(end.puzzle, null)
+    assert.equal(end.khan, KHANS.length)
     assert.deepEqual(end.gear.map((g) => g.id), GEAR.map((g) => g.id))
-    assert.ok(end.gear.every((g) => g.digit >= 1 && g.digit <= 9))
-    assert.equal(end.road.length, 7)
+    assert.equal(end.seals.length, 6)
+    assert.ok(end.seals.every((g) => g.digit >= 1 && g.digit <= 9))
     assert.equal((await t.s.ganjAnswer(me, { answer: 'x' })).result, 'done')
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 1 })
     const p = (await t.storage.ganj.getPlayer(me.id))!
-    assert.equal(p.flagged, false, 'ten minutes a stage is a person')
+    assert.equal(p.flagged, false, 'ten minutes a stop is a person')
     assert.ok(p.finishedAt)
+  })
+
+  it('ganj: each khan has its own three lamps and its own digits on the tools', async () => {
+    const t = await setup(driver)
+    const { me } = await registered(t)
+    await t.s.ganjStart(me)
+    await t.s.ganjHint(me); await t.s.ganjHint(me)
+    const first: number[] = []
+    for (let stage = 1; stage <= 8; stage++) {
+      t.tick(10 * MINUTE)
+      if (stage === 7) { first.push(...(await t.s.ganjState(me)).state.gear.map((g) => g.digit)); assert.equal((await t.s.ganjHint(me)).state.hintsLeft, 0) }
+      await t.s.ganjAnswer(me, { answer: await answerOf(t, me.id) })
+    }
+    const s = (await t.s.ganjState(me)).state
+    assert.deepEqual([s.khan, s.pos, s.hintsLeft], [2, 2, HINTS_PER_KHAN])
+    assert.equal(s.gear[0].id, 'lantern')
+    assert.equal(first.length, 6)
+    assert.equal((await t.s.ganjHint(me)).state.hints.length, 1)
   })
 
   it('ganj: a solve faster than a person can read is flagged; three lamps a khan, two a stage', async () => {
@@ -155,11 +180,15 @@ eachDriver((it, driver) => {
     await t.s.adminGanjStage(admin, { stage: 2, level: 5, closed: false })
     const five = (await t.s.ganjState(me)).state.puzzle
     assert.ok(three?.kind === 'lock' && five?.kind === 'lock' && three.digits === 4 && five.digits === 5)
-    await rejects(t.s.adminGanjStage(admin, { stage: 9, level: 1 }), 'invalid_input')
+    await rejects(t.s.adminGanjStage(admin, { stage: STAGE_COUNT + 1, level: 1 }), 'invalid_input')
     await rejects(t.s.adminGanjStage(admin, { stage: 1, level: 6 }), 'invalid_input')
-    const preview = (await t.s.adminGanjPreview(admin, { stage: 6, level: 3 })).preview
-    assert.equal(preview.view.kind, 'bridge')
-    assert.ok(preview.solution)
+    for (const d of STAGE_DEFS) {
+      const preview = (await t.s.adminGanjPreview(admin, { stage: d.id, level: d.level })).preview
+      assert.equal(preview.view.kind, d.kind)
+      assert.ok(preview.solution)
+    }
+    const last = (await t.s.adminGanjPreview(admin, { stage: STAGE_COUNT, level: 5 })).preview.view
+    assert.ok(last.kind === 'seal' && last.word === 'مُهر' && last.items.length === 6 && last.items[0].name === 'مُهر دامنه')
     // keep out of the hall, then start over
     await t.s.adminGanjPlayer(admin, { userId: me.id, action: 'exclude' })
     assert.equal((await t.s.adminGanjPlayers(admin, {})).players[0].excluded, true)
@@ -178,6 +207,6 @@ eachDriver((it, driver) => {
     assert.equal(await t.storage.ganj.getPlayer(me.id), null)
     assert.deepEqual(await t.storage.ganj.listStages(me.id), [])
     assert.deepEqual(await t.storage.ganj.recentAttempts(10), [])
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 0, sealed: 0 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 0, sealed: 0, found: 0 })
   })
 })

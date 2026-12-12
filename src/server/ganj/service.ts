@@ -7,7 +7,7 @@ import { randomToken } from '../comments/crypto'
 import type { SessionUser } from '../comments/service'
 import type { GanjPlayer, GanjSetting, GanjStage } from '../comments/storage/types'
 import type { AccountContext } from '../accounts/context'
-import { GEAR, HINTS_PER_KHAN, STAGE_COUNT, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjPublic, type GanjState, type PuzzleView } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, STAGE_COUNT, STOPS, khanOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjPrize, type GanjPublic, type GanjState, type PuzzleView } from '../../lib/ganj/types'
 import { makePuzzle, type Made } from './puzzles'
 import { seeded } from './rng'
 import { STAGE_DEFS } from './stages'
@@ -28,7 +28,21 @@ const DAY = 24 * 3600_000
 /** the name of the secret every puzzle of this season grows from, and the labels it is mixed with */
 export const GANJ_SECRET = 'ganj_season_1'
 export const puzzleLabel = (userId: number, stage: number, variant: number, level: number) => `p:${userId}:${stage}:${variant}:${level}`
-export const gearLabel = (userId: number) => `gear:${userId}`
+export const gearLabel = (userId: number, khan = 1) => (khan === 1 ? `gear:${userId}` : `gear:${userId}:${khan}`)
+export const sealLabel = (userId: number) => `seals:${userId}`
+/** the six seals a traveller carries to the last door */
+const SEALS = KHANS.slice(0, 6).map((k) => ({ id: `seal${k.id}`, name: `مُهر ${k.name}` }))
+const six = (secret: string, label: string) => { const r = seeded(secret, label); return GEAR.map(() => r.between(1, 9)) }
+
+/** One traveller's copy of one stop. Nothing is stored: the same secret, traveller, stop, copy number and level
+ * always give the same puzzle. */
+export function puzzleFor(secret: string, userId: number, stage: number, variant: number, level: number): Made {
+  const def = STAGE_DEFS[stage - 1]
+  const rng = seeded(secret, puzzleLabel(userId, stage, variant, level))
+  return def.final
+    ? makePuzzle(def.kind, rng, level, six(secret, sealLabel(userId)), { items: SEALS, word: 'مُهر' })
+    : makePuzzle(def.kind, rng, level, six(secret, gearLabel(userId, khanOf(stage))), { flavor: def.flavor })
+}
 
 export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
   const { db, now, rl } = ctx
@@ -40,10 +54,23 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     const held = new Map((await db.ganj.listSettings()).map((x) => [x.stage, x]))
     return STAGE_DEFS.map((d): GanjSetting => held.get(d.id) ?? { stage: d.id, level: d.level, closed: false })
   }
-  const gearDigits = async (userId: number) => { const r = seeded(await key(), gearLabel(userId)); return GEAR.map(() => r.between(1, 9)) }
+  // a made puzzle is kept for a while: making one again gives the same thing, only slower
+  const made = new Map<string, Made>()
   const puzzleOf = async (userId: number, row: GanjStage, level: number): Promise<Made> => {
-    const def = STAGE_DEFS[row.stage - 1]
-    return makePuzzle(def.kind, seeded(await key(), puzzleLabel(userId, row.stage, row.variant, level)), level, await gearDigits(userId))
+    const label = puzzleLabel(userId, row.stage, row.variant, level)
+    let m = made.get(label)
+    if (!m) {
+      m = puzzleFor(await key(), userId, row.stage, row.variant, level)
+      if (made.size >= 300) made.delete(made.keys().next().value!)
+      made.set(label, m)
+    }
+    return m
+  }
+  const prizeOf = (stage: number): GanjPrize => {
+    const pos = ((stage - 1) % STOPS) + 1
+    if (stage === STAGE_COUNT) return { kind: 'treasure', id: 'treasure', name: 'گنج' }
+    if (pos === STOPS) return { kind: 'seal', id: 'seal', name: `مُهر ${KHANS[khanOf(stage) - 1].name}` }
+    return { kind: 'tool', id: GEAR[pos - 1].id, name: GEAR[pos - 1].name }
   }
   const fresh = (stage: number, at: number): GanjStage => ({ stage, variant: 0, openedAt: at, solvedAt: null, wrong: 0, streak: 0, hints: 0, lockedUntil: null })
   const must = (user: SessionUser | null) => { if (!user) throw new AppError('unauthorized'); if (user.blocked) throw new AppError('blocked'); return user }
@@ -59,23 +86,29 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
 
   async function view(userId: number, player: GanjPlayer | null): Promise<GanjState> {
     const t = now()
-    if (!player) return { started: false, stage: 0, road: [], gear: [], intro: '', puzzle: null, tale: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
-    const rows = await db.ganj.listStages(userId)
-    const digits = await gearDigits(userId)
-    const solved = rows.filter((r) => r.solvedAt != null)
-    const road = rows.map((r) => { const d = STAGE_DEFS[r.stage - 1]; return { id: d.id, place: d.place, title: d.title, solved: r.solvedAt != null } })
-    const gear = solved.filter((r) => r.stage <= GEAR.length).map((r) => ({ id: GEAR[r.stage - 1].id, digit: digits[r.stage - 1] }))
+    if (!player) return { started: false, stage: 0, khan: 1, pos: 1, finished: false, road: [], gear: [], seals: [], intro: '', puzzle: null, tale: null, prize: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
+    const all = await db.ganj.listStages(userId)
+    const secret = await key()
+    const finished = player.stage > STAGE_COUNT
+    const khan = khanOf(player.stage), first = (khan - 1) * STOPS
+    const rows = all.filter((r) => khanOf(r.stage) === khan)
+    const digits = six(secret, gearLabel(userId, khan))
+    const road = rows.map((r) => { const d = STAGE_DEFS[r.stage - 1]; return { id: r.stage - first, place: d.place, title: d.title, solved: r.solvedAt != null } })
+    const gear = rows.filter((r) => r.solvedAt != null && r.stage - first <= GEAR.length).map((r) => ({ id: GEAR[r.stage - first - 1].id, digit: digits[r.stage - first - 1] }))
+    const sealDigits = six(secret, sealLabel(userId))
+    const seals = SEALS.map((x, i) => ({ khan: i + 1, name: x.name, digit: sealDigits[i] })).filter((x) => all.some((r) => r.stage === x.khan * STOPS && r.solvedAt != null))
     const hintsUsed = rows.reduce((s, r) => s + r.hints, 0)
-    const last = solved.length ? STAGE_DEFS[solved[solved.length - 1].stage - 1].tale : null
-    const row = rows.find((r) => r.stage === player.stage && r.solvedAt == null)
+    const last = all.filter((r) => r.solvedAt != null).reduce<GanjStage | null>((best, r) => (!best || r.stage > best.stage ? r : best), null)
+    const row = all.find((r) => r.stage === player.stage && r.solvedAt == null)
     let puzzle: PuzzleView | null = null, hints: string[] = [], closed = false
     if (row) {
       const set = (await settings())[row.stage - 1]
       closed = set.closed
-      if (!closed) { const made = await puzzleOf(userId, row, set.level); puzzle = made.view; hints = made.hints.slice(0, row.hints) }
+      if (!closed) { const m = await puzzleOf(userId, row, set.level); puzzle = m.view; hints = m.hints.slice(0, row.hints) }
     }
     return {
-      started: true, stage: player.stage, road, gear, intro: row ? STAGE_DEFS[row.stage - 1].intro : '', puzzle, tale: last,
+      started: true, stage: player.stage, khan, pos: finished ? STOPS + 1 : player.stage - first, finished, road, gear, seals,
+      intro: row ? STAGE_DEFS[row.stage - 1].intro : '', puzzle, tale: last ? STAGE_DEFS[last.stage - 1].tale : null, prize: last ? prizeOf(last.stage) : null,
       lockedUntil: row?.lockedUntil != null && row.lockedUntil > t ? row.lockedUntil : null, wrong: row?.wrong ?? 0,
       hintsLeft: Math.max(0, HINTS_PER_KHAN - hintsUsed), hints, closed, now: t,
     }
@@ -87,7 +120,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const t = now()
       if (publicCache && t - publicCache.at < 60_000) return publicCache.value
       const players = await db.ganj.listPlayers()
-      publicCache = { at: t, value: { travellers: players.length, sealed: players.filter((p) => p.finishedAt != null && !p.excluded).length } }
+      publicCache = { at: t, value: { travellers: players.length, sealed: players.filter((p) => p.stage > STOPS && !p.excluded).length, found: players.filter((p) => p.finishedAt != null && !p.excluded).length } }
       return publicCache.value
     },
 
@@ -153,7 +186,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const u = must(user)
       const player = await db.ganj.getPlayer(u.id)
       if (!player) throw new AppError('not_found')
-      const rows = await db.ganj.listStages(u.id)
+      const rows = (await db.ganj.listStages(u.id)).filter((r) => khanOf(r.stage) === khanOf(player.stage))
       const row = rows.find((r) => r.stage === player.stage && r.solvedAt == null)
       if (row && rows.reduce((s, r) => s + r.hints, 0) < HINTS_PER_KHAN) {
         const set = (await settings())[row.stage - 1]
@@ -176,7 +209,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
           stages: STAGE_DEFS.map((d) => {
             const mine = rows.filter((r) => r.stage === d.id)
             return {
-              id: d.id, kind: d.kind, place: d.place, title: d.title, level: set[d.id - 1].level, closed: set[d.id - 1].closed,
+              id: d.id, khan: khanOf(d.id), kind: d.kind, place: d.place, title: d.title, level: set[d.id - 1].level, closed: set[d.id - 1].closed,
               opened: mine.length, solved: mine.filter((r) => r.solvedAt != null).length,
               wrong: mine.reduce((s, r) => s + r.wrong, 0), hints: mine.reduce((s, r) => s + r.hints, 0),
               medianMs: median(mine.filter((r) => r.solvedAt != null).map((r) => r.solvedAt! - r.openedAt)),
@@ -240,13 +273,13 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     },
 
     /** a sample copy of a stage with its answer: how the admin sees what a level means */
-    async adminGanjPreview(user: SessionUser | null, input: { stage?: unknown; level?: unknown }): Promise<{ preview: { view: PuzzleView; solution: string; hints: string[]; intro: string; gear: { id: string; digit: number }[] } }> {
+    async adminGanjPreview(user: SessionUser | null, input: { stage?: unknown; level?: unknown }): Promise<{ preview: { view: PuzzleView; solution: string; hints: string[]; intro: string } }> {
       await admin(user)
       const stage = Number(input?.stage), level = Number(input?.level)
       if (!Number.isInteger(stage) || stage < 1 || stage > STAGE_COUNT || !Number.isInteger(level) || level < 1 || level > 5) throw new AppError('invalid_input')
-      const digits = GEAR.map((_, i) => ((i * 7 + 3) % 9) + 1)
-      const made = makePuzzle(STAGE_DEFS[stage - 1].kind, seeded(randomToken(12), 'preview'), level, digits)
-      return { preview: { view: made.view, solution: made.solution, hints: made.hints, intro: STAGE_DEFS[stage - 1].intro, gear: GEAR.map((g, i) => ({ id: g.id, digit: digits[i] })) } }
+      // a throwaway secret and traveller: a sample, never anyone's real copy
+      const m = puzzleFor(randomToken(12), 0, stage, 0, level)
+      return { preview: { view: m.view, solution: m.solution, hints: m.hints, intro: STAGE_DEFS[stage - 1].intro } }
     },
   }
 }
