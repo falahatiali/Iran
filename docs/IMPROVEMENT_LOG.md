@@ -2,6 +2,16 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Achaemenids, first five short rulers rewritten
+
+**Directive:** owner, idea 2 of the ten (the big rewrite), pilot on the Achaemenids.
+
+**Done in this pass**
+
+- Teispes, Cyrus I, Cambyses I, Cambyses II and Bardiya had a single line. Each now has 45 to 60 words in plain Persian, naming the source the claim rests on (Cyrus Cylinder, Behistun, Herodotus 1.107 and 3.10–13, Ashurbanipal's prism, the statue of Udjahorresnet) and saying where scholars disagree. The other 12 Achaemenid rulers already have dossiers.
+- The data-health ratchet moved (under 40 words: 278; under 20: 165).
+- Needs a human check: the identification of Cyrus I with «Cyrus of Parsumash» and the date wording «بهار» and «پاییز» for 522 BCE come from memory of the standard references, not a fresh read of them.
+
 ## 2026-12-12 — Data ledger: a health report and a ratchet that stops the data getting worse
 
 **Directive:** owner, idea 1 of the ten («دفتر سند»).

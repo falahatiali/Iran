@@ -5,8 +5,8 @@ import { computeHealth, type Health } from './health'
 
 /** at most */
 const CEILING: Partial<Record<keyof Health, number>> = {
-  rulersUnder40Words: 283,
-  rulersUnder20Words: 170,
+  rulersUnder40Words: 278,
+  rulersUnder20Words: 165,
   eventsWithoutDescription: 108,
   dynastiesWithoutDossier: 28,
   kingsWithoutPhoto: 8,
