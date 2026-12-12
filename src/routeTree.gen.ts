@@ -28,7 +28,6 @@ import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
-import { Route as TodayRouteImport } from './routes/today'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
@@ -79,6 +78,9 @@ import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
 import { Route as TgBirthdayRouteImport } from './routes/tg/birthday'
 import { Route as TgChistanRouteImport } from './routes/tg/chistan'
+import { Route as TodayIndexRouteImport } from './routes/today/index'
+import { Route as TodayDayRouteImport } from './routes/today/$day'
+import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
@@ -216,11 +218,6 @@ const TgRouteRoute = TgRouteRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TodayRoute = TodayRouteImport.update({
-  id: '/today',
-  path: '/today',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
@@ -474,6 +471,21 @@ const TgChistanRoute = TgChistanRouteImport.update({
   path: '/chistan',
   getParentRoute: () => TgRouteRoute,
 } as any)
+const TodayIndexRoute = TodayIndexRouteImport.update({
+  id: '/today/',
+  path: '/today/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayDayRoute = TodayDayRouteImport.update({
+  id: '/today/$day',
+  path: '/today/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TodayDaftarRoute = TodayDaftarRouteImport.update({
+  id: '/today/daftar',
+  path: '/today/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UUsernameRoute = UUsernameRouteImport.update({
   id: '/u/$username',
   path: '/u/$username',
@@ -718,7 +730,6 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
-  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -759,6 +770,8 @@ export interface FileRoutesByFullPath {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/today/$day': typeof TodayDayRoute
+  '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -770,6 +783,7 @@ export interface FileRoutesByFullPath {
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/today/': typeof TodayIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -831,7 +845,6 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
-  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -872,6 +885,8 @@ export interface FileRoutesByTo {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/today/$day': typeof TodayDayRoute
+  '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
@@ -883,6 +898,7 @@ export interface FileRoutesByTo {
   '/passport': typeof PassportIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
+  '/today': typeof TodayIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -947,7 +963,6 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
-  '/today': typeof TodayRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -988,6 +1003,8 @@ export interface FileRoutesById {
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/today/$day': typeof TodayDayRoute
+  '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -999,6 +1016,7 @@ export interface FileRoutesById {
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/today/': typeof TodayIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1064,7 +1082,6 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
-    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1105,6 +1122,8 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/today/$day'
+    | '/today/daftar'
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
@@ -1116,6 +1135,7 @@ export interface FileRouteTypes {
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
+    | '/today/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1177,7 +1197,6 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
-    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1218,6 +1237,8 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/today/$day'
+    | '/today/daftar'
     | '/u/$username'
     | '/admin'
     | '/birthday'
@@ -1229,6 +1250,7 @@ export interface FileRouteTypes {
     | '/passport'
     | '/shahnameh'
     | '/tg'
+    | '/today'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1292,7 +1314,6 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/start'
     | '/timeline'
-    | '/today'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -1333,6 +1354,8 @@ export interface FileRouteTypes {
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/today/$day'
+    | '/today/daftar'
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
@@ -1344,6 +1367,7 @@ export interface FileRouteTypes {
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
+    | '/today/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1408,7 +1432,6 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
-  TodayRoute: typeof TodayRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
@@ -1442,6 +1465,8 @@ export interface RootRouteChildren {
   RemindConfirmRoute: typeof RemindConfirmRoute
   RemindStopRoute: typeof RemindStopRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
+  TodayDayRoute: typeof TodayDayRoute
+  TodayDaftarRoute: typeof TodayDaftarRoute
   UUsernameRoute: typeof UUsernameRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
   CityIndexRoute: typeof CityIndexRoute
@@ -1451,6 +1476,7 @@ export interface RootRouteChildren {
   NameIndexRoute: typeof NameIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
+  TodayIndexRoute: typeof TodayIndexRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -1628,13 +1654,6 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/today': {
-      id: '/today'
-      path: '/today'
-      fullPath: '/today'
-      preLoaderRoute: typeof TodayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/confirm-email': {
@@ -1986,6 +2005,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/tg/chistan'
       preLoaderRoute: typeof TgChistanRouteImport
       parentRoute: typeof TgRouteRoute
+    }
+    '/today/': {
+      id: '/today/'
+      path: '/today'
+      fullPath: '/today/'
+      preLoaderRoute: typeof TodayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today/$day': {
+      id: '/today/$day'
+      path: '/today/$day'
+      fullPath: '/today/$day'
+      preLoaderRoute: typeof TodayDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/today/daftar': {
+      id: '/today/daftar'
+      path: '/today/daftar'
+      fullPath: '/today/daftar'
+      preLoaderRoute: typeof TodayDaftarRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/u/$username': {
       id: '/u/$username'
@@ -2348,7 +2388,6 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
-  TodayRoute: TodayRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
@@ -2382,6 +2421,8 @@ const rootRouteChildren: RootRouteChildren = {
   RemindConfirmRoute: RemindConfirmRoute,
   RemindStopRoute: RemindStopRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
+  TodayDayRoute: TodayDayRoute,
+  TodayDaftarRoute: TodayDaftarRoute,
   UUsernameRoute: UUsernameRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
   CityIndexRoute: CityIndexRoute,
@@ -2391,6 +2432,7 @@ const rootRouteChildren: RootRouteChildren = {
   NameIndexRoute: NameIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
+  TodayIndexRoute: TodayIndexRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,

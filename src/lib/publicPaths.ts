@@ -20,6 +20,7 @@ import { isEnglishPath, isLocaleEnabled } from './locales'
 import { PAGE_PAIRS, STATIC_PATHS } from './sitePages'
 import { names } from '../data/names'
 import { namePath } from './names/labels'
+import { YEAR_KEYS, leafPath } from './today/day'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -48,6 +49,8 @@ function allIndexablePaths(): string[] {
     ...twinDays(tehranToday(new Date())).map((t) => `/birthday/twin/${t.key}`),
     // thin province pages are noindex until someone fills them (docs/ROADMAP.md)
     ...allProvinceViews().filter((v) => !v.thin).map((v) => `/province/${v.province.slug}`),
+    // «برگ امروز»: one leaf per day of the year, each with dated, sourced items of that very day
+    ...YEAR_KEYS.map(leafPath),
     // «زادگاه من»: one dig per city (its poster links are noindex)
     ...cities.map((c) => cityPath(c.slug)),
   ])]
@@ -90,6 +93,8 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
   '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/admin/cities', '/admin/retention', '/me',
+  // the reader's own book of leaves, kept in the browser (lib/today/day.ts)
+  '/today/daftar',
   // a subscriber's own confirm and unsubscribe links (docs/retention.md)
   '/remind/confirm', '/remind/stop',
   '/account/login', '/account/register', '/account/forgot', '/account/reset', '/account/verify', '/account/confirm-email',

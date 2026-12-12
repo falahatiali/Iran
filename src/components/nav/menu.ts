@@ -92,7 +92,7 @@ const ME: NavGroup = {
 
 /** The Persian header: two plain destinations, three groups that open a panel, and «کاوش» for the whole list. */
 const FA: NavEntry[] = [
-  { kind: 'link', href: '/today', label: 'امروز', icon: 'today', hint: 'رویدادهای همین روز سال' },
+  { kind: 'link', href: '/today', label: 'امروز', icon: 'today', hint: 'هر روز یک برگ از تاریخ' },
   { kind: 'link', href: '/', label: 'کاروان', icon: 'caravan', hint: 'خانه و سفر روزانه' },
   HISTORY,
   CULTURE,

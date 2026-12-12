@@ -126,11 +126,11 @@ test.describe('return-visit features, anonymous', () => {
 
   test('/today: the day in history, with the daily reminder door and the quiz', async ({ page, context }) => {
     await open(page, '/today')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('امروز در تاریخ ایران')
-    await expect(page.locator('.daily-today .daily-event').first()).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('برگ امروز')
+    await expect(page.getByTestId('leaf').locator('.lf-title')).toBeVisible()
     const remind = page.getByTestId('reminder-daily')
     await expect(remind.getByRole('link', { name: 'در تلگرام' })).toHaveAttribute('href', 'https://t.me/iiraan_e2e_bot/app')
-    await expect(page.getByRole('link', { name: 'بازی امروز' })).toHaveAttribute('href', '/quiz')
+    await expect(page.locator('.lf-doors').getByRole('link', { name: /آزمونک روز/ })).toHaveAttribute('href', '/quiz')
     await stillAnonymous(context)
   })
 
