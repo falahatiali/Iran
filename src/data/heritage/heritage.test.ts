@@ -30,3 +30,9 @@ test('every link of an entry leads to a real page of the site', () => {
     assert.ok(ok, `${h.slug}: ${l.href}`)
   }
 })
+
+test('every page has a meta description that fits a search result whole', async () => {
+  const { heritageDescription } = await import('./description')
+  const { metaDescriptionProblem } = await import('../../lib/persianStyle/meta')
+  for (const h of HERITAGE) assert.equal(metaDescriptionProblem(heritageDescription(h)), null, `${h.slug}: «${heritageDescription(h)}»`)
+})

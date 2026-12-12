@@ -93,6 +93,7 @@ export const HERITAGE: readonly HeritageSite[] = [
     kind: 'cultural', era: 'ancient', from: 400, provinces: ['آذربایجان غربی'], period: 'ساسانی و ایلخانی',
     text: [
       'تخت سلیمان مجموعه‌ای آیینی با آتشکده و دریاچه‌ای در دل کوه است. بنای ساسانی آن آتشکدهٔ بزرگی بود و در دورهٔ ایلخانی کاخی نیز بر آن افزودند.',
+      'تخت سلیمان در آذربایجان غربی، در منطقه‌ای کوهستانی و آتشفشانی است.',
     ],
     see: [{ href: '/dynasty/sasanians', label: 'ساسانیان' }, { href: '/dynasty/ilkhanids', label: 'ایلخانان' }],
   },

@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { HeritagePage } from '../../components/heritage/HeritagePages'
 import { heritageBySlug } from '../../data/heritage'
+import { heritageDescription } from '../../data/heritage/description'
 import { seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 
@@ -16,7 +17,7 @@ export const Route = createFileRoute('/heritage/$slug')({
     return {
       ...seo({
         title: `${h.name}: میراث جهانی ایران`,
-        description: `${h.name}، ${h.provinces.length ? h.provinces.join('، ') : 'ایران'}: ${h.period}. ${h.text[0]}`,
+        description: heritageDescription(h),
         path: `/heritage/${h.slug}`,
       }),
       scripts: [ldScript([breadcrumbList([{ name: 'خانه', path: '/' }, { name: 'گنج‌نامهٔ میراث', path: '/heritage' }, { name: h.name, path: `/heritage/${h.slug}` }])])],
