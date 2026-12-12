@@ -1,6 +1,6 @@
 /* «آزمونک روز»: one question a day about a sourced event, and the reader's own streak (kept on their device only).
  * The question never carries its answer: the year comes back only after the reader picks one. Pure. */
-import { dayNumber, parseIso } from '../daily/calendar'
+import { dayNumber, fromDayNumber, isoDate, parseIso } from '../daily/calendar'
 
 export interface DailyQuiz {
   /** the Tehran day of the question, YYYY-MM-DD (Gregorian) */
@@ -51,6 +51,17 @@ export function quizStats(s: QuizState, today: string): { streak: number; best: 
     while (won.has(cur)) { streak++; cur-- }
   }
   return { streak, best, played: entries.length, won: won.size }
+}
+
+/** The seven days ending today, oldest first: answered right, answered wrong, or not played. */
+export function quizWeek(s: QuizState, today: string): { date: string; mark: 'won' | 'lost' | 'none'; today: boolean }[] {
+  const t = parseIso(today)
+  if (!t) return []
+  return Array.from({ length: 7 }, (_, k) => {
+    const date = isoDate(fromDayNumber(dayNumber(t) - (6 - k)))
+    const r = s.days[date]
+    return { date, mark: r ? (r.correct ? 'won' : 'lost') : 'none', today: k === 6 }
+  })
 }
 
 /** The stored state, tolerant of anything malformed (another version, a hand edit): it is only the reader's own score. */
