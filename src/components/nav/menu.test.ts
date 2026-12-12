@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { activeGroup, DYNASTIES_HREF, FA_ABOUT, FA_BAR, footerColumns, groupItems, isActive, isCurrent, MAX_TOP_LEVEL, navFor, sheetSections, type NavGroup } from './menu'
-import { exploreHrefs } from '../explore/catalog'
+import { EXPLORE_GROUPS } from '../explore/catalog'
+
+/** Groups that fill /explore by themselves (hundreds of pages): the header opens them through «کاوش». */
+const HUB_GROUPS = new Set(['treasures', 'play'])
+const exploreHrefs = () => EXPLORE_GROUPS.filter((g) => !HUB_GROUPS.has(g.id)).flatMap((g) => g.links.map((l) => l.href))
 
 const groups = (locale: 'fa' | 'en') => navFor(locale).filter((e): e is NavGroup => e.kind === 'group')
 const headerHrefs = (locale: 'fa' | 'en') => navFor(locale).flatMap((e) => (e.kind === 'group' ? groupItems(e).map((i) => i.href) : [e.href]))
