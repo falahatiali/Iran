@@ -75,6 +75,8 @@ import { Route as EraSlugRouteImport } from './routes/era/$slug'
 import { Route as Event28MordadRouteImport } from './routes/event/28-mordad'
 import { Route as EventJashn2500RouteImport } from './routes/event/jashn-2500'
 import { Route as EventMashrutehRouteImport } from './routes/event/mashruteh'
+import { Route as EverydayIndexRouteImport } from './routes/everyday/index'
+import { Route as EverydaySlugRouteImport } from './routes/everyday/$slug'
 import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
 import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
@@ -482,6 +484,16 @@ const EventJashn2500Route = EventJashn2500RouteImport.update({
 const EventMashrutehRoute = EventMashrutehRouteImport.update({
   id: '/event/mashruteh',
   path: '/event/mashruteh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EverydayIndexRoute = EverydayIndexRouteImport.update({
+  id: '/everyday/',
+  path: '/everyday/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EverydaySlugRoute = EverydaySlugRouteImport.update({
+  id: '/everyday/$slug',
+  path: '/everyday/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
@@ -938,6 +950,7 @@ export interface FileRoutesByFullPath {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -965,6 +978,7 @@ export interface FileRoutesByFullPath {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
+  '/everyday/': typeof EverydayIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
@@ -1081,6 +1095,7 @@ export interface FileRoutesByTo {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -1108,6 +1123,7 @@ export interface FileRoutesByTo {
   '/civilizations': typeof CivilizationsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
+  '/everyday': typeof EverydayIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/heritage': typeof HeritageIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
@@ -1227,6 +1243,7 @@ export interface FileRoutesById {
   '/event/28-mordad': typeof Event28MordadRoute
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
+  '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -1254,6 +1271,7 @@ export interface FileRoutesById {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
+  '/everyday/': typeof EverydayIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
@@ -1374,6 +1392,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
     | '/inscriptions/$slug'
@@ -1401,6 +1420,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/contemporaries/'
     | '/dilemma/'
+    | '/everyday/'
     | '/festivals/'
     | '/heritage/'
     | '/inscriptions/'
@@ -1517,6 +1537,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
     | '/inscriptions/$slug'
@@ -1544,6 +1565,7 @@ export interface FileRouteTypes {
     | '/civilizations'
     | '/contemporaries'
     | '/dilemma'
+    | '/everyday'
     | '/festivals'
     | '/heritage'
     | '/inscriptions'
@@ -1662,6 +1684,7 @@ export interface FileRouteTypes {
     | '/event/28-mordad'
     | '/event/jashn-2500'
     | '/event/mashruteh'
+    | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
     | '/inscriptions/$slug'
@@ -1689,6 +1712,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/contemporaries/'
     | '/dilemma/'
+    | '/everyday/'
     | '/festivals/'
     | '/heritage/'
     | '/inscriptions/'
@@ -1802,6 +1826,7 @@ export interface RootRouteChildren {
   Event28MordadRoute: typeof Event28MordadRoute
   EventJashn2500Route: typeof EventJashn2500Route
   EventMashrutehRoute: typeof EventMashrutehRoute
+  EverydaySlugRoute: typeof EverydaySlugRoute
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
@@ -1826,6 +1851,7 @@ export interface RootRouteChildren {
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
+  EverydayIndexRoute: typeof EverydayIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
@@ -2346,6 +2372,20 @@ declare module '@tanstack/react-router' {
       path: '/event/mashruteh'
       fullPath: '/event/mashruteh'
       preLoaderRoute: typeof EventMashrutehRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/everyday/': {
+      id: '/everyday/'
+      path: '/everyday'
+      fullPath: '/everyday/'
+      preLoaderRoute: typeof EverydayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/everyday/$slug': {
+      id: '/everyday/$slug'
+      path: '/everyday/$slug'
+      fullPath: '/everyday/$slug'
+      preLoaderRoute: typeof EverydaySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/festivals/': {
@@ -2983,6 +3023,7 @@ const rootRouteChildren: RootRouteChildren = {
   Event28MordadRoute: Event28MordadRoute,
   EventJashn2500Route: EventJashn2500Route,
   EventMashrutehRoute: EventMashrutehRoute,
+  EverydaySlugRoute: EverydaySlugRoute,
   FestivalsSlugRoute: FestivalsSlugRoute,
   HeritageSlugRoute: HeritageSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
@@ -3007,6 +3048,7 @@ const rootRouteChildren: RootRouteChildren = {
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
+  EverydayIndexRoute: EverydayIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,

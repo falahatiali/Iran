@@ -183,6 +183,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'هم روزگاران هم‌روزگاران ایران و جهان در یک سال همزمان رم چین هند یونان اروپا contemporaries world history same year',
   },
   {
+    key: 'everyday', searchable: true,
+    fa: { path: '/everyday', label: 'روزگار مردم', sub: 'زندگی روزمرهٔ مردم ایران در هر دوره' },
+    keywords: 'روزگار مردم زندگی روزمره مردم عادی خوراک مزد مالیات قانون پول هر دوره everyday life ordinary people daily life wages taxes',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

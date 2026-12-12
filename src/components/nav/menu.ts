@@ -52,6 +52,7 @@ const HISTORY: NavGroup = {
       page('/era/early-modern'),
       page('/era/modern'),
       page('/contemporaries'),
+      page('/everyday'),
     ] },
   ],
 }
