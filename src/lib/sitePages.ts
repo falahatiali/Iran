@@ -173,6 +173,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'سکه سکه خانه سکه‌خانه دریک سیگلوس درهم دینار تومان قران ریال پول ایران عباسی ساسانی اشکانی coins daric drachm dinar currency money',
   },
   {
+    key: 'roads', searchable: true,
+    fa: { path: '/roads', label: 'راه‌ها', sub: 'راه شاهی، راه خراسان و راه ابریشم روی نقشه' },
+    keywords: 'راه ها راه شاهی راه ابریشم راه خراسان جاده ساردیس شوش ایستگاه پیک کاروان roads royal road silk road Khorasan road',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

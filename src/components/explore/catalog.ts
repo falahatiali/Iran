@@ -81,6 +81,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     id: 'places', title: 'جاها', blurb: 'تاریخ از دریچهٔ شهر و استان.',
     links: [
       { href: '/heritage', label: 'گنج‌نامهٔ میراث', hint: 'سی اثر جهانی ایران' },
+      { href: '/roads', label: 'راه‌ها', hint: 'راه شاهی، راه خراسان و راه ابریشم' },
       { href: '/provinces', label: 'ایران من', hint: '۳۱ استان' },
       { href: '/place/bisotun', label: 'بیستون' },
     ],

@@ -31,6 +31,7 @@ import { Route as PocketRouteImport } from './routes/pocket'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as RoadsRouteImport } from './routes/roads'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
@@ -258,6 +259,11 @@ const ProvincesRoute = ProvincesRouteImport.update({
 const QuizRoute = QuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadsRoute = RoadsRouteImport.update({
+  id: '/roads',
+  path: '/roads',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StartRoute = StartRouteImport.update({
@@ -884,6 +890,7 @@ export interface FileRoutesByFullPath {
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
@@ -1024,6 +1031,7 @@ export interface FileRoutesByTo {
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
@@ -1167,6 +1175,7 @@ export interface FileRoutesById {
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
   '/quiz': typeof QuizRoute
+  '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/timeline': typeof TimelineRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
@@ -1311,6 +1320,7 @@ export interface FileRouteTypes {
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/roads'
     | '/start'
     | '/timeline'
     | '/account/confirm-email'
@@ -1451,6 +1461,7 @@ export interface FileRouteTypes {
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/roads'
     | '/start'
     | '/timeline'
     | '/account/confirm-email'
@@ -1593,6 +1604,7 @@ export interface FileRouteTypes {
     | '/property'
     | '/provinces'
     | '/quiz'
+    | '/roads'
     | '/start'
     | '/timeline'
     | '/account/confirm-email'
@@ -1736,6 +1748,7 @@ export interface RootRouteChildren {
   PropertyRoute: typeof PropertyRoute
   ProvincesRoute: typeof ProvincesRoute
   QuizRoute: typeof QuizRoute
+  RoadsRoute: typeof RoadsRoute
   StartRoute: typeof StartRoute
   TimelineRoute: typeof TimelineRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
@@ -1999,6 +2012,13 @@ declare module '@tanstack/react-router' {
       path: '/quiz'
       fullPath: '/quiz'
       preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roads': {
+      id: '/roads'
+      path: '/roads'
+      fullPath: '/roads'
+      preLoaderRoute: typeof RoadsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/start': {
@@ -2893,6 +2913,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropertyRoute: PropertyRoute,
   ProvincesRoute: ProvincesRoute,
   QuizRoute: QuizRoute,
+  RoadsRoute: RoadsRoute,
   StartRoute: StartRoute,
   TimelineRoute: TimelineRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,

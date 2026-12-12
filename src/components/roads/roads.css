@@ -1,0 +1,18 @@
+/* «راه‌ها» */
+.rd-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.rd-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.rd-lede { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0; }
+.rd-tabs { margin-block: 1.5rem .75rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.rd-tabs button { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; padding-inline: 1.1rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .25); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.rd-tabs button.is-on { border-color: var(--color-gold-bright); color: var(--color-gold-bright); font-weight: 800; background: rgb(217 180 90 / .14); }
+.rd-dot { inline-size: .75rem; block-size: .75rem; border-radius: 50%; }
+.rd-map { margin: 0; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgb(217 180 90 / .3); }
+.rd-map svg { display: block; inline-size: 100%; block-size: auto; }
+.rd-map figcaption { font-size: .75rem; padding: .5rem .9rem; color: rgb(246 239 225 / .6); }
+.rd-body { margin-block-start: 1.75rem; }
+.rd-body h2 { font-size: 1.5rem; font-weight: 900; color: var(--color-gold-bright); margin: 0; }
+.rd-period { margin: .2rem 0 .8rem; color: rgb(246 239 225 / .65); }
+.rd-body p { line-height: 2.05; margin: 0 0 .8rem; }
+.rd-see { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.rd-see a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.rd-body .rd-refs { font-size: .85rem; color: rgb(246 239 225 / .65); }
