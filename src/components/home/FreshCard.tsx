@@ -8,6 +8,7 @@ import { pickForDay, type Gateway } from '../../lib/home/gateway'
 import { daysBetween } from '../../lib/home/localDay'
 import type { DayEntry } from '../../lib/daily/types'
 import { trackEvent } from '../../lib/metrics'
+import { ArchTop } from './ArchTop'
 import { todayEntries } from './todayEntries'
 
 export function FreshCard({ previous, today, picks }: { previous: string | null; today: string; picks: Gateway }) {
@@ -24,7 +25,8 @@ export function FreshCard({ previous, today, picks }: { previous: string | null;
   const place = pickForDay([...picks.civilizations, ...picks.festivals], today, 7)
   const click = (to: string) => () => trackEvent('home_section_click', { section: 'fresh', to })
   return (
-    <article className="hm-card hm-fresh" aria-labelledby="hm-fresh-h" data-testid="fresh-card">
+    <article className="cv-room hm-fresh" aria-labelledby="hm-fresh-h" data-testid="fresh-card">
+      <ArchTop />
       <p className="hm-kicker" id="hm-fresh-h">تازه از آخرین بازدید تو</p>
       {entries === null ? <div className="hm-card-wait" aria-busy="true" /> : (
         <ul className="hm-fresh-list">

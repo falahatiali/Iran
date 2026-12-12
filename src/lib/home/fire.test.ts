@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { EMPTY_FIRE, flameStage, parseFire, runEnding, streakOn, visit, viewOn } from './fire'
+import { daysToNextFlame, EMPTY_FIRE, flameStage, lastDays, parseFire, runEnding, streakOn, visit, viewOn } from './fire'
 import { addDays, dayPart, daysBetween, localDay } from './localDay'
 
 test('the local day follows the reader\'s clock, not UTC: 23:59 and 00:00 are different days', () => {
@@ -96,4 +96,18 @@ test('stored fire is cleaned: bad days dropped, sorted, deduplicated', () => {
   assert.equal(f.dimmedOn, '2026-12-10')
   assert.deepEqual(parseFire('nonsense'), EMPTY_FIRE)
   assert.equal(streakOn(f.days, '2026-12-10'), 2)
+})
+
+test('the next flame: the days still to come before it grows, none at its largest', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 7, 8, 12, 13, 40].map(daysToNextFlame), [1, 1, 1, 2, 1, 3, 1, 5, 1, 0, 0])
+  // the day the count reaches zero is the day the stage changes
+  for (let n = 1; n < 13; n++) assert.equal(flameStage(n + daysToNextFlame(n)), flameStage(n) + 1, `from ${n}`)
+})
+
+test('the week at the camp: seven local days ending today, oldest first, lit where the reader came', () => {
+  const w = lastDays({ v: 1, days: ['2026-11-28', '2026-11-30', '2026-12-01'] }, '2026-12-02')
+  assert.deepEqual(w.map((d) => d.day), ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02'])
+  assert.deepEqual(w.map((d) => d.lit), [false, false, true, false, true, true, false])
+  assert.deepEqual(w.map((d) => d.today), [false, false, false, false, false, false, true])
+  assert.equal(lastDays(EMPTY_FIRE, '2026-12-02', 3).length, 3)
 })

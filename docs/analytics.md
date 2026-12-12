@@ -42,7 +42,6 @@ These go through `trackEvent()` in `src/lib/metrics.ts`: the names and parameter
 | `badge_earned` | a passport badge completed by a new stamp | `badge` (the badge id) |
 | `visit_return` | a returning traveller opens the home page on a new local day | `days_since` (1 = came yesterday; 7 and 30 give D7 and D30), `streak` (days in a row, the fire) |
 | `continue_click` | «از همان‌جا ادامه بده» on the returning home page | `to` (the page path), `path` (the caravan path, when there is one) |
-| `chistan_answer` | the home page's three-choice riddle is answered | `correct`, `where` (`home`) |
 | `chistan_solved` | the full riddle game is won | `guesses`, `where` (`game`) |
 | `home_section_click` | a link in a home card is followed | `section` (`first-stop`, `chistan`, `fresh`, `leaf`), `to` |
 | `follow_add` | «دنبال کردن» turned on for a ruler, dynasty, event, place or province | `kind` (`king`, `dynasty`, `event`, `place`, `province`) |

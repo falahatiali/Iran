@@ -24,6 +24,13 @@ export function parseFire(raw: unknown): FireState {
   return { v: 1, days: days.slice(-MAX_DAYS), ...(typeof o?.dimmedOn === 'string' ? { dimmedOn: o.dimmedOn } : {}) }
 }
 
+/** Two copies of the same fire (two devices): every day either one was lit, and the later dimmed day. */
+export function mergeFire(a: FireState, b: FireState): FireState {
+  const days = [...new Set([...a.days, ...b.days])].sort().slice(-MAX_DAYS)
+  const dimmedOn = a.dimmedOn && b.dimmedOn ? (a.dimmedOn > b.dimmedOn ? a.dimmedOn : b.dimmedOn) : a.dimmedOn ?? b.dimmedOn
+  return { v: 1, days, ...(dimmedOn ? { dimmedOn } : {}) }
+}
+
 /** consecutive days ending at `day` */
 export function streakOn(days: readonly string[], day: string): number {
   const set = new Set(days)
@@ -52,12 +59,27 @@ export function viewOn(state: FireState, today: string): FireView {
   return { streak: streakOn(state.days, at), dimmed: state.dimmedOn === today, change: 'same' }
 }
 
-/** 1–6, the flame's size: one step at 1, 2, 3, 5, 8 and 13 days (a slow, Fibonacci-like climb) */
+/** the streaks at which the flame grows a size (a slow, Fibonacci-like climb) */
+export const FLAME_STEPS: readonly number[] = [1, 2, 3, 5, 8, 13]
+
+/** 1–6, the flame's size: one step at 1, 2, 3, 5, 8 and 13 days */
 export function flameStage(streak: number): number {
-  const steps = [1, 2, 3, 5, 8, 13]
   let s = 0
-  for (const t of steps) if (streak >= t) s++
+  for (const t of FLAME_STEPS) if (streak >= t) s++
   return Math.max(1, s)
+}
+
+/** days still to come before the flame grows a size; 0 once it is at its largest */
+export function daysToNextFlame(streak: number): number {
+  const next = FLAME_STEPS.find((t) => t > streak)
+  return next === undefined ? 0 : next - Math.max(0, streak)
+}
+
+export interface CampDay { day: string; lit: boolean; today: boolean }
+/** the last `n` local days ending today, oldest first: which of them the reader came on */
+export function lastDays(state: FireState, today: string, n = 7): CampDay[] {
+  const set = new Set(state.days)
+  return Array.from({ length: n }, (_, i) => { const day = addDays(today, i - n + 1); return { day, lit: set.has(day), today: day === today } })
 }
 
 /** a run of `n` consecutive days ending at `end` (the test panel, and tests) */

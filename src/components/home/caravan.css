@@ -1,0 +1,190 @@
+/* «امروز در کاروان»: the returning traveller's camp. One band of night under the hero, in both colour schemes: sky,
+ * dunes, the caravanserai and the fire in its gate; under it «راه تو» (the next stop and the path with its seals)
+ * and two rooms: the day's riddle and what is new.
+ * Everything that moves uses transform or opacity; the entrance plays once, the first time the camp is seen; slow
+ * loops rest while it is off screen; and the page-wide reduced-motion rule (home.css) stills all of it. */
+.hm .cv {
+  --hm-ink: #f6efe1; --hm-muted: rgb(246 239 225 / .72); --hm-card: rgb(246 239 225 / .05); --hm-line: rgb(227 184 80 / .28);
+  --hm-gold-ink: #e3b850; --hm-right: #3fae8c; --hm-opt: rgb(246 239 225 / .07); --cv-scene: 21.5rem; --cv-sand: #141f4a;
+  position: relative; isolation: isolate; color: var(--hm-ink);
+  background: linear-gradient(180deg, #0a1024 0, #0a1024 var(--cv-scene), var(--cv-sand) var(--cv-scene), #0b122c 100%);
+}
+.cv::after { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1px; background: linear-gradient(90deg, transparent, rgb(227 184 80 / .7), transparent); }
+.cv:not([data-live]) * { animation-play-state: paused !important; }
+
+/* the scene */
+.cv-scene { position: absolute; inset-block-start: 0; inset-inline: 0; block-size: var(--cv-scene); z-index: -1; overflow: hidden; pointer-events: none; }
+.cv-sky { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.cv-star { fill: #f6efe1; opacity: .75; animation: cv-twinkle 4.2s ease-in-out infinite; }
+.cv-star-1 { animation-duration: 5.6s; animation-delay: -2s; opacity: .5; }
+.cv-star-2 { animation-duration: 7.1s; animation-delay: -4s; fill: #f2d68b; }
+@keyframes cv-twinkle { 50% { opacity: .15; } }
+.cv-moon { fill: #f2d68b; opacity: .92; }
+.cv-dune { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; }
+.cv-dune-back { block-size: 7.5rem; fill: #0f1a40; }
+.cv-dune-front { block-size: 3.75rem; fill: var(--cv-sand); }
+.cv-dune-edge { fill: none; stroke: rgb(227 184 80 / .38); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* the caravanserai: 1.15 times its drawing, its foot on the ridge, the gate in the middle of the page */
+.cv-inn { position: absolute; inset-block-end: 2.2rem; left: 50%; inline-size: 40.25rem; block-size: 14.375rem; margin-left: -20.125rem; overflow: visible; }
+.cv-inn-wall { fill: url(#cv-wall); } .cv-inn-gate { fill: #263675; } .cv-inn-dark, .cv-niche-dark { fill: #0b1230; }
+.cv-inn-line, .cv-niche-frame { fill: none; stroke: rgb(227 184 80 / .55); stroke-width: 1; }
+.cv-niche-frame { stroke-opacity: .28; }
+.cv-inn-tile { fill: none; stroke: #2aa3b5; stroke-width: 1; } .cv-inn-tile-dots { fill: none; stroke: #f2d68b; stroke-width: 2.4; stroke-opacity: .8; }
+.cv-inn-star { fill: #e3b850; }
+.cv-inn-light { animation: cv-breathe 3.4s ease-in-out infinite; }
+@keyframes cv-breathe { 50% { opacity: .72; } }
+.cv-niche-glow { opacity: 0; }
+.cv-niche[data-lit] .cv-niche-glow { opacity: .78; animation: cv-lamp 4.6s ease-in-out infinite; animation-delay: calc(var(--n) * -0.7s); }
+@keyframes cv-lamp { 50% { opacity: .5; } }
+.cv-road { position: absolute; inset-block-end: 2.25rem; left: calc(50% + 3.3rem); right: 0; block-size: 3.2rem; overflow: hidden; }
+/* on every visit the caravan comes in once and goes to rest inside; until then (and under reduced motion) it is out of sight */
+.cv-caravan { position: absolute; inset-block-end: 0; left: 0; inline-size: 20.6rem; block-size: 3rem; overflow: visible; fill: #c9a45c; transform: translateX(50vw); }
+.cv[data-seen] .cv-caravan { animation: cv-walk 17s linear .4s 1 both; }
+@media (min-width: 900px) { .cv[data-seen] .cv-caravan { animation-duration: 30s; } }
+@keyframes cv-walk { from { transform: translateX(50vw); } to { transform: translateX(-21rem); } }
+.cv-leg, .cv-neck, .cv-tail, .cv-staff, .cv-rope { fill: none; stroke: #c9a45c; stroke-linecap: round; }
+.cv-leg { stroke-width: 2.5; transform-box: fill-box; transform-origin: 50% 0; animation: cv-step 1.25s ease-in-out infinite alternate; }
+.cv-leg-b { animation-direction: alternate-reverse; }
+@keyframes cv-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.cv-bob { animation: cv-bob 1.25s ease-in-out infinite alternate; }
+@keyframes cv-bob { to { transform: translateY(-.9px); } }
+.cv-neck { stroke-width: 4.6; } .cv-tail { stroke-width: 1.5; } .cv-staff { stroke-width: 1.3; } .cv-rope { stroke-width: .7; stroke-opacity: .7; }
+.cv-load { fill: #f2d68b; }
+
+/* greeting, fire, the week */
+.hm .cv .hm-today { display: flex; flex-direction: column; align-items: center; padding: 2.2rem 1rem 1.6rem; scroll-margin-block-start: 4.5rem; }
+.cv .hm-greet { block-size: 3rem; font-size: 1.85rem; line-height: 3rem; font-weight: 900; text-shadow: 0 2px 18px rgb(10 16 36 / .9); }
+.cv .hm-fire-box { display: flex; flex-direction: column; align-items: center; margin-block-start: 4.3rem; }
+.cv .hm-fire-lg { inline-size: 8rem; block-size: 10.67rem; }
+/* on a wide screen the caravanserai, and the fire in its gate, stand larger */
+@media (min-width: 900px) {
+  .hm .cv { --cv-scene: 24rem; }
+  .cv-inn { inline-size: 52rem; block-size: 18.57rem; margin-left: -26rem; }
+  .cv .hm-fire-box { margin-block-start: 4.2rem; }
+  .cv .hm-fire-lg { inline-size: 10rem; block-size: 13.33rem; }
+  .cv-road { left: calc(50% + 4.2rem); }
+}
+.cv .hm-streak { margin-block-start: 1.1rem; font-weight: 800; font-size: 1.1rem; color: #f2d68b; }
+.cv .hm-streak b { font-size: 1.9rem; font-weight: 900; margin-inline-end: .15rem; vertical-align: -.12em; }
+.cv .hm-dim-note { color: rgb(246 239 225 / .88); }
+.cv .hm-grew-note { color: #f2d68b; font-size: .9rem; }
+/* the plaque of the caravanserai where the caravan rests */
+.hm .cv-plaque { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; margin-block-start: .9rem; padding: .5rem 1.6rem .6rem; text-align: center;
+  border: 1px solid rgb(227 184 80 / .5); border-radius: .5rem; background: linear-gradient(180deg, rgb(227 184 80 / .12), rgb(227 184 80 / .04)); }
+.cv-plaque::before, .cv-plaque::after { content: ''; position: absolute; inset-block-start: 50%; inline-size: .45rem; block-size: .45rem; margin-block-start: -.225rem; background: #e3b850; transform: rotate(45deg); }
+.cv-plaque::before { inset-inline-start: -.25rem; } .cv-plaque::after { inset-inline-end: -.25rem; }
+.cv-plaque span { font-size: .78rem; font-weight: 700; color: var(--hm-muted); }
+.hm .cv .cv-plaque a, .cv-plaque b { font-size: 1.15rem; font-weight: 900; color: #f2d68b; text-decoration: none; }
+.cv[data-arrived] .cv-plaque span { color: #f2d68b; }
+.cv-week { display: flex; justify-content: center; gap: .7rem; margin-block-start: .9rem; }
+.cv-day { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-inline-size: 1.6rem; }
+.cv-day i { display: block; inline-size: 1.05rem; block-size: 1.05rem; border-radius: 50%; border: 1.5px solid rgb(227 184 80 / .4); }
+.cv-day[data-lit] i { border-color: #f2d68b; background: radial-gradient(circle at 40% 35%, #fff3cf, #e9a23b 55%, #c9762a); box-shadow: 0 0 .7rem rgb(242 184 75 / .65); }
+.cv-day[data-today] i { outline: 1.5px solid rgb(242 214 139 / .75); outline-offset: 3px; }
+.cv-day span { font-size: .72rem; font-weight: 700; color: var(--hm-muted); }
+.cv-day[data-today] span { color: #f2d68b; }
+.hm .cv-next { margin-block-start: .7rem; font-size: .9rem; color: var(--hm-muted); text-align: center; }
+
+/* the day's cards */
+.cv-body { max-inline-size: 72rem; margin-inline: auto; padding: .6rem 1rem 2.75rem; }
+.hm .cv .hm-ret-sub { display: flex; align-items: center; gap: 1rem; margin-block: 1rem 1.1rem; font-weight: 900; font-size: 1.3rem; }
+.cv .hm-ret-sub::before, .cv .hm-ret-sub::after { content: ''; flex: 1; block-size: 1px; background: linear-gradient(90deg, transparent, rgb(227 184 80 / .55)); }
+.cv .hm-ret-sub::before { background: linear-gradient(270deg, transparent, rgb(227 184 80 / .55)); }
+/* «راه تو»: one wide board, the next stop on one side and the path on the other */
+.cv-way { position: relative; display: grid; gap: 1.2rem 2rem; padding: 1.5rem 1.4rem 1.2rem; border-radius: 1.2rem; border: 1px solid rgb(227 184 80 / .6);
+  background: radial-gradient(70% 120% at 100% 0, rgb(227 184 80 / .16), transparent 62%), linear-gradient(180deg, rgb(246 239 225 / .075), rgb(246 239 225 / .025)); }
+/* the gilded inner rule of the hero, again */
+.cv-way::after { content: ''; position: absolute; inset: .4rem; border: 1px solid rgb(227 184 80 / .2); border-radius: .9rem; pointer-events: none; }
+@media (min-width: 1000px) { .cv-way { grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr); align-items: center; padding: 1.8rem 2rem 1.5rem; } }
+.cv-way-now { display: flex; flex-direction: column; gap: .55rem; min-inline-size: 0; }
+.hm .cv .cv-way .hm-kicker { text-align: start; }
+.cv-way .hm-btn { align-self: flex-start; margin-block-start: .5rem; }
+.cv .hm-card-text { line-height: 2; }
+.hm .cv-target { display: flex; flex-direction: column; gap: .1rem; font-size: 1.9rem; line-height: 1.5; font-weight: 900; color: #f2d68b; text-align: start; }
+.cv-target span { font-size: .8rem; font-weight: 700; color: var(--hm-muted); }
+.cv .hm-bar { block-size: .5rem; border-radius: 99px; background: var(--hm-opt); overflow: hidden; }
+.cv .hm-bar span { display: block; block-size: 100%; border-radius: 99px; background: linear-gradient(270deg, #f2d68b, #c9962c); transform-origin: right; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1) .3s; }
+.cv:not([data-seen]) .hm-bar span { transform: scaleX(0) !important; }
+
+/* two rooms of the caravanserai (حجره): a pointed arch over each, a lamp hanging from its crown */
+.cv-rooms { display: grid; gap: 1.1rem; margin-block-start: 1.3rem; }
+@media (min-width: 800px) { .cv-rooms { grid-template-columns: 1fr 1fr; } }
+.cv-room { position: relative; display: flex; flex-direction: column; gap: .5rem; min-inline-size: 0; margin-block-start: 3rem; padding: .2rem 1.4rem 1.4rem;
+  border: 1px solid rgb(227 184 80 / .45); border-block-start: 0; border-radius: 0 0 1.1rem 1.1rem; background: rgb(246 239 225 / .055); transition: transform .25s ease; }
+@media (hover: hover) { .cv-room:hover { transform: translateY(-3px); } }
+.cv-arch { position: absolute; inset-inline: -1px; inset-block-end: 100%; block-size: 3rem; pointer-events: none; }
+.cv-arch svg { display: block; inline-size: 9rem; block-size: 3rem; margin-inline: auto; overflow: visible; }
+/* the lintel on either side of the arch */
+.cv-arch::before, .cv-arch::after { content: ''; position: absolute; inset-block-end: 0; inline-size: calc(50% - 4.5rem + 1px); border-block-start: 1px solid rgb(227 184 80 / .45); }
+.cv-arch::before { left: 0; } .cv-arch::after { right: 0; }
+.cv-arch-fill { fill: rgb(246 239 225 / .055); }
+.cv-arch-line { fill: none; stroke: rgb(227 184 80 / .45); stroke-width: 1; }
+.cv-lamp { position: absolute; inset-block-start: 1px; left: 50%; inline-size: 1px; block-size: 1.7rem; background: rgb(227 184 80 / .6); }
+.cv-lamp::after { content: ''; position: absolute; inset-block-end: -.6rem; left: -.32rem; inline-size: .65rem; block-size: .65rem; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+  background: radial-gradient(circle at 50% 60%, #fff3cf, #e9a23b 60%, #c9762a); box-shadow: 0 0 1rem .2rem rgb(242 184 75 / .5); animation: cv-lamp 4.6s ease-in-out infinite; }
+.hm .cv .cv-room .hm-kicker { margin-block-start: .2rem; text-align: center; }
+.hm .cv-room-title { font-size: 1.7rem; line-height: 1.6; font-weight: 900; color: #f2d68b; text-align: center; }
+.hm .cv-clue { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-align: center; }
+.cv .hm-clue-label { display: inline-block; font-size: .8rem; color: var(--hm-gold-ink); font-weight: 800; }
+.cv-room .hm-btn { align-self: center; margin-block-start: auto; }
+.hm .cv .hm-btn-line { background: transparent; color: #f2d68b; border: 1px solid rgb(227 184 80 / .65); box-shadow: none; }
+.cv .hm-card-wait { min-block-size: 7rem; border-radius: .9rem; background: var(--hm-opt); }
+.cv .hm-fresh-list { display: grid; gap: .1rem; }
+.cv .hm-fresh-list li + li { border-block-start: 1px solid rgb(227 184 80 / .14); }
+.cv .hm-fresh-list a { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; min-block-size: 2.9rem; padding-block: .3rem; }
+
+/* the path, stop by stop: the line runs from the edge of one seal to the edge of the next, never over a seal */
+.cv .hm-strip { min-inline-size: 0; }
+.cv .hm-strip-row { position: relative; isolation: isolate; display: flex; justify-content: safe center; inline-size: 100%; padding: .4rem .6rem .5rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.cv .hm-strip-row li { position: relative; flex: 1 0 4.6rem; display: flex; flex-direction: column; align-items: center; gap: .45rem; max-inline-size: 6.2rem; padding-block-start: 2.2rem; }
+.cv .hm-strip-row li + li::before { content: ''; position: absolute; z-index: -1; inset-block-start: calc(2.2rem + 1.5rem - 1px); inset-inline-end: calc(50% + 1.5rem); inline-size: calc(100% - 3rem); pointer-events: none; border-block-start: 2px dashed rgb(227 184 80 / .3); transform-origin: right; }
+.cv .hm-strip-row li[data-on] + li[data-on]::before, .cv .hm-strip-row li[data-on] + li[data-next]::before { border-block-start: 2px solid #c9962c; }
+.cv .hm-stamp { position: relative; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; border: 2px dashed rgb(227 184 80 / .45); background: #111b42; color: var(--hm-muted); font-weight: 800; transition: transform .2s ease; }
+.cv .hm-stamp:hover { transform: scale(1.08); }
+.cv .hm-stamp.is-on { border: 2px solid #f2d68b; background: radial-gradient(circle at 35% 30%, #f6e3ad, #c9962c 72%); box-shadow: 0 0 1rem rgb(227 184 80 / .35); }
+.cv .hm-stamp svg { inline-size: 2.2rem; block-size: 2.2rem; }
+.cv .hm-stamp svg path { fill: #7a5710; } .cv .hm-stamp svg circle { fill: #f6e3ad; }
+.cv .hm-stamp[aria-pressed="true"] { outline: 2px solid #f6efe1; outline-offset: 3px; }
+.cv li[data-next] .hm-stamp { border: 2px solid #f2d68b; color: #f2d68b; }
+.cv li[data-next] .hm-stamp::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #f2d68b; animation: cv-ring 2.4s ease-out infinite; }
+@keyframes cv-ring { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+.cv-here { position: absolute; inset-block-start: 0; inline-size: 2.5rem; block-size: 1.95rem; overflow: visible; fill: #f2d68b; }
+.cv-here .cv-leg, .cv-here .cv-neck, .cv-here .cv-tail { stroke: #f2d68b; }
+.cv-here .cv-load { fill: #c8402a; }
+.cv-stop { font-size: .78rem; line-height: 1.5; text-align: center; color: var(--hm-muted); }
+.cv li[data-on] .cv-stop { color: var(--hm-ink); }
+.cv li[data-next] .cv-stop { color: #f2d68b; font-weight: 800; }
+.hm .cv .hm-strip-name { min-block-size: 2rem; margin-block-start: .4rem; text-align: center; }
+
+.hm .cv-kept { max-inline-size: 38rem; margin: .6rem auto 0; font-size: .85rem; line-height: 1.9; color: var(--hm-muted); text-align: center; }
+
+/* the end of a path: the next one is chosen here */
+.cv-done { display: grid; gap: .6rem; }
+.cv-done-paths { display: grid; gap: .5rem; }
+
+/* the first stop's own arrival (the new visitor's page): the same scene, small, with its plaque under it */
+.hm .cv.cv-first { --cv-scene: 14rem; display: flex; justify-content: center; margin-block-start: 1rem; padding: calc(var(--cv-scene) + .3rem) 1rem 1.2rem; border-radius: 1.25rem; overflow: hidden; }
+.hm .cv-first .cv-plaque { margin-block-start: 0; }
+.cv-first .cv-inn { inline-size: 32rem; block-size: 11.43rem; margin-left: -16rem; }
+.cv-first .cv-road { left: calc(50% + 2.6rem); }
+.cv-first .cv-inn-light { opacity: .9; }
+
+/* the entrance, once */
+@media (prefers-reduced-motion: no-preference) {
+  .cv:not([data-seen]) :is(.cv-way, .cv-room, .hm-strip-row li, .cv-day, .hm-ret-sub) { opacity: 0; }
+  .cv[data-seen] :is(.cv-way, .cv-room) { animation: cv-rise .75s cubic-bezier(.2, .7, .2, 1) both; }
+  .cv[data-seen] .cv-room { animation-delay: .15s; } .cv[data-seen] .cv-room + .cv-room { animation-delay: .28s; }
+  .cv[data-seen] .hm-ret-sub { animation: cv-fade .8s ease both; }
+  /* a new caravanserai: its lamps are lit one after another from the gate outward, and the plaque is set in place */
+  .cv[data-arrived] .cv-niche[data-lit] .cv-niche-glow { animation: cv-light .9s ease-out both, cv-lamp 4.6s ease-in-out infinite; animation-delay: calc(var(--n) * .28s + .6s), calc(var(--n) * .28s + 1.5s); }
+  .cv[data-arrived] .cv-plaque { animation: cv-set .8s cubic-bezier(.2, .9, .3, 1.3) .3s both; }
+  .cv[data-seen] .cv-day { animation: cv-pop .5s cubic-bezier(.2, .9, .3, 1.4) both; animation-delay: calc(var(--i) * 70ms + .2s); }
+  .cv[data-seen] .hm-strip-row li { animation: cv-pop .55s cubic-bezier(.2, .9, .3, 1.3) both; animation-delay: calc(var(--i) * 90ms + .45s); }
+  .cv[data-seen] .hm-strip-row li + li::before { animation: cv-draw .5s ease-out both; animation-delay: calc(var(--i) * 90ms + .4s); }
+}
+@keyframes cv-rise { from { opacity: 0; transform: translateY(1.4rem); } }
+@keyframes cv-fade { from { opacity: 0; } }
+@keyframes cv-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes cv-light { from { opacity: 0; } to { opacity: .78; } }
+@keyframes cv-set { from { opacity: 0; transform: scale(1.25); } }
+@keyframes cv-draw { from { transform: scaleX(0); } }

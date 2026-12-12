@@ -70,6 +70,33 @@ A running record of substantial product and research work. Older infrastructure 
 - Images: five small copies (560×420) of photos the site already credits, and six small covers; all listed in `public/media/ATTRIBUTION.txt`. Cards without a free photo show their year instead.
 - Not changed: the hero, «راه شاهی», the caravan panel, the header and the footer.
 - Tests: `src/lib/home/discovery.test.ts` (every link is a real page and a battle link lands on its battle, credits, the rotation, the inline script against the code) and one e2e test in `e2e/home.spec.ts` (shelf, door, five cards, the next day's three).
+## 2026-12-12 — Home page: one hero for every reader, and the caravan's camp at a caravanserai
+
+**Directive:** owner. The same hero for a returning or signed-in reader as for a first-time one; the caravan feature rebuilt around the caravanserai, where travellers rested: graphic, light, exact, with fine motion; never force an account, keep the journey in the browser and say so.
+
+**Done in this pass**
+
+- The hero (`Hero.tsx`) is rendered for everyone. For a returning traveller only its first button changes («سفرت را ادامه بده», to «امروز در کاروان» under the hero).
+- «امروز در کاروان» is now a camp at night (`ReturningView.tsx`, `CampScene.tsx`, `Caravanserai.tsx`, `Camel.tsx`, `caravan.css`): a caravanserai drawn after the Safavid roadside inns (long wall, pointed-arch niches, round corner towers, a tall gate with its deep arch and a low dome behind it), the fire standing in the gate, stars, a crescent and dunes. On each visit the caravan walks in once and passes out of sight at the gate. All of it is inline SVG and CSS: no image, no library.
+- The آتشدان is redrawn as a stepped stone fire-holder (three steps below, three above) with a flame of three tongues and rising embers; the six sizes and the dimmed state are unchanged.
+- A step forward is shown: the camp remembers how many stops of the path the reader had reached (`camp` in the caravan key, `settle()` in `lib/home/caravan.ts`). A stop further than last time is announced once on the plaque («به کاروانسرای تازه رسیدی»), and the niches are lit one after another; otherwise the plaque says where the caravan rests («اتراق در منزل ۳ از ۹»). A niche is lit for each part of the path walked.
+- The reader's last seven days as seven lamps, and how many days until the flame grows a size (`lastDays`, `daysToNextFlame` in `lib/home/fire.ts`).
+- «راه تو» replaces the continue card and the row of seals: one wide board with the next stop named large, the progress, the button, and the path drawn stop by stop (an eight-point seal on each stop read, a line that is gold as far as the reader has come, a camel waiting at the next stop). On a phone the row scrolls sideways to the next stop without moving the page.
+- The other two cards became two rooms (حجره) of the caravanserai, each under a pointed arch with a hanging lamp: «چیستان امروز» is now an invitation (the first clue, cut to three lines, and one door to `/chistan`), no longer the riddle answered in place, so the event `chistan_answer` is gone; and «تازه از آخرین بازدید تو».
+- A stop of the path earns its seal once the reader is half-way down its page (the reading log's own `READ_PCT`), not on a tap; a page the log does not follow (a list, a map) counts once opened from the home page.
+- The journey goes with the account. Table `caravan_journeys` (migration `c0010_caravan`, additive): one small document per reader. On sign-in the browser sends its journey and takes back the merged one (`mergeCaravan`: days of the fire and stops joined, the earlier start, the path chosen later, the furthest camp); changes while signed in follow a few seconds later; sign-out clears the browser's copy. A reader without an account never calls the server (`components/home/caravanSync.ts`, `server/home/caravanService.ts`, `server/caravanApi.ts`).
+- The first stop ends at a caravanserai too (the same scene, small, with its plaque); at the end of a path the next path is chosen on the board, and it begins at its own first stop.
+- A plain line says where the journey is kept: in this browser, no account needed; signing in is offered, never required.
+- Motion: transform and opacity only. The entrance plays once, when the camp is first seen (`useInView.ts`); loops rest while the camp is off screen; everything is still under reduced motion.
+
+**Checks**
+
+- Unit: the next flame, the week at the camp, settling at a caravanserai, the half-way rule, merging two journeys, the sync service on both storage drivers, the storage contract. e2e: the plaque and a first arrival, the week's lamps, a step forward announced once, the end of a path, the riddle's invitation, the journey into the account and back with two browsers, nothing sent without an account.
+
+**Open**
+
+- The privacy page does not yet say that an account also keeps the caravan journey (owner's decision).
+- The road («راه شاهی») still counts a station once its page was opened, not half read.
 
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 

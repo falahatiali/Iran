@@ -1,6 +1,6 @@
 /* The reader's own calendar day, as YYYY-MM-DD in the browser's time zone: the fire's streak follows the day the
  * reader lives in, not UTC and not Tehran (a reader in Toronto who comes back at 23:30 has kept the streak). */
-import { dayNumber, isoDate, parseIso } from '../daily/calendar'
+import { dayNumber, isoDate, parseIso, WEEKDAYS_FA } from '../daily/calendar'
 
 export const localDay = (now: Date = new Date()): string => isoDate({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() })
 
@@ -23,4 +23,10 @@ export type DayPart = 'morning' | 'afternoon' | 'night'
 export function dayPart(now: Date = new Date()): DayPart {
   const h = now.getHours()
   return h >= 4 && h < 12 ? 'morning' : h >= 12 && h < 19 ? 'afternoon' : 'night'
+}
+
+/** the weekday's Persian name of a YYYY-MM-DD day («شنبه»); empty if it is not a date */
+export function weekdayName(day: string): string {
+  const d = parseIso(day)
+  return d ? WEEKDAYS_FA[new Date(Date.UTC(d.y, d.m - 1, d.d)).getUTCDay()] : ''
 }
