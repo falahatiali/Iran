@@ -3,6 +3,7 @@ import { LeafPage } from '../../components/today/LeafPage'
 import { MONTHS } from '../../data/festivals/calendar'
 import { fa } from '../../lib/format'
 import { seo } from '../../lib/seo'
+import { leafDescription } from '../../lib/today/description'
 import { leafPath, parseKey } from '../../lib/today/day'
 import { getLeaf } from '../../server/todayApi'
 
@@ -20,7 +21,7 @@ export const Route = createFileRoute('/today/$day')({
     const day = `${fa(l.d)} ${MONTHS[l.m - 1]}`
     return seo({
       title: `برگ ${day}: ${l.lead.title}`,
-      description: `${day} در تاریخ ایران: ${l.lead.title} (${l.lead.date}). ${l.lead.text ?? ''} برگ این روز از تاریخ ایران، با منبع؛ و زادروزها، رویدادها و درگذشت‌های همین روز.`,
+      description: leafDescription(day, l.lead.title, l.lead.date, l.lead.text),
       path: leafPath(l.key),
     })
   },

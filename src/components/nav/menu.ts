@@ -77,6 +77,7 @@ const ME: NavGroup = {
       page('/journeys'),
       page('/notebook'),
       page('/atlas'),
+      page('/nuqal'),
       page('/pocket'),
       page('/start'),
     ] },

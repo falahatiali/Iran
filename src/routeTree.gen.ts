@@ -74,6 +74,8 @@ import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as NameIndexRouteImport } from './routes/name/index'
 import { Route as NameSlugRouteImport } from './routes/name/$slug'
+import { Route as NuqalIndexRouteImport } from './routes/nuqal/index'
+import { Route as NuqalFeedDotxmlRouteImport } from './routes/nuqal/feed[.]xml'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
@@ -457,6 +459,16 @@ const NameSlugRoute = NameSlugRouteImport.update({
   path: '/name/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NuqalIndexRoute = NuqalIndexRouteImport.update({
+  id: '/nuqal/',
+  path: '/nuqal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NuqalFeedDotxmlRoute = NuqalFeedDotxmlRouteImport.update({
+  id: '/nuqal/feed.xml',
+  path: '/nuqal/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PassportIndexRoute = PassportIndexRouteImport.update({
   id: '/passport/',
   path: '/passport/',
@@ -804,6 +816,7 @@ export interface FileRoutesByFullPath {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/name/$slug': typeof NameSlugRoute
+  '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -822,6 +835,7 @@ export interface FileRoutesByFullPath {
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/name/': typeof NameIndexRoute
+  '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
@@ -925,6 +939,7 @@ export interface FileRoutesByTo {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/name/$slug': typeof NameSlugRoute
+  '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -943,6 +958,7 @@ export interface FileRoutesByTo {
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/name': typeof NameIndexRoute
+  '/nuqal': typeof NuqalIndexRoute
   '/passport': typeof PassportIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
@@ -1049,6 +1065,7 @@ export interface FileRoutesById {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/name/$slug': typeof NameSlugRoute
+  '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
@@ -1067,6 +1084,7 @@ export interface FileRoutesById {
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/name/': typeof NameIndexRoute
+  '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
@@ -1174,6 +1192,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/name/$slug'
+    | '/nuqal/feed.xml'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1192,6 +1211,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/library/'
     | '/name/'
+    | '/nuqal/'
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
@@ -1295,6 +1315,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/name/$slug'
+    | '/nuqal/feed.xml'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1313,6 +1334,7 @@ export interface FileRouteTypes {
     | '/festivals'
     | '/library'
     | '/name'
+    | '/nuqal'
     | '/passport'
     | '/shahnameh'
     | '/tg'
@@ -1418,6 +1440,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/name/$slug'
+    | '/nuqal/feed.xml'
     | '/place/$slug'
     | '/province/$slug'
     | '/remind/confirm'
@@ -1436,6 +1459,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/library/'
     | '/name/'
+    | '/nuqal/'
     | '/passport/'
     | '/shahnameh/'
     | '/tg/'
@@ -1537,6 +1561,7 @@ export interface RootRouteChildren {
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   NameSlugRoute: typeof NameSlugRoute
+  NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
@@ -1552,6 +1577,7 @@ export interface RootRouteChildren {
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   NameIndexRoute: typeof NameIndexRoute
+  NuqalIndexRoute: typeof NuqalIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
@@ -2056,6 +2082,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NameSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nuqal/': {
+      id: '/nuqal/'
+      path: '/nuqal'
+      fullPath: '/nuqal/'
+      preLoaderRoute: typeof NuqalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nuqal/feed.xml': {
+      id: '/nuqal/feed.xml'
+      path: '/nuqal/feed.xml'
+      fullPath: '/nuqal/feed.xml'
+      preLoaderRoute: typeof NuqalFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/passport/': {
       id: '/passport/'
       path: '/passport'
@@ -2541,6 +2581,7 @@ const rootRouteChildren: RootRouteChildren = {
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   NameSlugRoute: NameSlugRoute,
+  NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
   RemindConfirmRoute: RemindConfirmRoute,
@@ -2556,6 +2597,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   NameIndexRoute: NameIndexRoute,
+  NuqalIndexRoute: NuqalIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   TodayIndexRoute: TodayIndexRoute,

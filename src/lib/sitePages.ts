@@ -173,6 +173,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'نقشه اطلس زمان لغزنده سال دودمان مرز گستره شهر من atlas map timeline',
   },
   {
+    key: 'nuqal', searchable: true,
+    fa: { path: '/nuqal', label: 'نقال', sub: 'تاریخ ایران برای شنیدن' },
+    keywords: 'نقال صدا شنیدن پادکست قصه روایت audio podcast listen',
+  },
+  {
     key: 'pocket', searchable: true,
     fa: { path: '/pocket', label: 'ایران در جیب', sub: 'نصب روی گوشی و خواندن بی‌اینترنت' },
     keywords: 'نصب برنامه گوشی بی اینترنت آفلاین صفحه اصلی pwa install offline app',

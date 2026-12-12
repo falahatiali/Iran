@@ -2,6 +2,23 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — The rest of the ten ideas: road, pocket, dilemmas, notebook, seasons, atlas, nuqal
+
+**Directive:** owner, ideas 4 to 10 of the ten, built one branch each and merged in order. Nothing here touches analytics, the privacy page, secrets or server config.
+
+**Done**
+
+- **«ادامهٔ راه»** (idea 4): every king and dynasty page ends with where to go next: what followed, who ruled at the same time, and the journey it belongs to. Pure helpers in `src/lib/road/`, data in `src/server/road.ts`.
+- **«ایران در جیب»** (idea 5): web manifest, icons, and a service worker that stays idle until a reader keeps a dynasty for offline reading at `/pocket`. Nothing is sent anywhere. Web Push is not built: it needs a VAPID key and a privacy sentence from the owner.
+- **«دوراهی تاریخ»** (idea 8): `/dilemma`, two choices (Crassus 53 BC, Antony 36 BC), each restating what the site's own pages already say. The pick is kept in this browser only.
+- **«دفتر من»** (idea 9): select a sentence in an article to keep it; `/notebook` (noindex) reviews them after 1, 7 and 30 days. Browser only, no account sync yet.
+- **«هر جمعه یک قسمت»** (idea 10): each journey as a calendar feed (`/calendar/season.ics`), one step each Friday. The weekly e-mail letter is not built: it needs the mail provider.
+- **«اطلس زمان»** (idea 7): `/atlas`, a year slider over the site's own approximate dynasty extents, and «شهر من» kept in this browser (`iiraan-mycity`). The page says the outlines are simplified.
+- **«نقال»** (idea 6): `/nuqal` and `data/nuqal.ts` hold the shelf and the audio field; the podcast feed `/nuqal/feed.xml` answers 404 until a recording exists. No voice is generated.
+- Daily leaf meta descriptions (`/today/MM-DD`) are now built by `leafDescription` so each is a whole sentence of 120 to 155 characters (the sitemap check failed 241 of them).
+
+**Waiting on the owner:** Web Push key and privacy text; mail provider and a weekly-letter subscription kind; analytics events for the new pages; the voice for «نقال»; a human check of the Achaemenid texts and the two dilemmas.
+
 ## 2026-12-12 — Achaemenids, first five short rulers rewritten
 
 **Directive:** owner, idea 2 of the ten (the big rewrite), pilot on the Achaemenids.
