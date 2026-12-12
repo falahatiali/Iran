@@ -42,7 +42,7 @@ test('signing up with reading behind you opens the medals, one unlock at a time,
   await hydrated(page)
   await expect(page.locator('.mh-card[data-medal="elam"]')).toHaveAttribute('data-grade', '1')
   await expect(page.locator('.mh-card[data-medal="medes"]')).toContainText('درجهٔ مفرغ')
-  await expect(page.getByTestId('medals-panel')).toContainText('۲نشان از ۴۹')
+  await expect(page.getByTestId('medals-panel')).toContainText('۲نشان از ۵۰')
   await expect(page.getByTestId('medal-ceremony')).toHaveCount(0)
 })
 

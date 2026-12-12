@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { VISITOR_BOOT_SCRIPT } from '../../lib/home/visitor'
 import type { Gateway as GatewayData } from '../../lib/home/gateway'
 import { AlmanacSection } from '../almanac/AlmanacSection'
+import { MedalsTeaser } from '../medals/MedalsTeaser'
 import { Gateway } from './Gateway'
 import { Hero } from './Hero'
 import { NewVisitor } from './NewVisitor'
@@ -35,6 +36,7 @@ export function HomePage({ test, gateway }: { test: boolean; gateway: GatewayDat
         </Suspense>
       )}
       <AlmanacSection />
+      <MedalsTeaser />
       <Gateway g={gateway} />
       {showTest && <Suspense fallback={null}><TestPanel /></Suspense>}
     </div>

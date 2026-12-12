@@ -4,14 +4,14 @@ import { expect, hydrated, progress, test } from './fixtures'
 
 test.beforeEach(async ({ page }) => { await page.goto('/') })
 
-test('the hall lists forty-nine medals in time order, all closed for a guest, and asks them to sign up', async ({ page }) => {
+test('the hall lists fifty medals in time order, all closed for a guest, and asks them to sign up', async ({ page }) => {
   await page.goto('/medals')
   await hydrated(page)
   const cards = page.locator('.mh-card')
-  await expect(cards).toHaveCount(49)
-  expect(await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.grade))).toEqual(Array(49).fill('0'))
+  await expect(cards).toHaveCount(50)
+  expect(await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.grade))).toEqual(Array(50).fill('0'))
   const ids = await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.medal))
-  expect(ids.slice(0, 2)).toEqual(['grand-ferdowsi', 'grand-cyrus'])
+  expect(ids.slice(0, 2)).toEqual(['grand-ferdowsi', 'grand-beyhaqi'])
   expect(ids.indexOf('elam')).toBeLessThan(ids.indexOf('achaemenids'))
   expect(ids.indexOf('achaemenids')).toBeLessThan(ids.indexOf('sasanians'))
   expect(ids.indexOf('sasanians')).toBeLessThan(ids.indexOf('safavids'))
@@ -62,6 +62,6 @@ test('a medal page opened directly hydrates cleanly, with its neighbours in time
   await page.goto('/medals/grand-cyrus')
   await hydrated(page)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('نشان کوروش')
-  await expect(page.locator('.mp-chain a')).toHaveText(['› نشان فردوسی'])
+  await expect(page.locator('.mp-chain a')).toHaveText(['› نشان بیهقی'])
   expect(errors).toEqual([])
 })

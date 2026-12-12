@@ -361,6 +361,7 @@ export interface Storage {
   aiCache: AiCacheRepository
   retention: RetentionRepository
   passport: PassportRepository
+  contributions: ContributionRepository
   medals: MedalRepository
   games: GamesRepository
   caravan: CaravanRepository
@@ -451,6 +452,29 @@ export interface MedalRepository {
   /** marks the unlock of these medals as shown, at `at` (those already shown keep their time) */
   markSeen(userId: number, medalIds: string[], at: number): Promise<void>
   clear(userId: number): Promise<void>
+}
+
+/* «پیشنهاد اصلاح»: what a reader proposed for a page and what an admin decided (rules in server/contributions). */
+export type ContributionStatus = 'pending' | 'accepted' | 'rejected'
+export interface Contribution {
+  id: number; userId: number; page: string; kind: string; quote: string; proposal: string; source: string
+  status: ContributionStatus; adminNote: string; createdAt: number; decidedAt: number | null
+}
+export type NewContribution = Pick<Contribution, 'userId' | 'page' | 'kind' | 'quote' | 'proposal' | 'source' | 'createdAt'>
+
+export interface ContributionRepository {
+  add(c: NewContribution): Promise<Contribution>
+  get(id: number): Promise<Contribution | null>
+  /** newest first */
+  listByUser(userId: number, limit: number): Promise<Contribution[]>
+  /** newest first; every status when `status` is omitted */
+  list(opts: { status?: ContributionStatus; limit: number }): Promise<Contribution[]>
+  countPending(userId: number): Promise<number>
+  /** proposals the reader made at or after `since` (any status) */
+  countSince(userId: number, since: number): Promise<number>
+  countAccepted(userId: number): Promise<number>
+  /** decides a pending proposal; returns it decided, or null when it is not pending (already decided, or unknown) */
+  decide(id: number, d: { status: 'accepted' | 'rejected'; adminNote: string; at: number }): Promise<Contribution | null>
 }
 
 /* The caravan's journey on the account (the home page's path, fire and camp): one small JSON document per reader,

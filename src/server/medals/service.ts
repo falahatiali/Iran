@@ -23,7 +23,8 @@ export function medalsService(ctx: Pick<AccountContext, 'db' | 'now'>) {
     async syncMedals(user: SessionUser | null): Promise<{ medals: MedalWire[] }> {
       if (!user) throw new AppError('unauthorized')
       const held = new Set((await db.passport.list(user.id)).map((s) => s.id))
-      await db.medals.raise(user.id, earnedGrades(standings(medalShelves(), held)), now())
+      const accepted = await db.contributions.countAccepted(user.id)
+      await db.medals.raise(user.id, earnedGrades(standings(medalShelves(), held, accepted)), now())
       return { medals: await wire(user.id) }
     },
     /** The reader has seen the unlock of these medals (ids the site does not know are ignored). */

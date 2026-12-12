@@ -103,7 +103,7 @@
 
 /* the home teaser */
 .mt-card { display: grid; gap: 1rem; align-items: center; padding: 1.25rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .4); background: radial-gradient(120% 120% at 100% 0%, rgb(46 196 182 / .1), transparent 55%), linear-gradient(160deg, #13265a, #0a1430 70%, #070d1f); }
-.mt-medals { display: flex; justify-content: center; gap: .5rem; }
+.mt-medals { display: flex; justify-content: center; gap: .5rem; min-block-size: 4.75rem; min-inline-size: 14.5rem; }
 .mt-body { display: grid; gap: .4rem; text-align: center; }
 .mt-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .16em; color: var(--color-turquoise-soft); }
 .mt-title { font-size: 1.4rem; font-weight: 900; color: var(--color-gold-bright); line-height: 1.5; }

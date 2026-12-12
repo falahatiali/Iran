@@ -15,6 +15,7 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ChistanRouteImport } from './routes/chistan'
+import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
 import { Route as ExploreRouteImport } from './routes/explore'
@@ -41,6 +42,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
 import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
+import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
@@ -164,6 +166,11 @@ const AtlasRoute = AtlasRouteImport.update({
 const ChistanRoute = ChistanRouteImport.update({
   id: '/chistan',
   path: '/chistan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributeRoute = ContributeRouteImport.update({
+  id: '/contribute',
+  path: '/contribute',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CylinderRoute = CylinderRouteImport.update({
@@ -294,6 +301,11 @@ const AdminCitiesRoute = AdminCitiesRouteImport.update({
 const AdminCommentsRoute = AdminCommentsRouteImport.update({
   id: '/comments',
   path: '/comments',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminContributionsRoute = AdminContributionsRouteImport.update({
+  id: '/contributions',
+  path: '/contributions',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminRetentionRoute = AdminRetentionRouteImport.update({
@@ -784,6 +796,7 @@ export interface FileRoutesByFullPath {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -808,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -910,6 +924,7 @@ export interface FileRoutesByTo {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -934,6 +949,7 @@ export interface FileRoutesByTo {
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -1039,6 +1055,7 @@ export interface FileRoutesById {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
   '/explore': typeof ExploreRoute
@@ -1063,6 +1080,7 @@ export interface FileRoutesById {
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
+  '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
@@ -1169,6 +1187,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/contribute'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -1193,6 +1212,7 @@ export interface FileRouteTypes {
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
+    | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
@@ -1295,6 +1315,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/contribute'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -1319,6 +1340,7 @@ export interface FileRouteTypes {
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
+    | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
@@ -1423,6 +1445,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/contribute'
     | '/cylinder'
     | '/darius'
     | '/explore'
@@ -1447,6 +1470,7 @@ export interface FileRouteTypes {
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
+    | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
     | '/battle/carrhae'
@@ -1552,6 +1576,7 @@ export interface RootRouteChildren {
   ArchivesRoute: typeof ArchivesRoute
   AtlasRoute: typeof AtlasRoute
   ChistanRoute: typeof ChistanRoute
+  ContributeRoute: typeof ContributeRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
   ExploreRoute: typeof ExploreRoute
@@ -1706,6 +1731,13 @@ declare module '@tanstack/react-router' {
       path: '/chistan'
       fullPath: '/chistan'
       preLoaderRoute: typeof ChistanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contribute': {
+      id: '/contribute'
+      path: '/contribute'
+      fullPath: '/contribute'
+      preLoaderRoute: typeof ContributeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cylinder': {
@@ -1888,6 +1920,13 @@ declare module '@tanstack/react-router' {
       path: '/comments'
       fullPath: '/admin/comments'
       preLoaderRoute: typeof AdminCommentsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/contributions': {
+      id: '/admin/contributions'
+      path: '/contributions'
+      fullPath: '/admin/contributions'
+      preLoaderRoute: typeof AdminContributionsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/retention': {
@@ -2555,6 +2594,7 @@ interface AdminRouteRouteChildren {
   AdminBirthdaysRoute: typeof AdminBirthdaysRoute
   AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
+  AdminContributionsRoute: typeof AdminContributionsRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -2564,6 +2604,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminBirthdaysRoute: AdminBirthdaysRoute,
   AdminCitiesRoute: AdminCitiesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
+  AdminContributionsRoute: AdminContributionsRoute,
   AdminRetentionRoute: AdminRetentionRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -2596,6 +2637,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchivesRoute: ArchivesRoute,
   AtlasRoute: AtlasRoute,
   ChistanRoute: ChistanRoute,
+  ContributeRoute: ContributeRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
   ExploreRoute: ExploreRoute,

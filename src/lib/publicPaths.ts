@@ -95,7 +95,7 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
-  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/admin/cities', '/admin/retention', '/me',
+  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/admin/cities', '/admin/contributions', '/admin/retention', '/me',
   // the reader's own book of leaves, kept in the browser (lib/today/day.ts)
   '/today/daftar',
   // a subscriber's own confirm and unsubscribe links (docs/retention.md)
@@ -107,6 +107,8 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/following',
   // the reader's own underlined sentences, kept in the browser («دفتر من»)
   '/notebook',
+  // a reader's own correction proposals (docs/medals.md)
+  '/contribute',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */

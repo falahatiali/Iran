@@ -35,7 +35,7 @@ A test checks that every dynasty has exactly one medal.
 
 No image files. `MedalFrame` draws the rim (by era: merlons, beads, teeth, star, scallop) and the disc; each of the 43 emblems in `emblems*.tsx` is a small function
 drawing in three tones of the metal (`--a` light, `--b` middle, `--c` dark; `medals.css` sets them per grade, and a closed medal is dark).
-`MedalsTeaser` is a self-contained card for the home page: it draws only the three emblems it shows.
+`MedalsTeaser` is a self-contained card for the home page: it draws only the three emblems it shows. It sits on the home page under the almanac («تقویم و ساعت»), after the caravan camp, which it does not touch.
 
 ## Storage and sync
 
@@ -54,12 +54,25 @@ A medal the reader has not seen (`seen_at` empty) is shown once: a card rises at
 It never covers the page and takes no focus. One at a time, with «و n نشان دیگر»; «باشه» marks it seen, «ببینش» opens its page. With `prefers-reduced-motion` it is still.
 No analytics event is sent (adding one is for the owner to decide).
 
-## Not done yet (stage two)
+## Contributions (stage two): «پیشنهاد اصلاح» and «نشان بیهقی»
 
-Readers proposing corrections, admins approving or rejecting them, and an email at each step. It needs its own table, a tab in the admin panel and three mails; see `docs/ROADMAP.md`.
+A reader with an account opens `/contribute` (noindex; `?page=/dynasty/elam` fills the page), picks a kind (a correction, an addition, a new source), quotes the text if any, writes the proposal (20 to 2000 characters) and a source.
+Limits, per reader: three proposals waiting at once, five in any 24 hours. The page must be a path on this site (never a link, a query, `/admin`, `/account`).
+
+An admin sees them in one tab, `/admin/contributions` (the other admin views are untouched), and accepts or rejects each once, with a note the reader gets. **Accepting records the decision only**: the site's texts live in code, so the change itself is made by a person and reviewed like any other.
+
+Mail, at each step, only when a mail transport is set up (`mailer.name !== 'disabled'`; the same transport as the account mails, so nothing is sent until the owner sets one):
+the reader gets a receipt, the admins (`ADMIN_EMAILS`) a heads-up, the reader the decision. Mail failures are logged and never fail the request.
+
+Accepted proposals feed the third grand medal, **«نشان بیهقی»** (bronze 1, silver 5, gold 20 accepted). `syncMedals` counts them with the stamps; the grade logic is `lib/contributions/rules.ts` and `lib/medals/rules.ts`.
+
+Code: `lib/contributions/rules.ts` (pure checks), `server/contributions/{service,mails}.ts`, `server/contributionsApi.ts`, table `contributions` (`c0012_contributions`, additive, goes with the account),
+`components/contributions/ContributePage.tsx`, `components/admin/AdminContributions.tsx`. No analytics event is sent.
+
+Not done: a «پیشنهاد اصلاح» link on every dynasty and ruler page (those pages belong to the rewrite in progress); the entry point today is `/contribute`, the medals pages and the account.
 
 ## Tests
 
-- Unit: `src/lib/medals/*.test.ts` (rules, text, catalog coverage), `src/server/medals/service.test.ts` (both adapters), the storage contract.
+- Unit: `src/lib/medals/*.test.ts` (rules, text, catalog coverage), `src/lib/contributions/rules.test.ts`, `src/server/medals/service.test.ts` and `src/server/contributions/service.test.ts` (both adapters), the storage contract.
 - e2e: `e2e/medals.spec.ts` (the hall and a medal page for a guest, clean hydration of a medal page opened directly, 404, sitemap) and `e2e/medals-account.spec.ts`
-  (stamps become medals at sign-up, one unlock at a time and shown once, grades rise, sign-out leaves nothing).
+  (stamps become medals at sign-up, one unlock at a time and shown once, grades rise, sign-out leaves nothing), `e2e/contribute.spec.ts` (guest, propose, admin accepts, the medal; ordinary reader refused).
