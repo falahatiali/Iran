@@ -73,7 +73,7 @@
 .cv-plaque::before, .cv-plaque::after { content: ''; position: absolute; inset-block-start: 50%; inline-size: .45rem; block-size: .45rem; margin-block-start: -.225rem; background: #e3b850; transform: rotate(45deg); }
 .cv-plaque::before { inset-inline-start: -.25rem; } .cv-plaque::after { inset-inline-end: -.25rem; }
 .cv-plaque span { font-size: .78rem; font-weight: 700; color: var(--hm-muted); }
-.hm .cv .cv-plaque a { font-size: 1.15rem; font-weight: 900; color: #f2d68b; text-decoration: none; }
+.hm .cv .cv-plaque a, .cv-plaque b { font-size: 1.15rem; font-weight: 900; color: #f2d68b; text-decoration: none; }
 .cv[data-arrived] .cv-plaque span { color: #f2d68b; }
 .cv-week { display: flex; justify-content: center; gap: .7rem; margin-block-start: .9rem; }
 .cv-day { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-inline-size: 1.6rem; }
@@ -138,6 +138,17 @@
 .hm .cv .hm-strip-name { min-block-size: 2rem; margin-block-start: .4rem; text-align: center; }
 
 .hm .cv-kept { max-inline-size: 38rem; margin: .6rem auto 0; font-size: .85rem; line-height: 1.9; color: var(--hm-muted); text-align: center; }
+
+/* the end of a path: the next one is chosen here */
+.cv-done { display: grid; gap: .6rem; }
+.cv-done-paths { display: grid; gap: .5rem; }
+
+/* the first stop's own arrival (the new visitor's page): the same scene, small, with its plaque under it */
+.hm .cv.cv-first { --cv-scene: 14rem; display: flex; justify-content: center; margin-block-start: 1rem; padding: calc(var(--cv-scene) + .3rem) 1rem 1.2rem; border-radius: 1.25rem; overflow: hidden; }
+.hm .cv-first .cv-plaque { margin-block-start: 0; }
+.cv-first .cv-inn { inline-size: 32rem; block-size: 11.43rem; margin-left: -16rem; }
+.cv-first .cv-road { left: calc(50% + 2.6rem); }
+.cv-first .cv-inn-light { opacity: .9; }
 
 /* the entrance, once */
 @media (prefers-reduced-motion: no-preference) {

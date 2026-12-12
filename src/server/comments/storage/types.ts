@@ -113,7 +113,7 @@ export interface UserRepository {
   setEmail(id: number, email: string): Promise<boolean>
   /** false when the username belongs to someone else */
   updateProfile(id: number, patch: ProfilePatch): Promise<boolean>
-  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport) */
+  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport, caravan) */
   delete(id: number): Promise<void>
   /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
   listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
@@ -361,6 +361,7 @@ export interface Storage {
   aiCache: AiCacheRepository
   retention: RetentionRepository
   passport: PassportRepository
+  caravan: CaravanRepository
   cityRequests: CityRequestRepository
   close(): void
 }
@@ -428,6 +429,15 @@ export interface PassportRepository {
   merge(userId: number, stamps: PassportStamp[]): Promise<void>
   /** oldest first */
   list(userId: number): Promise<PassportStamp[]>
+  clear(userId: number): Promise<void>
+}
+
+/* The caravan's journey on the account (the home page's path, fire and camp): one small JSON document per reader,
+ * already cleaned and merged by the service (server/home/caravanService). The browser keeps the same document. */
+export interface CaravanRepository {
+  /** the stored document, or null if the reader has none yet */
+  get(userId: number): Promise<string | null>
+  put(userId: number, state: string, at: number): Promise<void>
   clear(userId: number): Promise<void>
 }
 

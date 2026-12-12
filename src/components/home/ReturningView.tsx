@@ -4,8 +4,8 @@
  * the path drawn stop by stop with its seals. Loaded only for returning readers. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fa } from '../../lib/format'
-import { arrive, openStop, settle, stopSeen, type CaravanState } from '../../lib/home/caravan'
-import { PATHS, pathProgress } from '../../lib/home/caravanPaths'
+import { arrive, choosePath, openStop, settle, stopSeen, type CaravanState } from '../../lib/home/caravan'
+import { PATH_IDS, PATHS, pathProgress } from '../../lib/home/caravanPaths'
 import { daysToNextFlame, flameStage, lastDays, type CampDay, type FireView } from '../../lib/home/fire'
 import type { Gateway } from '../../lib/home/gateway'
 import { dayPart, daysBetween, localDay, weekdayName } from '../../lib/home/localDay'
@@ -156,7 +156,17 @@ function ContinueCard({ c, reading }: { c: CaravanState; reading: ReadingState }
         <a className="hm-btn" href={target.href} onClick={() => { caravanStore.set(openStop(caravanStore.get(), target.href.split('#')[0])); trackEvent('continue_click', { to: target.href.split('#')[0], path: path.id }) }}>
           ادامه بده: {target.title}
         </a>
-      ) : <p className="hm-card-text">همهٔ منزل‌های این راه را رفته‌ای. <a href="/explore">راه تازه‌ای در کاوش</a> پیدا کن.</p>}
+      ) : (
+        <div className="cv-done" data-testid="path-done">
+          <p className="hm-card-text">همهٔ منزل‌های این راه را رفته‌ای و کاروان به آخرین کاروانسرا رسیده است. راه بعدی‌ات را برگزین:</p>
+          <div className="cv-done-paths">
+            {PATH_IDS.filter((id) => id !== path.id).map((id) => (
+              <button key={id} type="button" className="hm-opt" onClick={() => { caravanStore.set(choosePath(caravanStore.get(), id, localDay())); trackEvent('journey_start', { path: id }) }}>{PATHS[id].title}</button>
+            ))}
+          </div>
+          <p className="hm-small">یا <a href="/explore">در کاوش</a> هر جا خواستی برو.</p>
+        </div>
+      )}
     </article>
   )
 }

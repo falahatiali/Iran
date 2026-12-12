@@ -67,6 +67,9 @@ test('first visit: hero, three ways in, a first stop told and answered, the firs
   const wrong = q.options.findIndex((_, i) => i !== q.answer)
   await stop.getByRole('button', { name: q.options[wrong], exact: true }).click()
   const done = page.getByTestId('first-stop-done')
+  // the caravan comes to its first caravanserai, named after the stop
+  await expect(page.getByTestId('first-arrival')).toContainText('کاروان تو به نخستین کاروانسرا رسید')
+  await expect(page.getByTestId('first-arrival')).toContainText(PATHS.kings.first.title)
   await expect(done.locator('.hm-verdict')).toContainText(`پاسخ درست «${q.options[q.answer]}» است`)
   await expect(done.getByText('نخستین مُهر تو')).toBeVisible()
   await expect(done.getByRole('img', { name: /مُهر طلایی/ })).toBeVisible()
@@ -80,7 +83,7 @@ test('first visit: hero, three ways in, a first stop told and answered, the firs
 
   const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), CARAVAN)
   const today = await localIso(page)
-  expect(saved.firstStop).toEqual({ answeredOn: today, correct: false })
+  expect(saved.firstStop).toEqual({ answeredOn: today, correct: false, path: 'kings' })
   expect(saved.fire.days).toEqual([today])
   // a real passport stamp, announced at the bottom, one toast at a time
   await expect.poll(async () => Object.keys((await progress.get(page, 'passport'))?.stamps ?? {})).toContain('caravan')
@@ -204,6 +207,28 @@ test('a step forward: a stop read since the last visit brings the caravan to a n
   await hydrated(page)
   await expect(page.getByTestId('camp-inn')).toContainText(`اتراق در منزل ۳ از ${'۹'}`)
   await expect(page.getByTestId('home-returning')).not.toHaveAttribute('data-arrived', 'true')
+})
+
+test('the end of a path: the last caravanserai, and the next path is chosen there and begins at its own first stop', async ({ page }) => {
+  await page.goto('/about')
+  const today = await localIso(page)
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [CARAVAN, JSON.stringify({ v: 1, path: 'kings', pathAt: 1, startedOn: today, firstStop: { answeredOn: today, correct: true, path: 'kings' }, fire: { v: 1, days: [today] }, lastVisit: null, opened: [], camp: 0 })] as const)
+  await progress.set(page, 'reading', { v: 1, recent: [], seen: Object.fromEntries(PATHS.kings.stops.slice(1).map((s, i) => [s.href, { at: i + 1, pct: 0.9 }])) })
+  await page.goto('/')
+  await hydrated(page)
+  await expect(page.locator('.hm-stamp.is-on')).toHaveCount(PATHS.kings.stops.length)
+  await expect(page.locator('.hm-strip-row li[data-next]')).toHaveCount(0)
+  await expect(page.locator('.cv-niche[data-lit]')).toHaveCount(8)
+  await expect(page.getByTestId('camp-inn').getByRole('link')).toHaveText('نادرشاه')
+  const done = page.getByTestId('path-done')
+  await expect(done).toContainText('کاروان به آخرین کاروانسرا رسیده است')
+  await expect(done.getByRole('button')).toHaveText(['شاهنامه و شعر', 'شهر و ریشه‌های من'])
+  await done.getByRole('button', { name: 'شاهنامه و شعر' }).click()
+  // the new path starts from its own first stop: nothing of it is sealed yet
+  await expect(page.getByTestId('continue-card')).toContainText(`منزل ۱ از ${'۹'} در مسیر شاهنامه و شعر`)
+  await expect(page.getByTestId('continue-card').getByRole('link', { name: /ادامه بده: شاهنامهٔ فردوسی/ })).toHaveAttribute('href', '/shahnameh')
+  await expect(page.locator('.hm-stamp.is-on')).toHaveCount(0)
+  expect(await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).path, CARAVAN)).toBe('shahnameh')
 })
 
 test('returning after a missed day: the fire is dimmed, never out, and the reader is welcomed back', async ({ page }) => {

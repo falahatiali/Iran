@@ -9,7 +9,9 @@ import { localDay } from '../../lib/home/localDay'
 import { trackEvent } from '../../lib/metrics'
 import { earnSpecialStamp } from '../passport/earn'
 import { caravanStore } from './caravanStore'
+import { CampScene } from './CampScene'
 import { Flame } from './flame'
+import './caravan.css'
 import { Seal } from './Seal'
 import { StopArt } from './StopArt'
 
@@ -67,6 +69,11 @@ export default function FirstStop({ path }: { path: PathId }) {
           <p className="hm-verdict" role="status">
             {answer.correct ? <><strong>آفرین!</strong> {q.explain}</> : <>نزدیک بود. پاسخ درست «{q.options[q.answer]}» است؛ {q.explain}</>}
           </p>
+          {/* the caravan comes to its first caravanserai */}
+          <div className="cv cv-first" data-seen="true" data-live="true" data-arrived="true" data-testid="first-arrival">
+            <CampScene lit={1} />
+            <p className="cv-plaque"><span>کاروان تو به نخستین کاروانسرا رسید</span><b>{p.first.title}</b></p>
+          </div>
           <div className="hm-reward">
             <div className="hm-reward-seal">
               <p className="hm-kicker">نخستین مُهر تو</p>

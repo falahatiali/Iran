@@ -24,6 +24,13 @@ export function parseFire(raw: unknown): FireState {
   return { v: 1, days: days.slice(-MAX_DAYS), ...(typeof o?.dimmedOn === 'string' ? { dimmedOn: o.dimmedOn } : {}) }
 }
 
+/** Two copies of the same fire (two devices): every day either one was lit, and the later dimmed day. */
+export function mergeFire(a: FireState, b: FireState): FireState {
+  const days = [...new Set([...a.days, ...b.days])].sort().slice(-MAX_DAYS)
+  const dimmedOn = a.dimmedOn && b.dimmedOn ? (a.dimmedOn > b.dimmedOn ? a.dimmedOn : b.dimmedOn) : a.dimmedOn ?? b.dimmedOn
+  return { v: 1, days, ...(dimmedOn ? { dimmedOn } : {}) }
+}
+
 /** consecutive days ending at `day` */
 export function streakOn(days: readonly string[], day: string): number {
   const set = new Set(days)

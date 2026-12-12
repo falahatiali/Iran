@@ -416,6 +416,17 @@ export function sqliteStorage(db: Store): Storage {
       },
       async clear(userId) { await db.run('DELETE FROM passport_stamps WHERE user_id = ?', [userId]) },
     },
+    caravan: {
+      async get(userId) {
+        const r = await db.get<Row>('SELECT state FROM caravan_journeys WHERE user_id = ?', [userId])
+        return r ? String(r.state) : null
+      },
+      async put(userId, state, at) {
+        await db.run(`INSERT INTO caravan_journeys (user_id, state, updated_at) VALUES (?, ?, ?)
+                      ON CONFLICT (user_id) DO UPDATE SET state = excluded.state, updated_at = excluded.updated_at`, [userId, state, at])
+      },
+      async clear(userId) { await db.run('DELETE FROM caravan_journeys WHERE user_id = ?', [userId]) },
+    },
     secrets: {
       async getOrCreate(name, value) {
         await db.run('INSERT INTO app_secrets (name, value) VALUES (?, ?) ON CONFLICT (name) DO NOTHING', [name, value])

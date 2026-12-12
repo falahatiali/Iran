@@ -9,8 +9,9 @@
  * the site's sourced text, so it is not said here. Replace this module when the caravan's own stops exist. */
 import type { SpecialStamp } from '../passport/stamps'
 
-export type PathId = 'kings' | 'shahnameh' | 'roots'
-export const PATH_IDS: readonly PathId[] = ['kings', 'shahnameh', 'roots']
+import { isPathId, PATH_IDS, type PathId } from './pathIds'
+
+export { isPathId, PATH_IDS, type PathId }
 
 export interface Stop { href: string; title: string }
 export interface StorySource { title: string; url?: string }
@@ -159,7 +160,6 @@ export const PATHS: Record<PathId, CaravanPath> = {
   },
 }
 
-export const isPathId = (v: unknown): v is PathId => typeof v === 'string' && (PATH_IDS as readonly string[]).includes(v)
 export const pathOf = (id: PathId) => PATHS[id]
 
 /** «منزل ۳ از ۹»: how many of a path's stops the reader has opened (from the reading log), and the next one */

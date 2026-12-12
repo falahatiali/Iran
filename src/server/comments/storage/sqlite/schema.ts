@@ -242,4 +242,15 @@ CREATE TABLE city_requests (
 CREATE INDEX city_requests_created ON city_requests (created_at);
 CREATE INDEX city_requests_city ON city_requests (city_slug)`,
   },
+  {
+    // The caravan's journey of a signed-in reader (path, fire, camp): one small document per account. Additive
+    // (blue/green safe); goes with the account.
+    version: 'c0008_caravan',
+    up: `
+CREATE TABLE caravan_journeys (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  state TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+)`,
+  },
 ]

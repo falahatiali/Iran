@@ -171,6 +171,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.favorites.add(a.id, 'figure', 'cyrus-ii', 1)
     await db.follows.follow(b.id, a.id, 1)
     await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 1 }])
+    await db.caravan.put(a.id, '{"v":1}', 1)
     await db.users.delete(a.id)
     assert.equal(await db.users.findById(a.id), null)
     assert.equal(await db.comments.findById(c), null)
@@ -179,6 +180,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(await db.favorites.list(a.id), [])
     assert.deepEqual(await db.follows.counts(b.id), { followers: 0, following: 0 })
     assert.deepEqual(await db.passport.list(a.id), [], 'the passport goes with the account')
+    assert.equal(await db.caravan.get(a.id), null, 'and so does the caravan journey')
     db.close()
   })
 
@@ -241,6 +243,22 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     const d = (await db.comments.findById(c1))!
     assert.equal(d.body, ''); assert.equal(d.deletedAt, 600)
     assert.equal(await db.comments.countByUser(a.id), 1, 'removed comments are not counted')
+    db.close()
+  })
+
+  test(`[${driver}] caravan: one journey document per reader, replaced on put, cleared on its own`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('a@example.com', 1)
+    const b = await db.users.ensure('b@example.com', 1)
+    assert.equal(await db.caravan.get(a.id), null)
+    await db.caravan.put(a.id, '{"v":1,"path":"kings"}', 10)
+    await db.caravan.put(a.id, '{"v":1,"path":"roots"}', 20)
+    await db.caravan.put(b.id, '{"v":1,"path":null}', 30)
+    assert.equal(await db.caravan.get(a.id), '{"v":1,"path":"roots"}')
+    assert.equal(await db.caravan.get(b.id), '{"v":1,"path":null}')
+    await db.caravan.clear(a.id)
+    assert.equal(await db.caravan.get(a.id), null)
+    assert.equal(await db.caravan.get(b.id), '{"v":1,"path":null}')
     db.close()
   })
 

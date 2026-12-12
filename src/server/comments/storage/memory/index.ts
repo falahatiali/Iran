@@ -20,6 +20,7 @@ export function memoryStorage(): Storage {
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
+  const caravan = new Map<number, string>()
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
@@ -115,6 +116,7 @@ export function memoryStorage(): Storage {
         for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
         passport.delete(id)
+        caravan.delete(id)
       },
       async listForAdmin(q) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search))
@@ -333,6 +335,11 @@ export function memoryStorage(): Storage {
           .sort((a, b) => a.earnedAt - b.earnedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       },
       async clear(userId) { passport.delete(userId) },
+    },
+    caravan: {
+      async get(userId) { return caravan.get(userId) ?? null },
+      async put(userId, state) { if (users.has(userId)) caravan.set(userId, state) },
+      async clear(userId) { caravan.delete(userId) },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },
