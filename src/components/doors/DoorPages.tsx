@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { entriesInOrder, type Door, type DoorEntry } from '../../data/doors'
+import { entriesInOrder } from '../../data/doors/order'
+import type { Door, DoorEntry } from '../../data/doors/types'
+import type { DoorLite } from '../../data/doors/load'
 import { fa } from '../../lib/format'
 import './doors.css'
 
@@ -36,7 +38,7 @@ export function DoorIndex({ door }: { door: Door }) {
   )
 }
 
-export function DoorEntryPage({ door, entry: e }: { door: Door; entry: DoorEntry }) {
+export function DoorEntryPage({ door, entry: e }: { door: DoorLite; entry: DoorEntry }) {
   const order = entriesInOrder(door)
   const i = order.findIndex((x) => x.slug === e.slug)
   const prev = order[i - 1]

@@ -1,15 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DoorIndex } from '../../components/doors/DoorPages'
-import { doorByKey } from '../../data/doors'
+import { loadDoor } from '../../data/doors/load'
 import { seo } from '../../lib/seo'
 
-const door = doorByKey('languages')!
-
 export const Route = createFileRoute('/languages/')({
-  head: () => seo({ title: door.metaTitle, description: door.metaDescription, path: door.path }),
+  loader: async () => ({ door: await loadDoor('languages') }),
+  head: ({ loaderData: d }) => (d ? seo({ title: d.door.metaTitle, description: d.door.metaDescription, path: d.door.path }) : {}),
   component: Page,
 })
 
 function Page() {
-  return <DoorIndex door={door} />
+  return <DoorIndex door={Route.useLoaderData().door} />
 }

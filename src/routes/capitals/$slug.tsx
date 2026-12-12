@@ -1,20 +1,19 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DoorEntryPage } from '../../components/doors/DoorPages'
-import { doorByKey, entryBySlug, entryDescription } from '../../data/doors'
+import { entryDescription } from '../../data/doors/description'
+import { loadEntry } from '../../data/doors/load'
 import { seo } from '../../lib/seo'
 import { breadcrumbList, ldScript } from '../../lib/structuredData'
 
-const door = doorByKey('capitals')!
-
 export const Route = createFileRoute('/capitals/$slug')({
-  loader: ({ params }) => {
-    const entry = entryBySlug(door, params.slug)
-    if (!entry) throw notFound()
-    return { entry }
+  loader: async ({ params }) => {
+    const found = await loadEntry('capitals', params.slug)
+    if (!found) throw notFound()
+    return found
   },
   head: ({ loaderData: d }) => {
     if (!d) return {}
-    const e = d.entry
+    const { door, entry: e } = d
     const path = `${door.path}/${e.slug}`
     return {
       ...seo({ title: `${e.name}: ${door.label}`, description: entryDescription(e), path }),
@@ -25,5 +24,6 @@ export const Route = createFileRoute('/capitals/$slug')({
 })
 
 function Page() {
-  return <DoorEntryPage door={door} entry={Route.useLoaderData().entry} />
+  const d = Route.useLoaderData()
+  return <DoorEntryPage door={d.door} entry={d.entry} />
 }
