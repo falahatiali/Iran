@@ -88,6 +88,10 @@ import { Route as HistoriansSlugRouteImport } from './routes/historians/$slug'
 import { Route as InscriptionsIndexRouteImport } from './routes/inscriptions/index'
 import { Route as InscriptionsSlugRouteImport } from './routes/inscriptions/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
+import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
+import { Route as LanguagesSlugRouteImport } from './routes/languages/$slug'
+import { Route as LawIndexRouteImport } from './routes/law/index'
+import { Route as LawSlugRouteImport } from './routes/law/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as MedalsIndexRouteImport } from './routes/medals/index'
@@ -96,8 +100,12 @@ import { Route as MythsIndexRouteImport } from './routes/myths/index'
 import { Route as MythsSlugRouteImport } from './routes/myths/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
 import { Route as NameSlugRouteImport } from './routes/name/$slug'
+import { Route as NeighborsIndexRouteImport } from './routes/neighbors/index'
+import { Route as NeighborsSlugRouteImport } from './routes/neighbors/$slug'
 import { Route as NuqalIndexRouteImport } from './routes/nuqal/index'
 import { Route as NuqalFeedDotxmlRouteImport } from './routes/nuqal/feed[.]xml'
+import { Route as OwnershipIndexRouteImport } from './routes/ownership/index'
+import { Route as OwnershipSlugRouteImport } from './routes/ownership/$slug'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
 import { Route as PoetsIndexRouteImport } from './routes/poets/index'
@@ -565,6 +573,26 @@ const KingSlugRoute = KingSlugRouteImport.update({
   path: '/king/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LanguagesIndexRoute = LanguagesIndexRouteImport.update({
+  id: '/languages/',
+  path: '/languages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LanguagesSlugRoute = LanguagesSlugRouteImport.update({
+  id: '/languages/$slug',
+  path: '/languages/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawIndexRoute = LawIndexRouteImport.update({
+  id: '/law/',
+  path: '/law/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LawSlugRoute = LawSlugRouteImport.update({
+  id: '/law/$slug',
+  path: '/law/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryIndexRoute = LibraryIndexRouteImport.update({
   id: '/library/',
   path: '/library/',
@@ -605,6 +633,16 @@ const NameSlugRoute = NameSlugRouteImport.update({
   path: '/name/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NeighborsIndexRoute = NeighborsIndexRouteImport.update({
+  id: '/neighbors/',
+  path: '/neighbors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborsSlugRoute = NeighborsSlugRouteImport.update({
+  id: '/neighbors/$slug',
+  path: '/neighbors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NuqalIndexRoute = NuqalIndexRouteImport.update({
   id: '/nuqal/',
   path: '/nuqal/',
@@ -613,6 +651,16 @@ const NuqalIndexRoute = NuqalIndexRouteImport.update({
 const NuqalFeedDotxmlRoute = NuqalFeedDotxmlRouteImport.update({
   id: '/nuqal/feed.xml',
   path: '/nuqal/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnershipIndexRoute = OwnershipIndexRouteImport.update({
+  id: '/ownership/',
+  path: '/ownership/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnershipSlugRoute = OwnershipSlugRouteImport.update({
+  id: '/ownership/$slug',
+  path: '/ownership/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PassportIndexRoute = PassportIndexRouteImport.update({
@@ -1041,11 +1089,15 @@ export interface FileRoutesByFullPath {
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
+  '/languages/$slug': typeof LanguagesSlugRoute
+  '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
+  '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
+  '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -1075,11 +1127,15 @@ export interface FileRoutesByFullPath {
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
+  '/languages/': typeof LanguagesIndexRoute
+  '/law/': typeof LawIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
+  '/neighbors/': typeof NeighborsIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
+  '/ownership/': typeof OwnershipIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -1200,11 +1256,15 @@ export interface FileRoutesByTo {
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
+  '/languages/$slug': typeof LanguagesSlugRoute
+  '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
+  '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
+  '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -1234,11 +1294,15 @@ export interface FileRoutesByTo {
   '/heritage': typeof HeritageIndexRoute
   '/historians': typeof HistoriansIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
+  '/languages': typeof LanguagesIndexRoute
+  '/law': typeof LawIndexRoute
   '/library': typeof LibraryIndexRoute
   '/medals': typeof MedalsIndexRoute
   '/myths': typeof MythsIndexRoute
   '/name': typeof NameIndexRoute
+  '/neighbors': typeof NeighborsIndexRoute
   '/nuqal': typeof NuqalIndexRoute
+  '/ownership': typeof OwnershipIndexRoute
   '/passport': typeof PassportIndexRoute
   '/poets': typeof PoetsIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
@@ -1362,11 +1426,15 @@ export interface FileRoutesById {
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
+  '/languages/$slug': typeof LanguagesSlugRoute
+  '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
+  '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
+  '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -1396,11 +1464,15 @@ export interface FileRoutesById {
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
+  '/languages/': typeof LanguagesIndexRoute
+  '/law/': typeof LawIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
+  '/neighbors/': typeof NeighborsIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
+  '/ownership/': typeof OwnershipIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -1525,11 +1597,15 @@ export interface FileRouteTypes {
     | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
+    | '/languages/$slug'
+    | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
     | '/myths/$slug'
     | '/name/$slug'
+    | '/neighbors/$slug'
     | '/nuqal/feed.xml'
+    | '/ownership/$slug'
     | '/place/$slug'
     | '/poets/$slug'
     | '/province/$slug'
@@ -1559,11 +1635,15 @@ export interface FileRouteTypes {
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
+    | '/languages/'
+    | '/law/'
     | '/library/'
     | '/medals/'
     | '/myths/'
     | '/name/'
+    | '/neighbors/'
     | '/nuqal/'
+    | '/ownership/'
     | '/passport/'
     | '/poets/'
     | '/shahnameh/'
@@ -1684,11 +1764,15 @@ export interface FileRouteTypes {
     | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
+    | '/languages/$slug'
+    | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
     | '/myths/$slug'
     | '/name/$slug'
+    | '/neighbors/$slug'
     | '/nuqal/feed.xml'
+    | '/ownership/$slug'
     | '/place/$slug'
     | '/poets/$slug'
     | '/province/$slug'
@@ -1718,11 +1802,15 @@ export interface FileRouteTypes {
     | '/heritage'
     | '/historians'
     | '/inscriptions'
+    | '/languages'
+    | '/law'
     | '/library'
     | '/medals'
     | '/myths'
     | '/name'
+    | '/neighbors'
     | '/nuqal'
+    | '/ownership'
     | '/passport'
     | '/poets'
     | '/shahnameh'
@@ -1845,11 +1933,15 @@ export interface FileRouteTypes {
     | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
+    | '/languages/$slug'
+    | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
     | '/myths/$slug'
     | '/name/$slug'
+    | '/neighbors/$slug'
     | '/nuqal/feed.xml'
+    | '/ownership/$slug'
     | '/place/$slug'
     | '/poets/$slug'
     | '/province/$slug'
@@ -1879,11 +1971,15 @@ export interface FileRouteTypes {
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
+    | '/languages/'
+    | '/law/'
     | '/library/'
     | '/medals/'
     | '/myths/'
     | '/name/'
+    | '/neighbors/'
     | '/nuqal/'
+    | '/ownership/'
     | '/passport/'
     | '/poets/'
     | '/shahnameh/'
@@ -2001,11 +2097,15 @@ export interface RootRouteChildren {
   HistoriansSlugRoute: typeof HistoriansSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
+  LanguagesSlugRoute: typeof LanguagesSlugRoute
+  LawSlugRoute: typeof LawSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
   MythsSlugRoute: typeof MythsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
+  NeighborsSlugRoute: typeof NeighborsSlugRoute
   NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
+  OwnershipSlugRoute: typeof OwnershipSlugRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   PoetsSlugRoute: typeof PoetsSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
@@ -2032,11 +2132,15 @@ export interface RootRouteChildren {
   HeritageIndexRoute: typeof HeritageIndexRoute
   HistoriansIndexRoute: typeof HistoriansIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
+  LanguagesIndexRoute: typeof LanguagesIndexRoute
+  LawIndexRoute: typeof LawIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
   MythsIndexRoute: typeof MythsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
+  NeighborsIndexRoute: typeof NeighborsIndexRoute
   NuqalIndexRoute: typeof NuqalIndexRoute
+  OwnershipIndexRoute: typeof OwnershipIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
   PoetsIndexRoute: typeof PoetsIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
@@ -2647,6 +2751,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/languages/': {
+      id: '/languages/'
+      path: '/languages'
+      fullPath: '/languages/'
+      preLoaderRoute: typeof LanguagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/languages/$slug': {
+      id: '/languages/$slug'
+      path: '/languages/$slug'
+      fullPath: '/languages/$slug'
+      preLoaderRoute: typeof LanguagesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/law/': {
+      id: '/law/'
+      path: '/law'
+      fullPath: '/law/'
+      preLoaderRoute: typeof LawIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/law/$slug': {
+      id: '/law/$slug'
+      path: '/law/$slug'
+      fullPath: '/law/$slug'
+      preLoaderRoute: typeof LawSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/': {
       id: '/library/'
       path: '/library'
@@ -2703,6 +2835,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NameSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/neighbors/': {
+      id: '/neighbors/'
+      path: '/neighbors'
+      fullPath: '/neighbors/'
+      preLoaderRoute: typeof NeighborsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighbors/$slug': {
+      id: '/neighbors/$slug'
+      path: '/neighbors/$slug'
+      fullPath: '/neighbors/$slug'
+      preLoaderRoute: typeof NeighborsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nuqal/': {
       id: '/nuqal/'
       path: '/nuqal'
@@ -2715,6 +2861,20 @@ declare module '@tanstack/react-router' {
       path: '/nuqal/feed.xml'
       fullPath: '/nuqal/feed.xml'
       preLoaderRoute: typeof NuqalFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ownership/': {
+      id: '/ownership/'
+      path: '/ownership'
+      fullPath: '/ownership/'
+      preLoaderRoute: typeof OwnershipIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ownership/$slug': {
+      id: '/ownership/$slug'
+      path: '/ownership/$slug'
+      fullPath: '/ownership/$slug'
+      preLoaderRoute: typeof OwnershipSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/passport/': {
@@ -3310,11 +3470,15 @@ const rootRouteChildren: RootRouteChildren = {
   HistoriansSlugRoute: HistoriansSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
   KingSlugRoute: KingSlugRoute,
+  LanguagesSlugRoute: LanguagesSlugRoute,
+  LawSlugRoute: LawSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   MedalsSlugRoute: MedalsSlugRoute,
   MythsSlugRoute: MythsSlugRoute,
   NameSlugRoute: NameSlugRoute,
+  NeighborsSlugRoute: NeighborsSlugRoute,
   NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
+  OwnershipSlugRoute: OwnershipSlugRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   PoetsSlugRoute: PoetsSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
@@ -3341,11 +3505,15 @@ const rootRouteChildren: RootRouteChildren = {
   HeritageIndexRoute: HeritageIndexRoute,
   HistoriansIndexRoute: HistoriansIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,
+  LanguagesIndexRoute: LanguagesIndexRoute,
+  LawIndexRoute: LawIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
   MythsIndexRoute: MythsIndexRoute,
   NameIndexRoute: NameIndexRoute,
+  NeighborsIndexRoute: NeighborsIndexRoute,
   NuqalIndexRoute: NuqalIndexRoute,
+  OwnershipIndexRoute: OwnershipIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
   PoetsIndexRoute: PoetsIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,

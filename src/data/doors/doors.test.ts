@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { dynasties } from '../dynasties'
 import { HERITAGE } from '../heritage'
 import { WOMEN } from '../women'
+import { WORDS } from '../words'
 import { INSCRIPTIONS } from '../inscriptions'
 import { places } from '../places'
 import { kingPaths } from '../../lib/publicPaths'
@@ -32,6 +33,7 @@ test('every entry has facts, text, references, working links and a good meta des
     ...Object.keys(places).map((s) => `/place/${s}`),
     ...HERITAGE.map((h) => `/heritage/${h.slug}`),
     ...WOMEN.map((w) => `/women/${w.slug}`),
+    ...WORDS.map((w) => `/words/${w.slug}`),
     ...INSCRIPTIONS.map((i) => `/inscriptions/${i.slug}`),
     ...DOORS.flatMap((d) => [d.path, ...d.entries.map((e) => `${d.path}/${e.slug}`)]),
   ])
