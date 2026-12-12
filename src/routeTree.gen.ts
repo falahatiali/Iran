@@ -46,6 +46,7 @@ import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
 import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
+import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
 import { Route as CalendarAnniversariesDoticsRouteImport } from './routes/calendar/anniversaries[.]ics'
 import { Route as CityIndexRouteImport } from './routes/city/index'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
@@ -306,6 +307,11 @@ const BirthdayCompareRoute = BirthdayCompareRouteImport.update({
 const BirthdayYearRoute = BirthdayYearRouteImport.update({
   id: '/birthday/year',
   path: '/birthday/year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarIndexRoute = CalendarIndexRouteImport.update({
+  id: '/calendar/',
+  path: '/calendar/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarAnniversariesDoticsRoute =
@@ -762,6 +768,7 @@ export interface FileRoutesByFullPath {
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -875,6 +882,7 @@ export interface FileRoutesByTo {
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
+  '/calendar': typeof CalendarIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
@@ -991,6 +999,7 @@ export interface FileRoutesById {
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -1108,6 +1117,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
+    | '/calendar/'
     | '/city/'
     | '/civilizations/'
     | '/festivals/'
@@ -1221,6 +1231,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin'
     | '/birthday'
+    | '/calendar'
     | '/city'
     | '/civilizations'
     | '/festivals'
@@ -1336,6 +1347,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
+    | '/calendar/'
     | '/city/'
     | '/civilizations/'
     | '/festivals/'
@@ -1444,6 +1456,7 @@ export interface RootRouteChildren {
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   UUsernameRoute: typeof UUsernameRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
+  CalendarIndexRoute: typeof CalendarIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
@@ -1754,6 +1767,13 @@ declare module '@tanstack/react-router' {
       path: '/birthday/year'
       fullPath: '/birthday/year'
       preLoaderRoute: typeof BirthdayYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar/': {
+      id: '/calendar/'
+      path: '/calendar'
+      fullPath: '/calendar/'
+      preLoaderRoute: typeof CalendarIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar/anniversaries.ics': {
@@ -2384,6 +2404,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   UUsernameRoute: UUsernameRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
+  CalendarIndexRoute: CalendarIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,

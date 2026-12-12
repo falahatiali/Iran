@@ -269,6 +269,7 @@ CREATE TABLE game_days (
   data TEXT NOT NULL,
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (user_id, game, day)
+)`,
   },
   {
     // The caravan's journey of a signed-in reader (path, fire, camp): one small document per account. Additive

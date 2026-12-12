@@ -1,0 +1,147 @@
+/* «تقویم و ساعت»: a night panel of lapis and gold, the same in light and dark. It moves only transform and opacity, and
+ * every motion stops under prefers-reduced-motion. Colours are the home page's own. */
+.al :where(a, button, input, select):focus-visible { outline: 3px solid var(--al-gold-hi); outline-offset: 2px; border-radius: .5rem; }
+.al a { color: var(--al-gold-hi); text-underline-offset: .2em; }
+.al h3, .al p { margin: 0; }
+.al p { text-align: start; }
+.al-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .04em; color: var(--al-gold-hi); }
+.al-fine { font-size: .74rem; color: var(--al-muted); line-height: 1.8; }
+
+.al-live { display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'clock' 'month' 'panel' 'conv' 'world'; }
+.al-live > .al-clock { grid-area: clock; } .al-live > .al-month { grid-area: month; } .al-live > .al-panel { grid-area: panel; } .al-live > .al-conv { grid-area: conv; } .al-live > .al-world { grid-area: world; }
+@media (min-width: 760px) { .al-live { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'clock month' 'panel conv' 'world world'; } }
+@media (min-width: 1180px) { .al-live { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: 'clock month panel' 'conv conv conv' 'world world world'; }
+  .al-conv { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; } .al-conv > .al-kicker, .al-conv > h3, .al-conv > .al-seg, .al-conv > .al-fields, .al-conv > .al-link-btn { grid-column: 1; } .al-conv > .al-result, .al-conv > .al-error { grid-column: 2; grid-row: 1 / span 4; } }
+.al-clock, .al-month, .al-panel, .al-conv, .al-world { border: 1px solid var(--al-line); border-radius: 1rem; background: var(--al-card); padding: 1rem; min-inline-size: 0; }
+
+/* the clock */
+.al-clock { display: grid; justify-items: center; align-content: center; gap: .8rem; text-align: center; background: linear-gradient(180deg, rgb(15 31 75 / .65), rgb(10 16 36 / .35)); }
+.al-dial { position: relative; inline-size: clamp(14.5rem, 62vw, 17.5rem); aspect-ratio: 1; display: grid; place-items: center; }
+.al-ring { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.al-star rect { fill: none; stroke: var(--al-gold); stroke-opacity: .22; stroke-width: .6; }
+.al-star { transform-origin: 100px 100px; animation: al-turn 240s linear infinite; }
+@keyframes al-turn { to { transform: rotate(360deg); } }
+.al-tick { stroke: rgb(246 239 225 / .22); stroke-width: 1; stroke-linecap: round; transition: stroke .25s; }
+.al-tick.is-long { stroke: rgb(246 239 225 / .4); stroke-width: 1.6; }
+.al-tick.is-on { stroke: var(--al-gold); }
+.al-tick.is-now { stroke: var(--al-gold-hi); stroke-width: 2.4; filter: drop-shadow(0 0 3px rgb(242 214 139 / .9)); }
+.al-time { position: relative; display: flex; align-items: baseline; justify-content: center; gap: .25rem; color: #fbf6ea; font-weight: 900; line-height: 1; text-shadow: 0 0 24px rgb(201 150 44 / .35); }
+.al-hm { font-size: clamp(2.4rem, 11vw, 3.1rem); }
+.al-sec { font-size: clamp(1.1rem, 5vw, 1.4rem); color: var(--al-gold-hi); font-weight: 700; }
+.al-dg { display: inline-block; inline-size: .62em; text-align: center; } .al-colon { display: inline-block; inline-size: .3em; text-align: center; opacity: .8; }
+.al-zone { position: absolute; inset-block-end: 22%; inset-inline: 0; text-align: center !important; font-size: .74rem; color: var(--al-muted); }
+.al-dates { display: grid; gap: .25rem; justify-items: center; min-block-size: 8rem; align-content: start; }
+.al-weekday { font-size: .95rem; font-weight: 700; color: var(--al-gold-hi); text-align: center !important; }
+.al-jalali { font-size: clamp(1.5rem, 6vw, 1.9rem); font-weight: 900; line-height: 1.5; text-align: center !important; }
+.al-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; list-style: none; margin: .3rem 0 0; padding: 0; }
+.al-chips li { display: inline-flex; gap: .45rem; align-items: baseline; padding: .3rem .8rem; border: 1px solid var(--al-line); border-radius: 999px; font-size: .88rem; background: rgb(10 16 36 / .45); }
+.al-chips li span { font-size: .7rem; color: var(--al-gold-hi); font-weight: 800; }
+.al-chips abbr { text-decoration: none; cursor: help; color: var(--al-gold-hi); }
+
+/* the month */
+.al-month { display: grid; gap: .7rem; align-content: start; }
+.al-month-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; }
+.al-nav { display: flex; gap: .3rem; }
+.al-nav-btn { inline-size: 2.5rem; block-size: 2.5rem; border-radius: .7rem; border: 1px solid var(--al-line); background: rgb(10 16 36 / .5); color: var(--al-ivory); font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.al-nav-btn:hover { background: rgb(201 150 44 / .22); border-color: var(--al-gold); }
+.al-month-title { text-align: center; }
+.al-month-title h3 { font-size: 1.35rem; font-weight: 900; }
+.al-month-title p { font-size: .72rem; color: var(--al-muted); text-align: center !important; line-height: 1.7; }
+.al-week, .al-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.al-week span { text-align: center; font-size: .78rem; font-weight: 800; color: var(--al-gold-hi); padding-block: .3rem; }
+.al-week .is-fri { color: var(--al-verm); }
+.al-day { position: relative; aspect-ratio: 1 / 1.02; min-block-size: 2.7rem; display: grid; place-items: center; border-radius: .7rem; border: 1px solid transparent; background: rgb(246 239 225 / .04); color: var(--al-ivory); cursor: pointer; font: inherit; padding: 0; transition: background-color .2s, border-color .2s, transform .2s; }
+.al-day b { font-size: 1.05rem; font-weight: 800; }
+.al-day i { position: absolute; font-style: normal; font-size: .58rem; color: rgb(246 239 225 / .55); line-height: 1; }
+.al-day .al-g { inset-block-end: .25rem; inset-inline-start: .3rem; direction: ltr; } .al-day .al-h { inset-block-end: .25rem; inset-inline-end: .3rem; }
+.al-day:hover { background: rgb(201 150 44 / .16); }
+.al-day.is-off b { color: var(--al-verm); }
+.al-dot { position: absolute; inset-block-start: .28rem; inset-inline-start: 50%; transform: translateX(-50%); inline-size: .3rem; block-size: .3rem; border-radius: 50%; background: var(--al-gold); }
+.al-day.is-off .al-dot { background: var(--al-verm); }
+.al-day.is-today { border-color: var(--al-gold-hi); box-shadow: 0 0 0 1px rgb(242 214 139 / .5) inset, 0 0 14px -2px rgb(242 214 139 / .5); }
+.al-day.is-sel { background: linear-gradient(160deg, #d9a93a, #a97a14); color: #1a1405; border-color: #f2d68b; }
+.al-day.is-sel b, .al-day.is-sel.is-off b { color: #1a1405; } .al-day.is-sel i { color: rgb(26 20 5 / .75); } .al-day.is-sel .al-dot { background: #1a1405; }
+.al-today-btn, .al-link-btn { justify-self: center; min-block-size: 2.5rem; padding-inline: 1.2rem; border-radius: 999px; border: 1px solid var(--al-gold); background: transparent; color: var(--al-gold-hi); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; transition: background-color .2s; }
+.al-today-btn:hover:not(:disabled), .al-link-btn:hover { background: rgb(201 150 44 / .2); }
+.al-today-btn:disabled { opacity: .4; cursor: default; }
+
+/* the day opened */
+.al-panel { display: grid; gap: .9rem; align-content: start; }
+.al-panel h3 { font-size: 1.3rem; font-weight: 900; line-height: 1.6; }
+.al-off { color: var(--al-verm); }
+.al-panel-dates { font-size: .88rem; color: var(--al-muted); }
+.al-ancient { margin-block-start: .5rem !important; font-size: .82rem; line-height: 1.9; color: var(--al-muted); padding: .5rem .7rem; border-inline-start: 2px solid var(--al-gold); background: rgb(201 150 44 / .08); border-radius: .3rem; }
+.al-ancient b { color: var(--al-gold-hi); }
+.al-occs, .al-hist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.al-occ { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; padding: .6rem .7rem; border-radius: .7rem; background: rgb(10 16 36 / .45); border: 1px solid rgb(227 184 80 / .16); }
+.al-occ-kind { grid-row: span 2; align-self: start; font-size: .66rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px; background: rgb(201 150 44 / .2); color: var(--al-gold-hi); white-space: nowrap; margin-block-start: .2rem; }
+.al-occ.k-holiday .al-occ-kind { background: rgb(239 122 102 / .2); color: var(--al-verm); }
+.al-occ.k-world .al-occ-kind { background: rgb(46 196 182 / .16); color: #8be6dc; }
+.al-occ-title { font-weight: 700; line-height: 1.8; } .al-occ-title a { text-decoration: none; border-block-end: 1px solid rgb(242 214 139 / .5); }
+.al-occ-sub, .al-occ-src { grid-column: 2; font-size: .72rem; color: var(--al-muted); line-height: 1.7; } .al-occ-src a { color: inherit; }
+.al-none { font-size: .88rem; color: var(--al-muted); line-height: 1.9; }
+.al-hist { display: grid; gap: .55rem; padding-block-start: .8rem; border-block-start: 1px solid var(--al-line); }
+.al-hist li { display: grid; gap: .1rem; font-size: .9rem; line-height: 1.8; }
+.al-h-when { font-size: .72rem; color: var(--al-gold-hi); font-weight: 700; }
+.al-more { font-size: .85rem; font-weight: 700; }
+
+/* the converter */
+.al-conv { display: grid; gap: .8rem; align-content: start; }
+.al-conv h3 { font-size: 1.2rem; font-weight: 900; }
+.al-seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: .2rem; border: 1px solid var(--al-line); border-radius: 999px; background: rgb(10 16 36 / .5); }
+.al-seg button { min-block-size: 2.5rem; border-radius: 999px; border: 0; background: transparent; color: var(--al-ivory); font: inherit; font-weight: 700; cursor: pointer; transition: background-color .2s; }
+.al-seg button.is-on { background: linear-gradient(160deg, #d9a93a, #a97a14); color: #1a1405; }
+.al-fields { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) 5.6rem; gap: .5rem; }
+.al-fields label { display: grid; gap: .2rem; font-size: .74rem; color: var(--al-gold-hi); font-weight: 700; }
+.al-fields input, .al-fields select { min-block-size: 2.9rem; inline-size: 100%; border-radius: .7rem; border: 1px solid var(--al-line); background: rgb(10 16 36 / .6); color: var(--al-ivory); font: inherit; font-size: 1rem; padding-inline: .7rem; text-align: center; }
+.al-fields select { text-align: start; }
+.al-fields [aria-invalid='true'] { border-color: var(--al-verm); }
+.al-result { display: grid; gap: .5rem; padding: .8rem; border-radius: .8rem; background: rgb(10 16 36 / .45); border: 1px solid rgb(227 184 80 / .2); }
+.al-result-day { font-weight: 700; color: var(--al-gold-hi); font-size: .9rem; }
+.al-result dl { display: grid; gap: .35rem; margin: 0; }
+.al-result dl div { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding: .35rem .6rem; border-radius: .5rem; }
+.al-result dl div.is-in { background: rgb(201 150 44 / .14); }
+.al-result dt { font-size: .76rem; color: var(--al-muted); } .al-result dd { margin: 0; font-weight: 800; font-size: 1.02rem; }
+.al-result-occ { font-size: .82rem; color: var(--al-muted); }
+.al-error { padding: .7rem .9rem; border-radius: .7rem; background: rgb(239 122 102 / .14); color: #ffb8aa; font-size: .9rem; }
+
+/* the world */
+.al-world { display: grid; gap: .9rem; }
+.al-world-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .4rem 1rem; }
+.al-world-head h3 { font-size: 1.25rem; font-weight: 900; }
+.al-cities { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (min-width: 640px) { .al-cities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .al-cities { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.al-city { display: grid; gap: .3rem; padding: .75rem .8rem; border-radius: .9rem; border: 1px solid rgb(227 184 80 / .2); background: rgb(10 16 36 / .45); }
+.al-city.is-day { background: linear-gradient(180deg, rgb(201 150 44 / .16), rgb(10 16 36 / .45)); }
+.al-city-top { display: flex; justify-content: space-between; align-items: start; gap: .4rem; }
+.al-city-name { font-weight: 800; display: grid; line-height: 1.5; } .al-city-name small { font-weight: 400; font-size: .7rem; color: var(--al-muted); }
+.al-city-ico svg { inline-size: 1.4rem; block-size: 1.4rem; fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round; display: block; }
+.is-day .al-city-ico { color: var(--al-gold-hi); } .is-night .al-city-ico { color: #9fb4ff; } .is-night .al-city-ico svg { fill: currentcolor; stroke: none; }
+.al-city-time { font-size: 1.7rem; font-weight: 900; line-height: 1.3; text-align: start !important; letter-spacing: .02em; }
+.al-band { position: relative; block-size: .3rem; border-radius: 999px; background: linear-gradient(90deg, #1a2a63 0%, #1a2a63 22%, #d9a93a 30%, #f2d68b 50%, #d9a93a 70%, #1a2a63 78%, #1a2a63 100%); }
+.al-band i { position: absolute; inset-block-start: 50%; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #fff; border: 2px solid var(--al-night); transform: translate(-50%, -50%); transition: inset-inline-start 1s linear; }
+[dir='rtl'] .al-band i { transform: translate(50%, -50%); }
+.al-city-date { font-size: .78rem; color: var(--al-ivory); } .al-city-date b { color: var(--al-gold-hi); }
+.al-city-off { font-size: .72rem; color: var(--al-muted); }
+
+/* its place on the home page and on /calendar */
+@media (prefers-reduced-motion: reduce) { .al-star, .al-skel { animation: none; } .al-tick, .al-band i, .al-day { transition: none; } }
+
+/* the guide that reads to search engines and to readers who like lists */
+.al-guide { max-inline-size: 76rem; margin: 2.5rem auto 0; padding-inline: 1rem; }
+.al-guide h2 { font-size: 1.5rem; font-weight: 900; margin: 0 0 .6rem; }
+.al-guide > p { line-height: 2.1; max-inline-size: 60rem; text-align: justify; margin: 0 0 1rem; }
+.al-year { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.al-year section { padding: .9rem 1rem; border: 1px solid var(--al-line, rgb(201 150 44 / .35)); border-radius: 1rem; }
+.al-year h3 { margin: 0 0 .4rem; font-size: 1.05rem; font-weight: 900; }
+.al-year ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; font-size: .9rem; line-height: 1.8; }
+.al-year li b { display: inline-block; min-inline-size: 1.8rem; color: var(--hm-gold-ink, #c9962c); }
+.al-year li.is-off b { color: #c8402a; }
+.al-wrap { min-block-size: 70vh; padding-block: 2rem 4rem; }
+.al-page-head { max-inline-size: 76rem; margin: 0 auto; padding: 1rem 1rem 0; text-align: center; }
+.al-page-head h1 { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 900; margin: .2rem 0 .6rem; }
+.al-page-head p { color: var(--hm-muted); line-height: 2; max-inline-size: 48rem; margin-inline: auto; text-align: center; }
+.al-page-head .al-kicker-page { font-size: .85rem; font-weight: 800; color: var(--hm-gold-ink); }
+.al-fine-page { font-size: .82rem; color: var(--hm-muted); line-height: 2; }
+.al-wrap .al-section { margin-block-start: 1.5rem; }
