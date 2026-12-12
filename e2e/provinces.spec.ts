@@ -54,3 +54,51 @@ test.describe('«ایران من» province pages', () => {
     expect(res.status()).toBe(404)
   })
 })
+
+test.describe('the map on /provinces', () => {
+  test('31 provinces are links on the map and in the list', async ({ page }) => {
+    await page.goto('/provinces')
+    await expect(page.locator('[data-province-shape]')).toHaveCount(31)
+    await expect(page.locator('[data-province-card]')).toHaveCount(31)
+    await expect(page.locator('[data-province-shape="fars"]')).toHaveAttribute('href', '/province/fars')
+  })
+
+  test('a click picks a province, shows its cities, and a city dot opens its page', async ({ page }) => {
+    await page.goto('/provinces')
+    await page.waitForLoadState('networkidle')
+    await page.locator('[data-province-shape="fars"]').click()
+    const panel = page.locator('[data-atlas-panel="fars"]')
+    await expect(panel.locator('h2')).toHaveText('فارس')
+    await expect(page).toHaveURL(/\/provinces$/)
+    await expect(page.locator('[data-city-dot]').first()).toBeVisible()
+    expect(await page.locator('[data-city-dot]').count()).toBeGreaterThan(50)
+    await expect(panel.locator('[data-atlas-go]')).toHaveAttribute('href', '/province/fars')
+    await expect(page.locator('[data-city-chip="shiraz"]')).toHaveAttribute('href', '/city/shiraz')
+    await page.locator('[data-atlas-back]').click()
+    await expect(page.locator('[data-atlas="iran"]')).toBeVisible()
+  })
+
+  test('the keyboard reaches a province and Enter picks it', async ({ page }) => {
+    await page.goto('/provinces')
+    await page.waitForLoadState('networkidle')
+    await page.locator('[data-province-shape="yazd"]').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('[data-atlas-panel="yazd"] h2')).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('[data-atlas="iran"]')).toBeVisible()
+  })
+
+  test('a city page opens from a chip', async ({ page }) => {
+    await page.goto('/provinces')
+    await page.waitForLoadState('networkidle')
+    await page.locator('[data-province-shape="yazd"]').click()
+    await page.locator('[data-city-chip="yazd"]').click()
+    await expect(page).toHaveURL(/\/city\/yazd$/)
+  })
+
+  test('the city list leads to the map', async ({ page }) => {
+    await page.goto('/city')
+    await page.locator('[data-city-map-link]').click()
+    await expect(page).toHaveURL(/\/provinces$/)
+  })
+})
