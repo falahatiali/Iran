@@ -2,6 +2,26 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — «تقویم و ساعت»: today in three calendars, the day's occasions, a date converter and ten world clocks
+
+**Directive:** owner. A calendar block on the home page under the caravan, in the manner of time.ir but with this site's own design, and a page of its own (`/calendar`) that can draw searches. Scope only was taken from time.ir; no design or text.
+
+**Done in this pass**
+
+- Home page: a section «تقویم و ساعت» after the caravan (new visitor or returning). The first HTML holds only a heading and a held space (about 0.5 KB); the live part (`AlmanacLive`, 17 KB of script, its own CSS) loads when the browser is idle. The prerendered page carries no date or time, so the cache is true for every day.
+- `/calendar`: the same panel, with text on where the dates come from, the fixed occasions of the year by month, and the sources, all in the HTML for readers without scripts. Listed in the sitemap and the search.
+- The panel: a clock in Tehran time inside a ring of sixty ticks that fill with the seconds; today in Solar Hijri, Gregorian and lunar Hijri; a Saturday-first month grid (each day with its Gregorian and lunar number, dots for occasions, red for days off, arrow keys, previous/next month and year); the opened day with its occasions and where each comes from, its name in the ancient Iranian calendar, and the dated entries of the site's own dossiers for that day of the year; a converter between the three calendars (Persian digits accepted, days a month does not have are refused); clocks of ten cities (Los Angeles, Toronto, New York, London, Paris, Berlin, Istanbul, Dubai, Beijing, Tokyo) with the distance from Tehran, a day band and «دیروز / فردا», and a card for the reader's own zone when it is none of those.
+- Dates: Solar Hijri uses the existing 33-year rule (`data/festivals/calendar.ts`). Over every day from 1900 to 2100 it equals the Persian calendar of the browser's own `Intl` (73,414 days, no difference). The lunar Hijri is Iran's own: `lib/almanac/hijri.ts` holds the length of every month from Muharram 1265 to Ramadan 1448 (month starts from Roozbeh Pournader's open «qamari» table, CC0, which gathers Iranian almanacs and the Institute of Geophysics' yearly calendars; Shawwal 1447 to Ramadan 1448 from the 1405 calendar). Beyond it the month follows the mean lunation and the page says so with a star (`exact: false`).
+- Occasions (`lib/almanac/occasions.ts`): official holidays and marked days of the official calendar of Iran, lunar religious days (Safar 30 falls on the 29th in a short month), the Iranian festivals the site has pages for (read from the festival catalogue), and UN and UNESCO days. Each names its source.
+- Tests: 18 unit tests (month starts, a day-by-day walk over 650 years, the two Intl checks, Nowruz boundaries for 1300–1500, leap years, refused days, holidays) and `e2e/almanac.spec.ts` (clock ticks, today against Intl, a day opened, converter, ten clocks, home placement, own chunk, reduced motion). The home HTML budget in `e2e/home.spec.ts` went from 108 to 116 KB: the merged branches of today had already taken it to about 109 KB (not the almanac, whose shell is 0.5 KB).
+
+**Not verified / for the owner to check**
+
+- The list of occasions was written from the official calendar's well-known days and was not compared line by line with a published 1405 calendar. Please read it once (`SOLAR`, `LUNAR`, `WORLD` in `lib/almanac/occasions.ts`); wrong entries are the main risk of a page this public. Days the official calendar adds each year (for example anniversaries of a given year) are not in it.
+- The lunar dates after Ramadan 1448 are estimates until the 1406 calendar is published; then extend `MONTHS` and `KNOWN`. How to extend it is in `docs/almanac.md`.
+- Prayer times, sunrise and sunset (time.ir has them) are not built: they need a location and astronomy we have not checked.
+- Not added to the header menu yet (the menu tests count its items); a link from the menu and the footer is the natural next step.
+
 ## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
 
 **Directive:** owner («بهینه‌سازی دیتابیس و لاگ‌ها»), after the site audit found no backup of readers' data, no alert when the site fails, and raw error messages sent to readers. Everything runs inside the app; nothing on the server changes. The how-to is `docs/OPERATIONS.md`.
