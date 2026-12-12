@@ -20,6 +20,8 @@ test('which page earns which stamp, and how much reading it takes', () => {
   assert.deepEqual(stampForPath('/king/cyrus-ii'), { id: 'figure:cyrus-ii', ...READ })
   assert.deepEqual(stampForPath('/birthday/08-09'), { id: 'birthday', ...LOOK })
   assert.deepEqual(stampForPath('/today'), { id: 'today', ...LOOK })
+  assert.deepEqual(stampForPath('/today/09-21'), { id: 'today', ...LOOK })
+  assert.equal(stampForPath('/today/daftar'), null)
   for (const none of ['/', '/era/ancient', '/birthday', '/birthday/year', '/birthday/twin/08-09', '/dynasty/Bad_Slug', '/en/king/cyrus-ii', '/passport', '/quiz']) {
     assert.equal(stampForPath(none), null, none)
   }

@@ -52,7 +52,8 @@ export function stampForPath(path: string): StampRule | null {
   m = /^\/king\/([^/]+)$/.exec(p)
   if (m && SLUG.test(m[1])) return { id: figureStamp(m[1]), ...READ }
   if (/^\/birthday\/\d{2}-\d{2}$/.test(p)) return { id: 'birthday', ...LOOK }
-  if (p === '/today') return { id: 'today', ...LOOK }
+  // «برگ امروز», or the leaf of any day of the year
+  if (p === '/today' || /^\/today\/\d{2}-\d{2}$/.test(p)) return { id: 'today', ...LOOK }
   return null
 }
 

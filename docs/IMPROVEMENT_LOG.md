@@ -22,6 +22,26 @@ A running record of substantial product and research work. Older infrastructure 
 - `src/data/health.test.ts` is a ratchet: today's numbers are the line (283 / 170 rulers, 108 events, 28 dynasties, 8 kings without photo); three must stay at zero. When a number improves, move its line in the same commit.
 - Not done here: per-claim sources for the 215 rulers without a dossier. That needs the sourced rewrite (idea 2); nothing was invented to fill the gap.
 
+## 2026-12-12 — «برگ امروز»: /today as one leaf a day, a page for each of the 366 days, and the reader's book
+
+**Directive:** owner. The «امروز در تاریخ ایران» page was weak in idea and in look: a list, taken from a handful of dossiers, with an exact entry on only 101 days of the year; on the other 265 it showed "nearby days". It borrowed the birthday page's look.
+
+**Done in this pass**
+
+- **One leaf a day.** `/today` is now a leaf of a tear-off wall calendar: the Solar Hijri day large, one thing that happened on this very day told on the front, then the rest of the day in short. The lead is, in order, a leaf written for the day (`src/data/today/leaves.ts`), the day's entry from a dossier of this site, or the most widely covered Wikidata item of that day (the sourced set the birthday pages already use). History comes first: an event before 1979, then a person of the past, then letters, art and science; office-holders and sport go last (`leadRank` in `src/server/today/leaf.ts`).
+- **No borrowed days.** Every one of the 366 days has at least five items of its own in the data, so nothing is taken from a nearby day any more. From 1800 on an item's day is its Solar Hijri day; before that it keeps the source's Gregorian day and the leaf says so.
+- **«نگاه ما» apart.** A written leaf carries the site's reading in its own labelled box, under the account of what happened and above the sources. Two are written, both from the Mashruteh dossier and stating only what it states: 21 Azar (the sugar merchants) and 8 Dey (the Fundamental Law). The rest are to be written month by month.
+- **A page per day.** `/today/MM-DD` (Solar Hijri) is prerendered for every day, with its own title and description, and is in the sitemap (366 new pages). Each leads to yesterday's and tomorrow's leaf; on the reader's own today, tomorrow is shown sealed.
+- **The back of the leaf.** The bayt of the day (the existing card) and doors to the riddle and the quiz. The daily reminder card stays.
+- **«دفتر برگ‌های من»** (`/today/daftar`, noindex). A leaf read for four seconds stays in the reader's book: the year as twelve rows, read leaves filled, days still ahead shown but not offered, a run of days, and a month's seal at twenty leaves. Kept in the browser only (`iiraan-leaves`), and the page says so.
+- **Home.** The «برگ امروز» card on the home page shows the lead of the same leaf and opens `/today`. A leaf page earns the passport's «امروز» stamp like `/today` does.
+
+**Tests.** Unit: the year of 366 keys and its turning, the book (parsing, first reading stands, run, seal), a leaf for every day with a sourced lead of that very day, the order of the lead, the written leaves standing on an entry of their own day (15). E2E (`e2e/today.spec.ts`): the leaf of a fixed day, a day page in the prerendered HTML with its neighbours, a Wikidata lead, 404 for a day that does not exist, and the book.
+
+**Left untouched on purpose:** `TodayInHistory` on `/explore`, the text of the daily reminder messages, the birthday pages (the leaf links to them for the whole list), date conversion and occasions (the calendar page's work). No new analytics event.
+
+**Left for the owner:** the written leaves, month by month; whether the book should go with the account like the caravan; a share card for a leaf.
+
 ## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
 
 **Directive:** owner («بهینه‌سازی دیتابیس و لاگ‌ها»), after the site audit found no backup of readers' data, no alert when the site fails, and raw error messages sent to readers. Everything runs inside the app; nothing on the server changes. The how-to is `docs/OPERATIONS.md`.

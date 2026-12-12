@@ -134,8 +134,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   },
   {
     key: 'today', searchable: true,
-    fa: { path: '/today', label: 'امروز در تاریخ ایران', sub: 'رویدادهای منبع‌دار همین روز سال' },
-    keywords: 'امروز در تاریخ ایران در چنین روزی رویداد روز تاریخ روز today in history on this day',
+    fa: { path: '/today', label: 'برگ امروز', sub: 'هر روز یک برگ از تاریخ ایران، با منبع' },
+    keywords: 'برگ امروز امروز در تاریخ ایران در چنین روزی زادروز درگذشت رویداد روز تاریخ روز today in history on this day',
   },
   {
     key: 'quiz', searchable: true,
