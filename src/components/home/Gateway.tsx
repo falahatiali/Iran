@@ -1,11 +1,12 @@
 /* What follows the road on the home page, server-rendered from the gateway (server/homeApi): the lens the site
- * reads history through, today's leaf beside the daily doors, every other room of the site with its own count, and
- * the guided journeys. Every number is counted from the data. */
+ * reads history through, today's leaf beside the daily doors, the library's shelf, one door to discover a day, every
+ * other room of the site with its own count, the guided journeys and the turning points (./Discovery). Every number is counted from the data. */
 import type { CSSProperties } from 'react'
 import { fa, year } from '../../lib/format'
 import { count, type Gateway as GatewayData, type GatewayLink } from '../../lib/home/gateway'
 import { trackEvent } from '../../lib/metrics'
 import { sitePage } from '../../lib/sitePages'
+import { Discover, DiscoveryBoot, Moments, Shelf } from './Discovery'
 import { Road } from './Road'
 import { TodayLeaf } from './TodayLeaf'
 
@@ -156,8 +157,12 @@ export function Gateway({ g }: { g: GatewayData }) {
       <Road stops={g.road} />
       <Lens />
       <Today g={g} />
+      <DiscoveryBoot />
+      <Shelf books={g.shelf} />
+      <Discover />
       <Rooms g={g} />
       <Journeys g={g} />
+      <Moments />
     </div>
   )
 }

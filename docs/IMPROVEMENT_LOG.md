@@ -2,6 +2,20 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Home page: the library's shelf, a door a day, and «روزهای سرنوشت»
+
+**Directive:** owner. The site has many rooms and a reader does not find them; the library and the long event pages should be seen from the home page, with a few special events always there and the rest changing day by day.
+
+**Done in this pass**
+
+- «قفسهٔ کتاب» (after «امروز در این سایت»): the library's ready books stand on a shelf, each a link to its own page, with one button to `/library`. The list comes from the library registry, so a new ready book appears by itself once its small cover is added under `public/media/home/shelf/`.
+- «امروز این را کشف کن»: one door of the site a day (birthday, riddle, name, city, passport, festivals and so on), and «یکی دیگر نشانم بده» for the next. The dynasty medals get their door here when they are built.
+- «روزهای سرنوشت» (last section, above the footer): five arched cards. Two are fixed (the Dey 1404 memorial and the Constitutional Revolution); three change with the reader's day, in turn, out of eleven: the Mongol invasion, Carrhae, 28 Mordad, Alexander and Darius III, Chaldiran, Valerian's capture, the 2,500-year celebrations, Qadisiyyah and Nahavand, Babylon, Manzikert, Karnal. Every card links to a page that already exists and repeats only what that page says.
+- How the day's choice is made: the home page stays one cached HTML with every card in it. An inline script marks `<html>` before the first paint and CSS shows the chosen cards (`src/lib/home/discovery.ts`); without scripts the first cards stay.
+- Images: five small copies (560×420) of photos the site already credits, and six small covers; all listed in `public/media/ATTRIBUTION.txt`. Cards without a free photo show their year instead.
+- Not changed: the hero, «راه شاهی», the caravan panel, the header and the footer.
+- Tests: `src/lib/home/discovery.test.ts` (every link is a real page and a battle link lands on its battle, credits, the rotation, the inline script against the code) and one e2e test in `e2e/home.spec.ts` (shelf, door, five cards, the next day's three).
+
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
 **Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.

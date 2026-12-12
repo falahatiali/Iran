@@ -11,6 +11,7 @@ import { useVisitorMode } from './useVisitorMode'
 import './home.css'
 import './road.css'
 import './gateway.css'
+import './discovery.css'
 
 const ReturningView = lazy(() => import('./ReturningView'))
 const TestPanel = lazy(() => import('./TestPanel'))

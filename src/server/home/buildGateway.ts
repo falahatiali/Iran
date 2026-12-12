@@ -50,6 +50,7 @@ export async function buildGateway(): Promise<Gateway> {
     events: spread(major, 6).map((e) => ({ id: e.id, title: e.title, year: e.year, dynasty: dynName.get(e.dynastySlug) ?? '' })),
     stories: spread(readyStories, 6).map((s) => ({ href: `/shahnameh/${s.slug}`, title: s.title })),
     books: BOOKS.filter(isReady).map((b) => ({ href: b.href, title: b.title })),
+    shelf: BOOKS.filter(isReady).map((b) => ({ href: b.href, title: b.title, author: b.author, cover: b.slug })),
     names: spread(names, 8).map((n) => ({ href: `/name/${n.slug}`, title: n.name })),
     cities: [...cityIndex].sort((a, b) => (b.pop ?? 0) - (a.pop ?? 0)).slice(0, 8).map((c) => ({ href: `/city/${c.slug}`, title: c.name })),
     journeys: buildJourneys().map((j) => ({ slug: j.slug, title: j.title, pitch: j.pitch, steps: j.steps.length, unit: j.unit, accent: j.accent })),
