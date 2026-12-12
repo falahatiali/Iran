@@ -61,6 +61,7 @@ const CULTURE: NavGroup = {
   sections: [
     { title: 'ادبیات و اسناد', items: [
       page('/library'),
+      page('/words'),
       page('/shahnameh'),
       page('/cylinder'),
       page('/archives'),

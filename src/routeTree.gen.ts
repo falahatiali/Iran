@@ -99,6 +99,8 @@ import { Route as TodayDayRouteImport } from './routes/today/$day'
 import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
+import { Route as WordsIndexRouteImport } from './routes/words/index'
+import { Route as WordsSlugRouteImport } from './routes/words/$slug'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as CitySlugIndexRouteImport } from './routes/city/$slug/index'
@@ -594,6 +596,16 @@ const VersusIndexRoute = VersusIndexRouteImport.update({
   path: '/versus/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WordsIndexRoute = WordsIndexRouteImport.update({
+  id: '/words/',
+  path: '/words/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WordsSlugRoute = WordsSlugRouteImport.update({
+  id: '/words/$slug',
+  path: '/words/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BirthdayCardMdRoute = BirthdayCardMdRouteImport.update({
   id: '/birthday/card/$md',
   path: '/birthday/card/$md',
@@ -892,6 +904,7 @@ export interface FileRoutesByFullPath {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
@@ -909,6 +922,7 @@ export interface FileRoutesByFullPath {
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
+  '/words/': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1025,6 +1039,7 @@ export interface FileRoutesByTo {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
   '/calendar': typeof CalendarIndexRoute
@@ -1042,6 +1057,7 @@ export interface FileRoutesByTo {
   '/tg': typeof TgIndexRoute
   '/today': typeof TodayIndexRoute
   '/versus': typeof VersusIndexRoute
+  '/words': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1161,6 +1177,7 @@ export interface FileRoutesById {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
@@ -1178,6 +1195,7 @@ export interface FileRoutesById {
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
+  '/words/': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1298,6 +1316,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/words/$slug'
     | '/admin/'
     | '/birthday/'
     | '/calendar/'
@@ -1315,6 +1334,7 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/today/'
     | '/versus/'
+    | '/words/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1431,6 +1451,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/words/$slug'
     | '/admin'
     | '/birthday'
     | '/calendar'
@@ -1448,6 +1469,7 @@ export interface FileRouteTypes {
     | '/tg'
     | '/today'
     | '/versus'
+    | '/words'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1566,6 +1588,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/words/$slug'
     | '/admin/'
     | '/birthday/'
     | '/calendar/'
@@ -1583,6 +1606,7 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/today/'
     | '/versus/'
+    | '/words/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1694,6 +1718,7 @@ export interface RootRouteChildren {
   TodayDayRoute: typeof TodayDayRoute
   TodayDaftarRoute: typeof TodayDaftarRoute
   UUsernameRoute: typeof UUsernameRoute
+  WordsSlugRoute: typeof WordsSlugRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
   CalendarIndexRoute: typeof CalendarIndexRoute
   CityIndexRoute: typeof CityIndexRoute
@@ -1709,6 +1734,7 @@ export interface RootRouteChildren {
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
+  WordsIndexRoute: typeof WordsIndexRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -2386,6 +2412,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VersusIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/words/': {
+      id: '/words/'
+      path: '/words'
+      fullPath: '/words/'
+      preLoaderRoute: typeof WordsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/words/$slug': {
+      id: '/words/$slug'
+      path: '/words/$slug'
+      fullPath: '/words/$slug'
+      preLoaderRoute: typeof WordsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/birthday/card/$md': {
       id: '/birthday/card/$md'
       path: '/birthday/card/$md'
@@ -2795,6 +2835,7 @@ const rootRouteChildren: RootRouteChildren = {
   TodayDayRoute: TodayDayRoute,
   TodayDaftarRoute: TodayDaftarRoute,
   UUsernameRoute: UUsernameRoute,
+  WordsSlugRoute: WordsSlugRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
   CalendarIndexRoute: CalendarIndexRoute,
   CityIndexRoute: CityIndexRoute,
@@ -2810,6 +2851,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   TodayIndexRoute: TodayIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
+  WordsIndexRoute: WordsIndexRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,

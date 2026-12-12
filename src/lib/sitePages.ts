@@ -153,6 +153,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'میراث جهانی یونسکو تخت جمشید پاسارگاد شوش چغازنبیل بیستون نقش جهان گنبد قابوس سلطانیه الموت لوت جنگل هیرکانی قنات باغ ایرانی کاروانسرا UNESCO world heritage Iran',
   },
   {
+    key: 'words', searchable: true,
+    fa: { path: '/words', label: 'واژه‌نامهٔ تاریخ', sub: 'ساتراپ، اتابک، تیول، وقف و دیگر واژه‌ها، ساده' },
+    keywords: 'واژه نامه واژه‌نامه معنی واژه ها ساتراپ اتابک تیول وقف خراج کاروانسرا قنات مشروطه اقطاع ایلخان glossary words meaning satrap atabeg waqf',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

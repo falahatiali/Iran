@@ -68,6 +68,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     id: 'library', title: 'ادبیات و اسناد', blurb: 'متن‌ها و سندها، با معنی و منبع.',
     links: [
       { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، خیام، عطار' },
+      { href: '/words', label: 'واژه‌نامهٔ تاریخ', hint: 'ساتراپ، اتابک، تیول، وقف و دیگر واژه‌ها' },
       { href: '/shahnameh', label: 'شاهنامه' },
       { href: '/cylinder', label: 'استوانهٔ کوروش' },
       { href: '/archives', label: 'بایگانی تخت‌جمشید' },
