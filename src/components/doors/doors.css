@@ -44,3 +44,11 @@
 .dr-text p { line-height: 2.1; margin: 0 0 1rem; }
 .dr-list b { color: var(--color-gold-bright); }
 .dr-meta { line-height: 1.9; color: rgb(246 239 225 / .8); font-size: .95rem; }
+
+/* «واژه‌نما»: a hard word shows its meaning on tap or hover */
+.gl { position: relative; }
+.gl-w { all: unset; cursor: help; border-block-end: 1px dotted var(--color-gold-bright); }
+.gl-w:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; border-radius: .2rem; }
+.gl-tip { display: none; position: absolute; inset-inline-start: 0; inset-block-start: 100%; z-index: 20; inline-size: min(18rem, 80vw); margin-block-start: .3rem; padding: .6rem .8rem; border-radius: .8rem; background: #2a2118; border: 1px solid rgb(217 180 90 / .5); font-size: .92rem; line-height: 1.9; color: var(--color-cream, #f6efe1); box-shadow: 0 8px 24px rgb(0 0 0 / .4); }
+.gl-tip a { color: var(--color-gold-bright); text-decoration: underline; }
+.gl:hover .gl-tip, .gl:focus-within .gl-tip { display: block; }

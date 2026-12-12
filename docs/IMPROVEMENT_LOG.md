@@ -2,6 +2,16 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Ten more doors: liberty, debates, primary sources, taxes, water, advice, concessions, answers, name tool, glossary
+
+**Done in this pass**
+
+- Eight new sourced catalogues on the shared door engine (each entry has facts, text, debate where there is one, «نگاه ما» kept apart, links and references): `/liberty` (8 moments), `/debates` (8 open questions), `/primary` (8 documents), `/taxes` (8), `/water` (6), `/advice` (7), `/concessions` (7), `/answers` (20 questions). They are listed in «کاوش» under «گنجینه‌ها», in the search dialog and in `public/llms.txt`.
+- `/cuneiform` («نامت به میخی»): writes a name in Old Persian signs from Persian or Latin letters (`src/lib/cuneiform.ts`, rules from Kent 1953; Kūruš and Dārayavauš are tested against the royal spellings), downloads a card image, shares by `?n=`. It uses the Old Persian font the site already ships; no new asset.
+- «واژه‌نما»: on door entry pages, the first use of each word of the `/words` glossary shows its meaning on hover, focus or tap, with a link to the word. The glossary loads on first need, so the shared bundle does not grow; without script the text is plain (`src/lib/gloss.ts`, `src/components/glossary/Glossed.tsx`).
+- Tests: door tests (links, meta descriptions, groups), gloss and cuneiform unit tests, one e2e for the name tool and the tooltip. The Persian style check is clean.
+- Not verified: the texts are written from the cited references and need a human read, above all numbers in `/taxes` (Herodotus total, Tabari's poll-tax rates, the 1900 loan), the dates of the Gonabad clock and the Zayandeh Rud tradition in `/water`, and the Persian wording of article summaries in `/liberty/mashruteh-rights`. No images were added.
+
 ## 2026-12-12 — Thirty more doors: 23 sourced catalogues and 7 play pages
 
 **Done in this pass**

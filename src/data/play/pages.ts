@@ -16,4 +16,6 @@ export const PLAY_PAGES: readonly PlayPage[] = [
     keywords: 'هفت روز با ایران دوره آموزش مبتدی شروع راهنما course beginner guide seven days' },
   { key: 'classroom', path: '/classroom', label: 'برای معلم‌ها', sub: 'جدول دودمان‌ها و برگهٔ پرسش چاپی برای کلاس، با پاسخنامه',
     keywords: 'معلم کلاس چاپ برگه جدول دودمان پرسش آموزش teacher classroom printable worksheet quiz' },
+  { key: 'cuneiform', path: '/cuneiform', label: 'نامت به میخی', sub: 'نام خودت را به خط میخی پارسی باستان بنویس و تصویرش را بگیر',
+    keywords: 'نامت به میخی خط میخی پارسی باستان نام من بیستون داریوش cuneiform Old Persian script name' },
 ]
