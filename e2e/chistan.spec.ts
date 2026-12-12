@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test'
 import { test, expect, hydrated, progress, tehranIso } from './fixtures'
 import { findGuessable } from '../src/lib/chistan/pick'
-import { guessable, reveal } from '../src/server/daily/chistan'
+import { FIGURES, guessable, reveal } from '../src/server/daily/chistan'
+import { puzzleNumber } from '../src/lib/chistan/game'
 
 /* The day is fixed, not read from the clock: the page's «today» is this Tehran day for every test, so the answer is
  * the same on every run and no run can straddle midnight. The answer comes from the same function the server uses
@@ -10,6 +11,8 @@ const NOW = Date.UTC(2026, 11, 8, 9, 0)
 const TODAY = tehranIso(0, NOW)
 const ANSWER = reveal(TODAY)
 const LIST = guessable()
+const POOL = FIGURES.length
+const ANSWER_START = LIST.find((g) => g.id === ANSWER.id)!.start
 const rulerName = (id: string) => LIST.find((g) => g.id === id)!.name
 /** rulers that are not the answer, with a name that finds each of them (the same name for the answer is never used) */
 const WRONG = LIST.filter((g) => g.id !== ANSWER.id && findGuessable(LIST, g.name).some((h) => h.id === g.id)).map((g) => g.id)
@@ -80,7 +83,7 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator(`#ch-h-${ANSWER.id} button`)).toBeVisible()
   })
 
-  test('a win extends the streak, updates the stats and shares an emoji grid', async ({ page }) => {
+  test('a win extends the streak, updates the stats and shares a spoiler-free text result', async ({ page }) => {
     await captureShare(page)
     await page.goto('/chistan')
     // two earlier daily wins in a row: today's win makes the streak three
@@ -94,7 +97,8 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(end.locator('.ch-end-kicker')).toHaveText(`آفرین! با ${fa(1)} حدس`)
     await expect(end.locator('.ch-answer a')).toHaveText(ANSWER.name)
     expect(await end.locator('.ch-answer a').getAttribute('href')).toMatch(/^\/king\//)
-    await expect(end.locator('.ch-grid')).toHaveText('🟩')
+    await expect(end.locator('.ch-grid .ch-tile')).toHaveCount(1)
+    await expect(end.locator('.ch-grid .ch-tile.is-right')).toHaveCount(1)
     await expect(page.locator('.ch-next .ch-count')).toHaveText(/^[۰-۹]{2}:[۰-۹]{2}:[۰-۹]{2}$/)
 
     const stat = (label: string) => page.locator('.ch-stat-grid div', { has: page.locator('dt', { hasText: new RegExp(`^${label}$`) }) }).locator('dd')
@@ -159,12 +163,16 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await expect(page.locator('.ch-veil img')).toHaveCount(0) // no picture while the riddle is open: it would give the answer away
     await expect(page.locator('.ch-clue.is-open .ch-clue-lead')).toHaveCount(1)
     await expect(page.locator('.ch-clue.is-open .ch-level')).toHaveText('بسیار دشوار')
-    await expect(page.locator('.ch-clue.is-locked')).toHaveCount(5)
+    await expect(page.locator('.ch-step.is-locked')).toHaveCount(5)
+    await expect(page.locator('.ch-step.is-now .ch-step-n')).toHaveText(fa(1))
+    await expect(page.locator('.ch-leaf.is-open')).toHaveCount(1)
     await expect(page.locator('.ch-prize-n')).toContainText(fa(600))
     await guessId(page, WRONG[0])
     await expect(page.locator('.ch-candle.is-lit')).toHaveCount(5)
     await expect(page.locator('.ch-candle.is-out')).toHaveCount(1)
     await expect(page.locator('.ch-ring path.is-on')).toHaveCount(2)
+    await expect(page.locator('.ch-leaf.is-open')).toHaveCount(2)
+    await expect(page.locator('.ch-step.is-now .ch-step-n')).toHaveText(fa(2))
     await expect(page.locator('.ch-clue.is-fresh')).toHaveCount(1)
     await expect(page.locator('.ch-clue.is-fresh .ch-level')).toHaveText('دشوار')
     await expect(page.locator('.ch-prize-n')).toContainText(fa(500))
@@ -221,5 +229,118 @@ test.describe('«چیستان تاریخ» daily game', () => {
     await hydrated(page)
     await guessId(page, ANSWER.id)
     await expect(page.locator('.ch-burst span').first()).toBeAttached()
+  })
+
+  test('the newest clue leads; older ones wait under «سرنخ‌های پیشین»', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await expect(page.locator('.ch-clues.is-older')).toHaveCount(0)
+    await guessId(page, WRONG[0])
+    await guessId(page, WRONG[1])
+    await expect(page.locator('.ch-clues:not(.is-older) .ch-clue')).toHaveCount(1)
+    await expect(page.locator('.ch-clues:not(.is-older) .ch-clue.is-now .ch-clue-n')).toHaveText(fa(3))
+    await expect(page.getByRole('heading', { name: 'سرنخ‌های پیشین' })).toBeVisible()
+    await expect(page.locator('.ch-clues.is-older .ch-clue .ch-clue-n')).toHaveText([fa(2), fa(1)])
+  })
+
+  test('the strip of time narrows with the hints, and the name box says which rulers they rule out', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await expect(page.locator('.ch-time')).toHaveCount(0)
+    // the oldest and the newest ruler that are not the answer: one hint from each side
+    const early = LIST.filter((g) => g.start < ANSWER_START && WRONG.includes(g.id))[5]
+    const late = [...LIST].reverse().find((g) => g.start > ANSWER_START && WRONG.includes(g.id))!
+    await guessId(page, early.id)
+    const strip = page.locator('.ch-time')
+    await expect(strip.locator('.ch-time-say')).toContainText(`پس از ${early.name}`)
+    const inside = (lo: number, hi: number) => LIST.filter((g) => g.start > lo && g.start < hi).length
+    await expect(strip.getByTestId('ch-time-left')).toHaveText(`${fa(inside(early.start, Infinity))} فرمانروا در این بازه`)
+    await guessId(page, late.id)
+    await expect(strip.locator('.ch-time-say')).toContainText(`میان ${early.name} و ${late.name}`)
+    await expect(strip.getByTestId('ch-time-left')).toHaveText(`${fa(inside(early.start, late.start))} فرمانروا در این بازه`)
+    await expect(strip.locator('.ch-time-bar i')).toHaveCount(2)
+    // a ruler who came to power before the first guess is offered, but marked as ruled out
+    const out = LIST.find((g) => g.start < early.start && findGuessable(LIST, g.name).some((h) => h.id === g.id))
+    if (out) {
+      await page.locator('#ch-q').fill(out.name)
+      await expect(page.locator(`#ch-h-${out.id}`)).toHaveClass(/is-out/)
+      await expect(page.locator(`#ch-h-${out.id} small`)).toContainText('بیرون از بازهٔ زمانی')
+    }
+    // the answer itself is never marked
+    await page.locator('#ch-q').fill(ANSWER.name)
+    await expect(page.locator(`#ch-h-${ANSWER.id}`)).not.toHaveClass(/is-out/)
+  })
+
+  test('after a win: the seal, the figure with doors to the dossier and the dynasty, the record and the hall', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await guessId(page, WRONG[0])
+    await guessId(page, ANSWER.id)
+    const end = page.locator('.ch-end.is-won')
+    await expect(end.locator('.ch-stamp')).toHaveText('گشوده شد')
+    await expect(end.locator('.ch-grid .ch-tile')).toHaveCount(2)
+    await expect(end.locator('.ch-candles-left')).toHaveText(`${fa(5)} شمع از ${fa(6)} روشن ماند`)
+    await expect(page.locator('.ch-leaf.is-open')).toHaveCount(6)
+    const dossier = end.locator('.ch-dossier')
+    await expect(dossier.getByRole('link', { name: 'خواندن پرونده' })).toHaveAttribute('href', ANSWER.href)
+    await expect(dossier.getByRole('link', { name: ANSWER.dynasty, exact: true })).toHaveAttribute('href', ANSWER.dynastyHref!)
+    if (ANSWER.about) await expect(dossier.locator('.ch-about')).toHaveText(ANSWER.about)
+    await expect(dossier.locator('.ch-onward a[href="/quiz"]')).toBeVisible()
+    // an earlier puzzle is still open: the newest one is offered
+    await expect(dossier.locator('.ch-onward a').first()).toHaveAttribute('href', new RegExp(`/chistan\\?d=${tehranIso(-1, NOW)}`))
+    // every clue is shown again, in order, and nothing waits to be typed
+    await expect(page.locator('.ch-clue .ch-clue-n')).toHaveText([1, 2, 3, 4, 5, 6].map(fa))
+    await expect(page.locator('.ch-time')).toHaveCount(0)
+
+    // the record: today's lamp is lit, the treasury holds the points and names the way to the next title
+    await expect(page.locator('.ch-week li.is-today')).toHaveClass(/is-won/)
+    await expect(page.locator('.ch-treasury b')).toContainText(fa(500))
+    await expect(page.locator('.ch-title-now b')).toHaveText('نوآموز')
+    await expect(page.locator('.ch-ladder-note')).toHaveText(`تا «راوی» ${fa(100)} امتیاز مانده`)
+    await expect(page.getByTestId('ch-keep')).toContainText('روی همین دستگاه')
+    // the hall: one golden seal, opening the figure's page
+    const hall = page.locator('.ch-hall')
+    await expect(hall.locator('.ch-hall-count')).toContainText(`${fa(1)} از ${fa(POOL)}`)
+    await expect(hall.locator('.ch-seal-coin')).toHaveCount(1)
+    await expect(hall.locator('.ch-seal-coin.is-gold')).toHaveAttribute('href', ANSWER.href)
+    await expect(hall.locator('.ch-seal-metal')).toContainText('زرین')
+  })
+
+  test('an empty hall says how seals are earned', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await expect(page.locator('.ch-hall .ch-seal-coin')).toHaveCount(0)
+    await expect(page.locator('.ch-hall .ch-note')).toContainText('مُهرش اینجا می‌نشیند')
+  })
+
+  test('the picture card is saved as a PNG named after the puzzle', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await guessId(page, ANSWER.id)
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'کارت تصویری' }).click()])
+    expect(file.suggestedFilename()).toBe(`chistan-${puzzleNumber(TODAY)}.png`)
+  })
+
+  test('a loss is stamped «در پرده ماند» and still opens the doors onward', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    for (let i = 0; i < 6; i++) await guessId(page, WRONG[i])
+    const end = page.locator('.ch-end.is-lost')
+    await expect(end.locator('.ch-stamp')).toHaveText('در پرده ماند')
+    await expect(end.locator('.ch-grid .ch-tile.is-right')).toHaveCount(0)
+    await expect(end.locator('.ch-grid .ch-tile')).toHaveCount(6)
+    await expect(end.getByRole('link', { name: 'خواندن پرونده' })).toHaveAttribute('href', ANSWER.href)
+    await expect(page.locator('.ch-week li.is-today')).toHaveClass(/is-lost/)
+    await expect(page.locator('.ch-hall .ch-seal-coin')).toHaveCount(0)
+  })
+
+  test('nothing on the page is drawn with emoji', async ({ page }) => {
+    await page.goto('/chistan')
+    await hydrated(page)
+    await guessId(page, WRONG[0])
+    await guessId(page, ANSWER.id)
+    await expect(page.locator('.ch-end.is-won')).toBeVisible()
+    const text = await page.locator('.ch-wrap').innerText()
+    expect(text).not.toMatch(/\p{Extended_Pictographic}/u)
   })
 })

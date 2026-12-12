@@ -27,7 +27,9 @@ export type Direction = 'earlier' | 'later' | 'same'
 export interface Feedback { id: string; name: string; correct: boolean; sameDynasty: boolean; direction: Direction; gap?: number }
 /** A picture from the answer's own dossier, with the licence the dossier already records. */
 export interface RevealPhoto { src: string; page: string; author: string; license: string; licenseUrl?: string; caption: string }
-export interface Reveal { id: string; name: string; reign: string; dynasty: string; href: string; photo?: RevealPhoto }
+/** The answer, sent only once the game is over: who it was, where to read on (the figure's dossier and the dynasty's
+ * page) and the line the site's own ruler list says about them. */
+export interface Reveal { id: string; name: string; reign: string; dynasty: string; href: string; dynastyHref?: string; about?: string; photo?: RevealPhoto }
 
 /** One day's play as stored on the device. */
 export interface DayResult { guesses: Feedback[]; done: boolean; won: boolean }

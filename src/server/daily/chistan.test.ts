@@ -101,3 +101,13 @@ test('the home page\'s three choices: one answer, two from other dynasties, the 
     assert.ok(!q.clue.text.includes(right[0].name), 'the clue does not name the answer')
   }
 })
+
+test('the reveal opens the doors onward: the dossier, the dynasty page and the site’s own line about the figure', () => {
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const r = reveal(dateOfNumber(n))
+    const f = figureFor(n)
+    assert.equal(r.href, `/king/${f.ruler.id}`)
+    assert.equal(r.dynastyHref, `/dynasty/${f.dynasty.slug}`)
+    assert.equal(r.about, f.ruler.description || undefined)
+  }
+})

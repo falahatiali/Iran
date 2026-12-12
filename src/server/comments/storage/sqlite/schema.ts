@@ -255,4 +255,20 @@ CREATE INDEX retention_sends_claimed ON retention_sends (claimed_at);
 CREATE INDEX comments_created ON comments (created_at, id);
 CREATE INDEX users_created ON users (created_at, id)`,
   },
+  {
+    // The daily games on the account: one row per game and day a signed-in reader has played. Additive (blue/green
+    // safe); goes with the account.
+    version: 'c0009_game_days',
+    up: `
+CREATE TABLE game_days (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  game TEXT NOT NULL,
+  day TEXT NOT NULL,
+  progress INTEGER NOT NULL,
+  done INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, game, day)
+)`,
+  },
 ]

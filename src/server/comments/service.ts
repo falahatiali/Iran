@@ -31,6 +31,7 @@ import { tokenSigner } from '../retention/tokens'
 import { assignUsername } from '../accounts/usernames'
 import { passportService } from '../passport/service'
 import { createLogger } from '../log'
+import { gamesService } from '../games/service'
 
 const log = createLogger('accounts')
 
@@ -435,6 +436,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
   const retention = retentionSubscriptions({ ...ctx, tokens: tokenSigner(secret), retention: deps.retention ?? readRetentionConfig(process.env, config.mail.transport) })
-  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx)))))
+  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx), gamesService(ctx)))))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

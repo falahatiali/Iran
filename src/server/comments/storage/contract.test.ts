@@ -171,6 +171,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.favorites.add(a.id, 'figure', 'cyrus-ii', 1)
     await db.follows.follow(b.id, a.id, 1)
     await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 1 }])
+    await db.games.merge(a.id, [{ game: 'chistan', day: '2026-12-04', progress: 1, done: false, data: '{}', updatedAt: 1 }])
     await db.users.delete(a.id)
     assert.equal(await db.users.findById(a.id), null)
     assert.equal(await db.comments.findById(c), null)
@@ -179,6 +180,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(await db.favorites.list(a.id), [])
     assert.deepEqual(await db.follows.counts(b.id), { followers: 0, following: 0 })
     assert.deepEqual(await db.passport.list(a.id), [], 'the passport goes with the account')
+    assert.deepEqual(await db.games.list(a.id), [], 'the game days go with the account')
     db.close()
   })
 
@@ -241,6 +243,30 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     const d = (await db.comments.findById(c1))!
     assert.equal(d.body, ''); assert.equal(d.deletedAt, 600)
     assert.equal(await db.comments.countByUser(a.id), 1, 'removed comments are not counted')
+    db.close()
+  })
+
+  test(`[${driver}] games: merge keeps the fuller record of a day, per reader and game, and can be repeated`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('a@example.com', 1)
+    const b = await db.users.ensure('b@example.com', 1)
+    const row = (game: string, day: string, progress: number, done: boolean, data: string, updatedAt = 1) => ({ game, day, progress, done, data, updatedAt })
+    await db.games.merge(a.id, [row('chistan', '2026-12-05', 2, false, 'two'), row('chistan', '2026-12-04', 6, true, 'lost'), row('quiz', '2026-12-05', 1, true, 'q1')])
+    await db.games.merge(a.id, [row('chistan', '2026-12-05', 1, false, 'one', 2)])
+    assert.equal((await db.games.list(a.id)).find((r) => r.day === '2026-12-05' && r.game === 'chistan')!.data, 'two', 'less progress does not replace more')
+    await db.games.merge(a.id, [row('chistan', '2026-12-05', 2, false, 'two-again', 2)])
+    assert.equal((await db.games.list(a.id)).find((r) => r.day === '2026-12-05' && r.game === 'chistan')!.data, 'two', 'a tie keeps what is held')
+    await db.games.merge(a.id, [row('chistan', '2026-12-05', 1, true, 'won', 3), row('chistan', '2026-12-04', 6, false, 'undone', 3), row('quiz', '2026-12-05', 1, true, 'q2', 3)])
+    await db.games.merge(a.id, [])
+    await db.games.merge(b.id, [row('quiz', '2026-12-05', 1, true, 'b')])
+    const want = [row('chistan', '2026-12-04', 6, true, 'lost'), row('chistan', '2026-12-05', 1, true, 'won', 3), row('quiz', '2026-12-05', 1, true, 'q1')]
+    assert.deepEqual(await db.games.list(a.id), want, 'a finished game replaces an unfinished one and is never undone')
+    await db.games.merge(a.id, want)
+    assert.deepEqual(await db.games.list(a.id), want, 'merging the same list again changes nothing')
+    assert.deepEqual((await db.games.list(b.id)).map((r) => r.data), ['b'])
+    await db.games.clear(a.id)
+    assert.deepEqual(await db.games.list(a.id), [])
+    assert.equal((await db.games.list(b.id)).length, 1, 'clearing one reader leaves the others')
     db.close()
   })
 

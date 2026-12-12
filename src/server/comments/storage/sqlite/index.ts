@@ -417,6 +417,22 @@ export function sqliteStorage(db: Store): Storage {
       },
       async clear(userId) { await db.run('DELETE FROM passport_stamps WHERE user_id = ?', [userId]) },
     },
+    games: {
+      async merge(userId, days) {
+        if (!days.length) return
+        await db.tx(days.map((x) => ({
+          sql: `INSERT INTO game_days (user_id, game, day, progress, done, data, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (user_id, game, day) DO UPDATE SET progress = excluded.progress, done = excluded.done, data = excluded.data, updated_at = excluded.updated_at
+                WHERE excluded.done > game_days.done OR (excluded.done = game_days.done AND excluded.progress > game_days.progress)`,
+          args: [userId, x.game, x.day, x.progress, x.done ? 1 : 0, x.data, x.updatedAt],
+        })))
+      },
+      async list(userId) {
+        return (await db.all<Row>('SELECT game, day, progress, done, data, updated_at FROM game_days WHERE user_id = ? ORDER BY game, day', [userId]))
+          .map((r) => ({ game: String(r.game), day: String(r.day), progress: Number(r.progress), done: Number(r.done) === 1, data: String(r.data), updatedAt: Number(r.updated_at) }))
+      },
+      async clear(userId) { await db.run('DELETE FROM game_days WHERE user_id = ?', [userId]) },
+    },
     secrets: {
       async getOrCreate(name, value) {
         await db.run('INSERT INTO app_secrets (name, value) VALUES (?, ?) ON CONFLICT (name) DO NOTHING', [name, value])

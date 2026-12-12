@@ -38,3 +38,16 @@ test('Arabic letters and ZWNJ are read like the Persian ones', () => {
   const list = [g('a', 'آلپ‌ارسلان', 1)]
   assert.deepEqual(findGuessable(list, 'الپ ارسلان').map((x) => x.id), ['a'])
 })
+
+test('a ruler the hints have ruled out is offered after the others, unless its whole name was typed', () => {
+  const list = [
+    { id: 'a', name: 'شاه عباس یکم', dynasty: 'صفویان', start: 1588 },
+    { id: 'b', name: 'شاه عباس دوم', dynasty: 'صفویان', start: 1642 },
+    { id: 'c', name: 'عباس میرزا', dynasty: 'قاجار', start: 1800 },
+  ]
+  const late = (g: { start: number }) => g.start < 1600
+  assert.deepEqual(findGuessable(list, 'شاه عباس', new Set(), 8, late).map((g) => g.id), ['b', 'a'])
+  assert.deepEqual(findGuessable(list, 'عباس', new Set(), 8, late).map((g) => g.id), ['c', 'b', 'a'])
+  assert.deepEqual(findGuessable(list, 'شاه عباس یکم', new Set(), 8, late).map((g) => g.id), ['a'])
+  assert.deepEqual(findGuessable(list, 'عباس', new Set(), 1, late).map((g) => g.id), ['c'])
+})

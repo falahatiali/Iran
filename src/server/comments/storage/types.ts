@@ -113,7 +113,7 @@ export interface UserRepository {
   setEmail(id: number, email: string): Promise<boolean>
   /** false when the username belongs to someone else */
   updateProfile(id: number, patch: ProfilePatch): Promise<boolean>
-  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport) */
+  /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport, game days) */
   delete(id: number): Promise<void>
   /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
   listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
@@ -361,6 +361,7 @@ export interface Storage {
   aiCache: AiCacheRepository
   retention: RetentionRepository
   passport: PassportRepository
+  games: GamesRepository
   cityRequests: CityRequestRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
@@ -451,4 +452,27 @@ export interface CityRequestRepository {
   topUnmatched(q: { since?: number; limit: number }): Promise<{ query: string; count: number; lastAt: number }[]>
   recent(q: { limit: number }): Promise<CityRequest[]>
   totals(q: { since?: number }): Promise<{ views: number; unmatched: number }>
+}
+
+/* The daily games («چیستان تاریخ», «آزمونک روز») on the account: one row per game and day, holding that day's play as
+ * the browser keeps it. Both sides keep the fuller record of a day (docs/games.md). */
+export interface GameDay {
+  game: string
+  /** the Tehran day of the puzzle, YYYY-MM-DD */
+  day: string
+  /** how far the play went (guesses made) */
+  progress: number
+  done: boolean
+  /** the day's play, as JSON */
+  data: string
+  updatedAt: number
+}
+
+export interface GamesRepository {
+  /** keeps, per game and day, the fuller record: a finished play over an unfinished one, then the one with more
+   * progress; a tie keeps the one already held (idempotent) */
+  merge(userId: number, days: GameDay[]): Promise<void>
+  /** by game, then oldest day first */
+  list(userId: number): Promise<GameDay[]>
+  clear(userId: number): Promise<void>
 }

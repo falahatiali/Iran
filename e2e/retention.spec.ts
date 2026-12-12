@@ -103,6 +103,25 @@ test.describe('return-visit features, anonymous', () => {
     await page.reload()
     await hydrated(page)
     await expect(page.getByTestId('daily-quiz').locator('.rt-quiz-verdict')).toBeVisible()
+    // the pick is final: it stays marked, and the other years can no longer be chosen
+    await expect(page.getByTestId('daily-quiz').locator('.rt-quiz-opt:disabled')).toHaveCount(4)
+  })
+
+  test('daily quiz: after the answer, the week, the way to the story, the next question and the other game', async ({ page }) => {
+    await open(page, '/quiz')
+    const quiz = page.getByTestId('daily-quiz')
+    await expect(quiz.locator('.qz-hint')).toBeVisible()
+    await quiz.locator('.rt-quiz-opt').first().click()
+    await expect(quiz.locator('.rt-quiz-verdict')).toBeVisible()
+    await expect(quiz.locator('.qz-hint')).toHaveCount(0)
+    await expect(quiz.locator('.qz-week li')).toHaveCount(7)
+    await expect(quiz.locator('.qz-week li.is-today')).toHaveClass(/is-(won|lost)/)
+    const read = quiz.locator('.qz-read')
+    await expect(read).toContainText('ماجرایش را بخوان')
+    expect(await read.getAttribute('href')).toMatch(/^\//)
+    await expect(quiz.locator('.qz-next .ch-count')).toHaveText(/^[۰-۹]{2}:[۰-۹]{2}:[۰-۹]{2}$/)
+    await expect(quiz.getByTestId('quiz-keep')).toContainText('روی همین دستگاه')
+    await expect(page.locator('.qz-door.is-game')).toHaveAttribute('href', '/chistan')
   })
 
   test('/today: the day in history, with the daily reminder door and the quiz', async ({ page, context }) => {
