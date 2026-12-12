@@ -45,6 +45,13 @@ const HISTORY: NavGroup = {
       page('/event/jashn-2500'),
       page('/battle/carrhae'),
     ] },
+    { title: 'دوره‌های تاریخ', items: [
+      page('/era/ancient'),
+      page('/era/classical'),
+      page('/era/medieval'),
+      page('/era/early-modern'),
+      page('/era/modern'),
+    ] },
   ],
 }
 
@@ -78,10 +85,12 @@ const ME: NavGroup = {
       page('/journeys'),
       page('/notebook'),
       page('/pocket'),
+      page('/medals'),
       page('/start'),
     ] },
     { title: 'تو در تاریخ', items: [
       page('/birthday'),
+      page('/birthday/year'),
       page('/birthday/compare'),
       page('/name'),
       page('/city'),
@@ -90,6 +99,8 @@ const ME: NavGroup = {
       page('/chistan'),
       page('/quiz'),
       page('/dilemma'),
+      page('/calendar'),
+      page('/today/daftar'),
     ] },
   ],
 }
@@ -112,7 +123,7 @@ export const FA_BAR: readonly NavLinkItem[] = [
 ]
 
 /** Pages that close the full list: about the site itself. */
-export const FA_ABOUT: NavSection = { title: 'دربارهٔ سایت', items: [page('/about'), page('/about#privacy')] }
+export const FA_ABOUT: NavSection = { title: 'دربارهٔ سایت', items: [page('/about'), page('/about#privacy'), page('/contribute')] }
 
 const EN: NavEntry[] = [
   { kind: 'link', href: '/', label: 'Home' },

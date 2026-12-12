@@ -12,6 +12,8 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/chistan', label: 'چیستان تاریخ', hint: 'هر روز یک معما: «من کیستم؟»' },
       { href: '/quiz', label: 'آزمونک روز', hint: 'یک پرسش کوتاه هر روز' },
       { href: '/festivals', label: 'جشن‌های ایرانی', hint: 'از نوروز تا سده' },
+      { href: '/calendar', label: 'تقویم و ساعت', hint: 'تاریخ امروز، مناسبت‌ها و تبدیل تاریخ' },
+      { href: '/today/daftar', label: 'دفتر برگ‌های من', hint: 'برگ‌هایی که خوانده‌ای، روز به روز' },
     ],
   },
   {
@@ -19,7 +21,9 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/passport', label: 'گذرنامهٔ تاریخ', hint: 'مُهر هر دودمانی که می‌خوانی' },
       { href: '/birthday', label: 'تولد تو در تاریخ', hint: 'روز تولدت در تاریخ ایران' },
+      { href: '/birthday/year', label: 'سال تولدت در تاریخ ایران', hint: 'در سالی که به دنیا آمدی چه گذشت؟' },
       { href: '/birthday/compare', label: 'تولدت را با دیگران بسنج' },
+      { href: '/medals', label: 'نشان‌های دودمانی', hint: 'برای هر دودمان یک نشان: مفرغ، سیم و زر' },
       { href: '/name', label: 'نام تو در تاریخ', hint: 'معنا، ریشه و صورت کهن نامت، با منبع' },
       { href: '/city', label: 'زادگاه من', hint: 'شهرت را لایه‌به‌لایه بکاو' },
       { href: '/following', label: 'دنبال‌شده‌ها', hint: 'سالگردها در تقویم شما' },
@@ -41,6 +45,11 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/king/darius-i', label: 'داریوش بزرگ' },
       { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
       { href: '/property', label: 'حقوق مالکیت' },
+      { href: '/era/ancient', label: 'ایران باستان', hint: 'دودمان‌های این دوران' },
+      { href: '/era/classical', label: 'دوران کلاسیک', hint: 'دودمان‌های این دوران' },
+      { href: '/era/medieval', label: 'سده‌های میانه', hint: 'دودمان‌های این دوران' },
+      { href: '/era/early-modern', label: 'آغاز دوران نو', hint: 'دودمان‌های این دوران' },
+      { href: '/era/modern', label: 'دوران معاصر', hint: 'دودمان‌های این دوران' },
     ],
   },
   {
@@ -74,6 +83,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/about', label: 'روش‌شناسی و منابع' },
       { href: '/about#privacy', label: 'حریم خصوصی' },
+      { href: '/contribute', label: 'پیشنهاد اصلاح', hint: 'خطایی دیدی؟ با منبع بفرست و نشان بگیر' },
     ],
   },
 ]
