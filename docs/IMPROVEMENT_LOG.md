@@ -638,3 +638,14 @@ These passes were committed without a log entry. Each one is listed here with it
 - Not verified: Hambly’s chapters in *CHI* VII were not consulted directly; the 1795 date on the Sotheby’s portrait; the name “Krtsanisi” (it is not in Perry or Hitchins and is used here as the conventional name of the battle).
 
 **Next king:** Fath-Ali Shah (`fath-ali`) enrichment (court art, the princes’ system, the 1804–13 and 1826–28 wars as campaign clips), then Mohammad Shah (`mohammad-shah`).
+
+## 28 Mordad page recheck (2026-12-12)
+
+**Done in this pass** (branch `feature/mordad-recheck`)
+
+- The opening of `/event/28-mordad` (imported "dossier": five chapters, a comparison table, a timeline, a ten-chapter essay and its conclusion) is replaced by a short nine-step guide, `src/data/mordad28/guide.ts`, rendered by `MordadGuide`. Each step has a certainty label (secure / probable / disputed) and sources from the page's own bibliography.
+- Why: the imported text carried working notes addressed to the author, a line saying a chapter was held back, claims with no source (a "social security law", aircraft in the Iran–Iraq war), a Tudeh "immediate danger" line that contradicted the analysis section citing the 1953 intelligence estimate, and strong causal claims about later decades with no evidence.
+- Bibliography: the claims-repository entry and the note that named it are removed (every card already cites scholarly sources); two polemical Telegram posts are dropped together with the analysis passages that cited them; one Tadayyoni post on the referendum (10535) is added, attributed by name as his reading.
+- Wording: the Afshartus line now says "according to Gasiorowski"; the trial entry separates the 1953 verdict from Fatemi's execution in November 1954.
+- Tests: the old dossier test is replaced by one for the guide (sources resolve, both languages, no working notes or excluded names).
+- Not verified: Mahdi Tadayyoni's Telegram posts were read as page text only (not his audio talks); the Kashani 41–31 vote and the figure of 548 Tudeh officers are carried over from the earlier sources and were not re-checked.
