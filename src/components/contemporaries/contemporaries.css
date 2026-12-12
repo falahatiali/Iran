@@ -1,0 +1,27 @@
+/* «هم‌روزگاران» */
+.ct-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.ct-kicker a { color: inherit; text-decoration: none; }
+.ct-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.ct-lede { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0; }
+.ct-form { margin-block: 2rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
+.ct-form label:not(.ct-check) { font-weight: 800; color: var(--color-gold); }
+.ct-form input[type=text], .ct-form input:not([type]) { min-block-size: 2.75rem; padding-inline: 1rem; inline-size: 12rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .25); background: transparent; color: inherit; font: inherit; }
+.ct-check { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; }
+.ct-go { min-block-size: 2.75rem; padding-inline: 1.6rem; border-radius: 999px; border: 1px solid var(--color-gold); background: var(--color-gold); color: #0a1636; font: inherit; font-weight: 900; cursor: pointer; }
+.ct-go:disabled { opacity: .45; cursor: not-allowed; }
+.ct-warn { color: #f2b8a8; }
+.ct-anchors { margin-block-start: 2.5rem; }
+.ct-anchors h2, .ct-box h2 { font-size: 1.3rem; font-weight: 900; color: var(--color-gold-bright); margin: 0 0 .8rem; }
+.ct-anchors ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ct-anchors a { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: .9rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .35); color: inherit; text-decoration: none; }
+.ct-anchors a:hover, .ct-anchors a:focus-visible { border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+.ct-box { margin-block-start: 1.75rem; padding: 1.2rem 1.3rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .04); }
+.ct-iran, .ct-world { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.ct-iran a, .ct-box a { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.ct-iran p { margin: .2rem 0 0; line-height: 2; }
+.ct-world li { display: grid; grid-template-columns: 8rem 4.5rem 1fr; gap: .25rem .75rem; align-items: baseline; line-height: 1.9; }
+.ct-world small { grid-column: 3; color: rgb(246 239 225 / .6); }
+.ct-region { font-size: .8rem; color: var(--color-gold); }
+.ct-foot { margin-block-start: 1.25rem; font-size: .85rem; line-height: 2; color: rgb(246 239 225 / .65); }
+.ct-foot a { color: var(--color-gold-bright); text-decoration: underline; }
+@media (max-width: 36rem) { .ct-world li { grid-template-columns: 1fr; } .ct-world small { grid-column: 1; } }

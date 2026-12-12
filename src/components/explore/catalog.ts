@@ -41,6 +41,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     id: 'history', title: 'تاریخ', blurb: 'دودمان‌ها، فرمانروایان و گاه‌شمار.',
     links: [
       { href: '/timeline', label: 'گاه‌شمار سراسری' },
+      { href: '/contemporaries', label: 'هم‌روزگاران', hint: 'ایران و جهان در یک سال' },
       { href: '/kings', label: 'فرمانروایان در یک نگاه' },
       { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
       { href: '/king/darius-i', label: 'داریوش بزرگ' },

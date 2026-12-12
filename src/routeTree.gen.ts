@@ -59,6 +59,8 @@ import { Route as CalendarSeasonDoticsRouteImport } from './routes/calendar/seas
 import { Route as CityIndexRouteImport } from './routes/city/index'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
+import { Route as ContemporariesIndexRouteImport } from './routes/contemporaries/index'
+import { Route as ContemporariesYearRouteImport } from './routes/contemporaries/$year'
 import { Route as DilemmaIndexRouteImport } from './routes/dilemma/index'
 import { Route as DilemmaSlugRouteImport } from './routes/dilemma/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -400,6 +402,16 @@ const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
 const CivilizationsSlugRoute = CivilizationsSlugRouteImport.update({
   id: '/civilizations/$slug',
   path: '/civilizations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContemporariesIndexRoute = ContemporariesIndexRouteImport.update({
+  id: '/contemporaries/',
+  path: '/contemporaries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContemporariesYearRoute = ContemporariesYearRouteImport.update({
+  id: '/contemporaries/$year',
+  path: '/contemporaries/$year',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DilemmaIndexRoute = DilemmaIndexRouteImport.update({
@@ -912,6 +924,7 @@ export interface FileRoutesByFullPath {
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -950,6 +963,7 @@ export interface FileRoutesByFullPath {
   '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/contemporaries/': typeof ContemporariesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -1053,6 +1067,7 @@ export interface FileRoutesByTo {
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -1091,6 +1106,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
+  '/contemporaries': typeof ContemporariesIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/heritage': typeof HeritageIndexRoute
@@ -1197,6 +1213,7 @@ export interface FileRoutesById {
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -1235,6 +1252,7 @@ export interface FileRoutesById {
   '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/contemporaries/': typeof ContemporariesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -1342,6 +1360,7 @@ export interface FileRouteTypes {
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
     | '/civilizations/$slug'
+    | '/contemporaries/$year'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1380,6 +1399,7 @@ export interface FileRouteTypes {
     | '/calendar/'
     | '/city/'
     | '/civilizations/'
+    | '/contemporaries/'
     | '/dilemma/'
     | '/festivals/'
     | '/heritage/'
@@ -1483,6 +1503,7 @@ export interface FileRouteTypes {
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
     | '/civilizations/$slug'
+    | '/contemporaries/$year'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1521,6 +1542,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/city'
     | '/civilizations'
+    | '/contemporaries'
     | '/dilemma'
     | '/festivals'
     | '/heritage'
@@ -1626,6 +1648,7 @@ export interface FileRouteTypes {
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
     | '/civilizations/$slug'
+    | '/contemporaries/$year'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1664,6 +1687,7 @@ export interface FileRouteTypes {
     | '/calendar/'
     | '/city/'
     | '/civilizations/'
+    | '/contemporaries/'
     | '/dilemma/'
     | '/festivals/'
     | '/heritage/'
@@ -1764,6 +1788,7 @@ export interface RootRouteChildren {
   CalendarAnniversariesDoticsRoute: typeof CalendarAnniversariesDoticsRoute
   CalendarSeasonDoticsRoute: typeof CalendarSeasonDoticsRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
+  ContemporariesYearRoute: typeof ContemporariesYearRoute
   DilemmaSlugRoute: typeof DilemmaSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -1799,6 +1824,7 @@ export interface RootRouteChildren {
   CalendarIndexRoute: typeof CalendarIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
+  ContemporariesIndexRoute: typeof ContemporariesIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
@@ -2208,6 +2234,20 @@ declare module '@tanstack/react-router' {
       path: '/civilizations/$slug'
       fullPath: '/civilizations/$slug'
       preLoaderRoute: typeof CivilizationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contemporaries/': {
+      id: '/contemporaries/'
+      path: '/contemporaries'
+      fullPath: '/contemporaries/'
+      preLoaderRoute: typeof ContemporariesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contemporaries/$year': {
+      id: '/contemporaries/$year'
+      path: '/contemporaries/$year'
+      fullPath: '/contemporaries/$year'
+      preLoaderRoute: typeof ContemporariesYearRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dilemma/': {
@@ -2929,6 +2969,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarAnniversariesDoticsRoute: CalendarAnniversariesDoticsRoute,
   CalendarSeasonDoticsRoute: CalendarSeasonDoticsRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
+  ContemporariesYearRoute: ContemporariesYearRoute,
   DilemmaSlugRoute: DilemmaSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
@@ -2964,6 +3005,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarIndexRoute: CalendarIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
+  ContemporariesIndexRoute: ContemporariesIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,

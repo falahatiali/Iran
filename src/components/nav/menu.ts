@@ -45,12 +45,13 @@ const HISTORY: NavGroup = {
       page('/event/jashn-2500'),
       page('/battle/carrhae'),
     ] },
-    { title: 'دوره‌های تاریخ', items: [
+    { title: 'دوره‌ها و سال‌ها', items: [
       page('/era/ancient'),
       page('/era/classical'),
       page('/era/medieval'),
       page('/era/early-modern'),
       page('/era/modern'),
+      page('/contemporaries'),
     ] },
   ],
 }

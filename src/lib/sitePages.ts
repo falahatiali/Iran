@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'راه ها راه شاهی راه ابریشم راه خراسان جاده ساردیس شوش ایستگاه پیک کاروان roads royal road silk road Khorasan road',
   },
   {
+    key: 'contemporaries', searchable: true,
+    fa: { path: '/contemporaries', label: 'هم‌روزگاران', sub: 'ایران و جهان در یک سال' },
+    keywords: 'هم روزگاران هم‌روزگاران ایران و جهان در یک سال همزمان رم چین هند یونان اروپا contemporaries world history same year',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

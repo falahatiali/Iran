@@ -25,6 +25,7 @@ import { DILEMMAS } from '../data/dilemmas'
 import { VERSUS_PAIRS } from '../data/versus'
 import { HERITAGE } from '../data/heritage'
 import { WORDS } from '../data/words'
+import { anchorYears, yearParam } from './contemporaries/contemporaries'
 import { INSCRIPTIONS } from '../data/inscriptions'
 import { WOMEN } from '../data/women'
 
@@ -67,6 +68,8 @@ function allIndexablePaths(): string[] {
     ...WOMEN.map((w) => `/women/${w.slug}`),
     // «سنگ‌نبشته‌ها»: one page per inscription
     ...INSCRIPTIONS.map((i) => `/inscriptions/${i.slug}`),
+    // «هم‌روزگاران»: the years that have an event of their own (other years are noindex)
+    ...anchorYears().map((y) => `/contemporaries/${yearParam(y)}`),
     // «رویاروی»: the chosen pairs (other pairs are noindex)
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
     // «زادگاه من»: one dig per city (its poster links are noindex)
