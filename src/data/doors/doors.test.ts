@@ -13,12 +13,15 @@ import { DOORS, DOOR_METAS, entryDescription } from './index'
 test('every door has a manifest line, entries, and a page that the search knows', () => {
   assert.equal(new Set(DOOR_METAS.map((m) => m.key)).size, DOOR_METAS.length)
   assert.equal(new Set(DOOR_METAS.map((m) => m.path)).size, DOOR_METAS.length)
+  const bad: string[] = []
   for (const d of DOORS) {
     assert.match(d.path, /^\/[a-z-]+$/, d.key)
     assert.ok(d.entries.length >= 5, `${d.key}: at least five entries`)
     assert.ok(SITE_PAGES.some((p) => p.fa.path === d.path), `${d.key}: in SITE_PAGES`)
-    assert.equal(metaDescriptionProblem(d.metaDescription), null, `${d.key} index: «${d.metaDescription}»`)
+    const problem = metaDescriptionProblem(d.metaDescription)
+    if (problem) bad.push(`${d.key} index: ${problem} (${d.metaDescription.length})`)
   }
+  assert.deepEqual(bad, [])
 })
 
 test('every entry has facts, text, references, working links and a good meta description', () => {

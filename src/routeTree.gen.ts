@@ -56,6 +56,8 @@ import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
 import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
 import { Route as CalendarAnniversariesDoticsRouteImport } from './routes/calendar/anniversaries[.]ics'
 import { Route as CalendarSeasonDoticsRouteImport } from './routes/calendar/season[.]ics'
+import { Route as CapitalsIndexRouteImport } from './routes/capitals/index'
+import { Route as CapitalsSlugRouteImport } from './routes/capitals/$slug'
 import { Route as CityIndexRouteImport } from './routes/city/index'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
@@ -81,6 +83,8 @@ import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
 import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
 import { Route as HeritageSlugRouteImport } from './routes/heritage/$slug'
+import { Route as HistoriansIndexRouteImport } from './routes/historians/index'
+import { Route as HistoriansSlugRouteImport } from './routes/historians/$slug'
 import { Route as InscriptionsIndexRouteImport } from './routes/inscriptions/index'
 import { Route as InscriptionsSlugRouteImport } from './routes/inscriptions/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
@@ -111,6 +115,10 @@ import { Route as ThinkersSlugRouteImport } from './routes/thinkers/$slug'
 import { Route as TodayIndexRouteImport } from './routes/today/index'
 import { Route as TodayDayRouteImport } from './routes/today/$day'
 import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
+import { Route as TravelersIndexRouteImport } from './routes/travelers/index'
+import { Route as TravelersSlugRouteImport } from './routes/travelers/$slug'
+import { Route as TreatiesIndexRouteImport } from './routes/treaties/index'
+import { Route as TreatiesSlugRouteImport } from './routes/treaties/$slug'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as WomenIndexRouteImport } from './routes/women/index'
@@ -397,6 +405,16 @@ const CalendarSeasonDoticsRoute = CalendarSeasonDoticsRouteImport.update({
   path: '/calendar/season.ics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapitalsIndexRoute = CapitalsIndexRouteImport.update({
+  id: '/capitals/',
+  path: '/capitals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CapitalsSlugRoute = CapitalsSlugRouteImport.update({
+  id: '/capitals/$slug',
+  path: '/capitals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CityIndexRoute = CityIndexRouteImport.update({
   id: '/city/',
   path: '/city/',
@@ -520,6 +538,16 @@ const HeritageIndexRoute = HeritageIndexRouteImport.update({
 const HeritageSlugRoute = HeritageSlugRouteImport.update({
   id: '/heritage/$slug',
   path: '/heritage/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoriansIndexRoute = HistoriansIndexRouteImport.update({
+  id: '/historians/',
+  path: '/historians/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoriansSlugRoute = HistoriansSlugRouteImport.update({
+  id: '/historians/$slug',
+  path: '/historians/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InscriptionsIndexRoute = InscriptionsIndexRouteImport.update({
@@ -670,6 +698,26 @@ const TodayDayRoute = TodayDayRouteImport.update({
 const TodayDaftarRoute = TodayDaftarRouteImport.update({
   id: '/today/daftar',
   path: '/today/daftar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelersIndexRoute = TravelersIndexRouteImport.update({
+  id: '/travelers/',
+  path: '/travelers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelersSlugRoute = TravelersSlugRouteImport.update({
+  id: '/travelers/$slug',
+  path: '/travelers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatiesIndexRoute = TreatiesIndexRouteImport.update({
+  id: '/treaties/',
+  path: '/treaties/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatiesSlugRoute = TreatiesSlugRouteImport.update({
+  id: '/treaties/$slug',
+  path: '/treaties/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UUsernameRoute = UUsernameRouteImport.update({
@@ -971,6 +1019,7 @@ export interface FileRoutesByFullPath {
   '/birthday/year': typeof BirthdayYearRoute
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
+  '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
@@ -989,6 +1038,7 @@ export interface FileRoutesByFullPath {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
+  '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
@@ -1007,12 +1057,15 @@ export interface FileRoutesByFullPath {
   '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
+  '/travelers/$slug': typeof TravelersSlugRoute
+  '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
+  '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
@@ -1020,6 +1073,7 @@ export interface FileRoutesByFullPath {
   '/everyday/': typeof EverydayIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
+  '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
@@ -1032,6 +1086,8 @@ export interface FileRoutesByFullPath {
   '/tg/': typeof TgIndexRoute
   '/thinkers/': typeof ThinkersIndexRoute
   '/today/': typeof TodayIndexRoute
+  '/travelers/': typeof TravelersIndexRoute
+  '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
@@ -1122,6 +1178,7 @@ export interface FileRoutesByTo {
   '/birthday/year': typeof BirthdayYearRoute
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
+  '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
@@ -1140,6 +1197,7 @@ export interface FileRoutesByTo {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
+  '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
@@ -1158,12 +1216,15 @@ export interface FileRoutesByTo {
   '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
+  '/travelers/$slug': typeof TravelersSlugRoute
+  '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
   '/calendar': typeof CalendarIndexRoute
+  '/capitals': typeof CapitalsIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
@@ -1171,6 +1232,7 @@ export interface FileRoutesByTo {
   '/everyday': typeof EverydayIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/heritage': typeof HeritageIndexRoute
+  '/historians': typeof HistoriansIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/medals': typeof MedalsIndexRoute
@@ -1183,6 +1245,8 @@ export interface FileRoutesByTo {
   '/tg': typeof TgIndexRoute
   '/thinkers': typeof ThinkersIndexRoute
   '/today': typeof TodayIndexRoute
+  '/travelers': typeof TravelersIndexRoute
+  '/treaties': typeof TreatiesIndexRoute
   '/versus': typeof VersusIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
@@ -1276,6 +1340,7 @@ export interface FileRoutesById {
   '/birthday/year': typeof BirthdayYearRoute
   '/calendar/anniversaries.ics': typeof CalendarAnniversariesDoticsRoute
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
+  '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
@@ -1294,6 +1359,7 @@ export interface FileRoutesById {
   '/everyday/$slug': typeof EverydaySlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
+  '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
@@ -1312,12 +1378,15 @@ export interface FileRoutesById {
   '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
+  '/travelers/$slug': typeof TravelersSlugRoute
+  '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
+  '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
@@ -1325,6 +1394,7 @@ export interface FileRoutesById {
   '/everyday/': typeof EverydayIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/heritage/': typeof HeritageIndexRoute
+  '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
@@ -1337,6 +1407,8 @@ export interface FileRoutesById {
   '/tg/': typeof TgIndexRoute
   '/thinkers/': typeof ThinkersIndexRoute
   '/today/': typeof TodayIndexRoute
+  '/travelers/': typeof TravelersIndexRoute
+  '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
@@ -1431,6 +1503,7 @@ export interface FileRouteTypes {
     | '/birthday/year'
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
+    | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
     | '/dilemma/$slug'
@@ -1449,6 +1522,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
+    | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
     | '/library/saadi'
@@ -1467,12 +1541,15 @@ export interface FileRouteTypes {
     | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
+    | '/travelers/$slug'
+    | '/treaties/$slug'
     | '/u/$username'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
     | '/birthday/'
     | '/calendar/'
+    | '/capitals/'
     | '/city/'
     | '/civilizations/'
     | '/contemporaries/'
@@ -1480,6 +1557,7 @@ export interface FileRouteTypes {
     | '/everyday/'
     | '/festivals/'
     | '/heritage/'
+    | '/historians/'
     | '/inscriptions/'
     | '/library/'
     | '/medals/'
@@ -1492,6 +1570,8 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/thinkers/'
     | '/today/'
+    | '/travelers/'
+    | '/treaties/'
     | '/versus/'
     | '/women/'
     | '/words/'
@@ -1582,6 +1662,7 @@ export interface FileRouteTypes {
     | '/birthday/year'
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
+    | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
     | '/dilemma/$slug'
@@ -1600,6 +1681,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
+    | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
     | '/library/saadi'
@@ -1618,12 +1700,15 @@ export interface FileRouteTypes {
     | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
+    | '/travelers/$slug'
+    | '/treaties/$slug'
     | '/u/$username'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin'
     | '/birthday'
     | '/calendar'
+    | '/capitals'
     | '/city'
     | '/civilizations'
     | '/contemporaries'
@@ -1631,6 +1716,7 @@ export interface FileRouteTypes {
     | '/everyday'
     | '/festivals'
     | '/heritage'
+    | '/historians'
     | '/inscriptions'
     | '/library'
     | '/medals'
@@ -1643,6 +1729,8 @@ export interface FileRouteTypes {
     | '/tg'
     | '/thinkers'
     | '/today'
+    | '/travelers'
+    | '/treaties'
     | '/versus'
     | '/women'
     | '/words'
@@ -1735,6 +1823,7 @@ export interface FileRouteTypes {
     | '/birthday/year'
     | '/calendar/anniversaries.ics'
     | '/calendar/season.ics'
+    | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
     | '/dilemma/$slug'
@@ -1753,6 +1842,7 @@ export interface FileRouteTypes {
     | '/everyday/$slug'
     | '/festivals/$slug'
     | '/heritage/$slug'
+    | '/historians/$slug'
     | '/inscriptions/$slug'
     | '/king/$slug'
     | '/library/saadi'
@@ -1771,12 +1861,15 @@ export interface FileRouteTypes {
     | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
+    | '/travelers/$slug'
+    | '/treaties/$slug'
     | '/u/$username'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
     | '/birthday/'
     | '/calendar/'
+    | '/capitals/'
     | '/city/'
     | '/civilizations/'
     | '/contemporaries/'
@@ -1784,6 +1877,7 @@ export interface FileRouteTypes {
     | '/everyday/'
     | '/festivals/'
     | '/heritage/'
+    | '/historians/'
     | '/inscriptions/'
     | '/library/'
     | '/medals/'
@@ -1796,6 +1890,8 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/thinkers/'
     | '/today/'
+    | '/travelers/'
+    | '/treaties/'
     | '/versus/'
     | '/women/'
     | '/words/'
@@ -1883,6 +1979,7 @@ export interface RootRouteChildren {
   BirthdayYearRoute: typeof BirthdayYearRoute
   CalendarAnniversariesDoticsRoute: typeof CalendarAnniversariesDoticsRoute
   CalendarSeasonDoticsRoute: typeof CalendarSeasonDoticsRoute
+  CapitalsSlugRoute: typeof CapitalsSlugRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   ContemporariesYearRoute: typeof ContemporariesYearRoute
   DilemmaSlugRoute: typeof DilemmaSlugRoute
@@ -1901,6 +1998,7 @@ export interface RootRouteChildren {
   EverydaySlugRoute: typeof EverydaySlugRoute
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
+  HistoriansSlugRoute: typeof HistoriansSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
@@ -1917,11 +2015,14 @@ export interface RootRouteChildren {
   ThinkersSlugRoute: typeof ThinkersSlugRoute
   TodayDayRoute: typeof TodayDayRoute
   TodayDaftarRoute: typeof TodayDaftarRoute
+  TravelersSlugRoute: typeof TravelersSlugRoute
+  TreatiesSlugRoute: typeof TreatiesSlugRoute
   UUsernameRoute: typeof UUsernameRoute
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
   CalendarIndexRoute: typeof CalendarIndexRoute
+  CapitalsIndexRoute: typeof CapitalsIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
@@ -1929,6 +2030,7 @@ export interface RootRouteChildren {
   EverydayIndexRoute: typeof EverydayIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
+  HistoriansIndexRoute: typeof HistoriansIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
@@ -1940,6 +2042,8 @@ export interface RootRouteChildren {
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   ThinkersIndexRoute: typeof ThinkersIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
+  TravelersIndexRoute: typeof TravelersIndexRoute
+  TreatiesIndexRoute: typeof TreatiesIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
@@ -2319,6 +2423,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalendarSeasonDoticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capitals/': {
+      id: '/capitals/'
+      path: '/capitals'
+      fullPath: '/capitals/'
+      preLoaderRoute: typeof CapitalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/capitals/$slug': {
+      id: '/capitals/$slug'
+      path: '/capitals/$slug'
+      fullPath: '/capitals/$slug'
+      preLoaderRoute: typeof CapitalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/city/': {
       id: '/city/'
       path: '/city'
@@ -2492,6 +2610,20 @@ declare module '@tanstack/react-router' {
       path: '/heritage/$slug'
       fullPath: '/heritage/$slug'
       preLoaderRoute: typeof HeritageSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historians/': {
+      id: '/historians/'
+      path: '/historians'
+      fullPath: '/historians/'
+      preLoaderRoute: typeof HistoriansIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historians/$slug': {
+      id: '/historians/$slug'
+      path: '/historians/$slug'
+      fullPath: '/historians/$slug'
+      preLoaderRoute: typeof HistoriansSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inscriptions/': {
@@ -2702,6 +2834,34 @@ declare module '@tanstack/react-router' {
       path: '/today/daftar'
       fullPath: '/today/daftar'
       preLoaderRoute: typeof TodayDaftarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travelers/': {
+      id: '/travelers/'
+      path: '/travelers'
+      fullPath: '/travelers/'
+      preLoaderRoute: typeof TravelersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/travelers/$slug': {
+      id: '/travelers/$slug'
+      path: '/travelers/$slug'
+      fullPath: '/travelers/$slug'
+      preLoaderRoute: typeof TravelersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treaties/': {
+      id: '/treaties/'
+      path: '/treaties'
+      fullPath: '/treaties/'
+      preLoaderRoute: typeof TreatiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treaties/$slug': {
+      id: '/treaties/$slug'
+      path: '/treaties/$slug'
+      fullPath: '/treaties/$slug'
+      preLoaderRoute: typeof TreatiesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/u/$username': {
@@ -3128,6 +3288,7 @@ const rootRouteChildren: RootRouteChildren = {
   BirthdayYearRoute: BirthdayYearRoute,
   CalendarAnniversariesDoticsRoute: CalendarAnniversariesDoticsRoute,
   CalendarSeasonDoticsRoute: CalendarSeasonDoticsRoute,
+  CapitalsSlugRoute: CapitalsSlugRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   ContemporariesYearRoute: ContemporariesYearRoute,
   DilemmaSlugRoute: DilemmaSlugRoute,
@@ -3146,6 +3307,7 @@ const rootRouteChildren: RootRouteChildren = {
   EverydaySlugRoute: EverydaySlugRoute,
   FestivalsSlugRoute: FestivalsSlugRoute,
   HeritageSlugRoute: HeritageSlugRoute,
+  HistoriansSlugRoute: HistoriansSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
@@ -3162,11 +3324,14 @@ const rootRouteChildren: RootRouteChildren = {
   ThinkersSlugRoute: ThinkersSlugRoute,
   TodayDayRoute: TodayDayRoute,
   TodayDaftarRoute: TodayDaftarRoute,
+  TravelersSlugRoute: TravelersSlugRoute,
+  TreatiesSlugRoute: TreatiesSlugRoute,
   UUsernameRoute: UUsernameRoute,
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
   CalendarIndexRoute: CalendarIndexRoute,
+  CapitalsIndexRoute: CapitalsIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
@@ -3174,6 +3339,7 @@ const rootRouteChildren: RootRouteChildren = {
   EverydayIndexRoute: EverydayIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
+  HistoriansIndexRoute: HistoriansIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
@@ -3185,6 +3351,8 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   ThinkersIndexRoute: ThinkersIndexRoute,
   TodayIndexRoute: TodayIndexRoute,
+  TravelersIndexRoute: TravelersIndexRoute,
+  TreatiesIndexRoute: TreatiesIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
