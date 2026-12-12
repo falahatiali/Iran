@@ -22,6 +22,7 @@
     "start": "node .output/server/index.mjs",
     "lint": "eslint .",
     "check:persian": "tsx scripts/check-persian.ts",
+    "data:health": "tsx scripts/data-health.ts --write",
     "typecheck": "tsc --noEmit",
     "predev": "npm run db:migrate --silent && npm run db:seed --silent",
     "sitemap": "tsx scripts/sitemap.ts",

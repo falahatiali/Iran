@@ -2,6 +2,16 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Data ledger: a health report and a ratchet that stops the data getting worse
+
+**Directive:** owner, idea 1 of the ten («دفتر سند»).
+
+**Done in this pass**
+
+- `src/data/health.ts` counts, from the typed data itself, where the records are thin: rulers under 40 and under 20 words, events without a description, dynasties without a dossier, map events without sources, photos without licence or author, and source ids a dossier cites but does not list. `npm run data:health` writes the table to `docs/DATA_HEALTH.md`.
+- `src/data/health.test.ts` is a ratchet: today's numbers are the line (283 / 170 rulers, 108 events, 28 dynasties, 8 kings without photo); three must stay at zero. When a number improves, move its line in the same commit.
+- Not done here: per-claim sources for the 215 rulers without a dossier. That needs the sourced rewrite (idea 2); nothing was invented to fill the gap.
+
 ## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
 
 **Directive:** owner («بهینه‌سازی دیتابیس و لاگ‌ها»), after the site audit found no backup of readers' data, no alert when the site fails, and raw error messages sent to readers. Everything runs inside the app; nothing on the server changes. The how-to is `docs/OPERATIONS.md`.
