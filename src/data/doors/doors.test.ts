@@ -25,7 +25,7 @@ test('every entry has facts, text, references, working links and a good meta des
   const dyn = new Set(dynasties.map((x) => `/dynasty/${x.slug}`))
   const kings = new Set(kingPaths())
   const fixed = new Set([
-    '/archives', '/cylinder', '/everyday', '/festivals', '/library', '/shahnameh', '/provinces', '/roads', '/coins', '/words', '/women', '/heritage', '/inscriptions', '/atlas', '/timeline', '/explore',
+    '/archives', '/cylinder', '/everyday', '/festivals', '/library', '/shahnameh', '/provinces', '/roads', '/coins', '/words', '/women', '/heritage', '/inscriptions', '/atlas', '/timeline', '/explore', '/calendar', '/today', '/event/mashruteh', '/event/28-mordad', '/event/jashn-2500', '/event/dey-1404', '/battle/carrhae', '/passport',
     ...Object.keys(places).map((s) => `/place/${s}`),
     ...HERITAGE.map((h) => `/heritage/${h.slug}`),
     ...WOMEN.map((w) => `/women/${w.slug}`),

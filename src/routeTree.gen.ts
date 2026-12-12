@@ -96,6 +96,8 @@ import { Route as NuqalIndexRouteImport } from './routes/nuqal/index'
 import { Route as NuqalFeedDotxmlRouteImport } from './routes/nuqal/feed[.]xml'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
+import { Route as PoetsIndexRouteImport } from './routes/poets/index'
+import { Route as PoetsSlugRouteImport } from './routes/poets/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
 import { Route as RemindStopRouteImport } from './routes/remind/stop'
@@ -104,6 +106,8 @@ import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
 import { Route as TgBirthdayRouteImport } from './routes/tg/birthday'
 import { Route as TgChistanRouteImport } from './routes/tg/chistan'
+import { Route as ThinkersIndexRouteImport } from './routes/thinkers/index'
+import { Route as ThinkersSlugRouteImport } from './routes/thinkers/$slug'
 import { Route as TodayIndexRouteImport } from './routes/today/index'
 import { Route as TodayDayRouteImport } from './routes/today/$day'
 import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
@@ -593,6 +597,16 @@ const PlaceSlugRoute = PlaceSlugRouteImport.update({
   path: '/place/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoetsIndexRoute = PoetsIndexRouteImport.update({
+  id: '/poets/',
+  path: '/poets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoetsSlugRoute = PoetsSlugRouteImport.update({
+  id: '/poets/$slug',
+  path: '/poets/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProvinceSlugRoute = ProvinceSlugRouteImport.update({
   id: '/province/$slug',
   path: '/province/$slug',
@@ -632,6 +646,16 @@ const TgChistanRoute = TgChistanRouteImport.update({
   id: '/chistan',
   path: '/chistan',
   getParentRoute: () => TgRouteRoute,
+} as any)
+const ThinkersIndexRoute = ThinkersIndexRouteImport.update({
+  id: '/thinkers/',
+  path: '/thinkers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThinkersSlugRoute = ThinkersSlugRouteImport.update({
+  id: '/thinkers/$slug',
+  path: '/thinkers/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const TodayIndexRoute = TodayIndexRouteImport.update({
   id: '/today/',
@@ -973,12 +997,14 @@ export interface FileRoutesByFullPath {
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
@@ -1001,8 +1027,10 @@ export interface FileRoutesByFullPath {
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
+  '/poets/': typeof PoetsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/thinkers/': typeof ThinkersIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
@@ -1120,12 +1148,14 @@ export interface FileRoutesByTo {
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
@@ -1148,8 +1178,10 @@ export interface FileRoutesByTo {
   '/name': typeof NameIndexRoute
   '/nuqal': typeof NuqalIndexRoute
   '/passport': typeof PassportIndexRoute
+  '/poets': typeof PoetsIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
+  '/thinkers': typeof ThinkersIndexRoute
   '/today': typeof TodayIndexRoute
   '/versus': typeof VersusIndexRoute
   '/women': typeof WomenIndexRoute
@@ -1270,12 +1302,14 @@ export interface FileRoutesById {
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
+  '/thinkers/$slug': typeof ThinkersSlugRoute
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
@@ -1298,8 +1332,10 @@ export interface FileRoutesById {
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
+  '/poets/': typeof PoetsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
+  '/thinkers/': typeof ThinkersIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
@@ -1421,12 +1457,14 @@ export interface FileRouteTypes {
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
+    | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
@@ -1449,8 +1487,10 @@ export interface FileRouteTypes {
     | '/name/'
     | '/nuqal/'
     | '/passport/'
+    | '/poets/'
     | '/shahnameh/'
     | '/tg/'
+    | '/thinkers/'
     | '/today/'
     | '/versus/'
     | '/women/'
@@ -1568,12 +1608,14 @@ export interface FileRouteTypes {
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
+    | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
@@ -1596,8 +1638,10 @@ export interface FileRouteTypes {
     | '/name'
     | '/nuqal'
     | '/passport'
+    | '/poets'
     | '/shahnameh'
     | '/tg'
+    | '/thinkers'
     | '/today'
     | '/versus'
     | '/women'
@@ -1717,12 +1761,14 @@ export interface FileRouteTypes {
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
+    | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
+    | '/thinkers/$slug'
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
@@ -1745,8 +1791,10 @@ export interface FileRouteTypes {
     | '/name/'
     | '/nuqal/'
     | '/passport/'
+    | '/poets/'
     | '/shahnameh/'
     | '/tg/'
+    | '/thinkers/'
     | '/today/'
     | '/versus/'
     | '/women/'
@@ -1861,10 +1909,12 @@ export interface RootRouteChildren {
   NameSlugRoute: typeof NameSlugRoute
   NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
+  PoetsSlugRoute: typeof PoetsSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
   RemindStopRoute: typeof RemindStopRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
+  ThinkersSlugRoute: typeof ThinkersSlugRoute
   TodayDayRoute: typeof TodayDayRoute
   TodayDaftarRoute: typeof TodayDaftarRoute
   UUsernameRoute: typeof UUsernameRoute
@@ -1886,7 +1936,9 @@ export interface RootRouteChildren {
   NameIndexRoute: typeof NameIndexRoute
   NuqalIndexRoute: typeof NuqalIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
+  PoetsIndexRoute: typeof PoetsIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
+  ThinkersIndexRoute: typeof ThinkersIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
@@ -2547,6 +2599,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/poets/': {
+      id: '/poets/'
+      path: '/poets'
+      fullPath: '/poets/'
+      preLoaderRoute: typeof PoetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/poets/$slug': {
+      id: '/poets/$slug'
+      path: '/poets/$slug'
+      fullPath: '/poets/$slug'
+      preLoaderRoute: typeof PoetsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/province/$slug': {
       id: '/province/$slug'
       path: '/province/$slug'
@@ -2602,6 +2668,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/tg/chistan'
       preLoaderRoute: typeof TgChistanRouteImport
       parentRoute: typeof TgRouteRoute
+    }
+    '/thinkers/': {
+      id: '/thinkers/'
+      path: '/thinkers'
+      fullPath: '/thinkers/'
+      preLoaderRoute: typeof ThinkersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thinkers/$slug': {
+      id: '/thinkers/$slug'
+      path: '/thinkers/$slug'
+      fullPath: '/thinkers/$slug'
+      preLoaderRoute: typeof ThinkersSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/today/': {
       id: '/today/'
@@ -3074,10 +3154,12 @@ const rootRouteChildren: RootRouteChildren = {
   NameSlugRoute: NameSlugRoute,
   NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
   PlaceSlugRoute: PlaceSlugRoute,
+  PoetsSlugRoute: PoetsSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
   RemindConfirmRoute: RemindConfirmRoute,
   RemindStopRoute: RemindStopRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
+  ThinkersSlugRoute: ThinkersSlugRoute,
   TodayDayRoute: TodayDayRoute,
   TodayDaftarRoute: TodayDaftarRoute,
   UUsernameRoute: UUsernameRoute,
@@ -3099,7 +3181,9 @@ const rootRouteChildren: RootRouteChildren = {
   NameIndexRoute: NameIndexRoute,
   NuqalIndexRoute: NuqalIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
+  PoetsIndexRoute: PoetsIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
+  ThinkersIndexRoute: ThinkersIndexRoute,
   TodayIndexRoute: TodayIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
   WomenIndexRoute: WomenIndexRoute,

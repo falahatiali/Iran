@@ -1,7 +1,11 @@
 import type { DoorData } from './types'
 import { MYTHS } from './myths'
+import { THINKERS } from './thinkers'
+import { POETS } from './poets'
 
 /** key → intro and entries, one file per door */
 export const DOOR_DATA: Record<string, DoorData> = {
   myths: MYTHS,
+  thinkers: THINKERS,
+  poets: POETS,
 }
