@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { DilemmaView } from '../../components/dilemma/DilemmaPage'
 import { dilemmaBySlug } from '../../data/dilemmas'
+import { dilemmaDescription } from '../../lib/dilemma'
 import { seo } from '../../lib/seo'
 
 export const Route = createFileRoute('/dilemma/$slug')({
@@ -11,7 +12,7 @@ export const Route = createFileRoute('/dilemma/$slug')({
   },
   head: ({ loaderData }) => loaderData ? seo({
     title: loaderData.title,
-    description: `${loaderData.setting[0]} انتخاب کن، بعد ببین منبع‌ها چه می‌گویند و کجا ساکت‌اند.`,
+    description: dilemmaDescription(loaderData.setting[0]),
     path: `/dilemma/${loaderData.slug}`,
   }) : {},
   component: Page,

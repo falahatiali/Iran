@@ -14,3 +14,18 @@ export function parseDilemma(raw: string | null): DilemmaState {
     return { v: 1, picks }
   } catch { return empty }
 }
+
+const TAIL = 'انتخاب کن، بعد ببین منبع‌ها چه می‌گویند و کجا ساکت‌اند.'
+const SHORT_TAIL = 'انتخاب کن و ببین منبع‌ها چه می‌گویند.'
+
+/** The meta description of a dilemma: whole sentences of its setting, then the invitation, within 120–155 characters. */
+export function dilemmaDescription(setting: string): string {
+  const parts = (setting.match(/[^.!؟?]+[.!؟?]/g) ?? [setting]).map((s) => s.trim())
+  for (let k = parts.length; k >= 1; k--) {
+    for (const tail of [TAIL, SHORT_TAIL, '']) {
+      const text = `${parts.slice(0, k).join(' ')} ${tail}`.trim()
+      if (text.length >= 120 && text.length <= 155) return text
+    }
+  }
+  return `${parts[0]} ${SHORT_TAIL}`
+}

@@ -9,11 +9,15 @@ test.describe('notebook', () => {
     const text = await page.evaluate(() => {
       const p = document.querySelector('article #bio-h + p') as HTMLElement
       const range = document.createRange()
-      range.selectNodeContents(p)
+      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+      let node = walker.nextNode() as Text
+      while (node && node.length < 40) node = walker.nextNode() as Text
+      range.setStart(node, 0)
+      range.setEnd(node, Math.min(90, node.length))
       const sel = window.getSelection()!
       sel.removeAllRanges()
       sel.addRange(range)
-      return p.textContent!.replace(/\s+/g, ' ').trim()
+      return sel.toString().replace(/\s+/g, ' ').trim()
     })
     await page.getByRole('button', { name: /خط بکش/ }).click()
     await expect(page.locator('.nb-bar')).toContainText('در «دفتر من» ماند')
