@@ -247,20 +247,20 @@ CREATE INDEX city_requests_city ON city_requests (city_slug)`,
     // lists that sort a whole table by time. Additive (blue/green safe): the old container ignores an index.
     version: 'c0008_housekeeping_indexes',
     up: `
-CREATE INDEX login_codes_expires ON login_codes (expires_at);
-CREATE INDEX sessions_expires ON sessions (expires_at);
-CREATE INDEX email_tokens_expires ON email_tokens (expires_at);
-CREATE INDEX rate_events_at ON rate_events (at);
-CREATE INDEX retention_sends_claimed ON retention_sends (claimed_at);
-CREATE INDEX comments_created ON comments (created_at, id);
-CREATE INDEX users_created ON users (created_at, id)`,
+CREATE INDEX IF NOT EXISTS login_codes_expires ON login_codes (expires_at);
+CREATE INDEX IF NOT EXISTS sessions_expires ON sessions (expires_at);
+CREATE INDEX IF NOT EXISTS email_tokens_expires ON email_tokens (expires_at);
+CREATE INDEX IF NOT EXISTS rate_events_at ON rate_events (at);
+CREATE INDEX IF NOT EXISTS retention_sends_claimed ON retention_sends (claimed_at);
+CREATE INDEX IF NOT EXISTS comments_created ON comments (created_at, id);
+CREATE INDEX IF NOT EXISTS users_created ON users (created_at, id)`,
   },
   {
     // The daily games on the account: one row per game and day a signed-in reader has played. Additive (blue/green
     // safe); goes with the account.
     version: 'c0009_game_days',
     up: `
-CREATE TABLE game_days (
+CREATE TABLE IF NOT EXISTS game_days (
   user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
   game TEXT NOT NULL,
   day TEXT NOT NULL,
@@ -269,13 +269,14 @@ CREATE TABLE game_days (
   data TEXT NOT NULL,
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (user_id, game, day)
+)`,
   },
   {
     // The caravan's journey of a signed-in reader (path, fire, camp): one small document per account. Additive
     // (blue/green safe); goes with the account.
     version: 'c0010_caravan',
     up: `
-CREATE TABLE caravan_journeys (
+CREATE TABLE IF NOT EXISTS caravan_journeys (
   user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
   state TEXT NOT NULL,
   updated_at INTEGER NOT NULL
