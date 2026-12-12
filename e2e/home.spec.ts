@@ -251,7 +251,8 @@ test('weight: the home page HTML stays small and loads no comments or reading-to
   })
   const res = await page.goto('/')
   const html = await res!.body()
-  expect(html.length, 'home HTML bytes').toBeLessThan(100 * 1024)
+  // every turning point and every door is in the HTML, so the day's choice needs no request (about 27 KB gzipped)
+  expect(html.length, 'home HTML bytes').toBeLessThan(108 * 1024)
   await hydrated(page)
   expect(scripts.some((s) => /CommentsRoot|FirstStop|ReturningView|TestPanel/.test(s.url)), scripts.map((s) => s.url).join('\n')).toBe(false)
 })
@@ -288,6 +289,58 @@ test('the road: every dynasty once in the order of time, great stations with the
   await expect(gw.locator('.gw-lens')).toContainText('شواهد تاریخی، تفسیر ما، و معنای امروزی')
   await expect(gw.locator('.gw-lens a[href="/property"]')).toBeVisible()
   await expect(gw.getByTestId('today-leaf')).toBeVisible()
+})
+
+test('discovery: the shelf of books, one door a day, and five turning points of which three change with the day', async ({ page }, testInfo) => {
+  // the reader's clock is set, so the day's choice is known
+  const day = (iso: string) => Math.floor(new Date(iso).getTime() / 86_400_000)
+  await page.clock.setFixedTime(new Date('2026-12-12T10:00:00Z'))
+  await page.goto('/')
+  await hydrated(page)
+  const gw = page.getByTestId('home-gateway')
+
+  const shelf = gw.getByTestId('home-shelf')
+  await expect(shelf.getByRole('link', { name: 'به کتابخانه برو' })).toHaveAttribute('href', '/library')
+  const books = shelf.locator('.sh-row a')
+  expect(await books.count()).toBeGreaterThanOrEqual(6)
+  expect(await books.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(expect.arrayContaining(['/shahnameh', '/library/hafez', '/library/khayyam']))
+  await expect(books.first().locator('img')).toHaveAttribute('loading', 'lazy')
+
+  // one door shows; «یکی دیگر» brings the next one
+  const doors = gw.getByTestId('home-discover').locator('.dv-list > li')
+  const total = await doors.count()
+  const shown = () => doors.evaluateAll((els) => els.flatMap((e, i) => (getComputedStyle(e).display === 'none' ? [] : [i])))
+  const d0 = day('2026-12-12T00:00:00Z')
+  expect(await shown()).toEqual([d0 % total])
+  await gw.getByRole('button', { name: 'یکی دیگر نشانم بده' }).click()
+  expect(await shown()).toEqual([(d0 + 1) % total])
+  await expect(doors.nth((d0 + 1) % total).locator('a')).toBeVisible()
+
+  // five cards: the two fixed ones first, then the day's three
+  const moments = gw.getByTestId('home-moments')
+  await expect(moments.getByRole('heading', { level: 2 })).toHaveText('روزهای سرنوشت')
+  const cards = moments.locator('.mo-card')
+  const visible = () => cards.evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.getAttribute('data-moment')))
+  const today = await visible()
+  expect(today).toHaveLength(5)
+  expect(today.slice(0, 2)).toEqual(['dey-1404', 'mashruteh'])
+  await expect(cards.first().locator('a')).toHaveAttribute('href', '/event/dey-1404')
+  const all = await cards.evaluateAll((els) => els.map((e) => e.querySelector('a')!.getAttribute('href')))
+  expect(all).toEqual(expect.arrayContaining(['/battle/carrhae', '/king/jalal-al-din#mongol-invasion', '/king/darius-iii', '/event/28-mordad']))
+  if (testInfo.project.name !== 'mobile') {
+    const ys = await cards.evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => Math.round(e.getBoundingClientRect().top)))
+    expect(new Set(ys).size, 'five arches in one row').toBe(1)
+  }
+  // nothing spills sideways
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+  // the next day: the same two, three others
+  await page.clock.setFixedTime(new Date('2026-12-13T10:00:00Z'))
+  await page.reload()
+  await hydrated(page)
+  const tomorrow = await visible()
+  expect(tomorrow.slice(0, 2)).toEqual(['dey-1404', 'mashruteh'])
+  expect(tomorrow.slice(2).some((id) => today.includes(id))).toBe(false)
 })
 
 test('the road remembers: stations read are sealed, the guide points at the next one, and a dossier counts for its dynasty', async ({ page }) => {

@@ -1,0 +1,91 @@
+/* The home page's discovery blocks (./Discovery.tsx): the library's shelf, the day's door and the arcade of turning
+ * points. The shelf and the cards are dark plaques in both themes, like the lens; the door follows .hm's variables. */
+
+/* قفسهٔ کتاب: the ready books standing on a walnut board */
+.sh { display: grid; gap: 1.25rem; overflow: hidden; border-radius: 1.25rem; padding: 1.5rem 1.25rem .9rem; color: #f6efe1; border: 1px solid rgb(227 184 80 / .4);
+  background: radial-gradient(120% 90% at 50% 0%, rgb(227 184 80 / .12), transparent 60%), linear-gradient(170deg, #1b1430, #0a1024 75%); }
+.sh .gw-kicker { color: #f2d68b; }
+.sh-text { display: grid; gap: .6rem; align-content: center; justify-items: start; }
+.sh-text > p:not(.gw-kicker) { line-height: 2.1; color: rgb(246 239 225 / .88); max-inline-size: 34ch; text-align: start; }
+.sh .hm-btn { color: #0a1024; }
+.sh-row { --bw: 6.6rem; display: flex; list-style: none; margin: 0; padding: .6rem 0 .2rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: .65rem; }
+.sh-row::-webkit-scrollbar { display: none; }
+.sh-row li { position: relative; flex: 0 0 auto; padding-inline: .6rem; scroll-snap-align: center; }
+/* the board runs under every book, piece by piece */
+.sh-row li::before { content: ''; position: absolute; inset-inline: 0; inset-block-start: calc(var(--bw) * 4 / 3); block-size: .7rem;
+  background: linear-gradient(180deg, #a8743a, #6b4420 55%, #3a2410); box-shadow: 0 10px 18px rgb(0 0 0 / .55); }
+.sh-row a { display: grid; inline-size: var(--bw); justify-items: center; text-align: center; }
+.sh-row picture { display: block; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.sh-row img { display: block; inline-size: var(--bw); block-size: auto; aspect-ratio: 3 / 4; border-radius: .2rem .45rem .45rem .2rem; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4), -6px 0 12px -6px rgb(0 0 0 / .7), 0 0 0 1px rgb(227 184 80 / .25); }
+.sh-row a:hover picture, .sh-row a:focus-visible picture { transform: translateY(-.5rem) rotate(-2deg); }
+.sh-title { margin-block-start: 1.35rem; font-weight: 900; font-size: .92rem; line-height: 1.7; color: #f2d68b; }
+.sh-author { font-size: .75rem; color: rgb(246 239 225 / .7); }
+@media (min-width: 900px) {
+  .sh { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); align-items: center; padding: 2rem 2.25rem 1.5rem; }
+  .sh-row { --bw: clamp(5.4rem, 8.2vw, 7.2rem); justify-content: space-between; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .sh-row li { flex: 1 1 0; display: grid; justify-items: center; padding-inline: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sh-row picture { transition: none; } }
+
+/* امروز این را کشف کن: one door a day */
+.dv { position: relative; display: grid; gap: 1rem; align-items: center; padding: 1.4rem 1.25rem; border-radius: 1.25rem; background: var(--hm-card);
+  border: 1px solid var(--hm-line); box-shadow: inset 0 0 0 4px var(--hm-bg), inset 0 0 0 5px var(--hm-line); }
+.dv-star { inline-size: 3.4rem; block-size: 3.4rem; color: var(--hm-gold); animation: dv-turn 60s linear infinite; }
+@keyframes dv-turn { to { transform: rotate(360deg); } }
+/* the gold button keeps its dark ink in both themes */
+.dv .hm-btn { color: #0a1024; }
+.dv-list { list-style: none; margin: .2rem 0 0; padding: 0; }
+.dv-list > li { display: grid; gap: .5rem; justify-items: start; }
+.dv-title { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 900; line-height: 1.6; }
+.hm .dv-line { line-height: 2; color: var(--hm-muted); text-align: start; max-inline-size: 48ch; min-block-size: 4em; }
+.dv-next { justify-self: start; min-block-size: 2.75rem; padding: .3rem 1rem; border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer;
+  color: var(--hm-gold-ink); background: transparent; border: 1px dashed var(--hm-line); }
+.dv-next:hover { border-style: solid; border-color: var(--hm-gold); }
+@media (min-width: 760px) {
+  .dv { grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.5rem; padding: 1.6rem 2rem; }
+  .dv-star { inline-size: 4.6rem; block-size: 4.6rem; }
+  .hm .dv-line { min-block-size: 2em; }
+  .dv-next { justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .dv-star { animation: none; } }
+
+/* روزهای سرنوشت: five arches side by side, like the arcade of a caravanserai */
+.mo-list { --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V40C0 22 30 12 50 0C70 12 100 22 100 40V100Z'/%3E%3C/svg%3E");
+  display: flex; gap: .8rem; list-style: none; margin: 0 -1rem; padding: .25rem 1rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mo-list::-webkit-scrollbar { display: none; }
+.mo-card { flex: 0 0 min(64vw, 15.5rem); scroll-snap-align: center; display: flex; }
+.mo-card > a { position: relative; display: flex; flex-direction: column; gap: .3rem; inline-size: 100%; padding: .7rem .7rem 1rem; border-radius: 1.1rem; color: #f6efe1;
+  background: linear-gradient(175deg, #16234f, #0a1024 70%); border: 1px solid rgb(227 184 80 / .38); box-shadow: inset 0 0 0 3px #0a1024, inset 0 0 0 4px rgb(227 184 80 / .22);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
+.mo-card > a:hover { transform: translateY(-.3rem); border-color: #e3b850; box-shadow: inset 0 0 0 3px #0a1024, inset 0 0 0 4px rgb(227 184 80 / .5), 0 18px 40px -18px rgb(227 184 80 / .45); }
+.mo-arch { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 4; margin-block-end: .5rem; overflow: hidden;
+  -webkit-mask: var(--arch) center / 100% 100% no-repeat; mask: var(--arch) center / 100% 100% no-repeat;
+  background: radial-gradient(90% 70% at 50% 30%, rgb(227 184 80 / .28), transparent 70%), linear-gradient(180deg, #23357a, #0d1638); }
+.mo-arch picture, .mo-arch img { display: block; inline-size: 100%; block-size: 100%; }
+.mo-arch img { object-fit: cover; filter: saturate(.8) contrast(1.05); transition: transform .8s; }
+.mo-card > a:hover .mo-arch img { transform: scale(1.05); }
+.mo-arch::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(10 16 36 / .75)); pointer-events: none; }
+/* a card with no photo: its year, struck like a coin, over the tile pattern */
+.no-photo .mo-arch { background-color: #101a44; background-image: radial-gradient(90% 70% at 50% 35%, rgb(227 184 80 / .22), transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e3b850' stroke-opacity='.22' stroke-width='1.2'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M0 0l20 20M72 0L52 20M0 72l20-20M72 72L52 52'/%3E%3C/g%3E%3C/svg%3E"); }
+.mo-mark { padding-block-start: 12%; font-size: clamp(2.6rem, 5vw, 3.4rem); font-weight: 900; letter-spacing: -.02em; line-height: 1;
+  background: linear-gradient(180deg, #fbe7ad, #c9962c 70%, #8a6420); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .45)); }
+.mo-when { font-size: .78rem; font-weight: 800; color: #f2d68b; }
+.mo-title { font-size: 1.08rem; font-weight: 900; line-height: 1.65; }
+.mo-line { font-size: .84rem; line-height: 1.95; color: rgb(246 239 225 / .8); }
+.mo-go { margin-block-start: auto; padding-block-start: .5rem; font-size: .85rem; font-weight: 800; color: #f2d68b; }
+.mo-go::after { content: ' ←'; }
+.mo-credit { font-size: .62rem; line-height: 1.6; color: rgb(246 239 225 / .45); }
+/* the memorial: night and a red tulip */
+.is-memorial > a { background: radial-gradient(110% 60% at 50% 18%, rgb(150 14 38 / .55), transparent 70%), linear-gradient(180deg, #2a0712, #0d0207 75%); border-color: rgb(212 32 58 / .55);
+  box-shadow: inset 0 0 0 3px #0d0207, inset 0 0 0 4px rgb(212 32 58 / .3); }
+.is-memorial > a:hover { border-color: #ff5a6e; box-shadow: inset 0 0 0 3px #0d0207, inset 0 0 0 4px rgb(255 90 110 / .5), 0 18px 40px -18px rgb(212 32 58 / .6); }
+.is-memorial .mo-arch { background: radial-gradient(70% 60% at 50% 45%, rgb(212 32 58 / .4), transparent 70%), linear-gradient(180deg, #3a0a18, #14030a); }
+.mo-tulip { block-size: 62%; margin-block-start: 14%; filter: drop-shadow(0 0 18px rgb(255 59 78 / .55)); }
+.is-memorial .mo-when, .is-memorial .mo-go { color: #ff9aa8; }
+@media (min-width: 1000px) {
+  .mo-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: .25rem 0 0; overflow: visible; }
+  .mo-card { flex: none; }
+  .mo-arch { aspect-ratio: 4 / 4.4; }
+}
+@media (prefers-reduced-motion: reduce) { .mo-card > a, .mo-arch img { transition: none; } .mo-card > a:hover { transform: none; } }

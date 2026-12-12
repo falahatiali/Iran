@@ -746,3 +746,12 @@ ancient civilizations of Iran (/civilizations; local webp in public/media/civ/{s
 - home/apadana-720.avif, home/apadana-1200.avif, home/apadana-720.webp, home/apadana-1200.webp — the home page hero; the upper 1200×640 of persepolis/stairs-1200.webp, re-encoded ← Persepolis stairs of the Apadana relief.jpg — Phillip Maiwald (Nikopol) — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Persepolis_stairs_of_the_Apadana_relief.jpg (shown in grey tones under a dark overlay, credited on the hero itself)
 - persepolis/gate-640.webp, persepolis/gate-1200.webp — the Achaemenid station of the road (Skot, CC BY-SA 4.0, as above)
 - cyrus-cylinder-daderot-cc0.avif / .jpg — the home page's «عینک ما» section (Daderot, CC0, as above)
+
+## Home page «روزهای سرنوشت» and «قفسهٔ کتاب» (2026-12-12)
+Small copies (560×420, cropped to 4:3, AVIF and WebP) of photos already credited above, for the cards of the home page:
+- home/moments/mashruteh.avif / .webp ← mashruteh/tabriz-guns.webp ← Tabriz Constitutional Revolution.jpg — Unknown photographer — PD-Iran — https://commons.wikimedia.org/wiki/File:Tabriz_Constitutional_Revolution.jpg
+- home/moments/mordad28.avif / .webp ← mordad28/tanks-ferdowsi.webp ← 1953 Iranian coup d'état by Stephen Langlie (1).png — Stephen Langlie, USAF/MAAG — PD-USGov-Military-Air Force — https://commons.wikimedia.org/wiki/File:1953_Iranian_coup_d%27%C3%A9tat_by_Stephen_Langlie_(1).png
+- home/moments/jashn2500.avif / .webp ← jashn2500/tent-city.webp ← ZeltPersepolis.jpg — unknown photographer — PD-Iran — https://commons.wikimedia.org/wiki/File:ZeltPersepolis.jpg
+- home/moments/mongol.avif / .webp ← jalal-al-din/balkh-exodus.webp ← Folio 84 recto. The inhabitants of the city of Balkh leaving the city at the order of Chingiz, to be slaughtered by the Mongols. February 1221.jpg — Late 14th century artist — Public domain — https://commons.wikimedia.org/wiki/File:Folio_84_recto._The_inhabitants_of_the_city_of_Balkh_leaving_the_city_at_the_order_of_Chingiz,_to_be_slaughtered_by_the_Mongols._February_1221.jpg
+- home/moments/alexander.avif / .webp ← persepolis/hundred-640.webp ← Hall of Hundred Columns (Throne Hall), Persepolis.jpg — Carole Raddato — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Hall_of_Hundred_Columns_(Throne_Hall),_Persepolis.jpg (cropped and resized; the copy is shared under the same licence)
+- home/shelf/{shahnameh,mantiq-al-tayr,hafez,golestan,bustan,khayyam}.avif / .webp — 300×400 copies of library/cover-*.webp (original artwork for this site, as above)

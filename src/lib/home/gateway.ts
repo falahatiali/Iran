@@ -8,6 +8,8 @@ export interface GatewayCounts {
 }
 export interface GatewayEvent { id: string; title: string; year: number; dynasty: string }
 export interface GatewayLink { href: string; title: string }
+/** a ready book of the library for the home page's shelf; `cover` names its small cover under media/home/shelf */
+export interface GatewayBook { href: string; title: string; author: string; cover: string }
 export interface GatewayJourney { slug: string; title: string; pitch: string; steps: number; unit: string; accent: string }
 
 export interface Gateway {
@@ -19,6 +21,7 @@ export interface Gateway {
   events: GatewayEvent[]
   stories: GatewayLink[]
   books: GatewayLink[]
+  shelf: GatewayBook[]
   names: GatewayLink[]
   cities: GatewayLink[]
   journeys: GatewayJourney[]
