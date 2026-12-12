@@ -48,7 +48,11 @@ import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as ArchitectureIndexRouteImport } from './routes/architecture/index'
+import { Route as ArchitectureSlugRouteImport } from './routes/architecture/$slug'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
+import { Route as BazaarsIndexRouteImport } from './routes/bazaars/index'
+import { Route as BazaarsSlugRouteImport } from './routes/bazaars/$slug'
 import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
@@ -63,6 +67,8 @@ import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/i
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
 import { Route as ContemporariesIndexRouteImport } from './routes/contemporaries/index'
 import { Route as ContemporariesYearRouteImport } from './routes/contemporaries/$year'
+import { Route as CraftsIndexRouteImport } from './routes/crafts/index'
+import { Route as CraftsSlugRouteImport } from './routes/crafts/$slug'
 import { Route as DilemmaIndexRouteImport } from './routes/dilemma/index'
 import { Route as DilemmaSlugRouteImport } from './routes/dilemma/$slug'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
@@ -79,14 +85,22 @@ import { Route as EventJashn2500RouteImport } from './routes/event/jashn-2500'
 import { Route as EventMashrutehRouteImport } from './routes/event/mashruteh'
 import { Route as EverydayIndexRouteImport } from './routes/everyday/index'
 import { Route as EverydaySlugRouteImport } from './routes/everyday/$slug'
+import { Route as FaithsIndexRouteImport } from './routes/faiths/index'
+import { Route as FaithsSlugRouteImport } from './routes/faiths/$slug'
 import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
 import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
+import { Route as FoodIndexRouteImport } from './routes/food/index'
+import { Route as FoodSlugRouteImport } from './routes/food/$slug'
+import { Route as GeographyIndexRouteImport } from './routes/geography/index'
+import { Route as GeographySlugRouteImport } from './routes/geography/$slug'
 import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
 import { Route as HeritageSlugRouteImport } from './routes/heritage/$slug'
 import { Route as HistoriansIndexRouteImport } from './routes/historians/index'
 import { Route as HistoriansSlugRouteImport } from './routes/historians/$slug'
 import { Route as InscriptionsIndexRouteImport } from './routes/inscriptions/index'
 import { Route as InscriptionsSlugRouteImport } from './routes/inscriptions/$slug'
+import { Route as InventionsIndexRouteImport } from './routes/inventions/index'
+import { Route as InventionsSlugRouteImport } from './routes/inventions/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
 import { Route as LanguagesSlugRouteImport } from './routes/languages/$slug'
@@ -96,6 +110,10 @@ import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as MedalsIndexRouteImport } from './routes/medals/index'
 import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
+import { Route as MedicineIndexRouteImport } from './routes/medicine/index'
+import { Route as MedicineSlugRouteImport } from './routes/medicine/$slug'
+import { Route as MilitaryIndexRouteImport } from './routes/military/index'
+import { Route as MilitarySlugRouteImport } from './routes/military/$slug'
 import { Route as MythsIndexRouteImport } from './routes/myths/index'
 import { Route as MythsSlugRouteImport } from './routes/myths/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
@@ -108,11 +126,15 @@ import { Route as OwnershipIndexRouteImport } from './routes/ownership/index'
 import { Route as OwnershipSlugRouteImport } from './routes/ownership/$slug'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
 import { Route as PlaceSlugRouteImport } from './routes/place/$slug'
+import { Route as PlacenamesIndexRouteImport } from './routes/placenames/index'
+import { Route as PlacenamesSlugRouteImport } from './routes/placenames/$slug'
 import { Route as PoetsIndexRouteImport } from './routes/poets/index'
 import { Route as PoetsSlugRouteImport } from './routes/poets/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
 import { Route as RemindStopRouteImport } from './routes/remind/stop'
+import { Route as SchoolsIndexRouteImport } from './routes/schools/index'
+import { Route as SchoolsSlugRouteImport } from './routes/schools/$slug'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
@@ -372,9 +394,29 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const ArchitectureIndexRoute = ArchitectureIndexRouteImport.update({
+  id: '/architecture/',
+  path: '/architecture/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureSlugRoute = ArchitectureSlugRouteImport.update({
+  id: '/architecture/$slug',
+  path: '/architecture/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BattleCarrhaeRoute = BattleCarrhaeRouteImport.update({
   id: '/battle/carrhae',
   path: '/battle/carrhae',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BazaarsIndexRoute = BazaarsIndexRouteImport.update({
+  id: '/bazaars/',
+  path: '/bazaars/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BazaarsSlugRoute = BazaarsSlugRouteImport.update({
+  id: '/bazaars/$slug',
+  path: '/bazaars/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BirthdayIndexRoute = BirthdayIndexRouteImport.update({
@@ -446,6 +488,16 @@ const ContemporariesIndexRoute = ContemporariesIndexRouteImport.update({
 const ContemporariesYearRoute = ContemporariesYearRouteImport.update({
   id: '/contemporaries/$year',
   path: '/contemporaries/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CraftsIndexRoute = CraftsIndexRouteImport.update({
+  id: '/crafts/',
+  path: '/crafts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CraftsSlugRoute = CraftsSlugRouteImport.update({
+  id: '/crafts/$slug',
+  path: '/crafts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DilemmaIndexRoute = DilemmaIndexRouteImport.update({
@@ -528,6 +580,16 @@ const EverydaySlugRoute = EverydaySlugRouteImport.update({
   path: '/everyday/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaithsIndexRoute = FaithsIndexRouteImport.update({
+  id: '/faiths/',
+  path: '/faiths/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaithsSlugRoute = FaithsSlugRouteImport.update({
+  id: '/faiths/$slug',
+  path: '/faiths/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
   id: '/festivals/',
   path: '/festivals/',
@@ -536,6 +598,26 @@ const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
 const FestivalsSlugRoute = FestivalsSlugRouteImport.update({
   id: '/festivals/$slug',
   path: '/festivals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodIndexRoute = FoodIndexRouteImport.update({
+  id: '/food/',
+  path: '/food/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodSlugRoute = FoodSlugRouteImport.update({
+  id: '/food/$slug',
+  path: '/food/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeographyIndexRoute = GeographyIndexRouteImport.update({
+  id: '/geography/',
+  path: '/geography/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeographySlugRoute = GeographySlugRouteImport.update({
+  id: '/geography/$slug',
+  path: '/geography/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeritageIndexRoute = HeritageIndexRouteImport.update({
@@ -566,6 +648,16 @@ const InscriptionsIndexRoute = InscriptionsIndexRouteImport.update({
 const InscriptionsSlugRoute = InscriptionsSlugRouteImport.update({
   id: '/inscriptions/$slug',
   path: '/inscriptions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventionsIndexRoute = InventionsIndexRouteImport.update({
+  id: '/inventions/',
+  path: '/inventions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventionsSlugRoute = InventionsSlugRouteImport.update({
+  id: '/inventions/$slug',
+  path: '/inventions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KingSlugRoute = KingSlugRouteImport.update({
@@ -611,6 +703,26 @@ const MedalsIndexRoute = MedalsIndexRouteImport.update({
 const MedalsSlugRoute = MedalsSlugRouteImport.update({
   id: '/medals/$slug',
   path: '/medals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicineIndexRoute = MedicineIndexRouteImport.update({
+  id: '/medicine/',
+  path: '/medicine/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicineSlugRoute = MedicineSlugRouteImport.update({
+  id: '/medicine/$slug',
+  path: '/medicine/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MilitaryIndexRoute = MilitaryIndexRouteImport.update({
+  id: '/military/',
+  path: '/military/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MilitarySlugRoute = MilitarySlugRouteImport.update({
+  id: '/military/$slug',
+  path: '/military/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MythsIndexRoute = MythsIndexRouteImport.update({
@@ -673,6 +785,16 @@ const PlaceSlugRoute = PlaceSlugRouteImport.update({
   path: '/place/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlacenamesIndexRoute = PlacenamesIndexRouteImport.update({
+  id: '/placenames/',
+  path: '/placenames/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlacenamesSlugRoute = PlacenamesSlugRouteImport.update({
+  id: '/placenames/$slug',
+  path: '/placenames/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoetsIndexRoute = PoetsIndexRouteImport.update({
   id: '/poets/',
   path: '/poets/',
@@ -696,6 +818,16 @@ const RemindConfirmRoute = RemindConfirmRouteImport.update({
 const RemindStopRoute = RemindStopRouteImport.update({
   id: '/remind/stop',
   path: '/remind/stop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolsIndexRoute = SchoolsIndexRouteImport.update({
+  id: '/schools/',
+  path: '/schools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolsSlugRoute = SchoolsSlugRouteImport.update({
+  id: '/schools/$slug',
+  path: '/schools/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShahnamehIndexRoute = ShahnamehIndexRouteImport.update({
@@ -1061,7 +1193,9 @@ export interface FileRoutesByFullPath {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/bazaars/$slug': typeof BazaarsSlugRoute
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
@@ -1070,6 +1204,7 @@ export interface FileRoutesByFullPath {
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
+  '/crafts/$slug': typeof CraftsSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -1084,25 +1219,33 @@ export interface FileRoutesByFullPath {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/everyday/$slug': typeof EverydaySlugRoute
+  '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
+  '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/medicine/$slug': typeof MedicineSlugRoute
+  '/military/$slug': typeof MilitarySlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/placenames/$slug': typeof PlacenamesSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
+  '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -1115,29 +1258,40 @@ export interface FileRoutesByFullPath {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/architecture/': typeof ArchitectureIndexRoute
+  '/bazaars/': typeof BazaarsIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
   '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
+  '/crafts/': typeof CraftsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/everyday/': typeof EverydayIndexRoute
+  '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/food/': typeof FoodIndexRoute
+  '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
+  '/inventions/': typeof InventionsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
   '/law/': typeof LawIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
+  '/medicine/': typeof MedicineIndexRoute
+  '/military/': typeof MilitaryIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/neighbors/': typeof NeighborsIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/ownership/': typeof OwnershipIndexRoute
   '/passport/': typeof PassportIndexRoute
+  '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
+  '/schools/': typeof SchoolsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
   '/thinkers/': typeof ThinkersIndexRoute
@@ -1228,7 +1382,9 @@ export interface FileRoutesByTo {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/bazaars/$slug': typeof BazaarsSlugRoute
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
@@ -1237,6 +1393,7 @@ export interface FileRoutesByTo {
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
+  '/crafts/$slug': typeof CraftsSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -1251,25 +1408,33 @@ export interface FileRoutesByTo {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/everyday/$slug': typeof EverydaySlugRoute
+  '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
+  '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/medicine/$slug': typeof MedicineSlugRoute
+  '/military/$slug': typeof MilitarySlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/placenames/$slug': typeof PlacenamesSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
+  '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -1282,29 +1447,40 @@ export interface FileRoutesByTo {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/architecture': typeof ArchitectureIndexRoute
+  '/bazaars': typeof BazaarsIndexRoute
   '/birthday': typeof BirthdayIndexRoute
   '/calendar': typeof CalendarIndexRoute
   '/capitals': typeof CapitalsIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
+  '/crafts': typeof CraftsIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
   '/everyday': typeof EverydayIndexRoute
+  '/faiths': typeof FaithsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
+  '/food': typeof FoodIndexRoute
+  '/geography': typeof GeographyIndexRoute
   '/heritage': typeof HeritageIndexRoute
   '/historians': typeof HistoriansIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
+  '/inventions': typeof InventionsIndexRoute
   '/languages': typeof LanguagesIndexRoute
   '/law': typeof LawIndexRoute
   '/library': typeof LibraryIndexRoute
   '/medals': typeof MedalsIndexRoute
+  '/medicine': typeof MedicineIndexRoute
+  '/military': typeof MilitaryIndexRoute
   '/myths': typeof MythsIndexRoute
   '/name': typeof NameIndexRoute
   '/neighbors': typeof NeighborsIndexRoute
   '/nuqal': typeof NuqalIndexRoute
   '/ownership': typeof OwnershipIndexRoute
   '/passport': typeof PassportIndexRoute
+  '/placenames': typeof PlacenamesIndexRoute
   '/poets': typeof PoetsIndexRoute
+  '/schools': typeof SchoolsIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
   '/thinkers': typeof ThinkersIndexRoute
@@ -1398,7 +1574,9 @@ export interface FileRoutesById {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
+  '/bazaars/$slug': typeof BazaarsSlugRoute
   '/birthday/$md': typeof BirthdayMdRoute
   '/birthday/compare': typeof BirthdayCompareRoute
   '/birthday/year': typeof BirthdayYearRoute
@@ -1407,6 +1585,7 @@ export interface FileRoutesById {
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
+  '/crafts/$slug': typeof CraftsSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
@@ -1421,25 +1600,33 @@ export interface FileRoutesById {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/everyday/$slug': typeof EverydaySlugRoute
+  '/faiths/$slug': typeof FaithsSlugRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/food/$slug': typeof FoodSlugRoute
+  '/geography/$slug': typeof GeographySlugRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
+  '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/medicine/$slug': typeof MedicineSlugRoute
+  '/military/$slug': typeof MilitarySlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/ownership/$slug': typeof OwnershipSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/placenames/$slug': typeof PlacenamesSlugRoute
   '/poets/$slug': typeof PoetsSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
+  '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -1452,29 +1639,40 @@ export interface FileRoutesById {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/architecture/': typeof ArchitectureIndexRoute
+  '/bazaars/': typeof BazaarsIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
   '/calendar/': typeof CalendarIndexRoute
   '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
+  '/crafts/': typeof CraftsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/everyday/': typeof EverydayIndexRoute
+  '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/food/': typeof FoodIndexRoute
+  '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
+  '/inventions/': typeof InventionsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
   '/law/': typeof LawIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
+  '/medicine/': typeof MedicineIndexRoute
+  '/military/': typeof MilitaryIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/neighbors/': typeof NeighborsIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/ownership/': typeof OwnershipIndexRoute
   '/passport/': typeof PassportIndexRoute
+  '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
+  '/schools/': typeof SchoolsIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
   '/thinkers/': typeof ThinkersIndexRoute
@@ -1569,7 +1767,9 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/architecture/$slug'
     | '/battle/carrhae'
+    | '/bazaars/$slug'
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
@@ -1578,6 +1778,7 @@ export interface FileRouteTypes {
     | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
+    | '/crafts/$slug'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1592,25 +1793,33 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/everyday/$slug'
+    | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/food/$slug'
+    | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
+    | '/inventions/$slug'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/medicine/$slug'
+    | '/military/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
     | '/nuqal/feed.xml'
     | '/ownership/$slug'
     | '/place/$slug'
+    | '/placenames/$slug'
     | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
+    | '/schools/$slug'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1623,29 +1832,40 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
+    | '/architecture/'
+    | '/bazaars/'
     | '/birthday/'
     | '/calendar/'
     | '/capitals/'
     | '/city/'
     | '/civilizations/'
     | '/contemporaries/'
+    | '/crafts/'
     | '/dilemma/'
     | '/everyday/'
+    | '/faiths/'
     | '/festivals/'
+    | '/food/'
+    | '/geography/'
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
+    | '/inventions/'
     | '/languages/'
     | '/law/'
     | '/library/'
     | '/medals/'
+    | '/medicine/'
+    | '/military/'
     | '/myths/'
     | '/name/'
     | '/neighbors/'
     | '/nuqal/'
     | '/ownership/'
     | '/passport/'
+    | '/placenames/'
     | '/poets/'
+    | '/schools/'
     | '/shahnameh/'
     | '/tg/'
     | '/thinkers/'
@@ -1736,7 +1956,9 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/architecture/$slug'
     | '/battle/carrhae'
+    | '/bazaars/$slug'
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
@@ -1745,6 +1967,7 @@ export interface FileRouteTypes {
     | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
+    | '/crafts/$slug'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1759,25 +1982,33 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/everyday/$slug'
+    | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/food/$slug'
+    | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
+    | '/inventions/$slug'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/medicine/$slug'
+    | '/military/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
     | '/nuqal/feed.xml'
     | '/ownership/$slug'
     | '/place/$slug'
+    | '/placenames/$slug'
     | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
+    | '/schools/$slug'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1790,29 +2021,40 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin'
+    | '/architecture'
+    | '/bazaars'
     | '/birthday'
     | '/calendar'
     | '/capitals'
     | '/city'
     | '/civilizations'
     | '/contemporaries'
+    | '/crafts'
     | '/dilemma'
     | '/everyday'
+    | '/faiths'
     | '/festivals'
+    | '/food'
+    | '/geography'
     | '/heritage'
     | '/historians'
     | '/inscriptions'
+    | '/inventions'
     | '/languages'
     | '/law'
     | '/library'
     | '/medals'
+    | '/medicine'
+    | '/military'
     | '/myths'
     | '/name'
     | '/neighbors'
     | '/nuqal'
     | '/ownership'
     | '/passport'
+    | '/placenames'
     | '/poets'
+    | '/schools'
     | '/shahnameh'
     | '/tg'
     | '/thinkers'
@@ -1905,7 +2147,9 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/architecture/$slug'
     | '/battle/carrhae'
+    | '/bazaars/$slug'
     | '/birthday/$md'
     | '/birthday/compare'
     | '/birthday/year'
@@ -1914,6 +2158,7 @@ export interface FileRouteTypes {
     | '/capitals/$slug'
     | '/civilizations/$slug'
     | '/contemporaries/$year'
+    | '/crafts/$slug'
     | '/dilemma/$slug'
     | '/dynasty/$slug'
     | '/en/about'
@@ -1928,25 +2173,33 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/everyday/$slug'
+    | '/faiths/$slug'
     | '/festivals/$slug'
+    | '/food/$slug'
+    | '/geography/$slug'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
+    | '/inventions/$slug'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/medicine/$slug'
+    | '/military/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
     | '/nuqal/feed.xml'
     | '/ownership/$slug'
     | '/place/$slug'
+    | '/placenames/$slug'
     | '/poets/$slug'
     | '/province/$slug'
     | '/remind/confirm'
     | '/remind/stop'
+    | '/schools/$slug'
     | '/shahnameh/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -1959,29 +2212,40 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
+    | '/architecture/'
+    | '/bazaars/'
     | '/birthday/'
     | '/calendar/'
     | '/capitals/'
     | '/city/'
     | '/civilizations/'
     | '/contemporaries/'
+    | '/crafts/'
     | '/dilemma/'
     | '/everyday/'
+    | '/faiths/'
     | '/festivals/'
+    | '/food/'
+    | '/geography/'
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
+    | '/inventions/'
     | '/languages/'
     | '/law/'
     | '/library/'
     | '/medals/'
+    | '/medicine/'
+    | '/military/'
     | '/myths/'
     | '/name/'
     | '/neighbors/'
     | '/nuqal/'
     | '/ownership/'
     | '/passport/'
+    | '/placenames/'
     | '/poets/'
+    | '/schools/'
     | '/shahnameh/'
     | '/tg/'
     | '/thinkers/'
@@ -2069,7 +2333,9 @@ export interface RootRouteChildren {
   AccountRegisterRoute: typeof AccountRegisterRoute
   AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
+  ArchitectureSlugRoute: typeof ArchitectureSlugRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
+  BazaarsSlugRoute: typeof BazaarsSlugRoute
   BirthdayMdRoute: typeof BirthdayMdRoute
   BirthdayCompareRoute: typeof BirthdayCompareRoute
   BirthdayYearRoute: typeof BirthdayYearRoute
@@ -2078,6 +2344,7 @@ export interface RootRouteChildren {
   CapitalsSlugRoute: typeof CapitalsSlugRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
   ContemporariesYearRoute: typeof ContemporariesYearRoute
+  CraftsSlugRoute: typeof CraftsSlugRoute
   DilemmaSlugRoute: typeof DilemmaSlugRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
@@ -2092,25 +2359,33 @@ export interface RootRouteChildren {
   EventJashn2500Route: typeof EventJashn2500Route
   EventMashrutehRoute: typeof EventMashrutehRoute
   EverydaySlugRoute: typeof EverydaySlugRoute
+  FaithsSlugRoute: typeof FaithsSlugRoute
   FestivalsSlugRoute: typeof FestivalsSlugRoute
+  FoodSlugRoute: typeof FoodSlugRoute
+  GeographySlugRoute: typeof GeographySlugRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
   HistoriansSlugRoute: typeof HistoriansSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
+  InventionsSlugRoute: typeof InventionsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LanguagesSlugRoute: typeof LanguagesSlugRoute
   LawSlugRoute: typeof LawSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
+  MedicineSlugRoute: typeof MedicineSlugRoute
+  MilitarySlugRoute: typeof MilitarySlugRoute
   MythsSlugRoute: typeof MythsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
   NeighborsSlugRoute: typeof NeighborsSlugRoute
   NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
   OwnershipSlugRoute: typeof OwnershipSlugRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
+  PlacenamesSlugRoute: typeof PlacenamesSlugRoute
   PoetsSlugRoute: typeof PoetsSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
   RemindStopRoute: typeof RemindStopRoute
+  SchoolsSlugRoute: typeof SchoolsSlugRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
   ThinkersSlugRoute: typeof ThinkersSlugRoute
   TodayDayRoute: typeof TodayDayRoute
@@ -2120,29 +2395,40 @@ export interface RootRouteChildren {
   UUsernameRoute: typeof UUsernameRoute
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
+  ArchitectureIndexRoute: typeof ArchitectureIndexRoute
+  BazaarsIndexRoute: typeof BazaarsIndexRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
   CalendarIndexRoute: typeof CalendarIndexRoute
   CapitalsIndexRoute: typeof CapitalsIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
+  CraftsIndexRoute: typeof CraftsIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
   EverydayIndexRoute: typeof EverydayIndexRoute
+  FaithsIndexRoute: typeof FaithsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
+  FoodIndexRoute: typeof FoodIndexRoute
+  GeographyIndexRoute: typeof GeographyIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
   HistoriansIndexRoute: typeof HistoriansIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
+  InventionsIndexRoute: typeof InventionsIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
   LawIndexRoute: typeof LawIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
+  MedicineIndexRoute: typeof MedicineIndexRoute
+  MilitaryIndexRoute: typeof MilitaryIndexRoute
   MythsIndexRoute: typeof MythsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
   NeighborsIndexRoute: typeof NeighborsIndexRoute
   NuqalIndexRoute: typeof NuqalIndexRoute
   OwnershipIndexRoute: typeof OwnershipIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
+  PlacenamesIndexRoute: typeof PlacenamesIndexRoute
   PoetsIndexRoute: typeof PoetsIndexRoute
+  SchoolsIndexRoute: typeof SchoolsIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   ThinkersIndexRoute: typeof ThinkersIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
@@ -2471,11 +2757,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/architecture/': {
+      id: '/architecture/'
+      path: '/architecture'
+      fullPath: '/architecture/'
+      preLoaderRoute: typeof ArchitectureIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture/$slug': {
+      id: '/architecture/$slug'
+      path: '/architecture/$slug'
+      fullPath: '/architecture/$slug'
+      preLoaderRoute: typeof ArchitectureSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/battle/carrhae': {
       id: '/battle/carrhae'
       path: '/battle/carrhae'
       fullPath: '/battle/carrhae'
       preLoaderRoute: typeof BattleCarrhaeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bazaars/': {
+      id: '/bazaars/'
+      path: '/bazaars'
+      fullPath: '/bazaars/'
+      preLoaderRoute: typeof BazaarsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bazaars/$slug': {
+      id: '/bazaars/$slug'
+      path: '/bazaars/$slug'
+      fullPath: '/bazaars/$slug'
+      preLoaderRoute: typeof BazaarsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/birthday/': {
@@ -2574,6 +2888,20 @@ declare module '@tanstack/react-router' {
       path: '/contemporaries/$year'
       fullPath: '/contemporaries/$year'
       preLoaderRoute: typeof ContemporariesYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crafts/': {
+      id: '/crafts/'
+      path: '/crafts'
+      fullPath: '/crafts/'
+      preLoaderRoute: typeof CraftsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crafts/$slug': {
+      id: '/crafts/$slug'
+      path: '/crafts/$slug'
+      fullPath: '/crafts/$slug'
+      preLoaderRoute: typeof CraftsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dilemma/': {
@@ -2688,6 +3016,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EverydaySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faiths/': {
+      id: '/faiths/'
+      path: '/faiths'
+      fullPath: '/faiths/'
+      preLoaderRoute: typeof FaithsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faiths/$slug': {
+      id: '/faiths/$slug'
+      path: '/faiths/$slug'
+      fullPath: '/faiths/$slug'
+      preLoaderRoute: typeof FaithsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/festivals/': {
       id: '/festivals/'
       path: '/festivals'
@@ -2700,6 +3042,34 @@ declare module '@tanstack/react-router' {
       path: '/festivals/$slug'
       fullPath: '/festivals/$slug'
       preLoaderRoute: typeof FestivalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food/': {
+      id: '/food/'
+      path: '/food'
+      fullPath: '/food/'
+      preLoaderRoute: typeof FoodIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food/$slug': {
+      id: '/food/$slug'
+      path: '/food/$slug'
+      fullPath: '/food/$slug'
+      preLoaderRoute: typeof FoodSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geography/': {
+      id: '/geography/'
+      path: '/geography'
+      fullPath: '/geography/'
+      preLoaderRoute: typeof GeographyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geography/$slug': {
+      id: '/geography/$slug'
+      path: '/geography/$slug'
+      fullPath: '/geography/$slug'
+      preLoaderRoute: typeof GeographySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heritage/': {
@@ -2742,6 +3112,20 @@ declare module '@tanstack/react-router' {
       path: '/inscriptions/$slug'
       fullPath: '/inscriptions/$slug'
       preLoaderRoute: typeof InscriptionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventions/': {
+      id: '/inventions/'
+      path: '/inventions'
+      fullPath: '/inventions/'
+      preLoaderRoute: typeof InventionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventions/$slug': {
+      id: '/inventions/$slug'
+      path: '/inventions/$slug'
+      fullPath: '/inventions/$slug'
+      preLoaderRoute: typeof InventionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/king/$slug': {
@@ -2805,6 +3189,34 @@ declare module '@tanstack/react-router' {
       path: '/medals/$slug'
       fullPath: '/medals/$slug'
       preLoaderRoute: typeof MedalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medicine/': {
+      id: '/medicine/'
+      path: '/medicine'
+      fullPath: '/medicine/'
+      preLoaderRoute: typeof MedicineIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medicine/$slug': {
+      id: '/medicine/$slug'
+      path: '/medicine/$slug'
+      fullPath: '/medicine/$slug'
+      preLoaderRoute: typeof MedicineSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/military/': {
+      id: '/military/'
+      path: '/military'
+      fullPath: '/military/'
+      preLoaderRoute: typeof MilitaryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/military/$slug': {
+      id: '/military/$slug'
+      path: '/military/$slug'
+      fullPath: '/military/$slug'
+      preLoaderRoute: typeof MilitarySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/myths/': {
@@ -2891,6 +3303,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/placenames/': {
+      id: '/placenames/'
+      path: '/placenames'
+      fullPath: '/placenames/'
+      preLoaderRoute: typeof PlacenamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/placenames/$slug': {
+      id: '/placenames/$slug'
+      path: '/placenames/$slug'
+      fullPath: '/placenames/$slug'
+      preLoaderRoute: typeof PlacenamesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poets/': {
       id: '/poets/'
       path: '/poets'
@@ -2924,6 +3350,20 @@ declare module '@tanstack/react-router' {
       path: '/remind/stop'
       fullPath: '/remind/stop'
       preLoaderRoute: typeof RemindStopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schools/': {
+      id: '/schools/'
+      path: '/schools'
+      fullPath: '/schools/'
+      preLoaderRoute: typeof SchoolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schools/$slug': {
+      id: '/schools/$slug'
+      path: '/schools/$slug'
+      fullPath: '/schools/$slug'
+      preLoaderRoute: typeof SchoolsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shahnameh/': {
@@ -3442,7 +3882,9 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRegisterRoute: AccountRegisterRoute,
   AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
+  ArchitectureSlugRoute: ArchitectureSlugRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
+  BazaarsSlugRoute: BazaarsSlugRoute,
   BirthdayMdRoute: BirthdayMdRoute,
   BirthdayCompareRoute: BirthdayCompareRoute,
   BirthdayYearRoute: BirthdayYearRoute,
@@ -3451,6 +3893,7 @@ const rootRouteChildren: RootRouteChildren = {
   CapitalsSlugRoute: CapitalsSlugRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
   ContemporariesYearRoute: ContemporariesYearRoute,
+  CraftsSlugRoute: CraftsSlugRoute,
   DilemmaSlugRoute: DilemmaSlugRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
@@ -3465,25 +3908,33 @@ const rootRouteChildren: RootRouteChildren = {
   EventJashn2500Route: EventJashn2500Route,
   EventMashrutehRoute: EventMashrutehRoute,
   EverydaySlugRoute: EverydaySlugRoute,
+  FaithsSlugRoute: FaithsSlugRoute,
   FestivalsSlugRoute: FestivalsSlugRoute,
+  FoodSlugRoute: FoodSlugRoute,
+  GeographySlugRoute: GeographySlugRoute,
   HeritageSlugRoute: HeritageSlugRoute,
   HistoriansSlugRoute: HistoriansSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
+  InventionsSlugRoute: InventionsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LanguagesSlugRoute: LanguagesSlugRoute,
   LawSlugRoute: LawSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   MedalsSlugRoute: MedalsSlugRoute,
+  MedicineSlugRoute: MedicineSlugRoute,
+  MilitarySlugRoute: MilitarySlugRoute,
   MythsSlugRoute: MythsSlugRoute,
   NameSlugRoute: NameSlugRoute,
   NeighborsSlugRoute: NeighborsSlugRoute,
   NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
   OwnershipSlugRoute: OwnershipSlugRoute,
   PlaceSlugRoute: PlaceSlugRoute,
+  PlacenamesSlugRoute: PlacenamesSlugRoute,
   PoetsSlugRoute: PoetsSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
   RemindConfirmRoute: RemindConfirmRoute,
   RemindStopRoute: RemindStopRoute,
+  SchoolsSlugRoute: SchoolsSlugRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
   ThinkersSlugRoute: ThinkersSlugRoute,
   TodayDayRoute: TodayDayRoute,
@@ -3493,29 +3944,40 @@ const rootRouteChildren: RootRouteChildren = {
   UUsernameRoute: UUsernameRoute,
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
+  ArchitectureIndexRoute: ArchitectureIndexRoute,
+  BazaarsIndexRoute: BazaarsIndexRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
   CalendarIndexRoute: CalendarIndexRoute,
   CapitalsIndexRoute: CapitalsIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
+  CraftsIndexRoute: CraftsIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
   EverydayIndexRoute: EverydayIndexRoute,
+  FaithsIndexRoute: FaithsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
+  FoodIndexRoute: FoodIndexRoute,
+  GeographyIndexRoute: GeographyIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
   HistoriansIndexRoute: HistoriansIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,
+  InventionsIndexRoute: InventionsIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,
   LawIndexRoute: LawIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
+  MedicineIndexRoute: MedicineIndexRoute,
+  MilitaryIndexRoute: MilitaryIndexRoute,
   MythsIndexRoute: MythsIndexRoute,
   NameIndexRoute: NameIndexRoute,
   NeighborsIndexRoute: NeighborsIndexRoute,
   NuqalIndexRoute: NuqalIndexRoute,
   OwnershipIndexRoute: OwnershipIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
+  PlacenamesIndexRoute: PlacenamesIndexRoute,
   PoetsIndexRoute: PoetsIndexRoute,
+  SchoolsIndexRoute: SchoolsIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   ThinkersIndexRoute: ThinkersIndexRoute,
   TodayIndexRoute: TodayIndexRoute,

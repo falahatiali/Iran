@@ -10,6 +10,17 @@ import { NEIGHBORS } from './neighbors'
 import { OWNERSHIP } from './ownership'
 import { LAW } from './law'
 import { LANGUAGES } from './languages'
+import { FAITHS } from './faiths'
+import { INVENTIONS } from './inventions'
+import { ARCHITECTURE } from './architecture'
+import { MEDICINE } from './medicine'
+import { SCHOOLS } from './schools'
+import { CRAFTS } from './crafts'
+import { FOOD } from './food'
+import { MILITARY } from './military'
+import { BAZAARS } from './bazaars'
+import { GEOGRAPHY } from './geography'
+import { PLACENAMES } from './placenames'
 
 /** key → intro and entries, one file per door */
 export const DOOR_DATA: Record<string, DoorData> = {
@@ -24,4 +35,15 @@ export const DOOR_DATA: Record<string, DoorData> = {
   ownership: OWNERSHIP,
   law: LAW,
   languages: LANGUAGES,
+  faiths: FAITHS,
+  inventions: INVENTIONS,
+  architecture: ARCHITECTURE,
+  medicine: MEDICINE,
+  schools: SCHOOLS,
+  crafts: CRAFTS,
+  food: FOOD,
+  military: MILITARY,
+  bazaars: BAZAARS,
+  geography: GEOGRAPHY,
+  placenames: PLACENAMES,
 }
