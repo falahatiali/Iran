@@ -2,6 +2,26 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Ten new doors, and every page reachable
+
+**Directive:** owner, ten new standout features with good names and addresses, and no page left hidden.
+
+**Done**
+
+- **No hidden pages:** `/calendar`, `/today/daftar`, `/birthday/year`, `/medals`, the five `/era/*` pages and `/contribute` now have doors in `/explore`, the header panels, the phone sheet and the footer. `src/components/explore/orphans.test.ts` fails if a fixed route has no door.
+- **«قطب‌نما»** `/compass`: four questions lead to five pages of the site.
+- **«رویاروی»** `/versus`: fourteen curated pairs side by side; other pairs work but are noindex.
+- **«میراث جهانی»** `/heritage`: the thirty UNESCO properties of Iran, each with its UNESCO link. No photos yet (free licences not verified).
+- **«واژه‌نامه»** `/words`: forty words of Iranian history, only etymologies that are certain.
+- **«زنان ایران»** `/women`: nineteen women, ruler years tested against the site's own data.
+- **«سنگ‌نبشته‌ها»** `/inscriptions`: ten texts with summaries, references and the open debates.
+- **«سکه‌خانه»** `/coins`, **«راه‌ها»** `/roads` (the royal road is drawn as a dashed line and labelled as not the real route).
+- **«هم‌روزگاران»** `/contemporaries/<year>`: Iran and sixty world events in one year.
+- **«روزگار مردم»** `/everyday`: eight periods, every fact with a book as source.
+- Every page has unit tests, an e2e spec and a 120 to 155 character meta description.
+
+**Checked locally on the final tree:** lint, check:persian, typecheck, unit (1354), full build, the post-deploy crawler against the local server (176 routes, all 200) and the full e2e run, with the failures it found fixed and re-run.
+
 ## 2026-12-12 — The rest of the ten ideas: road, pocket, dilemmas, notebook, seasons, atlas, nuqal
 
 **Directive:** owner, ideas 4 to 10 of the ten, built one branch each and merged in order. Nothing here touches analytics, the privacy page, secrets or server config.
