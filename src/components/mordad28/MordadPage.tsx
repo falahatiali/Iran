@@ -5,7 +5,7 @@ import { digits } from '../../lib/format'
 import { PageTransition, Reveal } from '../Reveal'
 import { Shamseh } from '../Ornament'
 import { SectionNav } from '../SectionNav'
-import { MordadDossier } from './MordadDossier'
+import { MordadGuide } from './MordadGuide'
 import { MordadAnalysis } from './MordadAnalysis'
 import { isLocaleEnabled } from '../../lib/locales'
 import { FollowButton } from '../following/FollowButton'
@@ -24,8 +24,8 @@ const VERDICT: Record<Verdict, { fa: string; en: string; tone: string; mark: str
 export function MordadPage({ locale }: { locale: Locale }) {
   const isFa = locale === 'fa'
   const t = isFa
-    ? { home: 'خانه', mrs: 'محمدرضاشاه', here: '۲۸ مرداد', other: 'English', days: 'روزبه‌روز', cast: 'بازیگران', myths: 'روایت‌ها و شواهد', debate: 'پژوهشگران چه می‌گویند', docs: 'اسناد', reading: 'برداشت ما', gallery: 'تصویرها', bib: 'منابع', src: 'منابع:', claim: 'ادعا', who: 'از سوی', evidence: 'شواهد', other2: 'دیدگاه دیگر', open: 'شواهد را ببین', close: 'بستن', caution: 'احتیاط', did: 'چه کرد', debated: 'محل بحث', filter: 'نمایش:', all: 'همه', photoNote: 'همهٔ عکس‌ها از ویکی‌انبار است و برچسب پروانهٔ هر پرونده بررسی شده؛ فهرست کامل در public/media/ATTRIBUTION.txt.', origin: 'فهرست ادعاها از مخزن «religion-and-freedom» (بخش ۲۸ مرداد) آمده است؛ شواهد هر کارت از منابع پژوهشی است، نه از آن مخزن.', ourReading: 'این برداشت ماست', prev: 'روز پیش', next: 'روز بعد', keys: 'با کلیدهای پیکان هم می‌توانید روزها را عوض کنید.', back: 'بازگشت به محمدرضاشاه' }
-    : { home: 'Home', mrs: 'Mohammad Reza Shah', here: '28 Mordad', other: 'فارسی', days: 'Day by day', cast: 'The cast', myths: 'Stories and evidence', debate: 'What scholars say', docs: 'Documents', reading: 'Our reading', gallery: 'Images', bib: 'Sources', src: 'Sources:', claim: 'Claim', who: 'Told by', evidence: 'Evidence', other2: 'The other view', open: 'See the evidence', close: 'Close', caution: 'Caution', did: 'What they did', debated: 'Disputed', filter: 'Show:', all: 'All', photoNote: 'All photos are from Wikimedia Commons; each file’s licence tag was checked. Full list in public/media/ATTRIBUTION.txt.', origin: 'The list of claims comes from the “religion-and-freedom” repository (its 28 Mordad section); the evidence on each card comes from scholarly sources, not from that repository.', ourReading: 'This is our reading', prev: 'Previous day', next: 'Next day', keys: 'You can also change days with the arrow keys.', back: 'Back to Mohammad Reza Shah' }
+    ? { home: 'خانه', mrs: 'محمدرضاشاه', here: '۲۸ مرداد', other: 'English', days: 'روزبه‌روز', cast: 'بازیگران', myths: 'روایت‌ها و شواهد', debate: 'پژوهشگران چه می‌گویند', docs: 'اسناد', reading: 'برداشت ما', gallery: 'تصویرها', bib: 'منابع', src: 'منابع:', claim: 'ادعا', who: 'از سوی', evidence: 'شواهد', other2: 'دیدگاه دیگر', open: 'شواهد را ببین', close: 'بستن', caution: 'احتیاط', did: 'چه کرد', debated: 'محل بحث', filter: 'نمایش:', all: 'همه', photoNote: 'همهٔ عکس‌ها از ویکی‌انبار است و برچسب پروانهٔ هر پرونده بررسی شده؛ فهرست کامل در public/media/ATTRIBUTION.txt.', ourReading: 'این برداشت ماست', prev: 'روز پیش', next: 'روز بعد', keys: 'با کلیدهای پیکان هم می‌توانید روزها را عوض کنید.', back: 'بازگشت به محمدرضاشاه' }
+    : { home: 'Home', mrs: 'Mohammad Reza Shah', here: '28 Mordad', other: 'فارسی', days: 'Day by day', cast: 'The cast', myths: 'Stories and evidence', debate: 'What scholars say', docs: 'Documents', reading: 'Our reading', gallery: 'Images', bib: 'Sources', src: 'Sources:', claim: 'Claim', who: 'Told by', evidence: 'Evidence', other2: 'The other view', open: 'See the evidence', close: 'Close', caution: 'Caution', did: 'What they did', debated: 'Disputed', filter: 'Show:', all: 'All', photoNote: 'All photos are from Wikimedia Commons; each file’s licence tag was checked. Full list in public/media/ATTRIBUTION.txt.', ourReading: 'This is our reading', prev: 'Previous day', next: 'Next day', keys: 'You can also change days with the arrow keys.', back: 'Back to Mohammad Reza Shah' }
   const sep = isFa ? '‹' : '/'
   const author = (id: string) => mordadSources.find((s) => s.id === id)?.author.split(',')[0] ?? id
   const Chips = ({ ids }: { ids: string[] }) => (
@@ -39,7 +39,7 @@ export function MordadPage({ locale }: { locale: Locale }) {
       <h2 id={`${id}-h`} className="text-3xl md:text-4xl font-black text-gilded">{children}</h2>
     </header>
   )
-  const nav: [string, string][] = [['dossier', isFa ? 'پرونده' : 'Dossier'], ['compare', isFa ? 'جدول مقایسه' : 'Comparison'], ['timeline', isFa ? 'تایم‌لاین' : 'Timeline'], ['essay', isFa ? 'جستار' : 'Essay'], ['days', t.days], ['cast', t.cast], ['myths', t.myths], ['debate', t.debate], ['documents', t.docs], ['analysis', isFa ? 'تحلیل ما' : 'Our analysis'], ['reading', t.reading], ['gallery', t.gallery], ['sources', t.bib]]
+  const nav: [string, string][] = [['guide', isFa ? 'در یک نگاه' : 'At a glance'], ['days', t.days], ['cast', t.cast], ['myths', t.myths], ['debate', t.debate], ['documents', t.docs], ['analysis', isFa ? 'تحلیل ما' : 'Our analysis'], ['reading', t.reading], ['gallery', t.gallery], ['sources', t.bib]]
   const hero = photo('tanks-ferdowsi') as MordadPhoto
   const mrsHref = isFa ? '/king/mohammad-reza-shah#mosaddeq' : '/en/king/mohammad-reza-shah#mosaddeq'
 
@@ -76,7 +76,7 @@ export function MordadPage({ locale }: { locale: Locale }) {
         <SectionNav items={nav} label={isFa ? 'بخش‌های صفحه' : 'Page sections'} />
 
         <div className="mx-auto max-w-6xl px-4 py-12 grid grid-cols-[minmax(0,1fr)] gap-20">
-          <MordadDossier locale={locale} />
+          <MordadGuide locale={locale} Chips={Chips} />
 
           <section id="days" aria-labelledby="days-h" className="scroll-mt-28">
             <H2 id="days" kicker={isFa ? 'از کلاردشت تا خیابان کاخ' : 'From Kelardasht to Kakh Street'}>{t.days}</H2>
@@ -113,7 +113,6 @@ export function MordadPage({ locale }: { locale: Locale }) {
           <section id="myths" aria-labelledby="myths-h" className="scroll-mt-28">
             <H2 id="myths" kicker={isFa ? 'تحریف، نیمه‌حقیقت، یا محل بحث' : 'Distortion, half-truth, or open question'}>{t.myths}</H2>
             <p className="mt-3 text-ivory/70 max-w-3xl">{isFa ? 'هر کارت یک روایت رایج است و می‌گوید از کجا می‌آید. روی کارت بزنید تا شواهد و منابع را ببینید. روایت‌های هر دو سو آمده است.' : 'Each card is a common story and says where it comes from. Open a card for the evidence and its sources. Stories from both sides are here.'}</p>
-            <p className="mt-2 text-xs text-ivory/50 max-w-3xl">{t.origin}</p>
             <MythList locale={locale} Chips={Chips} t={t} />
           </section>
 
