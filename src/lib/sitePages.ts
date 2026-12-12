@@ -138,6 +138,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'امروز در تاریخ ایران در چنین روزی رویداد روز تاریخ روز today in history on this day',
   },
   {
+    key: 'calendar', searchable: true,
+    fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
+    keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',
+  },
+  {
     key: 'quiz', searchable: true,
     fa: { path: '/quiz', label: 'آزمونک روز', sub: 'هر روز یک پرسش از تاریخ ایران' },
     keywords: 'آزمونک آزمون روزانه پرسش سوال تاریخ ایران کوییز quiz daily trivia',

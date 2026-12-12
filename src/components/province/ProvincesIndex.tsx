@@ -1,6 +1,7 @@
 import { CENSUS_YEAR, provincePath } from '../../data/provinces'
 import { fa } from '../../lib/format'
 import type { ProvinceSummary } from '../../server/provincesApi'
+import { ProvinceAtlas } from './ProvinceAtlas'
 import './province.css'
 
 /** /provinces: «ایران من», all 31 provinces. */
@@ -10,9 +11,11 @@ export function ProvincesIndex({ list }: { list: ProvinceSummary[] }) {
       <header className="prov-hero">
         <p className="prov-kicker">سی‌ویک استان</p>
         <h1 className="prov-title">ایران من</h1>
-        <p className="prov-lede">هر استان یک صفحه: مرکز، جمعیت در سرشماری {CENSUS_YEAR.fa} و هر آنچه پرونده‌های سایت دربارهٔ شهرها و رویدادهایش گفته‌اند. صفحه‌هایی که هنوز کوتاه‌اند، کار مشارکتی‌اند.</p>
+        <p className="prov-lede">روی نقشه یک استان را بزن و شهرهایش را ببین. هر استان صفحهٔ خودش را دارد: مرکز، جمعیت در سرشماری {CENSUS_YEAR.fa} و هرچه پرونده‌های سایت دربارهٔ آن گفته‌اند.</p>
       </header>
-      <ul className="prov-grid">
+      <ProvinceAtlas list={list} />
+      <h2 className="prov-h prov-list-h" id="prov-list">فهرست همهٔ استان‌ها</h2>
+      <ul className="prov-grid" aria-labelledby="prov-list">
         {list.map((p) => (
           <li key={p.slug}>
             <a href={provincePath(p.slug)} data-province-card={p.slug}>

@@ -166,3 +166,5 @@ body:has(.dig) .site-header { background-color: var(--color-night); }
 .dig-search-note { margin-top: .4rem; font-size: .88rem; line-height: 2; color: rgb(246 239 225 / .7); }
 .dig-index-curated { margin-top: 2.5rem; }
 .dig-poster-wait { width: 100%; border-radius: 1rem; background: linear-gradient(180deg, #1b2c5e, #533622); }
+.dig-index-map { margin-top: 1rem; text-align: center; }
+.dig-index-map a { color: var(--color-gold); font-weight: 800; }
