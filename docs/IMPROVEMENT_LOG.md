@@ -13,19 +13,22 @@ A running record of substantial product and research work. Older infrastructure 
 - The آتشدان is redrawn as a stepped stone fire-holder (three steps below, three above) with a flame of three tongues and rising embers; the six sizes and the dimmed state are unchanged.
 - A step forward is shown: the camp remembers how many stops of the path the reader had reached (`camp` in the caravan key, `settle()` in `lib/home/caravan.ts`). A stop further than last time is announced once on the plaque («به کاروانسرای تازه رسیدی»), and the niches are lit one after another; otherwise the plaque says where the caravan rests («اتراق در منزل ۳ از ۹»). A niche is lit for each part of the path walked.
 - The reader's last seven days as seven lamps, and how many days until the flame grows a size (`lastDays`, `daysToNextFlame` in `lib/home/fire.ts`).
-- The path is drawn stop by stop with names: an eight-point seal on each stop seen, a line that is gold as far as the reader has come, a camel waiting at the next stop. On a phone the row scrolls sideways to the next stop without moving the page.
+- «راه تو» replaces the continue card and the row of seals: one wide board with the next stop named large, the progress, the button, and the path drawn stop by stop (an eight-point seal on each stop read, a line that is gold as far as the reader has come, a camel waiting at the next stop). On a phone the row scrolls sideways to the next stop without moving the page.
+- The other two cards became two rooms (حجره) of the caravanserai, each under a pointed arch with a hanging lamp: «چیستان امروز» is now an invitation (the first clue, cut to three lines, and one door to `/chistan`), no longer the riddle answered in place, so the event `chistan_answer` is gone; and «تازه از آخرین بازدید تو».
 - A stop of the path earns its seal once the reader is half-way down its page (the reading log's own `READ_PCT`), not on a tap; a page the log does not follow (a list, a map) counts once opened from the home page.
+- The journey goes with the account. Table `caravan_journeys` (migration `c0008_caravan`, additive): one small document per reader. On sign-in the browser sends its journey and takes back the merged one (`mergeCaravan`: days of the fire and stops joined, the earlier start, the path chosen later, the furthest camp); changes while signed in follow a few seconds later; sign-out clears the browser's copy. A reader without an account never calls the server (`components/home/caravanSync.ts`, `server/home/caravanService.ts`, `server/caravanApi.ts`).
+- The first stop ends at a caravanserai too (the same scene, small, with its plaque); at the end of a path the next path is chosen on the board, and it begins at its own first stop.
 - A plain line says where the journey is kept: in this browser, no account needed; signing in is offered, never required.
 - Motion: transform and opacity only. The entrance plays once, when the camp is first seen (`useInView.ts`); loops rest while the camp is off screen; everything is still under reduced motion.
 
 **Checks**
 
-- Unit: the next flame, the week at the camp, settling at a caravanserai. e2e: the plaque and a first arrival, the week's lamps, a step forward announced once, the camel at the next stop, the line about where the journey is kept, no sideways overflow.
+- Unit: the next flame, the week at the camp, settling at a caravanserai, the half-way rule, merging two journeys, the sync service on both storage drivers, the storage contract. e2e: the plaque and a first arrival, the week's lamps, a step forward announced once, the end of a path, the riddle's invitation, the journey into the account and back with two browsers, nothing sent without an account.
 
 **Open**
 
-- The journey itself (path, fire, camp) is kept in the browser only; carrying it into the account on sign-in, merged without loss, is the next step. The pages read are already synced.
-- The first stop's own arrival at a caravanserai, and the end of a path, still use the earlier drawings.
+- The privacy page does not yet say that an account also keeps the caravan journey (owner's decision).
+- The road («راه شاهی») still counts a station once its page was opened, not half read.
 
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
