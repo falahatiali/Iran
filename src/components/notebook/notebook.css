@@ -1,0 +1,32 @@
+/* «دفتر من»: leaves of an old ledger, in the site's night colours. */
+.nb-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.nb-h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.55; text-wrap: balance; margin-block: .35rem 1rem; }
+.nb-h2 { font-size: 1.3rem; font-weight: 900; color: var(--color-gold); margin-block: 2rem .75rem; }
+.nb-p, .nb-empty { line-height: 2.05; color: rgb(246 239 225 / .85); max-inline-size: 42rem; }
+.nb-review { margin-block-start: 2rem; padding: 1.5rem; border: 1px solid rgb(217 180 90 / .4); border-radius: 1.25rem; background: rgb(246 239 225 / .05); }
+.nb-review .nb-h2 { margin-block-start: 0; }
+.nb-q { font-size: 1.15rem; line-height: 2.2; font-weight: 700; }
+.nb-src { font-size: .85rem; color: rgb(246 239 225 / .65); }
+.nb-src a { color: var(--color-gold-bright); }
+.nb-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-block-start: .75rem; }
+.nb-actions p { inline-size: 100%; }
+.nb-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.nb-item { display: grid; gap: .5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(246 239 225 / .14); }
+.nb-item blockquote { margin: 0; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(217 180 90 / .6); line-height: 2.05; }
+.nb-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.nb-copied { min-block-size: 1.5rem; font-size: .85rem; }
+.nb-btn, .nb-keep { min-block-size: 2.75rem; padding-inline: 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.nb-btn:hover, .nb-keep:hover, .nb-btn:focus-visible, .nb-keep:focus-visible { border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+.nb-primary { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); font-weight: 800; }
+.nb-primary:hover { background: var(--color-gold-bright); color: var(--color-night); }
+/* the bar that follows a selection: low on the screen, where a thumb reaches and the browser's own menu is not */
+.nb-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 40; display: flex; justify-content: center; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+  background: var(--color-night); border-top: 1px solid rgb(217 180 90 / .5); }
+.nb-bar a { color: var(--color-gold-bright); margin-inline-start: .5rem; }
+.nb-keep { background: var(--color-gold); color: var(--color-night); font-weight: 800; border-color: var(--color-gold); }
+@media (prefers-color-scheme: light) {
+  .nb-p, .nb-empty { color: #1f2a4a; }
+  .nb-review { background: #fffaf0; }
+  .nb-kicker, .nb-h2 { color: #7a5710; }
+  .nb-src { color: #4a5573; }
+}

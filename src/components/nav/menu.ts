@@ -75,6 +75,8 @@ const ME: NavGroup = {
       page('/passport'),
       page('/following'),
       page('/journeys'),
+      page('/notebook'),
+      page('/pocket'),
       page('/start'),
     ] },
     { title: 'تو در تاریخ', items: [
@@ -86,6 +88,7 @@ const ME: NavGroup = {
     { title: 'هر روز', items: [
       page('/chistan'),
       page('/quiz'),
+      page('/dilemma'),
     ] },
   ],
 }

@@ -105,6 +105,8 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/tg', '/tg/chistan', '/tg/birthday',
   // each reader's own followed list, read in the browser (docs/following.md)
   '/following',
+  // the reader's own underlined sentences, kept in the browser («دفتر من»)
+  '/notebook',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */

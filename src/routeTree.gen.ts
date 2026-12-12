@@ -22,6 +22,7 @@ import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PocketRouteImport } from './routes/pocket'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
@@ -191,6 +192,11 @@ const KingsRoute = KingsRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotebookRoute = NotebookRouteImport.update({
+  id: '/notebook',
+  path: '/notebook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PocketRoute = PocketRouteImport.update({
@@ -743,6 +749,7 @@ export interface FileRoutesByFullPath {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/notebook': typeof NotebookRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
@@ -861,6 +868,7 @@ export interface FileRoutesByTo {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/notebook': typeof NotebookRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
@@ -982,6 +990,7 @@ export interface FileRoutesById {
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
   '/me': typeof MeRoute
+  '/notebook': typeof NotebookRoute
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
@@ -1104,6 +1113,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/notebook'
     | '/pocket'
     | '/property'
     | '/provinces'
@@ -1222,6 +1232,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/notebook'
     | '/pocket'
     | '/property'
     | '/provinces'
@@ -1342,6 +1353,7 @@ export interface FileRouteTypes {
     | '/journeys'
     | '/kings'
     | '/me'
+    | '/notebook'
     | '/pocket'
     | '/property'
     | '/provinces'
@@ -1463,6 +1475,7 @@ export interface RootRouteChildren {
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
   MeRoute: typeof MeRoute
+  NotebookRoute: typeof NotebookRoute
   PocketRoute: typeof PocketRoute
   PropertyRoute: typeof PropertyRoute
   ProvincesRoute: typeof ProvincesRoute
@@ -1651,6 +1664,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notebook': {
+      id: '/notebook'
+      path: '/notebook'
+      fullPath: '/notebook'
+      preLoaderRoute: typeof NotebookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pocket': {
@@ -2443,6 +2463,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
   MeRoute: MeRoute,
+  NotebookRoute: NotebookRoute,
   PocketRoute: PocketRoute,
   PropertyRoute: PropertyRoute,
   ProvincesRoute: ProvincesRoute,

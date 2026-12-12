@@ -6,6 +6,7 @@ import { InterleavedTimeline } from '../../components/Timeline'
 import { DynastyMap } from '../../components/DynastyMap'
 import { Sources } from '../../components/Sources'
 import { ContinueRoad } from '../../components/road/ContinueRoad'
+import { HighlightTool } from '../../components/notebook/HighlightTool'
 import { Reveal, PageTransition } from '../../components/Reveal'
 import { Divider } from '../../components/Ornament'
 import { eraNames, fa, range } from '../../lib/format'
@@ -138,6 +139,7 @@ function DynastyPage() {
         <InterleavedTimeline rulers={rulers} events={events} accent={d.accent} />
 
         <ContinueRoad road={road} />
+        <HighlightTool title={d.name} />
         <Sources sources={sources} />
 
         <nav aria-label="دودمان قبلی و بعدی" className="mt-16 grid sm:grid-cols-2 gap-4">
