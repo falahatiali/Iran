@@ -168,6 +168,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'دوراهی تصمیم انتخاب بازی کراسوس آنتونیوس تاریخ جای فرمانروا dilemma choice decision',
   },
   {
+    key: 'atlas', searchable: true,
+    fa: { path: '/atlas', label: 'اطلس زمان', sub: 'ایران در هر سال، و شهر تو' },
+    keywords: 'نقشه اطلس زمان لغزنده سال دودمان مرز گستره شهر من atlas map timeline',
+  },
+  {
     key: 'pocket', searchable: true,
     fa: { path: '/pocket', label: 'ایران در جیب', sub: 'نصب روی گوشی و خواندن بی‌اینترنت' },
     keywords: 'نصب برنامه گوشی بی اینترنت آفلاین صفحه اصلی pwa install offline app',

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
+import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
@@ -148,6 +149,11 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
 const ArchivesRoute = ArchivesRouteImport.update({
   id: '/archives',
   path: '/archives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtlasRoute = AtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChistanRoute = ChistanRouteImport.update({
@@ -746,6 +752,7 @@ export interface FileRoutesByFullPath {
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -866,6 +873,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -989,6 +997,7 @@ export interface FileRoutesById {
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -1113,6 +1122,7 @@ export interface FileRouteTypes {
     | '/tg'
     | '/about'
     | '/archives'
+    | '/atlas'
     | '/chistan'
     | '/cylinder'
     | '/darius'
@@ -1233,6 +1243,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archives'
+    | '/atlas'
     | '/chistan'
     | '/cylinder'
     | '/darius'
@@ -1355,6 +1366,7 @@ export interface FileRouteTypes {
     | '/tg'
     | '/about'
     | '/archives'
+    | '/atlas'
     | '/chistan'
     | '/cylinder'
     | '/darius'
@@ -1478,6 +1490,7 @@ export interface RootRouteChildren {
   TgRouteRoute: typeof TgRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ArchivesRoute: typeof ArchivesRoute
+  AtlasRoute: typeof AtlasRoute
   ChistanRoute: typeof ChistanRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
@@ -1614,6 +1627,13 @@ declare module '@tanstack/react-router' {
       path: '/archives'
       fullPath: '/archives'
       preLoaderRoute: typeof ArchivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas': {
+      id: '/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AtlasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chistan': {
@@ -2474,6 +2494,7 @@ const rootRouteChildren: RootRouteChildren = {
   TgRouteRoute: TgRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ArchivesRoute: ArchivesRoute,
+  AtlasRoute: AtlasRoute,
   ChistanRoute: ChistanRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
