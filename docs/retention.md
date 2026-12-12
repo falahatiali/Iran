@@ -10,7 +10,7 @@ the anniversary reminder (for followed entries, `docs/following.md`) needs a sit
 | birthday twin | `/birthday/twin/MM-DD`, card `/og/twin/MM-DD.jpg` | the Wikidata notables' births (`src/data/notables`, built by `scripts/notables.ts`), the most notable first, plus the dossiers' own births; `NOT_A_TWIN` in `src/server/retention/twins.ts` leaves out people known first for an office of the Islamic Republic, its armed forces or clergy (a celebratory line), who stay as facts on the birthday page | nothing |
 | compare | `/birthday/compare?p=name~MM-DD\|…` (2–5 people), card `/og/compare/all.jpg` | each day's highlights, as on the birthday page | nothing: the people live in the link only; pages with people are noindex |
 | countdown | the birthday page | the next birthday and a sourced teaser from that day | nothing |
-| daily quiz | `/quiz` | one askable sourced entry a day; the year is the question | the streak, in the reader's own `localStorage` (`ih_quiz_v1`) |
+| daily quiz | `/quiz` | one askable sourced entry a day; the year is the question | the streak, in the reader's own `localStorage` (`ih_quiz_v1`); with an account the days also go to the account (`docs/games.md`) |
 | today | `/today` | `onThisDay` for the reader's Tehran day | nothing |
 | birthday reminder | the birthday page, the Mini App | the day's highlights, once a year | a confirmed subscription |
 | daily digest | `/today`, the birthday page, the Mini App home | one sourced entry of the day | a confirmed subscription |

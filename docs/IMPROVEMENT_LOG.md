@@ -2,6 +2,27 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — The daily games: a new stage for «چیستان تاریخ», a new look for «آزمونک روز», and game days on the account
+
+**Directive:** owner. Make the guessing game far more professional and engaging: the most beautiful page, a better and more compelling flow. The questions, clues and sources themselves are untouched.
+
+**What was weak.** On a phone the first clue was below the fold (the stage filled the first screen with a blurred circle). Results, hints and buttons were drawn with emoji. The win was a small card with one link. Nothing was kept on the account. The quiz borrowed the birthday page's look.
+
+**Done in this pass**
+
+- **Stage** (`src/components/chistan/`): a tiled arch with an eight-point star lattice and a shamsa of six leaves over the hidden figure; each opened clue lights one arc and folds one leaf away. On a phone the stage is one compact row, so the newest clue is on the first screen; on a wide screen the stage stands still at one side while clues and guesses run beside it. All drawings are the page's own SVG and CSS: no image file, no emoji on the page.
+- **Flow:** the newest clue leads as an illuminated leaf, older clues wait below. A «نوار زمان» shows what the hints have ruled out (after which guess, before which guess, how many rulers are left); the name box marks rulers outside that window and lists them last. It shows nothing the hints had not already said (`src/lib/chistan/journey.ts`).
+- **The end:** rays and the name in nastaliq on the stage, a seal («گشوده شد» / «در پرده ماند»), the day's title and points, one tile per guess, then «اکنون او را بشناسید»: the site's own line about the figure with doors to the dossier, the dynasty, an older unsolved riddle and the day's quiz. A picture that cannot be fetched leaves the drawn figure in its place.
+- **Reasons to return:** seven lamps for the week, the run, a standing that rises with the treasury of points (نوآموز to استاد تاریخ), and «تالار چهره‌ها», a seal for every figure named (gold, silver or copper by the number of guesses), each opening that figure's page.
+- **Sharing:** the text result is unchanged; a new «کارت تصویری» draws a 1080×1350 card on a canvas (number, score, tiles, candles, points, run) and never names the answer or a guess (`src/lib/chistan/card.ts`).
+- **Account:** game days of both games go to the account on sign-in and follow the reader to other browsers; the fuller game of each day wins and a finished game is never undone; signing out clears the browser's copy. New table `game_days` (migration `c0008_game_days`, additive), `syncGames` server function, input cleaned on the server. Details in `docs/games.md`.
+- **«آزمونک روز»** (`/quiz`): its own night-and-gold page (`quiz.css`), four large year tiles with a clear right/wrong reveal, the week's lamps, a door to the event's page, the countdown to the next question, and a door to the riddle. The pick is final even when the day arrives from the account later.
+- Not touched: the home page's riddle card and the daily teaser (they read the same stored state, whose shape is unchanged), the Telegram Mini App's own shell, the puzzle pool, clues and judging.
+
+**Tests.** Unit: time window, week, standing, hall, merge rules, card model (no names), ruled-out ordering in the name box, cleaning and merging on the server per storage adapter, the repository contract. E2E: `e2e/chistan.spec.ts` (clue order, strip of time, end card and its doors, record, hall, picture card, loss, no emoji), `e2e/games-account.spec.ts` (two browsers, sign-in, sign-out, no call when anonymous), `e2e/retention.spec.ts` (quiz after the answer).
+
+**Left for later:** a portrait for every figure in the hall (dossier pictures are remote and often not portraits); a combined «بازی‌های امروز» door on the home page, to be agreed with the caravan redesign; the pool of figures reshuffles when a dossier is added, which changes which figure an already-past day shows (known, older behaviour).
+
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
 **Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.
