@@ -23,6 +23,7 @@ import { namePath } from './names/labels'
 import { YEAR_KEYS, leafPath } from './today/day'
 import { DILEMMAS } from '../data/dilemmas'
 import { VERSUS_PAIRS } from '../data/versus'
+import { HERITAGE } from '../data/heritage'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -55,6 +56,8 @@ function allIndexablePaths(): string[] {
     ...YEAR_KEYS.map(leafPath),
     // «دوراهی تاریخ»: one page per choice
     ...DILEMMAS.map((d) => `/dilemma/${d.slug}`),
+    // «گنج‌نامهٔ میراث»: one page per UNESCO property of Iran
+    ...HERITAGE.map((h) => `/heritage/${h.slug}`),
     // «رویاروی»: the chosen pairs (other pairs are noindex)
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
     // «زادگاه من»: one dig per city (its poster links are noindex)

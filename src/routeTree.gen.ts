@@ -73,6 +73,8 @@ import { Route as EventJashn2500RouteImport } from './routes/event/jashn-2500'
 import { Route as EventMashrutehRouteImport } from './routes/event/mashruteh'
 import { Route as FestivalsIndexRouteImport } from './routes/festivals/index'
 import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
+import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
+import { Route as HeritageSlugRouteImport } from './routes/heritage/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
@@ -460,6 +462,16 @@ const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
 const FestivalsSlugRoute = FestivalsSlugRouteImport.update({
   id: '/festivals/$slug',
   path: '/festivals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeritageIndexRoute = HeritageIndexRouteImport.update({
+  id: '/heritage/',
+  path: '/heritage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeritageSlugRoute = HeritageSlugRouteImport.update({
+  id: '/heritage/$slug',
+  path: '/heritage/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KingSlugRoute = KingSlugRouteImport.update({
@@ -864,6 +876,7 @@ export interface FileRoutesByFullPath {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/heritage/$slug': typeof HeritageSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
@@ -886,6 +899,7 @@ export interface FileRoutesByFullPath {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/heritage/': typeof HeritageIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
@@ -995,6 +1009,7 @@ export interface FileRoutesByTo {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/heritage/$slug': typeof HeritageSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
@@ -1017,6 +1032,7 @@ export interface FileRoutesByTo {
   '/civilizations': typeof CivilizationsIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
   '/festivals': typeof FestivalsIndexRoute
+  '/heritage': typeof HeritageIndexRoute
   '/library': typeof LibraryIndexRoute
   '/medals': typeof MedalsIndexRoute
   '/name': typeof NameIndexRoute
@@ -1129,6 +1145,7 @@ export interface FileRoutesById {
   '/event/jashn-2500': typeof EventJashn2500Route
   '/event/mashruteh': typeof EventMashrutehRoute
   '/festivals/$slug': typeof FestivalsSlugRoute
+  '/heritage/$slug': typeof HeritageSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
@@ -1151,6 +1168,7 @@ export interface FileRoutesById {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
+  '/heritage/': typeof HeritageIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
@@ -1264,6 +1282,7 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/festivals/$slug'
+    | '/heritage/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
@@ -1286,6 +1305,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/dilemma/'
     | '/festivals/'
+    | '/heritage/'
     | '/library/'
     | '/medals/'
     | '/name/'
@@ -1395,6 +1415,7 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/festivals/$slug'
+    | '/heritage/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
@@ -1417,6 +1438,7 @@ export interface FileRouteTypes {
     | '/civilizations'
     | '/dilemma'
     | '/festivals'
+    | '/heritage'
     | '/library'
     | '/medals'
     | '/name'
@@ -1528,6 +1550,7 @@ export interface FileRouteTypes {
     | '/event/jashn-2500'
     | '/event/mashruteh'
     | '/festivals/$slug'
+    | '/heritage/$slug'
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
@@ -1550,6 +1573,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/dilemma/'
     | '/festivals/'
+    | '/heritage/'
     | '/library/'
     | '/medals/'
     | '/name/'
@@ -1656,6 +1680,7 @@ export interface RootRouteChildren {
   EventJashn2500Route: typeof EventJashn2500Route
   EventMashrutehRoute: typeof EventMashrutehRoute
   FestivalsSlugRoute: typeof FestivalsSlugRoute
+  HeritageSlugRoute: typeof HeritageSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
@@ -1675,6 +1700,7 @@ export interface RootRouteChildren {
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
+  HeritageIndexRoute: typeof HeritageIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
@@ -2176,6 +2202,20 @@ declare module '@tanstack/react-router' {
       path: '/festivals/$slug'
       fullPath: '/festivals/$slug'
       preLoaderRoute: typeof FestivalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heritage/': {
+      id: '/heritage/'
+      path: '/heritage'
+      fullPath: '/heritage/'
+      preLoaderRoute: typeof HeritageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heritage/$slug': {
+      id: '/heritage/$slug'
+      path: '/heritage/$slug'
+      fullPath: '/heritage/$slug'
+      preLoaderRoute: typeof HeritageSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/king/$slug': {
@@ -2741,6 +2781,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventJashn2500Route: EventJashn2500Route,
   EventMashrutehRoute: EventMashrutehRoute,
   FestivalsSlugRoute: FestivalsSlugRoute,
+  HeritageSlugRoute: HeritageSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   MedalsSlugRoute: MedalsSlugRoute,
@@ -2760,6 +2801,7 @@ const rootRouteChildren: RootRouteChildren = {
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
+  HeritageIndexRoute: HeritageIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
   NameIndexRoute: NameIndexRoute,

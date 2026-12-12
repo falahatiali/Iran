@@ -68,6 +68,7 @@ const CULTURE: NavGroup = {
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),
+      page('/heritage'),
       page('/provinces'),
       page('/atlas'),
       page('/place/bisotun'),

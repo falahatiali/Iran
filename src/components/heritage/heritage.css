@@ -1,0 +1,30 @@
+/* «گنج‌نامهٔ میراث» */
+.hg-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.hg-kicker a { color: inherit; text-decoration: none; }
+.hg-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.hg-lede { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 44rem; margin: 0; }
+.hg-era { margin-block-start: 2.75rem; }
+.hg-era h2 { font-size: 1.45rem; font-weight: 900; color: var(--color-gold-bright); margin: 0; }
+.hg-blurb { margin: .25rem 0 1rem; color: rgb(246 239 225 / .7); }
+.hg-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.hg-cards a { display: grid; gap: .3rem; block-size: 100%; padding: 1rem 1.1rem; border-radius: 1.1rem; border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .04); color: inherit; text-decoration: none; }
+.hg-cards a:hover, .hg-cards a:focus-visible { border-color: var(--color-gold-bright); }
+.hg-cards b { font-size: 1.05rem; color: var(--color-gold-bright); }
+.hg-meta { font-size: .8rem; color: rgb(246 239 225 / .6); }
+.hg-sum { line-height: 1.9; font-size: .92rem; color: rgb(246 239 225 / .82); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hg-foot, .hg-src { margin-block-start: 2.5rem; font-size: .85rem; line-height: 2; color: rgb(246 239 225 / .65); }
+.hg-foot a, .hg-src a, .hg-see a { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.hg-facts { margin-block: 1.75rem; display: grid; gap: .6rem; padding: 1rem 1.2rem; border-radius: 1rem; background: rgb(246 239 225 / .06); }
+.hg-facts div { display: grid; grid-template-columns: 9rem 1fr; gap: .75rem; }
+.hg-facts dt { color: var(--color-gold); font-weight: 800; }
+.hg-facts dd { margin: 0; }
+.hg-text p { line-height: 2.1; margin-block: 0 1rem; }
+.hg-ours { margin-block: 1.75rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .45); border-inline-start-width: 4px; }
+.hg-ours h2 { margin: 0 0 .4rem; font-size: 1rem; color: var(--color-gold); }
+.hg-ours p { margin: 0; line-height: 2; }
+.hg-see h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.hg-see ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.hg-see a { display: inline-block; min-block-size: 2.75rem; line-height: 2.75rem; }
+.hg-pn { margin-block-start: 2rem; display: flex; justify-content: space-between; gap: 1rem; }
+.hg-pn a { color: var(--color-gold-bright); min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+@media (max-width: 30rem) { .hg-facts div { grid-template-columns: 1fr; gap: 0; } }
