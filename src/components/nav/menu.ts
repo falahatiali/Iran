@@ -89,6 +89,7 @@ const ME: NavGroup = {
       page('/start'),
     ] },
     { title: 'تو در تاریخ', items: [
+      page('/compass'),
       page('/birthday'),
       page('/birthday/year'),
       page('/birthday/compare'),

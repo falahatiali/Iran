@@ -1,0 +1,25 @@
+/* «قطب‌نما» */
+.cp-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.cp-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.cp-lede { line-height: 2; color: rgb(246 239 225 / .82); max-inline-size: 38rem; }
+.cp-form { margin-block-start: 2rem; display: grid; gap: 1.6rem; }
+.cp-q { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.cp-q legend { font-weight: 800; font-size: 1.1rem; margin-block-end: .7rem; }
+.cp-n { display: inline-grid; place-items: center; inline-size: 1.9rem; block-size: 1.9rem; border-radius: 50%; border: 1px solid rgb(217 180 90 / .55); color: var(--color-gold-bright); font-size: .9rem; margin-inline-end: .35rem; }
+.cp-opts { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cp-opt { position: relative; display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.1rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .25); cursor: pointer; }
+.cp-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.cp-opt:hover { border-color: rgb(217 180 90 / .7); }
+.cp-opt:focus-within { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
+.cp-opt.is-on { background: rgb(217 180 90 / .18); border-color: var(--color-gold-bright); color: var(--color-gold-bright); font-weight: 800; }
+.cp-result { margin-block-start: 2.5rem; padding: 1.4rem 1.2rem; border-radius: 1.25rem; background: rgb(246 239 225 / .06); border: 1px solid rgb(217 180 90 / .25); }
+.cp-result h2 { font-size: 1.4rem; font-weight: 900; color: var(--color-gold-bright); margin: 0 0 1rem; }
+.cp-result ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.cp-result li { display: flex; gap: .9rem; align-items: flex-start; }
+.cp-step { flex: none; display: grid; place-items: center; inline-size: 2.2rem; block-size: 2.2rem; border-radius: 50%; background: var(--color-gold); color: #0a1636; font-weight: 900; }
+.cp-result li a { font-weight: 800; font-size: 1.1rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.cp-result li p { margin: .15rem 0 0; line-height: 1.9; color: rgb(246 239 225 / .8); }
+.cp-wait { margin: 0; color: rgb(246 239 225 / .7); }
+.cp-again { margin-block-start: 1.2rem; min-block-size: 2.75rem; padding-inline: 1.25rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .45); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cp-again:hover { border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+@media (prefers-reduced-motion: no-preference) { .cp-opt { transition: background .15s, border-color .15s; } }

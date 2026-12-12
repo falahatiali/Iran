@@ -138,6 +138,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'برگ امروز امروز در تاریخ ایران در چنین روزی زادروز درگذشت رویداد روز تاریخ روز today in history on this day',
   },
   {
+    key: 'compass', searchable: true,
+    fa: { path: '/compass', label: 'قطب‌نما', sub: 'چهار پرسش، و راهی شخصی میان صفحه‌های سایت' },
+    keywords: 'قطب نما قطب‌نما از کجا شروع کنم راهنما پیشنهاد چه بخوانم شروع compass where to start guide recommend',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

@@ -33,6 +33,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/atlas', label: 'اطلس زمان', hint: 'ایران در هر سال، و شهر تو' },
       { href: '/nuqal', label: 'نقال', hint: 'تاریخ ایران برای شنیدن' },
       { href: '/pocket', label: 'ایران در جیب', hint: 'نصب روی گوشی و خواندن بی‌اینترنت' },
+      { href: '/compass', label: 'قطب‌نما', hint: 'چهار پرسش، و راهی شخصی برای خواندن' },
       { href: '/start', label: 'از اینجا شروع کنید', hint: 'راه ورود به سایت' },
     ],
   },
