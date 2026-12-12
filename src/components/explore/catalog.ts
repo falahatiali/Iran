@@ -47,6 +47,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
       { href: '/versus', label: 'رویاروی', hint: 'دو فرمانروا را کنار هم بسنج' },
       { href: '/property', label: 'حقوق مالکیت' },
+      { href: '/coins', label: 'سکه‌خانه', hint: 'پول ایران، از دریک تا ریال' },
       { href: '/era/ancient', label: 'ایران باستان', hint: 'دودمان‌های این دوران' },
       { href: '/era/classical', label: 'دوران کلاسیک', hint: 'دودمان‌های این دوران' },
       { href: '/era/medieval', label: 'سده‌های میانه', hint: 'دودمان‌های این دوران' },

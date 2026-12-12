@@ -15,6 +15,7 @@ import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ChistanRouteImport } from './routes/chistan'
+import { Route as CoinsRouteImport } from './routes/coins'
 import { Route as CompassRouteImport } from './routes/compass'
 import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as CylinderRouteImport } from './routes/cylinder'
@@ -177,6 +178,11 @@ const AtlasRoute = AtlasRouteImport.update({
 const ChistanRoute = ChistanRouteImport.update({
   id: '/chistan',
   path: '/chistan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoinsRoute = CoinsRouteImport.update({
+  id: '/coins',
+  path: '/coins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompassRoute = CompassRouteImport.update({
@@ -862,6 +868,7 @@ export interface FileRoutesByFullPath {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
@@ -1001,6 +1008,7 @@ export interface FileRoutesByTo {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
@@ -1143,6 +1151,7 @@ export interface FileRoutesById {
   '/archives': typeof ArchivesRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
+  '/coins': typeof CoinsRoute
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/cylinder': typeof CylinderRoute
@@ -1286,6 +1295,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/coins'
     | '/compass'
     | '/contribute'
     | '/cylinder'
@@ -1425,6 +1435,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/coins'
     | '/compass'
     | '/contribute'
     | '/cylinder'
@@ -1566,6 +1577,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/atlas'
     | '/chistan'
+    | '/coins'
     | '/compass'
     | '/contribute'
     | '/cylinder'
@@ -1708,6 +1720,7 @@ export interface RootRouteChildren {
   ArchivesRoute: typeof ArchivesRoute
   AtlasRoute: typeof AtlasRoute
   ChistanRoute: typeof ChistanRoute
+  CoinsRoute: typeof CoinsRoute
   CompassRoute: typeof CompassRoute
   ContributeRoute: typeof ContributeRoute
   CylinderRoute: typeof CylinderRoute
@@ -1874,6 +1887,13 @@ declare module '@tanstack/react-router' {
       path: '/chistan'
       fullPath: '/chistan'
       preLoaderRoute: typeof ChistanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coins': {
+      id: '/coins'
+      path: '/coins'
+      fullPath: '/coins'
+      preLoaderRoute: typeof CoinsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compass': {
@@ -2857,6 +2877,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchivesRoute: ArchivesRoute,
   AtlasRoute: AtlasRoute,
   ChistanRoute: ChistanRoute,
+  CoinsRoute: CoinsRoute,
   CompassRoute: CompassRoute,
   ContributeRoute: ContributeRoute,
   CylinderRoute: CylinderRoute,

@@ -168,6 +168,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'سنگ نبشته سنگ‌نبشته کتیبه بیستون کعبه زردشت کرتیر شاپور گنج نامه الوند منشور شوش inscription Behistun Ka\'ba-ye Zartosht Kerdir Susa charter',
   },
   {
+    key: 'coins', searchable: true,
+    fa: { path: '/coins', label: 'سکه‌خانه', sub: 'پول ایران، از دریک هخامنشی تا ریال' },
+    keywords: 'سکه سکه خانه سکه‌خانه دریک سیگلوس درهم دینار تومان قران ریال پول ایران عباسی ساسانی اشکانی coins daric drachm dinar currency money',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

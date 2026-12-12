@@ -67,9 +67,10 @@ const CULTURE: NavGroup = {
       page('/inscriptions'),
       page('/nuqal'),
     ] },
-    { title: 'مردم و واژه‌ها', items: [
+    { title: 'مردم، واژه‌ها و پول', items: [
       page('/women'),
       page('/words'),
+      page('/coins'),
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),
