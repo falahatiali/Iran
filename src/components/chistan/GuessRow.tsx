@@ -1,5 +1,6 @@
-import { squareOf, warmth, type Feedback, type Warmth } from '../../lib/chistan/game'
+import { warmth, type Feedback, type Warmth } from '../../lib/chistan/game'
 import { hintOf } from '../../lib/chistan/hints'
+import { Tile } from './Tile'
 
 const WARMTH: Record<Warmth, { label: string; level: number }> = {
   exact: { label: 'خودش!', level: 5 },
@@ -13,7 +14,7 @@ export function GuessRow({ f, n }: { f: Feedback; n: number }) {
   const w = warmth(f)
   return (
     <li className={`ch-guess ${f.correct ? 'is-right' : f.sameDynasty ? 'is-close' : 'is-wrong'}`} style={{ ['--i' as string]: n }}>
-      <span className="ch-sq" aria-hidden="true">{squareOf(f)}</span>
+      <Tile f={f} />
       <span className="ch-guess-name">{f.name}</span>
       <span className="ch-guess-hint">{hintOf(f)}</span>
       {w && (

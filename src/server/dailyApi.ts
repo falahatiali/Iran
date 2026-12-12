@@ -3,7 +3,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { onThisDay } from './daily/onThisDay'
 import type { OnThisDay } from '../lib/daily/types'
-import { buildPuzzle, choiceQuiz, guessable, judge, reveal, type ChoiceQuiz } from './daily/chistan'
+import { buildPuzzle, choiceQuiz, FIGURES, guessable, judge, reveal, type ChoiceQuiz } from './daily/chistan'
 import { FIRST_DAY, type Feedback, type Reveal } from '../lib/chistan/game'
 import { isoDate, parseIso, tehranToday } from '../lib/daily/calendar'
 
@@ -31,7 +31,7 @@ const dateInput = (d: unknown) => ({ date: playable((d as { date?: unknown } | n
 
 export const getChistan = createServerFn({ method: 'GET' })
   .validator(dateInput)
-  .handler(async ({ data }) => (data.date ? { puzzle: buildPuzzle(data.date), guessable: guessable() } : null))
+  .handler(async ({ data }) => (data.date ? { puzzle: buildPuzzle(data.date), guessable: guessable(), pool: FIGURES.length } : null))
 
 export const judgeChistan = createServerFn({ method: 'GET' })
   .validator((d: { date: string; id: string }) => ({ ...dateInput(d), id: String((d as { id?: unknown } | null)?.id ?? '').slice(0, 80) }))

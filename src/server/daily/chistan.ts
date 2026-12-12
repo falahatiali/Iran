@@ -139,7 +139,7 @@ export function photoOf(k: FeaturedKing): RevealPhoto | undefined {
 
 export function reveal(date: string): Reveal {
   const f = figureFor(puzzleNumber(date))
-  return { id: f.ruler.id, name: f.king.name.fa, reign: range(f.ruler.start, f.ruler.end), dynasty: f.dynasty.name, href: `/king/${f.ruler.id}`, photo: photoOf(f.king) }
+  return { id: f.ruler.id, name: f.king.name.fa, reign: range(f.ruler.start, f.ruler.end), dynasty: f.dynasty.name, href: `/king/${f.ruler.id}`, dynastyHref: `/dynasty/${f.dynasty.slug}`, about: f.ruler.description || undefined, photo: photoOf(f.king) }
 }
 
 /** Every ruler a reader may guess: id, name and dynasty, in time order. A ruler the dossiers head with another name

@@ -27,15 +27,16 @@ export function rank(g: Guessable, key: string): 0 | 1 | 2 | 3 | null {
   return (g.aliases ?? []).some((a) => nameKey(a).includes(key)) ? 3 : null
 }
 
-/** The rulers to offer for the typed text (those already guessed are left out), best match first. */
-export function findGuessable(list: readonly Guessable[], query: string, used: ReadonlySet<string> = new Set(), limit = HITS_MAX): Guessable[] {
+/** The rulers to offer for the typed text (those already guessed are left out), best match first. A ruler `late`
+ * marks (one the hints have already ruled out) comes after the others, unless the text is its whole name. */
+export function findGuessable(list: readonly Guessable[], query: string, used: ReadonlySet<string> = new Set(), limit = HITS_MAX, late?: (g: Guessable) => boolean): Guessable[] {
   const key = nameKey(query)
   if (!key) return []
   const found: { g: Guessable; r: number; i: number }[] = []
   list.forEach((g, i) => {
     if (used.has(g.id)) return
     const r = rank(g, key)
-    if (r !== null) found.push({ g, r, i })
+    if (r !== null) found.push({ g, r: r > 0 && late?.(g) ? r + 4 : r, i })
   })
   return found.sort((a, b) => a.r - b.r || a.i - b.i).slice(0, limit).map((f) => f.g)
 }
