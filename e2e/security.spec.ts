@@ -11,7 +11,8 @@ async function captureForgot(page: Page, email: string): Promise<Request> {
   await page.goto('/account/forgot')
   await dismissConsent(page)
   await page.locator('input[type=email]').fill(email)
-  const req = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/_serverFn/'))
+  // the header's own server calls are POSTs too: take the one that carries this address
+  const req = page.waitForRequest((r) => r.method() === 'POST' && r.url().includes('/_serverFn/') && !!r.postData()?.includes(email))
   await page.getByRole('button', { name: 'فرستادن پیوند' }).click()
   return req
 }
