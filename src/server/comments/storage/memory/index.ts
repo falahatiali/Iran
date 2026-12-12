@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -23,6 +23,7 @@ export function memoryStorage(): Storage {
   const games = new Map<number, Map<string, GameDay>>()
   const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
+  const contributions: Contribution[] = []
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
@@ -119,6 +120,7 @@ export function memoryStorage(): Storage {
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
         passport.delete(id)
         medals.delete(id)
+        for (let i = contributions.length - 1; i >= 0; i--) if (contributions[i].userId === id) contributions.splice(i, 1)
         games.delete(id)
         caravan.delete(id)
       },
@@ -340,6 +342,29 @@ export function memoryStorage(): Storage {
           .sort((a, b) => a.earnedAt - b.earnedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       },
       async clear(userId) { passport.delete(userId) },
+    },
+    contributions: {
+      async add(c) {
+        const row: Contribution = { ...c, id: contributions.reduce((m, x) => Math.max(m, x.id), 0) + 1, status: 'pending', adminNote: '', decidedAt: null }
+        contributions.push(row)
+        return copy(row)
+      },
+      async get(id) { const c = contributions.find((x) => x.id === id); return c ? copy(c) : null },
+      async listByUser(userId, limit) {
+        return contributions.filter((c) => c.userId === userId).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id).slice(0, limit).map(copy)
+      },
+      async list({ status, limit }) {
+        return contributions.filter((c) => !status || c.status === status).sort((a, b) => b.createdAt - a.createdAt || b.id - a.id).slice(0, limit).map(copy)
+      },
+      async countPending(userId) { return contributions.filter((c) => c.userId === userId && c.status === 'pending').length },
+      async countSince(userId, since) { return contributions.filter((c) => c.userId === userId && c.createdAt >= since).length },
+      async countAccepted(userId) { return contributions.filter((c) => c.userId === userId && c.status === 'accepted').length },
+      async decide(id, d) {
+        const c = contributions.find((x) => x.id === id)
+        if (!c || c.status !== 'pending') return null
+        Object.assign(c, { status: d.status, adminNote: d.adminNote, decidedAt: d.at })
+        return copy(c)
+      },
     },
     medals: {
       async raise(userId, grades, at) {

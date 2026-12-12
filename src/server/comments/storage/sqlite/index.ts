@@ -1,6 +1,6 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 
 type Row = Record<string, unknown>
@@ -96,6 +96,12 @@ const toSession = (r: Row): Session => ({
   expiresAt: Number(r.expires_at), lastSeenAt: Number(r.last_seen_at), deviceId: s(r.device_id), userAgent: s(r.user_agent), ipHash: s(r.ip_hash),
   persistent: r.persistent == null ? true : !!Number(r.persistent),
 })
+const toContribution = (r: Row): Contribution => ({
+  id: Number(r.id), userId: Number(r.user_id), page: String(r.page), kind: String(r.kind), quote: String(r.quote), proposal: String(r.proposal),
+  source: String(r.source), status: String(r.status) as ContributionStatus, adminNote: String(r.admin_note), createdAt: Number(r.created_at),
+  decidedAt: r.decided_at == null ? null : Number(r.decided_at),
+})
+
 const toComment = (r: Row): Comment => ({
   id: Number(r.id), pagePath: String(r.page_path), anchor: String(r.anchor), quote: s(r.quote), blockText: s(r.block_text),
   parentId: n(r.parent_id), userId: Number(r.user_id), body: String(r.body), status: r.status as CommentStatus,
@@ -416,6 +422,39 @@ export function sqliteStorage(db: Store): Storage {
           .map((r) => ({ id: String(r.stamp_id), earnedAt: Number(r.earned_at) }))
       },
       async clear(userId) { await db.run('DELETE FROM passport_stamps WHERE user_id = ?', [userId]) },
+    },
+    contributions: {
+      async add(c) {
+        const r = await db.get<Row>(
+          `INSERT INTO contributions (user_id, page, kind, quote, proposal, source, created_at) VALUES (?,?,?,?,?,?,?) RETURNING *`,
+          [c.userId, c.page, c.kind, c.quote, c.proposal, c.source, c.createdAt])
+        return toContribution(r!)
+      },
+      async get(id) { const r = await db.get<Row>('SELECT * FROM contributions WHERE id = ?', [id]); return r ? toContribution(r) : null },
+      async listByUser(userId, limit) {
+        return (await db.all<Row>('SELECT * FROM contributions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ?', [userId, limit])).map(toContribution)
+      },
+      async list({ status, limit }) {
+        const rows = status
+          ? await db.all<Row>('SELECT * FROM contributions WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT ?', [status, limit])
+          : await db.all<Row>('SELECT * FROM contributions ORDER BY created_at DESC, id DESC LIMIT ?', [limit])
+        return rows.map(toContribution)
+      },
+      async countPending(userId) {
+        return Number((await db.get<Row>(`SELECT COUNT(*) AS n FROM contributions WHERE user_id = ? AND status = 'pending'`, [userId]))!.n)
+      },
+      async countSince(userId, since) {
+        return Number((await db.get<Row>('SELECT COUNT(*) AS n FROM contributions WHERE user_id = ? AND created_at >= ?', [userId, since]))!.n)
+      },
+      async countAccepted(userId) {
+        return Number((await db.get<Row>(`SELECT COUNT(*) AS n FROM contributions WHERE user_id = ? AND status = 'accepted'`, [userId]))!.n)
+      },
+      async decide(id, d) {
+        const r = await db.get<Row>(
+          `UPDATE contributions SET status = ?, admin_note = ?, decided_at = ? WHERE id = ? AND status = 'pending' RETURNING *`,
+          [d.status, d.adminNote, d.at, id])
+        return r ? toContribution(r) : null
+      },
     },
     medals: {
       async raise(userId, grades, at) {

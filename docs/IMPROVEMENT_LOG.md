@@ -2,6 +2,16 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — «پیشنهاد اصلاح» and «نشان بیهقی»: stage two of the medals, and the medals card on the home page
+
+**Directive:** owner. Readers with an account propose corrections; an admin accepts or rejects; mail at each step; accepted proposals earn a medal.
+
+**Done.** `/contribute` (a form and the reader's own proposals), one admin tab `/admin/contributions` (other admin views untouched), table `contributions` (migration `c0012_contributions`, additive), the grand medal «نشان بیهقی» (1, 5, 20 accepted proposals), three mails that are sent only when a mail transport is set up, and `MedalsTeaser` on the home page under the almanac (the caravan camp untouched).
+**Rules.** Three waiting proposals and five a day per reader; a page must be a path on this site; a decision is final. Accepting records the decision: the change to the text is made by a person in code.
+**Tests.** Storage contract (both adapters), rules, service (limits, who may decide, mail, the medal), e2e `contribute.spec.ts`.
+**Not done.** A «پیشنهاد اصلاح» link on dynasty and ruler pages (their rewrite is in progress). No analytics event (needs the owner's OK).
+Details: `docs/medals.md`.
+
 ## 2026-12-12 — «نشان‌های دودمانی»: a medal for each dynasty, in three grades, for readers with an account
 
 **Directive:** owner. Honours in the spirit of national orders, given to registered readers: one medal per dynasty, a design true to each, a hall that shows all of them and what earns each, a graceful unlock, dedicated pages. (The proposal was shown first; the owner said go ahead.)

@@ -296,4 +296,25 @@ CREATE TABLE IF NOT EXISTS medal_awards (
   PRIMARY KEY (user_id, medal_id)
 )`,
   },
+  {
+    // «پیشنهاد اصلاح»: a signed-in reader proposes a correction to a page; an admin accepts or rejects it.
+    // Additive (blue/green safe). A proposal goes with the account that wrote it.
+    version: 'c0012_contributions',
+    up: `
+CREATE TABLE IF NOT EXISTS contributions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  page TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  quote TEXT NOT NULL DEFAULT '',
+  proposal TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'rejected')),
+  admin_note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  decided_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_contributions_user ON contributions (user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_contributions_status ON contributions (status, created_at)`,
+  },
 ]

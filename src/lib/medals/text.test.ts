@@ -25,3 +25,11 @@ test('the rule of each grade', () => {
   assert.equal(gradeRule(2, { silver: 4, gold: 7 }), 'صفحهٔ دودمان و پروندهٔ ۴ فرمانروای آن را بخوان')
   assert.equal(gradeRule(3, { silver: 4, gold: 7 }), 'صفحهٔ دودمان و پروندهٔ ۷ فرمانروای آن را بخوان')
 })
+
+test('the words of «نشان بیهقی» count proposals, not dynasties', () => {
+  const at = (n: number) => standings(shelves, new Set(), n).find((s) => s.medal.id === 'grand-beyhaqi')!
+  assert.equal(nextLine(at(0)), 'یک پیشنهاد اصلاحِ پذیرفته‌شده')
+  assert.equal(nextLine(at(1)), '۴ پیشنهاد پذیرفته‌شدهٔ دیگر برای سیم')
+  assert.equal(progressLine(at(1)), '۱ از ۵ پیشنهاد')
+  assert.equal(progressLine(at(20)), null)
+})

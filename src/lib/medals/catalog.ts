@@ -79,9 +79,10 @@ export const DYNASTY_MEDALS: readonly MedalDef[] = [
   { id: 'islamic-republic', dynasty: 'islamic-republic', name: 'نشان دماوند', motif: 'قلهٔ دماوند، بلندترین کوه ایران. در شاهنامه ضحاک را بر این کوه بسته‌اند. این نشان به هیچ جناحی بسته نیست.', emblem: 'mountain', rim: 'scallop', review: true },
 ]
 
-/** The two grand medals. They are not for one dynasty but for the whole road. */
+/** The grand medals. They are not for one dynasty but for the whole road (Ferdowsi, Cyrus), or for helping the site be right (Beyhaqi). */
 export const GRAND_MEDALS: readonly MedalDef[] = [
   { id: 'grand-ferdowsi', dynasty: null, name: 'نشان فردوسی', motif: 'قلم و کتاب. فردوسی تاریخ ایران را در شاهنامه برای ما نگه داشت. نشانش از آنِ کسی است که هر ۴۷ دودمان را دست‌کم خوانده باشد.', emblem: 'bookPen', rim: 'star' },
+  { id: 'grand-beyhaqi', dynasty: null, name: 'نشان بیهقی', motif: 'طومار و قلم دبیر. ابوالفضل بیهقی، دبیر دیوان غزنویان، تاریخ روزگار مسعود را با وسواس و بر پایهٔ آنچه دیده و شنیده بود نوشت. این نشان از آنِ کسی است که به درست‌تر شدن این سایت کمک کرده: پیشنهاد اصلاحش پذیرفته شده است.', emblem: 'scroll', rim: 'beads' },
   { id: 'grand-cyrus', dynasty: null, name: 'نشان کوروش', motif: 'استوانهٔ کوروش، با گل هخامنشی. بالاترین نشان: زرِ همهٔ ۴۷ دودمان.', emblem: 'cylinder', rim: 'merlons' },
 ]
 

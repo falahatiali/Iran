@@ -4,13 +4,20 @@ import { useMemo } from 'react'
 import { Link } from '@tanstack/react-router'
 import { fa, range } from '../../lib/format'
 import { MEDALS, type MedalDef } from '../../lib/medals/catalog'
-import { GRADES, GRADE_NAMES, rulersNeeded, standings, type Grade, type Shelf } from '../../lib/medals/rules'
+import { GRADES, GRADE_NAMES, isContributionMedal, rulersNeeded, standings, type Grade, type Shelf } from '../../lib/medals/rules'
 import { gradeRule, nextLine } from '../../lib/medals/text'
 import { allDynasties, type PassportCatalog } from '../../lib/passport/catalog'
 import { MedalArt } from './MedalArt'
 import { shownGrade } from './MedalsPage'
 import { useHeldStamps, useMedals } from './useMedals'
 import './medals.css'
+
+/** the rule of each grand medal, in a sentence */
+const GRAND_RULES: Record<string, string> = {
+  'grand-ferdowsi': 'دست‌کم نشان مفرغ هر چهل‌وهفت دودمان را بگیر.',
+  'grand-cyrus': 'نشان زر هر چهل‌وهفت دودمان را بگیر.',
+  'grand-beyhaqi': 'مفرغ با نخستین پیشنهاد اصلاحِ پذیرفته‌شده، سیم با پنج و زر با بیست پیشنهاد.',
+}
 
 export function MedalPage({ medal, catalog, shelves }: { medal: MedalDef; catalog: PassportCatalog; shelves: Shelf[] }) {
   const held = useHeldStamps()
@@ -57,11 +64,12 @@ export function MedalPage({ medal, catalog, shelves }: { medal: MedalDef; catalo
             </ol>
           ) : (
             <p className="read">
-              {medal.id === 'grand-ferdowsi' ? 'دست‌کم نشان مفرغ هر چهل‌وهفت دودمان را بگیر.' : 'نشان زر هر چهل‌وهفت دودمان را بگیر.'}
-              {' '}تا اینجا {fa(s.have)} از {fa(s.total)}.
+              {GRAND_RULES[medal.id]}
+              {isContributionMedal(medal) ? null : <>{' '}تا اینجا {fa(s.have)} از {fa(s.total)}.</>}
             </p>
           )}
-          {grade < 3 && held ? <p className="read">قدم بعدی: {nextLine(s)}.</p> : null}
+          {grade < 3 && held && (!isContributionMedal(medal) || grade === 0) ? <p className="read">قدم بعدی: {nextLine(s)}.</p> : null}
+          {isContributionMedal(medal) ? <p className="read"><Link to="/contribute">پیشنهاد اصلاح بفرست</Link></p> : null}
         </section>
 
         {shelf && shelf.rulers.length > 0 ? (

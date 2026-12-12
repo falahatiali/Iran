@@ -3,7 +3,9 @@
  *   مفرغ (bronze)  the dynasty's own page read (its stamp);
  *   سیم (silver)   bronze, and half of the dynasty's rulers read (at most six);
  *   زر (gold)      bronze, and all of its rulers read (at most twelve).
- * Two grand medals follow from the medals: فردوسی (bronze or better in every dynasty) and کوروش (gold in every dynasty). */
+ * Two grand medals follow from the medals: فردوسی (bronze or better in every dynasty) and کوروش (gold in every dynasty).
+ * The third, بیهقی, follows from the proposals an admin accepted (lib/contributions): one, five, twenty. */
+import { beyhaqiGrade, beyhaqiNext, BEYHAQI_STEPS } from '../contributions/rules'
 import { DYNASTY_MEDALS, GRAND_MEDALS, type MedalDef } from './catalog'
 
 export type Grade = 1 | 2 | 3
@@ -48,12 +50,23 @@ function dynastyStanding(medal: MedalDef, shelf: Shelf, held: ReadonlySet<string
   return { medal, grade, have: read, total: shelf.rulers.length, next, needed }
 }
 
-/** Every medal's standing for a reader holding these stamps, in the catalog's order (dynasties, then the grand medals). */
-export function standings(shelves: readonly Shelf[], held: ReadonlySet<string>): Standing[] {
+/** «نشان بیهقی»: its grades count accepted proposals, not stamps. For the grand medal's standing, `have` is the accepted count. */
+function beyhaqiStanding(medal: MedalDef, accepted: number): Standing {
+  const grade = beyhaqiGrade(accepted)
+  return { medal, grade, have: accepted, total: BEYHAQI_STEPS[2], next: grade === 3 ? null : ((grade + 1) as Grade), needed: beyhaqiNext(accepted) ?? 0 }
+}
+
+/** True for the grand medal that follows from accepted proposals, not from reading. */
+export const isContributionMedal = (m: MedalDef) => m.id === 'grand-beyhaqi'
+
+/** Every medal's standing for a reader holding these stamps (and this many accepted proposals), in the catalog's order
+ * (dynasties, then the grand medals). */
+export function standings(shelves: readonly Shelf[], held: ReadonlySet<string>, accepted = 0): Standing[] {
   const bySlug = new Map(shelves.map((s) => [s.dynasty, s]))
   const dynasty = DYNASTY_MEDALS.map((m) => dynastyStanding(m, bySlug.get(m.dynasty ?? '') ?? { dynasty: m.dynasty ?? '', rulers: [] }, held))
   const total = dynasty.length
   const grand = GRAND_MEDALS.map((medal): Standing => {
+    if (isContributionMedal(medal)) return beyhaqiStanding(medal, accepted)
     const need = medal.id === 'grand-cyrus' ? 3 : 1
     const have = dynasty.filter((s) => s.grade >= need).length
     return { medal, grade: have >= total ? 3 : 0, have, total, next: have >= total ? null : 3, needed: total }

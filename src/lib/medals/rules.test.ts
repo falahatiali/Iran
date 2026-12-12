@@ -67,8 +67,15 @@ test('the grand medals follow the medals: Ferdowsi every dynasty read, Cyrus eve
   assert.deepEqual([f.grade, f.have, f.total], [0, dynasties.length - 1, dynasties.length])
   const full = new Set(shelves.flatMap((s) => [`dynasty:${s.dynasty}`, ...s.rulers.map((r) => `figure:${r}`)]))
   assert.equal(standings(shelves, full).find((s) => s.medal.id === 'grand-cyrus')!.grade, 3)
-  assert.equal(earnedGrades(standings(shelves, full)).length, MEDALS.length)
+  assert.equal(earnedGrades(standings(shelves, full)).length, MEDALS.length - 1, 'every medal but Beyhaqi, which reading cannot earn')
+  assert.equal(earnedGrades(standings(shelves, full, 1)).length, MEDALS.length)
   assert.deepEqual(earnedGrades(standings(shelves, new Set())), [])
+})
+
+test('«نشان بیهقی» follows the accepted proposals, not the stamps: 1, 5, 20', () => {
+  const grade = (n: number) => standings(shelves, new Set(), n).find((s) => s.medal.id === 'grand-beyhaqi')!
+  assert.deepEqual([0, 1, 5, 20].map((n) => grade(n).grade), [0, 1, 2, 3])
+  assert.deepEqual([grade(0).next, grade(0).needed, grade(5).needed, grade(20).next], [1, 1, 20, null])
 })
 
 test('the next step is the begun medal that is closest to its next grade', () => {

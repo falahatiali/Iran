@@ -174,6 +174,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.games.merge(a.id, [{ game: 'chistan', day: '2026-12-04', progress: 1, done: false, data: '{}', updatedAt: 1 }])
     await db.caravan.put(a.id, '{"v":1}', 1)
     await db.medals.raise(a.id, [{ medalId: 'elam', grade: 1 }], 1)
+    await db.contributions.add({ userId: a.id, page: '/dynasty/elam', kind: 'correction', quote: '', proposal: 'x', source: '', createdAt: 1 })
     await db.users.delete(a.id)
     assert.equal(await db.users.findById(a.id), null)
     assert.equal(await db.comments.findById(c), null)
@@ -185,6 +186,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(await db.games.list(a.id), [], 'the game days go with the account')
     assert.equal(await db.caravan.get(a.id), null, 'and so does the caravan journey')
     assert.deepEqual(await db.medals.list(a.id), [], 'and the medals')
+    assert.deepEqual(await db.contributions.listByUser(a.id, 10), [], 'and the proposals')
     db.close()
   })
 
@@ -541,6 +543,30 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.equal(await db.secrets.getOrCreate('auth', 'two'), 'one')
     db.close()
   })
+
+  test(`[${driver}] contributions: counted per reader, decided once, newest first`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('a@example.com', 1)
+    const b = await db.users.ensure('b@example.com', 1)
+    const mk = (userId: number, createdAt: number) => ({ userId, page: '/dynasty/elam', kind: 'correction', quote: 'q', proposal: 'p', source: 's', createdAt })
+    const c1 = await db.contributions.add(mk(a.id, 10))
+    const c2 = await db.contributions.add(mk(a.id, 20))
+    await db.contributions.add(mk(b.id, 30))
+    assert.equal(c1.status, 'pending')
+    assert.equal(await db.contributions.countPending(a.id), 2)
+    assert.equal(await db.contributions.countSince(a.id, 15), 1)
+    assert.deepEqual((await db.contributions.listByUser(a.id, 10)).map((c) => c.id), [c2.id, c1.id])
+    const done = await db.contributions.decide(c1.id, { status: 'accepted', adminNote: 'thanks', at: 40 })
+    assert.equal(done?.status, 'accepted')
+    assert.equal(done?.decidedAt, 40)
+    assert.equal(await db.contributions.decide(c1.id, { status: 'rejected', adminNote: '', at: 50 }), null, 'a decision is final')
+    assert.equal(await db.contributions.decide(999, { status: 'rejected', adminNote: '', at: 50 }), null)
+    assert.equal(await db.contributions.countAccepted(a.id), 1)
+    assert.equal(await db.contributions.countPending(a.id), 1)
+    assert.equal((await db.contributions.list({ status: 'pending', limit: 10 })).length, 2)
+    assert.equal((await db.contributions.list({ limit: 10 })).length, 3)
+    db.close()
+  })
 }
 
 test('the driver is chosen in one place: DEFAULT_DRIVER, overridable by COMMENTS_DB_DRIVER', async () => {
@@ -564,4 +590,6 @@ test('no SQL and no database client outside the storage adapters', () => {
     .filter((f) => { const t = fs.readFileSync(f, 'utf8'); return sql.test(t) || /@libsql\/client|['"]\.\/storage\/sqlite/.test(t) })
     .map((f) => path.relative(root, f))
   assert.deepEqual(offenders, [])
+
 })
+
