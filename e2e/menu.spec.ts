@@ -138,7 +138,10 @@ test('phone: a bottom bar with icons and labels, 44px targets, nothing hidden un
   // search opens from the bar
   await bar.getByRole('button', { name: 'جست‌وجو' }).tap()
   await expect(page.getByRole('dialog')).toBeVisible()
+  // the field takes focus a moment after the dialog shows; Escape pressed before that goes nowhere
+  await expect(page.getByRole('dialog').getByRole('combobox')).toBeFocused()
   await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
   await bar.getByRole('link', { name: 'من' }).tap()
   await expect(page).toHaveURL(/\/passport$/)
   await expect(bar.getByRole('link', { name: 'من' })).toHaveAttribute('aria-current', 'page')
