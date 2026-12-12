@@ -5,6 +5,7 @@ export type ErrorCode =
   | 'current_password_required' | 'unauthorized' | 'forbidden' | 'csrf' | 'invalid_input'
   | 'too_short' | 'too_long' | 'duplicate' | 'blocked' | 'not_found' | 'spam'
   | 'unverified' | 'invalid_token' | 'token_used' | 'username_taken' | 'invalid_username' | 'reauth_required' | 'invalid_name' | 'same_email'
+  | 'too_deep' | 'new_account'
 
 export class AppError extends Error {
   constructor(public code: ErrorCode, public extra: Record<string, number | string> = {}) { super(code) }

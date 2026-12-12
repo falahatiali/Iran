@@ -343,6 +343,9 @@ export interface BirthdayLookupRepository {
   list(q: { limit: number; offset: number }): Promise<BirthdayLookup[]>
 }
 
+import type { PostRepository } from './postTypes'
+export * from './postTypes'
+
 /** Everything the comments system persists. One adapter = one implementation of this. */
 export interface Storage {
   readonly driver: string
@@ -366,6 +369,7 @@ export interface Storage {
   games: GamesRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
+  posts: PostRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
   close(): void

@@ -317,4 +317,64 @@ CREATE TABLE IF NOT EXISTS contributions (
 CREATE INDEX IF NOT EXISTS idx_contributions_user ON contributions (user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_contributions_status ON contributions (status, created_at)`,
   },
+  {
+    // «انجمن»: posts and their answers (one table, a reply points at its parent), likes, bookmarks, tags, reports, and
+    // when a reader last looked at their notifications. Additive (blue/green safe). Everything goes with the account.
+    version: 'c0013_agora',
+    up: `
+CREATE TABLE IF NOT EXISTS posts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  parent_id INTEGER REFERENCES posts (id) ON DELETE CASCADE,
+  root_id INTEGER NOT NULL DEFAULT 0,
+  depth INTEGER NOT NULL DEFAULT 0,
+  path TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  body_hash TEXT NOT NULL,
+  topic TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT 'visible' CHECK (state IN ('visible', 'hidden', 'deleted')),
+  like_count INTEGER NOT NULL DEFAULT 0,
+  reply_count INTEGER NOT NULL DEFAULT 0,
+  thread_count INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_posts_parent ON posts (parent_id, id);
+CREATE INDEX IF NOT EXISTS idx_posts_top ON posts (id DESC) WHERE parent_id IS NULL;
+CREATE INDEX IF NOT EXISTS idx_posts_hot ON posts (created_at) WHERE parent_id IS NULL;
+CREATE INDEX IF NOT EXISTS idx_posts_user ON posts (user_id, id DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_hash ON posts (body_hash, created_at);
+CREATE TABLE IF NOT EXISTS post_likes (
+  post_id INTEGER NOT NULL REFERENCES posts (id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (post_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_post_likes_recent ON post_likes (post_id, created_at);
+CREATE TABLE IF NOT EXISTS post_bookmarks (
+  post_id INTEGER NOT NULL REFERENCES posts (id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, post_id)
+);
+CREATE TABLE IF NOT EXISTS post_tags (
+  post_id INTEGER NOT NULL REFERENCES posts (id) ON DELETE CASCADE,
+  tag TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (tag, post_id)
+);
+CREATE INDEX IF NOT EXISTS idx_post_tags_recent ON post_tags (created_at, tag);
+CREATE TABLE IF NOT EXISTS post_reports (
+  post_id INTEGER NOT NULL REFERENCES posts (id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  reason TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  resolved_at INTEGER,
+  PRIMARY KEY (post_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_post_reports_open ON post_reports (resolved_at, post_id);
+CREATE TABLE IF NOT EXISTS post_seen (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  seen_at INTEGER NOT NULL
+)`,
+  },
 ]
