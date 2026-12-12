@@ -143,6 +143,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'قطب نما قطب‌نما از کجا شروع کنم راهنما پیشنهاد چه بخوانم شروع compass where to start guide recommend',
   },
   {
+    key: 'versus', searchable: true,
+    fa: { path: '/versus', label: 'رویاروی', sub: 'دو فرمانروا را کنار هم بگذار و بسنج' },
+    keywords: 'رویاروی مقایسه فرمانروایان مقایسه شاهان کوروش داریوش مقایسه دو شاه کنار هم versus compare rulers kings',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

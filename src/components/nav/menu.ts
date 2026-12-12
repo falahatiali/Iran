@@ -90,6 +90,7 @@ const ME: NavGroup = {
     ] },
     { title: 'تو در تاریخ', items: [
       page('/compass'),
+      page('/versus'),
       page('/birthday'),
       page('/birthday/year'),
       page('/birthday/compare'),

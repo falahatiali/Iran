@@ -96,6 +96,7 @@ import { Route as TodayIndexRouteImport } from './routes/today/index'
 import { Route as TodayDayRouteImport } from './routes/today/$day'
 import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
+import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as CitySlugIndexRouteImport } from './routes/city/$slug/index'
@@ -125,6 +126,7 @@ import { Route as LibraryKhayyamRubaiyatRouteImport } from './routes/library/kha
 import { Route as LibraryMantiqAlTayrIndexRouteImport } from './routes/library/mantiq-al-tayr/index'
 import { Route as LibraryMantiqAlTayrSectionRouteImport } from './routes/library/mantiq-al-tayr/$section'
 import { Route as PassportSNRouteImport } from './routes/passport/s/$n'
+import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
 import { Route as CitySlugPosterSizeRouteImport } from './routes/city/$slug/poster/$size'
 import { Route as LibraryBustanChapterIndexRouteImport } from './routes/library/bustan/$chapter/index'
@@ -575,6 +577,11 @@ const UUsernameRoute = UUsernameRouteImport.update({
   path: '/u/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VersusIndexRoute = VersusIndexRouteImport.update({
+  id: '/versus/',
+  path: '/versus/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BirthdayCardMdRoute = BirthdayCardMdRouteImport.update({
   id: '/birthday/card/$md',
   path: '/birthday/card/$md',
@@ -720,6 +727,11 @@ const LibraryMantiqAlTayrSectionRoute =
 const PassportSNRoute = PassportSNRouteImport.update({
   id: '/passport/s/$n',
   path: '/passport/s/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VersusABRoute = VersusABRouteImport.update({
+  id: '/versus/$a/$b',
+  path: '/versus/$a/$b',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
@@ -882,6 +894,7 @@ export interface FileRoutesByFullPath {
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
+  '/versus/': typeof VersusIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -904,6 +917,7 @@ export interface FileRoutesByFullPath {
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
+  '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
@@ -1011,6 +1025,7 @@ export interface FileRoutesByTo {
   '/shahnameh': typeof ShahnamehIndexRoute
   '/tg': typeof TgIndexRoute
   '/today': typeof TodayIndexRoute
+  '/versus': typeof VersusIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1033,6 +1048,7 @@ export interface FileRoutesByTo {
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
+  '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
   '/library/bustan': typeof LibraryBustanIndexRoute
@@ -1143,6 +1159,7 @@ export interface FileRoutesById {
   '/shahnameh/': typeof ShahnamehIndexRoute
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
+  '/versus/': typeof VersusIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1165,6 +1182,7 @@ export interface FileRoutesById {
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
+  '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
@@ -1276,6 +1294,7 @@ export interface FileRouteTypes {
     | '/shahnameh/'
     | '/tg/'
     | '/today/'
+    | '/versus/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1298,6 +1317,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
+    | '/versus/$a/$b'
     | '/city/$slug/'
     | '/event/dey-1404/'
     | '/library/bustan/'
@@ -1405,6 +1425,7 @@ export interface FileRouteTypes {
     | '/shahnameh'
     | '/tg'
     | '/today'
+    | '/versus'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1427,6 +1448,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
+    | '/versus/$a/$b'
     | '/city/$slug'
     | '/event/dey-1404'
     | '/library/bustan'
@@ -1536,6 +1558,7 @@ export interface FileRouteTypes {
     | '/shahnameh/'
     | '/tg/'
     | '/today/'
+    | '/versus/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -1558,6 +1581,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
+    | '/versus/$a/$b'
     | '/city/$slug/'
     | '/event/dey-1404/'
     | '/library/bustan/'
@@ -1658,6 +1682,7 @@ export interface RootRouteChildren {
   PassportIndexRoute: typeof PassportIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
+  VersusIndexRoute: typeof VersusIndexRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -1680,6 +1705,7 @@ export interface RootRouteChildren {
   LibraryKhayyamRubaiyatRoute: typeof LibraryKhayyamRubaiyatRoute
   LibraryMantiqAlTayrSectionRoute: typeof LibraryMantiqAlTayrSectionRoute
   PassportSNRoute: typeof PassportSNRoute
+  VersusABRoute: typeof VersusABRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
   LibraryBustanIndexRoute: typeof LibraryBustanIndexRoute
@@ -2313,6 +2339,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/versus/': {
+      id: '/versus/'
+      path: '/versus'
+      fullPath: '/versus/'
+      preLoaderRoute: typeof VersusIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/birthday/card/$md': {
       id: '/birthday/card/$md'
       path: '/birthday/card/$md'
@@ -2514,6 +2547,13 @@ declare module '@tanstack/react-router' {
       path: '/passport/s/$n'
       fullPath: '/passport/s/$n'
       preLoaderRoute: typeof PassportSNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/versus/$a/$b': {
+      id: '/versus/$a/$b'
+      path: '/versus/$a/$b'
+      fullPath: '/versus/$a/$b'
+      preLoaderRoute: typeof VersusABRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/card/birthday/$md/$size': {
@@ -2727,6 +2767,7 @@ const rootRouteChildren: RootRouteChildren = {
   PassportIndexRoute: PassportIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   TodayIndexRoute: TodayIndexRoute,
+  VersusIndexRoute: VersusIndexRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,
@@ -2749,6 +2790,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryKhayyamRubaiyatRoute: LibraryKhayyamRubaiyatRoute,
   LibraryMantiqAlTayrSectionRoute: LibraryMantiqAlTayrSectionRoute,
   PassportSNRoute: PassportSNRoute,
+  VersusABRoute: VersusABRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
   LibraryBustanIndexRoute: LibraryBustanIndexRoute,

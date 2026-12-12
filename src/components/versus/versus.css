@@ -1,0 +1,32 @@
+/* «رویاروی» */
+.vs-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.vs-kicker a { color: inherit; text-decoration: none; }
+.vs-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.vs-lede { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0 0 .5rem; }
+.vs-rel { line-height: 2; color: var(--color-gold-bright); margin: 0; }
+.vs-grid { margin-block-start: 2rem; display: grid; gap: .25rem; }
+.vs-heads { display: none; }
+.vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; padding-block: 1rem; border-block-start: 1px solid rgb(217 180 90 / .22); }
+.vs-row h3 { grid-column: 1 / -1; margin: 0; font-size: .9rem; font-weight: 800; color: var(--color-gold); }
+.vs-cell { line-height: 1.95; min-inline-size: 0; overflow-wrap: anywhere; }
+.vs-cell small { display: block; color: rgb(246 239 225 / .65); }
+.vs-cell a { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.vs-foot { margin-block-start: 1.5rem; font-size: .85rem; line-height: 2; color: rgb(246 239 225 / .65); }
+.vs-foot a { color: var(--color-gold-bright); text-decoration: underline; }
+.vs-pick { margin-block-start: 2rem; display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: end; }
+.vs-pick label { display: block; font-weight: 800; color: var(--color-gold); margin-block-end: .35rem; }
+.vs-pick select { inline-size: 100%; min-block-size: 2.75rem; padding-inline: .9rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .25); background: #0a1636; color: inherit; font: inherit; }
+.vs-go { min-block-size: 2.75rem; padding-inline: 1.6rem; border-radius: 999px; border: 1px solid var(--color-gold); background: var(--color-gold); color: #0a1636; font: inherit; font-weight: 900; cursor: pointer; }
+.vs-go:disabled { opacity: .45; cursor: not-allowed; }
+.vs-pairs { margin-block-start: 3rem; }
+.vs-pairs h2 { font-size: 1.3rem; font-weight: 900; margin: 0 0 1rem; }
+.vs-pairs ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.vs-pairs a { display: grid; gap: .15rem; padding: .9rem 1.1rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .28); text-decoration: none; color: inherit; }
+.vs-pairs a:hover, .vs-pairs a:focus-visible { border-color: var(--color-gold-bright); }
+.vs-pairs b { color: var(--color-gold-bright); }
+.vs-pairs span { color: rgb(246 239 225 / .75); line-height: 1.9; font-size: .95rem; }
+@media (min-width: 52rem) {
+  .vs-pick { grid-template-columns: 1fr 1fr auto; }
+  .vs-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block-end: .75rem; font-size: 1.15rem; color: var(--color-gold-bright); }
+  .vs-heads span { display: none; }
+}
