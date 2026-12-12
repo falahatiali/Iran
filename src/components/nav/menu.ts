@@ -61,12 +61,15 @@ const CULTURE: NavGroup = {
   sections: [
     { title: 'ادبیات و اسناد', items: [
       page('/library'),
-      page('/words'),
-      page('/women'),
       page('/shahnameh'),
       page('/cylinder'),
       page('/archives'),
+      page('/inscriptions'),
       page('/nuqal'),
+    ] },
+    { title: 'مردم و واژه‌ها', items: [
+      page('/women'),
+      page('/words'),
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),
@@ -200,7 +203,7 @@ export function footerColumns(): { title: string; items: NavLinkItem[] }[] {
   }
   return [
     { title: 'تاریخ', items: sec('history', 0) },
-    { title: 'فرهنگ و ادب', items: [...sec('culture', 0), ...sec('culture', 1)] },
+    { title: 'فرهنگ و ادب', items: [...sec('culture', 0), ...sec('culture', 1), ...sec('culture', 2)] },
     { title: 'سفر من', items: [...sec('me', 0), ...sec('me', 1)] },
     { title: 'هر روز', items: [{ href: '/today', label: 'امروز در تاریخ ایران' }, ...sec('me', 2), { href: '/explore', label: 'کاوش: همهٔ بخش‌ها' }, ...FA_ABOUT.items] },
   ]

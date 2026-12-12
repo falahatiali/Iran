@@ -1,0 +1,43 @@
+/* «سنگ‌نبشته‌ها» */
+.in-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.in-kicker a { color: inherit; text-decoration: none; }
+.in-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.in-lede, .in-lede2 { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0; }
+.in-lede2 { font-size: 1.2rem; color: var(--color-gold-bright); }
+.in-group { margin-block-start: 2.5rem; }
+.in-group h2 { font-size: 1.35rem; font-weight: 900; color: var(--color-gold-bright); margin: 0; }
+.in-blurb { margin: .2rem 0 .9rem; color: rgb(246 239 225 / .65); }
+.in-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.in-list a { display: grid; grid-template-columns: 1fr; gap: .75rem; align-items: baseline; padding: .65rem 1rem; min-block-size: 2.75rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .12); color: inherit; text-decoration: none; }
+.in-list a:hover, .in-list a:focus-visible { border-color: var(--color-gold-bright); }
+.in-list b { color: var(--color-gold-bright); }
+.in-role { line-height: 1.9; color: rgb(246 239 225 / .8); }
+.in-text { margin-block-start: 1.5rem; }
+.in-text p { line-height: 2.1; margin: 0 0 1rem; }
+.in-ours { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .45); border-inline-start-width: 4px; }
+.in-ours h2 { margin: 0 0 .4rem; font-size: 1rem; color: var(--color-gold); }
+.in-ours p { margin: 0; line-height: 2; }
+.in-see h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.in-see ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.in-see a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 36rem) { .in-list a { grid-template-columns: 1fr; gap: 0; } }
+
+.in-src_unused h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.in-src_unused ul { margin: 0; padding-inline-start: 1.2rem; line-height: 2; color: rgb(246 239 225 / .75); }
+.in-src_unused a { color: var(--color-gold-bright); text-decoration: underline; }
+.in-pn { margin-block-start: 2rem; display: flex; justify-content: space-between; gap: 1rem; }
+.in-pn a { color: var(--color-gold-bright); min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+
+.in-meta { font-size: .85rem; color: rgb(246 239 225 / .6); }
+.in-sum { line-height: 1.9; color: rgb(246 239 225 / .8); }
+.in-facts { margin-block: 1.5rem; display: grid; gap: .5rem; padding: 1rem 1.2rem; border-radius: 1rem; background: rgb(246 239 225 / .06); }
+.in-facts div { display: grid; grid-template-columns: 8rem 1fr; gap: .75rem; }
+.in-facts dt { color: var(--color-gold); font-weight: 800; }
+.in-facts dd { margin: 0; }
+.in-debate { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px dashed rgb(246 239 225 / .35); }
+.in-debate h2 { margin: 0 0 .4rem; font-size: 1rem; color: rgb(246 239 225 / .8); }
+.in-debate p { margin: 0; line-height: 2; }
+.in-refs h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.in-refs ul { margin: 0; padding-inline-start: 1.2rem; line-height: 2; color: rgb(246 239 225 / .8); }
+.in-refs p { font-size: .85rem; color: rgb(246 239 225 / .65); line-height: 2; }
+@media (max-width: 30rem) { .in-facts div { grid-template-columns: 1fr; gap: 0; } }

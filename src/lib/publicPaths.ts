@@ -25,6 +25,7 @@ import { DILEMMAS } from '../data/dilemmas'
 import { VERSUS_PAIRS } from '../data/versus'
 import { HERITAGE } from '../data/heritage'
 import { WORDS } from '../data/words'
+import { INSCRIPTIONS } from '../data/inscriptions'
 import { WOMEN } from '../data/women'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -64,6 +65,8 @@ function allIndexablePaths(): string[] {
     ...WORDS.map((w) => `/words/${w.slug}`),
     // «بانوان ایران‌زمین»: one page per woman
     ...WOMEN.map((w) => `/women/${w.slug}`),
+    // «سنگ‌نبشته‌ها»: one page per inscription
+    ...INSCRIPTIONS.map((i) => `/inscriptions/${i.slug}`),
     // «رویاروی»: the chosen pairs (other pairs are noindex)
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
     // «زادگاه من»: one dig per city (its poster links are noindex)

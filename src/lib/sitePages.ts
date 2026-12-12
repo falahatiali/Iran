@@ -163,6 +163,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'بانوان زنان تاریخ ایران پوراندخت آزرمی‌دخت آتوسا گوهرشاد پروین اعتصامی فروغ فرخ‌زاد طاهره قرة‌العین تاج‌السلطنه women queens poets Iranian history',
   },
   {
+    key: 'inscriptions', searchable: true,
+    fa: { path: '/inscriptions', label: 'سنگ‌نبشته‌ها', sub: 'بیستون، استوانهٔ کوروش، کعبهٔ زردشت و دیگر سندهای نوشته' },
+    keywords: 'سنگ نبشته سنگ‌نبشته کتیبه بیستون کعبه زردشت کرتیر شاپور گنج نامه الوند منشور شوش inscription Behistun Ka\'ba-ye Zartosht Kerdir Susa charter',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',
