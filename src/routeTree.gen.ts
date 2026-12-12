@@ -55,6 +55,9 @@ import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AnjomanIndexRouteImport } from './routes/anjoman/index'
+import { Route as AnjomanModRouteImport } from './routes/anjoman/mod'
+import { Route as AnjomanNoticesRouteImport } from './routes/anjoman/notices'
 import { Route as ArchitectureIndexRouteImport } from './routes/architecture/index'
 import { Route as ArchitectureSlugRouteImport } from './routes/architecture/$slug'
 import { Route as BattleCarrhaeRouteImport } from './routes/battle/carrhae'
@@ -164,6 +167,7 @@ import { Route as WomenIndexRouteImport } from './routes/women/index'
 import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
 import { Route as WordsSlugRouteImport } from './routes/words/$slug'
+import { Route as AnjomanPIdRouteImport } from './routes/anjoman/p/$id'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as CitySlugIndexRouteImport } from './routes/city/$slug/index'
@@ -437,6 +441,21 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const AnjomanIndexRoute = AnjomanIndexRouteImport.update({
+  id: '/anjoman/',
+  path: '/anjoman/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnjomanModRoute = AnjomanModRouteImport.update({
+  id: '/anjoman/mod',
+  path: '/anjoman/mod',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnjomanNoticesRoute = AnjomanNoticesRouteImport.update({
+  id: '/anjoman/notices',
+  path: '/anjoman/notices',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ArchitectureIndexRoute = ArchitectureIndexRouteImport.update({
   id: '/architecture/',
@@ -984,6 +1003,11 @@ const WordsSlugRoute = WordsSlugRouteImport.update({
   path: '/words/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnjomanPIdRoute = AnjomanPIdRouteImport.update({
+  id: '/anjoman/p/$id',
+  path: '/anjoman/p/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BirthdayCardMdRoute = BirthdayCardMdRouteImport.update({
   id: '/birthday/card/$md',
   path: '/birthday/card/$md',
@@ -1254,6 +1278,8 @@ export interface FileRoutesByFullPath {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/bazaars/$slug': typeof BazaarsSlugRoute
@@ -1320,6 +1346,7 @@ export interface FileRoutesByFullPath {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/anjoman/': typeof AnjomanIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/bazaars/': typeof BazaarsIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -1364,6 +1391,7 @@ export interface FileRoutesByFullPath {
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1452,6 +1480,8 @@ export interface FileRoutesByTo {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/bazaars/$slug': typeof BazaarsSlugRoute
@@ -1518,6 +1548,7 @@ export interface FileRoutesByTo {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/anjoman': typeof AnjomanIndexRoute
   '/architecture': typeof ArchitectureIndexRoute
   '/bazaars': typeof BazaarsIndexRoute
   '/birthday': typeof BirthdayIndexRoute
@@ -1562,6 +1593,7 @@ export interface FileRoutesByTo {
   '/versus': typeof VersusIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1653,6 +1685,8 @@ export interface FileRoutesById {
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/anjoman/mod': typeof AnjomanModRoute
+  '/anjoman/notices': typeof AnjomanNoticesRoute
   '/architecture/$slug': typeof ArchitectureSlugRoute
   '/battle/carrhae': typeof BattleCarrhaeRoute
   '/bazaars/$slug': typeof BazaarsSlugRoute
@@ -1719,6 +1753,7 @@ export interface FileRoutesById {
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/anjoman/': typeof AnjomanIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/bazaars/': typeof BazaarsIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -1763,6 +1798,7 @@ export interface FileRoutesById {
   '/versus/': typeof VersusIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
@@ -1855,6 +1891,8 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/architecture/$slug'
     | '/battle/carrhae'
     | '/bazaars/$slug'
@@ -1921,6 +1959,7 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
+    | '/anjoman/'
     | '/architecture/'
     | '/bazaars/'
     | '/birthday/'
@@ -1965,6 +2004,7 @@ export interface FileRouteTypes {
     | '/versus/'
     | '/women/'
     | '/words/'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2053,6 +2093,8 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/architecture/$slug'
     | '/battle/carrhae'
     | '/bazaars/$slug'
@@ -2119,6 +2161,7 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin'
+    | '/anjoman'
     | '/architecture'
     | '/bazaars'
     | '/birthday'
@@ -2163,6 +2206,7 @@ export interface FileRouteTypes {
     | '/versus'
     | '/women'
     | '/words'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2253,6 +2297,8 @@ export interface FileRouteTypes {
     | '/admin/contributions'
     | '/admin/retention'
     | '/admin/users'
+    | '/anjoman/mod'
+    | '/anjoman/notices'
     | '/architecture/$slug'
     | '/battle/carrhae'
     | '/bazaars/$slug'
@@ -2319,6 +2365,7 @@ export interface FileRouteTypes {
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
+    | '/anjoman/'
     | '/architecture/'
     | '/bazaars/'
     | '/birthday/'
@@ -2363,6 +2410,7 @@ export interface FileRouteTypes {
     | '/versus/'
     | '/women/'
     | '/words/'
+    | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
     | '/en/battle/carrhae'
@@ -2448,6 +2496,8 @@ export interface RootRouteChildren {
   AccountRegisterRoute: typeof AccountRegisterRoute
   AccountResetRoute: typeof AccountResetRoute
   AccountVerifyRoute: typeof AccountVerifyRoute
+  AnjomanModRoute: typeof AnjomanModRoute
+  AnjomanNoticesRoute: typeof AnjomanNoticesRoute
   ArchitectureSlugRoute: typeof ArchitectureSlugRoute
   BattleCarrhaeRoute: typeof BattleCarrhaeRoute
   BazaarsSlugRoute: typeof BazaarsSlugRoute
@@ -2511,6 +2561,7 @@ export interface RootRouteChildren {
   UUsernameRoute: typeof UUsernameRoute
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
+  AnjomanIndexRoute: typeof AnjomanIndexRoute
   ArchitectureIndexRoute: typeof ArchitectureIndexRoute
   BazaarsIndexRoute: typeof BazaarsIndexRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
@@ -2554,6 +2605,7 @@ export interface RootRouteChildren {
   VersusIndexRoute: typeof VersusIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
+  AnjomanPIdRoute: typeof AnjomanPIdRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
@@ -2922,6 +2974,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/anjoman/': {
+      id: '/anjoman/'
+      path: '/anjoman'
+      fullPath: '/anjoman/'
+      preLoaderRoute: typeof AnjomanIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anjoman/mod': {
+      id: '/anjoman/mod'
+      path: '/anjoman/mod'
+      fullPath: '/anjoman/mod'
+      preLoaderRoute: typeof AnjomanModRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anjoman/notices': {
+      id: '/anjoman/notices'
+      path: '/anjoman/notices'
+      fullPath: '/anjoman/notices'
+      preLoaderRoute: typeof AnjomanNoticesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/architecture/': {
       id: '/architecture/'
@@ -3686,6 +3759,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WordsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/anjoman/p/$id': {
+      id: '/anjoman/p/$id'
+      path: '/anjoman/p/$id'
+      fullPath: '/anjoman/p/$id'
+      preLoaderRoute: typeof AnjomanPIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/birthday/card/$md': {
       id: '/birthday/card/$md'
       path: '/birthday/card/$md'
@@ -4069,6 +4149,8 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRegisterRoute: AccountRegisterRoute,
   AccountResetRoute: AccountResetRoute,
   AccountVerifyRoute: AccountVerifyRoute,
+  AnjomanModRoute: AnjomanModRoute,
+  AnjomanNoticesRoute: AnjomanNoticesRoute,
   ArchitectureSlugRoute: ArchitectureSlugRoute,
   BattleCarrhaeRoute: BattleCarrhaeRoute,
   BazaarsSlugRoute: BazaarsSlugRoute,
@@ -4132,6 +4214,7 @@ const rootRouteChildren: RootRouteChildren = {
   UUsernameRoute: UUsernameRoute,
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
+  AnjomanIndexRoute: AnjomanIndexRoute,
   ArchitectureIndexRoute: ArchitectureIndexRoute,
   BazaarsIndexRoute: BazaarsIndexRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
@@ -4175,6 +4258,7 @@ const rootRouteChildren: RootRouteChildren = {
   VersusIndexRoute: VersusIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
+  AnjomanPIdRoute: AnjomanPIdRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,
@@ -4222,3 +4306,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

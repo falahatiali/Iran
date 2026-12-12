@@ -87,7 +87,7 @@ const CULTURE: NavGroup = {
 
 const ME: NavGroup = {
   kind: 'group', id: 'me', label: 'من', icon: 'me',
-  covers: [['me']],
+  covers: [['me'], ['anjoman']],
   sections: [
     { title: 'سفر من', items: [
       page('/passport'),
@@ -108,6 +108,7 @@ const ME: NavGroup = {
       page('/city'),
     ] },
     { title: 'هر روز', items: [
+      page('/anjoman', { isNew: true }),
       page('/chistan'),
       page('/quiz'),
       page('/dilemma'),

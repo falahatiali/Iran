@@ -111,7 +111,7 @@ eachDriver((it, driver) => {
     const linked = await say(t, me, 'منبع: https://example.org/x.')
     assert.equal(linked.body.includes('example.org'), true)
     await rejects(say(t, me, 'https://a.org https://b.org https://c.org'), 'spam')
-    for (let i = 0; i < 6; i++) await say(t, me, `پست شمارهٔ ${i} در انجمن`)
+    for (let i = 0; i < 7; i++) await say(t, me, `پست شمارهٔ ${i} در انجمن`)
     await rejects(say(t, me, 'پست یکی‌مانده به آخر'), 'too_many_requests')
     t.tick(11 * 60_000)
     await say(t, me, 'بعد از ده دقیقه دوباره می‌شود')

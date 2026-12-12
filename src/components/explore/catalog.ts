@@ -40,6 +40,12 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     ],
   },
   {
+    id: 'talk', title: 'گفت‌وگو', blurb: 'جایی برای نوشتن و پاسخ دادن، میان خوانندگان.',
+    links: [
+      { href: '/anjoman', label: 'انجمن', hint: 'پست بنویس، پاسخ بده، بپسند' },
+    ],
+  },
+  {
     id: 'history', title: 'تاریخ', blurb: 'دودمان‌ها، فرمانروایان و گاه‌شمار.',
     links: [
       { href: '/timeline', label: 'گاه‌شمار سراسری' },

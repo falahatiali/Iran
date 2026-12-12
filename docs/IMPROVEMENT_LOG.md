@@ -650,3 +650,16 @@ These passes were committed without a log entry. Each one is listed here with it
 - Not verified: Hambly’s chapters in *CHI* VII were not consulted directly; the 1795 date on the Sotheby’s portrait; the name “Krtsanisi” (it is not in Perry or Hitchins and is used here as the conventional name of the battle).
 
 **Next king:** Fath-Ali Shah (`fath-ali`) enrichment (court art, the princes’ system, the 1804–13 and 1826–28 wars as campaign clips), then Mohammad Shah (`mohammad-shah`).
+
+## 2026-12-12 — «انجمن»: an X-style space for readers
+
+**Done in this pass**
+
+- New `/anjoman`: short posts (500 characters), answers that nest, likes, bookmarks, #tags, @names, a «دربارهٔ» card for a page of the site, notices (answers and likes), a hot tab and a following tab. Details and rules: `docs/agora.md`.
+- Deep threads: one table with `root_id`, `depth` and `path`; the page shows the post in focus with the chain above it (folded when long) and the best answers with their best two beneath; three levels open in place, then «ادامهٔ گفت‌وگو». No page ever renders a whole thread.
+- Abuse: rate limits per reader and per address, duplicate and flood checks, no links for accounts under a day, reports that hide a post at 3 distinct reporters (2 for new authors), admin queue at `/anjoman/mod`. `/admin` untouched.
+- Storage: migration `c0013_agora` (additive), sqlite and memory adapters, 12 service tests per adapter, 5 e2e flows on both viewports. Menu: «انجمن» in the «من» group (marked new) and in the explore catalog; profiles link to a reader's posts.
+- Not verified: behaviour under real traffic; moderation load.
+
+**Open for the owner:** a paragraph in the privacy policy about public posts; whether search engines may index `/anjoman`; whether the home page should point to it.
+

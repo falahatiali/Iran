@@ -74,7 +74,7 @@ export function Profile({ p }: { p: PublicProfile }) {
             ) : <p className="ih-c-muted">چیزی برای نمایش نیست.</p>}
           </section>
           <section className="ih-p-card ih-p-span" aria-labelledby="ih-said">
-            <div className="ih-p-card-head"><h2 id="ih-said">نظرها</h2></div>
+            <div className="ih-p-card-head"><h2 id="ih-said">نظرها</h2><a className="ih-c-link ih-c-small" href={`/anjoman?scope=user&by=${p.username}`}>نوشته‌ها در انجمن ‹</a></div>
             {p.comments.length ? (
               <ol className="ih-p-comments">{p.comments.map((c) => (
                 <li key={c.id} className="ih-p-comment">

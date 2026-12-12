@@ -39,7 +39,6 @@ export function tokenize(body: string): Token[] {
     } else if (m[2]) out.push({ t: 'tag', v: normalizeTag(m[2]) })
     else if (m[3]) out.push({ t: 'mention', v: m[3] })
     last = at + consumed
-    PIECES.lastIndex = last
   }
   if (last < body.length) out.push({ t: 'text', v: body.slice(last) })
   return out
