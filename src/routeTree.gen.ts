@@ -88,6 +88,8 @@ import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as MedalsIndexRouteImport } from './routes/medals/index'
 import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
+import { Route as MythsIndexRouteImport } from './routes/myths/index'
+import { Route as MythsSlugRouteImport } from './routes/myths/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
 import { Route as NameSlugRouteImport } from './routes/name/$slug'
 import { Route as NuqalIndexRouteImport } from './routes/nuqal/index'
@@ -551,6 +553,16 @@ const MedalsSlugRoute = MedalsSlugRouteImport.update({
   path: '/medals/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MythsIndexRoute = MythsIndexRouteImport.update({
+  id: '/myths/',
+  path: '/myths/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MythsSlugRoute = MythsSlugRouteImport.update({
+  id: '/myths/$slug',
+  path: '/myths/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NameIndexRoute = NameIndexRouteImport.update({
   id: '/name/',
   path: '/name/',
@@ -957,6 +969,7 @@ export interface FileRoutesByFullPath {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -984,6 +997,7 @@ export interface FileRoutesByFullPath {
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
+  '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
@@ -1102,6 +1116,7 @@ export interface FileRoutesByTo {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -1129,6 +1144,7 @@ export interface FileRoutesByTo {
   '/inscriptions': typeof InscriptionsIndexRoute
   '/library': typeof LibraryIndexRoute
   '/medals': typeof MedalsIndexRoute
+  '/myths': typeof MythsIndexRoute
   '/name': typeof NameIndexRoute
   '/nuqal': typeof NuqalIndexRoute
   '/passport': typeof PassportIndexRoute
@@ -1250,6 +1266,7 @@ export interface FileRoutesById {
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/medals/$slug': typeof MedalsSlugRoute
+  '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -1277,6 +1294,7 @@ export interface FileRoutesById {
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/library/': typeof LibraryIndexRoute
   '/medals/': typeof MedalsIndexRoute
+  '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
@@ -1399,6 +1417,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/myths/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1426,6 +1445,7 @@ export interface FileRouteTypes {
     | '/inscriptions/'
     | '/library/'
     | '/medals/'
+    | '/myths/'
     | '/name/'
     | '/nuqal/'
     | '/passport/'
@@ -1544,6 +1564,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/myths/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1571,6 +1592,7 @@ export interface FileRouteTypes {
     | '/inscriptions'
     | '/library'
     | '/medals'
+    | '/myths'
     | '/name'
     | '/nuqal'
     | '/passport'
@@ -1691,6 +1713,7 @@ export interface FileRouteTypes {
     | '/king/$slug'
     | '/library/saadi'
     | '/medals/$slug'
+    | '/myths/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1718,6 +1741,7 @@ export interface FileRouteTypes {
     | '/inscriptions/'
     | '/library/'
     | '/medals/'
+    | '/myths/'
     | '/name/'
     | '/nuqal/'
     | '/passport/'
@@ -1833,6 +1857,7 @@ export interface RootRouteChildren {
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
+  MythsSlugRoute: typeof MythsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
   NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
@@ -1857,6 +1882,7 @@ export interface RootRouteChildren {
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
+  MythsIndexRoute: typeof MythsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
   NuqalIndexRoute: typeof NuqalIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
@@ -2465,6 +2491,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MedalsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/myths/': {
+      id: '/myths/'
+      path: '/myths'
+      fullPath: '/myths/'
+      preLoaderRoute: typeof MythsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/myths/$slug': {
+      id: '/myths/$slug'
+      path: '/myths/$slug'
+      fullPath: '/myths/$slug'
+      preLoaderRoute: typeof MythsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/name/': {
       id: '/name/'
       path: '/name'
@@ -3030,6 +3070,7 @@ const rootRouteChildren: RootRouteChildren = {
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   MedalsSlugRoute: MedalsSlugRoute,
+  MythsSlugRoute: MythsSlugRoute,
   NameSlugRoute: NameSlugRoute,
   NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
   PlaceSlugRoute: PlaceSlugRoute,
@@ -3054,6 +3095,7 @@ const rootRouteChildren: RootRouteChildren = {
   InscriptionsIndexRoute: InscriptionsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
+  MythsIndexRoute: MythsIndexRoute,
   NameIndexRoute: NameIndexRoute,
   NuqalIndexRoute: NuqalIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
@@ -3109,12 +3151,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

@@ -1,0 +1,46 @@
+/* «گنجینه‌ها»: the shared look of the catalogue doors */
+.dr-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.dr-kicker a { color: inherit; text-decoration: none; }
+.dr-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.dr-lede, .dr-lede2 { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0; }
+.dr-lede2 { font-size: 1.2rem; color: var(--color-gold-bright); }
+.dr-group { margin-block-start: 2.5rem; }
+.dr-group h2 { font-size: 1.35rem; font-weight: 900; color: var(--color-gold-bright); margin: 0; }
+.dr-blurb { margin: .2rem 0 .9rem; color: rgb(246 239 225 / .65); }
+.dr-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.dr-list a { display: grid; grid-template-columns: 1fr; gap: .75rem; align-items: baseline; padding: .65rem 1rem; min-block-size: 2.75rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .12); color: inherit; text-decoration: none; }
+.dr-list a:hover, .dr-list a:focus-visible { border-color: var(--color-gold-bright); }
+.dr-list b { color: var(--color-gold-bright); }
+.dr-role { line-height: 1.9; color: rgb(246 239 225 / .8); }
+.dr-text { margin-block-start: 1.5rem; }
+.dr-text p { line-height: 2.1; margin: 0 0 1rem; }
+.dr-ours { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .45); border-inline-start-width: 4px; }
+.dr-ours h2 { margin: 0 0 .4rem; font-size: 1rem; color: var(--color-gold); }
+.dr-ours p { margin: 0; line-height: 2; }
+.dr-see h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.dr-see ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.dr-see a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 36rem) { .dr-list a { grid-template-columns: 1fr; gap: 0; } }
+
+.dr-src_unused h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.dr-src_unused ul { margin: 0; padding-inline-start: 1.2rem; line-height: 2; color: rgb(246 239 225 / .75); }
+.dr-src_unused a { color: var(--color-gold-bright); text-decoration: underline; }
+.dr-pn { margin-block-start: 2rem; display: flex; justify-content: space-between; gap: 1rem; }
+.dr-pn a { color: var(--color-gold-bright); min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+
+.dr-meta { font-size: .85rem; color: rgb(246 239 225 / .6); }
+.dr-sum { line-height: 1.9; color: rgb(246 239 225 / .8); }
+.dr-facts { margin-block: 1.5rem; display: grid; gap: .5rem; padding: 1rem 1.2rem; border-radius: 1rem; background: rgb(246 239 225 / .06); }
+.dr-facts div { display: grid; grid-template-columns: 8rem 1fr; gap: .75rem; }
+.dr-facts dt { color: var(--color-gold); font-weight: 800; }
+.dr-facts dd { margin: 0; }
+.dr-debate { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px dashed rgb(246 239 225 / .35); }
+.dr-debate h2 { margin: 0 0 .4rem; font-size: 1rem; color: rgb(246 239 225 / .8); }
+.dr-debate p { margin: 0; line-height: 2; }
+.dr-refs h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.dr-refs ul { margin: 0; padding-inline-start: 1.2rem; line-height: 2; color: rgb(246 239 225 / .8); }
+.dr-refs p { font-size: .85rem; color: rgb(246 239 225 / .65); line-height: 2; }
+@media (max-width: 30rem) { .dr-facts div { grid-template-columns: 1fr; gap: 0; } }
+.dr-text p { line-height: 2.1; margin: 0 0 1rem; }
+.dr-list b { color: var(--color-gold-bright); }
+.dr-meta { line-height: 1.9; color: rgb(246 239 225 / .8); font-size: .95rem; }

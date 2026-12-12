@@ -28,6 +28,7 @@ import { WORDS } from '../data/words'
 import { PERIODS } from '../data/everyday'
 import { anchorYears, yearParam } from './contemporaries/contemporaries'
 import { INSCRIPTIONS } from '../data/inscriptions'
+import { DOORS } from '../data/doors'
 import { WOMEN } from '../data/women'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -69,6 +70,8 @@ function allIndexablePaths(): string[] {
     ...WOMEN.map((w) => `/women/${w.slug}`),
     // «سنگ‌نبشته‌ها»: one page per inscription
     ...INSCRIPTIONS.map((i) => `/inscriptions/${i.slug}`),
+    // «گنجینه‌ها»: one page per entry of every catalogue door
+    ...DOORS.flatMap((d) => d.entries.map((e) => `${d.path}/${e.slug}`)),
     // «هم‌روزگاران»: the years that have an event of their own (other years are noindex)
     ...anchorYears().map((y) => `/contemporaries/${yearParam(y)}`),
     // «روزگار مردم»: one page per period
