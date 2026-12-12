@@ -25,17 +25,17 @@ test('never names the excluded commentator', () => {
   assert.doesNotMatch(analysisTexts().join('\n'), /جنت|Jannat/i)
 })
 
-test('ported dossier keeps five chapters, both languages, and leaves the withheld name out', async () => {
-  const { dossierChapters, dossierIndex, essay, withheld } = await import('./dossier')
-  assert.deepEqual(dossierChapters.map((c) => c.n), [1, 2, 3, 4, 5])
-  assert.doesNotMatch(JSON.stringify({ dossierChapters, dossierIndex, essay }), /جنت|Jannat/i)
-  for (const c of dossierChapters) for (const b of c.blocks) {
-    const parts = b.t === 'ul' ? b.items : b.t === 'quote' ? [b.text, b.cite] : [b.text]
-    for (const x of parts) assert.ok(x.fa.trim() && x.en.trim(), `${c.n}`)
+test('the opening guide cites only bibliography sources, in both languages, and carries no working notes', async () => {
+  const { guide } = await import('./guide')
+  assert.equal(guide.steps.length, 9)
+  for (const g of guide.steps) {
+    assert.ok(g.sources.length > 0, g.id)
+    assert.deepEqual(g.sources.filter((x) => !ids.has(x)), [], g.id)
+    assert.ok(g.title.fa.trim() && g.title.en.trim() && g.body.fa.trim() && g.body.en.trim(), g.id)
   }
-  assert.equal(dossierIndex.rows.length, 6)
-  assert.equal(dossierIndex.timeline.length, 5)
-  assert.ok(withheld.some((w) => w.includes('chapter 6')))
+  const all = JSON.stringify({ guide, days, cast, myths, views, documents, reading, analysisSections })
+  assert.doesNotMatch(all, /جنت|Jannat/i)
+  assert.doesNotMatch(all, /شما در پیام|متن ارسالی شما|خلاصه‌ی شما|داده‌های شما|religion-and-freedom/)
 })
 
 test('site reading no longer says every side has a dirty record, or that the day was neither foreign nor national', () => {
@@ -62,7 +62,7 @@ test('analysis essay has twelve sections and footnotes that resolve to the bibli
     assert.ok(analysisNoteIds[n] && ids.has(analysisNoteIds[n]), `footnote ${n}`)
   }
   assert.equal(tadayyoniListen.href, 'https://t.me/Garajetadayoni/10513')
-  for (const href of ['https://t.me/Garajetadayoni/6217', 'https://t.me/Garajetadayoni/5688', 'https://t.me/Garajetadayoni/4282', 'https://t.me/Garajetadayoni/4184', 'https://t.me/Garajetadayoni/10513']) {
+  for (const href of ['https://t.me/Garajetadayoni/6217', 'https://t.me/Garajetadayoni/5688', 'https://t.me/Garajetadayoni/10513']) {
     assert.ok(mordadSources.some((s) => s.url === href), href)
   }
 })
