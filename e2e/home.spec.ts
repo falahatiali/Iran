@@ -146,22 +146,22 @@ test('returning: greeting by the hour, the fire grown by one, continue, riddle, 
   // the scene is decoration: hidden from assistive technology, and it never widens the page
   await expect(ret.locator('.cv-scene')).toHaveAttribute('aria-hidden', 'true')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
-  // the three cards, in order
-  await expect(ret.locator('.hm-cards > article .hm-kicker')).toHaveText(['از همان‌جا ادامه بده', /^چیستان امروز/, 'تازه از آخرین بازدید تو'])
+  // «راه تو»: the next stop and the path on one board; then two rooms, the riddle's invitation and what is new
   const cont = page.getByTestId('continue-card')
+  await expect(cont.locator('.hm-kicker').first()).toHaveText('از همان‌جا ادامه بده')
   await expect(cont).toContainText(`منزل ۲ از ${'۹'} در مسیر شاهان و نبردها`)
   await expect(cont.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
   await expect(cont.getByRole('link', { name: /ادامه بده: داریوش بزرگ/ })).toHaveAttribute('href', '/king/darius-i')
-  // the riddle: three choices, answered in place, remembered for the day
+  await expect(cont.locator('.hm-stamp')).toHaveCount(PATHS.kings.stops.length)
+  await expect(ret.locator('.cv-rooms > article .hm-kicker')).toHaveText([/^چیستان امروز/, 'تازه از آخرین بازدید تو'])
+  // the riddle is an invitation here, not the game: the first clue and one door to /chistan
   const ch = page.getByTestId('home-chistan')
-  const opts = ch.locator('.hm-opt')
-  await expect(opts).toHaveCount(3)
-  await opts.first().click()
-  await expect(ch.locator('.hm-verdict')).toContainText(/آفرین!|پاسخ «/)
+  await expect(ch).toContainText('من کیستم؟')
+  await expect(ch.locator('.cv-clue')).not.toBeEmpty()
+  await expect(ch.getByRole('button')).toHaveCount(0)
+  await expect(ch.getByRole('link', { name: 'حدس بزن' })).toHaveAttribute('href', '/chistan')
   await page.reload()
   await hydrated(page)
-  await expect(page.getByTestId('home-chistan').locator('.hm-verdict')).toBeVisible()
-  await expect(page.getByTestId('home-chistan').locator('.hm-opt').first()).toBeDisabled()
   // a second visit the same day changes nothing: the same fire, and the same caravanserai is no longer an arrival
   await expect(page.getByTestId('fire')).toHaveAttribute('data-streak', '5')
   await expect(page.getByTestId('camp-inn')).toContainText(`اتراق در منزل ۱ از ${'۹'}`)

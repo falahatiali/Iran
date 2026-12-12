@@ -1,8 +1,8 @@
 /* «امروز در کاروان»: the returning traveller's camp, under the hero. A night scene with the caravan passing, a
  * greeting by the local hour, the fire (grown, or dimmed after a missed day, never out), the reader's last seven days
- * and how far the next flame is; then three cards (continue, today's riddle, what is new since the last visit) and
- * the path drawn stop by stop with its seals. Loaded only for returning readers. */
-import { useEffect, useMemo, useRef, useState } from 'react'
+ * and how far the next flame is; then «راه تو» (the next stop, and the path drawn stop by stop with its seals) and two
+ * rooms of the caravanserai: an invitation to today's riddle, and what is new since the last visit. Loaded only for returning readers. */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { fa } from '../../lib/format'
 import { arrive, choosePath, openStop, settle, stopSeen, type CaravanState } from '../../lib/home/caravan'
 import { PATH_IDS, PATHS, pathProgress } from '../../lib/home/caravanPaths'
@@ -75,12 +75,13 @@ export default function ReturningView({ picks }: { picks: Gateway }) {
       </section>
       <div className="cv-body">
         <p className="hm-ret-sub"><span>امروز در کاروان</span></p>
-        <div className="hm-cards">
-          <ContinueCard c={c} reading={reading ?? EMPTY_READING} />
+        <ContinueCard c={c} reading={reading ?? EMPTY_READING}>
+          {c.path && <StampStrip path={PATHS[c.path]} seen={(h, i) => stopSeen(c, (reading ?? EMPTY_READING).seen, h, i)} />}
+        </ContinueCard>
+        <div className="cv-rooms">
           <ChistanChoice />
           <FreshCard previous={visit.previous} today={visit.today} picks={picks} />
         </div>
-        {c.path && <StampStrip path={PATHS[c.path]} seen={(h, i) => stopSeen(c, (reading ?? EMPTY_READING).seen, h, i)} />}
         {/* where the journey is kept: said plainly, and an account is never required */}
         <p className="cv-kept" data-testid="camp-kept">
           {session.loaded && session.me ? 'منزل‌هایی که می‌خوانی در حساب تو می‌ماند و روی هر دستگاهی همراهت است.'
@@ -121,7 +122,8 @@ function Week({ days }: { days: CampDay[] }) {
   )
 }
 
-function ContinueCard({ c, reading }: { c: CaravanState; reading: ReadingState }) {
+/** «راه تو»: where the reader is on the path, the next stop, and the path itself drawn stop by stop */
+function ContinueCard({ c, reading, children }: { c: CaravanState; reading: ReadingState; children?: ReactNode }) {
   const path = c.path ? PATHS[c.path] : null
   const view = useMemo(() => {
     if (!path) return null
@@ -136,16 +138,19 @@ function ContinueCard({ c, reading }: { c: CaravanState; reading: ReadingState }
   const last = reading.recent[0]
   if (!path || !view) {
     return (
-      <article className="hm-card" aria-labelledby="hm-cont-h">
+      <article className="cv-way" aria-labelledby="hm-cont-h">
+        <div className="cv-way-now">
         <p className="hm-kicker" id="hm-cont-h">از همان‌جا ادامه بده</p>
         {last ? <a className="hm-btn" href={resumeHref(last)} onClick={() => trackEvent('continue_click', { to: last.path })}>{last.title}</a> : <a className="hm-btn" href="/explore">کاوش را آغاز کن</a>}
+        </div>
       </article>
     )
   }
   const { prog, target } = view
   const pct = Math.round((prog.done / prog.total) * 100)
   return (
-    <article className="hm-card hm-cont" aria-labelledby="hm-cont-h" data-testid="continue-card">
+    <article className="cv-way" aria-labelledby="hm-cont-h" data-testid="continue-card">
+      <div className="cv-way-now">
       <p className="hm-kicker" id="hm-cont-h">از همان‌جا ادامه بده</p>
       {target && <p className="cv-target" aria-hidden="true"><span>منزل بعدی</span>{target.title}</p>}
       <p className="hm-card-text">منزل {fa(Math.min(prog.done + (target ? 1 : 0), prog.total))} از {fa(prog.total)} در مسیر {path.title}</p>
@@ -167,6 +172,8 @@ function ContinueCard({ c, reading }: { c: CaravanState; reading: ReadingState }
           <p className="hm-small">یا <a href="/explore">در کاوش</a> هر جا خواستی برو.</p>
         </div>
       )}
+      </div>
+      {children}
     </article>
   )
 }

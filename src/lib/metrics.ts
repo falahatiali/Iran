@@ -18,7 +18,6 @@ export interface MetricEvents {
   /** «از همان‌جا ادامه بده» */
   continue_click: { to: string; path?: string }
   /** the riddle answered: on the home page (three choices) or won in the full game */
-  chistan_answer: { correct: boolean; where: 'home' }
   chistan_solved: { guesses: number; where: 'game' }
   /** a returning reader on the home page: days since the previous visit (1 = came yesterday), for D1/D7/D30 */
   visit_return: { days_since: number; streak: number }
