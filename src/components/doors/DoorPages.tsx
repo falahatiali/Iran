@@ -3,6 +3,7 @@ import { entriesInOrder } from '../../data/doors/order'
 import type { Door, DoorEntry } from '../../data/doors/types'
 import type { DoorLite } from '../../data/doors/load'
 import { fa } from '../../lib/format'
+import { Glossed } from '../glossary/Glossed'
 import './doors.css'
 
 export function DoorIndex({ door }: { door: Door }) {
@@ -55,7 +56,7 @@ export function DoorEntryPage({ door, entry: e }: { door: DoorLite; entry: DoorE
           {e.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       )}
-      <div className="read dr-text">{e.text.map((t) => <p key={t}>{t}</p>)}</div>
+      <div className="read dr-text"><Glossed paragraphs={e.text} /></div>
       {e.debate && <aside className="dr-debate" aria-label="جای بحث"><h2>جای بحث</h2><p>{e.debate}</p></aside>}
       {e.ours && <aside className="dr-ours" aria-label="نگاه ما"><h2>نگاه ما</h2><p>{e.ours}</p></aside>}
       {e.see.length > 0 && <section className="dr-see"><h2>در همین سایت</h2><ul>{e.see.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul></section>}

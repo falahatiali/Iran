@@ -22,6 +22,14 @@ import { BAZAARS } from './bazaars'
 import { GEOGRAPHY } from './geography'
 import { PLACENAMES } from './placenames'
 import { FIRSTS } from './firsts'
+import { LIBERTY } from './liberty'
+import { DEBATES } from './debates'
+import { PRIMARY } from './primary'
+import { TAXES } from './taxes'
+import { WATER } from './water'
+import { ADVICE } from './advice'
+import { CONCESSIONS } from './concessions'
+import { ANSWERS } from './answers'
 
 /** key → intro and entries, one file per door */
 export const DOOR_DATA: Record<string, DoorData> = {
@@ -48,4 +56,12 @@ export const DOOR_DATA: Record<string, DoorData> = {
   geography: GEOGRAPHY,
   placenames: PLACENAMES,
   firsts: FIRSTS,
+  liberty: LIBERTY,
+  debates: DEBATES,
+  primary: PRIMARY,
+  taxes: TAXES,
+  water: WATER,
+  advice: ADVICE,
+  concessions: CONCESSIONS,
+  answers: ANSWERS,
 }

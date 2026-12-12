@@ -31,3 +31,15 @@ test('the order game checks an answer and the map game takes a click', async ({ 
   await expect(page.locator('.pl-target')).toContainText('کجاست')
   await page.locator('.pl-map path').first().click()
 })
+
+test('the name tool writes in Old Persian signs and a hard word shows its meaning', async ({ page }) => {
+  await page.goto('/cuneiform')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/نامت را به خط میخی بنویس/)
+  await page.locator('#cu-name').fill('Kuuruush')
+  await expect(page.locator('.cu-signs')).toHaveText('𐎤𐎢𐎽𐎢𐏁')
+  await page.goto('/taxes/iqta-nizam')
+  const word = page.locator('.gl-w').first()
+  await expect(word).toBeVisible()
+  await word.focus()
+  await expect(page.locator('.gl-tip').first()).toBeVisible()
+})

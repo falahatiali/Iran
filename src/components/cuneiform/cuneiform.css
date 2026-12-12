@@ -1,0 +1,24 @@
+/* «نامت به میخی» */
+@font-face { font-family: 'Noto Sans Old Persian'; src: url('/fonts/NotoSansOldPersian-Regular.woff2') format('woff2'); font-display: swap; unicode-range: U+103A0-103DF; }
+.cu-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.cu-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.cu-lede { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0 0 1.5rem; }
+.cu-label { display: block; font-weight: 800; margin-block-end: .4rem; }
+.cu-input { inline-size: 100%; min-block-size: 3.25rem; padding: .6rem 1rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .3); background: rgb(246 239 225 / .06); color: inherit; font: inherit; font-size: 1.2rem; }
+.cu-input:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
+.cu-ex { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .8rem; }
+.cu-chip { min-block-size: 2.75rem; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .25); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cu-chip:hover, .cu-chip:focus-visible { border-color: var(--color-gold-bright); }
+.cu-out { margin-block: 1.5rem; padding: 1.5rem 1rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .45); background: rgb(246 239 225 / .04); text-align: center; overflow-wrap: anywhere; }
+.cu-signs { margin: 0; font-family: 'Noto Sans Old Persian', serif; font-size: clamp(2.4rem, 9vw, 4.5rem); line-height: 1.5; color: var(--color-gold-bright); }
+.cu-rom { margin: .4rem 0 0; color: rgb(246 239 225 / .65); letter-spacing: .08em; }
+.cu-empty { margin: 0; color: rgb(246 239 225 / .6); }
+.cu-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cu-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: .4rem 1.2rem; border-radius: 999px; border: 1px solid var(--color-gold-bright); color: var(--color-gold-bright); background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+.cu-btn:hover, .cu-btn:focus-visible { background: rgb(217 180 90 / .15); }
+.cu-btn[disabled] { opacity: .4; cursor: default; }
+.cu-how { margin-block-start: 2.5rem; }
+.cu-how h2 { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
+.cu-how p { line-height: 2.1; }
+.cu-how a { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.cu-note { font-size: .9rem; color: rgb(246 239 225 / .65); }
