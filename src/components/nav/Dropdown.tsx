@@ -1,7 +1,7 @@
 /* A header dropdown: a button that opens a small menu. Click or tap toggles it; ArrowDown/Enter/Space open it on the
  * first item; ArrowUp/ArrowDown/Home/End move between items; Escape closes it and returns focus; a click outside, Tab
- * out of it, or a page change closes it. Only one header dropdown is open at a time (the parent owns `open`). */
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+ * out of it, or a page change closes it. A panel wider than the room beside its trigger moves until it fits the window. Only one header dropdown is open at a time (the parent owns `open`). */
+import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
 
 export interface DropdownProps {
   label: ReactNode
@@ -41,6 +41,22 @@ export function Dropdown({ label, ariaLabel, open, onOpenChange, align = 'start'
     }
     return () => document.removeEventListener('pointerdown', off)
   }, [open, onOpenChange])
+
+  // a wide panel near the window's edge slides sideways until all of it is on screen
+  useLayoutEffect(() => {
+    const el = panel.current
+    if (!open || !el) return
+    const fit = () => {
+      el.style.translate = ''
+      const r = el.getBoundingClientRect()
+      const edge = 8
+      const dx = r.left < edge ? edge - r.left : r.right > window.innerWidth - edge ? window.innerWidth - edge - r.right : 0
+      if (dx) el.style.translate = `${Math.round(dx)}px 0`
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [open])
 
   const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

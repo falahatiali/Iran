@@ -102,7 +102,7 @@ function Explore() {
       <FestivalsBanner />
       <div className="mx-auto max-w-7xl px-4 pt-16"><FollowCta where="home" /></div>
 
-      <section aria-labelledby="all-h" className="mx-auto max-w-7xl px-4 pt-20">
+      <section id="dynasties" aria-labelledby="all-h" className="scroll-mt-20 mx-auto max-w-7xl px-4 pt-20">
         <h2 id="all-h" className="text-center text-3xl md:text-4xl font-black">همهٔ دودمان‌ها و فرمانروایان</h2>
         <p className="mt-2 text-center text-sm text-ivory/60">{fa(data.totals.dynasties)} دودمان و {fa(data.totals.rulers)} فرمانروا، به ترتیب زمان. نام پادشاهی را جست‌وجو کنید.</p>
       </section>

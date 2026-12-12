@@ -41,6 +41,22 @@ A running record of substantial product and research work. Older infrastructure 
 **Tests.** Unit: time window, week, standing, hall, merge rules, card model (no names), ruled-out ordering in the name box, cleaning and merging on the server per storage adapter, the repository contract. E2E: `e2e/chistan.spec.ts` (clue order, strip of time, end card and its doors, record, hall, picture card, loss, no emoji), `e2e/games-account.spec.ts` (two browsers, sign-in, sign-out, no call when anonymous), `e2e/retention.spec.ts` (quiz after the answer).
 
 **Left for later:** a portrait for every figure in the hall (dossier pictures are remote and often not portraits); a combined «بازی‌های امروز» door on the home page, to be agreed with the caravan redesign; the pool of figures reshuffles when a dossier is added, which changes which figure an already-past day shows (known, older behaviour).
+## 2026-12-11 — Navigation: the sections named in the header, a «فهرست» sheet on phones, a footer in columns
+
+**Directive:** owner («the menus can be much better»). The header showed four words and hid everything else behind «کاوش»; a reader could not see that the site has a timeline, a library, the Shahnameh, festivals, names or cities, and did not know where they were once inside one of them.
+
+**Done in this pass**
+
+- One list for every menu (`src/components/nav/menu.ts`): three groups, «تاریخ»، «فرهنگ و ادب» and «من», each made of titled sections. Labels and hints come from the `/explore` catalog, so a page has one name everywhere. The header panels, the phone's sheet and the footer columns are all drawn from it.
+- Desktop header: «امروز»، «کاروان», the three groups, «کاوش». A group opens a panel with its sections side by side and a way out to the full list. The current place carries a gold lozenge, also on pages that are in no list (`/king/…`, `/dynasty/…`, `/event/…`, `/province/…`). A panel that would leave the window slides back inside it (1024px checked). Keyboard as before: arrows, Home/End, Escape.
+- Phones: the bottom bar is «امروز»، «کاروان»، «فهرست», search, «من». «فهرست» opens a sheet from the bottom with every section (a modal dialog: focus held inside, Escape and the shade close it, the page behind does not scroll, focus returns to the button). The current page is marked in it, and «فهرست» itself is lit on any page that is none of the bar's own.
+- Footer (Persian): the single list of sixteen links became four titled columns («تاریخ»، «فرهنگ و ادب»، «سفر من»، «هر روز») beside the key events; the licence line and cookie settings moved to a strip below. No link was removed; the dynasties list, «امروز», the passport, following, the quiz, «کاوش» and the privacy note were added.
+- `/explore`: the list of all dynasties has the anchor `#dynasties`, the target of «دودمان‌ها و فرمانروایان».
+- Motion is transform and opacity only and stops under `prefers-reduced-motion`. No new dependency; the sheet is rendered only while open.
+
+**Tests:** `src/components/nav/menu.test.ts` (no catalog page is missing from the header or the sheet, one label per page, footer keeps its old links, which group a path lights); `e2e/menu.spec.ts` (top row on one line at 1280 and 1024, panels inside the window, every major section reachable, keyboard walk, the bar's 44px targets, the sheet's content, focus trap, scroll lock and closing, footer columns).
+
+**Not touched:** the home page and its own footer, the caravan, the account menu's entries, the English menu (same data shape, same look).
 
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
