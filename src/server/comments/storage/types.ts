@@ -361,6 +361,7 @@ export interface Storage {
   aiCache: AiCacheRepository
   retention: RetentionRepository
   passport: PassportRepository
+  medals: MedalRepository
   games: GamesRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -434,6 +435,21 @@ export interface PassportRepository {
   merge(userId: number, stamps: PassportStamp[]): Promise<void>
   /** oldest first */
   list(userId: number): Promise<PassportStamp[]>
+  clear(userId: number): Promise<void>
+}
+
+/* «نشان‌های دودمانی»: the highest grade (1 bronze, 2 silver, 3 gold) a signed-in reader holds of each medal. The grade
+ * is computed by the service from the passport (docs/medals.md); this only keeps it, and whether its unlock was shown. */
+export interface MedalAward { medalId: string; grade: number; awardedAt: number; seenAt: number | null }
+
+export interface MedalRepository {
+  /** raises grades: a medal not held is added at `at`; a held one changes only if the new grade is higher (it is then
+   * unseen again); an equal or lower grade changes nothing (idempotent) */
+  raise(userId: number, grades: { medalId: string; grade: number }[], at: number): Promise<void>
+  /** oldest award first */
+  list(userId: number): Promise<MedalAward[]>
+  /** marks the unlock of these medals as shown, at `at` (those already shown keep their time) */
+  markSeen(userId: number, medalIds: string[], at: number): Promise<void>
   clear(userId: number): Promise<void>
 }
 

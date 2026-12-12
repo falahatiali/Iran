@@ -173,6 +173,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.passport.merge(a.id, [{ id: 'dynasty:elam', earnedAt: 1 }])
     await db.games.merge(a.id, [{ game: 'chistan', day: '2026-12-04', progress: 1, done: false, data: '{}', updatedAt: 1 }])
     await db.caravan.put(a.id, '{"v":1}', 1)
+    await db.medals.raise(a.id, [{ medalId: 'elam', grade: 1 }], 1)
     await db.users.delete(a.id)
     assert.equal(await db.users.findById(a.id), null)
     assert.equal(await db.comments.findById(c), null)
@@ -183,6 +184,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     assert.deepEqual(await db.passport.list(a.id), [], 'the passport goes with the account')
     assert.deepEqual(await db.games.list(a.id), [], 'the game days go with the account')
     assert.equal(await db.caravan.get(a.id), null, 'and so does the caravan journey')
+    assert.deepEqual(await db.medals.list(a.id), [], 'and the medals')
     db.close()
   })
 
@@ -285,6 +287,29 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     await db.caravan.clear(a.id)
     assert.equal(await db.caravan.get(a.id), null)
     assert.equal(await db.caravan.get(b.id), '{"v":1,"path":null}')
+    db.close()
+  })
+
+  test(`[${driver}] medals: grades only rise, a raise is unseen until shown, and each reader has their own`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('a@example.com', 1)
+    const b = await db.users.ensure('b@example.com', 1)
+    await db.medals.raise(a.id, [{ medalId: 'medes', grade: 2 }, { medalId: 'elam', grade: 1 }], 100)
+    await db.medals.raise(a.id, [{ medalId: 'medes', grade: 1 }, { medalId: 'elam', grade: 1 }], 200)
+    assert.deepEqual(await db.medals.list(a.id), [
+      { medalId: 'elam', grade: 1, awardedAt: 100, seenAt: null },
+      { medalId: 'medes', grade: 2, awardedAt: 100, seenAt: null },
+    ], 'a lower or equal grade changes nothing, not even the time')
+    await db.medals.markSeen(a.id, ['elam', 'absent'], 300)
+    await db.medals.markSeen(a.id, ['elam'], 999)
+    await db.medals.raise(a.id, [{ medalId: 'elam', grade: 3 }], 400)
+    assert.deepEqual((await db.medals.list(a.id)).find((x) => x.medalId === 'elam'), { medalId: 'elam', grade: 3, awardedAt: 400, seenAt: null }, 'a higher grade is awarded again and unseen')
+    await db.medals.markSeen(a.id, ['medes'], 500)
+    assert.equal((await db.medals.list(a.id)).find((x) => x.medalId === 'medes')?.seenAt, 500)
+    await db.medals.raise(b.id, [{ medalId: 'elam', grade: 1 }], 7)
+    await db.medals.clear(a.id)
+    assert.deepEqual(await db.medals.list(a.id), [])
+    assert.equal((await db.medals.list(b.id)).length, 1, 'clearing one reader leaves the others')
     db.close()
   })
 

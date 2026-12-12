@@ -417,6 +417,26 @@ export function sqliteStorage(db: Store): Storage {
       },
       async clear(userId) { await db.run('DELETE FROM passport_stamps WHERE user_id = ?', [userId]) },
     },
+    medals: {
+      async raise(userId, grades, at) {
+        if (!grades.length) return
+        await db.tx(grades.map((g) => ({
+          sql: `INSERT INTO medal_awards (user_id, medal_id, grade, awarded_at) VALUES (?, ?, ?, ?)
+                ON CONFLICT (user_id, medal_id) DO UPDATE SET grade = excluded.grade, awarded_at = excluded.awarded_at, seen_at = NULL
+                WHERE excluded.grade > medal_awards.grade`,
+          args: [userId, g.medalId, g.grade, at],
+        })))
+      },
+      async list(userId) {
+        return (await db.all<Row>('SELECT medal_id, grade, awarded_at, seen_at FROM medal_awards WHERE user_id = ? ORDER BY awarded_at, medal_id', [userId]))
+          .map((r) => ({ medalId: String(r.medal_id), grade: Number(r.grade), awardedAt: Number(r.awarded_at), seenAt: r.seen_at == null ? null : Number(r.seen_at) }))
+      },
+      async markSeen(userId, medalIds, at) {
+        if (!medalIds.length) return
+        await db.tx(medalIds.map((id) => ({ sql: 'UPDATE medal_awards SET seen_at = ? WHERE user_id = ? AND medal_id = ? AND seen_at IS NULL', args: [at, userId, id] })))
+      },
+      async clear(userId) { await db.run('DELETE FROM medal_awards WHERE user_id = ?', [userId]) },
+    },
     games: {
       async merge(userId, days) {
         if (!days.length) return

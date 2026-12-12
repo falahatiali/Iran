@@ -282,4 +282,18 @@ CREATE TABLE IF NOT EXISTS caravan_journeys (
   updated_at INTEGER NOT NULL
 )`,
   },
+  {
+    // «نشان‌های دودمانی»: the highest grade a signed-in reader holds of each medal, and whether its unlock was shown.
+    // Additive (blue/green safe); goes with the account.
+    version: 'c0011_medals',
+    up: `
+CREATE TABLE IF NOT EXISTS medal_awards (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  medal_id TEXT NOT NULL,
+  grade INTEGER NOT NULL CHECK (grade BETWEEN 1 AND 3),
+  awarded_at INTEGER NOT NULL,
+  seen_at INTEGER,
+  PRIMARY KEY (user_id, medal_id)
+)`,
+  },
 ]

@@ -48,6 +48,7 @@ import { Route as BirthdayIndexRouteImport } from './routes/birthday/index'
 import { Route as BirthdayMdRouteImport } from './routes/birthday/$md'
 import { Route as BirthdayCompareRouteImport } from './routes/birthday/compare'
 import { Route as BirthdayYearRouteImport } from './routes/birthday/year'
+import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
 import { Route as CalendarAnniversariesDoticsRouteImport } from './routes/calendar/anniversaries[.]ics'
 import { Route as CalendarSeasonDoticsRouteImport } from './routes/calendar/season[.]ics'
 import { Route as CityIndexRouteImport } from './routes/city/index'
@@ -72,6 +73,8 @@ import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
+import { Route as MedalsIndexRouteImport } from './routes/medals/index'
+import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
 import { Route as NameSlugRouteImport } from './routes/name/$slug'
 import { Route as NuqalIndexRouteImport } from './routes/nuqal/index'
@@ -328,6 +331,11 @@ const BirthdayYearRoute = BirthdayYearRouteImport.update({
   path: '/birthday/year',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarIndexRoute = CalendarIndexRouteImport.update({
+  id: '/calendar/',
+  path: '/calendar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CalendarAnniversariesDoticsRoute =
   CalendarAnniversariesDoticsRouteImport.update({
     id: '/calendar/anniversaries.ics',
@@ -447,6 +455,16 @@ const LibraryIndexRoute = LibraryIndexRouteImport.update({
 const LibrarySaadiRoute = LibrarySaadiRouteImport.update({
   id: '/library/saadi',
   path: '/library/saadi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedalsIndexRoute = MedalsIndexRouteImport.update({
+  id: '/medals/',
+  path: '/medals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedalsSlugRoute = MedalsSlugRouteImport.update({
+  id: '/medals/$slug',
+  path: '/medals/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NameIndexRoute = NameIndexRouteImport.update({
@@ -815,6 +833,7 @@ export interface FileRoutesByFullPath {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -829,11 +848,13 @@ export interface FileRoutesByFullPath {
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
@@ -938,6 +959,7 @@ export interface FileRoutesByTo {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -952,11 +974,13 @@ export interface FileRoutesByTo {
   '/u/$username': typeof UUsernameRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
+  '/calendar': typeof CalendarIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
+  '/medals': typeof MedalsIndexRoute
   '/name': typeof NameIndexRoute
   '/nuqal': typeof NuqalIndexRoute
   '/passport': typeof PassportIndexRoute
@@ -1064,6 +1088,7 @@ export interface FileRoutesById {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/nuqal/feed.xml': typeof NuqalFeedDotxmlRoute
   '/place/$slug': typeof PlaceSlugRoute
@@ -1078,11 +1103,13 @@ export interface FileRoutesById {
   '/u/$username': typeof UUsernameRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
   '/nuqal/': typeof NuqalIndexRoute
   '/passport/': typeof PassportIndexRoute
@@ -1191,6 +1218,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1205,11 +1233,13 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
+    | '/calendar/'
     | '/city/'
     | '/civilizations/'
     | '/dilemma/'
     | '/festivals/'
     | '/library/'
+    | '/medals/'
     | '/name/'
     | '/nuqal/'
     | '/passport/'
@@ -1314,6 +1344,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1328,11 +1359,13 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin'
     | '/birthday'
+    | '/calendar'
     | '/city'
     | '/civilizations'
     | '/dilemma'
     | '/festivals'
     | '/library'
+    | '/medals'
     | '/name'
     | '/nuqal'
     | '/passport'
@@ -1439,6 +1472,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/nuqal/feed.xml'
     | '/place/$slug'
@@ -1453,11 +1487,13 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/admin/'
     | '/birthday/'
+    | '/calendar/'
     | '/city/'
     | '/civilizations/'
     | '/dilemma/'
     | '/festivals/'
     | '/library/'
+    | '/medals/'
     | '/name/'
     | '/nuqal/'
     | '/passport/'
@@ -1560,6 +1596,7 @@ export interface RootRouteChildren {
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
+  MedalsSlugRoute: typeof MedalsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
   NuqalFeedDotxmlRoute: typeof NuqalFeedDotxmlRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
@@ -1571,11 +1608,13 @@ export interface RootRouteChildren {
   TodayDaftarRoute: typeof TodayDaftarRoute
   UUsernameRoute: typeof UUsernameRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
+  CalendarIndexRoute: typeof CalendarIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
+  MedalsIndexRoute: typeof MedalsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
   NuqalIndexRoute: typeof NuqalIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
@@ -1900,6 +1939,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BirthdayYearRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar/': {
+      id: '/calendar/'
+      path: '/calendar'
+      fullPath: '/calendar/'
+      preLoaderRoute: typeof CalendarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calendar/anniversaries.ics': {
       id: '/calendar/anniversaries.ics'
       path: '/calendar/anniversaries.ics'
@@ -2066,6 +2112,20 @@ declare module '@tanstack/react-router' {
       path: '/library/saadi'
       fullPath: '/library/saadi'
       preLoaderRoute: typeof LibrarySaadiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medals/': {
+      id: '/medals/'
+      path: '/medals'
+      fullPath: '/medals/'
+      preLoaderRoute: typeof MedalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medals/$slug': {
+      id: '/medals/$slug'
+      path: '/medals/$slug'
+      fullPath: '/medals/$slug'
+      preLoaderRoute: typeof MedalsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/name/': {
@@ -2580,6 +2640,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsSlugRoute: FestivalsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
+  MedalsSlugRoute: MedalsSlugRoute,
   NameSlugRoute: NameSlugRoute,
   NuqalFeedDotxmlRoute: NuqalFeedDotxmlRoute,
   PlaceSlugRoute: PlaceSlugRoute,
@@ -2591,11 +2652,13 @@ const rootRouteChildren: RootRouteChildren = {
   TodayDaftarRoute: TodayDaftarRoute,
   UUsernameRoute: UUsernameRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
+  CalendarIndexRoute: CalendarIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
+  MedalsIndexRoute: MedalsIndexRoute,
   NameIndexRoute: NameIndexRoute,
   NuqalIndexRoute: NuqalIndexRoute,
   PassportIndexRoute: PassportIndexRoute,

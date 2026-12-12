@@ -138,6 +138,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'برگ امروز امروز در تاریخ ایران در چنین روزی زادروز درگذشت رویداد روز تاریخ روز today in history on this day',
   },
   {
+    key: 'calendar', searchable: true,
+    fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
+    keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',
+  },
+  {
     key: 'quiz', searchable: true,
     fa: { path: '/quiz', label: 'آزمونک روز', sub: 'هر روز یک پرسش از تاریخ ایران' },
     keywords: 'آزمونک آزمون روزانه پرسش سوال تاریخ ایران کوییز quiz daily trivia',
@@ -146,6 +151,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     key: 'passport', searchable: true,
     fa: { path: '/passport', label: 'گذرنامهٔ تاریخ', sub: 'هر دودمانی که بخوانی، یک مُهر؛ و نشان هر دوران' },
     keywords: 'گذرنامه پاسپورت مهر مُهر نشان دستاورد پیشرفت دودمان دوران passport stamps badges progress achievements',
+  },
+  {
+    key: 'medals', searchable: true,
+    fa: { path: '/medals', label: 'نشان‌های دودمانی', sub: 'برای هر دودمان یک نشان: مفرغ، سیم و زر' },
+    keywords: 'نشان نشان‌ها نشان ها مدال دودمان مفرغ سیم زر افتخار دستاورد پیشرفت medals badges honours dynasty',
   },
   {
     key: 'provinces', searchable: true,

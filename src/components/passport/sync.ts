@@ -8,6 +8,7 @@ import { passportStore } from '../../lib/passport/store'
 import { toRecords, type StampRecord } from '../../lib/passport/state'
 import { mutate } from '../comments/call'
 import { sessionState, subscribeSession } from '../comments/session'
+import { medalStore, refreshMedals } from '../medals/medalStore'
 
 const BATCH = 500
 const DELAY = 3000
@@ -28,7 +29,7 @@ async function push(records: StampRecord[]): Promise<boolean> {
   for (let i = 0; i === 0 || i < records.length; i += BATCH) {
     const r = await mutate(syncPassport, { stamps: records.slice(i, i + BATCH) })
     if (!r.ok) return false
-    if (i + BATCH >= records.length) apply(r.stamps as StampRecord[])
+    if (i + BATCH >= records.length) { apply(r.stamps as StampRecord[]); void refreshMedals() }
   }
   return true
 }
@@ -58,6 +59,7 @@ export function installPassportSync() {
       sent = new Set()
       applying = true
       try { passportStore.clear() } finally { applying = false }
+      medalStore.clear()
     }
   }
   subscribeSession(check)

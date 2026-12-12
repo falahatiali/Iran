@@ -13,6 +13,7 @@ import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { ReadingTracker } from '../components/progress/ReadingTracker'
 import { PassportTracker } from '../components/passport/PassportTracker'
+import { MedalCeremony } from '../components/medals/MedalCeremony'
 import { GameSync } from '../components/games/GameSync'
 import { CONSENT_BOOT_SCRIPT } from '../lib/consent'
 import { isEnglishPath, isLocaleEnabled, toFarsiPath } from '../lib/locales'
@@ -153,6 +154,7 @@ function RootLayout() {
       <ReadingTracker />
       <AccountSync />
       <PassportTracker />
+      <MedalCeremony />
       <GameSync />
       <FollowSync />
     </>

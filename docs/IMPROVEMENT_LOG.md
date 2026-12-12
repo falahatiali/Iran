@@ -58,6 +58,65 @@ A running record of substantial product and research work. Older infrastructure 
 **Left untouched on purpose:** `TodayInHistory` on `/explore`, the text of the daily reminder messages, the birthday pages (the leaf links to them for the whole list), date conversion and occasions (the calendar page's work). No new analytics event.
 
 **Left for the owner:** the written leaves, month by month; whether the book should go with the account like the caravan; a share card for a leaf.
+## 2026-12-12 — «نشان‌های دودمانی»: a medal for each dynasty, in three grades, for readers with an account
+
+**Directive:** owner. Honours in the spirit of national orders, given to registered readers: one medal per dynasty, a design true to each, a hall that shows all of them and what earns each, a graceful unlock, dedicated pages. (The proposal was shown first; the owner said go ahead.)
+
+**How they relate to the passport.** Nothing parallel. A medal's grade is worked out from the passport's stamps (a dynasty read = bronze; half its rulers = silver; all of them, at most twelve = gold), so the 13 passport badges stay as they are and the stamps are counted once. Two grand medals follow from the others: Ferdowsi (bronze in every dynasty) and Cyrus (gold in every dynasty).
+
+**Done in this pass**
+
+- **47 + 2 medals** with a name and the real thing each is modelled on (Chogha Zanbil, the seven walls of Ecbatana, the rosette of Persepolis, the Seleucid anchor, the Parthian bow, the Sasanian crown, the tomb of Ismail the Samanid, the tower of Qabus, the Band-e Amir weir, the Ghazni and Jam minarets, the dome of Nizam al-Mulk, Soltaniyeh, Goharshad, the Blue Mosque, Sheikh Lotfollah, the Naderi cap, the Arg of Karim Khan, the lion and sun, the Shahyad…). Drawn in code, in three tones of a metal, with a rim by era; no image files.
+- **The hall** `/medals` and **a page per medal** `/medals/<id>` (modelled on what it is, the three grades with their numbers, the rulers to read, neighbours in time). A guest sees every medal closed and «n نشان آمادهٔ توست» if they sign up.
+- **The unlock:** a card at the bottom of the screen (never over the page, no focus taken); the medal turns over like a coin, takes its metal, a ring of light leaves it. Stills with reduced motion.
+- **Account:** table `medal_awards` (migration `c0011_medals`, additive), computed on the server from the account's passport, highest grade kept, a raise is shown again.
+- **`MedalsTeaser`:** a small self-contained card for the home page; it is not placed on any page yet.
+- A line on `/passport` leads to the hall; `/medals` is in the sitemap and the search, the single medal pages are `noindex`.
+
+**Tests.** Unit: rules and catalog coverage (11), text (3), service on both adapters (8), storage contract (medals, deletion with the account). e2e: guest hall and pages, clean hydration of a medal page opened directly, sign-up with reading, grades rising, sign-out.
+
+**Left for the owner (names and motifs still to be confirmed, marked `review` in the catalog):** the Caliphate (Tarikhaneh mosque), Alavids (forest and sea of Tabaristan), Sajids (gate of Barda), Hasanwayhids (Taq-e Bostan), Qutlughkhanids (Turkan Khatun's crown), Kartids (Friday mosque of Herat), Chobanids (Tabriz arch), Hotakis (Kandahar citadel), Islamic Republic (Mount Damavand, chosen because it belongs to no side).
+**Not done:** stage two (readers propose corrections, admins decide, an email at each step); placing the teaser on the home page (left to the home page thread); no analytics event for unlocks (owner's decision); the passport's 13 badges keep their name «نشان», which now sits beside the medals.
+
+
+## 2026-12-12 — «ایران من»: an interactive map of Iran instead of a list
+
+**Directive:** owner. `/provinces` should draw Iran itself, show the provinces and cities on it, and let the reader click the one they want.
+
+**Done in this pass**
+
+- `/provinces` now opens with a map: 31 province shapes in the home page's navy and gold (lapis sea, gold borders, a compass rose, the three seas named). Hover or keyboard focus lights a province and names its centre; a click glides the view to that province, dims the others and draws its cities as dots, the larger ones with names. A city dot is a link to `/city/<slug>`. A panel beside the map (below it on phones) gives the province's centre, population, area, a button to its page, and every city as a chip. Escape, the «همهٔ ایران» button or the reset button go back.
+- Touch: a first tap on an unnamed dot shows its name, a second tap opens the city.
+- Nothing was taken away: every province is still a plain `<a href="/province/<slug>">` (the map's shapes and the old card list below it, now under «فهرست همهٔ استان‌ها»), so it works without JavaScript and the 31 links stay in the HTML for search engines. City pages are reached from the dots and chips, which load the province's cities from the server when it is picked (`listProvinceCities`).
+- Data: the outlines are geoBoundaries IRN-ADM1 (built on OpenStreetMap, ODbL 1.0), taken from the copy in the npm package `@code-plate/iran-cities` 2.0.1 and simplified with mapshaper (shared borders stay shared). They carry today's borders (Alborz, Tabas in South Khorasan). Natural Earth was tried first and dropped: it still has the pre-2010 borders. Result: `src/data/provinces/map.ts`, 34 KB (13 KB gzip), generated by `scripts/province-map.ts` (steps in its header). Attribution is printed under the map. City places come from the Wikidata index already in the repository (1,275 cities with coordinates).
+- Code: `src/components/province/ProvinceAtlas.tsx` (map), `src/lib/province/atlas.ts` (projection, framing, name placement), `src/server/provinceAtlas.ts`. No map library, no tiles, no external request.
+- Tests: `src/lib/province/atlas.test.ts` (31 shapes, every capital found and standing on its own province, over 99% of all cities inside the province the index gives them, framing) and four new e2e tests in `e2e/provinces.spec.ts` (links, click-to-zoom, keyboard, chip to city page).
+
+**Not done / for the owner**
+
+- `/city` (the city list) was left as it is; it could link to this map, or reuse it, later.
+- Counties are not drawn; only provinces.
+- Province pages still have no pictures (site audit).
+
+## 2026-12-12 — «تقویم و ساعت»: today in three calendars, the day's occasions, a date converter and ten world clocks
+
+**Directive:** owner. A calendar block on the home page under the caravan, in the manner of time.ir but with this site's own design, and a page of its own (`/calendar`) that can draw searches. Scope only was taken from time.ir; no design or text.
+
+**Done in this pass**
+
+- Home page: a section «تقویم و ساعت» after the caravan (new visitor or returning). The first HTML holds only a heading and a held space (about 0.5 KB); the live part (`AlmanacLive`, 17 KB of script, its own CSS) loads when the browser is idle. The prerendered page carries no date or time, so the cache is true for every day.
+- `/calendar`: the same panel, with text on where the dates come from, the fixed occasions of the year by month, and the sources, all in the HTML for readers without scripts. Listed in the sitemap and the search.
+- The panel: a clock in Tehran time inside a ring of sixty ticks that fill with the seconds; today in Solar Hijri, Gregorian and lunar Hijri; a Saturday-first month grid (each day with its Gregorian and lunar number, dots for occasions, red for days off, arrow keys, previous/next month and year); the opened day with its occasions and where each comes from, its name in the ancient Iranian calendar, and the dated entries of the site's own dossiers for that day of the year; a converter between the three calendars (Persian digits accepted, days a month does not have are refused); clocks of ten cities (Los Angeles, Toronto, New York, London, Paris, Berlin, Istanbul, Dubai, Beijing, Tokyo) with the distance from Tehran, a day band and «دیروز / فردا», and a card for the reader's own zone when it is none of those.
+- Dates: Solar Hijri uses the existing 33-year rule (`data/festivals/calendar.ts`). Over every day from 1900 to 2100 it equals the Persian calendar of the browser's own `Intl` (73,414 days, no difference). The lunar Hijri is Iran's own: `lib/almanac/hijri.ts` holds the length of every month from Muharram 1265 to Ramadan 1448 (month starts from Roozbeh Pournader's open «qamari» table, CC0, which gathers Iranian almanacs and the Institute of Geophysics' yearly calendars; Shawwal 1447 to Ramadan 1448 from the 1405 calendar). Beyond it the month follows the mean lunation and the page says so with a star (`exact: false`).
+- Occasions (`lib/almanac/occasions.ts`): official holidays and marked days of the official calendar of Iran, lunar religious days (Safar 30 falls on the 29th in a short month), the Iranian festivals the site has pages for (read from the festival catalogue), and UN and UNESCO days. Each names its source.
+- Tests: 18 unit tests (month starts, a day-by-day walk over 650 years, the two Intl checks, Nowruz boundaries for 1300–1500, leap years, refused days, holidays) and `e2e/almanac.spec.ts` (clock ticks, today against Intl, a day opened, converter, ten clocks, home placement, own chunk, reduced motion). The home HTML budget in `e2e/home.spec.ts` went from 108 to 116 KB: the merged branches of today had already taken it to about 109 KB (not the almanac, whose shell is 0.5 KB).
+
+**Not verified / for the owner to check**
+
+- The list of occasions was written from the official calendar's well-known days and was not compared line by line with a published 1405 calendar. Please read it once (`SOLAR`, `LUNAR`, `WORLD` in `lib/almanac/occasions.ts`); wrong entries are the main risk of a page this public. Days the official calendar adds each year (for example anniversaries of a given year) are not in it.
+- The lunar dates after Ramadan 1448 are estimates until the 1406 calendar is published; then extend `MONTHS` and `KNOWN`. How to extend it is in `docs/almanac.md`.
+- Prayer times, sunrise and sunset (time.ir has them) are not built: they need a location and astronomy we have not checked.
+- Not added to the header menu yet (the menu tests count its items); a link from the menu and the footer is the natural next step.
 
 ## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
 
