@@ -23,7 +23,9 @@ test('the home page shows the game in plain sight and leaves the caravan scene a
   const card = page.getByTestId('ganj-teaser')
   await expect(card).toBeVisible()
   await expect(card.getByRole('heading', { level: 2 })).toHaveText('گنج‌نامه')
-  await card.getByRole('link', { name: 'کوله را بردار' }).click()
+  // the whole banner is the link, and it sits right under the calendar block
+  await expect(card).toHaveAttribute('href', '/ganjnameh')
+  await card.click()
   await expect(page).toHaveURL(/\/ganjnameh$/)
   await expect(page.getByText('هر هفت خان باز است')).toBeVisible()
 })

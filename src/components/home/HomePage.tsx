@@ -36,8 +36,8 @@ export function HomePage({ test, gateway }: { test: boolean; gateway: GatewayDat
           <ReturningView picks={gateway} />
         </Suspense>
       )}
-      <GanjTeaser />
       <AlmanacSection />
+      <GanjTeaser />
       <MedalsTeaser />
       <Gateway g={gateway} />
       {showTest && <Suspense fallback={null}><TestPanel /></Suspense>}

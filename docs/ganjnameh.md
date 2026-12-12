@@ -15,7 +15,7 @@ from the site's world (Rostam and Ardashir Babakan stand guard at the same gate)
 | `/ganjnameh` | landing page: what the game is, the rules, the pack, the seven khans, live counts | yes |
 | `/ganjnameh/rah` | the game itself; asks for an account | no |
 | `/admin/ganjnameh` | the admin's view | no |
-| `/` | a card for the game under the first block of the home page (`GanjTeaser`) | |
+| `/` | an animated banner for the game under the calendar block of the home page (`GanjTeaser`) | |
 
 ## The road
 

@@ -14,7 +14,7 @@ A running record of substantial product and research work. Older infrastructure 
 - In each khan the six tools get that khan's digits and the seventh stop gives its seal; hints are three per khan. A made puzzle is kept in memory for a while so a page view does not make it again.
 - A scene for every khan (valley, pass, snow, cave, hall, treasure room) from one backdrop and a small set of landmarks; boards for the new puzzles.
 - Admin tab: the stops are shown khan by khan, with a sample and its answer for each of the 49.
-- Home page: a card for the game right under the first block (`GanjTeaser`), for new and returning readers. The caravan night scene is not touched. The card adds about 1.5 KB to the home HTML.
+- Home page: a wide treasure-map banner for the game right under the calendar and clock block (`GanjTeaser`), for new and returning readers: a marching road, a walking traveller with a lantern, a glowing mark on the peak, all in CSS and still for reduced motion. The whole banner is one link. The caravan night scene is not touched. The banner adds about 3.3 KB to the home HTML (120.7 KB of the 122.9 KB budget, so little room is left).
 - Tests: all twelve kinds at five levels and forty seeds each; the whole road of 49 stops played on both storage adapters; one more browser test for the home card.
 - Open: the owner's read of the 49 stories and of the puzzle wording; the hall of finders and a share card.
 
