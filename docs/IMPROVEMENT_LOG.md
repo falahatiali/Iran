@@ -2,6 +2,18 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Thirty more doors: 23 sourced catalogues and 7 play pages
+
+**Done in this pass**
+
+- One generic engine for sourced list pages (`src/data/doors/`, `src/components/doors/`): every entry has its own page (facts table, text, «جای بحث», «نگاه ما», links, sources, previous/next). A door is a data file plus two generated route files.
+- 23 catalogues, each page with references: «افسانه و واقعیت» (`/myths`), اندیشمندان, سخنوران, پایتخت‌ها, سفرنامه‌ها, تاریخ‌نگاران, پیمان‌ها, همسایگان, مالکیت در تاریخ ایران, قانون و دادگری, زبان‌ها و خط‌ها, آیین‌ها و باورها, ساخته‌ها, معماری, پزشکی کهن, دانشگاه‌ها و مدرسه‌ها, هنر و صنعت, سفره, سپاه و جنگ‌افزار, بازار و کاروانسرا, سرزمین, نام جاها, نخستین‌ها (`/firsts`).
+- 7 play and tool pages built from the site's own data: `/records`, `/order` (daily event-order game), `/whoami` (ruler quiz), `/surprise`, `/mapgame`, `/course` (seven days, progress in localStorage `iiraan-course`), `/classroom` (print sheets).
+- Weight: door data is loaded on demand (`data/doors/load.ts`), so the shared entry chunk went from 285 KB to 220 KB gzip; `sitePages` and the explore catalog only import the light manifest. Home HTML 117 KB (budget 120).
+- Every page is reachable: two new /explore groups («گنجینه‌ها», «بازی و ابزار») are filled from the manifests; the menu test lets those two hub groups be reached through «کاوش». Search finds all of them.
+- Verified in the cloud: lint, check:persian, tsc, 1359 unit tests, build, link crawler on a local server (3,526 paths and 242 new pages' links, no failure), full e2e 525 passed (3 flaky in contribute/sessions specs passed on retry).
+- Open: human check of the texts; some references are Iranica entry titles, not links; no photos.
+
 ## 2026-12-12 — Ten new doors, and every page reachable
 
 **Directive:** owner, ten new standout features with good names and addresses, and no page left hidden.
