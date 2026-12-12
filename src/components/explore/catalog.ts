@@ -39,7 +39,6 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/kings', label: 'فرمانروایان در یک نگاه' },
       { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
       { href: '/king/darius-i', label: 'داریوش بزرگ' },
-      { href: '/darius', label: 'نیایش داریوش' },
       { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
       { href: '/property', label: 'حقوق مالکیت' },
     ],

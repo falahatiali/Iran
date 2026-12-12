@@ -57,7 +57,6 @@ const CULTURE: NavGroup = {
       page('/shahnameh'),
       page('/cylinder'),
       page('/archives'),
-      page('/darius'),
       page('/nuqal'),
     ] },
     { title: 'جشن‌ها و جاها', items: [
