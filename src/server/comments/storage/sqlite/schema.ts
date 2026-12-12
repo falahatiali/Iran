@@ -242,4 +242,17 @@ CREATE TABLE city_requests (
 CREATE INDEX city_requests_created ON city_requests (created_at);
 CREATE INDEX city_requests_city ON city_requests (city_slug)`,
   },
+  {
+    // Indexes for what the six-hourly housekeeping deletes by (it scanned each whole table), and for the two admin
+    // lists that sort a whole table by time. Additive (blue/green safe): the old container ignores an index.
+    version: 'c0008_housekeeping_indexes',
+    up: `
+CREATE INDEX login_codes_expires ON login_codes (expires_at);
+CREATE INDEX sessions_expires ON sessions (expires_at);
+CREATE INDEX email_tokens_expires ON email_tokens (expires_at);
+CREATE INDEX rate_events_at ON rate_events (at);
+CREATE INDEX retention_sends_claimed ON retention_sends (claimed_at);
+CREATE INDEX comments_created ON comments (created_at, id);
+CREATE INDEX users_created ON users (created_at, id)`,
+  },
 ]

@@ -5,6 +5,7 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { createClient, type Client, type InValue } from '@libsql/client'
 import { MIGRATIONS } from './schema'
+import { readerDbUrl } from '../../../db/paths'
 
 export interface Store {
   all<T>(sql: string, args?: unknown[]): Promise<T[]>
@@ -16,12 +17,7 @@ export interface Store {
   close(): void
 }
 
-export function commentsDbUrl(env: NodeJS.ProcessEnv = process.env): string {
-  if (env.COMMENTS_DATABASE_URL) return env.COMMENTS_DATABASE_URL
-  const main = env.DATABASE_URL
-  if (main?.startsWith('file:')) return `file:${path.join(path.dirname(main.slice(5)), 'comments.db')}`
-  return `file:${path.resolve(process.cwd(), 'data/comments.db')}`
-}
+export const commentsDbUrl = (env: NodeJS.ProcessEnv = process.env): string => readerDbUrl('comments', env)
 
 export async function openStore(url: string): Promise<Store> {
   if (url.startsWith('file:') && !url.includes(':memory:')) fs.mkdirSync(path.dirname(url.slice(5)), { recursive: true })
@@ -30,6 +26,8 @@ export async function openStore(url: string): Promise<Store> {
   if (!url.includes(':memory:')) await client.execute('PRAGMA journal_mode = WAL').catch(() => undefined)
   await client.execute('PRAGMA busy_timeout = 5000')
   await client.execute('PRAGMA foreign_keys = ON')
+  // after a checkpoint the write-ahead log file shrinks back to at most 8 MB instead of keeping its largest size
+  await client.execute('PRAGMA journal_size_limit = 8388608').catch(() => undefined)
   const store: Store = {
     async all<T>(sql: string, args: unknown[] = []) {
       const r = await client.execute({ sql, args: args as InValue[] })

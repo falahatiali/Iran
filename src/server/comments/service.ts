@@ -30,6 +30,9 @@ import { readRetentionConfig, type RetentionConfig } from '../retention/config'
 import { tokenSigner } from '../retention/tokens'
 import { assignUsername } from '../accounts/usernames'
 import { passportService } from '../passport/service'
+import { createLogger } from '../log'
+
+const log = createLogger('accounts')
 
 const cityNames = new Map(cityIndex.map((c) => [c.slug, c.name]))
 
@@ -53,6 +56,9 @@ export const LIMITS = {
   sessionTtl: 400 * DAY,
   /** how often a used session writes its new expiry (and the browser gets a fresh cookie) */
   sessionRenewEvery: HOUR,
+  /** how long the reminder send log is kept: the admin page counts the last 30 days, and a day's message is never
+   * sent again once that day is over */
+  sendLogKeep: 90 * DAY,
   verifyTtl: 48 * HOUR,
   resetTtl: 30 * MIN,
   emailChangeTtl: 24 * HOUR,
@@ -117,13 +123,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
   /** Mail that must not fail the request (notices). Errors are logged without the address. */
   async function notify(to: string, mail: { subject: string; text: string; html: string }) {
-    try { await mailer.send({ to, ...mail }) } catch (e) { console.error('[accounts] notice mail failed:', e instanceof Error ? e.message : e) }
+    try { await mailer.send({ to, ...mail }) } catch (e) { log.error('notice mail failed', e) }
   }
   /** Mail the request depends on (a link): a failure is the reader's error to see. */
   async function sendOrFail(to: string, mail: { subject: string; text: string; html: string }) {
     if (mailer.name === 'disabled') throw new AppError('mail_unavailable')
     try { await mailer.send({ to, ...mail }) } catch (e) {
-      console.error('[accounts] mail send failed:', e instanceof Error ? e.message : e)
+      log.error('mail send failed', e)
       throw new AppError(e instanceof MailUnavailableError ? 'mail_unavailable' : 'mail_failed')
     }
   }
@@ -164,7 +170,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
         await mailer.send({ to: email, ...codeEmail({ code, minutes: LIMITS.codeTtl / MIN, siteUrl: config.siteUrl }) })
       } catch (e) {
         await db.codes.delete(id)
-        console.error('[comments] mail send failed:', e instanceof Error ? e.message : e)
+        log.error('code mail send failed', e)
         throw new AppError(e instanceof MailUnavailableError ? 'mail_unavailable' : 'mail_failed')
       }
       return { requestId: id, email, expiresAt: t + LIMITS.codeTtl, resendAt: t + LIMITS.resendAfter, reused: false }
@@ -415,6 +421,9 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await db.codes.deleteExpiredBefore(t - DAY)
       await db.sessions.deleteExpired(t)
       await db.tokens.deleteExpiredBefore(t - DAY)
+      await db.aiCache.pruneBefore(t)
+      await db.retention.pruneSendsBefore(t - LIMITS.sendLogKeep)
+      await db.maintain()
     },
   }
 

@@ -2,6 +2,26 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
+
+**Directive:** owner («بهینه‌سازی دیتابیس و لاگ‌ها»), after the site audit found no backup of readers' data, no alert when the site fails, and raw error messages sent to readers. Everything runs inside the app; nothing on the server changes. The how-to is `docs/OPERATIONS.md`.
+
+**Done in this pass**
+
+- **Backups.** `comments.db` and `engage.db` are copied once a day with `VACUUM INTO` into `backups/` beside them, each copy checked with `integrity_check`, the newest 14 kept (`src/server/db/backup.ts`, `backupScheduler.ts`). By hand: `npm run db:backup now | list | verify | restore`. A restore moves the replaced database aside instead of deleting it and refuses a damaged copy. The copies are on the same disk: an off-server copy is still to do.
+- **Errors.** The Nitro error handler returned the error's own message with status 200 (a malformed URL answered «Bad Request» as a 200). It now keeps the status and sends a fixed text; the message goes to the log only (`src/server/errorResponse.ts`).
+- **Logs.** One JSON logger with levels (`src/server/log`), which redacts e-mail addresses, IPs, tokens and secret-named fields. The twelve scattered `console` calls of the server go through it; failed housekeeping, which was silent, is now a warning. `LOG_LEVEL` sets the level.
+- **Database.** Migration `c0008` adds seven indexes: the housekeeping deleted by `expires_at`, `at` and `claimed_at` with a full scan of each table, and the two admin lists sorted a whole table by time. Housekeeping now also deletes expired AI cache rows (the function existed and was never called) and reminder send-log rows older than 90 days (the admin page counts 30), then runs `PRAGMA optimize` and a passive WAL checkpoint; the WAL file is capped at 8 MB after a checkpoint. `synchronous` stays at its safest setting on purpose: the site writes little, and readers' accounts matter more than a few milliseconds.
+- **Health and alerts.** `GET /healthz` (200 while both databases answer, 503 otherwise, never cached) for an uptime monitor. Server errors are mailed to `ADMIN_EMAILS`: the first at once, then at most one an hour (`src/server/alerts.ts`; `ERROR_ALERTS=off` to stop).
+
+**Measured.** Query plans of 34 real queries of the comments store were read with `EXPLAIN QUERY PLAN`; the seven that scanned a table are the ones indexed. Every other query already used an index.
+
+**Tests.** Unit: logger and redaction (10), error response (4), backup and restore round trip through the real store, rotation, same-night second run, broken source, damaged backup (8), alerts (6), health (3), upgrade of a c0007 database with rows to c0008 with query plans checked, send-log pruning on both storage adapters, and housekeeping as a whole. E2E (`e2e/ops.spec.ts`): `/healthz`, a malformed address as a 400 with the fixed text, and the site's own 404 page unchanged.
+
+**Left untouched on purpose:** `birthday_lookups` and `city_requests` are never deleted (owner's statistics); the admin pages; the `console` mail transport of development; the content database, whose queries already use its indexes and which is rebuilt on every start.
+
+**Left for the owner:** an uptime monitor pointed at `/healthz`; a copy of `/data/backups` off the server.
+
 ## 2026-12-11 — CI/CD: the post-deploy crawler leaves Cloudflare's own links alone
 
 **Directive:** owner (the first deploy of the new footer ended red). The deploy itself had finished and the site was healthy: 141 of 142 routes answered, and the one failure was `/cdn-cgi/l/email-protection` → 404. That path is not the app's. Cloudflare's email obfuscation rewrites the footer's `mailto:` into it on the live site, and the crawler followed it like a page.

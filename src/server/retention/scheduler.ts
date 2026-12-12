@@ -13,6 +13,9 @@ import { tokenSigner } from './tokens'
 import type { ReminderChannel } from '../../lib/retention/remind'
 import { anniversaryIndex } from '../following/anniversaries'
 import { followedAnniversaries } from '../following/reminders'
+import { createLogger } from '../log'
+
+const log = createLogger('retention')
 
 export const TICK_MS = 5 * 60_000
 const FIRST_RUN_MS = 30_000
@@ -45,6 +48,6 @@ export async function startRetentionScheduler(env: NodeJS.ProcessEnv = process.e
     repo: db.retention, notifiers, tokens: tokenSigner(await serviceSecret(db, config)), siteUrl: config.siteUrl, sendHour: r.sendHour,
     anniversaries: followedAnniversaries(db, anniversaryIndex()),
   })
-  console.info(`[retention] sender on: ${Object.keys(notifiers).join(', ')}, from ${r.sendHour}:00 Tehran`)
-  return repeat(() => job.run(), TICK_MS, FIRST_RUN_MS, (e) => console.error('[retention] run failed:', e instanceof Error ? e.message : e))
+  log.info('sender on', { channels: Object.keys(notifiers), sendHourTehran: r.sendHour })
+  return repeat(() => job.run(), TICK_MS, FIRST_RUN_MS, (e) => log.error('run failed', e))
 }

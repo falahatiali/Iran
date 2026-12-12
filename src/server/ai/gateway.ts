@@ -9,6 +9,7 @@ import { CircuitBreaker, withRetry, withTimeout } from './resilience'
 import { generateStructured, type StructuredSpec } from './structured'
 import type { AiCacheRepository } from '../comments/storage/types'
 import type { RateLimiter } from '../comments/rateLimit'
+import { createLogger } from '../log'
 
 export interface AiUseCase<I, T> extends Omit<StructuredSpec<T>, 'check'> {
   /** problems the schema cannot see, given the input (for example: ids that were not supplied) */
@@ -42,7 +43,8 @@ export interface AiGatewayDeps {
 }
 
 const HOUR = 3600_000
-const defaultLog = (e: AiLogEntry) => console.info(JSON.stringify(e))
+const aiLog = createLogger('ai')
+const defaultLog = ({ evt: _evt, ...e }: AiLogEntry) => (e.ok ? aiLog.info('call', e) : aiLog.warn('call failed', e))
 
 export function createAiGateway(d: AiGatewayDeps) {
   const { config } = d

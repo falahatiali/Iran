@@ -23,7 +23,7 @@ export function memoryStorage(): Storage {
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
-  const sends = new Map<string, { id: number; key: string; kind: SubscriptionKind; sentAt: number | null }>()
+  const sends = new Map<string, { id: number; key: string; kind: SubscriptionKind; claimedAt: number; sentAt: number | null }>()
   const findSub = (kind: SubscriptionKind, channel: SubscriptionChannel, address: string) =>
     [...subs.values()].find((x) => x.kind === kind && x.channel === channel && x.address === address)
   const tally = <T>(items: T[], key: (x: T) => string) => {
@@ -306,14 +306,15 @@ export function memoryStorage(): Storage {
           .filter((x) => x.id > afterId && x.kind === q.kind && (q.kind !== 'birthday' || q.days.some((d) => d.m === x.month && d.d === x.day)))
           .sort((a, b) => a.id - b.id).slice(0, limit).map(copy)
       },
-      async claim(id, key) {
+      async claim(id, key, at) {
         const sub = subs.get(id)
         if (!sub || sends.has(`${id}|${key}`)) return false
-        sends.set(`${id}|${key}`, { id, key, kind: sub.kind, sentAt: null })
+        sends.set(`${id}|${key}`, { id, key, kind: sub.kind, claimedAt: at, sentAt: null })
         return true
       },
       async markSent(id, key, at) { const e = sends.get(`${id}|${key}`); if (e) e.sentAt = at },
       async release(id, key) { const e = sends.get(`${id}|${key}`); if (e && e.sentAt == null) sends.delete(`${id}|${key}`) },
+      async pruneSendsBefore(t) { let n = 0; for (const [k, e] of sends) if (e.claimedAt < t) { sends.delete(k); n++ } return n },
       async stats(since) {
         return {
           subscriptions: tally([...subs.values()], (x) => `${x.kind}|${x.channel}`).map(({ item, count }) => ({ kind: item.kind, channel: item.channel, count })),
@@ -363,6 +364,7 @@ export function memoryStorage(): Storage {
         return { views: rows.filter((r) => r.kind === 'view').length, unmatched: rows.filter((r) => r.kind === 'unmatched').length }
       },
     },
+    async maintain() {},
     close() {},
   }
 }

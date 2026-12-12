@@ -362,6 +362,8 @@ export interface Storage {
   retention: RetentionRepository
   passport: PassportRepository
   cityRequests: CityRequestRepository
+  /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
+  maintain(): Promise<void>
   close(): void
 }
 
@@ -417,6 +419,8 @@ export interface RetentionRepository {
   /** gives a claim back after a send that failed, so a later run can try again */
   release(subscriptionId: number, key: string): Promise<void>
   stats(sentSince: number): Promise<RetentionStats>
+  /** forgets the send log of messages claimed before `time` (their day is long past); returns how many rows went */
+  pruneSendsBefore(time: number): Promise<number>
 }
 
 /* «گذرنامهٔ تاریخ»: the stamps a signed-in reader has earned, each with the time it was first earned.

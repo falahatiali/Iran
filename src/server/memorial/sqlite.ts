@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createClient, type Client, type InValue } from '@libsql/client'
 import type { MemorialRepo, Suggestion, SuggestionStatus } from './types'
+import { readerDbUrl } from '../db/paths'
 
 const MIGRATIONS: { version: string; up: string[] }[] = [{
   version: 'e0001_memorial',
@@ -18,12 +19,7 @@ const MIGRATIONS: { version: string; up: string[] }[] = [{
   ],
 }]
 
-export function engageDbUrl(env: NodeJS.ProcessEnv = process.env): string {
-  if (env.ENGAGE_DATABASE_URL) return env.ENGAGE_DATABASE_URL
-  const main = env.DATABASE_URL
-  if (main?.startsWith('file:')) return `file:${path.join(path.dirname(main.slice(5)), 'engage.db')}`
-  return `file:${path.resolve(process.cwd(), 'data/engage.db')}`
-}
+export const engageDbUrl = (env: NodeJS.ProcessEnv = process.env): string => readerDbUrl('engage', env)
 
 type Row = Record<string, unknown>
 const toSuggestion = (r: Row): Suggestion => ({
@@ -84,6 +80,7 @@ export async function sqliteRepo(url: string): Promise<MemorialRepo> {
     },
     async prune(before) {
       await db.batch([{ sql: 'DELETE FROM candle_marks WHERE at < ?', args: [before] }, { sql: 'DELETE FROM rate_events WHERE at < ?', args: [before] }], 'write')
+      await db.execute('PRAGMA optimize').catch(() => undefined)
     },
   }
 }

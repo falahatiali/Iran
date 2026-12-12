@@ -11,6 +11,9 @@ import type { Measure } from '../../lib/og/card'
 import { tehranToday } from '../../data/festivals/upcoming'
 import { cardFonts, resvgMeasure, type CardFonts, type ResvgClass } from '../og/resvg'
 import { birthdayDay } from './day'
+import { createLogger } from '../log'
+
+const log = createLogger('birthday')
 
 interface Engine { R: ResvgClass; font: CardFonts; measure: Measure }
 let engine: Promise<Engine> | null = null
@@ -62,7 +65,7 @@ export async function dayCardResponse(md: string, size: string, url: URL): Promi
       },
     })
   } catch (e) {
-    console.error('birthday card:', e instanceof Error ? e.message : e)
+    log.error('card render failed', e)
     return fallback()
   } finally { busy-- }
 }

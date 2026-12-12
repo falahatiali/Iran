@@ -43,6 +43,7 @@ export const CACHE_BY_PATH: Readonly<Record<string, CacheClass>> = {
   '/tg/**': 'private',
   '/calendar/**': 'calendar',
   '/card/**': 'card',
+  '/healthz': 'private',
   '/assets/**': 'immutable',
   '/fonts/**': 'longLived',
   '/media/**': 'longLived',

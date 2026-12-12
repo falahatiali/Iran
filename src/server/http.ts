@@ -7,6 +7,9 @@ import { createStorage } from './comments/storage'
 import { createService, type CommentsService, type RequestFacts } from './comments/service'
 import { AppError } from './comments/errors'
 import { randomToken, safeEqual } from './comments/crypto'
+import { createLogger, describeError } from './log'
+
+const log = createLogger('accounts')
 
 export type Fail = { ok: false; error: string; extra?: Record<string, number | string> }
 
@@ -26,8 +29,9 @@ export function service(): Promise<CommentsService> {
   servicePromise ??= (async () => {
     // Which database: decided once, in ./comments/storage/index.ts (COMMENTS_DB_DRIVER).
     const s = await createService({ storage: await createStorage(), mailer: createMailer(config.mail), config })
-    s.housekeeping().catch(() => undefined)
-    setInterval(() => s.housekeeping().catch(() => undefined), 6 * 3600_000).unref?.()
+    const keepHouse = () => s.housekeeping().catch((e) => log.warn('housekeeping failed', describeError(e)))
+    void keepHouse()
+    setInterval(() => { void keepHouse() }, 6 * 3600_000).unref?.()
     return s
   })()
   servicePromise.catch(() => { servicePromise = null })
@@ -109,7 +113,7 @@ export async function guard<T extends object>(fn: (s: CommentsService) => Promis
     return { ok: true, ...(await fn(s)) }
   } catch (e) {
     if (e instanceof AppError) return { ok: false, error: e.code, extra: e.extra }
-    console.error('[comments]', e)
+    log.error('server function failed', e)
     return { ok: false, error: 'server' }
   }
 }

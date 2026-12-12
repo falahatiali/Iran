@@ -278,6 +278,32 @@ test('a blocked reader loses sessions and cannot sign back in', async () => {
   await rejects(t.s.verifyCode('reader@example.com', t.lastCode(), t.req), 'blocked')
 })
 
+test('housekeeping: expired codes, sessions, cached texts and an old send log go; what is live stays', async () => {
+  const t = await setup()
+  const me = await signIn(t)
+  const db = t.storage
+  const start = Date.UTC(2026, 10, 12, 12)
+  await db.aiCache.put({ key: 'stale', useCase: 'u', value: 'x', createdAt: start, expiresAt: start + 1000 })
+  await db.aiCache.put({ key: 'fresh', useCase: 'u', value: 'y', createdAt: start, expiresAt: start + 200 * 24 * 3600_000 })
+  const sub = await db.retention.upsert({ kind: 'daily', channel: 'email', address: 'reader@example.com', month: null, day: null, at: start })
+  await db.retention.claim(sub.id, 'daily:old', start)
+  await db.retention.markSent(sub.id, 'daily:old', start)
+  t.tick(LIMITS.sendLogKeep + 24 * 3600_000)
+  const now = start + LIMITS.sendLogKeep + 24 * 3600_000
+  await db.retention.claim(sub.id, 'daily:recent', now)
+  await db.retention.markSent(sub.id, 'daily:recent', now)
+  await t.s.housekeeping()
+  assert.equal(await db.aiCache.get('stale', 0), null, 'an expired cached text is deleted, not only hidden')
+  assert.equal(await db.aiCache.get('fresh', now), 'y')
+  assert.deepEqual((await db.retention.stats(0)).sent, [{ kind: 'daily', count: 1 }])
+  assert.equal(await db.retention.claim(sub.id, 'daily:recent', now), false)
+  // the reader, their session (400 days) and the subscription are untouched
+  assert.equal((await db.users.findById(me.id))!.email, 'reader@example.com')
+  assert.equal((await db.sessions.listForUser(me.id)).length, 1)
+  assert.equal((await db.retention.find('daily', 'email', 'reader@example.com'))!.id, sub.id)
+  await t.s.housekeeping()
+})
+
 test('sanitizers', () => {
   assert.equal(normalizeEmail('A.B+c@Example.ORG'), 'a.b+c@example.org')
   for (const bad of ['', 'a', 'a@b', 'a@b.c', '<a@b.com>', 'a b@c.com', 'a@-b.com', 'x'.repeat(250) + '@a.com']) assert.equal(normalizeEmail(bad), null, bad)

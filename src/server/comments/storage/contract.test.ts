@@ -372,6 +372,32 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     db.close()
   })
 
+  test(`[${driver}] retention: an old send log is forgotten, a recent one and the subscription stay`, async () => {
+    const db = await fresh(driver)
+    const R = db.retention
+    const sub = await R.upsert({ kind: 'daily', channel: 'email', address: 'a@example.com', month: null, day: null, at: 1 })
+    assert.equal(await R.claim(sub.id, 'daily:old-sent', 100), true)
+    await R.markSent(sub.id, 'daily:old-sent', 101)
+    assert.equal(await R.claim(sub.id, 'daily:old-stuck', 150), true)
+    assert.equal(await R.claim(sub.id, 'daily:new', 300), true)
+    await R.markSent(sub.id, 'daily:new', 301)
+    assert.equal(await R.pruneSendsBefore(200), 2)
+    assert.equal(await R.pruneSendsBefore(200), 0)
+    assert.deepEqual((await R.stats(0)).sent, [{ kind: 'daily', count: 1 }])
+    assert.equal(await R.claim(sub.id, 'daily:new', 302), false, 'a kept row still guards its message')
+    assert.equal((await R.find('daily', 'email', 'a@example.com'))!.id, sub.id)
+    db.close()
+  })
+
+  test(`[${driver}] upkeep can run at any time, and the data is as it was`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('keep@example.com', 5)
+    await db.maintain()
+    await db.maintain()
+    assert.equal((await db.users.findByEmail('keep@example.com'))!.id, u.id)
+    db.close()
+  })
+
   test(`[${driver}] retention: one row per kind, channel and address; a send is claimed once; stats`, async () => {
     const db = await fresh(driver)
     const R = db.retention
