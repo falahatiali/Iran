@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, CityRequest, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, CityRequest, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -20,6 +20,7 @@ export function memoryStorage(): Storage {
   const favorites: (Favorite & { userId: number })[] = []
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
+  const games = new Map<number, Map<string, GameDay>>()
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
   const subs = new Map<number, Subscription>()
@@ -115,6 +116,7 @@ export function memoryStorage(): Storage {
         for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
         passport.delete(id)
+        games.delete(id)
       },
       async listForAdmin(q) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search))
@@ -333,6 +335,22 @@ export function memoryStorage(): Storage {
           .sort((a, b) => a.earnedAt - b.earnedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       },
       async clear(userId) { passport.delete(userId) },
+    },
+    games: {
+      async merge(userId, days) {
+        if (!users.has(userId) || !days.length) return
+        const m = games.get(userId) ?? new Map<string, GameDay>()
+        for (const x of days) {
+          const k = `${x.game} ${x.day}`, held = m.get(k)
+          if (!held || (x.done && !held.done) || (x.done === held.done && x.progress > held.progress)) m.set(k, { ...x })
+        }
+        games.set(userId, m)
+      },
+      async list(userId) {
+        return [...(games.get(userId) ?? new Map<string, GameDay>()).values()].map((x) => ({ ...x }))
+          .sort((a, b) => (a.game < b.game ? -1 : a.game > b.game ? 1 : a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
+      },
+      async clear(userId) { games.delete(userId) },
     },
     secrets: {
       async getOrCreate(name, value) { if (!secrets.has(name)) secrets.set(name, value); return secrets.get(name)! },

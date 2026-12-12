@@ -242,4 +242,20 @@ CREATE TABLE city_requests (
 CREATE INDEX city_requests_created ON city_requests (created_at);
 CREATE INDEX city_requests_city ON city_requests (city_slug)`,
   },
+  {
+    // The daily games on the account: one row per game and day a signed-in reader has played. Additive (blue/green
+    // safe); goes with the account.
+    version: 'c0008_game_days',
+    up: `
+CREATE TABLE game_days (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  game TEXT NOT NULL,
+  day TEXT NOT NULL,
+  progress INTEGER NOT NULL,
+  done INTEGER NOT NULL,
+  data TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, game, day)
+)`,
+  },
 ]
