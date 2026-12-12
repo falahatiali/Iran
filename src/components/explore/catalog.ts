@@ -69,6 +69,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، خیام، عطار' },
       { href: '/words', label: 'واژه‌نامهٔ تاریخ', hint: 'ساتراپ، اتابک، تیول، وقف و دیگر واژه‌ها' },
+      { href: '/women', label: 'بانوان ایران‌زمین', hint: 'زنان نام‌دار تاریخ ایران، با منبع' },
       { href: '/shahnameh', label: 'شاهنامه' },
       { href: '/cylinder', label: 'استوانهٔ کوروش' },
       { href: '/archives', label: 'بایگانی تخت‌جمشید' },

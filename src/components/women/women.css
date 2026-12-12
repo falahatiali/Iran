@@ -1,0 +1,29 @@
+/* «بانوان ایران‌زمین» */
+.wm-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.wm-kicker a { color: inherit; text-decoration: none; }
+.wm-h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 900; line-height: 1.5; text-wrap: balance; margin-block: .35rem 1rem; }
+.wm-lede, .wm-lede2 { line-height: 2; color: rgb(246 239 225 / .85); max-inline-size: 42rem; margin: 0; }
+.wm-lede2 { font-size: 1.2rem; color: var(--color-gold-bright); }
+.wm-group { margin-block-start: 2.5rem; }
+.wm-group h2 { font-size: 1.35rem; font-weight: 900; color: var(--color-gold-bright); margin: 0; }
+.wm-blurb { margin: .2rem 0 .9rem; color: rgb(246 239 225 / .65); }
+.wm-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.wm-list a { display: grid; grid-template-columns: 11rem 1fr; gap: .75rem; align-items: baseline; padding: .65rem 1rem; min-block-size: 2.75rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .12); color: inherit; text-decoration: none; }
+.wm-list a:hover, .wm-list a:focus-visible { border-color: var(--color-gold-bright); }
+.wm-list b { color: var(--color-gold-bright); }
+.wm-role { line-height: 1.9; color: rgb(246 239 225 / .8); }
+.wm-text { margin-block-start: 1.5rem; }
+.wm-text p { line-height: 2.1; margin: 0 0 1rem; }
+.wm-ours { margin-block: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .45); border-inline-start-width: 4px; }
+.wm-ours h2 { margin: 0 0 .4rem; font-size: 1rem; color: var(--color-gold); }
+.wm-ours p { margin: 0; line-height: 2; }
+.wm-see h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.wm-see ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.wm-see a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 36rem) { .wm-list a { grid-template-columns: 1fr; gap: 0; } }
+
+.wm-src h2 { font-size: 1rem; color: var(--color-gold); margin: 1.5rem 0 .4rem; }
+.wm-src ul { margin: 0; padding-inline-start: 1.2rem; line-height: 2; color: rgb(246 239 225 / .75); }
+.wm-src a { color: var(--color-gold-bright); text-decoration: underline; }
+.wm-pn { margin-block-start: 2rem; display: flex; justify-content: space-between; gap: 1rem; }
+.wm-pn a { color: var(--color-gold-bright); min-block-size: 2.75rem; display: inline-flex; align-items: center; }

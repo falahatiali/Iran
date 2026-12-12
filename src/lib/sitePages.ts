@@ -158,6 +158,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'واژه نامه واژه‌نامه معنی واژه ها ساتراپ اتابک تیول وقف خراج کاروانسرا قنات مشروطه اقطاع ایلخان glossary words meaning satrap atabeg waqf',
   },
   {
+    key: 'women', searchable: true,
+    fa: { path: '/women', label: 'بانوان ایران‌زمین', sub: 'زنان نام‌دار تاریخ ایران، هر کدام با منبع' },
+    keywords: 'بانوان زنان تاریخ ایران پوراندخت آزرمی‌دخت آتوسا گوهرشاد پروین اعتصامی فروغ فرخ‌زاد طاهره قرة‌العین تاج‌السلطنه women queens poets Iranian history',
+  },
+  {
     key: 'calendar', searchable: true,
     fa: { path: '/calendar', label: 'تقویم و ساعت', sub: 'تاریخ امروز، مناسبت‌ها، تبدیل تاریخ و ساعت شهرهای جهان' },
     keywords: 'تقویم تاریخ امروز مناسبت ها مناسبت‌ها تعطیلات رسمی تبدیل تاریخ شمسی میلادی قمری ساعت ساعت جهان تقویم ۱۴۰۵ calendar today date converter Persian calendar Solar Hijri world clock time.ir',

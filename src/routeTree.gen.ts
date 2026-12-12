@@ -99,6 +99,8 @@ import { Route as TodayDayRouteImport } from './routes/today/$day'
 import { Route as TodayDaftarRouteImport } from './routes/today/daftar'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
+import { Route as WomenIndexRouteImport } from './routes/women/index'
+import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
 import { Route as WordsSlugRouteImport } from './routes/words/$slug'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
@@ -596,6 +598,16 @@ const VersusIndexRoute = VersusIndexRouteImport.update({
   path: '/versus/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WomenIndexRoute = WomenIndexRouteImport.update({
+  id: '/women/',
+  path: '/women/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WomenSlugRoute = WomenSlugRouteImport.update({
+  id: '/women/$slug',
+  path: '/women/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WordsIndexRoute = WordsIndexRouteImport.update({
   id: '/words/',
   path: '/words/',
@@ -904,6 +916,7 @@ export interface FileRoutesByFullPath {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -922,6 +935,7 @@ export interface FileRoutesByFullPath {
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
+  '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1039,6 +1053,7 @@ export interface FileRoutesByTo {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/birthday': typeof BirthdayIndexRoute
@@ -1057,6 +1072,7 @@ export interface FileRoutesByTo {
   '/tg': typeof TgIndexRoute
   '/today': typeof TodayIndexRoute
   '/versus': typeof VersusIndexRoute
+  '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1177,6 +1193,7 @@ export interface FileRoutesById {
   '/today/$day': typeof TodayDayRoute
   '/today/daftar': typeof TodayDaftarRoute
   '/u/$username': typeof UUsernameRoute
+  '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/birthday/': typeof BirthdayIndexRoute
@@ -1195,6 +1212,7 @@ export interface FileRoutesById {
   '/tg/': typeof TgIndexRoute
   '/today/': typeof TodayIndexRoute
   '/versus/': typeof VersusIndexRoute
+  '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1316,6 +1334,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
     | '/birthday/'
@@ -1334,6 +1353,7 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/today/'
     | '/versus/'
+    | '/women/'
     | '/words/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -1451,6 +1471,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/women/$slug'
     | '/words/$slug'
     | '/admin'
     | '/birthday'
@@ -1469,6 +1490,7 @@ export interface FileRouteTypes {
     | '/tg'
     | '/today'
     | '/versus'
+    | '/women'
     | '/words'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -1588,6 +1610,7 @@ export interface FileRouteTypes {
     | '/today/$day'
     | '/today/daftar'
     | '/u/$username'
+    | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
     | '/birthday/'
@@ -1606,6 +1629,7 @@ export interface FileRouteTypes {
     | '/tg/'
     | '/today/'
     | '/versus/'
+    | '/women/'
     | '/words/'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -1718,6 +1742,7 @@ export interface RootRouteChildren {
   TodayDayRoute: typeof TodayDayRoute
   TodayDaftarRoute: typeof TodayDaftarRoute
   UUsernameRoute: typeof UUsernameRoute
+  WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
   BirthdayIndexRoute: typeof BirthdayIndexRoute
   CalendarIndexRoute: typeof CalendarIndexRoute
@@ -1734,6 +1759,7 @@ export interface RootRouteChildren {
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
   TodayIndexRoute: typeof TodayIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
+  WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
@@ -2412,6 +2438,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VersusIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/women/': {
+      id: '/women/'
+      path: '/women'
+      fullPath: '/women/'
+      preLoaderRoute: typeof WomenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/women/$slug': {
+      id: '/women/$slug'
+      path: '/women/$slug'
+      fullPath: '/women/$slug'
+      preLoaderRoute: typeof WomenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/words/': {
       id: '/words/'
       path: '/words'
@@ -2835,6 +2875,7 @@ const rootRouteChildren: RootRouteChildren = {
   TodayDayRoute: TodayDayRoute,
   TodayDaftarRoute: TodayDaftarRoute,
   UUsernameRoute: UUsernameRoute,
+  WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
   BirthdayIndexRoute: BirthdayIndexRoute,
   CalendarIndexRoute: CalendarIndexRoute,
@@ -2851,6 +2892,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehIndexRoute: ShahnamehIndexRoute,
   TodayIndexRoute: TodayIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
+  WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
