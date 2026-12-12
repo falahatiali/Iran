@@ -18,6 +18,7 @@ import { isLocaleEnabled } from '../../lib/locales'
 import { ogImage } from '../../lib/og/card'
 import { FavoriteButton } from '../../components/account/FavoriteButton'
 import { FollowButton } from '../../components/following/FollowButton'
+import { ContinueRoad } from '../../components/road/ContinueRoad'
 
 export const Route = createFileRoute('/king/$slug')({
   loader: ({ params }) => getRuler({ data: params.slug }),
@@ -161,6 +162,7 @@ function KingPage() {
             )}
           </nav>
 
+          <ContinueRoad road={k.road} />
           <Sources sources={k.sources} />
         </div>
       </article>

@@ -5,6 +5,7 @@ import { RulerCard } from '../../components/RulerCard'
 import { InterleavedTimeline } from '../../components/Timeline'
 import { DynastyMap } from '../../components/DynastyMap'
 import { Sources } from '../../components/Sources'
+import { ContinueRoad } from '../../components/road/ContinueRoad'
 import { Reveal, PageTransition } from '../../components/Reveal'
 import { Divider } from '../../components/Ornament'
 import { eraNames, fa, range } from '../../lib/format'
@@ -70,7 +71,7 @@ export const Route = createFileRoute('/dynasty/$slug')({
 })
 
 function DynastyPage() {
-  const { dynasty: d, rulers, events, sources, extent, prev, next } = Route.useLoaderData()
+  const { dynasty: d, rulers, events, sources, extent, prev, next, road } = Route.useLoaderData()
   return (
     <PageTransition>
       <header className="relative overflow-hidden girih-bg border-b border-gold/15">
@@ -136,6 +137,7 @@ function DynastyPage() {
         <p className="text-ivory/55 mb-10">پادشاهان (طلایی) و رویدادها (رنگ دودمان) به ترتیب زمان؛ رویدادهای کلیدی پررنگ‌ترند.</p>
         <InterleavedTimeline rulers={rulers} events={events} accent={d.accent} />
 
+        <ContinueRoad road={road} />
         <Sources sources={sources} />
 
         <nav aria-label="دودمان قبلی و بعدی" className="mt-16 grid sm:grid-cols-2 gap-4">

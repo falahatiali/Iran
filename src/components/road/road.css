@@ -1,0 +1,26 @@
+/* «ادامهٔ راه»: arched doors in the colours of the site's night pages. */
+.cr { margin-block: 3.5rem 0; }
+.cr-h { font-size: 1.5rem; font-weight: 900; color: var(--color-gold); margin-block-end: 1.25rem; }
+.cr-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.cr-door { display: grid; align-content: start; gap: .35rem; padding: 2.25rem 1.25rem 1.25rem; min-block-size: 11rem;
+  border: 1px solid rgb(217 180 90 / .35); border-radius: 6rem 6rem 1rem 1rem; background: rgb(246 239 225 / .05);
+  text-decoration: none; color: inherit; transition: border-color .2s, background-color .2s; }
+a.cr-door:hover, a.cr-door:focus-visible { border-color: var(--color-gold-bright); background: rgb(246 239 225 / .09); }
+.cr-label { font-size: .8rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.cr-title { font-size: 1.3rem; font-weight: 900; line-height: 1.6; color: inherit; text-decoration: none; }
+.cr-years { font-size: .85rem; color: rgb(246 239 225 / .65); }
+.cr-line { font-size: .92rem; line-height: 1.9; color: rgb(246 239 225 / .8); }
+.cr-next { text-decoration: underline; text-decoration-color: rgb(217 180 90 / .5); text-underline-offset: .3em; min-block-size: 2.75rem; display: inline-flex; align-items: center; }
+.cr-journey .cr-title:hover { color: var(--color-gold-bright); }
+.cr-together { margin-block-start: 1.5rem; }
+.cr-list { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.cr-list a { display: grid; gap: .15rem; padding: .85rem 1rem; min-block-size: 2.75rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .14);
+  text-decoration: none; color: inherit; }
+.cr-list a:hover, .cr-list a:focus-visible { border-color: var(--color-gold); }
+.cr-list b { font-weight: 800; }
+.cr-list span { font-size: .85rem; color: rgb(246 239 225 / .7); }
+@media (prefers-color-scheme: light) {
+  .cr-label { color: #7a5710; }
+  .cr-door { background: #fffaf0; }
+  .cr-years, .cr-line, .cr-list span { color: #4a5573; }
+}
