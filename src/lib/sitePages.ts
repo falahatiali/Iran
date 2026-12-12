@@ -148,6 +148,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'گذرنامه پاسپورت مهر مُهر نشان دستاورد پیشرفت دودمان دوران passport stamps badges progress achievements',
   },
   {
+    key: 'medals', searchable: true,
+    fa: { path: '/medals', label: 'نشان‌های دودمانی', sub: 'برای هر دودمان یک نشان: مفرغ، سیم و زر' },
+    keywords: 'نشان نشان‌ها نشان ها مدال دودمان مفرغ سیم زر افتخار دستاورد پیشرفت medals badges honours dynasty',
+  },
+  {
     key: 'provinces', searchable: true,
     fa: { path: '/provinces', label: 'ایران من: سی‌ویک استان', sub: 'هر استان یک صفحه: مرکز، جمعیت و تاریخش در پرونده‌های سایت' },
     keywords: 'استان استان‌ها ایران من شهر تهران اصفهان فارس خراسان آذربایجان province provinces',

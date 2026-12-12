@@ -2,6 +2,26 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-12 — «نشان‌های دودمانی»: a medal for each dynasty, in three grades, for readers with an account
+
+**Directive:** owner. Honours in the spirit of national orders, given to registered readers: one medal per dynasty, a design true to each, a hall that shows all of them and what earns each, a graceful unlock, dedicated pages. (The proposal was shown first; the owner said go ahead.)
+
+**How they relate to the passport.** Nothing parallel. A medal's grade is worked out from the passport's stamps (a dynasty read = bronze; half its rulers = silver; all of them, at most twelve = gold), so the 13 passport badges stay as they are and the stamps are counted once. Two grand medals follow from the others: Ferdowsi (bronze in every dynasty) and Cyrus (gold in every dynasty).
+
+**Done in this pass**
+
+- **47 + 2 medals** with a name and the real thing each is modelled on (Chogha Zanbil, the seven walls of Ecbatana, the rosette of Persepolis, the Seleucid anchor, the Parthian bow, the Sasanian crown, the tomb of Ismail the Samanid, the tower of Qabus, the Band-e Amir weir, the Ghazni and Jam minarets, the dome of Nizam al-Mulk, Soltaniyeh, Goharshad, the Blue Mosque, Sheikh Lotfollah, the Naderi cap, the Arg of Karim Khan, the lion and sun, the Shahyad…). Drawn in code, in three tones of a metal, with a rim by era; no image files.
+- **The hall** `/medals` and **a page per medal** `/medals/<id>` (modelled on what it is, the three grades with their numbers, the rulers to read, neighbours in time). A guest sees every medal closed and «n نشان آمادهٔ توست» if they sign up.
+- **The unlock:** a card at the bottom of the screen (never over the page, no focus taken); the medal turns over like a coin, takes its metal, a ring of light leaves it. Stills with reduced motion.
+- **Account:** table `medal_awards` (migration `c0011_medals`, additive), computed on the server from the account's passport, highest grade kept, a raise is shown again.
+- **`MedalsTeaser`:** a small self-contained card for the home page; it is not placed on any page yet.
+- A line on `/passport` leads to the hall; `/medals` is in the sitemap and the search, the single medal pages are `noindex`.
+
+**Tests.** Unit: rules and catalog coverage (11), text (3), service on both adapters (8), storage contract (medals, deletion with the account). e2e: guest hall and pages, clean hydration of a medal page opened directly, sign-up with reading, grades rising, sign-out.
+
+**Left for the owner (names and motifs still to be confirmed, marked `review` in the catalog):** the Caliphate (Tarikhaneh mosque), Alavids (forest and sea of Tabaristan), Sajids (gate of Barda), Hasanwayhids (Taq-e Bostan), Qutlughkhanids (Turkan Khatun's crown), Kartids (Friday mosque of Herat), Chobanids (Tabriz arch), Hotakis (Kandahar citadel), Islamic Republic (Mount Damavand, chosen because it belongs to no side).
+**Not done:** stage two (readers propose corrections, admins decide, an email at each step); placing the teaser on the home page (left to the home page thread); no analytics event for unlocks (owner's decision); the passport's 13 badges keep their name «نشان», which now sits beside the medals.
+
 ## 2026-12-12 — Database and logs: backups, safe errors, one logger, housekeeping
 
 **Directive:** owner («بهینه‌سازی دیتابیس و لاگ‌ها»), after the site audit found no backup of readers' data, no alert when the site fails, and raw error messages sent to readers. Everything runs inside the app; nothing on the server changes. The how-to is `docs/OPERATIONS.md`.

@@ -100,4 +100,4 @@ export const PRIVATE_PATHS: readonly string[] = [
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/']
+export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/', '/medals/']

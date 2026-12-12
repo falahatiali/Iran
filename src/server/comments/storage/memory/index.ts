@@ -1,6 +1,6 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, CityRequest, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -21,6 +21,7 @@ export function memoryStorage(): Storage {
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
   const games = new Map<number, Map<string, GameDay>>()
+  const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
@@ -117,6 +118,7 @@ export function memoryStorage(): Storage {
         for (let i = favorites.length - 1; i >= 0; i--) if (favorites[i].userId === id) favorites.splice(i, 1)
         for (let i = follows.length - 1; i >= 0; i--) if (follows[i].a === id || follows[i].b === id) follows.splice(i, 1)
         passport.delete(id)
+        medals.delete(id)
         games.delete(id)
         caravan.delete(id)
       },
@@ -338,6 +340,26 @@ export function memoryStorage(): Storage {
           .sort((a, b) => a.earnedAt - b.earnedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       },
       async clear(userId) { passport.delete(userId) },
+    },
+    medals: {
+      async raise(userId, grades, at) {
+        if (!users.has(userId) || !grades.length) return
+        const m = medals.get(userId) ?? new Map<string, MedalAward>()
+        for (const g of grades) {
+          const held = m.get(g.medalId)
+          if (!held || g.grade > held.grade) m.set(g.medalId, { medalId: g.medalId, grade: g.grade, awardedAt: at, seenAt: null })
+        }
+        medals.set(userId, m)
+      },
+      async list(userId) {
+        return [...(medals.get(userId)?.values() ?? [])].map((a) => ({ ...a }))
+          .sort((a, b) => a.awardedAt - b.awardedAt || (a.medalId < b.medalId ? -1 : a.medalId > b.medalId ? 1 : 0))
+      },
+      async markSeen(userId, medalIds, at) {
+        const m = medals.get(userId)
+        for (const id of medalIds) { const a = m?.get(id); if (a && a.seenAt == null) a.seenAt = at }
+      },
+      async clear(userId) { medals.delete(userId) },
     },
     games: {
       async merge(userId, days) {

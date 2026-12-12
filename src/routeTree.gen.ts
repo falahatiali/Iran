@@ -67,6 +67,8 @@ import { Route as FestivalsSlugRouteImport } from './routes/festivals/$slug'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
+import { Route as MedalsIndexRouteImport } from './routes/medals/index'
+import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
 import { Route as NameSlugRouteImport } from './routes/name/$slug'
 import { Route as PassportIndexRouteImport } from './routes/passport/index'
@@ -414,6 +416,16 @@ const LibrarySaadiRoute = LibrarySaadiRouteImport.update({
   path: '/library/saadi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MedalsIndexRoute = MedalsIndexRouteImport.update({
+  id: '/medals/',
+  path: '/medals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedalsSlugRoute = MedalsSlugRouteImport.update({
+  id: '/medals/$slug',
+  path: '/medals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NameIndexRoute = NameIndexRouteImport.update({
   id: '/name/',
   path: '/name/',
@@ -751,6 +763,7 @@ export interface FileRoutesByFullPath {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -766,6 +779,7 @@ export interface FileRoutesByFullPath {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -864,6 +878,7 @@ export interface FileRoutesByTo {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -879,6 +894,7 @@ export interface FileRoutesByTo {
   '/civilizations': typeof CivilizationsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
   '/library': typeof LibraryIndexRoute
+  '/medals': typeof MedalsIndexRoute
   '/name': typeof NameIndexRoute
   '/passport': typeof PassportIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
@@ -980,6 +996,7 @@ export interface FileRoutesById {
   '/festivals/$slug': typeof FestivalsSlugRoute
   '/king/$slug': typeof KingSlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/medals/$slug': typeof MedalsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
@@ -995,6 +1012,7 @@ export interface FileRoutesById {
   '/civilizations/': typeof CivilizationsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/medals/': typeof MedalsIndexRoute
   '/name/': typeof NameIndexRoute
   '/passport/': typeof PassportIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -1097,6 +1115,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
@@ -1112,6 +1131,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
+    | '/medals/'
     | '/name/'
     | '/passport/'
     | '/shahnameh/'
@@ -1210,6 +1230,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
@@ -1225,6 +1246,7 @@ export interface FileRouteTypes {
     | '/civilizations'
     | '/festivals'
     | '/library'
+    | '/medals'
     | '/name'
     | '/passport'
     | '/shahnameh'
@@ -1325,6 +1347,7 @@ export interface FileRouteTypes {
     | '/festivals/$slug'
     | '/king/$slug'
     | '/library/saadi'
+    | '/medals/$slug'
     | '/name/$slug'
     | '/place/$slug'
     | '/province/$slug'
@@ -1340,6 +1363,7 @@ export interface FileRouteTypes {
     | '/civilizations/'
     | '/festivals/'
     | '/library/'
+    | '/medals/'
     | '/name/'
     | '/passport/'
     | '/shahnameh/'
@@ -1436,6 +1460,7 @@ export interface RootRouteChildren {
   FestivalsSlugRoute: typeof FestivalsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
+  MedalsSlugRoute: typeof MedalsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
@@ -1448,6 +1473,7 @@ export interface RootRouteChildren {
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
+  MedalsIndexRoute: typeof MedalsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
   PassportIndexRoute: typeof PassportIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
@@ -1901,6 +1927,20 @@ declare module '@tanstack/react-router' {
       path: '/library/saadi'
       fullPath: '/library/saadi'
       preLoaderRoute: typeof LibrarySaadiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medals/': {
+      id: '/medals/'
+      path: '/medals'
+      fullPath: '/medals/'
+      preLoaderRoute: typeof MedalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medals/$slug': {
+      id: '/medals/$slug'
+      path: '/medals/$slug'
+      fullPath: '/medals/$slug'
+      preLoaderRoute: typeof MedalsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/name/': {
@@ -2376,6 +2416,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsSlugRoute: FestivalsSlugRoute,
   KingSlugRoute: KingSlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
+  MedalsSlugRoute: MedalsSlugRoute,
   NameSlugRoute: NameSlugRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
@@ -2388,6 +2429,7 @@ const rootRouteChildren: RootRouteChildren = {
   CivilizationsIndexRoute: CivilizationsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
+  MedalsIndexRoute: MedalsIndexRoute,
   NameIndexRoute: NameIndexRoute,
   PassportIndexRoute: PassportIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
