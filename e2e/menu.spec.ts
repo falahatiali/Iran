@@ -161,7 +161,7 @@ test('phone: «فهرست» opens every section in a sheet; it marks the current
   const sheet = page.getByRole('dialog', { name: 'فهرست سایت' })
   await expect(sheet).toBeVisible()
   await expect(sheet.getByRole('button', { name: 'بستن فهرست' })).toBeFocused()
-  await expect(sheet.getByRole('heading')).toHaveText(['از آغاز تا امروز', 'رویدادهای کلیدی', 'ادبیات و اسناد', 'جشن‌ها و جاها', 'سفر من', 'تو در تاریخ', 'هر روز', 'دربارهٔ سایت'])
+  await expect(sheet.getByRole('heading')).toHaveText(['از آغاز تا امروز', 'رویدادهای کلیدی', 'دوره‌ها و سال‌ها', 'ادبیات و اسناد', 'مردم، واژه‌ها و پول', 'جشن‌ها و جاها', 'سفر من', 'تو در تاریخ', 'هر روز', 'دربارهٔ سایت'])
   const hrefs = await sheet.getByRole('link').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''))
   for (const h of [...MAJOR, '/today', '/', '/explore', '/about']) expect(hrefs, h).toContain(h)
   expect(new Set(hrefs).size, 'a page is listed once').toBe(hrefs.length)
