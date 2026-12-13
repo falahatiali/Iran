@@ -105,7 +105,21 @@ took. `suspicionOf` turns these into a mark for one right answer; one sign alone
 calculator is what honest people do). The marks add up in a running number that falls by two with every solve.
 
 - At 6 the traveller gets one friendly warning, and keeps the points.
-- After the warning, a solve marked 4 or more earns no points and costs 10 more.
+- After the warning, a solve marked 4 or more earns no points and costs 10 more. So does a solve marked 3 while the
+  running number is still at 6 or more: a pattern that goes on, even when each solve alone is light.
+
+Time is read against a pace for each kind of puzzle and level (`paceMs`: what a quick person needs). Right at the
+first try in less than half of it, or within it after leaving the tab, adds to the mark. One such solve is nothing;
+a run of them is what asking a chat machine for every answer looks like.
+
+The clipboard trap. With each puzzle the server also sends its twin (`decoyFor`): the same kind, other numbers,
+another answer. When anything in the puzzle card is copied, the clipboard gets the twin as plain text and not the
+puzzle on screen. Whoever then sends the twin's answer solved the copied text somewhere else: the answer is wrong
+like any other, the traveller is warned at once, and from the second time 10 points go. The marks of a puzzle are
+kept in the tab's session storage so that a reload does not wipe them. The landing page and the privacy section say
+that copied text is not the player's own puzzle. The pouring puzzle has no twin (it has many right answers).
+
+What this cannot see: a photo of the screen given to a machine. For that there is only the pace and the pattern.
 - The admin sees the number, the warning, the points taken and the three marks on each attempt, and can forgive:
   suspicion, warning and penalty go back to nothing.
 

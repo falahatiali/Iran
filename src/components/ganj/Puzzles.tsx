@@ -45,6 +45,28 @@ export const how = (view: PuzzleView): string[] => (
       : HOW[view.kind]
 )
 
+/** A puzzle as plain text, for the clipboard. The page hands this the decoy and never the puzzle on screen. */
+export function plain(intro: string, view: PuzzleView): string {
+  const n = (v: number | string) => fa(v)
+  const body = ((): string[] => {
+    switch (view.kind) {
+      case 'cipher': return [view.text, `الفبا: ${[...view.alphabet].join(' ')}`]
+      case 'lock': return [`رمز ${n(view.digits)} رقم دارد، از ${n(view.range[0])} تا ${n(view.range[1])}، بی رقم تکراری. حدس‌ها از چپ به راست:`, ...view.clues.map((c) => `${[...c.guess].map(n).join(' ')} : ${n(c.exact)} سر جای خود، ${n(c.near)} در جای دیگر`)]
+      case 'scales': return [...view.grid.map((row, r) => `${row.map(signName).join(' + ')} = ${n(view.rows[r])}`), `جمع ستون‌ها: ${view.cols.map((c) => (c == null ? '؟' : n(c))).join('، ')}`]
+      case 'guards': return view.says.map((x) => `${view.guards[x.who]}: ${x.text}`)
+      case 'skins': return [`گنجایش مشک‌ها: ${view.caps.map(n).join('، ')}. آب آغاز: ${view.start.map(n).join('، ')}. خواسته: ${n(view.target)} پیمانه با دست‌بالا ${n(view.pours)} بار ریختن.`]
+      case 'bridge': return view.people.map((x) => `${x.name}: ${n(x.minutes)} دقیقه`)
+      case 'seal': return [...view.clues, `رقم‌ها: ${view.items.map((g) => `${g.name} ${n(g.digit)}`).join('، ')}`]
+      case 'paths': return view.grid.map((row) => row.map((v) => (v == null ? '■' : n(v))).join(' '))
+      case 'ages': return view.clues
+      case 'cycles': return view.clues
+      case 'tiles': return [`ردیف‌ها: ${view.rows.map((r) => r.map(n).join(' ')).join(' | ')}`, `ستون‌ها: ${view.cols.map((r) => r.map(n).join(' ')).join(' | ')}`]
+      case 'zebra': return [`نفرها: ${view.people.join('، ')}`, ...view.cats.map((c) => `${c.name}: ${c.items.join('، ')}`), ...view.clues]
+    }
+  })()
+  return [intro, ask(view), ...how(view), ...body].join('\n')
+}
+
 const Go = ({ busy, off, children = 'پاسخ را بفرست' }: { busy: boolean; off?: boolean; children?: ReactNode }) => (
   <button type="submit" className="gj-btn" disabled={busy || off}>{busy ? 'در حال سنجیدن…' : children}</button>
 )

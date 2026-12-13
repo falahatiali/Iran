@@ -18,6 +18,9 @@ needs to be.
 - Fair play: time to solve plus three yes-or-no marks from the page (copied, left the tab, pasted). A warning
   first, then no points for such a stop and ten taken away. The admin sees it all and can forgive.
 - Migration `c0015_ganj_mode`, additive. Details in `docs/ganjnameh.md`.
+- Stronger fair play for answers brought from a chat machine: text copied from a puzzle is its twin with another
+  answer, and that answer gives the player away; time is read against a pace for each kind and level; a pattern that
+  goes on after the warning costs points. The privacy section of `/about` says what is kept.
 
 ## 2026-12-13 — «گنج‌نامه»: all seven khans, and a card on the home page
 

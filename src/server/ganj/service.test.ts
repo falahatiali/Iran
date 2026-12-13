@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { GEAR, HINTS_PER_KHAN, KHANS, SIG, STAGE_COUNT, TITLES, effectiveLevel } from '../../lib/ganj/types'
 import { eachDriver, registered, rejects, setup, type T } from '../accounts/testkit'
-import { GANJ, GANJ_SECRET, pointsOf, puzzleFor, suspicionOf } from './service'
+import { GANJ, GANJ_SECRET, decoyFor, paceMs, pointsOf, puzzleFor, suspicionOf } from './service'
 import { STAGE_DEFS } from './stages'
 
 /** what only the server can work out: the answer of the stop a traveller stands on */
@@ -233,8 +233,11 @@ eachDriver((it, driver) => {
   })
 
   it('ganj: fair play: one mark alone is nothing, a pattern is warned once, and only after the warning are points taken', async () => {
-    const base = { ms: 10 * MINUTE, minMs: 20_000, level: 2, firstTry: true, sig: 0 }
-    assert.deepEqual([suspicionOf(base), suspicionOf({ ...base, sig: SIG.away }), suspicionOf({ ...base, sig: SIG.copied | SIG.away }), suspicionOf({ ...base, ms: 5_000 }), suspicionOf({ ...base, ms: 40_000 }), suspicionOf({ ...base, sig: 7 })], [0, 1, 4, 3, 1, 6])
+    const base = { ms: 10 * MINUTE, minMs: 20_000, kind: 'cipher' as const, level: 2, firstTry: true, sig: 0 }
+    assert.deepEqual([suspicionOf(base), suspicionOf({ ...base, sig: SIG.away }), suspicionOf({ ...base, sig: SIG.copied | SIG.away }), suspicionOf({ ...base, ms: 5_000 }), suspicionOf({ ...base, ms: 40_000 }), suspicionOf({ ...base, sig: 7 })], [0, 1, 4, 3, 2, 6])
+    // right at the first try within a quick person's time is nothing by itself; after leaving the tab it counts
+    assert.equal(paceMs('cipher', 2), 240_000)
+    assert.deepEqual([suspicionOf({ ...base, ms: 200_000 }), suspicionOf({ ...base, ms: 200_000, sig: SIG.away }), suspicionOf({ ...base, ms: 200_000, sig: SIG.away, firstTry: false })], [0, 2, 1])
     const t = await setup(driver)
     const honest = await registered(t), other = await registered(t, 'second@example.com'), admin = await registered(t, 'admin@example.com')
     await t.s.ganjStart(honest.me)
@@ -270,6 +273,55 @@ eachDriver((it, driver) => {
     assert.equal(hall.length, 2)
     assert.ok(hall[0].score >= hall[1].score)
     assert.ok(hall.every((h) => h.finderNo === null && !('email' in h) && !('userId' in h)))
+  })
+
+  it('ganj: the text that goes to the clipboard is another puzzle, and its answer gives the traveller away', async () => {
+    const t = await setup(driver)
+    const { me } = await registered(t), admin = (await registered(t, 'admin@example.com')).me
+    const first = (await t.s.ganjStart(me)).state
+    assert.ok(first.decoy && first.puzzle)
+    assert.equal(first.decoy.kind, first.puzzle.kind)
+    assert.notDeepEqual(first.decoy, first.puzzle)
+    const secret = await t.storage.secrets.getOrCreate(GANJ_SECRET, 'never-used')
+    const decoy = decoyFor(secret, me.id, 1, 0, 1)!
+    assert.deepEqual(decoy.view, first.decoy)
+    assert.notEqual(decoy.answer, await answerOf(t, me.id))
+    // the first time: a wrong answer like any other, and a warning
+    t.tick(10 * MINUTE)
+    const one = await t.s.ganjAnswer(me, { answer: decoy.answer, sig: SIG.copied | SIG.away })
+    assert.deepEqual([one.result, one.notice, one.trap, one.state.caution, one.state.score], ['wrong', 'warn', true, 1, 0])
+    assert.ok(one.state.lockedUntil)
+    // the second time it costs points
+    t.tick(2 * MINUTE)
+    const two = await t.s.ganjAnswer(me, { answer: decoy.answer })
+    assert.deepEqual([two.result, two.notice, two.trap, two.state.caution], ['wrong', 'deduct', true, 2])
+    const p = (await t.storage.ganj.getPlayer(me.id))!
+    assert.deepEqual([p.warned, p.penalty, p.suspicion], [true, GANJ.fine, 2 * GANJ.trap])
+    assert.deepEqual((await t.s.adminGanjAttempts(admin)).attempts.map((a) => [a.ok, a.sig]), [[false, SIG.decoy], [false, SIG.decoy | SIG.copied | SIG.away]])
+    // an ordinary wrong answer is only wrong, and the right answer is still right
+    t.tick(10 * MINUTE)
+    const three = await t.s.ganjAnswer(me, { answer: 'این پاسخ درست نیست' })
+    assert.deepEqual([three.result, three.notice, three.trap], ['wrong', undefined, undefined])
+    t.tick(40 * MINUTE)
+    assert.equal((await t.s.ganjAnswer(me, { answer: await answerOf(t, me.id) })).result, 'right')
+    // every stop of the road has a decoy with another answer, but for the pouring puzzle
+    for (const d of STAGE_DEFS) {
+      const real = puzzleFor(secret, me.id, d.id, 0, d.level), fake = decoyFor(secret, me.id, d.id, 0, d.level)
+      if (d.kind === 'skins') { assert.equal(fake, null); continue }
+      assert.ok(fake && !real.judge(fake.answer) && !fake.judge(real.answer), `stop ${d.id}`)
+    }
+  })
+
+  it('ganj: a pattern that goes on after the warning costs points even when each solve alone is light', async () => {
+    const t = await setup(driver)
+    const { me } = await registered(t)
+    await t.s.ganjStart(me, { mode: 2 })
+    // the hard road: every stop is level 2 or more. Right at the first try, fifty seconds after opening, after leaving the tab
+    const solve = async () => { t.tick(50_000); return t.s.ganjAnswer(me, { answer: await answerOf(t, me.id), sig: SIG.away }) }
+    const notices: (string | undefined)[] = []
+    for (let i = 0; i < 12; i++) notices.push((await solve()).notice)
+    assert.equal(notices.indexOf('warn'), 5, 'each such solve is marked 3 and two are forgotten: the sixth brings the warning')
+    assert.ok(notices.slice(6).every((n) => n === 'deduct'))
   })
 
   it('ganj: the road goes with the account', async () => {

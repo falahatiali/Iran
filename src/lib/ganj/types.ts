@@ -57,8 +57,9 @@ export const levelName = (level: number) => (level <= 1 ? 'خیلی ساده' : 
 export const TITLES = ['نوسفر', 'رهرو', 'درّه‌پیما', 'گردنه‌گذر', 'برف‌پیما', 'غارنورد', 'تالارنشین', 'گنج‌یاب'] as const
 export const titleOf = (stage: number) => TITLES[Math.min(TITLES.length - 1, Math.max(0, Math.floor((stage - 1) / STOPS)))]
 /** what the page tells the server with an answer, as bits: the puzzle's text was copied, the tab was left while the
- * puzzle was open, the answer was pasted in. Only these three yes-or-no marks travel, never any text. */
-export const SIG = { copied: 1, away: 2, pasted: 4 } as const
+ * puzzle was open, the answer was pasted in. Only these three yes-or-no marks travel, never any text. The fourth,
+ * `decoy`, is set by the server alone: the answer sent was the answer of the copy that goes to the clipboard. */
+export const SIG = { copied: 1, away: 2, pasted: 4, decoy: 8 } as const
 /** hints («چراغ») a traveller may spend in one khan */
 export const HINTS_PER_KHAN = 3
 
@@ -91,6 +92,8 @@ export interface GanjState {
   seals: { khan: number; name: string; digit: number }[]
   intro: string
   puzzle: PuzzleView | null
+  /** what the clipboard gets when the puzzle is copied: the same kind of puzzle with another answer */
+  decoy: PuzzleView | null
   /** the tale told after the last solved stop, and what it put in the pack */
   tale: string | null
   prize: GanjPrize | null

@@ -7,7 +7,7 @@ import { randomToken } from '../comments/crypto'
 import type { SessionUser } from '../comments/service'
 import type { GanjPlayer, GanjSetting, GanjStage } from '../comments/storage/types'
 import type { AccountContext } from '../accounts/context'
-import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STAGE_COUNT, STOPS, effectiveLevel, khanOf, titleOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjHallRow, type GanjPrize, type GanjPublic, type GanjState, type PuzzleView } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STAGE_COUNT, STOPS, effectiveLevel, khanOf, titleOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjHallRow, type GanjPrize, type GanjPublic, type GanjState, type PuzzleKind, type PuzzleView } from '../../lib/ganj/types'
 import { makePuzzle, type Made } from './puzzles'
 import { seeded } from './rng'
 import { STAGE_DEFS } from './stages'
@@ -24,16 +24,22 @@ export const GANJ = {
   /** fair play: the running suspicion at which a traveller is warned (once), the mark of one solve from which,
    * after the warning, that solve earns nothing, and the points taken away with it */
   warnAt: 6, deductFrom: 4, fine: 10,
+  /** what the answer of the copied text is worth: a warning at once, and points the next time */
+  trap: 6,
 } as const
 
 /** How much one right answer looks like an answer brought from elsewhere. It reads only what the server measured
  * (the time) and three yes-or-no marks from the page. One mark alone is small: leaving the tab for a calculator or
  * solving fast is what honest people do. Copying the puzzle, leaving and coming back with the answer in a minute is
  * what this is for. */
-export function suspicionOf(a: { ms: number; minMs: number; level: number; firstTry: boolean; sig: number }): number {
+export function suspicionOf(a: { ms: number; minMs: number; kind: PuzzleKind; level: number; firstTry: boolean; sig: number }): number {
   let s = 0
+  const pace = paceMs(a.kind, a.level)
+  // faster than reading it; or right at the first try in less than half of what a quick person needs; or right at
+  // the first try within a quick person's time after having been away
   if (a.ms < a.minMs) s += 3
-  else if (a.firstTry && a.level >= 2 && a.ms < a.minMs * 3) s += 1
+  else if (a.firstTry && a.level >= 2 && a.ms < pace / 2) s += 2
+  else if (a.firstTry && a.level >= 2 && a.ms < pace && a.sig & SIG.away) s += 1
   if (a.sig & SIG.copied) s += 2
   if (a.sig & SIG.away) s += 1
   if (a.sig & SIG.pasted) s += 2
@@ -64,6 +70,27 @@ export function puzzleFor(secret: string, userId: number, stage: number, variant
     : makePuzzle(def.kind, rng, level, six(secret, gearLabel(userId, khanOf(stage))), { flavor: def.flavor })
 }
 
+/** The copy that goes to the clipboard when the puzzle's text is copied: the same kind of puzzle with other numbers
+ * and another answer. Whoever sends this answer solved the copied text and not the puzzle on the page. The pouring
+ * puzzle has many right answers and is left out. */
+export function decoyFor(secret: string, userId: number, stage: number, variant: number, level: number): Made | null {
+  const def = STAGE_DEFS[stage - 1]
+  if (def.kind === 'skins') return null
+  const real = puzzleFor(secret, userId, stage, variant, level)
+  for (let k = 0; k < 4; k++) {
+    const rng = seeded(secret, `${puzzleLabel(userId, stage, variant, level)}:decoy:${k}`)
+    const m = def.final
+      ? makePuzzle(def.kind, rng, level, six(secret, sealLabel(userId)), { items: SEALS, word: 'مُهر' })
+      : makePuzzle(def.kind, rng, level, six(secret, gearLabel(userId, khanOf(stage))), { flavor: def.flavor })
+    if (!real.judge(m.answer) && !m.judge(real.answer)) return m
+  }
+  return null
+}
+
+/** how long a quick person needs for a kind of puzzle at level 1, in seconds; a level multiplies it */
+const PACE: Record<PuzzleKind, number> = { cipher: 120, lock: 90, scales: 90, guards: 90, skins: 60, bridge: 90, seal: 90, paths: 60, ages: 90, cycles: 60, tiles: 90, zebra: 150 }
+export const paceMs = (kind: PuzzleKind, level: number) => PACE[kind] * level * 1000
+
 export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
   const { db, now, rl } = ctx
   let secret: Promise<string> | null = null
@@ -81,8 +108,19 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     let m = made.get(label)
     if (!m) {
       m = puzzleFor(await key(), userId, row.stage, row.variant, level)
-      if (made.size >= 300) made.delete(made.keys().next().value!)
+      if (made.size >= 600) made.delete(made.keys().next().value!)
       made.set(label, m)
+    }
+    return m
+  }
+  const decoys = new Map<string, Made | null>()
+  const decoyOf = async (userId: number, row: GanjStage, level: number): Promise<Made | null> => {
+    const label = puzzleLabel(userId, row.stage, row.variant, level)
+    let m = decoys.get(label)
+    if (m === undefined) {
+      m = decoyFor(await key(), userId, row.stage, row.variant, level)
+      if (decoys.size >= 600) decoys.delete(decoys.keys().next().value!)
+      decoys.set(label, m)
     }
     return m
   }
@@ -111,7 +149,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
 
   async function view(userId: number, player: GanjPlayer | null): Promise<GanjState> {
     const t = now()
-    if (!player) return { started: false, stage: 0, khan: 1, pos: 1, finished: false, mode: 1, level: 0, score: 0, title: titleOf(1), caution: 0, finderNo: null, road: [], gear: [], seals: [], intro: '', puzzle: null, tale: null, prize: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
+    if (!player) return { started: false, stage: 0, khan: 1, pos: 1, finished: false, mode: 1, level: 0, score: 0, title: titleOf(1), caution: 0, finderNo: null, decoy: null, road: [], gear: [], seals: [], intro: '', puzzle: null, tale: null, prize: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
     const all = await db.ganj.listStages(userId)
     const secret = await key()
     const finished = player.stage > STAGE_COUNT
@@ -125,17 +163,17 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     const hintsUsed = rows.reduce((s, r) => s + r.hints, 0)
     const last = all.filter((r) => r.solvedAt != null).reduce<GanjStage | null>((best, r) => (!best || r.stage > best.stage ? r : best), null)
     const row = all.find((r) => r.stage === player.stage && r.solvedAt == null)
-    let puzzle: PuzzleView | null = null, hints: string[] = [], closed = false, level = 0
+    let puzzle: PuzzleView | null = null, decoy: PuzzleView | null = null, hints: string[] = [], closed = false, level = 0
     if (row) {
       const set = (await settings())[row.stage - 1]
       closed = set.closed
       level = effectiveLevel(set.level, player.mode)
-      if (!closed) { const m = await puzzleOf(userId, row, level); puzzle = m.view; hints = m.hints.slice(0, row.hints) }
+      if (!closed) { const m = await puzzleOf(userId, row, level); puzzle = m.view; hints = m.hints.slice(0, row.hints); decoy = (await decoyOf(userId, row, level))?.view ?? null }
     }
     return {
       started: true, stage: player.stage, khan, pos: finished ? STOPS + 1 : player.stage - first, finished, mode: player.mode, level, score: scoreOf(player, all), title: titleOf(player.stage), caution: player.penalty > 0 ? 2 : player.warned ? 1 : 0,
       finderNo: finished ? finderNumbers(await db.ganj.listPlayers()).get(userId) ?? null : null, road, gear, seals,
-      intro: row ? STAGE_DEFS[row.stage - 1].intro : '', puzzle, tale: last ? STAGE_DEFS[last.stage - 1].tale : null, prize: last ? prizeOf(last.stage) : null,
+      intro: row ? STAGE_DEFS[row.stage - 1].intro : '', puzzle, decoy, tale: last ? STAGE_DEFS[last.stage - 1].tale : null, prize: last ? prizeOf(last.stage) : null,
       lockedUntil: row?.lockedUntil != null && row.lockedUntil > t ? row.lockedUntil : null, wrong: row?.wrong ?? 0,
       hintsLeft: Math.max(0, HINTS_PER_KHAN - hintsUsed), hints, closed, now: t,
     }
@@ -188,7 +226,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       return { state: await view(u.id, next) }
     },
 
-    async ganjAnswer(user: SessionUser | null, input: { answer?: unknown; sig?: unknown }): Promise<{ result: 'right' | 'wrong' | 'locked' | 'closed' | 'done'; notice?: 'warn' | 'deduct'; state: GanjState }> {
+    async ganjAnswer(user: SessionUser | null, input: { answer?: unknown; sig?: unknown }): Promise<{ result: 'right' | 'wrong' | 'locked' | 'closed' | 'done'; notice?: 'warn' | 'deduct'; trap?: true; state: GanjState }> {
       const u = must(user)
       const answer = typeof input?.answer === 'string' ? input.answer : ''
       if (!answer.trim() || answer.length > 400) throw new AppError('invalid_input')
@@ -207,13 +245,16 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const level = effectiveLevel(set.level, player.mode)
       const ok = (await puzzleOf(u.id, row, level)).judge(answer)
       const ms = Math.max(0, t - Math.max(row.openedAt, row.lockedUntil ?? 0))
-      const sig = (Number.isInteger(input?.sig) ? Number(input.sig) : 0) & (SIG.copied | SIG.away | SIG.pasted)
+      // the answer of the text that goes to the clipboard: this traveller solved the copy, somewhere else
+      const trapped = !ok && !!(await decoyOf(u.id, row, level))?.judge(answer)
+      const sig = ((Number.isInteger(input?.sig) ? Number(input.sig) : 0) & (SIG.copied | SIG.away | SIG.pasted)) | (trapped ? SIG.decoy : 0)
       await db.ganj.addAttempt({ userId: u.id, stage: player.stage, at: t, ok, ms, sig })
       if (ok) {
         // fair play: a warning first, and only after it a solve that looks brought from elsewhere earns nothing
-        const mark = suspicionOf({ ms, minMs: def.minMs, level, firstTry: row.wrong === 0, sig })
+        const mark = suspicionOf({ ms, minMs: def.minMs, kind: def.kind, level, firstTry: row.wrong === 0, sig })
         const suspicion = Math.max(0, player.suspicion + mark - 2)
-        const deduct = player.warned && mark >= GANJ.deductFrom
+        // after the warning: a solve that looks brought from elsewhere, or a lighter one while the pattern goes on
+        const deduct = player.warned && (mark >= GANJ.deductFrom || (mark >= GANJ.deductFrom - 1 && player.suspicion >= GANJ.warnAt))
         const warn = !player.warned && suspicion >= GANJ.warnAt
         await db.ganj.putStage(u.id, { ...row, solvedAt: t, lockedUntil: null, points: deduct ? 0 : pointsOf(level, row.wrong, row.hints) })
         const next = player.stage + 1
@@ -230,8 +271,12 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const streak = row.streak + 1
       const renew = streak >= GANJ.cool.length
       await db.ganj.putStage(u.id, { ...row, wrong: row.wrong + 1, streak: renew ? 0 : streak, variant: renew ? row.variant + 1 : row.variant, lockedUntil: t + GANJ.cool[Math.min(streak, GANJ.cool.length) - 1] })
-      await db.ganj.putPlayer({ ...player, lastAt: t })
-      return { result: 'wrong', state: await view(u.id, player) }
+      const after: GanjPlayer = trapped
+        ? { ...player, lastAt: t, suspicion: player.suspicion + GANJ.trap, warned: true, penalty: player.penalty + (player.warned ? GANJ.fine : 0) }
+        : { ...player, lastAt: t }
+      await db.ganj.putPlayer(after)
+      if (trapped) hallCache = null
+      return { result: 'wrong', ...(trapped ? { notice: player.warned ? 'deduct' as const : 'warn' as const, trap: true as const } : {}), state: await view(u.id, after) }
     },
 
     /** the travellers with the most points; the finders carry their number (no account needed) */

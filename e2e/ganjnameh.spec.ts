@@ -44,6 +44,16 @@ test('a traveller takes the pack, sees the first puzzle, and a wrong answer lock
   await expect(page.locator('.gj-how')).toContainText('نمونه')
   await expect(page.locator('.gj-score')).toContainText('نوسفر')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('نامهٔ پدربزرگ')
+  // what the clipboard gets is not the letter on the page but its twin
+  const letter = (await page.locator('.gj-letter').textContent())!
+  const taken = await page.evaluate(() => {
+    const e = new ClipboardEvent('copy', { bubbles: true, cancelable: true, clipboardData: new DataTransfer() })
+    document.querySelector('.gj-letter')!.dispatchEvent(e)
+    return { text: e.clipboardData!.getData('text/plain'), stopped: e.defaultPrevented }
+  })
+  expect(taken.stopped).toBe(true)
+  expect(taken.text.length).toBeGreaterThan(80)
+  expect(taken.text).not.toContain(letter)
   // nothing the page received holds the answer: the letter is still in cipher
   await page.locator('#gj-cipher').fill('این پاسخ درست نیست')
   await page.getByRole('button', { name: 'پاسخ را بفرست' }).click()

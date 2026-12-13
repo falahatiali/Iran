@@ -1,5 +1,5 @@
 /* «راه»: the game itself. The road scene on top, the puzzle of the stage the traveller stands on, and the pack. */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ClipboardEvent } from 'react'
 import { Link } from '@tanstack/react-router'
 import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STOPS, levelName, type GanjState } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
@@ -9,7 +9,7 @@ import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { RoadScene, STOPS_X, Tool } from './art'
-import { ask, Board, how } from './Puzzles'
+import { ask, Board, how, plain } from './Puzzles'
 import './ganj.css'
 
 const ERRORS: Record<string, string> = {
@@ -18,6 +18,12 @@ const ERRORS: Record<string, string> = {
   blocked: 'این حساب بسته شده است.',
   network: 'به سرور نرسیدم. اینترنت را ببین و دوباره بزن.',
 }
+const NOTICES = {
+  warn: ['یک یادآوری دوستانه', 'گنج‌نامه بازیِ فکر خود توست. چند پاسخ آخر نشانه‌هایی داشت که انگار پاسخ از جای دیگری آمده است، مثلاً بسیار زود رسید یا پس از کپی‌کردن معما و رفتن به صفحه‌ای دیگر. این بار فقط یادآوری است. اگر باز هم ببینیم، آن منزل امتیاز نمی‌گیرد و ۱۰ امتیاز هم کم می‌شود. اگر اشتباه از ماست، ببخش و راهت را برو.'],
+  deduct: ['این منزل امتیازی نگرفت', 'پاسخ این منزل نشانه‌های کمک از بیرون داشت. برای همین امتیاز این منزل داده نشد و ۱۰ امتیاز هم کم شد. راه باز است و منزل‌های بعدی مثل همیشه امتیاز دارند.'],
+  'trap-warn': ['این پاسخِ معمای تو نبود', 'متنی که از این صفحه کپی می‌شود معمای خودت نیست، معمای دیگری است با پاسخی دیگر. پاسخی که فرستادی پاسخ همان متن کپی‌شده بود، یعنی معما جای دیگری حل شده است. این بار فقط یادآوری است. اگر تکرار شود ۱۰ امتیاز کم می‌شود. معمای روی صفحه را با فکر خودت حل کن.'],
+  'trap-deduct': ['۱۰ امتیاز کم شد', 'باز هم پاسخِ متن کپی‌شده فرستاده شد، نه پاسخ معمای خودت. برای همین ۱۰ امتیاز کم شد. معمای روی صفحه را با کاغذ و مداد حل کن.'],
+} as const
 const say = (code: string) => ERRORS[code] ?? 'کار پیش نرفت. دوباره بزن.'
 
 function wait(ms: number): string {
@@ -33,7 +39,7 @@ export function GanjGame() {
   const [result, setResult] = useState<'right' | 'wrong' | null>(null)
   const [left, setLeft] = useState(0)
   const [mode, setMode] = useState(1)
-  const [notice, setNotice] = useState<'warn' | 'deduct' | null>(null)
+  const [notice, setNotice] = useState<'warn' | 'deduct' | 'trap-warn' | 'trap-deduct' | null>(null)
   const [easing, setEasing] = useState(false)
   // fair play: three yes-or-no marks about the puzzle on the page, sent with the answer and cleared with each new puzzle
   const sig = useRef(0)
@@ -63,13 +69,28 @@ export function GanjGame() {
   }, [lockedUntil, take])
 
   const puzzleKey = state?.puzzle ? `${state.stage}:${JSON.stringify(state.puzzle)}` : ''
+  // the marks of a puzzle outlive a reload of the page (a phone often reloads a tab that was left)
+  const sigKey = puzzleKey ? `gj-sig:${[...puzzleKey].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7)}` : ''
+  const mark = useCallback((bit: number) => {
+    sig.current |= bit
+    try { if (sigKey) sessionStorage.setItem(sigKey, String(sig.current)) } catch { /* no storage: the marks live as long as the page */ }
+  }, [sigKey])
   useEffect(() => {
     sig.current = 0
-    if (!puzzleKey) return
-    const away = () => { if (document.visibilityState === 'hidden') sig.current |= SIG.away }
+    if (!sigKey) return
+    try { sig.current = Number(sessionStorage.getItem(sigKey)) || 0 } catch { /* no storage */ }
+    const away = () => { if (document.visibilityState === 'hidden') mark(SIG.away) }
     document.addEventListener('visibilitychange', away)
     return () => document.removeEventListener('visibilitychange', away)
-  }, [puzzleKey])
+  }, [sigKey, mark])
+  // what leaves the page by the clipboard is not this traveller's puzzle but its twin with another answer
+  const decoy = state?.decoy ?? null, intro = state?.intro ?? ''
+  const copied = useCallback((e: ClipboardEvent<HTMLElement>) => {
+    mark(SIG.copied)
+    if (!decoy || (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) return
+    e.preventDefault()
+    e.clipboardData.setData('text/plain', plain(intro, decoy))
+  }, [decoy, intro, mark])
 
   // keep the traveller in sight on a narrow screen
   const stage = state?.started ? state.pos : 0
@@ -93,7 +114,7 @@ export function GanjGame() {
     if (!r.ok) { setError(say(r.error)); return }
     take(r.state)
     if (r.result === 'right' || r.result === 'wrong') setResult(r.result)
-    if (r.result === 'right') setNotice(r.notice ?? null)
+    setNotice(r.notice ? (r.trap ? `trap-${r.notice}` : r.notice) : null)
   }
   async function ease() {
     if (!state || state.mode === 0) return
@@ -128,11 +149,9 @@ export function GanjGame() {
 
       {error && <p className="gj-error" role="alert">{error}</p>}
       {notice && (
-        <div className={`gj-notice is-${notice}`} role="alert">
-          <b>{notice === 'warn' ? 'یک یادآوری دوستانه' : 'این منزل امتیازی نگرفت'}</b>
-          <p>{notice === 'warn'
-            ? 'گنج‌نامه بازیِ فکر خود توست. چند پاسخ آخر نشانه‌هایی داشت که انگار پاسخ از جای دیگری آمده است، مثلاً بسیار زود رسید یا پس از کپی‌کردن معما و رفتن به صفحه‌ای دیگر. این بار فقط یادآوری است. اگر باز هم ببینیم، آن منزل امتیاز نمی‌گیرد و ۱۰ امتیاز هم کم می‌شود. اگر اشتباه از ماست، ببخش و راهت را برو.'
-            : 'پاسخ این منزل نشانه‌های کمک از بیرون داشت. برای همین امتیاز این منزل داده نشد و ۱۰ امتیاز هم کم شد. راه باز است و منزل‌های بعدی مثل همیشه امتیاز دارند.'}</p>
+        <div className={`gj-notice is-${notice.replace('trap-', '')}`} role="alert">
+          <b>{NOTICES[notice][0]}</b>
+          <p>{NOTICES[notice][1]}</p>
           <button type="button" className="gj-btn is-quiet" onClick={() => setNotice(null)}>فهمیدم</button>
         </div>
       )}
@@ -161,7 +180,7 @@ export function GanjGame() {
         </section>
       ) : (
         <div className="gj-cols">
-          <section className="gj-card gj-puzzle" aria-live="polite" onCopy={() => { sig.current |= SIG.copied }}>
+          <section className="gj-card gj-puzzle" aria-live="polite" onCopy={copied} onCut={copied}>
             {won && prize ? (
               <div className="gj-won">
                 <div className="gj-prize"><Tool id={prize.id} size={84} /></div>
@@ -194,7 +213,7 @@ export function GanjGame() {
                     <span>تا {wait(left)} دیگر نمی‌توانی پاسخ بدهی. در این فاصله روی کاغذ فکر کن.</span>
                   </div>
                 ) : result === 'wrong' ? <p className="gj-locked" role="status"><b>پاسخ درست نبود.</b></p> : null}
-                <fieldset className="gj-board" disabled={left > 0} key={puzzleKey} onPaste={() => { sig.current |= SIG.pasted }}>
+                <fieldset className="gj-board" disabled={left > 0} key={puzzleKey} onPaste={() => mark(SIG.pasted)}>
                   <Board view={state.puzzle} send={send} busy={busy} gear={state.gear} />
                 </fieldset>
                 {state.hints.length > 0 && <ul className="gj-hints">{state.hints.map((h) => <li key={h}>{h}</li>)}</ul>}

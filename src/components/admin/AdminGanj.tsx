@@ -148,7 +148,7 @@ export function AdminGanj() {
             {log.length === 0 && <tr><td colSpan={5}>هنوز پاسخی نیامده است.</td></tr>}
             {log.map((a, i) => (
               <tr key={i}><td>{when(a.at)}</td><td>{a.name || fa(a.userId)}</td><td>{stop(a.stage)}</td>
-                <td>{a.ok ? <span className="ag-chip is-ok">درست</span> : <span className="ag-chip is-off">غلط</span>} {a.fast && <span className="ag-chip is-warn">بسیار تند</span>} {(a.sig & 1) > 0 && <span className="ag-chip is-warn">کپی معما</span>} {(a.sig & 2) > 0 && <span className="ag-chip">ترک صفحه</span>} {(a.sig & 4) > 0 && <span className="ag-chip">چسباندن پاسخ</span>}</td><td>{span(a.ms)}</td></tr>
+                <td>{a.ok ? <span className="ag-chip is-ok">درست</span> : <span className="ag-chip is-off">غلط</span>} {a.fast && <span className="ag-chip is-warn">بسیار تند</span>} {(a.sig & 8) > 0 && <span className="ag-chip is-off">پاسخِ متن کپی‌شده</span>} {(a.sig & 1) > 0 && <span className="ag-chip is-warn">کپی معما</span>} {(a.sig & 2) > 0 && <span className="ag-chip">ترک صفحه</span>} {(a.sig & 4) > 0 && <span className="ag-chip">چسباندن پاسخ</span>}</td><td>{span(a.ms)}</td></tr>
             ))}
           </tbody>
         </table>
