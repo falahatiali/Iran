@@ -44,10 +44,18 @@ function Cipher({ view, send, busy }: BoardProps<'cipher'>) {
 }
 
 function Lock({ view, send, busy }: BoardProps<'lock'>) {
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState<string[]>(() => Array<string>(view.digits).fill(''))
+  const places = [...Array(view.digits).keys()]
+  const type = (i: number, raw: string, form: HTMLElement | null) => {
+    const d = raw.replace(/[^\d۰-۹]/g, '').slice(-1)
+    setCode(code.map((x, k) => (k === i ? d : x)))
+    if (d) form?.querySelector<HTMLInputElement>(`[data-place="${i + 1}"]`)?.focus()
+  }
   return (
-    <form onSubmit={(e) => { e.preventDefault(); send(code) }}>
+    <form onSubmit={(e) => { e.preventDefault(); send(code.join('')) }}>
+      <p className="gj-fine">رقم‌ها را از چپ به راست بخوان: جای ۱ در سمت چپ است. رقم‌های رمز از {fa(view.range[0])} تا {fa(view.range[1])} هستند.</p>
       <ul className="gj-clues">
+        <li className="gj-places" aria-hidden="true"><span className="gj-digits" dir="ltr">{places.map((i) => <i key={i}>جای {fa(i + 1)}</i>)}</span></li>
         {view.clues.map((c) => (
           <li key={c.guess}>
             <span className="gj-digits" dir="ltr">{[...c.guess].map((d, i) => <b key={i}>{fa(d)}</b>)}</span>
@@ -59,9 +67,16 @@ function Lock({ view, send, busy }: BoardProps<'lock'>) {
         ))}
       </ul>
       <p className="gj-fine">«سر جای خود»: رقم در رمز هست و جایش هم درست است. «در جای دیگر»: رقم در رمز هست ولی جایش درست نیست.</p>
-      <label className="gj-label" htmlFor="gj-lock">رمز {fa(view.digits)}رقمی</label>
-      <input id="gj-lock" className="gj-input gj-code" dir="ltr" inputMode="numeric" value={code} maxLength={view.digits} onChange={(e) => setCode(e.target.value.replace(/[^\d۰-۹]/g, ''))} autoComplete="off" />
-      <Go busy={busy} off={code.length !== view.digits} />
+      <p className="gj-label">رمز {fa(view.digits)}رقمی، به همان ترتیب حدس‌ها</p>
+      <div className="gj-digits gj-answer" dir="ltr">
+        {places.map((i) => (
+          <label key={i}>
+            <input id={i === 0 ? 'gj-lock' : undefined} data-place={i} className="gj-input" inputMode="numeric" maxLength={2} value={code[i]} onChange={(e) => type(i, e.target.value, e.currentTarget.form)} autoComplete="off" aria-label={`رقم جای ${fa(i + 1)} از چپ`} />
+            <i>جای {fa(i + 1)}</i>
+          </label>
+        ))}
+      </div>
+      <Go busy={busy} off={code.some((x) => !x)} />
     </form>
   )
 }

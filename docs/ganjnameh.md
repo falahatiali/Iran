@@ -32,7 +32,9 @@ from the site's world (Rostam and Ardashir Babakan stand guard at the same gate)
 The twelve kinds of puzzle (`src/server/ganj/puzzles.ts`, `moulds2.ts`):
 
 - `cipher`: a sentence in a shifted alphabet; from level 3 each word is also written backwards.
-- `lock`: a code of 3, 4 or 5 different digits from "right digit, right place" clues; higher levels keep fewer clues.
+- `lock`: a code of 3, 4 or 5 different digits from "right digit, right place" clues; level 1 uses only the digits
+  1 to 6, higher levels keep fewer clues. The board numbers the places from the left over the guesses and under the
+  answer boxes, because digits run left to right inside a right-to-left page.
 - `scales`: a grid of signs with row and column sums; find each sign's digit.
 - `guards`: each always lies or always tells the truth; who lies, and who holds the key.
 - `skins`: three water skins, measure an exact amount by pouring.

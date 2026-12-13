@@ -196,3 +196,6 @@
 .gj-tc, .gj-tr { gap: .55rem; }
 .gj-zebra { inline-size: 100%; }
 .gj-zebra li { display: grid; grid-template-columns: minmax(5.5rem, auto) repeat(auto-fit, minmax(6.5rem, 1fr)); }
+.gj-digits i { display: grid; place-items: center; inline-size: 2.5rem; font-style: normal; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.gj-answer label { display: grid; justify-items: center; gap: .2rem; }
+.gj-answer .gj-input { inline-size: 2.5rem; min-block-size: 2.9rem; padding: 0; text-align: center; font-size: 1.35rem; font-weight: 900; }

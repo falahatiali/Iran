@@ -3,7 +3,7 @@
 
 export type PuzzleView =
   | { kind: 'cipher'; text: string; alphabet: string }
-  | { kind: 'lock'; digits: number; clues: { guess: string; exact: number; near: number }[] }
+  | { kind: 'lock'; digits: number; range: [number, number]; clues: { guess: string; exact: number; near: number }[] }
   | { kind: 'scales'; symbols: string[]; grid: string[][]; rows: number[]; cols: (number | null)[] }
   | { kind: 'guards'; guards: string[]; says: { who: number; text: string }[] }
   | { kind: 'skins'; caps: number[]; start: number[]; target: number; pours: number }

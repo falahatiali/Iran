@@ -61,9 +61,9 @@ function cipher(r: Rng, level: number, flavor = 0): Made {
 }
 
 /* ---------- ۲. صندوقچهٔ قفل‌دار: a code from wrong guesses ---------- */
-function codes(len: number): string[] {
+function codes(len: number, lo: number, hi: number): string[] {
   const out: string[] = []
-  const go = (s: string) => { if (s.length === len) { out.push(s); return } for (let d = 0; d < 10; d++) if (!s.includes(String(d))) go(s + d) }
+  const go = (s: string) => { if (s.length === len) { out.push(s); return } for (let d = lo; d <= hi; d++) if (!s.includes(String(d))) go(s + d) }
   go('')
   return out
 }
@@ -74,7 +74,9 @@ const feedback = (code: string, guess: string) => {
 }
 function lock(r: Rng, level: number): Made {
   const len = level >= 4 ? 5 : level <= 1 ? 3 : 4
-  const all = codes(len)
+  // the first level uses only the digits 1 to 6: a sixth of the codes, and every clue says more
+  const [lo, hi] = level <= 1 ? [1, 6] : [0, 9]
+  const all = codes(len, lo, hi)
   const code = r.pick(all)
   let left = all
   const clues: string[] = []
@@ -96,7 +98,7 @@ function lock(r: Rng, level: number): Made {
     if (all.filter((c) => others.every((o) => feedback(c, o) === feedback(code, o))).length === 1) clues.splice(clues.indexOf(g), 1)
   }
   return {
-    view: { kind: 'lock', digits: len, clues: r.shuffle(clues).map((g) => { const f = feedback(code, g); return { guess: g, exact: Math.floor(f / 10), near: f % 10 } }) },
+    view: { kind: 'lock', digits: len, range: [lo, hi], clues: r.shuffle(clues).map((g) => { const f = feedback(code, g); return { guess: g, exact: Math.floor(f / 10), near: f % 10 } }) },
     judge: (a) => digitsOnly(a) === code,
     answer: code,
     solution: code,
