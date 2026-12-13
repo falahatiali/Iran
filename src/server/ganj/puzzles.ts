@@ -151,12 +151,14 @@ const HEROES = ['رستم', 'اردشیر بابکان', 'آرش', 'گردآفر
 interface World { liar: boolean[]; key: number }
 interface Saying { type: number; text: string; holds: (w: World) => boolean }
 function guards(r: Rng, level: number): Made {
-  const n = level >= 2 ? 6 : 5
+  // three guards who speak plainly at the first level, then one more a level and harder sentences, up to six
+  const n = [3, 4, 5, 6, 6][Math.min(5, Math.max(1, level)) - 1]
+  const kinds = level <= 1 ? 4 : level === 2 ? 5 : 8
   const names = r.sample(HEROES, n)
   const worlds: World[] = []
   for (let m = 0; m < 1 << n; m++) for (let k = 0; k < n; k++) worlds.push({ liar: Array.from({ length: n }, (_, i) => !!(m & (1 << i))), key: k })
   const q = (i: number) => `«${names[i]}»`
-  const saying = (me: number): Saying => { const type = r.int(8); return { type, ...say(me, type) } }
+  const saying = (me: number): Saying => { const type = r.int(kinds); return { type, ...say(me, type) } }
   const say = (me: number, type: number): Omit<Saying, 'type'> => {
     const other = () => { let x = r.int(n); while (x === me) x = r.int(n); return x }
     switch (type) {
@@ -173,7 +175,7 @@ function guards(r: Rng, level: number): Made {
   for (;;) {
     const truth: World = { liar: Array.from({ length: n }, () => r.int(5) < 2), key: r.int(n) }
     const liars = truth.liar.filter(Boolean).length
-    if (liars < 2 || liars > n - 2) continue
+    if (n <= 4 ? liars < 1 || liars > n - 1 : liars < 2 || liars > n - 2) continue
     const says: { who: number; s: Saying }[] = []
     for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) {
       let s = saying(i)
@@ -196,7 +198,7 @@ function guards(r: Rng, level: number): Made {
       solution: `دروغ‌گویان: ${names.filter((_, i) => truth.liar[i]).join('، ')}. کلید نزد ${names[truth.key]}.`,
       hints: [
         'هر نگهبان یا همیشه راست می‌گوید یا همیشه دروغ. اگر کسی دربارهٔ دیگری حرف زده، آن دو را با هم بسنج: یک فرض بگذار و ببین به ناسازگاری می‌رسد یا نه.',
-        'از جمله‌ای آغاز کن که شمار دروغ‌گویان را می‌گوید یا دو نفر را هم‌سرشت می‌خواند. این جمله‌ها بیشترین راه را می‌بندند.',
+        level <= 1 ? 'فرض کن یکی راست می‌گوید و ببین حرف‌های دیگران با آن جور درمی‌آید یا نه. اگر جور نشد، او دروغ‌گوست.' : 'از جمله‌ای آغاز کن که شمار دروغ‌گویان را می‌گوید یا دو نفر را هم‌سرشت می‌خواند. این جمله‌ها بیشترین راه را می‌بندند.',
       ],
     }
   }
@@ -317,7 +319,7 @@ function bridge(r: Rng, level: number): Made {
 /* ---------- ۷. مُهر دامنه: the order of the six tools ---------- */
 const ORDINAL = ['یکم', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم']
 export interface MouldOptions { flavor?: number; items?: { id: string; name: string }[]; word?: string }
-function seal(r: Rng, _level: number, digits: number[], opt: MouldOptions = {}): Made {
+function seal(r: Rng, level: number, digits: number[], opt: MouldOptions = {}): Made {
   const things = opt.items ?? GEAR, word = opt.word ?? 'ابزار'
   const hung = word === 'ابزار' ? 'آویخته' : 'نشسته', line = word === 'ابزار' ? 'ریسمان' : 'ردیف'
   const n = things.length
@@ -345,6 +347,13 @@ function seal(r: Rng, _level: number, digits: number[], opt: MouldOptions = {}):
   const truths = r.shuffle(pool.filter((c) => c.holds(order)))
   const clues: Clue[] = []
   let left = perms
+  // the gentle levels say outright where some of them go: three at the first level, two, one, then none
+  for (const k of r.sample([...Array(n).keys()], Math.max(0, 4 - level))) {
+    const x = order[k]
+    const c: Clue = { text: `${name(x)} در جایگاه ${ORDINAL[k]} ${hung} است.`, holds: (p) => p[k] === x }
+    clues.push(c)
+    left = left.filter((p) => c.holds(p))
+  }
   while (left.length > 1) {
     let best: Clue | null = null, bestLeft = left
     for (const c of r.sample(truths.filter((t) => !clues.includes(t)), 6)) {
