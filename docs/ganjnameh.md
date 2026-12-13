@@ -21,13 +21,13 @@ from the site's world (Rostam and Ardashir Babakan stand guard at the same gate)
 
 | Khan | Name | Stops 1 to 6 | Levels |
 | --- | --- | --- | --- |
-| 1 | دامنه | cipher, lock, scales, guards, skins, bridge | 1 1 1 1 2 2, seal 3 |
-| 2 | درّه | paths, ages, cycles, tiles, zebra, cipher | 1 1 2 1 2 2, seal 3 |
-| 3 | گردنه | lock, scales, paths, guards, ages, skins | 2 2 2 2 2 3, seal 3 |
-| 4 | برف‌گیر | tiles, cycles, bridge, zebra, cipher, lock | 2 3 3 3 3 3, seal 4 |
-| 5 | دهانهٔ غار | scales, guards, paths, ages, tiles, skins | 3 3 3 3 3 4, seal 4 |
-| 6 | تالار سنگی | zebra, cycles, lock, cipher, guards, bridge | 4 4 4 4 4 4, seal 5 |
-| 7 | گنج‌خانه | scales, paths, ages, tiles, zebra, lock | all 5, then the last door |
+| 1 | دامنه | cipher, lock, scales, guards, skins, bridge | all 1, seal 2 (very easy) |
+| 2 | درّه | paths, ages, cycles, tiles, zebra, cipher | 1 1 2 1 2 2, seal 2 (easy) |
+| 3 | گردنه | lock, scales, paths, guards, ages, skins | 2 2 3 2 3 3, seal 3 (middling) |
+| 4 | برف‌گیر | tiles, cycles, bridge, zebra, cipher, lock | 2 3 3 3 3 3, seal 3 (middling) |
+| 5 | دهانهٔ غار | scales, guards, paths, ages, tiles, skins | all 3, seal 3 (middling) |
+| 6 | تالار سنگی | zebra, cycles, lock, cipher, guards, bridge | all 4, seal 4 (hard) |
+| 7 | گنج‌خانه | scales, paths, ages, tiles, zebra, lock | 4 4 4 4 4 5, then the last door at 5 (hard) |
 
 The twelve kinds of puzzle (`src/server/ganj/puzzles.ts`, `moulds2.ts`):
 
@@ -80,6 +80,37 @@ treasure room. All of it is inline SVG.
 - A solve faster than a person can read the puzzle marks the account («نشان‌خورده») for the admin to look at. It
   does not block the player.
 
+## The road a traveller picks, and the level shown on each stop
+
+When taking the pack the traveller picks a road: «ساده», «متوسط» or «سخت». The middle road is the table above; the
+easy road lowers every stop by one level and the hard road lifts it by one (never under 1 or over 5). On the way the
+road can be made easier, never harder. Every puzzle card shows the level of that stop for that traveller: خیلی
+ساده، ساده، متوسط، سخت، بسیار سخت. Under the question each puzzle has «این معما چطور کار می‌کند؟»: the rule that
+could be misread and one small worked example.
+
+## Points, titles and the hall
+
+A solved stop gives ten points a level, less two for each wrong answer and three for each hint, never under two.
+Stops solved before points were kept count by their level. Each khan left behind gives a title (نوسفر، رهرو،
+درّه‌پیما، گردنه‌گذر، برف‌پیما، غارنورد، تالارنشین، گنج‌یاب). Whoever reaches the treasure gets a lasting number in
+the order of arrival. `/ganjnameh#talar` lists the twenty travellers with the most points: display name, title,
+khan, road, points, and the finder's number. Nothing else about the account is sent.
+
+## Fair play
+
+The answer should come from the player's own head. With each answer the page sends three yes-or-no marks about the
+puzzle on screen: its text was copied, the tab was left while it was open, the answer was pasted. No text, no
+address of another page, nothing about the device. The server adds what it measures itself: how long the solve
+took. `suspicionOf` turns these into a mark for one right answer; one sign alone is small (leaving the tab for a
+calculator is what honest people do). The marks add up in a running number that falls by two with every solve.
+
+- At 6 the traveller gets one friendly warning, and keeps the points.
+- After the warning, a solve marked 4 or more earns no points and costs 10 more.
+- The admin sees the number, the warning, the points taken and the three marks on each attempt, and can forgive:
+  suspicion, warning and penalty go back to nothing.
+
+The landing page says in plain words that the game looks at these things.
+
 ## Admin
 
 Only accounts listed in `ADMIN_EMAILS` reach it. Every admin call checks this on the server; for anyone else the
@@ -89,12 +120,14 @@ need the CSRF header.
 The tab shows: travellers, active today, right and wrong answers of the day, flagged accounts; for each stop how
 many reached it, how many solved it, wrong answers, hints used and the median solving time. The admin can change a
 stop's level (1 to 5), close or open it, and see a sample puzzle with its answer and solution. For a traveller:
-lift a lock, start over, keep out of or return to the public count, clear the flag.
+lift a lock, start over, keep out of or return to the public count and the hall, clear the flag, forgive
+(see Fair play). The list shows each traveller's road, points, suspicion and whether they were warned or fined.
 
 ## Data
 
 Migration `c0014_ganj` (additive): `ganj_players`, `ganj_stages`, `ganj_attempts`, `ganj_settings`. All rows go
-with the account when it is deleted. Both storage adapters implement `GanjRepository`.
+with the account when it is deleted. Migration `c0015_ganj_mode` (additive, with defaults) adds the road, the
+suspicion number, the warning, the penalty, the points of a stop and the three marks of an attempt. Both storage adapters implement `GanjRepository`.
 
 ## Code
 
@@ -107,5 +140,5 @@ with the account when it is deleted. Both storage adapters implement `GanjReposi
 
 ## Not built yet
 
-The hall of finders (a public list of those who reached the treasure), a share card, seasons (a new secret name
+A picture card to share, a badge on the profile and in the medals page, seasons (a new secret name
 starts a new season).

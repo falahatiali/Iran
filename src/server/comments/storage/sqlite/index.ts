@@ -35,11 +35,12 @@ const adminUserSelect = `SELECT u.id, u.email, u.display_name, u.username, u.blo
 
 const toGanjPlayer = (r: Row): GanjPlayer => ({
   userId: Number(r.user_id), startedAt: Number(r.started_at), lastAt: Number(r.last_at), stage: Number(r.stage),
-  finishedAt: n(r.finished_at), flagged: Number(r.flagged) === 1, excluded: Number(r.barred) === 1,
+  finishedAt: n(r.finished_at), flagged: Number(r.flagged) === 1, excluded: Number(r.barred) === 1, mode: Number(r.mode ?? 1),
+  suspicion: Number(r.suspicion ?? 0), warned: Number(r.warned ?? 0) === 1, penalty: Number(r.penalty ?? 0),
 })
 const toGanjStage = (r: Row): GanjStage => ({
   stage: Number(r.stage), variant: Number(r.variant), openedAt: Number(r.opened_at), solvedAt: n(r.solved_at),
-  wrong: Number(r.wrong), streak: Number(r.streak), hints: Number(r.hints), lockedUntil: n(r.locked_until),
+  wrong: Number(r.wrong), streak: Number(r.streak), hints: Number(r.hints), lockedUntil: n(r.locked_until), points: Number(r.points ?? 0),
 })
 
 const toSubscription = (r: Row): Subscription => ({
@@ -508,22 +509,22 @@ export function sqliteStorage(db: Store): Storage {
         return r ? toGanjPlayer(r) : null
       },
       async putPlayer(p) {
-        await db.run(`INSERT INTO ganj_players (user_id, started_at, last_at, stage, finished_at, flagged, barred) VALUES (?, ?, ?, ?, ?, ?, ?)
-                      ON CONFLICT (user_id) DO UPDATE SET last_at = excluded.last_at, stage = excluded.stage, finished_at = excluded.finished_at, flagged = excluded.flagged, barred = excluded.barred`,
-          [p.userId, p.startedAt, p.lastAt, p.stage, p.finishedAt, p.flagged ? 1 : 0, p.excluded ? 1 : 0])
+        await db.run(`INSERT INTO ganj_players (user_id, started_at, last_at, stage, finished_at, flagged, barred, mode, suspicion, warned, penalty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                      ON CONFLICT (user_id) DO UPDATE SET last_at = excluded.last_at, stage = excluded.stage, finished_at = excluded.finished_at, flagged = excluded.flagged, barred = excluded.barred, mode = excluded.mode, suspicion = excluded.suspicion, warned = excluded.warned, penalty = excluded.penalty`,
+          [p.userId, p.startedAt, p.lastAt, p.stage, p.finishedAt, p.flagged ? 1 : 0, p.excluded ? 1 : 0, p.mode, p.suspicion, p.warned ? 1 : 0, p.penalty])
       },
       async listPlayers() { return (await db.all<Row>('SELECT * FROM ganj_players ORDER BY last_at DESC, user_id')).map(toGanjPlayer) },
       async listStages(userId) { return (await db.all<Row>('SELECT * FROM ganj_stages WHERE user_id = ? ORDER BY stage', [userId])).map(toGanjStage) },
       async putStage(userId, x) {
-        await db.run(`INSERT INTO ganj_stages (user_id, stage, variant, opened_at, solved_at, wrong, streak, hints, locked_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                      ON CONFLICT (user_id, stage) DO UPDATE SET variant = excluded.variant, solved_at = excluded.solved_at, wrong = excluded.wrong, streak = excluded.streak, hints = excluded.hints, locked_until = excluded.locked_until`,
-          [userId, x.stage, x.variant, x.openedAt, x.solvedAt, x.wrong, x.streak, x.hints, x.lockedUntil])
+        await db.run(`INSERT INTO ganj_stages (user_id, stage, variant, opened_at, solved_at, wrong, streak, hints, locked_until, points) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                      ON CONFLICT (user_id, stage) DO UPDATE SET variant = excluded.variant, solved_at = excluded.solved_at, wrong = excluded.wrong, streak = excluded.streak, hints = excluded.hints, locked_until = excluded.locked_until, points = excluded.points`,
+          [userId, x.stage, x.variant, x.openedAt, x.solvedAt, x.wrong, x.streak, x.hints, x.lockedUntil, x.points])
       },
       async allStages() { return (await db.all<Row>('SELECT * FROM ganj_stages ORDER BY user_id, stage')).map((r) => ({ ...toGanjStage(r), userId: Number(r.user_id) })) },
-      async addAttempt(a) { await db.run('INSERT INTO ganj_attempts (user_id, stage, at, ok, ms) VALUES (?, ?, ?, ?, ?)', [a.userId, a.stage, a.at, a.ok ? 1 : 0, a.ms]) },
+      async addAttempt(a) { await db.run('INSERT INTO ganj_attempts (user_id, stage, at, ok, ms, sig) VALUES (?, ?, ?, ?, ?, ?)', [a.userId, a.stage, a.at, a.ok ? 1 : 0, a.ms, a.sig]) },
       async recentAttempts(limit) {
-        return (await db.all<Row>('SELECT user_id, stage, at, ok, ms FROM ganj_attempts ORDER BY at DESC, id DESC LIMIT ?', [limit]))
-          .map((r) => ({ userId: Number(r.user_id), stage: Number(r.stage), at: Number(r.at), ok: Number(r.ok) === 1, ms: Number(r.ms) }))
+        return (await db.all<Row>('SELECT user_id, stage, at, ok, ms, sig FROM ganj_attempts ORDER BY at DESC, id DESC LIMIT ?', [limit]))
+          .map((r) => ({ userId: Number(r.user_id), stage: Number(r.stage), at: Number(r.at), ok: Number(r.ok) === 1, ms: Number(r.ms), sig: Number(r.sig ?? 0) }))
       },
       async attemptsSince(since) {
         const r = await db.get<Row>('SELECT IFNULL(SUM(ok), 0) AS ok, COUNT(*) AS n FROM ganj_attempts WHERE at >= ?', [since])

@@ -1,8 +1,8 @@
 /* «گنج‌نامه»: the rules of the road, once per storage adapter. */
 import assert from 'node:assert/strict'
-import { GEAR, HINTS_PER_KHAN, KHANS, STAGE_COUNT } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, SIG, STAGE_COUNT, TITLES, effectiveLevel } from '../../lib/ganj/types'
 import { eachDriver, registered, rejects, setup, type T } from '../accounts/testkit'
-import { GANJ, GANJ_SECRET, puzzleFor } from './service'
+import { GANJ, GANJ_SECRET, pointsOf, puzzleFor, suspicionOf } from './service'
 import { STAGE_DEFS } from './stages'
 
 /** what only the server can work out: the answer of the stop a traveller stands on */
@@ -11,7 +11,7 @@ async function answerOf(t: T, userId: number): Promise<string> {
   const player = (await t.storage.ganj.getPlayer(userId))!
   const row = (await t.storage.ganj.listStages(userId)).find((r) => r.stage === player.stage)!
   const level = (await t.storage.ganj.listSettings()).find((x) => x.stage === player.stage)?.level ?? STAGE_DEFS[player.stage - 1].level
-  return puzzleFor(secret, userId, row.stage, row.variant, level).answer
+  return puzzleFor(secret, userId, row.stage, row.variant, effectiveLevel(level, player.mode)).answer
 }
 const MINUTE = 60_000
 
@@ -32,7 +32,7 @@ eachDriver((it, driver) => {
     t.tick(5000)
     const b = (await t.s.ganjStart(me)).state
     assert.deepEqual(b.puzzle, a.puzzle)
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 0, found: 0 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 0, found: 0, foundHard: 0 })
   })
 
   it('ganj: what the browser gets never holds the answer, and two travellers get two puzzles', async () => {
@@ -84,7 +84,7 @@ eachDriver((it, driver) => {
       assert.equal(r.state.tale, STAGE_DEFS[stage - 1].tale)
       assert.equal(r.state.prize?.kind, stage === STAGE_COUNT ? 'treasure' : pos === 7 ? 'seal' : 'tool')
       if (pos < 7) assert.equal(r.state.prize?.id, GEAR[pos - 1].id)
-      if (stage === 7) assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 0 })
+      if (stage === 7) assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 0, foundHard: 0 })
     }
     const end = (await t.s.ganjState(me)).state
     assert.equal(end.finished, true)
@@ -94,9 +94,14 @@ eachDriver((it, driver) => {
     assert.equal(end.seals.length, 6)
     assert.ok(end.seals.every((g) => g.digit >= 1 && g.digit <= 9))
     assert.equal((await t.s.ganjAnswer(me, { answer: 'x' })).result, 'done')
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 1 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 1, sealed: 1, found: 1, foundHard: 0 })
     const p = (await t.storage.ganj.getPlayer(me.id))!
     assert.equal(p.flagged, false, 'ten minutes a stop is a person')
+    assert.deepEqual([p.suspicion, p.warned, p.penalty], [0, false, 0])
+    // ten points a level for a stop solved at the first try with no lamp; the finder gets a number and the last title
+    const sum = STAGE_DEFS.reduce((n, d) => n + 10 * d.level, 0)
+    assert.deepEqual([end.score, end.title, end.finderNo, end.caution], [sum, TITLES[7], 1, 0])
+    assert.deepEqual((await t.s.ganjHall()).hall.map((h) => [h.khan, h.score, h.mode, h.title, h.finderNo]), [[7, sum, 1, TITLES[7], 1]])
     assert.ok(p.finishedAt)
   })
 
@@ -198,6 +203,75 @@ eachDriver((it, driver) => {
     await rejects(t.s.adminGanjPlayer(admin, { userId: admin.id, action: 'reset' }), 'not_found')
   })
 
+  it('ganj: the traveller picks an easy, middle or hard road, can make it easier on the way and never harder', async () => {
+    const t = await setup(driver)
+    const a = await registered(t), b = await registered(t, 'second@example.com'), c = await registered(t, 'third@example.com')
+    await rejects(t.s.ganjStart(a.me, { mode: 3 }), 'invalid_input')
+    const easy = (await t.s.ganjStart(a.me, { mode: 0 })).state, mid = (await t.s.ganjStart(b.me)).state, hard = (await t.s.ganjStart(c.me, { mode: 2 })).state
+    assert.deepEqual([easy.mode, easy.level, mid.mode, mid.level, hard.mode, hard.level], [0, 1, 1, 1, 2, 2])
+    // the answer is judged at the level of the road, and a harder stop is worth more
+    t.tick(10 * MINUTE)
+    assert.equal((await t.s.ganjAnswer(c.me, { answer: await answerOf(t, c.me.id) })).state.score, 20)
+    assert.equal((await t.s.ganjAnswer(b.me, { answer: await answerOf(t, b.me.id) })).state.score, 10)
+    await rejects(t.s.ganjMode(b.me, { mode: 2 }), 'invalid_input')
+    const eased = (await t.s.ganjMode(c.me, { mode: 1 })).state
+    assert.deepEqual([eased.mode, eased.level, eased.score], [1, STAGE_DEFS[1].level, 20])
+    t.tick(10 * MINUTE)
+    assert.equal((await t.s.ganjAnswer(c.me, { answer: await answerOf(t, c.me.id) })).result, 'right')
+    await rejects(t.s.ganjMode(null, { mode: 0 }), 'unauthorized')
+  })
+
+  it('ganj: points fall with wrong answers and lamps', async () => {
+    assert.deepEqual([pointsOf(1, 0, 0), pointsOf(3, 2, 1), pointsOf(1, 9, 2), pointsOf(5, 0, 0)], [10, 23, 2, 50])
+    const t = await setup(driver)
+    const { me } = await registered(t)
+    await t.s.ganjStart(me)
+    await t.s.ganjHint(me)
+    await t.s.ganjAnswer(me, { answer: 'غلط' })
+    t.tick(10 * MINUTE)
+    assert.equal((await t.s.ganjAnswer(me, { answer: await answerOf(t, me.id) })).state.score, 10 - 2 - 3)
+  })
+
+  it('ganj: fair play: one mark alone is nothing, a pattern is warned once, and only after the warning are points taken', async () => {
+    const base = { ms: 10 * MINUTE, minMs: 20_000, level: 2, firstTry: true, sig: 0 }
+    assert.deepEqual([suspicionOf(base), suspicionOf({ ...base, sig: SIG.away }), suspicionOf({ ...base, sig: SIG.copied | SIG.away }), suspicionOf({ ...base, ms: 5_000 }), suspicionOf({ ...base, ms: 40_000 }), suspicionOf({ ...base, sig: 7 })], [0, 1, 4, 3, 1, 6])
+    const t = await setup(driver)
+    const honest = await registered(t), other = await registered(t, 'second@example.com'), admin = await registered(t, 'admin@example.com')
+    await t.s.ganjStart(honest.me)
+    await t.s.ganjStart(other.me)
+    const solve = async (who: typeof honest, sig: unknown) => { t.tick(10 * MINUTE); return t.s.ganjAnswer(who.me, { answer: await answerOf(t, who.me.id), sig }) }
+    // leaving the tab (a calculator, a phone call) on every stop is what people do: never a warning
+    for (let i = 0; i < 10; i++) assert.equal((await solve(honest, SIG.away)).notice, undefined)
+    assert.deepEqual((await t.storage.ganj.getPlayer(honest.me.id))!.suspicion, 0)
+    // copying the puzzle and leaving, stop after stop: the third time a warning, with the points still given
+    const cheat = SIG.copied | SIG.away
+    assert.equal((await solve(other, cheat)).notice, undefined)
+    assert.equal((await solve(other, cheat)).notice, undefined)
+    const warned = await solve(other, cheat)
+    assert.deepEqual([warned.notice, warned.state.caution, warned.state.score], ['warn', 1, 30])
+    // after the warning the same again earns nothing and costs ten
+    const fined = await solve(other, cheat)
+    assert.deepEqual([fined.notice, fined.state.caution, fined.state.score], ['deduct', 2, 20])
+    // a clean solve after that is paid as always, and what the page sends is cut down to the three marks
+    const clean = await solve(other, 'x')
+    assert.deepEqual([clean.notice, clean.state.score], [undefined, 20 + 10 * STAGE_DEFS[4].level])
+    await solve(other, 1023)
+    const log = (await t.s.adminGanjAttempts(admin.me)).attempts.filter((x) => x.userId === other.me.id)
+    assert.deepEqual(log.map((x) => x.sig).reverse(), [3, 3, 3, 3, 0, 7])
+    // the admin sees it all and can wipe it
+    const seen = (await t.s.adminGanjPlayers(admin.me, {})).players.find((p) => p.userId === other.me.id)!
+    assert.deepEqual([seen.warned, seen.penalty > 0, seen.suspicion > 0], [true, true, true])
+    await t.s.adminGanjPlayer(admin.me, { userId: other.me.id, action: 'forgive' })
+    const after = (await t.storage.ganj.getPlayer(other.me.id))!
+    assert.deepEqual([after.suspicion, after.warned, after.penalty], [0, false, 0])
+    assert.equal((await t.s.ganjState(other.me)).state.caution, 0)
+    // the hall: most points first, nobody shown before the first solved stop
+    const hall = (await t.s.ganjHall()).hall
+    assert.equal(hall.length, 2)
+    assert.ok(hall[0].score >= hall[1].score)
+    assert.ok(hall.every((h) => h.finderNo === null && !('email' in h) && !('userId' in h)))
+  })
+
   it('ganj: the road goes with the account', async () => {
     const t = await setup(driver)
     const { me } = await registered(t)
@@ -207,6 +281,6 @@ eachDriver((it, driver) => {
     assert.equal(await t.storage.ganj.getPlayer(me.id), null)
     assert.deepEqual(await t.storage.ganj.listStages(me.id), [])
     assert.deepEqual(await t.storage.ganj.recentAttempts(10), [])
-    assert.deepEqual(await t.s.ganjPublic(), { travellers: 0, sealed: 0, found: 0 })
+    assert.deepEqual(await t.s.ganjPublic(), { travellers: 0, sealed: 0, found: 0, foundHard: 0 })
   })
 })

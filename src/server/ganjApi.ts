@@ -5,14 +5,22 @@ import { checkCsrf, current, guard, signedIn, v } from './http'
 
 export const getGanjPublic = createServerFn({ method: 'GET' }).handler(async () => guard(async (s) => ({ numbers: await s.ganjPublic() })))
 
+export const getGanjHall = createServerFn({ method: 'GET' })
+  .handler(async () => guard(async (s) => s.ganjHall()))
+
 export const getGanjState = createServerFn({ method: 'POST' })
   .handler(async () => guard(async (s) => s.ganjState(await signedIn(s))))
 
 export const startGanj = createServerFn({ method: 'POST' })
-  .handler(async () => guard(async (s) => { checkCsrf(); return s.ganjStart(await signedIn(s)) }))
+  .validator(v<{ mode?: number }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.ganjStart(await signedIn(s), data) }))
+
+export const modeGanj = createServerFn({ method: 'POST' })
+  .validator(v<{ mode: number }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.ganjMode(await signedIn(s), data) }))
 
 export const answerGanj = createServerFn({ method: 'POST' })
-  .validator(v<{ answer: string }>())
+  .validator(v<{ answer: string; sig?: number }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.ganjAnswer(await signedIn(s), data) }))
 
 export const hintGanj = createServerFn({ method: 'POST' })
@@ -33,7 +41,7 @@ export const adminGanjStage = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.adminGanjStage(await current(s), data) }))
 
 export const adminGanjPlayer = createServerFn({ method: 'POST' })
-  .validator(v<{ userId: number; action: 'unlock' | 'reset' | 'exclude' | 'include' | 'unflag' }>())
+  .validator(v<{ userId: number; action: 'unlock' | 'reset' | 'exclude' | 'include' | 'unflag' | 'forgive' }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.adminGanjPlayer(await current(s), data) }))
 
 export const adminGanjPreview = createServerFn({ method: 'POST' })

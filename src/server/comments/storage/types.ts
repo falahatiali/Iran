@@ -536,13 +536,21 @@ export interface GamesRepository {
  * limits, the admin's numbers and spotting cheats), and the admin's switch for each stage (rules in server/ganj). */
 export interface GanjPlayer {
   userId: number; startedAt: number; lastAt: number
-  /** the stage they stand on (1..7; 8 = the khan is finished) */
+  /** the stop they stand on, counted over the whole road (one past the last = the treasure is found) */
   stage: number
+  /** the difficulty they chose: 0 easy, 1 medium, 2 hard. It can only be lowered on the way. */
+  mode: number
   finishedAt: number | null
   /** a solve came faster than a person can read the puzzle */
   flagged: boolean
   /** kept out of the hall by the admin */
   excluded: boolean
+  /** how much the recent solves looked like answers brought from elsewhere (0 = nothing); see ganj/service.ts */
+  suspicion: number
+  /** the traveller has been shown the warning once */
+  warned: boolean
+  /** points taken away after the warning */
+  penalty: number
 }
 export interface GanjStage {
   stage: number
@@ -554,8 +562,12 @@ export interface GanjStage {
   streak: number
   hints: number
   lockedUntil: number | null
+  /** points earned when the stop was solved */
+  points: number
 }
-export interface GanjAttempt { userId: number; stage: number; at: number; ok: boolean; ms: number }
+/** `sig`: what the page noticed while the puzzle was open, as bits (1 copied the puzzle, 2 left the tab, 4 pasted the
+ * answer). No text is kept. */
+export interface GanjAttempt { userId: number; stage: number; at: number; ok: boolean; ms: number; sig: number }
 export interface GanjSetting { stage: number; level: number; closed: boolean }
 export interface GanjRepository {
   getPlayer(userId: number): Promise<GanjPlayer | null>

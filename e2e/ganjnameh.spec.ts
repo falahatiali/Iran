@@ -35,8 +35,14 @@ test('a traveller takes the pack, sees the first puzzle, and a wrong answer lock
   await registerAndVerify(page, unique('traveller'), password, 'مسافر آزمون')
   await page.goto('/ganjnameh/rah')
   await hydrated(page)
+  // three roads to pick from, the middle one picked; the first stop of the first khan says how easy it is
+  await expect(page.locator('.gj-modes input')).toHaveCount(3)
+  await expect(page.locator('.gj-modes input:checked')).toHaveValue('1')
   await page.getByRole('button', { name: 'کوله را بردار' }).click()
   await expect(page.locator('.gj-board')).toBeVisible()
+  await expect(page.locator('.gj-level')).toContainText('خیلی ساده')
+  await expect(page.locator('.gj-how')).toContainText('نمونه')
+  await expect(page.locator('.gj-score')).toContainText('نوسفر')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('نامهٔ پدربزرگ')
   // nothing the page received holds the answer: the letter is still in cipher
   await page.locator('#gj-cipher').fill('این پاسخ درست نیست')

@@ -1,15 +1,15 @@
 /* «راه»: the game itself. The road scene on top, the puzzle of the stage the traveller stands on, and the pack. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { GEAR, HINTS_PER_KHAN, KHANS, STOPS, type GanjState } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STOPS, levelName, type GanjState } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
-import { answerGanj, getGanjState, hintGanj, startGanj } from '../../server/ganjApi'
+import { answerGanj, getGanjState, hintGanj, modeGanj, startGanj } from '../../server/ganjApi'
 import { AuthForm } from '../comments/AuthForm'
 import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { RoadScene, STOPS_X, Tool } from './art'
-import { ask, Board } from './Puzzles'
+import { ask, Board, how } from './Puzzles'
 import './ganj.css'
 
 const ERRORS: Record<string, string> = {
@@ -32,6 +32,11 @@ export function GanjGame() {
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<'right' | 'wrong' | null>(null)
   const [left, setLeft] = useState(0)
+  const [mode, setMode] = useState(1)
+  const [notice, setNotice] = useState<'warn' | 'deduct' | null>(null)
+  const [easing, setEasing] = useState(false)
+  // fair play: three yes-or-no marks about the puzzle on the page, sent with the answer and cleared with each new puzzle
+  const sig = useRef(0)
   const skew = useRef(0)
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -57,6 +62,15 @@ export function GanjGame() {
     return () => clearInterval(id)
   }, [lockedUntil, take])
 
+  const puzzleKey = state?.puzzle ? `${state.stage}:${JSON.stringify(state.puzzle)}` : ''
+  useEffect(() => {
+    sig.current = 0
+    if (!puzzleKey) return
+    const away = () => { if (document.visibilityState === 'hidden') sig.current |= SIG.away }
+    document.addEventListener('visibilitychange', away)
+    return () => document.removeEventListener('visibilitychange', away)
+  }, [puzzleKey])
+
   // keep the traveller in sight on a narrow screen
   const stage = state?.started ? state.pos : 0
   useEffect(() => {
@@ -68,17 +82,25 @@ export function GanjGame() {
 
   async function start() {
     setBusy(true); setError(null)
-    const r = await mutate(startGanj, undefined)
+    const r = await mutate(startGanj, { mode })
     setBusy(false)
     if (r.ok) take(r.state); else setError(say(r.error))
   }
   async function send(answer: string) {
     setBusy(true); setError(null); setResult(null)
-    const r = await mutate(answerGanj, { answer })
+    const r = await mutate(answerGanj, { answer, sig: sig.current })
     setBusy(false)
     if (!r.ok) { setError(say(r.error)); return }
     take(r.state)
     if (r.result === 'right' || r.result === 'wrong') setResult(r.result)
+    if (r.result === 'right') setNotice(r.notice ?? null)
+  }
+  async function ease() {
+    if (!state || state.mode === 0) return
+    setBusy(true); setError(null)
+    const r = await mutate(modeGanj, { mode: state.mode - 1 })
+    setBusy(false); setEasing(false)
+    if (r.ok) take(r.state); else setError(say(r.error))
   }
   async function hint() {
     setBusy(true)
@@ -105,6 +127,15 @@ export function GanjGame() {
       <div className="gj-scroller" ref={scroller} dir="ltr"><RoadScene khan={khan.id} name={khan.name} at={state?.started ? state.pos : 1} places={places} /></div>
 
       {error && <p className="gj-error" role="alert">{error}</p>}
+      {notice && (
+        <div className={`gj-notice is-${notice}`} role="alert">
+          <b>{notice === 'warn' ? 'یک یادآوری دوستانه' : 'این منزل امتیازی نگرفت'}</b>
+          <p>{notice === 'warn'
+            ? 'گنج‌نامه بازیِ فکر خود توست. چند پاسخ آخر نشانه‌هایی داشت که انگار پاسخ از جای دیگری آمده است، مثلاً بسیار زود رسید یا پس از کپی‌کردن معما و رفتن به صفحه‌ای دیگر. این بار فقط یادآوری است. اگر باز هم ببینیم، آن منزل امتیاز نمی‌گیرد و ۱۰ امتیاز هم کم می‌شود. اگر اشتباه از ماست، ببخش و راهت را برو.'
+            : 'پاسخ این منزل نشانه‌های کمک از بیرون داشت. برای همین امتیاز این منزل داده نشد و ۱۰ امتیاز هم کم شد. راه باز است و منزل‌های بعدی مثل همیشه امتیاز دارند.'}</p>
+          <button type="button" className="gj-btn is-quiet" onClick={() => setNotice(null)}>فهمیدم</button>
+        </div>
+      )}
 
       {!loaded ? <p className="gj-wait">در حال بارگیری…</p> : !me ? (
         <section className="gj-card gj-door">
@@ -116,11 +147,21 @@ export function GanjGame() {
         <section className="gj-card gj-door">
           <h2>کوله‌ات هنوز خالی است</h2>
           <p>هفت خان در پیش است و هر خان هفت منزل دارد. خان یکم تا پای الوند می‌رود و آسان‌تر است. در هر منزل یک معما هست و با هر معما یک ابزار به کوله‌ات می‌آید. معمای تو را فقط برای تو ساخته‌اند. پس از هر پاسخ غلط باید کمی صبر کنی، پس پیش از فرستادن خوب فکر کن.</p>
+          <fieldset className="gj-modes">
+            <legend>راه را چقدر سخت می‌خواهی؟</legend>
+            {MODES.map((m) => (
+              <label key={m.id} className={mode === m.id ? 'is-on' : undefined}>
+                <input type="radio" name="gj-mode" value={m.id} checked={mode === m.id} onChange={() => setMode(m.id)} />
+                <b>{m.name}</b><span>{m.line}</span>
+              </label>
+            ))}
+          </fieldset>
+          <p className="gj-fine">در میانهٔ راه می‌توانی راه را آسان‌تر کنی، ولی سخت‌تر نه. منزل سخت‌تر امتیاز بیشتری دارد.</p>
           <button type="button" className="gj-btn is-big" disabled={busy} onClick={start}>کوله را بردار</button>
         </section>
       ) : (
         <div className="gj-cols">
-          <section className="gj-card gj-puzzle" aria-live="polite">
+          <section className="gj-card gj-puzzle" aria-live="polite" onCopy={() => { sig.current |= SIG.copied }}>
             {won && prize ? (
               <div className="gj-won">
                 <div className="gj-prize"><Tool id={prize.id} size={84} /></div>
@@ -133,22 +174,27 @@ export function GanjGame() {
                 <div className="gj-prize"><Tool id="treasure" size={84} /></div>
                 <h2>هفت خان را پشت سر گذاشتی</h2>
                 <p>{state.tale}</p>
-                <p className="gj-fine">کمتر کسی تا این‌جا می‌آید. نام تو در شمار یابندگان گنج‌نامه است.</p>
+                {state.finderNo != null && <p className="gj-finder">یابندهٔ شمارهٔ <b>{fa(state.finderNo)}</b> گنج‌نامه</p>}
+                <p className="gj-fine">کمتر کسی تا این‌جا می‌آید. نام تو با {fa(state.score)} امتیاز و نشان «{MODES[state.mode].name}» در <Link to="/ganjnameh" hash="talar">تالار رهروان</Link> است.</p>
               </div>
             ) : state.closed ? (
               <p className="gj-wait">این منزل برای مدتی بسته است. کمی بعد دوباره بیا.</p>
             ) : state.puzzle ? (
               <>
-                <p className="gj-place">{here?.place}</p>
+                <p className="gj-place">{here?.place} <span className="gj-level" data-level={state.level} title="سختی این منزل">{[1, 2, 3, 4, 5].map((k) => <i key={k} className={k <= state.level ? 'is-on' : undefined} />)}{levelName(state.level)}</span></p>
                 <p className="gj-intro">{state.intro}</p>
-                <p className="gj-ask">{ask(state.puzzle)}</p>
+                <p className="gj-ask"><b>چه باید بکنی؟</b> {ask(state.puzzle)}</p>
+                <details className="gj-how" open={state.wrong === 0 && state.stage <= 14}>
+                  <summary>این معما چطور کار می‌کند؟</summary>
+                  {how(state.puzzle).map((line) => <p key={line}>{line}</p>)}
+                </details>
                 {left > 0 ? (
                   <div className="gj-locked" role="status">
                     <b>پاسخ درست نبود.</b>
                     <span>تا {wait(left)} دیگر نمی‌توانی پاسخ بدهی. در این فاصله روی کاغذ فکر کن.</span>
                   </div>
                 ) : result === 'wrong' ? <p className="gj-locked" role="status"><b>پاسخ درست نبود.</b></p> : null}
-                <fieldset className="gj-board" disabled={left > 0} key={`${state.stage}:${JSON.stringify(state.puzzle)}`}>
+                <fieldset className="gj-board" disabled={left > 0} key={puzzleKey} onPaste={() => { sig.current |= SIG.pasted }}>
                   <Board view={state.puzzle} send={send} busy={busy} gear={state.gear} />
                 </fieldset>
                 {state.hints.length > 0 && <ul className="gj-hints">{state.hints.map((h) => <li key={h}>{h}</li>)}</ul>}
@@ -157,6 +203,24 @@ export function GanjGame() {
           </section>
 
           <aside className="gj-side">
+            <section className="gj-card gj-score">
+              <h2>کارنامهٔ راه</h2>
+              <dl>
+                <div><dt>امتیاز</dt><dd>{fa(state.score)}</dd></div>
+                <div><dt>لقب</dt><dd>{state.title}</dd></div>
+                <div><dt>راه</dt><dd>{MODES[state.mode].name}</dd></div>
+              </dl>
+              {state.caution > 0 && <p className="gj-fine">{state.caution === 2 ? 'برای پاسخ‌هایی که نشانهٔ کمک از بیرون داشتند امتیاز کم شده است.' : 'یک بار دربارهٔ بازی جوانمردانه یادآوری گرفته‌ای.'}</p>}
+              {!finished && state.mode > 0 && (easing ? (
+                <div className="gj-ease">
+                  <p className="gj-fine">راه «{MODES[state.mode - 1].name}» می‌شود و دیگر به «{MODES[state.mode].name}» برنمی‌گردد. معمای همین منزل هم عوض می‌شود.</p>
+                  <div className="gj-row">
+                    <button type="button" className="gj-btn" disabled={busy} onClick={ease}>بله، آسان‌تر کن</button>
+                    <button type="button" className="gj-btn is-quiet" onClick={() => setEasing(false)}>نه</button>
+                  </div>
+                </div>
+              ) : <button type="button" className="gj-btn is-quiet" onClick={() => setEasing(true)}>راه را آسان‌تر کن</button>)}
+            </section>
             <section className="gj-card gj-pack">
               <h2>کوله</h2>
               {state.khan > 1 && <p className="gj-fine">رقم‌های خان {khan.name}</p>}

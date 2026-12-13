@@ -61,13 +61,18 @@ test('the road: seven khans of seven stops, a seal at the end of each, and a slo
     assert.ok(stops.every((d) => d.intro.length > 40 && d.tale.length > 20 && d.level >= 1 && d.level <= 5))
   }
   assert.deepEqual(STAGE_DEFS.filter((d) => d.final).map((d) => d.id), [STAGE_COUNT])
-  // the first khan is the gentle one, a new kind of puzzle is first met at a gentle level, and the hardest come last
-  assert.ok(khans[0].every((d) => d.level <= 3) && khans[0].slice(0, 4).every((d) => d.level === 1))
+  // the curve, khan by khan: the first very easy, the second easy, the third to fifth middling, the last two hard
+  assert.ok(khans[0].slice(0, 6).every((d) => d.level === 1) && khans[0][6].level === 2)
+  assert.ok(khans[1].every((d) => d.level <= 2))
+  assert.ok(khans.slice(2, 5).flat().every((d) => d.level === 2 || d.level === 3))
+  assert.ok(khans.slice(5).flat().every((d) => d.level >= 4))
   const seen = new Set<PuzzleKind>()
   for (const d of STAGE_DEFS) { if (!seen.has(d.kind)) assert.ok(d.level <= 2 || d.kind === 'seal', `${d.kind} is first met at level ${d.level}`); seen.add(d.kind) }
   const mean = khans.map((stops) => stops.reduce((s, d) => s + d.level, 0) / STOPS)
   for (let i = 1; i < mean.length; i++) assert.ok(mean[i] > mean[i - 1], `khan ${i + 1} is not harder than khan ${i}`)
-  assert.ok(STAGE_DEFS.slice(0, 5 * STOPS).every((d) => d.level <= 4) && khans[6].filter((d) => d.level === 5).length >= 4)
+  // level 5 is kept for the very end: the last two stops of the last khan
+  assert.equal(STAGE_DEFS.filter((d) => d.level === 5).length, 2)
+  assert.deepEqual(khans[6].slice(5).map((d) => d.level), [5, 5])
 })
 
 test('a tile pattern that fits the edge numbers is right, whichever it is; the last door reads the seals', () => {

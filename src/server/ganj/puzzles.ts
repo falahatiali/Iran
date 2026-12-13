@@ -49,7 +49,7 @@ function cipher(r: Rng, level: number, flavor = 0): Made {
   const mirrored = level >= 3
   const text = plain.split(' ').map((w) => { const t = turn(w, shift); return mirrored ? [...t].reverse().join('') : t }).join(' ')
   return {
-    view: { kind: 'cipher', text, alphabet: ALPHABET },
+    view: { kind: 'cipher', text, alphabet: ALPHABET, mirrored },
     judge: (a) => normalise(a) === normalise(plain),
     answer: plain,
     solution: `${plain} (جابه‌جایی ${fa(shift)} خانه${mirrored ? '، هر واژه وارونه' : ''})`,

@@ -419,4 +419,18 @@ CREATE TABLE IF NOT EXISTS ganj_settings (
   closed INTEGER NOT NULL DEFAULT 0
 )`,
   },
+  {
+    // «گنج‌نامه»: the difficulty a traveller chose (0 easy, 1 medium, 2 hard), the points of each solved stop, and
+    // the fair-play numbers (suspicion, the one warning, points taken away, what the page noticed at an answer).
+    // Additive, all with defaults, so the code of the previous release keeps working beside it; those already on
+    // the road stay on medium. Stops solved before this have no points: the service counts them from their level.
+    version: 'c0015_ganj_mode',
+    up: `
+ALTER TABLE ganj_players ADD COLUMN mode INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE ganj_players ADD COLUMN suspicion INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE ganj_players ADD COLUMN warned INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE ganj_players ADD COLUMN penalty INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE ganj_stages ADD COLUMN points INTEGER NOT NULL DEFAULT -1;
+ALTER TABLE ganj_attempts ADD COLUMN sig INTEGER NOT NULL DEFAULT 0`,
+  },
 ]

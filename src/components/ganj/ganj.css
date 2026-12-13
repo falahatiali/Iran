@@ -199,3 +199,47 @@
 .gj-digits i { display: grid; place-items: center; inline-size: 2.5rem; font-style: normal; font-size: .72rem; font-weight: 800; white-space: nowrap; }
 .gj-answer label { display: grid; justify-items: center; gap: .2rem; }
 .gj-answer .gj-input { inline-size: 2.5rem; min-block-size: 2.9rem; padding: 0; text-align: center; font-size: 1.35rem; font-weight: 900; }
+
+/* modes, level badge, score card, fair-play notice, hall */
+.gj-modes { display: grid; gap: .6rem; inline-size: 100%; border: 0; padding: 0; margin: 0; }
+.gj-modes legend { font-weight: 800; margin-block-end: .5rem; }
+.gj-modes label { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; padding: .7rem 1rem; border: 3px solid var(--ink); border-radius: 1rem; background: var(--paper); cursor: pointer; }
+.gj-modes label.is-on { background: var(--gold-soft, #f6dfa4); box-shadow: 0 4px 0 var(--ink); }
+.gj-modes label span { grid-column: 2; font-size: .88rem; line-height: 1.8; opacity: .85; }
+.gj-modes input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--ink); }
+@media (min-width: 40rem) { .gj-modes { grid-template-columns: repeat(3, 1fr); } }
+.gj-level { display: inline-flex; align-items: center; gap: .2rem; margin-inline-start: .5rem; padding: .1rem .6rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper); font-size: .8rem; font-weight: 800; vertical-align: middle; }
+.gj-level i { inline-size: .5rem; block-size: .5rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.gj-level i.is-on { background: var(--ink); }
+.gj-level i:last-of-type { margin-inline-end: .3rem; }
+.gj-level[data-level="1"] { background: #cfe8c3; }
+.gj-level[data-level="2"] { background: #e3eab8; }
+.gj-level[data-level="3"] { background: #f6dfa4; }
+.gj-level[data-level="4"] { background: #f4c391; }
+.gj-level[data-level="5"] { background: #f0a99c; }
+.gj-ask b { display: block; font-size: .82rem; opacity: .7; }
+.gj-how { border: 2px dashed var(--ink); border-radius: .9rem; padding: .5rem .9rem; background: rgb(255 255 255 / .45); font-size: .9rem; line-height: 1.95; }
+.gj-how summary { cursor: pointer; font-weight: 800; }
+.gj-how p { margin-block: .35rem 0; }
+.gj-turn { padding: .5rem .8rem; border-radius: .8rem; background: #d6e6f2; border: 2px solid var(--ink); font-weight: 700; line-height: 1.9; }
+.gj-turn span { font-weight: 400; opacity: .8; }
+.gj-skin i { font-style: normal; font-size: .78rem; opacity: .8; }
+.gj-pegsrow li small { display: block; font-size: .68rem; opacity: .7; }
+.gj-grid span small { display: block; font-size: .58rem; font-weight: 800; line-height: 1; }
+.gj-notice { color: var(--ink); max-inline-size: 46rem; margin: 1rem auto; display: grid; gap: .4rem; justify-items: start; padding: 1rem 1.2rem; border: 3px solid var(--ink); border-radius: 1.1rem; background: #fbe9b7; line-height: 2; box-shadow: 0 5px 0 var(--ink); }
+.gj-notice.is-deduct { background: #f7d2cb; }
+.gj-score dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin: 0 0 .6rem; text-align: center; }
+.gj-score dt { font-size: .75rem; opacity: .7; }
+.gj-score dd { margin: 0; font-weight: 800; font-size: 1.05rem; }
+.gj-ease { display: grid; gap: .4rem; }
+.gj-finder { font-size: 1.15rem; font-weight: 800; padding: .4rem 1.1rem; border: 3px solid var(--ink); border-radius: 99px; background: #f3c64a; }
+.gj-titles { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .6rem; }
+.gj-titles li { display: grid; justify-items: center; gap: .15rem; padding: .7rem .4rem; border: 3px solid var(--ink); border-radius: 1rem; background: var(--paper); color: var(--ink); text-align: center; }
+.gj-titles li.is-gold { background: #f3c64a; }
+.gj-titles small { font-size: .72rem; opacity: .75; }
+.gj-hall-wrap { overflow-x: auto; border: 3px solid var(--ink); border-radius: 1rem; background: var(--paper); color: var(--ink); }
+.gj-hall { inline-size: 100%; border-collapse: collapse; font-size: .92rem; }
+.gj-hall th, .gj-hall td { padding: .5rem .7rem; text-align: start; border-block-end: 1px solid rgb(0 0 0 / .12); white-space: nowrap; }
+.gj-hall tbody tr:last-child > * { border-block-end: 0; }
+.gj-hall th small { display: block; font-weight: 400; font-size: .72rem; }
+.gj-hall tr.is-finder { background: #f8e3a1; }

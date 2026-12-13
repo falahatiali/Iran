@@ -2,7 +2,7 @@
  * copy with its answer), the travellers and what can be done for each, and the latest answers. */
 import { useCallback, useEffect, useState } from 'react'
 import type { AdminGanjAttempt, AdminGanjOverview, AdminGanjPlayer, PuzzleView } from '../../lib/ganj/types'
-import { KHANS, STAGE_COUNT, STOPS, khanOf } from '../../lib/ganj/types'
+import { KHANS, MODES, STAGE_COUNT, STOPS, khanOf } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
 import { adminGanjAttempts, adminGanjOverview, adminGanjPlayer, adminGanjPlayers, adminGanjPreview, adminGanjStage } from '../../server/ganjApi'
 import { mutate } from '../comments/call'
@@ -16,7 +16,7 @@ const pct = (a: number, b: number) => (b ? `${fa(Math.round((a / b) * 100))}٪` 
 type Preview = { stage: number; view: PuzzleView; solution: string; hints: string[] }
 /** «خان ۳، منزل ۵» for a stop counted over the whole road */
 const stop = (stage: number) => (stage > STAGE_COUNT ? 'گنج' : `خان ${fa(khanOf(stage))}، منزل ${fa(((stage - 1) % STOPS) + 1)}`)
-type Action = 'unlock' | 'reset' | 'exclude' | 'include' | 'unflag'
+type Action = 'unlock' | 'reset' | 'exclude' | 'include' | 'unflag' | 'forgive'
 
 export function AdminGanj() {
   const [o, setO] = useState<AdminGanjOverview | null>(null)
@@ -109,22 +109,24 @@ export function AdminGanj() {
       </form>
       <div className="ih-admin-table-wrap">
         <table className="ih-admin-table">
-          <thead><tr><th>مسافر</th><th>منزل</th><th>خطا</th><th>چراغ</th><th>آغاز</th><th>آخرین بازی</th><th>وضع</th><th>کارها</th></tr></thead>
+          <thead><tr><th>مسافر</th><th>منزل</th><th>راه</th><th>امتیاز</th><th>شک</th><th>خطا</th><th>چراغ</th><th>آغاز</th><th>آخرین بازی</th><th>وضع</th><th>کارها</th></tr></thead>
           <tbody>
-            {players.length === 0 && <tr><td colSpan={8}>هنوز کسی کوله برنداشته است.</td></tr>}
+            {players.length === 0 && <tr><td colSpan={11}>هنوز کسی کوله برنداشته است.</td></tr>}
             {players.map((p) => (
               <tr key={p.userId}>
                 <th scope="row">{p.name || '—'}<br /><small dir="ltr">{p.email}</small></th>
-                <td>{stop(p.stage)}</td><td>{fa(p.wrong)}</td><td>{fa(p.hints)}</td>
+                <td>{stop(p.stage)}</td><td>{MODES[p.mode]?.name}</td><td>{fa(p.score)}{p.penalty > 0 && <small> (−{fa(p.penalty)})</small>}</td><td>{fa(p.suspicion)}</td><td>{fa(p.wrong)}</td><td>{fa(p.hints)}</td>
                 <td>{when(p.startedAt)}</td><td>{when(p.lastAt)}</td>
                 <td className="ag-flags">
                   {p.lockedUntil && <span className="ag-chip">قفل تا {when(p.lockedUntil)}</span>}
                   {p.flagged && <span className="ag-chip is-warn">حلِ بسیار تند</span>}
+                  {p.penalty > 0 ? <span className="ag-chip is-off">امتیاز کم شده</span> : p.warned && <span className="ag-chip is-warn">هشدار گرفته</span>}
                   {p.excluded && <span className="ag-chip is-off">بیرون از تالار</span>}
                 </td>
                 <td className="ag-acts">
                   {p.lockedUntil && <button type="button" className="ih-c-btn" onClick={() => act(p.userId, 'unlock')}>قفل را بردار</button>}
                   {p.flagged && <button type="button" className="ih-c-btn" onClick={() => act(p.userId, 'unflag')}>نشان را بردار</button>}
+                  {(p.warned || p.penalty > 0 || p.suspicion > 0) && <button type="button" className="ih-c-btn" onClick={() => act(p.userId, 'forgive')}>ببخش (شک و جریمه صفر)</button>}
                   <button type="button" className="ih-c-btn" onClick={() => act(p.userId, p.excluded ? 'include' : 'exclude')}>{p.excluded ? 'به تالار برگردان' : 'از تالار کنار بگذار'}</button>
                   <button type="button" className="ih-c-btn" onClick={() => act(p.userId, 'reset')}>از نو</button>
                 </td>
@@ -146,7 +148,7 @@ export function AdminGanj() {
             {log.length === 0 && <tr><td colSpan={5}>هنوز پاسخی نیامده است.</td></tr>}
             {log.map((a, i) => (
               <tr key={i}><td>{when(a.at)}</td><td>{a.name || fa(a.userId)}</td><td>{stop(a.stage)}</td>
-                <td>{a.ok ? <span className="ag-chip is-ok">درست</span> : <span className="ag-chip is-off">غلط</span>} {a.fast && <span className="ag-chip is-warn">بسیار تند</span>}</td><td>{span(a.ms)}</td></tr>
+                <td>{a.ok ? <span className="ag-chip is-ok">درست</span> : <span className="ag-chip is-off">غلط</span>} {a.fast && <span className="ag-chip is-warn">بسیار تند</span>} {(a.sig & 1) > 0 && <span className="ag-chip is-warn">کپی معما</span>} {(a.sig & 2) > 0 && <span className="ag-chip">ترک صفحه</span>} {(a.sig & 4) > 0 && <span className="ag-chip">چسباندن پاسخ</span>}</td><td>{span(a.ms)}</td></tr>
             ))}
           </tbody>
         </table>

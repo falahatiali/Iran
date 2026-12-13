@@ -7,7 +7,7 @@ import { randomToken } from '../comments/crypto'
 import type { SessionUser } from '../comments/service'
 import type { GanjPlayer, GanjSetting, GanjStage } from '../comments/storage/types'
 import type { AccountContext } from '../accounts/context'
-import { GEAR, HINTS_PER_KHAN, KHANS, STAGE_COUNT, STOPS, khanOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjPrize, type GanjPublic, type GanjState, type PuzzleView } from '../../lib/ganj/types'
+import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STAGE_COUNT, STOPS, effectiveLevel, khanOf, titleOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjHallRow, type GanjPrize, type GanjPublic, type GanjState, type PuzzleView } from '../../lib/ganj/types'
 import { makePuzzle, type Made } from './puzzles'
 import { seeded } from './rng'
 import { STAGE_DEFS } from './stages'
@@ -21,7 +21,27 @@ export const GANJ = {
   reads: 600,
   /** calls of the admin's side per admin per hour */
   adminCalls: 1200,
+  /** fair play: the running suspicion at which a traveller is warned (once), the mark of one solve from which,
+   * after the warning, that solve earns nothing, and the points taken away with it */
+  warnAt: 6, deductFrom: 4, fine: 10,
 } as const
+
+/** How much one right answer looks like an answer brought from elsewhere. It reads only what the server measured
+ * (the time) and three yes-or-no marks from the page. One mark alone is small: leaving the tab for a calculator or
+ * solving fast is what honest people do. Copying the puzzle, leaving and coming back with the answer in a minute is
+ * what this is for. */
+export function suspicionOf(a: { ms: number; minMs: number; level: number; firstTry: boolean; sig: number }): number {
+  let s = 0
+  if (a.ms < a.minMs) s += 3
+  else if (a.firstTry && a.level >= 2 && a.ms < a.minMs * 3) s += 1
+  if (a.sig & SIG.copied) s += 2
+  if (a.sig & SIG.away) s += 1
+  if (a.sig & SIG.pasted) s += 2
+  if (a.sig & SIG.copied && a.sig & SIG.away) s += 1
+  return s
+}
+/** points for a solved stop: ten a level, less two for each wrong answer and three for each hint, never under two */
+export const pointsOf = (level: number, wrong: number, hints: number) => Math.max(2, 10 * level - 2 * wrong - 3 * hints)
 
 const DAY = 24 * 3600_000
 
@@ -72,7 +92,12 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     if (pos === STOPS) return { kind: 'seal', id: 'seal', name: `مُهر ${KHANS[khanOf(stage) - 1].name}` }
     return { kind: 'tool', id: GEAR[pos - 1].id, name: GEAR[pos - 1].name }
   }
-  const fresh = (stage: number, at: number): GanjStage => ({ stage, variant: 0, openedAt: at, solvedAt: null, wrong: 0, streak: 0, hints: 0, lockedUntil: null })
+  const fresh = (stage: number, at: number): GanjStage => ({ stage, variant: 0, openedAt: at, solvedAt: null, wrong: 0, streak: 0, hints: 0, lockedUntil: null, points: 0 })
+  /** a stop solved before points were kept (points -1) counts by its level */
+  const scoreOf = (player: GanjPlayer, rows: GanjStage[]) => Math.max(0, rows.filter((r) => r.solvedAt != null).reduce((sum, r) => sum + (r.points < 0 ? legacy(r) : r.points), 0) - player.penalty)
+  const legacy = (r: GanjStage) => (r.points < 0 ? 10 * STAGE_DEFS[r.stage - 1].level : 0)
+  let hallCache: { at: number; value: GanjHallRow[] } | null = null
+  const finderNumbers = (players: GanjPlayer[]) => new Map(players.filter((p) => p.finishedAt != null && !p.excluded).sort((a, b) => a.finishedAt! - b.finishedAt! || a.userId - b.userId).map((p, i) => [p.userId, i + 1]))
   const must = (user: SessionUser | null) => { if (!user) throw new AppError('unauthorized'); if (user.blocked) throw new AppError('blocked'); return user }
   /** The admin's side answers `not_found` to everyone else, signed in or not: it does not say that it exists. Every
    * call is checked here, on the server, against the session (the admin is whoever ADMIN_EMAILS names), and counted. */
@@ -86,7 +111,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
 
   async function view(userId: number, player: GanjPlayer | null): Promise<GanjState> {
     const t = now()
-    if (!player) return { started: false, stage: 0, khan: 1, pos: 1, finished: false, road: [], gear: [], seals: [], intro: '', puzzle: null, tale: null, prize: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
+    if (!player) return { started: false, stage: 0, khan: 1, pos: 1, finished: false, mode: 1, level: 0, score: 0, title: titleOf(1), caution: 0, finderNo: null, road: [], gear: [], seals: [], intro: '', puzzle: null, tale: null, prize: null, lockedUntil: null, wrong: 0, hintsLeft: HINTS_PER_KHAN, hints: [], closed: false, now: t }
     const all = await db.ganj.listStages(userId)
     const secret = await key()
     const finished = player.stage > STAGE_COUNT
@@ -100,14 +125,16 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     const hintsUsed = rows.reduce((s, r) => s + r.hints, 0)
     const last = all.filter((r) => r.solvedAt != null).reduce<GanjStage | null>((best, r) => (!best || r.stage > best.stage ? r : best), null)
     const row = all.find((r) => r.stage === player.stage && r.solvedAt == null)
-    let puzzle: PuzzleView | null = null, hints: string[] = [], closed = false
+    let puzzle: PuzzleView | null = null, hints: string[] = [], closed = false, level = 0
     if (row) {
       const set = (await settings())[row.stage - 1]
       closed = set.closed
-      if (!closed) { const m = await puzzleOf(userId, row, set.level); puzzle = m.view; hints = m.hints.slice(0, row.hints) }
+      level = effectiveLevel(set.level, player.mode)
+      if (!closed) { const m = await puzzleOf(userId, row, level); puzzle = m.view; hints = m.hints.slice(0, row.hints) }
     }
     return {
-      started: true, stage: player.stage, khan, pos: finished ? STOPS + 1 : player.stage - first, finished, road, gear, seals,
+      started: true, stage: player.stage, khan, pos: finished ? STOPS + 1 : player.stage - first, finished, mode: player.mode, level, score: scoreOf(player, all), title: titleOf(player.stage), caution: player.penalty > 0 ? 2 : player.warned ? 1 : 0,
+      finderNo: finished ? finderNumbers(await db.ganj.listPlayers()).get(userId) ?? null : null, road, gear, seals,
       intro: row ? STAGE_DEFS[row.stage - 1].intro : '', puzzle, tale: last ? STAGE_DEFS[last.stage - 1].tale : null, prize: last ? prizeOf(last.stage) : null,
       lockedUntil: row?.lockedUntil != null && row.lockedUntil > t ? row.lockedUntil : null, wrong: row?.wrong ?? 0,
       hintsLeft: Math.max(0, HINTS_PER_KHAN - hintsUsed), hints, closed, now: t,
@@ -120,7 +147,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const t = now()
       if (publicCache && t - publicCache.at < 60_000) return publicCache.value
       const players = await db.ganj.listPlayers()
-      publicCache = { at: t, value: { travellers: players.length, sealed: players.filter((p) => p.stage > STOPS && !p.excluded).length, found: players.filter((p) => p.finishedAt != null && !p.excluded).length } }
+      publicCache = { at: t, value: { travellers: players.length, sealed: players.filter((p) => p.stage > STOPS && !p.excluded).length, found: players.filter((p) => p.finishedAt != null && !p.excluded).length, foundHard: players.filter((p) => p.finishedAt != null && !p.excluded && p.mode === 2).length } }
       return publicCache.value
     },
 
@@ -133,20 +160,35 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
     },
 
     /** «کوله را بردار»: puts the traveller at their own door. Calling it again changes nothing. */
-    async ganjStart(user: SessionUser | null): Promise<{ state: GanjState }> {
+    async ganjStart(user: SessionUser | null, input?: { mode?: unknown }): Promise<{ state: GanjState }> {
       const u = must(user)
       let player = await db.ganj.getPlayer(u.id)
       if (!player) {
         const t = now()
-        player = { userId: u.id, startedAt: t, lastAt: t, stage: 1, finishedAt: null, flagged: false, excluded: false }
+        const mode = input?.mode === undefined ? 1 : Number(input.mode)
+        if (!MODES.some((m) => m.id === mode)) throw new AppError('invalid_input')
+        player = { userId: u.id, startedAt: t, lastAt: t, stage: 1, mode, finishedAt: null, flagged: false, excluded: false, suspicion: 0, warned: false, penalty: 0 }
         await db.ganj.putPlayer(player)
         await db.ganj.putStage(u.id, fresh(1, t))
         publicCache = null
       }
-      return { state: await view(u.id, player) }
+      return { state: await view(u.id, player!) }
     },
 
-    async ganjAnswer(user: SessionUser | null, input: { answer?: unknown }): Promise<{ result: 'right' | 'wrong' | 'locked' | 'closed' | 'done'; state: GanjState }> {
+    /** A traveller may make the road easier at any stop, never harder: the mode they end with is the easiest they
+     * used. The stop they stand on gets the puzzle of its new level; a lock that is running keeps running. */
+    async ganjMode(user: SessionUser | null, input: { mode?: unknown }): Promise<{ state: GanjState }> {
+      const u = must(user)
+      const player = await db.ganj.getPlayer(u.id)
+      if (!player) throw new AppError('not_found')
+      const mode = Number(input?.mode)
+      if (!MODES.some((m) => m.id === mode) || mode > player.mode || player.stage > STAGE_COUNT) throw new AppError('invalid_input')
+      const next = { ...player, mode }
+      if (mode !== player.mode) await db.ganj.putPlayer(next)
+      return { state: await view(u.id, next) }
+    },
+
+    async ganjAnswer(user: SessionUser | null, input: { answer?: unknown; sig?: unknown }): Promise<{ result: 'right' | 'wrong' | 'locked' | 'closed' | 'done'; notice?: 'warn' | 'deduct'; state: GanjState }> {
       const u = must(user)
       const answer = typeof input?.answer === 'string' ? input.answer : ''
       if (!answer.trim() || answer.length > 400) throw new AppError('invalid_input')
@@ -162,23 +204,48 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       if (row.lockedUntil != null && row.lockedUntil > t) return { result: 'locked', state: await view(u.id, player) }
       await rl.hit(bucket)
       const def = STAGE_DEFS[player.stage - 1]
-      const ok = (await puzzleOf(u.id, row, set.level)).judge(answer)
+      const level = effectiveLevel(set.level, player.mode)
+      const ok = (await puzzleOf(u.id, row, level)).judge(answer)
       const ms = Math.max(0, t - Math.max(row.openedAt, row.lockedUntil ?? 0))
-      await db.ganj.addAttempt({ userId: u.id, stage: player.stage, at: t, ok, ms })
+      const sig = (Number.isInteger(input?.sig) ? Number(input.sig) : 0) & (SIG.copied | SIG.away | SIG.pasted)
+      await db.ganj.addAttempt({ userId: u.id, stage: player.stage, at: t, ok, ms, sig })
       if (ok) {
-        await db.ganj.putStage(u.id, { ...row, solvedAt: t, lockedUntil: null })
+        // fair play: a warning first, and only after it a solve that looks brought from elsewhere earns nothing
+        const mark = suspicionOf({ ms, minMs: def.minMs, level, firstTry: row.wrong === 0, sig })
+        const suspicion = Math.max(0, player.suspicion + mark - 2)
+        const deduct = player.warned && mark >= GANJ.deductFrom
+        const warn = !player.warned && suspicion >= GANJ.warnAt
+        await db.ganj.putStage(u.id, { ...row, solvedAt: t, lockedUntil: null, points: deduct ? 0 : pointsOf(level, row.wrong, row.hints) })
         const next = player.stage + 1
-        const moved: GanjPlayer = { ...player, stage: next, lastAt: t, finishedAt: next > STAGE_COUNT ? t : null, flagged: player.flagged || t - row.openedAt < def.minMs }
+        const moved: GanjPlayer = {
+          ...player, stage: next, lastAt: t, finishedAt: next > STAGE_COUNT ? t : null, flagged: player.flagged || t - row.openedAt < def.minMs,
+          suspicion, warned: player.warned || warn, penalty: player.penalty + (deduct ? GANJ.fine : 0),
+        }
         await db.ganj.putPlayer(moved)
         if (next <= STAGE_COUNT) await db.ganj.putStage(u.id, fresh(next, t))
         publicCache = null
-        return { result: 'right', state: await view(u.id, moved) }
+        hallCache = null
+        return { result: 'right', ...(deduct ? { notice: 'deduct' as const } : warn ? { notice: 'warn' as const } : {}), state: await view(u.id, moved) }
       }
       const streak = row.streak + 1
       const renew = streak >= GANJ.cool.length
       await db.ganj.putStage(u.id, { ...row, wrong: row.wrong + 1, streak: renew ? 0 : streak, variant: renew ? row.variant + 1 : row.variant, lockedUntil: t + GANJ.cool[Math.min(streak, GANJ.cool.length) - 1] })
       await db.ganj.putPlayer({ ...player, lastAt: t })
       return { result: 'wrong', state: await view(u.id, player) }
+    },
+
+    /** the travellers with the most points; the finders carry their number (no account needed) */
+    async ganjHall(): Promise<{ hall: GanjHallRow[] }> {
+      const t = now()
+      if (hallCache && t - hallCache.at < 60_000) return { hall: hallCache.value }
+      const players = (await db.ganj.listPlayers()).filter((p) => !p.excluded && p.stage > 1)
+      const rows = await db.ganj.allStages()
+      const numbers = finderNumbers(players)
+      const top = players.map((p) => ({ p, score: scoreOf(p, rows.filter((r) => r.userId === p.userId)) }))
+        .sort((a, b) => b.score - a.score || a.p.lastAt - b.p.lastAt || a.p.userId - b.p.userId).slice(0, 20)
+      const users = new Map((await db.users.findByIds(top.map((x) => x.p.userId))).map((x) => [x.id, x]))
+      hallCache = { at: t, value: top.map(({ p, score }) => { const x = users.get(p.userId); return { name: x?.displayName ?? x?.username ?? 'مسافر', khan: khanOf(p.stage), score, mode: p.mode, title: titleOf(p.stage), finderNo: numbers.get(p.userId) ?? null } }) }
+      return { hall: hallCache.value }
     },
 
     /** spends one «چراغ» on the stage the traveller stands on */
@@ -190,7 +257,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const row = rows.find((r) => r.stage === player.stage && r.solvedAt == null)
       if (row && rows.reduce((s, r) => s + r.hints, 0) < HINTS_PER_KHAN) {
         const set = (await settings())[row.stage - 1]
-        if (!set.closed && row.hints < (await puzzleOf(u.id, row, set.level)).hints.length) await db.ganj.putStage(u.id, { ...row, hints: row.hints + 1 })
+        if (!set.closed && row.hints < (await puzzleOf(u.id, row, effectiveLevel(set.level, player.mode))).hints.length) await db.ganj.putStage(u.id, { ...row, hints: row.hints + 1 })
       }
       return { state: await view(u.id, player) }
     },
@@ -230,7 +297,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
         const here = mine.find((r) => r.stage === p.stage)
         const x = users.get(p.userId)
         return {
-          userId: p.userId, name: x?.displayName ?? x?.username ?? '', email: x?.email ?? '', stage: p.stage,
+          userId: p.userId, name: x?.displayName ?? x?.username ?? '', email: x?.email ?? '', stage: p.stage, mode: p.mode, score: scoreOf(p, mine), suspicion: p.suspicion, warned: p.warned, penalty: p.penalty,
           wrong: mine.reduce((s, r) => s + r.wrong, 0), hints: mine.reduce((s, r) => s + r.hints, 0), startedAt: p.startedAt, lastAt: p.lastAt,
           lockedUntil: here?.lockedUntil != null && here.lockedUntil > t ? here.lockedUntil : null, flagged: p.flagged, excluded: p.excluded, finishedAt: p.finishedAt,
         }
@@ -263,10 +330,12 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       if (!player) throw new AppError('not_found')
       switch (input?.action) {
         case 'unlock': { const row = (await db.ganj.listStages(userId)).find((r) => r.stage === player.stage); if (row) await db.ganj.putStage(userId, { ...row, lockedUntil: null, streak: 0 }); break }
-        case 'reset': await db.ganj.clear(userId); publicCache = null; break
-        case 'exclude': await db.ganj.putPlayer({ ...player, excluded: true }); publicCache = null; break
-        case 'include': await db.ganj.putPlayer({ ...player, excluded: false }); publicCache = null; break
+        case 'reset': await db.ganj.clear(userId); publicCache = null; hallCache = null; break
+        case 'exclude': await db.ganj.putPlayer({ ...player, excluded: true }); publicCache = null; hallCache = null; break
+        case 'include': await db.ganj.putPlayer({ ...player, excluded: false }); publicCache = null; hallCache = null; break
         case 'unflag': await db.ganj.putPlayer({ ...player, flagged: false }); break
+        // the admin's word over the machine's: no suspicion, no warning, and the points given back
+        case 'forgive': await db.ganj.putPlayer({ ...player, flagged: false, suspicion: 0, warned: false, penalty: 0 }); hallCache = null; break
         default: throw new AppError('invalid_input')
       }
       return { done: true }

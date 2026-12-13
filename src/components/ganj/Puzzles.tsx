@@ -9,20 +9,41 @@ type Send = (answer: string) => void
 interface BoardProps<K extends PuzzleView['kind']> { view: Extract<PuzzleView, { kind: K }>; send: Send; busy: boolean; gear: { id: string; digit: number }[] }
 
 const ASK: Record<PuzzleView['kind'], string> = {
-  cipher: 'حرف‌های نوشته جابه‌جا شده‌اند. آن را به فارسی برگردان و همهٔ جمله را بنویس.',
-  lock: 'رمز قفل را بنویس. رقم‌های رمز تکراری نیستند.',
-  scales: 'هر نشانه یک رقم از ۱ تا ۹ است و هیچ دو نشانه‌ای یک رقم ندارند. رقم هر نشانه را بنویس.',
-  guards: 'هر کدام یا همیشه راست می‌گوید یا همیشه دروغ. برای هر یک بگو راست می‌گوید یا دروغ، و نشان بده کلید نزد کیست.',
-  skins: 'با ریختن از مشکی در مشک دیگر، اندازهٔ خواسته را در یکی از مشک‌ها جدا کن.',
-  bridge: 'کمترین زمانی که همه بگذرند چند دقیقه است؟',
-  seal: 'ابزارها را از راست به چپ به ترتیب درست بیاویز. رقم‌های آن‌ها رمز مُهر را می‌سازد.',
-  paths: 'کم‌هزینه‌ترین راه را پیدا کن و جمع عددهای آن را بنویس.',
-  ages: 'سن هر کس را بنویس.',
-  cycles: 'شمار درست را بنویس.',
-  tiles: 'خانه‌های پُر را با زدن روی آن‌ها نشان بده تا همهٔ عددها درست دربیاید.',
-  zebra: 'برای هر نفر همهٔ خانه‌ها را پر کن.',
+  cipher: 'نامه را به فارسیِ خوانا برگردان و همهٔ جمله را بنویس.',
+  lock: 'رمز قفل را پیدا کن. هیچ رقمی در رمز دو بار نیامده است.',
+  scales: 'هر نشانه یک رقم از ۱ تا ۹ است و هیچ دو نشانه‌ای یک رقم ندارند. رقم هر نشانه را پیدا کن.',
+  guards: 'هر نگهبان یا همیشه راست می‌گوید یا همیشه دروغ. برای هر یک بگو راست‌گوست یا دروغ‌گو، و بگو کلید نزد کیست.',
+  skins: 'با ریختن آب از مشکی در مشک دیگر، کاری کن که در یکی از مشک‌ها درست همان اندازهٔ خواسته بماند.',
+  bridge: 'همه باید از پل بگذرند. کمترین زمانِ ممکن چند دقیقه است؟',
+  seal: 'ابزارها را به ترتیب درست روی ریسمان بیاویز. همهٔ سرنخ‌ها باید با هم درست باشند.',
+  paths: 'از خانهٔ «آغاز» تا خانهٔ «پایان» برو، طوری که جمع عددهای راهت کمترین باشد. همان جمع را بنویس.',
+  ages: 'از روی سرنخ‌ها سن هر کس را پیدا کن.',
+  cycles: 'عددی را پیدا کن که با همهٔ سرنخ‌ها بخواند.',
+  tiles: 'روی خانه‌ها بزن تا پُر شوند. عددهای کنار هر ردیف و بالای هر ستون می‌گویند کدام خانه‌ها پُرند.',
+  zebra: 'از روی سرنخ‌ها بگو هر چیز از آنِ کیست، و همهٔ خانه‌ها را پر کن.',
 }
-export const ask = (view: PuzzleView) => (view.kind === 'seal' && view.word !== 'ابزار' ? 'مُهرها را از راست به چپ به ترتیب درست بنشان. رقم‌های آن‌ها رمز در را می‌سازد.' : ASK[view.kind])
+export const ask = (view: PuzzleView) => (view.kind === 'seal' && view.word !== 'ابزار' ? 'مُهرها را به ترتیب درست در ردیف بنشان. همهٔ سرنخ‌ها باید با هم درست باشند.' : ASK[view.kind])
+
+/** how to read the puzzle: the rule that could be misread, with one small worked example */
+const HOW: Record<PuzzleView['kind'], string[]> = {
+  cipher: ['همهٔ حرف‌ها به یک اندازه در الفبا جلو رفته‌اند. برای خواندن، هر حرف را همان اندازه به عقب برگردان.', 'نمونه: اگر جابه‌جایی ۲ خانه باشد، «پ» در نامه همان «ا» است و «ت» همان «ب». پیش از «ا» دوباره «ی» می‌آید.'],
+  lock: ['نمونه: اگر رمز ۱۲۳ باشد و حدس ۱۳۵، رقم ۱ «سر جای خود» است و رقم ۳ «در جای دیگر». رقم ۵ هیچ نشانه‌ای نمی‌گیرد.'],
+  scales: ['عددِ انتهای هر ردیف جمع نشانه‌های همان ردیف است و عددِ زیر هر ستون جمع همان ستون.', 'نمونه: اگر ردیفی دو نشانهٔ یکسان داشته باشد و جمعش ۸ باشد، آن نشانه ۴ است.'],
+  guards: ['هر چه دروغ‌گو بگوید وارونهٔ راست است. نمونه: اگر دروغ‌گویی بگوید «کلید نزد من است»، کلید نزد او نیست.', 'کلید فقط نزد یک نفر است.'],
+  skins: ['نخست روی مشکی بزن که از آن می‌ریزی، سپس روی مشکی که در آن می‌ریزی. ریختن وقتی می‌ایستد که مشک اول خالی یا مشک دوم پُر شود.', 'نمونه: از مشک ۸ پیمانه‌ایِ پُر در مشک ۳ پیمانه‌ایِ خالی بریزی، ۵ پیمانه در اولی می‌ماند و ۳ پیمانه در دومی.'],
+  bridge: ['پل هر بار دست‌بالا دو نفر را تاب می‌آورد و بی فانوس نمی‌شود گذشت، پس هر بار کسی باید فانوس را برگرداند. دو نفر که با هم می‌روند با گام نفر کندتر می‌روند.', 'نمونه: مسافر ۲ دقیقه‌ای و مسافر ۷ دقیقه‌ای با هم ۷ دقیقه در راه‌اند. اگر ۲ دقیقه‌ای فانوس را برگرداند، ۲ دقیقهٔ دیگر هم می‌گذرد.'],
+  seal: ['جای ۱ راست‌ترین جاست و شماره‌ها به سمت چپ بالا می‌روند. «پیش از» یعنی سمت راست‌تر، با شمارهٔ کمتر.', 'نمونه: «فانوس جایی پیش از کلید است» یعنی اگر کلید در جای ۳ باشد، فانوس در جای ۱ یا ۲ است. «کنار هم» یعنی دو جای پشت سر هم.'],
+  paths: ['در هر گام فقط می‌توانی یک خانه به پایین یا یک خانه به چپ بروی. عدد همهٔ خانه‌هایی که پا بر آن‌ها می‌گذاری جمع می‌شود، با آغاز و پایان.', 'نمونه: راهی که از خانه‌های ۳ و ۱ و ۴ و ۲ می‌گذرد، جمعش ۱۰ است.'],
+  ages: ['همهٔ سرنخ‌ها با هم درست‌اند. سن‌ها به سال و عدد درست‌اند.', 'نمونه: اگر «آرش ۴ سال از بیژن بزرگ‌تر است» و «جمع سن آن دو ۲۰ است»، آرش ۱۲ ساله و بیژن ۸ ساله است.'],
+  cycles: ['نمونه: ۱۷ را اگر ۵تا ۵تا بشماری، سه دسته می‌شود و ۲ تا می‌ماند.', 'عددی که می‌خواهیم با همهٔ سرنخ‌ها با هم می‌خواند.'],
+  tiles: ['هر عدد درازای یک رشته از خانه‌های پُرِ چسبیده به هم است. میان دو رشته دست‌کم یک خانهٔ خالی هست.', 'عددهای ردیف را از چپ به راست و عددهای ستون را از بالا به پایین بخوان. نمونه: اگر کنار ردیفی از چپ اول ۲ و بعد ۱ آمده باشد، در آن ردیف از چپ اول دو خانهٔ پُر کنار هم هست، بعد جای خالی، بعد یک خانهٔ پُر.'],
+  zebra: ['هر چیز فقط از آنِ یک نفر است و هر نفر از هر دسته یک چیز دارد.', 'راه کار: جدولی روی کاغذ بکش و هر چه سرنخ‌ها رد می‌کنند خط بزن. آنچه می‌ماند پاسخ است.'],
+}
+export const how = (view: PuzzleView): string[] => (
+  view.kind === 'cipher' && view.mirrored ? [...HOW.cipher, 'در این نامه هر واژه وارونه هم نوشته شده است: حرف آخر واژه اول آمده است. جای واژه‌ها در جمله عوض نشده است.']
+    : view.kind === 'seal' && view.word !== 'ابزار' ? HOW.seal.map((x) => x.replace('فانوس', 'مُهر دامنه').replace(/کلید/g, 'مُهر درّه'))
+      : HOW[view.kind]
+)
 
 const Go = ({ busy, off, children = 'پاسخ را بفرست' }: { busy: boolean; off?: boolean; children?: ReactNode }) => (
   <button type="submit" className="gj-btn" disabled={busy || off}>{busy ? 'در حال سنجیدن…' : children}</button>
@@ -149,11 +170,11 @@ function Skins({ view, send, busy }: BoardProps<'skins'>) {
         {view.caps.map((cap, i) => (
           <button key={i} type="button" className="gj-skin" aria-pressed={from === i} onClick={() => tap(i)} aria-label={`مشک ${NAMES[i]}: ${fa(level[i])} از ${fa(cap)} پیمانه`}>
             <span className="gj-skin-body" style={{ blockSize: `${4 + cap * 0.7}rem` }}><span className="gj-water" style={{ blockSize: `${(level[i] / cap) * 100}%` }} /></span>
-            <b>{fa(level[i])}</b><small>از {fa(cap)}</small>
+            <i>مشک {NAMES[i]}</i><b>{fa(level[i])}</b><small>از {fa(cap)} پیمانه</small>
           </button>
         ))}
       </div>
-      <p className="gj-fine">{from === null ? 'نخست مشکی را بزن که از آن می‌ریزی، سپس مشکی را که در آن می‌ریزی.' : `از مشک ${NAMES[from]} در کدام مشک بریزم؟`} {fa(Math.max(left, 0))} بار دیگر می‌توانی بریزی.</p>
+      <p className="gj-turn" role="status">{from === null ? 'از کدام مشک می‌ریزی؟ روی آن بزن.' : `از مشک ${NAMES[from]} در کدام مشک بریزم؟ روی آن بزن.`} <span>{fa(Math.max(left, 0))} بار دیگر می‌توانی بریزی.</span></p>
       <div className="gj-row">
         <Go busy={busy} off={!reached}>همین را بفرست</Go>
         <button type="button" className="gj-btn is-quiet" disabled={!moves.length} onClick={() => { setMoves(moves.slice(0, -1)); setFrom(null) }}>یک گام به پس</button>
@@ -184,11 +205,11 @@ function Seal({ view, send, busy }: BoardProps<'seal'>) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); send(order.map((id) => item(id).digit).join('')) }}>
       <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
-      <p className="gj-label">{view.word === 'ابزار' ? 'ریسمان' : 'ردیف مُهرها'}، از راست به چپ</p>
+      <p className="gj-label">{view.word === 'ابزار' ? 'ریسمان' : 'ردیف مُهرها'}: جای ۱ راست‌ترین جاست. هر چه را برداری در نخستین جای خالی می‌نشیند.</p>
       <ol className="gj-pegsrow">
         {view.items.map((_, i) => {
           const id = order[i]
-          return <li key={i}>{id ? <button type="button" onClick={() => setOrder(order.filter((x) => x !== id))} aria-label={`برداشتن ${item(id).name}`}><Tool id={icon(id)} size={38} /><b>{fa(item(id).digit)}</b></button> : <span>{fa(i + 1)}</span>}</li>
+          return <li key={i}>{id ? <button type="button" onClick={() => setOrder(order.filter((x) => x !== id))} aria-label={`برداشتن ${item(id).name}`}><Tool id={icon(id)} size={38} /><b>{fa(item(id).digit)}</b></button> : <span>جای {fa(i + 1)}</span>}{id && <small>جای {fa(i + 1)}</small>}</li>
         })}
       </ol>
       <div className="gj-pick">
@@ -207,9 +228,9 @@ function Paths({ view, send, busy }: BoardProps<'paths'>) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); send(n) }}>
       <div className="gj-grid" dir="ltr" style={{ '--n': size } as CSSProperties} role="img" aria-label="جدول عددها">
-        {view.grid.flatMap((row, y) => row.map((v, x) => <span key={`${y}:${x}`} className={v == null ? 'is-wall' : y === 0 && x === size - 1 ? 'is-start' : y === size - 1 && x === 0 ? 'is-end' : undefined}>{v == null ? '' : fa(v)}</span>))}
+        {view.grid.flatMap((row, y) => row.map((v, x) => <span key={`${y}:${x}`} className={v == null ? 'is-wall' : y === 0 && x === size - 1 ? 'is-start' : y === size - 1 && x === 0 ? 'is-end' : undefined}>{v == null ? '' : fa(v)}{y === 0 && x === size - 1 ? <small>آغاز</small> : y === size - 1 && x === 0 ? <small>پایان</small> : null}</span>))}
       </div>
-      <p className="gj-fine">خانهٔ سبز آغاز و خانهٔ زرد پایان است. عدد این دو خانه هم شمرده می‌شود.{view.grid.some((row) => row.includes(null)) ? ' خانه‌های سیاه بسته‌اند.' : ''}</p>
+      <p className="gj-fine">آغاز در گوشهٔ بالا و راست است و پایان در گوشهٔ پایین و چپ.{view.grid.some((row) => row.includes(null)) ? ' خانه‌های سیاه بسته‌اند.' : ''}</p>
       <label className="gj-label" htmlFor="gj-paths">کمترین جمع</label>
       <input id="gj-paths" className="gj-input gj-code" dir="ltr" inputMode="numeric" maxLength={4} value={n} onChange={(e) => setN(onlyDigits(e.target.value))} autoComplete="off" />
       <Go busy={busy} off={!n} />
@@ -239,7 +260,7 @@ function Cycles({ view, send, busy }: BoardProps<'cycles'>) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); send(n) }}>
       <ol className="gj-sealclues">{view.clues.map((c) => <li key={c}>{c}</li>)}</ol>
-      <label className="gj-label" htmlFor="gj-cycles">شمار {view.unit}‌ها</label>
+      <label className="gj-label" htmlFor="gj-cycles">شمار {view.unit}‌ها، با عدد</label>
       <input id="gj-cycles" className="gj-input gj-code" dir="ltr" inputMode="numeric" maxLength={6} value={n} onChange={(e) => setN(onlyDigits(e.target.value))} autoComplete="off" />
       <Go busy={busy} off={!n} />
     </form>
@@ -264,7 +285,6 @@ function Tiles({ view, send, busy }: BoardProps<'tiles'>) {
           </Fragment>
         ))}
       </div>
-      <p className="gj-fine">عددهای هر ردیف از چپ به راست و عددهای هر ستون از بالا به پایین خوانده می‌شود. میان دو رشته دست‌کم یک خانهٔ خالی هست.</p>
       <Go busy={busy} off={!g.includes(1)}>نقش را بفرست</Go>
     </form>
   )

@@ -2,6 +2,23 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-13 — «گنج‌نامه»: a gentler curve, clearer questions, points, fair play and a hall
+
+After the owner played it: the lock was hard to read, some questions were vague, and the road was harder than it
+needs to be.
+
+- Difficulty is set khan by khan: the first very easy, the second easy, the third to fifth middling, and only the
+  last two hard. Level 5 is kept for the last two stops of all. A test holds this curve.
+- The traveller picks an easy, middle or hard road when taking the pack and can make it easier on the way. Every
+  puzzle card shows the level of that stop.
+- Every kind of puzzle has a rewritten question and a short «این معما چطور کار می‌کند؟» with one worked example. The
+  boards label what could be misread: places on the seal row (place 1 is the rightmost), start and end of the stone
+  path, which skin is poured from and into, and the mirrored words of the later ciphers are now said outright.
+- Points for each stop, a title for each khan, a number for each finder, and «تالار رهروان» on the landing page.
+- Fair play: time to solve plus three yes-or-no marks from the page (copied, left the tab, pasted). A warning
+  first, then no points for such a stop and ten taken away. The admin sees it all and can forgive.
+- Migration `c0015_ganj_mode`, additive. Details in `docs/ganjnameh.md`.
+
 ## 2026-12-13 — «گنج‌نامه»: all seven khans, and a card on the home page
 
 **Directive:** owner, build the rest of the road, easy at first and hard only near the end, and put the game somewhere very visible on the home page.
