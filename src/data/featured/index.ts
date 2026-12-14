@@ -23,6 +23,7 @@ import type { FeaturedKing } from './types'
 import { dariusEvents, dariusSources, dossier as dariusDossier, synthesis as dariusSynthesis } from '../darius'
 import { xerxesBattles, xerxesCampaign, xerxesDossier, xerxesEvents, xerxesPhotos, xerxesPlaces, xerxesSources, xerxesSynthesis } from '../xerxes'
 import { artaxerxesCampaign, artaxerxesDossier, artaxerxesEvents, artaxerxesPhotos, artaxerxesPlaces, artaxerxesSources, artaxerxesSynthesis } from '../artaxerxes'
+import { dariusLens, dariusStory } from '../darius/story'
 import { lateKings } from '../late-achaemenid'
 import { arsacidKings } from '../arsacid'
 import { sasanianKings } from '../sasanian'
@@ -52,6 +53,8 @@ const darius: FeaturedKing = {
   dossier: dariusDossier,
   synthesis: dariusSynthesis,
   sources: dariusSources,
+  story: dariusStory,
+  lens: dariusLens,
   related: [
     { href: { fa: '/place/bisotun', en: '/en/place/bisotun' }, label: { fa: 'بیستون: کوه، نقش و کتیبه', en: 'Bisotun: the mountain, relief and inscription' } },
     { href: { fa: '/archives', en: '/en/archives' }, label: { fa: 'بایگانی تخت‌جمشید', en: 'The Persepolis archives' } },
