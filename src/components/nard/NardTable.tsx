@@ -119,7 +119,7 @@ export function NardTable({ code }: { code: string }) {
         <section className="nd-card nd-door">
           <h1>به میز نرد دعوت شده‌ای</h1>
           <p>برای نشستن سرِ بازی وارد حساب خود شو. ساختن حساب یک دقیقه هم نمی‌کشد و بعد همین نشانی تو را به همین بازی می‌آورد.</p>
-          <div className="ih-c-ui"><AuthForm locale="fa" compact headless /></div>
+          <div className="ih-c-ui ih-c-pane"><AuthForm locale="fa" compact headless /></div>
         </section>
       </div>
     )

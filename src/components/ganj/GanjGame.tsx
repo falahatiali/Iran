@@ -160,7 +160,7 @@ export function GanjGame() {
         <section className="gj-card gj-door">
           <h2>راه از درِ خانهٔ تو آغاز می‌شود</h2>
           <p>برای اینکه راهِ رفته‌ات بماند و معمای خودت را بگیری، وارد حساب شو. ساختن حساب یک دقیقه هم نمی‌کشد.</p>
-          <div className="ih-c-ui"><AuthForm locale="fa" compact headless /></div>
+          <div className="ih-c-ui ih-c-pane"><AuthForm locale="fa" compact headless /></div>
         </section>
       ) : !state ? <p className="gj-wait">در حال بارگیری…</p> : !state.started ? (
         <section className="gj-card gj-door">

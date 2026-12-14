@@ -138,7 +138,7 @@ export function NardLanding() {
           <div className="nd-card nd-door">
             <h3>برای بازی وارد شو</h3>
             <p>بازی دو نفره است و هر بازی نام و امتیازِ هر دو بازیکن را نگه می‌دارد، پس به یک حساب نیاز دارد. ساختنش یک دقیقه هم نمی‌کشد.</p>
-            <div className="ih-c-ui"><AuthForm locale="fa" compact headless /></div>
+            <div className="ih-c-ui ih-c-pane"><AuthForm locale="fa" compact headless /></div>
           </div>
         ) : (
           <>
