@@ -174,3 +174,98 @@ export const shapurILens: Lens = {
   sources: ['skz', 'ir-shapur1', 'ir-bishapur'],
   link: PROP,
 }
+
+export const khosrowIStory: Story = {
+  title: B('داستان خسرو انوشیروان، ساده و کوتاه', 'The story of Khosrow I Anushirvan, short and plain'),
+  note: B('شش بخش کوتاه. جزئیات جنگ با روم بیشتر از پروکوپیوس است که با خسرو دشمنی داشت؛ منابع ایرانی پسین‌اند و از سنت دربار برآمده‌اند.', 'Six short parts. The details of the wars with Rome are mostly from Procopius, who was hostile to Khosrow; the Iranian sources are late and come from the court tradition.'),
+  chapters: [
+    {
+      id: 'throne',
+      title: B('تخت و توطئه', 'The throne and the plot'),
+      paras: {
+        fa: ['پس از مرگ قباد، پسر بزرگ‌ترش کاووس تخت را خواست، اما بزرگان به وصیت قباد پایبند ماندند و خسرو را شاه کردند. او در آغاز با یوستینیانوس صلح بست. ایران دستاوردهایش در لازیکا را پس داد، روم دستاوردهایش در ارمنستان ایران را، و روم پذیرفت ۱۱ هزار پوند زر برای پاسداری از گذرگاه‌های قفقاز بپردازد. این صلح را «بی‌پایان» نامیدند.',
+          'گروهی از بزرگان خواستند پسر زامس، برادر خسرو، را به جای او بنشانند. خسرو توطئه را کشف کرد و توطئه‌گران را کشت. شهبازی می‌گوید شاید این رویداد با سرکوب دوبارهٔ مزدکیان پیوند داشت؛ این حدس است.'],
+        en: ['After Kavad’s death his eldest son Kawus claimed the throne, but the nobles kept to Kavad’s will and made Khosrow king. At first he made peace with Justinian. Iran gave back its gains in Lazica, Rome gave back its gains in Iranian Armenia, and Rome agreed to pay 11,000 pounds of gold to guard the Caucasus passes. This peace was called “endless”.',
+          'A group of nobles wanted to put the son of Zames, Khosrow’s brother, on the throne instead. Khosrow uncovered the plot and killed the plotters. Shahbazi says this may have been tied to a renewed suppression of the Mazdakites; that is a guess.'],
+      },
+      sources: ['ir-sasdyn', 'ir-byzir', 'ir-mhd'],
+    },
+    {
+      id: 'tax',
+      title: B('مالیات تازه بر پایهٔ پیمایش زمین', 'A new tax based on a land survey'),
+      paras: {
+        fa: ['کار از پایان پادشاهی قباد آغاز شد و خسرو آن را به انجام رساند. همهٔ زمین‌ها پیمایش شد و مالیات زمین به نرخ ثابت پولی درآمد. به گفتهٔ طبری، هر جریب گندم و جو یک درهم، هر جریب تاک هشت درهم و هر جریب یونجه هفت درهم می‌داد. مالیات در سه یا چهار قسط گرفته می‌شد. موبدان داور بخش‌ها می‌توانستند در سال‌های بد مالیات را بکاهند یا ببخشند و هر شکایتی را می‌شد به دیوان شاه برد.',
+          'سرانه بر پایهٔ توان مالی پرداخت‌کننده بود و کسانی که زیر بیست یا بالای پنجاه سال بودند از آن معاف بودند؛ اما معافیت طبقه‌های بالا ماند. کشاورزانی که در آشوب مزدکی زمینشان را از دست داده بودند به زمین بازگردانده شدند. سواران سپاه از این درآمد مزد پولی گرفتند.',
+          'پژوهشگران هم‌رأی نیستند. گرینیاسکی نرخ ثابت را برای کشاورز ستمگرانه می‌دانست، چون به خشکسالی و کم‌وزیاد شدن محصول نگاه نمی‌کرد. روبین پاسخ می‌دهد که سازوکار بخشودگی را نباید از یاد برد، و میان اصلاح در زمان خسرو و فرسودگی بعدی فرق می‌گذارد. همهٔ منابع ما متن‌های پسین عربی و فارسی‌اند.'],
+        en: ['The work began at the end of Kavad’s reign and Khosrow completed it. All land was surveyed and the land tax became a fixed money rate. According to Tabari, each jarib of wheat and barley paid one dirham, of vines eight dirhams, and of alfalfa seven. The tax was collected in three or four instalments. Priest-judges of the districts could reduce or forgive the tax in bad years, and any complaint could be taken to the king’s court.',
+          'The poll tax followed the payer’s means, and those under twenty or over fifty were exempt; but the exemption of the upper classes stayed. Farmers who had lost their land in the Mazdakite upheaval were returned to it. Cavalrymen were paid in money from this income.',
+          'Scholars do not agree. Grignaschi saw the fixed rate as harsh on the farmer, since it ignored drought and changing harvests. Rubin answers that the mechanism of remission must not be forgotten, and he separates the reform under Khosrow from the later decay. All our sources are late Arabic and Persian texts.'],
+      },
+      sources: ['ir-reforms', 'ir-inheritance'],
+    },
+    {
+      id: 'antioch',
+      title: B('شکستن صلح و گشودن انطاکیه، ۵۴۰ م.', 'Breaking the peace and the taking of Antioch, 540 CE'),
+      paras: {
+        fa: ['پس از هشت سال خسرو صلح را شکست. شهبازی می‌گوید یوستینیانوس صلح را برای جنگ در ایتالیا و آفریقا به کار برده بود و فرستادگان گوت‌ها و ارمنیان هم خسرو را برانگیختند. از نگاه روم، پول قفقاز «باج» بود؛ از نگاه ایران، سهم روم در دفاع از مرزی مشترک.',
+          'در ۵۴۰ م. خسرو به سوریه تاخت و انطاکیه، بزرگ‌ترین شهر روم در شرق، را گرفت. شهر غارت شد و مردمش به ایران برده شدند. جزئیات این گام تنها از پروکوپیوس است. او در انطاکیه نبود و با خسرو دشمنی داشت؛ تنها گشودن و غارت شهر و کوچاندن مردم را ایرانیکا هم تأیید می‌کند.'],
+        en: ['After eight years Khosrow broke the peace. Shahbazi says Justinian had used the peace for wars in Italy and Africa, and envoys of the Goths and Armenians also urged Khosrow on. From Rome’s side the Caucasus money was “tribute”; from Iran’s side it was Rome’s share in defending a common frontier.',
+          'In 540 CE Khosrow marched into Syria and took Antioch, Rome’s greatest city in the east. The city was plundered and its people taken to Iran. The details of this step are from Procopius alone. He was not at Antioch and was hostile to Khosrow; only the taking, the plunder and the deportation are confirmed by Iranica as well.'],
+      },
+      sources: ['procopius2', 'ir-byzir'],
+    },
+    {
+      id: 'veh-antiokh',
+      title: B('انطاکیهٔ بهتر خسرو', 'Khosrow’s Better Antioch'),
+      paras: {
+        fa: ['اسیران را نزدیک تیسفون در شهری تازه نشاند: وه‌انتیوخ‌خسرو، «انطاکیهٔ بهتر خسرو»، که «رومگان» هم خوانده می‌شد. پروکوپیوس می‌گوید برایشان گرمابه و میدان اسب‌دوانی ساخت و آنان را «بندگان شاه» خواند تا زیر دست هیچ فرمانداری نباشند. این‌ها را تنها از او می‌دانیم.'],
+        en: ['He settled the captives near Ctesiphon in a new city: Veh-Antiokh-Khosrow, “Khosrow’s Better Antioch”, also called Rumagan. Procopius says he built them baths and a hippodrome and called them “the king’s servants”, so that they would be under no governor. We know this from him alone.'],
+      },
+      sources: ['procopius2', 'ir-byzir'],
+    },
+    {
+      id: 'wars',
+      title: B('جنگ‌های دراز با روم', 'The long wars with Rome'),
+      paras: {
+        fa: ['لازها از روم بریدند و خسرو را فراخواندند؛ او دژ پترا را در کرانهٔ دریای سیاه گرفت. آتش‌بسی پنج‌ساله بسته شد: یوستینیانوس ۲ هزار پوند زر داد و خسرو بسیاری از اسیران رومی را آزاد کرد، اما لازیکا را نگه داشت. در سال چهارم آتش‌بس روم سپاه به لازیکا فرستاد و جنگ از نو درگرفت. به گفتهٔ شهبازی ایرانیان روی هم رفته پیروز بودند و یوستینیانوس سالی ۴۰۰ پوند زر می‌پرداخت.',
+          'در ۵۷۲ م. روم پرداخت زر را بس کرد و جنگ تازه آغاز شد. خسرو، با آنکه پیر و ناتوان بود، خود به میدان رفت و دارا را گرفت. روم آتش‌بس یک‌ساله را به ۴۵ هزار سکهٔ زر خرید. داوری دربارهٔ برنده در این جنگ دراز آسان نیست.'],
+        en: ['The Lazi broke from Rome and called Khosrow in; he took the fort of Petra on the Black Sea coast. A five-year truce was made: Justinian paid 2,000 pounds of gold and Khosrow freed many Roman captives, but kept Lazica. In the fourth year of the truce Rome sent an army to Lazica and war broke out again. According to Shahbazi the Iranians were on the whole victorious and Justinian paid 400 pounds of gold a year.',
+          'In 572 CE Rome stopped the gold payment and a new war began. Khosrow, though old and frail, took the field himself and captured Dara. Rome bought a one-year truce for 45,000 gold coins. Who won this long war is not easy to judge.'],
+      },
+      sources: ['procopius2', 'agathias2', 'ir-byzir'],
+    },
+    {
+      id: 'east-south',
+      title: B('ترکان، هپتالیان و یمن', 'The Turks, the Hephthalites and Yemen'),
+      paras: {
+        fa: ['خسرو با سنجبو (ایستمی)، خاقان ترکان، هم‌پیمان شد. دو قدرت در نبردی بزرگ نزدیک بخارا هپتالیان را درهم شکستند و سرزمینشان را در امتداد جیحون میان خود بخش کردند. بیوار این را میان ۵۵۸ و ۵۶۱ م. می‌گذارد؛ شهبازی در یک جا آن را پس از پیمان ۵۶۲ م. می‌آورد. جای نبرد هم تنها «نزدیک بخارا» گفته شده است.',
+          'سیف پسر ذی‌یزن برای راندن حبشیان از یمن یاری خواست. خسرو با دودلی ۸۰۰ سوار به فرماندهی وهرز با هشت کشتی فرستاد؛ دو کشتی غرق شد. سپاه در حضرموت پیاده شد، مسروق شاه حبشی را کشت و صنعا را گرفت. تاریخ تقریبی است، و در یک روایت این سپاه از زندانیان بود.',
+          'خسرو در ۵۷۹ م. از بیماری درگذشت، هنگامی که جنگ در ارمنستان هنوز ادامه داشت. پسرش هرمز چهارم جانشین شد. سنت ایرانی او را «انوشیروان دادگر» نامید؛ داستان‌هایی مانند زنجیر عدل افسانه‌اند و در این داستان نیامده است.'],
+        en: ['Khosrow allied with Sinjibu (Istämi), khagan of the Turks. In a great battle near Bukhara the two powers broke the Hephthalites and divided their land along the Oxus. Bivar places this between 558 and 561 CE; Shahbazi in one place puts it after the treaty of 562 CE. The place of the battle is only said to be “near Bukhara”.',
+          'Seif son of Dhu Yazan asked for help to drive the Abyssinians out of Yemen. Khosrow, hesitantly, sent 800 horsemen under Wahriz in eight ships; two sank. The force landed in Hadramawt, killed Masruq, the Abyssinian king, and took Sana’a. The date is approximate, and in one account this force was made of prisoners.',
+          'Khosrow died in 579 CE of illness, while the war in Armenia was still going on. His son Hormizd IV succeeded him. Iranian tradition called him “Anushirvan the Just”; tales such as the Chain of Justice are legend and are not told here.'],
+      },
+      sources: ['ir-hephthalites', 'ir-abna', 'ir-hormozd4', 'ir-sasdyn'],
+    },
+  ],
+}
+
+export const khosrowILens: Lens = {
+  title: B('خسرو یکم از عینک مالکیت و آزادی', 'Khosrow I through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'مالیات خسرو دو رو دارد. مالیاتی که از پیش دانسته است و به اندازهٔ زمین است، نه به اندازهٔ محصول، کشاورز را تشویق می‌کند بیشتر بکارد، چون آنچه افزون بر نرخ ثابت به دست آورد از آن خود اوست. پیمایش زمین، اگر درست نگه داشته شود، مرز دارایی هر کس را روشن می‌کند و دست مأمور دلبخواه را می‌بندد. بازگرداندن زمین به کشاورزان رانده‌شده بازگرداندن حق آنان بود.',
+      'روی دیگر: همان دفتر ثبت ابزار گرفتن بیشتر هم بود. روبین می‌نویسد این نظام به شاه امکان داد درآمد را پیش‌بینی کند و هزینه را بودجه‌بندی کند، پس بیشتر از همه به سود دولت بود. معافیت بزرگان ماند. قاعدهٔ روشن بهتر از زور بی‌قاعده است، اما قاعده‌ای که تنها شاه می‌نویسد و تنها شاه می‌تواند بشکند، حق به معنای امروزی نیست.',
+      'در پایان، کتاب «هزار داوری» (مادیان هزار دادستان) از دو نسل پس از او نشان می‌دهد که در ایران ساسانی دارایی موضوع دادگاه بود، نه فقط بخشش روز به روز شاه. این کتاب از خود خسرو نیست. این برداشت ماست.',
+    ],
+    en: [
+      HOW.en,
+      'Khosrow’s tax has two faces. A tax known in advance and set by the land, not by the harvest, encourages the farmer to sow more, since what he gains above the fixed rate is his own. A land survey, if kept honestly, makes each person’s boundary clear and ties the hand of an arbitrary official. Returning land to dispossessed farmers was returning their right.',
+      'The other face: the same register was also a tool for taking more. Rubin writes that the system let the king forecast income and budget spending, so it served the state most of all. The exemption of the nobles stayed. A clear rule is better than rule-less force, but a rule that only the king writes and only the king may break is not a right in the modern sense.',
+      'Finally, the book “A Thousand Judgements” (Mādayān ī Hazār Dādestān), from two generations after him, shows that in Sasanian Iran property was a matter for courts, not only the king’s day-to-day favour. The book is not by Khosrow himself. This is our reading.',
+    ],
+  },
+  sources: ['ir-reforms', 'ir-mhd', 'ir-inheritance'],
+  link: PROP,
+}

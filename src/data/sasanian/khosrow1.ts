@@ -5,6 +5,7 @@
  * Verbatim quotes: Procopius, History of the Wars 1.22–2.17, tr. H. B. Dewing (1914); Agathias 2.28–2.31, tr. J. D. Frendo (1975);
  * Rubin and Shahbazi (Iranica). The chess story, the Borzuya tale and the chain of justice are labelled as tradition or legend.
  */
+import { khosrowILens, khosrowIStory } from './stories'
 import type { BattleDiagram, BattleUnit, Bi, FeaturedKing } from '../featured/types'
 import { ANTIOCH, BUKHARA, CTESIPHON, DARA, EDESSA, GUNDESHAPUR, HADRAMAUT, MARV, PETRA, PHASIS, SANAA, SAS, UBULLA, WEH_ANTIOCH, battleClipFor, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -293,6 +294,8 @@ export const khosrowI: FeaturedKing = {
     en: ['Khosrow I rebuilt taxation on a land survey and fixed rates, paid the army in money, both made peace with Rome and fought it, drove the Hephthalites from the east with the Turks and brought Yemen under Persian rule. Iranian tradition called him Anushirvan the Just.', 'This page labels the chain of justice and the tales of chess and Kalila as tradition or legend. What contemporary sources say — from the tax reform to Procopius on Antioch — is kept apart. The Book of a Thousand Judgements, compiled two generations later, shows that ownership in this same Sasanian legal world was a matter for the courts.'],
   }, sources: ['ir-reforms', 'ir-sasdyn', 'procopius2', 'agathias2', 'ir-mhd'] },
   sources: pick('ir-reforms', 'ir-sasdyn', 'ir-byzir', 'ir-hephthalites', 'ir-abna', 'ir-gondesapur', 'ir-borzuya', 'ir-chess', 'ir-hormozd4', 'procopius2', 'agathias2', 'siyasat', 'nf-chain', 'ir-mhd', 'ir-inheritance'),
+  story: khosrowIStory,
+  lens: khosrowILens,
   photos: photos('coin-khosrow1', 'taq-kasra', 'kalila-met', 'chess-met'),
   related: related(['kavad-i', 'قباد یکم، پدرش', 'Kavad I, his father'], ['hormizd-iv', 'هرمز چهارم، پسرش', 'Hormizd IV, his son'], ['bahram-chobin', 'بهرام چوبین', 'Bahram VI Chobin']),
   wikipedia: 'https://en.wikipedia.org/wiki/Khosrow_I',

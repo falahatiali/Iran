@@ -42,7 +42,7 @@ test.describe('king page: the plain story', () => {
     await expect(page.locator('#fk-h')).toBeVisible()
   })
 
-  const chapters: Record<string, number> = { 'arsaces-i': 4, 'vologases-i': 5, 'mithridates-i': 5, 'mithridates-ii': 5, 'orodes-ii': 6, 'phraates-iv': 6, 'cambyses-ii': 5, bardiya: 3, 'darius-i': 7, 'xerxes-i': 6, 'artaxerxes-i': 6, 'darius-ii': 5, 'artaxerxes-ii': 6, 'artaxerxes-iii': 5, 'darius-iii': 6 }
+  const chapters: Record<string, number> = { 'arsaces-i': 4, 'vologases-i': 5, 'mithridates-i': 5, 'mithridates-ii': 5, 'orodes-ii': 6, 'phraates-iv': 6, 'cambyses-ii': 5, bardiya: 3, 'darius-i': 7, 'xerxes-i': 6, 'artaxerxes-i': 6, 'darius-ii': 5, 'artaxerxes-ii': 6, 'artaxerxes-iii': 5, 'darius-iii': 6, 'ardashir-i': 6, 'shapur-i': 6, 'khosrow-i': 6 }
   for (const [slug, n] of Object.entries(chapters)) {
     test(`${slug} opens with a short sourced story and a labelled reading`, async ({ page }) => {
       // read-only checks on server-rendered text: no need to wait for the page's clip to stop loading
