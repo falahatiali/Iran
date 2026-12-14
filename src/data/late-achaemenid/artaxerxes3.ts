@@ -3,6 +3,7 @@
  * Diodorus 16 is the main narrative (his dates for Egypt are displaced and flagged); Aelian's Apis
  * story is hostile Egyptian tradition and flagged. Verbatim quote: Arrian 2.14 (Chinnock).
  */
+import { artaxerxesIIILens, artaxerxesIIIStory } from './stories4'
 import type { Coord, DossierSection, FeaturedKing } from '../featured/types'
 import { ACH, BABYLON, CADUSIA, CYPRUS, MEMPHIS, PELUSIUM, PERSEPOLIS, SIDON, SUSA, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -115,6 +116,8 @@ export const artaxerxesIII: FeaturedKing = {
   },
   shareImage: '/media/artaxerxes-iii/reign-en.png',
   dossier,
+  story: artaxerxesIIIStory,
+  lens: artaxerxesIIILens,
   synthesis: { title: B('جمع‌بندی: احیا با زور', 'Synthesis: revival by force'), paras: {
     fa: ['اردشیر سوم امپراتوری را که در زمان پدرش از هم می‌پاشید، دوباره یکپارچه کرد: ساتراپ‌ها رام شدند، فنیقیه تسلیم شد و مصر بازگشت. این کامیاب‌ترین پادشاهی هخامنشی پس از خشایارشا در نگه داشتن مرزها بود.', 'اما ابزار او زور، کشتار و غارت بود. شهرهای پررونق صیدا و مصر نابود یا غارت شدند، و حتی اسناد پرستشگاه‌ها گروگان گرفته شد. امپراتوری‌ای که بر ترس و نه بر امنیت جان و مال مردمانش استوار بود، با مرگ یک تن به دست درباری‌اش لرزید و چند سال بعد در برابر اسکندر فرو ریخت.'],
     en: ['Artaxerxes III reunited the empire that had been coming apart under his father: the satraps were tamed, Phoenicia submitted and Egypt returned. In holding the frontiers it was the most successful Achaemenid reign since Xerxes.', 'But his tools were force, killing and plunder. The thriving cities of Sidon and Egypt were destroyed or looted, and even the temples’ records were held to ransom. An empire resting on fear rather than on the security of its people’s lives and property shook when one man was murdered by his courtier, and a few years later collapsed before Alexander.'],
