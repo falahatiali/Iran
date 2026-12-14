@@ -223,3 +223,92 @@ export const mithridatesIILens: Lens = {
   sources: ['shiji', 'isidore', 'justin', 'ir-arsacids'],
   link: PROP,
 }
+
+export const orodesIIStory: Story = {
+  title: B('داستان ارد دوم، ساده و کوتاه', 'The story of Orodes II, short and plain'),
+  note: B('شش بخش کوتاه. بیشتر روایت را رومیان نوشته‌اند، به‌ویژه پلوتارک؛ از دید پارتی چیزی نمانده.', 'Six short parts. Most of the story was written by Romans, above all Plutarch; nothing from the Parthian side survives.'),
+  chapters: [
+    {
+      id: 'throne',
+      title: B('تخت و جنگ برادران', 'The throne and the war of the brothers'),
+      paras: {
+        fa: ['ارد و برادرش مهرداد پدرشان فرهاد سوم را کشتند. به گفتهٔ ایرانیکا ارد با خاندان سورن و سکاهای شرق پیوند داشت و آنان او را بر تخت نشاندند. سپس ارد مهرداد را برکنار کرد. مهرداد با یاری رومیان بازگشت و سلوکیه و بابل را گرفت. سورنا سلوکیه را با یورش پس گرفت و «نخستین کسی بود که از دیوارها بالا رفت». بابل از گرسنگی تسلیم شد و مهرداد پیش چشم ارد کشته شد.'],
+        en: ['Orodes and his brother Mithridates killed their father Phraates III. According to Iranica, Orodes had ties with the Suren house and the Sakas of the east, and they set him on the throne. Then Orodes deposed Mithridates. Mithridates came back with Roman help and took Seleucia and Babylon. Surena retook Seleucia by assault and “was the first to climb the walls”. Babylon surrendered from hunger, and Mithridates was killed before Orodes’s eyes.'],
+      },
+      sources: ['justin', 'ir-orodes2', 'plut-crassus'],
+    },
+    {
+      id: 'crassus',
+      title: B('کراسوس بر فرات', 'Crassus crosses the Euphrates'),
+      paras: {
+        fa: ['کراسوس، فرماندار سوریه و یکی از سه‌گانهٔ فرمانروای روم، با هفت لژیون در زئوگما از فرات گذشت. هدفش سلوکیه بود. شاه ارمنستان پیشنهاد کرده بود از راه کوهستانی بیاید؛ کراسوس راه بیابان را برگزید. ارد خودش به ارمنستان رفت تا هم‌پیمان روم نتواند به کراسوس یاری کند. سورنا با سوارانش در میان‌رودان ماند. شمار سپاه کراسوس محل بحث است: ایرانیکا حدود ۴۲ هزار می‌گوید.'],
+        en: ['Crassus, governor of Syria and one of Rome’s three rulers, crossed the Euphrates at Zeugma with seven legions. His aim was Seleucia. The king of Armenia had advised him to come by the mountain road; Crassus chose the desert road. Orodes himself went to Armenia so that Rome’s ally could not help Crassus. Surena stayed in Mesopotamia with his horsemen. The size of Crassus’s army is debated: Iranica says about 42,000.'],
+      },
+      sources: ['plut-crassus', 'ir-carrhae', 'florus'],
+    },
+    {
+      id: 'carrhae',
+      title: B('حران، ۵۳ پ.م.', 'Carrhae, 53 BCE'),
+      paras: {
+        fa: [
+          'در دشت جنوب حران ده هزار سوار سورنا، هزار زره‌پوش و نُه هزار کماندار سوار، با شترهایی پر از تیر، سپاه روم را از هر سو زیر تیر گرفتند. کمان مرکب از سپر و زره می‌گذشت. هزار شتر بار تیر در پشت بود و کمانداران می‌رفتند، تیر می‌گرفتند و برمی‌گشتند. پوبلیوس، پسر کراسوس، با گروهی به جنگ تاخت، به دام افتاد و کشته شد. شب رومیان زخمی‌ها را رها کردند و به حران گریختند.',
+          'تاریخ ۶ مه را ایرانیکا می‌دهد. شمار سپاه پارت را فقط پلوتارک و منابع رومی می‌گویند.',
+        ],
+        en: [
+          'On the plain south of Carrhae Surena’s ten thousand horsemen, a thousand armoured lancers and nine thousand mounted archers, with camels loaded with arrows, shot at the Roman army from all sides. The composite bow pierced shield and armour. A thousand camels carried arrows behind and the archers went, took arrows and came back. Publius, Crassus’s son, charged with a force, was trapped and killed. At night the Romans left their wounded and fled to Carrhae.',
+          'Iranica gives the date 6 May. The size of the Parthian army is given only by Plutarch and Roman sources.',
+        ],
+      },
+      sources: ['plut-crassus', 'ir-carrhae', 'florus'],
+    },
+    {
+      id: 'death',
+      title: B('مرگ کراسوس', 'The death of Crassus'),
+      paras: {
+        fa: ['کراسوس از حران به سوی کوه‌های سیناکا گریخت. سورنا او را به گفت‌وگو خواند. سربازانش او را وادار به رفتن کردند. بر سر اسبی که سورنا پیشکش کرد درگیری شد و کراسوس کشته شد. پلوتارک می‌گوید ۲۰ هزار رومی کشته و ۱۰ هزار اسیر شدند. پلوتارک سورنا را پیمان‌شکن می‌خواند، اما خودش می‌گوید جزئیات مرگ کراسوس «حدس است نه دانش قطعی». ایرانیکا می‌گوید شاید پارتیان قصد کشتن او را نداشتند.',
+          'ارد و شاه ارمنستان آشتی کرده بودند. در جشن، بازیگری یونانی «باکخای» اوریپید را می‌خواند که سر کراسوس را آوردند. پلوتارک می‌گوید ارد با زبان و ادب یونانی آشنا بود.'],
+        en: ['Crassus fled from Carrhae towards the hills of Sinnaca. Surena invited him to talks. His soldiers forced him to go. A quarrel broke out over a horse Surena offered, and Crassus was killed. Plutarch says 20,000 Romans were killed and 10,000 taken. Plutarch calls Surena a treaty-breaker, but himself says the details of Crassus’s death are “guess, not sure knowledge”. Iranica says the Parthians may not have meant to kill him.',
+          'Orodes and the king of Armenia had made peace. At the feast a Greek actor was reciting Euripides’s Bacchae when the head of Crassus was brought in. Plutarch says Orodes knew Greek language and letters.'],
+      },
+      sources: ['plut-crassus', 'ir-carrhae', 'ir-orodes2'],
+    },
+    {
+      id: 'pacorus',
+      title: B('پاکر در سوریه', 'Pacorus in Syria'),
+      paras: {
+        fa: ['پاکر، پسر ارد و «شاه جوان»، به سوریه تاخت و تا انطاکیه رسید؛ کاسیوس، که از حران جان به در برده بود، سپاه پارت را شکست داد. بعدها پاکر با لابینوس، رومی جمهوری‌خواهی که به پارت پناه آورده بود، به سرزمین‌های روم تاخت. پاکر سوریه و یهودیه را گرفت و آنتیگونوس حشمونی را در اورشلیم بر تخت نشاند. ونتیدیوس باسوس، فرستادهٔ آنتونیوس، پارتیان را شکست داد. در گیندارس پاکر در میان نخستین کشته‌ها بود و رومیان سرش را در شهرهای سوریه گرداندند.'],
+        en: ['Pacorus, son of Orodes and “young king”, raided Syria and reached Antioch; Cassius, who had escaped from Carrhae, beat the Parthian army. Later Pacorus raided Roman lands with Labienus, a Roman republican who had taken refuge in Parthia. Pacorus took Syria and Judaea and set Antigonus the Hasmonean on the throne in Jerusalem. Ventidius Bassus, Antony’s envoy, beat the Parthians. At Gindarus Pacorus was among the first killed and the Romans carried his head round the cities of Syria.'],
+      },
+      sources: ['plut-antony', 'ir-gindaros', 'dio', 'ir-orodes2'],
+    },
+    {
+      id: 'end',
+      title: B('سورنا و پایان ارد', 'Surena and the end of Orodes'),
+      paras: {
+        fa: ['پلوتارک می‌گوید سورنا چندی پس از حران به دست ارد کشته شد، «تنها از رشک به شکوهش». ایرانیکا می‌گوید شاه احتمالاً می‌خواست از دست پشتیبان نیرومندش رها شود.',
+          'پس از مرگ پاکر ارد پسرش فرهاد (چهارم) را جانشین کرد. پلوتارک و یوستینوس می‌گویند فرهاد پدر را کشت؛ دیو این را رد می‌کند و می‌گوید ارد از سوگ پاکر و پیری مرد (ایرانیکا). جای مرگ را نمی‌دانیم.'],
+        en: ['Plutarch says Surena was killed by Orodes some time after Carrhae, “only from envy of his glory”. Iranica says the king probably wanted to be free of the powerful supporter who had put him on the throne.',
+          'After the death of Pacorus Orodes made his son Phraates (IV) his successor. Plutarch and Justin say Phraates killed his father; Dio rejects this and says Orodes died of grief for Pacorus and of old age (Iranica). We do not know where he died.'],
+      },
+      sources: ['plut-crassus', 'ir-orodes2', 'justin', 'dio'],
+    },
+  ],
+}
+
+export const orodesIILens: Lens = {
+  title: B('ارد دوم از عینک مالکیت و آزادی', 'Orodes II through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'سورنا الگوی قهرمانی است که شایستگی‌اش برای قدرت مطلق تهدید بود. پلوتارک می‌گوید او در ثروت و تبار دومین مرد کشور بود و در دلیری نخستین، و ده هزار سوار از وابستگان و بندگانش داشت. در پایان شاه او را کشت.',
+      'برداشت ما این است: حکومتی که جان سردار پیروزش به رشک شاه بسته است، از مرزبانان شایستهٔ خود هم می‌ترسد. جایی که حق و جان افراد در برابر خواست فرمانروا ایمن نیست، استعداد یا می‌گریزد یا نابود می‌شود. این برداشت ماست، نه گزارش سند؛ و انگیزهٔ ارد را هیچ منبع پارتی نمی‌گوید.',
+    ],
+    en: [
+      HOW.en,
+      'Surena is a pattern of the hero whose fitness for absolute power was itself a threat. Plutarch says he was second in the country in wealth and descent and first in courage, and had ten thousand horsemen from his dependants and slaves. In the end the king killed him.',
+      'Our reading is this: a government in which the life of the victorious general hangs on the king’s envy fears even its able border commanders. Where people’s rights and lives are not safe from the ruler’s will, talent either flees or is destroyed. This is our reading, not a report of the evidence; and no Parthian source states Orodes’s motive.',
+    ],
+  },
+  sources: ['plut-crassus', 'ir-orodes2', 'ir-carrhae'],
+  link: PROP,
+}
