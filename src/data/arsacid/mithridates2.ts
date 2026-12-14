@@ -2,6 +2,7 @@
  * Mithridates II “the Great” (c. 124/3–91 BCE; Iranica to 88/7): the east restored, the Silk Road, Armenia and Rome.
  * Spine: Justin 42.2, Strabo 11.14.15, Plutarch Sulla 5, Sima Qian Shiji 123, Iranica (Schippmann), Olbrycht 2010, Assar.
  */
+import { mithridatesIILens, mithridatesIIStory } from './stories'
 import type { Bi, FeaturedKing, MapEvent } from '../featured/types'
 import {
   ARBELA, ARTAXATA, BABYLON, BISOTUN, CHARAX, DURA, ECBATANA, EUPHRATES, HECATOMPYLUS, MERV, NISA, PAR, RHAGAE, SELEUCIA, URUK,
@@ -110,6 +111,8 @@ export const mithridatesII: FeaturedKing = {
     en: ['Mithridates II took Parthia from two successive defeats in the east and the loss of Babylon to a power that exchanged envoys with China and set terms for Rome. But his power was personal and depended on landed nobles; at his death Armenia took back what it had given, and Parthia sank into wars of succession.'],
   }, sources: ['justin', 'ir-arsacids', 'strabo', 'plut-sulla', 'shiji'] },
   sources: pick('justin', 'strabo', 'plut-sulla', 'shiji', 'isidore', 'diaries', 'nisa-ostraca', 'ir-arsacids', 'assar', 'olbrycht-m2', 'curtis2019', 'dabrowa', 'badian', 'dignas', 'shayegan', 'sellwood', 'wolski1981', 'bivar'),
+  story: mithridatesIIStory,
+  lens: mithridatesIILens,
   photos: photos('coin-mithridates2', 'coin-tigranes', 'zhang-qian'),
   related: related(['artabanus-i', 'اردوان یکم', 'Artabanus I'], ['mithridates-i', 'مهرداد یکم', 'Mithridates I'], ['gotarzes-i', 'گودرز یکم', 'Gotarzes I']),
   wikipedia: 'https://en.wikipedia.org/wiki/Mithridates_II_of_Parthia',

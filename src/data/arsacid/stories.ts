@@ -151,3 +151,75 @@ export const mithridatesILens: Lens = {
   sources: ['diaries', 'ir-arsacids', 'justin'],
   link: PROP,
 }
+
+export const mithridatesIIStory: Story = {
+  title: B('داستان مهرداد دوم، ساده و کوتاه', 'The story of Mithridates II, short and plain'),
+  note: B('پنج بخش کوتاه. روایت از یوستینوس، استرابون، پلوتارک و تاریخ‌نگار چینی سیما چیان است؛ تاریخ‌ها گاه محل بحث‌اند.', 'Five short parts. The story is from Justin, Strabo, Plutarch and the Chinese historian Sima Qian; some dates are debated.'),
+  chapters: [
+    {
+      id: 'rise',
+      title: B('شاهی که پارت را از بحران بیرون آورد', 'The king who brought Parthia out of crisis'),
+      paras: {
+        fa: ['پس از مرگ اردوان یکم در جنگ شرق، مهرداد شاه شد. یوستینوس او را پسر اردوان می‌خواند. اما سفال‌نوشته‌ای از نسا او را «نوهٔ فریاپت» می‌نامد و یک متن بابلی از ۱۱۹ پ.م. از «برادرم اردوان» می‌گوید؛ پس نسب او محل بحث است. یوستینوس می‌گوید کارهایش لقب «بزرگ» را برایش آورد.'],
+        en: ['After Artabanus I died in the war in the east, Mithridates became king. Justin calls him a son of Artabanus. But an ostracon from Nisa calls him “grandson of Phriapatius”, and a Babylonian text of 119 BCE speaks of “my brother Artabanus”; so his descent is debated. Justin says his deeds earned him the name “the Great”.'],
+      },
+      sources: ['justin', 'nisa-ostraca', 'curtis2019', 'olbrycht-m2'],
+    },
+    {
+      id: 'wars',
+      title: B('سکاها و خاراکنه', 'The Scythians and Characene'),
+      paras: {
+        fa: ['مهرداد هیسپائوسینس، شاه خاراکنه، را که بابل را گرفته بود شکست داد و خاراکنه دست‌نشانده شد. یوستینوس می‌گوید چند بار با سکاها پیروزمندانه جنگید و آسیب‌های پدرانش را تلافی کرد. مرو و غرب باختر دوباره پارتی شد و سکاها به سیستان رانده شدند.'],
+        en: ['Mithridates beat Hyspaosines, king of Characene, who had taken Babylon, and Characene became a vassal kingdom. Justin says he fought the Scythians several times with success and avenged the harm done to his fathers. Merv and western Bactria became Parthian again and the Scythians were pushed to Sistan.'],
+      },
+      sources: ['justin', 'ir-arsacids', 'diaries'],
+    },
+    {
+      id: 'king-of-kings',
+      title: B('شاه شاهان', 'King of Kings'),
+      paras: {
+        fa: ['پارتیان دورا اروپوس، دژ یونانی بر کرانهٔ فرات، را گرفتند و فرات مرز غربی پارت شد. سکه‌های مهرداد دوم از حدود ۱۰۹/۱۰۸ عنوان کهن هخامنشی «شاه شاهان» را دارند و شاه با تیارای بلند گوهرنشان آمده. به گفتهٔ ایرانیکا بازگشت به لقب هخامنشی پیامی آگاهانه بود: اشکانیان خود را وارث هخامنشیان می‌نمایاندند.'],
+        en: ['The Parthians took Dura-Europos, the Greek fortress on the Euphrates, and the Euphrates became Parthia’s western border. From about 109/108 the coins of Mithridates II carry the old Achaemenid title “King of Kings”, and the king wears a tall jewelled tiara. According to Iranica, the return to the Achaemenid title was a deliberate message: the Arsacids presented themselves as heirs of the Achaemenids.'],
+      },
+      sources: ['justin', 'ir-arsacids', 'sellwood'],
+    },
+    {
+      id: 'china',
+      title: B('فرستادگان چین', 'The envoys from China'),
+      paras: {
+        fa: ['فرستادگان امپراتور وو از مأموریت دوم ژانگ چیان به «آنشی»، یعنی پارت، رسیدند. به گفتهٔ سیما چیان شاه پارت فرمانده‌ای را با بیست هزار سوار به پیشواز آنان فرستاد و سپس فرستادگانی همراه آنان به چین فرستاد که تخم‌های پرندهٔ بزرگ (شترمرغ) و شعبده‌بازان با خود بردند. تاریخ سفارت محل بحث است (میان ۱۲۰ و ۱۱۵). اینکه پیمانی رسمی «جادهٔ ابریشم» را گشود، تفسیر ایرانیکا است، نه گفتهٔ سند.'],
+        en: ['Envoys of the Han emperor Wu, from the second mission of Zhang Qian, reached “Anxi”, that is Parthia. According to Sima Qian the Parthian king sent a commander with twenty thousand horsemen to meet them at the eastern border and then sent envoys with them to China, who took ostrich eggs and jugglers. The date of the embassy is debated (between 120 and 115). That a formal treaty opened the “Silk Road” is Iranica’s interpretation, not a statement of the documents.'],
+      },
+      sources: ['shiji', 'ir-arsacids', 'isidore'],
+    },
+    {
+      id: 'west',
+      title: B('ارمنستان و رومیان', 'Armenia and the Romans'),
+      paras: {
+        fa: ['یوستینوس می‌گوید مهرداد سرانجام سلاح خود را به سوی شاه ارمنستان گرداند. تیگران، شاهزاده‌ای ارمنی که سال‌ها گروگان پارتیان بود، با یاری آنان شاه شد و در برابر «هفتاد دره» به پارت داد (استرابون ۱۱.۱۴.۱۵). پس از مرگ مهرداد تیگران آن دره‌ها را پس گرفت.',
+          'اوروبازوس، فرستادهٔ پارت، در کنار فرات نزد سولا، فرماندار رومی کیلیکیه، آمد و دوستی پیشنهاد کرد. سولا سه صندلی گذاشت و خود در میان نشست؛ شاه پارت بعدها اوروبازوس را برای این خواری کشت (پلوتارک). تاریخ این دیدار ۹۶ یا ۹۲ پ.م. است و نتیجه‌اش نامعلوم.'],
+        en: ['Justin says Mithridates finally turned his weapons against the king of Armenia. Tigranes, an Armenian prince who had been a hostage of the Parthians for years, became king with their help and gave Parthia “seventy valleys” in return (Strabo 11.14.15). After Mithridates’s death Tigranes took the valleys back.',
+          'Orobazus, the Parthian envoy, came to Sulla, Roman governor of Cilicia, by the Euphrates and offered friendship. Sulla set three chairs and sat in the middle himself; the Parthian king later killed Orobazus for this humiliation (Plutarch). The date of this meeting is 96 or 92 BCE and its outcome unknown.'],
+      },
+      sources: ['justin', 'strabo', 'plut-sulla', 'ir-arsacids', 'badian'],
+    },
+  ],
+}
+
+export const mithridatesIILens: Lens = {
+  title: B('مهرداد دوم از عینک مالکیت و آزادی', 'Mithridates II through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'سیما چیان پارت را سرزمینی با صدها شهر، کشاورزی گندم و تاک و بازرگانانی می‌داند که با گاری و کشتی به سرزمین‌های همسایه می‌روند. ایزیدور خاراکسی ایستگاه‌های این راه را برشمرده. پارتیان واسطه بودند و از عوارض گذر سود می‌بردند.',
+      'برداشت ما این است: ثروت از بازرگانی آزاد و راه امن می‌آید، و دولتی که راه را امن نگه دارد و عوارض معقول بگیرد، از جنگ‌افروزی بیشتر سود می‌برد. در برابر، یوستینوس سپاه پارت را «بیشتر از بندگان» می‌خواند که هر کس به اندازهٔ ثروتش سوار به شاه می‌داد؛ یعنی شاه به مال مردم و بردگانشان تکیه داشت. این برداشت ماست، نه گزارش سند.',
+    ],
+    en: [
+      HOW.en,
+      'Sima Qian describes Parthia as a land of hundreds of cities, wheat and vines, and merchants who go to neighbouring lands by cart and ship. Isidore of Charax listed the stations of this road. The Parthians were middlemen and gained from transit tolls.',
+      'Our reading is this: wealth comes from free trade and a safe road, and a state that keeps the road safe and takes reasonable tolls gains more than one that makes war. Against that, Justin calls the Parthian army “more of slaves than of free men”, each man giving the king horsemen in proportion to his wealth; so the king relied on the property of the people and of their slaves. This is our reading, not a report of the evidence.',
+    ],
+  },
+  sources: ['shiji', 'isidore', 'justin', 'ir-arsacids'],
+  link: PROP,
+}
