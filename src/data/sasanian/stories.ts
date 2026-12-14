@@ -35,8 +35,8 @@ export const ardashirIStory: Story = {
       id: 'hormozdgan',
       title: B('هرمزدگان، ۲۲۴ م.', 'Hormozdgan, 224 CE'),
       paras: {
-        fa: ['در ۲۸ آوریل ۲۲۴ م. در دشت هرمزدگان در ماد، اردشیر اردوان چهارم، آخرین شاه بزرگ اشکانی، را شکست داد. اردوان کشته شد. اردشیر هنوز در میدان خود را «شاهنشاه» خواند و گاه‌شماری تازه‌ای هم از همین سال آغاز کرد. تاریخ روز از نولدکه است و سال را کتیبهٔ بیشاپور تأیید می‌کند. جای دقیق دشت معلوم نیست. روایت ما روایت پیروز است. نامه‌نگاری اردشیر و اردوان در طبری، به گفتهٔ ایرانیکا، بیشتر نمایشی ادبی است.'],
-        en: ['On 28 April 224 CE on the plain of Hormozdgan in Media Ardashir defeated Artabanus IV, the last great Arsacid king. Artabanus was killed. Ardashir called himself “king of kings” still on the battlefield and began a new era from that year. The day is from Nöldeke and the year is confirmed by the Bishapur inscription. The exact place of the plain is not known. Our account is the winner’s. The letters between Ardashir and Artabanus in Tabari are, says Iranica, mostly literary drama.'],
+        fa: ['در ۲۸ آوریل ۲۲۴ م. در دشت هرمزدگان در ماد، اردشیر اردوان چهارم، آخرین شاه بزرگ اشکانی، را شکست داد. به گفتهٔ بیشتر روایت‌ها اردوان کشته شد. اردشیر هنوز در میدان خود را «شاهنشاه» خواند و گاه‌شماری تازه‌ای هم از همین سال آغاز کرد. تاریخ روز از نولدکه است و سال را کتیبهٔ بیشاپور تأیید می‌کند. جای دقیق دشت معلوم نیست. روایت ما روایت پیروز است. نامه‌نگاری اردشیر و اردوان در طبری، به گفتهٔ ایرانیکا، بیشتر نمایشی ادبی است.'],
+        en: ['On 28 April 224 CE on the plain of Hormozdgan in Media Ardashir defeated Artabanus IV, the last great Arsacid king. According to most accounts Artabanus was killed. Ardashir called himself “king of kings” still on the battlefield and began a new era from that year. The day is from Nöldeke and the year is confirmed by the Bishapur inscription. The exact place of the plain is not known. Our account is the winner’s. The letters between Ardashir and Artabanus in Tabari are, says Iranica, mostly literary drama.'],
       },
       sources: ['ir-ardashir', 'skz'],
     },
@@ -53,9 +53,9 @@ export const ardashirIStory: Story = {
       id: 'city',
       title: B('شهر، نقش و دین', 'City, relief and religion'),
       paras: {
-        fa: ['کمابیش همهٔ منابع ساخت شهر گور (اردشیرخوره، فیروزآباد امروز) را به اردشیر نسبت می‌دهند: دایره‌ای با بیست خیابان شعاعی، دیواری از گل کوبیده و خندقی ۳۵ متری. بعدها عضدالدوله نامش را فیروزآباد کرد.',
+        fa: ['کمابیش همهٔ منابع ساخت شهر گور (اردشیرخوره، فیروزآباد امروز) را به اردشیر نسبت می‌دهند: دایره‌ای با بیست خیابان شعاعی، دیواری از گل کوبیده و خندقی ۳۵ متری. بعدها عضدالدوله نامش را فیروزآباد کرد. با این حال ایرانیکا (مقالهٔ اردشیر) نسبت دادن این شهرها به زمان اردشیر را «مشکوک» می‌داند.',
           'اردشیر سه نقش دیهیم‌ستانی ساخت: در فیروزآباد، نقش رجب و نقش رستم. در نقش رستم، شاه و اورمزد هر دو سوارند و اورمزد حلقهٔ شاهی را به اردشیر می‌دهد. کتیبه‌ای به پارسی میانه، پارتی و یونانی او را «مزداپرست، شاهنشاه ایران، که نژاد از ایزدان دارد» می‌خواند.'],
-        en: ['Nearly all sources attribute the founding of the city of Gor (Ardashir-Khwarrah, today Firuzabad) to Ardashir: a circle with twenty radial streets, a wall of pounded clay and a 35-metre moat. Later Adud al-Dawla renamed it Firuzabad.',
+        en: ['Nearly all sources attribute the founding of the city of Gor (Ardashir-Khwarrah, today Firuzabad) to Ardashir: a circle with twenty radial streets, a wall of pounded clay and a 35-metre moat. Later Adud al-Dawla renamed it Firuzabad. Iranica’s article on Ardashir, however, calls the dating of such foundations to his reign “dubious”.',
           'Ardashir made three investiture reliefs: at Firuzabad, Naqsh-e Rajab and Naqsh-e Rostam. At Naqsh-e Rostam the king and Ohrmazd are both mounted and Ohrmazd gives Ardashir the ring of kingship. An inscription in Middle Persian, Parthian and Greek calls him “the Mazda-worshipping lord, king of kings of Iran, whose race is from the gods”.'],
       },
       sources: ['ir-firuzabad', 'ir-ardashir', 'anrm'],
@@ -162,13 +162,13 @@ export const shapurILens: Lens = {
   paras: {
     fa: [
       HOW.fa,
-      'کتیبهٔ شاپور سندی دست‌اول است، اما تبلیغ رسمی است: شکستی را یاد نمی‌کند و شمار دشمنان را بزرگ نشان می‌دهد. خود شاپور می‌گوید چرا نوشت: تا آیندگان نام و قدرت او را بدانند. در همین کتیبه شاپور پولی را که برای «خون‌بهای جان» سربازان گرفت با افتخار در سنگ نوشت، و می‌گوید مردان روم را از خانه‌هایشان کوچاند.',
-      'برداشت ما این است: سنگ‌نوشته‌های شاهان سند قدرت‌اند، نه سند زندگی مردم؛ برای شنیدن صدای شهرهای سوخته و خانواده‌های کوچانده‌شده باید جای دیگری را جست. در جنگ‌های شاهان جان سرباز هم کالایی است که خرید و فروش می‌شود. این برداشت ماست، نه گزارش سند.',
+      'کتیبهٔ شاپور سندی دست‌اول است، اما تبلیغ رسمی است: شکستی را یاد نمی‌کند و شمار دشمنان را بزرگ نشان می‌دهد. خود شاپور می‌گوید چرا نوشت: تا آیندگان نام و قدرت او را بدانند. در همین کتیبه شاپور با افتخار نوشته که فیلیپ برای جان خود ۵۰۰٬۰۰۰ دینار داد، و می‌گوید مردان روم را از خانه‌هایشان کوچاند.',
+      'برداشت ما این است: سنگ‌نوشته‌های شاهان سند قدرت‌اند، نه سند زندگی مردم؛ برای شنیدن صدای شهرهای سوخته و خانواده‌های کوچانده‌شده باید جای دیگری را جست. در جنگ‌های شاهان حتی جان امپراتور هم بها دارد. این برداشت ماست، نه گزارش سند.',
     ],
     en: [
       HOW.en,
-      'Shapur’s inscription is a first-hand document, but it is official propaganda: it does not mention a defeat and makes the enemy numbers large. Shapur himself says why he wrote: that later generations may know his name and power. In the same inscription Shapur proudly cut into stone the money he took as “blood-price” for his soldiers’ lives, and says he deported the men of Rome from their homes.',
-      'Our reading is this: the stone inscriptions of kings are records of power, not of people’s lives; to hear the voice of the burned cities and the deported families one must look elsewhere. In the wars of kings the life of a soldier is also a good that is bought and sold. This is our reading, not a report of the evidence.',
+      'Shapur’s inscription is a first-hand document, but it is official propaganda: it does not mention a defeat and makes the enemy numbers large. Shapur himself says why he wrote: that later generations may know his name and power. In the same inscription Shapur proudly records that Philip paid 500,000 dinars for his life, and says he deported the men of Rome from their homes.',
+      'Our reading is this: the stone inscriptions of kings are records of power, not of people’s lives; to hear the voice of the burned cities and the deported families one must look elsewhere. In the wars of kings even an emperor’s life is priced. This is our reading, not a report of the evidence.',
     ],
   },
   sources: ['skz', 'ir-shapur1', 'ir-bishapur'],
