@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import type { StoryPoemCommentary } from '../../data/shahnameh/commentary'
 import { noteKey, verseAnchor } from '../../data/shahnameh/poems/load'
 import type { StoryPoemText } from '../../data/shahnameh/poems/types'
@@ -6,6 +6,12 @@ import { VerseExplanation } from '../verse/VerseExplanation'
 import { VerseReader } from '../verse/VerseReader'
 import { Bayt } from '../verse/Bayt'
 import { trackSearch } from '../../lib/engagement'
+import { browserStorage } from '../../lib/safeStorage'
+import { flattenPoem, indexFromHash, indexFromKey, isReadHash, loadPositions, readHash } from '../../lib/shahnamehReader'
+import type { ReaderCharacter } from './reader/BookReader'
+
+const BookReader = lazy(() => import('./reader/BookReader'))
+const preloadReader = () => { void import('./reader/BookReader') }
 
 function sceneTitle(title: string) {
   return title.replace(/^بخش\s+[\d۰-۹]+\s*[-–]\s*/, '').replace(/^بخش\s+[\d۰-۹]+\s*/, '')
@@ -17,17 +23,51 @@ export function PoemReader({
   poem,
   commentary,
   onVisibleKeys,
+  characters = [],
+  next,
 }: {
   slug: string
   title: string
   poem: StoryPoemText
   commentary: StoryPoemCommentary
   onVisibleKeys?: (keys: string[]) => void
+  characters?: ReaderCharacter[]
+  next?: { slug: string; title: string }
 }) {
   const [q, setQ] = useState('')
   const [showAll, setShowAll] = useState(false)
   const complete = commentary.status === 'complete'
   const query = q.trim()
+  const flat = useMemo(() => flattenPoem(poem, commentary), [poem, commentary])
+  const [reading, setReading] = useState<number | null>(null)
+  const [saved, setSaved] = useState<number>(-1)
+
+  // the place this reader stopped last time, and a «#read» link opens the reading room at once
+  useEffect(() => {
+    setSaved(indexFromKey(loadPositions(browserStorage())[slug], flat.bayts))
+    if (isReadHash(window.location.hash)) setReading(indexFromHash(window.location.hash, flat.bayts))
+  }, [slug, flat])
+
+  const openReader = useCallback((at: number) => {
+    const b = flat.bayts[at]
+    if (!b) return
+    try { window.history.pushState({ shr: 1 }, '', `${window.location.pathname}${window.location.search}${readHash(b)}`) } catch { /* ignore */ }
+    setReading(at)
+  }, [flat])
+  const closeReader = useCallback(() => {
+    if (window.history.state && (window.history.state as { shr?: number }).shr) { window.history.back(); return }
+    try { window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}`) } catch { /* ignore */ }
+    setReading(null)
+  }, [])
+  // after the reading room has closed (and saved its place) show where to continue
+  useEffect(() => {
+    if (reading === null) setSaved(indexFromKey(loadPositions(browserStorage())[slug], flat.bayts))
+  }, [reading, slug, flat])
+  useEffect(() => {
+    const onPop = () => { if (!isReadHash(window.location.hash)) setReading(null) }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [slug, flat])
 
   const scenes = useMemo(() => {
     return poem.poems.map((section) => {
@@ -68,7 +108,24 @@ export function PoemReader({
           {!complete ? ' توضیح بیت‌به‌بیت این داستان هنوز در کار است؛ شعر را می‌توانید همین حالا بخوانید.' : ' توضیح هر بیت برداشت این سایت است، نه سخن فردوسی.'}
         </p>
         <p className="mt-2 text-xs text-ivory/55">منبع: {poem.edition} · {poem.source}</p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="shn-readbook mt-5">
+          <div>
+            <p className="shn-readbook-k">تازه</p>
+            <p className="shn-readbook-t">کتاب‌خوان</p>
+            <p className="shn-readbook-s">یک بیت در مرکز صفحه، معنی و واژه‌هایش در حاشیه. بی‌حواس‌پرتی بخوانید.</p>
+          </div>
+          <div className="shn-readbook-b">
+            <button type="button" className="shn-readbook-go" onMouseEnter={preloadReader} onFocus={preloadReader} onTouchStart={preloadReader} onClick={() => openReader(0)}>
+              {saved > 0 ? 'از اول' : 'شروع خواندن'}
+            </button>
+            {saved > 0 && (
+              <button type="button" className="shn-readbook-go is-resume" onMouseEnter={preloadReader} onFocus={preloadReader} onClick={() => openReader(saved)}>
+                ادامه از بیت {(saved + 1).toLocaleString('fa-IR')}
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="flex-1">
             <span className="sr-only">جست‌وجو در شعر</span>
             <input
@@ -119,6 +176,21 @@ export function PoemReader({
           ))}
         </VerseReader>
       </div>
+      {reading !== null && (
+        <Suspense fallback={null}>
+          <BookReader
+            slug={slug}
+            title={title}
+            bayts={flat.bayts}
+            scenes={flat.scenes}
+            startIndex={reading}
+            characters={characters}
+            next={next}
+            source={`متن از گنجور، ${poem.edition}.`}
+            onClose={closeReader}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

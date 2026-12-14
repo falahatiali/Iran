@@ -14,7 +14,7 @@ export interface VerseContext { cite: string; path: string; book: string }
 const Ctx = createContext<VerseContext>({ cite: '', path: '/', book: '' })
 export const useVerseContext = () => useContext(Ctx)
 
-function applyPrefs(p: VersePrefs) {
+export function applyPrefs(p: VersePrefs) {
   const d = document.documentElement
   const a = versePrefAttrs(p)
   const set = (k: string, v: string | null) => (v ? d.setAttribute(k, v) : d.removeAttribute(k))

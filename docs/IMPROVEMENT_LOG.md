@@ -2,6 +2,29 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-14 — Shahnameh «کتاب‌خوان»: a reading room for deep, quiet reading
+
+On the full-poem tab of every Shahnameh story there is now a «کتاب‌خوان» button. It opens a full-screen reading room
+with nothing else on it:
+
+- One bayt rests in the middle of a ruled page (gold double rule, leaf-fan corners, a small «سرلوح»); the bayts before
+  and after fade above and below. ↑ ↓, space, j/k, the mouse wheel, a swipe, the two round buttons or the slider move
+  one bayt; PageUp/PageDown move five.
+- Beside it (below it on a phone) stands the «حاشیه»: the meaning of that bayt, its hard words, and the note on its art
+  where the data has one. All 13,462 bayts have a meaning. Hard words are dotted in the bayt itself; tapping one lights
+  it in the margin (about 89 % of the 2,447 glossary words are found in their verse). Notes keep the line «برداشت این
+  سایت است، نه سخن فردوسی»; the text is still Ganjoor's (Moscow edition). Nothing new was invented.
+- Index: the parts of the story, a search over verses and meanings, the characters. Copy the bayt, copy its link, or
+  make the picture card (the same functions the old reader uses).
+- It remembers the place per story (localStorage only) and the poem tab offers «ادامه از بیت …»; the address carries
+  `#read-<poem>-<n>`, so a refresh or a shared link returns to the same bayt; the back button closes the room.
+- The three colour themes, the two scripts and the size steps of the old reader are reused (the same saved settings).
+- Light: the room is a lazy chunk (about 17 KB JS and 15 KB CSS before compression) fetched only when someone presses
+  the button; no images, the ornaments are inline SVG drawn for the site. Hemistichs are measured with the font in use
+  and the few long ones are shrunk to stay on one line.
+- Code: `src/components/shahnameh/reader/`, pure helpers `src/lib/shahnamehReader.ts` (+ tests), `e2e/shahnameh-reader.spec.ts`.
+  The old inline reader and its focus mode are unchanged.
+
 ## 2026-12-14 — «تخته‌نرد» online, and a small engine for two-player games
 
 `/games/nard`: the story of nard first (legend, what the sources say, this site's reading, today), then backgammon

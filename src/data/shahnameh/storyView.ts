@@ -23,6 +23,6 @@ export function storyViewFromLocation(search: string, hash: string): StoryView {
   } catch {
     /* keep the raw hash if it is not URI-encoded */
   }
-  if (id === 'poem' || id.startsWith('v-') || id.startsWith('scene-')) return 'poem'
+  if (id === 'poem' || id === 'read' || id.startsWith('read-') || id.startsWith('v-') || id.startsWith('scene-')) return 'poem'
   return 'tale'
 }

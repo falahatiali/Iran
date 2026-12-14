@@ -413,3 +413,19 @@
 /* the poem reader's toolbar parks just under the story's own tab bar */
 #panel-poem .vr-bar { top: 9rem; }
 @media (max-width: 640px) { #panel-poem .vr-bar { top: 8.6rem; } }
+
+/* the invitation to the book reader, at the top of the full poem */
+.shn-readbook {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 22px; padding: 16px 18px; border-radius: 1.2rem;
+  border: 1px solid rgb(228 195 106 / .45); background: linear-gradient(120deg, rgb(228 195 106 / .14), rgb(127 209 199 / .05));
+}
+.shn-readbook-k { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .2em; color: var(--color-turquoise-soft, #7fd1c7); }
+.shn-readbook-t { margin: 0; font-size: 1.45rem; font-weight: 900; color: var(--color-gold-bright, #f2d68b); line-height: 1.5; }
+.shn-readbook-s { margin: 2px 0 0; font-size: .88rem; line-height: 1.9; color: rgb(244 234 212 / .75); max-width: 30rem; }
+.shn-readbook-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.shn-readbook-go {
+  min-height: 46px; padding: 0 22px; border-radius: 99px; border: 1px solid rgb(228 195 106 / .55); background: linear-gradient(180deg, #f2d68b, #d6a83a);
+  color: #1a1305; font: inherit; font-weight: 800; cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.shn-readbook-go:hover { transform: translateY(-1px); box-shadow: 0 8px 22px -10px rgb(228 195 106 / .7); }
+.shn-readbook-go.is-resume { background: none; color: var(--color-gold-bright, #f2d68b); }
