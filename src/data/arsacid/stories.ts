@@ -391,3 +391,75 @@ export const phraatesIVLens: Lens = {
   sources: ['plut-antony', 'ir-phraates4', 'res-gestae'],
   link: PROP,
 }
+
+export const vologasesIStory: Story = {
+  title: B('داستان بلاش یکم، ساده و کوتاه', 'The story of Vologases I, short and plain'),
+  note: B('پنج بخش کوتاه. بیشتر روایت از تاسیتوس رومی است و نسبت گردآوری اوستا به او یک سنت دیرین است، نه واقعیتی ثابت‌شده.', 'Five short parts. Most of the story is from the Roman Tacitus, and the gathering of the Avesta is attributed to him by an old tradition, not a proven fact.'),
+  chapters: [
+    {
+      id: 'brothers',
+      title: B('سه برادر، سه تخت', 'Three brothers, three thrones'),
+      paras: {
+        fa: ['بلاش پسر ونن دوم بود و، به گفتهٔ تاسیتوس، فرزند یک همخوابهٔ یونانی. با کناره‌گیری برادرانش شاه شد. برادرش پاکر را بر ماد آتروپاتن گذاشت و تیرداد را برای ارمنستان در نظر گرفت. بدین‌سان سه پسر ونن دوم سه تخت را در دست گرفتند. تاسیتوس «کناره‌گیری» را بی‌خونریزی وصف می‌کند، که در تاریخ پارت کم‌یاب است. ایرانیکا روشن نمی‌داند که ونن دوم پیش از او شاه بود یا بلاش مستقیماً جانشین گودرز شد.'],
+        en: ['Vologases was a son of Vonones II and, according to Tacitus, the child of a Greek concubine. He became king when his brothers stepped aside. He gave his brother Pacorus Media Atropatene and meant Armenia for Tiridates. So three sons of Vonones II held three thrones. Tacitus describes the “stepping aside” as bloodless, which is rare in Parthian history. Iranica does not know whether Vonones II was king before him or Vologases followed Gotarzes directly.'],
+      },
+      sources: ['tac-ann', 'ir-arsacids'],
+    },
+    {
+      id: 'armenia',
+      title: B('ارمنستان', 'Armenia'),
+      paras: {
+        fa: ['رادامیستوس ایبریایی عمویش مهرداد، شاه ارمنستان، را کشته بود. بلاش به ارمنستان تاخت و آرتاشات و تیگرانوکرت تسلیم شدند. اما زمستانی سخت، کمبود خوراک و بیماری او را به بازگشت واداشت. تاسیتوس می‌گوید بلاش نمی‌گذاشت برادرش تیرداد از پادشاهی‌ای که خود به او داده بود محروم شود یا آن را هدیه‌ای از قدرتی بیگانه بداند. ایرانیکا: در ۵۳ م. تیرداد شاه ارمنستان شد.'],
+        en: ['Radamistus of Iberia had killed his uncle Mithridates, king of Armenia. Vologases marched on Armenia and Artaxata and Tigranocerta surrendered. But a hard winter, lack of food and disease forced him to return. Tacitus says Vologases would not let his brother Tiridates be robbed of a kingdom he had himself given him or hold it as a gift from a foreign power. Iranica: in 53 CE Tiridates became king of Armenia.'],
+      },
+      sources: ['tac-ann', 'ir-arsacids'],
+    },
+    {
+      id: 'rhandeia',
+      title: B('رندئیا', 'Rhandeia'),
+      paras: {
+        fa: ['روم به فرماندهی کوربولو حمله کرد و آرتاشات را گرفت و سوزاند. بلاش سرگرم شورش پسرش وردان و شورش گرگان بود. سپس روم تیگران ششم را شاه ارمنستان کرد و بلاش سرانجام به جنگ آمد. در ۶۲ م. پایتوس، فرمانده رومی، در رندئیا کنار رود ارسانیاس محاصره شد و تسلیم شد. رومیان ارمنستان را ترک کردند. تاسیتوس شایعهٔ گذراندن لژیون‌ها «از زیر یوغ» را می‌آورد، اما آن را تأیید نمی‌کند.'],
+        en: ['Rome attacked under Corbulo and took and burned Artaxata. Vologases was busy with the revolt of his son Vardanes and the revolt of Hyrcania. Then Rome made Tigranes VI king of Armenia, and Vologases at last came to war. In 62 CE Paetus, the Roman commander, was besieged at Rhandeia by the river Arsanias and surrendered. The Romans left Armenia. Tacitus reports a rumour that the legions were made to pass “under the yoke”, but does not confirm it.'],
+      },
+      sources: ['tac-ann', 'ir-arsacids'],
+    },
+    {
+      id: 'crown',
+      title: B('تاجی در پای پیکرهٔ نرون', 'A crown at the feet of Nero’s statue'),
+      paras: {
+        fa: ['سازش پایان یافت: تیرداد پذیرفت که تاج را در برابر پیکرهٔ نرون بر زمین بگذارد و تنها از دست نرون بازپس گیرد. تاسیتوس صحنه را وصف می‌کند: سواران پارتی با درفش‌هایشان در یک سو، لژیون‌های رومی با عقاب‌ها در سوی دیگر، و در میان، پیکرهٔ نرون بر تخت. در ۶۶ م. تیرداد در روم تاج را از دست خود نرون گرفت. رومیان این را تحقیر پارت دیدند، اما نتیجهٔ واقعی این بود که خاندان اشکانی در ارمنستان ماند. هر دو سو پیروزی را به شیوهٔ خود روایت کردند.'],
+        en: ['The compromise ended it: Tiridates agreed to lay the crown down before the statue of Nero and receive it again only from Nero’s hand. Tacitus describes the scene: Parthian horsemen with their standards on one side, Roman legions with their eagles on the other, and between them the statue of Nero on a throne. In 66 CE Tiridates received the crown from Nero himself in Rome. The Romans saw this as a humbling of Parthia, but the real result was that the Arsacid house stayed in Armenia. Both sides told the victory in their own way.'],
+      },
+      sources: ['tac-ann', 'ir-arsacids', 'dabrowa1983'],
+    },
+    {
+      id: 'avesta',
+      title: B('اوستا و پایان', 'The Avesta and the end'),
+      paras: {
+        fa: ['دینکرد، کتاب زرتشتی سدهٔ نهم میلادی، می‌گوید شاهی اشکانی به نام «ولخش» فرمان داد پاره‌های پراکندهٔ اوستا را گرد آورند. متن نمی‌گوید کدام بلاش. یکی‌انگاری او با بلاش یکم گمانی امروزی است و پنج شاه اشکانی این نام را داشتند. برخی پژوهشگران خود این روایت را ساختهٔ ساسانیان می‌دانند.',
+          'ایرانیکا تاریخ مرگ بلاش را ۸۰ م. یا، اگر برخی سکه‌ها از او باشد، کمی زودتر می‌داند.'],
+        en: ['The Dēnkard, a ninth-century Zoroastrian book, says an Arsacid king called “Valaxš” ordered the scattered parts of the Avesta to be gathered. The text does not say which Vologases. Identifying him with Vologases I is a modern guess, and five Arsacid kings bore the name. Some scholars think the story itself a Sasanian invention.',
+          'Iranica puts Vologases’s death at 80 CE or, if some coins are his, a little earlier.'],
+      },
+      sources: ['ir-avesta', 'ir-arsacids', 'sellwood'],
+    },
+  ],
+}
+
+export const vologasesILens: Lens = {
+  title: B('بلاش یکم از عینک مالکیت و آزادی', 'Vologases I through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'تاسیتوس می‌گوید بلاش از جنگ با روم دودل بود و به «پیمانی تاکنون ناشکسته» احترام می‌گذاشت. پس از پیروزی، به جای پافشاری، نرمش نشان داد: خواست فرات مرز بماند و پذیرفت که تیرداد تاج را از روم بگیرد. سازش رندئیا به هر دو سو چیزی داد و حدود پنجاه سال صلح آورد.',
+      'برداشت ما این است: صلح یعنی بازرگانی و دارایی ایمن، و سازشی که آبروی هر دو سو را نگه دارد از پیروزی‌ای که یکی را خوار کند پایدارتر است. بخش کردن قدرت میان برادران، به جای کشتن آنان، جانشینی را آرام‌تر کرد؛ هر جا قدرت پخش شود، رقیبان کمتر به جنگ نیاز دارند. این برداشت ماست، نه گزارش سند.',
+    ],
+    en: [
+      HOW.en,
+      'Tacitus says Vologases was hesitant about war with Rome and respected a “treaty so far unbroken”. After victory, instead of pressing, he showed flexibility: he asked that the Euphrates stay the border and accepted that Tiridates take the crown from Rome. The compromise of Rhandeia gave something to both sides and brought about fifty years of peace.',
+      'Our reading is this: peace means trade and safe property, and a compromise that keeps both sides’ honour is firmer than a victory that humiliates one. Dividing power among brothers instead of killing them made succession calmer; where power is spread, rivals need war less. This is our reading, not a report of the evidence.',
+    ],
+  },
+  sources: ['tac-ann', 'ir-arsacids'],
+  link: PROP,
+}
