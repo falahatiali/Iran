@@ -56,7 +56,7 @@ export interface LoginCode {
   ipHash: string | null
 }
 
-export type AuthMethod = 'code' | 'password'
+export type AuthMethod = 'code' | 'password' | 'google'
 
 export interface Session {
   idHash: string

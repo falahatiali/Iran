@@ -3,8 +3,8 @@ import { useSyncExternalStore } from 'react'
 import { getMe } from '../../server/commentsApi'
 import type { Me } from '../../lib/commentTypes'
 
-interface State { loaded: boolean; me: Me | null; csrf: string; canSignIn: boolean }
-let state: State = { loaded: false, me: null, csrf: '', canSignIn: true }
+interface State { loaded: boolean; me: Me | null; csrf: string; canSignIn: boolean; google: boolean }
+let state: State = { loaded: false, me: null, csrf: '', canSignIn: true, google: false }
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
 
@@ -16,7 +16,7 @@ export function setSession(patch: Partial<State>) {
 let inflight: Promise<void> | null = null
 export function refreshSession(): Promise<void> {
   inflight ??= getMe()
-    .then((r) => { if (r.ok) setSession({ loaded: true, me: r.me, csrf: r.csrf, canSignIn: r.canSignIn }); else setSession({ loaded: true }) })
+    .then((r) => { if (r.ok) setSession({ loaded: true, me: r.me, csrf: r.csrf, canSignIn: r.canSignIn, google: r.google }); else setSession({ loaded: true }) })
     .catch(() => setSession({ loaded: true }))
     .finally(() => { inflight = null })
   return inflight

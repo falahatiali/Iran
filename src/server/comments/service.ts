@@ -113,7 +113,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
   /** Every session is long-lived and sliding; the only ways one ends are signing out, a password reset or change,
    * revoking it in the panel, deleting the account, or a block. */
-  async function startSession(user: User, method: 'code' | 'password' | 'link', req: RequestFacts) {
+  async function startSession(user: User, method: 'code' | 'password' | 'link' | 'google', req: RequestFacts) {
     const token = randomToken(32)
     const t = now()
     const ttl = LIMITS.sessionTtl
@@ -244,6 +244,25 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       return startSession(user, 'password', req)
     },
 
+    /** Sign in with Google. The caller has already checked Google's signed claims; we only accept a *verified* email.
+     * An account with this email (password, code or earlier Google) is simply signed in, so one person keeps one account. */
+    async loginWithGoogle(rawEmail: unknown, googleName: string | null, req: RequestFacts) {
+      const email = normalizeEmail(rawEmail)
+      if (!email) throw new AppError('invalid_email')
+      const ip = ipKey(req.ip)
+      if (await rl.exceeded(`google:ip:${ip}`, 30, HOUR)) throw new AppError('too_many_attempts')
+      await rl.hit(`google:ip:${ip}`)
+      const t = now()
+      const user = await db.users.ensure(email, t)
+      if (user.blocked) throw new AppError('blocked')
+      await db.users.markVerified(user.id, t)
+      if (!user.displayName && googleName) {
+        const n = cleanLine(googleName, LIMITS.nameMax)
+        if (n) await db.users.setDisplayName(user.id, n)
+      }
+      return startSession(user, 'google', req)
+    },
+
     async sessionUser(token: string | undefined): Promise<SessionUser | null> {
       if (!token || token.length > 100) return null
       const t = now()
@@ -270,7 +289,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     async setPassword(user: SessionUser, newPassword: unknown, currentPassword: unknown) {
       if (typeof newPassword !== 'string' || newPassword.length < LIMITS.passwordMin || newPassword.length > LIMITS.passwordMax || !/\S/.test(newPassword))
         throw new AppError('weak_password', { min: LIMITS.passwordMin })
-      const fresh = user.authMethod === 'code' && now() - user.sessionCreatedAt < LIMITS.freshLogin
+      const fresh = (user.authMethod === 'code' || user.authMethod === 'google') && now() - user.sessionCreatedAt < LIMITS.freshLogin
       if (user.hasPassword && !fresh) {
         const row = await db.users.findById(user.id)
         if (typeof currentPassword !== 'string' || !(await verifyPassword(currentPassword, row?.passwordHash ?? null)))

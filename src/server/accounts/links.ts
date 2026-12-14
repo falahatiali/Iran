@@ -53,7 +53,7 @@ export function linkTokens(ctx: AccountContext) {
   }
 
   function needsReauth(user: SessionUser) {
-    return !(user.authMethod === 'code' || user.authMethod === 'link') || now() - user.sessionCreatedAt >= L.freshLogin
+    return !(user.authMethod === 'code' || user.authMethod === 'link' || user.authMethod === 'google') || now() - user.sessionCreatedAt >= L.freshLogin
   }
 
   async function confirmIdentity(user: SessionUser, password: unknown) {

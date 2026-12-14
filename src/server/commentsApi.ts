@@ -3,12 +3,14 @@
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
 import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession, signedIn, v } from './http'
+import { readGoogleConfig } from './google/oauth'
 import type { AdminComment, Me, PublicComment } from '../lib/commentTypes'
 
 export const getMe = createServerFn({ method: 'POST' }).handler(async () =>
-  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean }> => {
+  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean; google: boolean }> => {
     const csrf = ensureCsrf()
-    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled' }
+    const google = readGoogleConfig(process.env, config.siteUrl)
+    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled', google: !!google }
   }))
 
 export const requestLoginCode = createServerFn({ method: 'POST' })

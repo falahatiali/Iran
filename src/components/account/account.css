@@ -62,3 +62,5 @@
 @media (prefers-reduced-motion: reduce) { .ih-a-fav-pop, .ih-a-envelope, .ih-a-menu { animation: none; } }
 .ih-acct-name { max-inline-size: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ih-acct-trigger { color: rgb(246 239 225 / .9); }
+
+.ih-a-google { text-decoration: none; color: inherit; }
