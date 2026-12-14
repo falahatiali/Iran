@@ -3,6 +3,7 @@
  * Verbatim: ANRm (tr. Daryaee), Herodian 6.2.2 (tr. Echols), Letter of Tansar (tr. Boyce).
  * Paraphrased: Iranica (Wiesehöfer “Ardašīr I”, Huff “Fīrūzābād”, Cereti “Kār-nāmag”, Shahbazi “Šāpur I” for the co-regency).
  */
+import { ardashirILens, ardashirIStory } from './stories'
 import type { Bi, Coord, FeaturedKing } from '../featured/types'
 import { ARTAXATA, CARRHAE, CTESIPHON, DARABGERD, DURA, ELYMAIS, FIRUZABAD, HATRA, HORMOZGAN, ISTAKHR, KERMAN, NISIBIS, SAS, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -171,6 +172,8 @@ export const ardashirI: FeaturedKing = {
     sources: ['ir-ardashir', 'herodian', 'ir-karnamag'],
   },
   sources: pick('ir-ardashir', 'anrm', 'herodian', 'tansar', 'ir-karnamag', 'ir-firuzabad', 'skz', 'cmc', 'ir-shapur1'),
+  story: ardashirIStory,
+  lens: ardashirILens,
   photos: photos('coin-ardashir1', 'coin-ardashir-papak', 'nr-ardashir', 'firuzabad-relief', 'ardashir-palace'),
   related: related(['artabanus-iv', 'اردوان چهارم، آخرین شاه بزرگ اشکانی', 'Artabanus IV, the last Parthian Great King'], ['shapur-i', 'شاپور یکم، پسرش', 'Shapur I, his son']),
   wikipedia: 'https://en.wikipedia.org/wiki/Ardashir_I',
