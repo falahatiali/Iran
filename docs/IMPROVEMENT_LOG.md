@@ -805,4 +805,7 @@ These passes were committed without a log entry. Each one is listed here with it
 - Tests: the generic featured-king test checks every chapter's sources and both languages; `e2e/king-story.spec.ts` checks the chapter counts and the label «برداشت ما» on all seven pages, and that a king without a story (Xerxes II) is unchanged.
 - Not verified against sources outside the repository (the cloud container cannot reach Iranica or Livius); every sentence was checked only against the dossiers and bibliographies already in the repo.
 
-**Open for the owner:** read the seven stories; Cambyses II and Bardiya still have a single paragraph each and need a dossier first; Teispes, Cyrus I and Cambyses I likewise.
+- New short dossiers for Cambyses II and Bardiya (before: one paragraph each), with story and reading. Facts checked on 2026-12-14 against Iranica (Dandamayev, «Cambyses ii»), Livius (Cambyses II, two parts), the Behistun inscription and, for the scholars' debate on Bardiya and for Udjahorresnet, Wikipedia as a second-hand source. Photos reuse the two Behistun files already checked for /place/bisotun.
+- Not verified: Herodotus and Ctesias were not read at first hand; the two Wikipedia pages are second-hand; Iranica «Bardiya» and Livius «Bardiya» were not reachable.
+
+**Open for the owner:** read the stories; Teispes, Cyrus I and Cambyses I still have one paragraph each.
