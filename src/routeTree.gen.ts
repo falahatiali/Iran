@@ -187,6 +187,8 @@ import { Route as WomenIndexRouteImport } from './routes/women/index'
 import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
 import { Route as WordsSlugRouteImport } from './routes/words/$slug'
+import { Route as AccountGoogleIndexRouteImport } from './routes/account/google/index'
+import { Route as AccountGoogleCallbackRouteImport } from './routes/account/google/callback'
 import { Route as AnjomanPIdRouteImport } from './routes/anjoman/p/$id'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
@@ -1125,6 +1127,16 @@ const WordsSlugRoute = WordsSlugRouteImport.update({
   path: '/words/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountGoogleIndexRoute = AccountGoogleIndexRouteImport.update({
+  id: '/account/google/',
+  path: '/account/google/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountGoogleCallbackRoute = AccountGoogleCallbackRouteImport.update({
+  id: '/account/google/callback',
+  path: '/account/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnjomanPIdRoute = AnjomanPIdRouteImport.update({
   id: '/anjoman/p/$id',
   path: '/anjoman/p/$id',
@@ -1543,6 +1555,7 @@ export interface FileRoutesByFullPath {
   '/water/': typeof WaterIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/account/google/callback': typeof AccountGoogleCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1568,6 +1581,7 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
@@ -1767,6 +1781,7 @@ export interface FileRoutesByTo {
   '/water': typeof WaterIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
+  '/account/google/callback': typeof AccountGoogleCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1792,6 +1807,7 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/account/google': typeof AccountGoogleIndexRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
   '/games/nard': typeof GamesNardIndexRoute
@@ -1994,6 +2010,7 @@ export interface FileRoutesById {
   '/water/': typeof WaterIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
+  '/account/google/callback': typeof AccountGoogleCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -2019,6 +2036,7 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
@@ -2222,6 +2240,7 @@ export interface FileRouteTypes {
     | '/water/'
     | '/women/'
     | '/words/'
+    | '/account/google/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -2247,6 +2266,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/versus/$a/$b'
+    | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
     | '/games/nard/'
@@ -2446,6 +2466,7 @@ export interface FileRouteTypes {
     | '/water'
     | '/women'
     | '/words'
+    | '/account/google/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -2471,6 +2492,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/versus/$a/$b'
+    | '/account/google'
     | '/city/$slug'
     | '/event/dey-1404'
     | '/games/nard'
@@ -2672,6 +2694,7 @@ export interface FileRouteTypes {
     | '/water/'
     | '/women/'
     | '/words/'
+    | '/account/google/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -2697,6 +2720,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/versus/$a/$b'
+    | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
     | '/games/nard/'
@@ -2888,6 +2912,7 @@ export interface RootRouteChildren {
   WaterIndexRoute: typeof WaterIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
+  AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
   AnjomanPIdRoute: typeof AnjomanPIdRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
@@ -2913,6 +2938,7 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrSectionRoute: typeof LibraryMantiqAlTayrSectionRoute
   PassportSNRoute: typeof PassportSNRoute
   VersusABRoute: typeof VersusABRoute
+  AccountGoogleIndexRoute: typeof AccountGoogleIndexRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
   GamesNardIndexRoute: typeof GamesNardIndexRoute
@@ -4184,6 +4210,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WordsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/google/': {
+      id: '/account/google/'
+      path: '/account/google'
+      fullPath: '/account/google/'
+      preLoaderRoute: typeof AccountGoogleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/google/callback': {
+      id: '/account/google/callback'
+      path: '/account/google/callback'
+      fullPath: '/account/google/callback'
+      preLoaderRoute: typeof AccountGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/anjoman/p/$id': {
       id: '/anjoman/p/$id'
       path: '/anjoman/p/$id'
@@ -4718,6 +4758,7 @@ const rootRouteChildren: RootRouteChildren = {
   WaterIndexRoute: WaterIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
+  AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
   AnjomanPIdRoute: AnjomanPIdRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
@@ -4743,6 +4784,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrSectionRoute: LibraryMantiqAlTayrSectionRoute,
   PassportSNRoute: PassportSNRoute,
   VersusABRoute: VersusABRoute,
+  AccountGoogleIndexRoute: AccountGoogleIndexRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
   GamesNardIndexRoute: GamesNardIndexRoute,
