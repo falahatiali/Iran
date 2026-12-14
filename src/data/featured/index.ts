@@ -25,6 +25,7 @@ import { xerxesBattles, xerxesCampaign, xerxesDossier, xerxesEvents, xerxesPhoto
 import { artaxerxesCampaign, artaxerxesDossier, artaxerxesEvents, artaxerxesPhotos, artaxerxesPlaces, artaxerxesSources, artaxerxesSynthesis } from '../artaxerxes'
 import { dariusLens, dariusStory } from '../darius/story'
 import { xerxesLens, xerxesStory } from '../xerxes/story'
+import { artaxerxesLens, artaxerxesStory } from '../artaxerxes/story'
 import { lateKings } from '../late-achaemenid'
 import { arsacidKings } from '../arsacid'
 import { sasanianKings } from '../sasanian'
@@ -181,6 +182,8 @@ const artaxerxes: FeaturedKing = {
   dossier: artaxerxesDossier,
   synthesis: artaxerxesSynthesis,
   sources: artaxerxesSources,
+  story: artaxerxesStory,
+  lens: artaxerxesLens,
   photos: artaxerxesPhotos,
   related: [
     { href: { fa: '/king/xerxes-i', en: '/en/king/xerxes-i' }, label: { fa: 'خشایارشا، پدرش', en: 'Xerxes I, his father' } },
