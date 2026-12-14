@@ -809,3 +809,9 @@ These passes were committed without a log entry. Each one is listed here with it
 - Not verified: Herodotus and Ctesias were not read at first hand; the two Wikipedia pages are second-hand; Iranica «Bardiya» and Livius «Bardiya» were not reachable.
 
 **Open for the owner:** read the stories; Teispes, Cyrus I and Cambyses I still have one paragraph each.
+
+## Seleucids, Parthians and Sasanians: plain stories (branch feature/dynasty-texts)
+- Seleucus I–IV and Antiochus III: fuller texts in `src/data/ancient.ts`, checked against Iranica (Strootman).
+- Plain sourced story and a labelled reading for Arsaces I, Mithridates I and II, Orodes II, Phraates IV, Vologases I (`src/data/arsacid/stories.ts`) and Ardashir I, Shapur I, Khosrow I (`src/data/sasanian/stories.ts`).
+- Not verified first-hand: the Parthian and Sasanian stories rest only on the dossiers already in the repo; classical authors (Tacitus, Justin, Procopius, Zosimus and others) were not read directly.
+- Still plain paragraphs: other Parthian and Sasanian kings.
