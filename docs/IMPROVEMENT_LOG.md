@@ -2,6 +2,21 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-14 — «تخته‌نرد» online, and a small engine for two-player games
+
+`/games/nard`: the story of nard first (legend, what the sources say, this site's reading, today), then backgammon
+for two people: by a link for a friend, against whoever is waiting, or against the computer (three strengths).
+
+- A rules engine of pure functions covering entering from the bar, blocked points, hits, both dice and the larger
+  die, doubles, bearing off, gammon and backgammon; 200 random games are played to the end in the tests.
+- The server rolls the dice and judges every move. A table is a row with a version; sessions come back to the same
+  game from any browser; a table with no sign of life for 15 minutes is closed.
+- Live updates by one waiting request (no websocket), so no server configuration changes.
+- The board is one SVG with a khatam frame, turquoise and ivory points; the dice are thrown and tumble in CSS 3D;
+  checkers slide and hop; small synthesised sounds (mutable). Works on phone and desktop.
+- Points, titles, this week and all-time standings. Details, limits and the privacy question in `docs/arena.md`.
+- Migration `c0016_arena`, additive.
+
 ## 2026-12-13 — «گنج‌نامه»: a gentler curve, clearer questions, points, fair play and a hall
 
 After the owner played it: the lock was hard to read, some questions were vague, and the road was harder than it

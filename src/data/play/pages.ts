@@ -2,6 +2,8 @@
 export interface PlayPage { key: string; path: string; label: string; sub: string; keywords: string }
 
 export const PLAY_PAGES: readonly PlayPage[] = [
+  { key: 'nard', path: '/games/nard', label: 'تخته‌نرد', sub: 'بازیِ بزرگمهر آنلاین: با دوست از راه لینک، با حریف تصادفی یا با رایانه؛ با داستانش و جدول امتیاز',
+    keywords: 'تخته نرد نرد بازی آنلاین دو نفره بزرگمهر نیواردشیر تاس backgammon nard dice game online multiplayer' },
   { key: 'ganjnameh', path: '/ganjnameh', label: 'گنج‌نامه', sub: 'بازی معما: از درِ خانه تا دل کوه، هفت خان و معماهایی که برای هر مسافر جدا ساخته می‌شود',
     keywords: 'گنج نامه گنجنامه بازی معما نقشه گنج هفت خان الوند چیستان منطق رمز treasure map puzzle game ganjnameh riddle' },
   { key: 'records', path: '/records', label: 'رکوردها', sub: 'درازترین پادشاهی‌ها، بلندعمرترین دودمان‌ها و پرحادثه‌ترین سده‌ها، از داده‌های خود سایت',

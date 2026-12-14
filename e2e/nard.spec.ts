@@ -1,0 +1,101 @@
+/* «تخته‌نرد»: the story and the standings are open to all; a table asks for an account; a game against the computer
+ * can be played and given up; a link opens the same table for a friend, who takes the second seat while a third
+ * visitor only watches. */
+import type { Page } from '@playwright/test'
+import { asNewVisitor, dismissConsent, expect, registerAndVerify, test, unique } from './accounts'
+import { hydrated, otherVisitor } from './fixtures'
+
+const password = 'bozorgmehr-dice-91-board'
+
+/** play whatever turn is on offer: throw if it is time to, else take the first allowed step from the keyboard list */
+async function playOne(page: Page): Promise<boolean> {
+  const roll = page.locator('.nd-controls .is-pulse')
+  if (await roll.isVisible().catch(() => false)) { await roll.click(); return true }
+  const step = page.locator('.nd-sr button').first()
+  if (await step.count()) { await step.focus(); await page.keyboard.press('Enter'); return true }
+  return false
+}
+
+test('the landing page tells the story, shows the standings, and asks a guest to sign in before playing', async ({ page }) => {
+  await asNewVisitor(page)
+  await page.goto('/games/nard')
+  await dismissConsent(page)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('تخته‌نرد')
+  await expect(page.getByRole('heading', { name: 'بازیِ بزرگمهر' })).toBeVisible()
+  await expect(page.getByText('خوانش این سایت')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Antonio Panaino، دانشنامهٔ ایرانیکا' }).first()).toBeVisible()
+  await expect(page.getByText('هنوز کسی امتیاز نگرفته است')).toBeVisible()
+  await expect(page.locator('.nd-modes')).toHaveCount(0)
+  await expect(page.locator('.nd-door input[type=email]')).toBeVisible()
+})
+
+test('a table link asks a guest to sign in and says what it is', async ({ page }) => {
+  await asNewVisitor(page)
+  await page.goto('/games/nard/abcdefgh')
+  await hydrated(page)
+  await expect(page.getByRole('heading', { name: 'به میز نرد دعوت شده‌ای' })).toBeVisible()
+  await expect(page.locator('.nd-board')).toHaveCount(0)
+})
+
+test('a reader plays the computer, moves from the keyboard list, and gives the game up', async ({ page }) => {
+  await asNewVisitor(page)
+  await registerAndVerify(page, unique('nard'), password, 'بازیکن آزمون')
+  await page.goto('/games/nard')
+  await hydrated(page)
+  await expect(page.locator('.nd-modes')).toBeVisible()
+  await page.locator('.nd-levels label', { hasText: 'تازه‌کار' }).click()
+  await page.locator('.nd-modes .nd-card').nth(2).getByRole('button', { name: 'شروع' }).click()
+  await expect(page).toHaveURL(/\/games\/nard\/[a-z0-9]{6,12}$/)
+  await expect(page.locator('.nd-board')).toBeVisible()
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  // a few turns: the page throws, the reader moves, the computer answers
+  let played = 0
+  for (let i = 0; i < 40 && played < 6; i++) {
+    if (await playOne(page)) played++
+    await page.waitForTimeout(450)
+  }
+  expect(played).toBeGreaterThanOrEqual(4)
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  // a second look at the same address is the same table
+  const url = page.url()
+  await page.reload()
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  expect(page.url()).toBe(url)
+  // giving up needs a second tap, and ends the game with a result
+  await page.getByRole('button', { name: 'واگذار می‌کنم' }).click()
+  await page.getByRole('button', { name: 'بله، واگذار' }).click()
+  await expect(page.locator('.nd-result')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'بازی تازه' })).toBeVisible()
+})
+
+test('a link opens the same table for a friend; a third visitor only watches', async ({ page, browser }) => {
+  await asNewVisitor(page)
+  await registerAndVerify(page, unique('nard-a'), password, 'آرش')
+  await page.goto('/games/nard')
+  await hydrated(page)
+  await page.getByRole('button', { name: 'نشانی بساز' }).click()
+  await expect(page).toHaveURL(/\/games\/nard\/[a-z0-9]{6,12}$/)
+  await expect(page.getByText('منتظر دوستت هستیم')).toBeVisible()
+  const link = await page.locator('.nd-share input').first().inputValue()
+
+  const friend = await otherVisitor(browser)
+  const pb = await friend.newPage()
+  await asNewVisitor(pb)
+  await registerAndVerify(pb, unique('nard-b'), password, 'بهار')
+  await pb.goto(link)
+  await expect(pb.locator('.nd-board')).toBeVisible()
+  await expect(pb.getByText('منتظر دوستت هستیم')).toHaveCount(0)
+  // the creator's page notices on its own, without a reload
+  await expect(page.getByText('منتظر دوستت هستیم')).toHaveCount(0, { timeout: 15_000 })
+  await expect(page.locator('.nd-strip').first()).toContainText('بهار')
+  await expect(pb.locator('.nd-strip').first()).toContainText('آرش')
+
+  const watcher = await otherVisitor(browser)
+  const pc = await watcher.newPage()
+  await asNewVisitor(pc)
+  await registerAndVerify(pc, unique('nard-c'), password, 'کاوه')
+  await pc.goto(link)
+  await expect(pc.getByText('تو این بازی را تماشا می‌کنی.')).toBeVisible()
+  await expect(pc.locator('.nd-sr button')).toHaveCount(0)
+  await friend.close(); await watcher.close()
+})

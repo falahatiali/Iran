@@ -199,6 +199,8 @@ import { Route as EnKingSlugRouteImport } from './routes/en/king/$slug'
 import { Route as EnPlaceSlugRouteImport } from './routes/en/place/$slug'
 import { Route as EventDey1404IndexRouteImport } from './routes/event/dey-1404/index'
 import { Route as EventDey1404ProvinceRouteImport } from './routes/event/dey-1404/$province'
+import { Route as GamesNardIndexRouteImport } from './routes/games/nard/index'
+import { Route as GamesNardCodeRouteImport } from './routes/games/nard/$code'
 import { Route as LibraryBustanIndexRouteImport } from './routes/library/bustan/index'
 import { Route as LibraryGolestanIndexRouteImport } from './routes/library/golestan/index'
 import { Route as LibraryHafezIndexRouteImport } from './routes/library/hafez/index'
@@ -1183,6 +1185,16 @@ const EventDey1404ProvinceRoute = EventDey1404ProvinceRouteImport.update({
   path: '/event/dey-1404/$province',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesNardIndexRoute = GamesNardIndexRouteImport.update({
+  id: '/games/nard/',
+  path: '/games/nard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesNardCodeRoute = GamesNardCodeRouteImport.update({
+  id: '/games/nard/$code',
+  path: '/games/nard/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryBustanIndexRoute = LibraryBustanIndexRouteImport.update({
   id: '/library/bustan/',
   path: '/library/bustan/',
@@ -1541,6 +1553,7 @@ export interface FileRoutesByFullPath {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
   '/library/hafez/moqaddame': typeof LibraryHafezMoqaddameRoute
@@ -1557,6 +1570,7 @@ export interface FileRoutesByFullPath {
   '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
@@ -1763,6 +1777,7 @@ export interface FileRoutesByTo {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
   '/library/hafez/moqaddame': typeof LibraryHafezMoqaddameRoute
@@ -1779,6 +1794,7 @@ export interface FileRoutesByTo {
   '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
+  '/games/nard': typeof GamesNardIndexRoute
   '/library/bustan': typeof LibraryBustanIndexRoute
   '/library/golestan': typeof LibraryGolestanIndexRoute
   '/library/hafez': typeof LibraryHafezIndexRoute
@@ -1988,6 +2004,7 @@ export interface FileRoutesById {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
   '/library/hafez/moqaddame': typeof LibraryHafezMoqaddameRoute
@@ -2004,6 +2021,7 @@ export interface FileRoutesById {
   '/versus/$a/$b': typeof VersusABRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
@@ -2214,6 +2232,7 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
     | '/library/hafez/moqaddame'
@@ -2230,6 +2249,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/nard/'
     | '/library/bustan/'
     | '/library/golestan/'
     | '/library/hafez/'
@@ -2436,6 +2456,7 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
     | '/library/hafez/moqaddame'
@@ -2452,6 +2473,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/city/$slug'
     | '/event/dey-1404'
+    | '/games/nard'
     | '/library/bustan'
     | '/library/golestan'
     | '/library/hafez'
@@ -2660,6 +2682,7 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
     | '/library/hafez/moqaddame'
@@ -2676,6 +2699,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/nard/'
     | '/library/bustan/'
     | '/library/golestan/'
     | '/library/hafez/'
@@ -2874,6 +2898,7 @@ export interface RootRouteChildren {
   EnKingSlugRoute: typeof EnKingSlugRoute
   EnPlaceSlugRoute: typeof EnPlaceSlugRoute
   EventDey1404ProvinceRoute: typeof EventDey1404ProvinceRoute
+  GamesNardCodeRoute: typeof GamesNardCodeRoute
   LibraryHafezAboutRoute: typeof LibraryHafezAboutRoute
   LibraryHafezMasnaviRoute: typeof LibraryHafezMasnaviRoute
   LibraryHafezMoqaddameRoute: typeof LibraryHafezMoqaddameRoute
@@ -2890,6 +2915,7 @@ export interface RootRouteChildren {
   VersusABRoute: typeof VersusABRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
+  GamesNardIndexRoute: typeof GamesNardIndexRoute
   LibraryBustanIndexRoute: typeof LibraryBustanIndexRoute
   LibraryGolestanIndexRoute: typeof LibraryGolestanIndexRoute
   LibraryHafezIndexRoute: typeof LibraryHafezIndexRoute
@@ -4242,6 +4268,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventDey1404ProvinceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/nard/': {
+      id: '/games/nard/'
+      path: '/games/nard'
+      fullPath: '/games/nard/'
+      preLoaderRoute: typeof GamesNardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/nard/$code': {
+      id: '/games/nard/$code'
+      path: '/games/nard/$code'
+      fullPath: '/games/nard/$code'
+      preLoaderRoute: typeof GamesNardCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/bustan/': {
       id: '/library/bustan/'
       path: '/library/bustan'
@@ -4688,6 +4728,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnKingSlugRoute: EnKingSlugRoute,
   EnPlaceSlugRoute: EnPlaceSlugRoute,
   EventDey1404ProvinceRoute: EventDey1404ProvinceRoute,
+  GamesNardCodeRoute: GamesNardCodeRoute,
   LibraryHafezAboutRoute: LibraryHafezAboutRoute,
   LibraryHafezMasnaviRoute: LibraryHafezMasnaviRoute,
   LibraryHafezMoqaddameRoute: LibraryHafezMoqaddameRoute,
@@ -4704,6 +4745,7 @@ const rootRouteChildren: RootRouteChildren = {
   VersusABRoute: VersusABRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
+  GamesNardIndexRoute: GamesNardIndexRoute,
   LibraryBustanIndexRoute: LibraryBustanIndexRoute,
   LibraryGolestanIndexRoute: LibraryGolestanIndexRoute,
   LibraryHafezIndexRoute: LibraryHafezIndexRoute,

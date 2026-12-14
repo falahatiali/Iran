@@ -188,6 +188,8 @@ function RootError() {
 /** pages with nothing to comment on: the home page is the caravan's welcome, not an article; under the puzzle game a
  * thread would be the place where answers get passed around */
 const NO_COMMENTS = new Set(['/', '/ganjnameh', '/ganjnameh/rah'])
+/** a game table is for its players only (docs/arena.md) */
+const NO_COMMENTS_UNDER = '/games/nard/'
 
 /** true once the browser is idle after hydration: for UI that must never compete with the first paint */
 function useIdle(): boolean {
@@ -203,7 +205,7 @@ function useIdle(): boolean {
 function ClientComments() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const ready = useIdle()
-  return ready && !NO_COMMENTS.has(pathname) ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+  return ready && !NO_COMMENTS.has(pathname) && !pathname.startsWith(NO_COMMENTS_UNDER) ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
 }
 
 function IdleReadingTool({ locale }: { locale: 'fa' | 'en' }) {

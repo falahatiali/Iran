@@ -433,4 +433,59 @@ ALTER TABLE ganj_players ADD COLUMN penalty INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE ganj_stages ADD COLUMN points INTEGER NOT NULL DEFAULT -1;
 ALTER TABLE ganj_attempts ADD COLUMN sig INTEGER NOT NULL DEFAULT 0`,
   },
+  {
+    // «تخته‌نرد» and the games arena: one row per table (game) with its whole state as JSON and a version for
+    // optimistic writes, one row per finished game and player (points, wins), and the people waiting for a random
+    // opponent. Additive (blue/green safe). A deleted account leaves its games (seat emptied) and loses its results.
+    version: 'c0016_arena',
+    up: `
+CREATE TABLE IF NOT EXISTS arena_games (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  game TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  level INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL,
+  seat0 INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  seat1 INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  seen0 INTEGER NOT NULL DEFAULT 0,
+  seen1 INTEGER NOT NULL DEFAULT 0,
+  state TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  started_at INTEGER,
+  ended_at INTEGER,
+  end_reason TEXT,
+  winner INTEGER,
+  mult INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_arena_games_seat0 ON arena_games (seat0, status);
+CREATE INDEX IF NOT EXISTS idx_arena_games_seat1 ON arena_games (seat1, status);
+CREATE INDEX IF NOT EXISTS idx_arena_games_status ON arena_games (status, updated_at);
+CREATE TABLE IF NOT EXISTS arena_results (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game TEXT NOT NULL,
+  game_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  opp_id INTEGER,
+  vs TEXT NOT NULL,
+  level INTEGER NOT NULL DEFAULT 0,
+  won INTEGER NOT NULL,
+  mult INTEGER NOT NULL DEFAULT 1,
+  how TEXT NOT NULL,
+  points INTEGER NOT NULL,
+  at INTEGER NOT NULL,
+  UNIQUE (game_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_arena_results_game_at ON arena_results (game, at);
+CREATE INDEX IF NOT EXISTS idx_arena_results_user ON arena_results (user_id, game, at);
+CREATE TABLE IF NOT EXISTS arena_queue (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  game TEXT NOT NULL,
+  since INTEGER NOT NULL,
+  seen INTEGER NOT NULL,
+  code TEXT
+)`,
+  },
 ]
