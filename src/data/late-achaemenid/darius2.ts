@@ -3,6 +3,7 @@
  * Thucydides 8 (Crawley) preserves the treaties with Sparta; the Elephantine papyri (Cowley, Porten)
  * are contemporary. Ctesias supplies the court story and is flagged.
  */
+import { dariusIILens, dariusIIStory } from './stories2'
 import type { Coord, DossierSection, FeaturedKing } from '../featured/types'
 import { ACH, ATHENS, BABYLON, ECBATANA, ELEPHANTINE, HYRCANIA, IASOS, JERUSALEM, MILETUS, NIPPUR, SARDIS, SPARTA, SUSA, ev, note, photos, pick, related } from './common'
 
@@ -144,6 +145,8 @@ export const dariusII: FeaturedKing = {
   },
   shareImage: '/media/darius-ii/reign-en.png',
   dossier,
+  story: dariusIIStory,
+  lens: dariusIILens,
   synthesis: { title: B('جمع‌بندی: شاهی که با پول پیروز شد', 'Synthesis: a king who won with money'), paras: {
     fa: ['داریوش دوم با جنگ جانشینی آغاز کرد، با شورش‌های پی‌درپی حکم راند و با پول، نه با لشکرکشی، بزرگ‌ترین پیروزی دیپلماتیک هخامنشیان در غرب را به دست آورد: شهرهای یونانی آسیا دوباره «سرزمین شاه» شدند.', 'از دید حقوق مالکیت، دوران او دو چهره دارد. در پیمان‌ها، کشور ملک شخصی شاه است. اما در بایگانی‌های نیپور و الفانتین مردمان عادی، از دهقان بابلی تا سرباز یهودی، زمین اجاره می‌کنند، وام می‌گیرند، خانه می‌فروشند و دادخواست می‌نویسند. امنیت این حقوق به قاعده‌های محلی و کارگزاران وابسته بود، و هر جا آن‌ها شکستند، حق هم شکست.'],
     en: ['Darius II began with a succession war, ruled through repeated revolts and won, with money rather than campaigns, the Achaemenids’ greatest diplomatic victory in the west: the Greek cities of Asia became “the King’s country” again.', 'Through the lens of property rights his reign has two faces. In the treaties, the country is the king’s private estate. Yet in the archives of Nippur and Elephantine ordinary people, from Babylonian smallholders to Jewish soldiers, lease land, borrow, sell houses and write petitions. The security of those rights depended on local rules and officials, and where these failed, so did the rights.'],
