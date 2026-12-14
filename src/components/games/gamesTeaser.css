@@ -1,0 +1,31 @@
+/* the home page's «بازی‌های باستان» banner (components/games/GamesTeaser.tsx): walnut, turquoise and ivory, thrown dice
+ * and a sliding checker. Motion is CSS only and stops for reduced motion. */
+.gmt { margin: 2.5rem auto; inline-size: min(100% - 2rem, 76rem); }
+.gmt-main { position: relative; isolation: isolate; display: grid; border-radius: 1.75rem; border: 4px solid #1d1208; box-shadow: 8px 8px 0 #1d1208, 0 0 0 2px #e0b45c, 0 0 40px rgb(224 180 92 / .4); background: linear-gradient(160deg, #2b170c, #4a2a16 60%, #6b3d1e); color: #f4ecd8; text-decoration: none; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+a.gmt-main, a.gmt-main:hover, a.gmt-main:focus-visible { color: #f4ecd8; text-decoration: none !important; }
+.gmt-main:hover, .gmt-main:focus-visible { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 #1d1208, 0 0 0 2px #e0b45c, 0 0 64px rgb(224 180 92 / .65); }
+.gmt-main:focus-visible { outline: 4px solid #2ec4b6; outline-offset: 4px; }
+.gmt-art { position: relative; display: block; block-size: 12.5rem; margin: .8rem; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect width='320' height='200' rx='14' fill='%233a2012'/><rect x='10' y='10' width='300' height='180' rx='8' fill='%231c1224' stroke='%23e0b45c' stroke-width='3'/><path d='M20 12l22 86 22-86z' fill='%2317877f'/><path d='M42 12l22 86 22-86z' fill='%23e8d3a0'/><path d='M64 12l22 86 22-86z' fill='%2317877f'/><path d='M86 12l22 86 22-86z' fill='%23e8d3a0'/><path d='M108 12l22 86 22-86z' fill='%2317877f'/><path d='M172 12l22 86 22-86z' fill='%2317877f'/><path d='M194 12l22 86 22-86z' fill='%23e8d3a0'/><path d='M216 12l22 86 22-86z' fill='%2317877f'/><path d='M238 12l22 86 22-86z' fill='%23e8d3a0'/><path d='M260 12l22 86 22-86z' fill='%2317877f'/><path d='M20 188l22-86 22 86z' fill='%23e8d3a0'/><path d='M42 188l22-86 22 86z' fill='%2317877f'/><path d='M64 188l22-86 22 86z' fill='%23e8d3a0'/><path d='M86 188l22-86 22 86z' fill='%2317877f'/><path d='M108 188l22-86 22 86z' fill='%23e8d3a0'/><path d='M172 188l22-86 22 86z' fill='%23e8d3a0'/><path d='M194 188l22-86 22 86z' fill='%2317877f'/><path d='M216 188l22-86 22 86z' fill='%23e8d3a0'/><path d='M238 188l22-86 22 86z' fill='%2317877f'/><path d='M260 188l22-86 22 86z' fill='%23e8d3a0'/><rect x='150' y='10' width='20' height='180' fill='%235a3319' stroke='%23e0b45c' stroke-width='2'/><circle cx='271' cy='168' r='13' fill='%23f4ecd8' stroke='%238a6a2a' stroke-width='2'/><circle cx='271' cy='140' r='13' fill='%23f4ecd8' stroke='%238a6a2a' stroke-width='2'/><circle cx='53' cy='32' r='13' fill='%237a1f31' stroke='%23e0b45c' stroke-width='2'/><circle cx='53' cy='60' r='13' fill='%237a1f31' stroke='%23e0b45c' stroke-width='2'/><circle cx='31' cy='168' r='13' fill='%23f4ecd8' stroke='%238a6a2a' stroke-width='2'/><circle cx='31' cy='32' r='13' fill='%237a1f31' stroke='%23e0b45c' stroke-width='2'/></svg>") center / contain no-repeat; }
+.gmt-d { position: absolute; inline-size: 2.4rem; block-size: 2.4rem; border-radius: .5rem; border: 2px solid #8a6a2a; background: radial-gradient(circle at 30% 30%, #7a1f31 .22rem, transparent .25rem) 0 0 / 50% 50%, #fffaf0; inset-block-start: 38%; inset-inline-start: 36%; transform: rotate(-10deg); }
+.gmt-d + .gmt-d { inset-inline-start: 58%; inset-block-start: 44%; transform: rotate(12deg); }
+.gmt-body { display: grid; gap: .5rem; justify-items: start; padding: 1rem 1.3rem 1.5rem; }
+.gmt-kicker { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 800; color: #f2d68b; }
+.gmt-new { padding: .1rem .7rem; border-radius: 999px; background: #7a1f31; color: #fff; border: 2px solid #1d1208; }
+.gmt-title { margin: 0; font-size: clamp(2.8rem, 10vw, 5rem); font-weight: 900; line-height: 1.25; color: #f2d68b; text-shadow: 0 5px 0 #1d1208; }
+.gmt-text { margin: 0; color: #f4ecd8; max-inline-size: 34rem; font-size: 1.05rem; line-height: 2.05; }
+.gmt-btn { display: inline-flex; align-items: center; min-block-size: 3.2rem; margin-block-start: .3rem; padding: .5rem 2rem; border-radius: 999px; border: 3px solid #1d1208; background: linear-gradient(#f6dc96, #e0b45c); color: #1d1208; font-size: 1.1rem; font-weight: 900; box-shadow: 0 5px 0 #1d1208; }
+.gmt-more { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; align-items: center; justify-content: center; }
+.gmt-more a { text-decoration: none !important; padding: .35rem 1rem; border-radius: 999px; border: 2px solid rgb(224 180 92 / .55); color: inherit; text-decoration: none; font-weight: 700; }
+.gmt-more a:hover, .gmt-more a:focus-visible { background: rgb(224 180 92 / .18); }
+@media (min-width: 820px) {
+  .gmt-main { grid-template-columns: 1.1fr 1fr; align-items: center; min-block-size: 21rem; }
+  .gmt-art { order: 2; block-size: 15rem; margin: 1.6rem; }
+  .gmt-body { order: 1; padding: 2rem 2.6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gmt-d { animation: gmt-throw 3.4s ease-in-out infinite alternate; }
+  .gmt-d + .gmt-d { animation-delay: -1.2s; }
+  .gmt-btn { animation: gmt-pulse 2.2s ease-in-out infinite; }
+}
+@keyframes gmt-throw { to { translate: 0 -.4rem; rotate: 14deg; } }
+@keyframes gmt-pulse { 50% { box-shadow: 0 5px 0 #1d1208, 0 0 0 7px rgb(242 214 139 / .3); } }

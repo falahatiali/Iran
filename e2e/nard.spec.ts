@@ -99,3 +99,15 @@ test('a link opens the same table for a friend; a third visitor only watches', a
   await expect(pc.locator('.nd-sr button')).toHaveCount(0)
   await friend.close(); await watcher.close()
 })
+
+test('the home page shows «بازی‌های باستان» and leads to the game', async ({ page }) => {
+  await asNewVisitor(page)
+  await page.goto('/')
+  await dismissConsent(page)
+  const card = page.getByTestId('games-teaser')
+  await expect(card).toBeVisible()
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('تخته‌نرد')
+  await expect(card.getByRole('link', { name: 'گنج‌نامه' })).toHaveAttribute('href', '/ganjnameh')
+  await card.locator('.gmt-main').click()
+  await expect(page).toHaveURL(/\/games\/nard$/)
+})
