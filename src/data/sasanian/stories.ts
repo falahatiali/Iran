@@ -269,3 +269,81 @@ export const khosrowILens: Lens = {
   sources: ['ir-reforms', 'ir-mhd', 'ir-inheritance'],
   link: PROP,
 }
+
+export const yazdegerdIIIStory: Story = {
+  title: B('داستان یزدگرد سوم، ساده و کوتاه', 'The story of Yazdegerd III, short and plain'),
+  note: B('پنج بخش کوتاه، بر پایهٔ مورونی در ایرانیکا. منابع جنگ‌ها عربی و پسین‌اند و تاریخ بیشتر نبردها محل بحث است.', 'Five short parts, after Morony in Iranica. The sources for the wars are Arabic and late, and the dates of most battles are debated.'),
+  chapters: [
+    {
+      id: 'boy-king',
+      title: B('شاهی در کودکی', 'A king in childhood'),
+      paras: {
+        fa: ['به گفتهٔ طبری، مردم استخر یزدگرد، پسر شهریار و نوهٔ خسرو دوم، را که از کشتار شیرویه به آنجا برده بودند، شاه کردند. در ۶۳۲ م. او تخت را گرفت و بحران جانشینی پایان یافت. سن او را هشت، شانزده یا بیست‌ویک سال گفته‌اند؛ بازورث هشت را محتمل‌تر می‌داند، چون سکه‌هایش تا سال دهم او را بی‌ریش نشان می‌دهد. در همان سال‌ها سپاهیان مسلمان عرب به عراق رسیدند.'],
+        en: ['According to Tabari, the people of Istakhr made Yazdegerd, son of Shahriyar and grandson of Khosrow II, king; he had been taken there to escape Shirōy’s massacre. In 632 CE he took the throne and the succession crisis ended. His age is given as eight, sixteen or twenty-one; Bosworth thinks eight more likely, since his coins show him beardless until his tenth year. In those same years Arab Muslim armies reached Iraq.'],
+      },
+      sources: ['tabari15', 'ir-arab2'],
+    },
+    {
+      id: 'qadisiya',
+      title: B('قادسیه', 'Qadisiya'),
+      paras: {
+        fa: ['پس از یورش خالد بن ولید در ۶۳۳، ایرانیان در نبرد پل (۶۳۴) پیروز شدند اما در بویب (۶۳۵) شکست خوردند. سپس عمر سعد بن ابی‌وقاص را فرستاد. رستم، پسر فرخ‌هرمز، با سپاهی بزرگ و سی فیل در قادسیه رو به او ایستاد. پس از چهار ماه نبردی سه‌روزه درگرفت؛ رستم کشته شد و سپاهش از هم پاشید. حدود ۴۰۰۰ سپاهی ایرانی به مسلمانان پیوستند.',
+          'تاریخ روشن نیست: مورونی به احتمال زیاد ژوئن ۶۳۷ می‌گوید، دیگران ۶۳۶ یا ۶۳۷، و پورشریعتی بر پایهٔ سکه‌ها ۶۳۴ یا ۶۳۵. لونتال می‌گوید بیشتر جزئیات را داستان‌گویان ساخته‌اند و قادسیه قطعی نبود؛ ایران پس از آن سال‌ها ایستادگی کرد.'],
+        en: ['After Khalid ibn al-Walid’s raid in 633, the Iranians won the battle of the Bridge (634) but lost at Buwayb (635). Then Umar sent Sa’d ibn Abi Waqqas. Rostam, son of Farrokh-Hormizd, faced him at Qadisiya with a large army and thirty elephants. After four months a three-day battle was fought; Rostam was killed and his army scattered. About 4,000 Iranian soldiers joined the Muslims.',
+          'The date is unclear: Morony says most probably June 637, others 636 or 637, and Pourshariati, from coins, 634 or 635. Lowenthal says most details were made up by storytellers and that Qadisiya was not decisive; Iran resisted for years afterwards.'],
+      },
+      sources: ['ir-qadesiya', 'ir-arab2'],
+    },
+    {
+      id: 'ctesiphon',
+      title: B('افتادن تیسفون', 'The fall of Ctesiphon'),
+      paras: {
+        fa: ['پس از قادسیه سعد به مداین رسید. پادگان به‌اردشیر آن را رها کرد و پل را برید، اما مسلمانان از دجله گذشتند. یزدگرد خانواده‌اش را به حلوان فرستاد و گریخت. سعد بیشتر گنج شاهی را گرفت و مردم کاخ سفید با پرداخت باج امان یافتند. پس‌دار ساسانی در جلولاء سخت شکست خورد.',
+          'مورونی می‌گوید عراق مهم‌ترین بخش شاهنشاهی بود: پایتخت، رأس دستگاه اداری و حدود یک‌سوم درآمد سالانه. با آن، گنج و بسیاری از سپاهیان و بزرگان هم از دست رفت.'],
+        en: ['After Qadisiya Sa’d reached Ctesiphon. The garrison of Veh-Ardashir left it and cut the pontoon bridge, but the Muslims crossed the Tigris. Yazdegerd sent his family to Holwan and fled. Sa’d took most of the royal treasure and the people of the White Palace were spared by paying tribute. The Sasanian rearguard was badly beaten at Jalula.',
+          'Morony says Iraq was the most important part of the empire: the capital, the head of the administration and about a third of the yearly revenue. With it went the treasure and many soldiers and nobles.'],
+      },
+      sources: ['ir-arab2', 'ir-qadesiya'],
+    },
+    {
+      id: 'nahavand',
+      title: B('نهاوند', 'Nahavand'),
+      paras: {
+        fa: ['یزدگرد در جبال سپاهی تازه گرد آورد و به نهاوند فرستاد تا راه پیشروی مسلمانان را ببندد. عمر سپاهیان کوفه و بصره را زیر فرمان نعمان بن مقرن یکی کرد. نبرد چند روز کشید و هر دو سو کشتهٔ بسیار دادند؛ نعمان و فرماندهٔ ایرانی، مردانشاه، کشته شدند. تاریخ محل بحث است: مورونی تابستان ۶۴۲ می‌گوید، منابع عربی میان ۶۳۹ و ۶۴۱. روند نبرد را به دشواری می‌توان بازسازی کرد.',
+          'پس از نهاوند شهرها یکی‌یکی با پیمان باج تسلیم شدند. در پیمان ری و آذربایجان، به گفتهٔ مورونی، آتشکده‌ها نباید ویران می‌شدند و مردم نباید کشته یا برده می‌شدند.'],
+        en: ['Yazdegerd gathered a fresh army in the Jibal and sent it to Nahavand to block the Muslim advance. Umar united the armies of Kufa and Basra under Nu’man ibn Muqarrin. The battle lasted several days and both sides lost many; Nu’man and the Iranian commander Mardanshah were killed. The date is debated: Morony says summer 642, Arabic sources between 639 and 641. The course of the battle can hardly be reconstructed.',
+          'After Nahavand the cities surrendered one by one by tribute treaties. In the treaty of Rayy and Azerbaijan, says Morony, fire temples were not to be destroyed and people were not to be killed or enslaved.'],
+      },
+      sources: ['ir-nehavand', 'ir-arab2'],
+    },
+    {
+      id: 'flight',
+      title: B('گریز و مرگ در مرو', 'Flight and death at Merv'),
+      paras: {
+        fa: ['یزدگرد از اصفهان به استخر و گور رفت، سپس به کرمان و سیستان و سرانجام به مرو. مورونی می‌گوید او با خواستن مالیات پس‌افتاده پشتیبانی فرماندار سیستان را از دست داد. ماهویه، مرزبان مرو، از خواسته‌های مالی شاه ناخشنود بود، با نیزک طرخان هپتالی هم‌پیمان شد و یاران شاه را شکست داد. یزدگرد در گریز، به روایت طبری، به دست آسیابانی کشته شد؛ روایت‌ها دربارهٔ جزئیات یکسان نیستند. سال مرگ را ۶۵۱ می‌دانند.',
+          'پسرش پیروز در سیستان جا گرفت و دربار تانگ او را در ۶۶۲ «شاه پارس» خواند. پیروز حدود ۶۷۹ در چانگ‌آن درگذشت و پسرش نرسه بیست سال در تخارستان با عرب‌ها جنگید.'],
+        en: ['Yazdegerd went from Isfahan to Istakhr and Gor, then to Kerman and Sistan and finally to Merv. Morony says that by demanding back taxes he lost the support of the governor of Sistan. Mahoe, the marzban of Merv, was displeased by the king’s money demands, allied with Nizak Tarkhan of the Hephthalites and defeated the king’s men. In flight Yazdegerd was, according to Tabari, killed by a miller; the accounts differ in detail. His death is placed in 651.',
+          'His son Peroz settled in Sistan and the Tang court named him “King of Persia” in 662. Peroz died about 679 at Chang’an and his son Narseh fought the Arabs in Tokharistan for twenty years.'],
+      },
+      sources: ['tabari5', 'tabari15', 'ir-china15', 'ir-arab2'],
+    },
+  ],
+}
+
+export const yazdegerdIIILens: Lens = {
+  title: B('یزدگرد سوم از عینک مالکیت و آزادی', 'Yazdegerd III through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'مورونی دلایل شکست را برمی‌شمارد: کشمکش طبقاتی و دینی، نبود پشتیبانی مردمی از دولتی نخبه‌سالار، ستیز بزرگان، بی‌ثباتی خاندانی و هزینهٔ جنگ دراز با روم. حدود ۴۰۰۰ سپاهی ایرانی به پیروزمندان پیوستند.',
+      'برداشت ما این است: دولتی که مردم در نگه داشتنش سودی نمی‌بینند، در روز سختی تنها می‌ماند. پیمان‌هایی که جان و دارایی را در برابر باج امان می‌داد، برای بسیاری از مردم از جنگ برای شاهی گریزان سودمندتر بود. این برداشت ماست، نه گزارش سند.',
+    ],
+    en: [
+      HOW.en,
+      'Morony lists the reasons for the defeat: class and religious conflict, a lack of popular support for an elite state, strife among the nobles, dynastic instability and the cost of the long war with Rome. About 4,000 Iranian soldiers joined the victors.',
+      'Our reading is this: a state in which people see no benefit in keeping it is left alone on the hard day. Treaties that spared life and property for tribute were, for many people, worth more than a war for a fleeing king. This is our reading, not a report of the evidence.',
+    ],
+  },
+  sources: ['ir-arab2', 'ir-nehavand'],
+  link: PROP,
+}
