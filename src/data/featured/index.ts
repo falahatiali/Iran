@@ -26,6 +26,7 @@ import { artaxerxesCampaign, artaxerxesDossier, artaxerxesEvents, artaxerxesPhot
 import { dariusLens, dariusStory } from '../darius/story'
 import { xerxesLens, xerxesStory } from '../xerxes/story'
 import { artaxerxesLens, artaxerxesStory } from '../artaxerxes/story'
+import { bardiya, cambyses } from '../cambyses'
 import { lateKings } from '../late-achaemenid'
 import { arsacidKings } from '../arsacid'
 import { sasanianKings } from '../sasanian'
@@ -194,7 +195,7 @@ const artaxerxes: FeaturedKing = {
 }
 
 /** Registry keyed by ruler slug. Add an entry here to give any king the extended page. */
-export const featuredKings: Record<string, FeaturedKing> = { [untash.slug]: untash, [shutrukNakhunte.slug]: shutrukNakhunte, [shilhakInshushinak.slug]: shilhakInshushinak, [deioces.slug]: deioces, [cyaxares.slug]: cyaxares, [astyages.slug]: astyages, [cyrus.slug]: cyrus, [darius.slug]: darius, [xerxes.slug]: xerxes, [artaxerxes.slug]: artaxerxes,
+export const featuredKings: Record<string, FeaturedKing> = { [untash.slug]: untash, [shutrukNakhunte.slug]: shutrukNakhunte, [shilhakInshushinak.slug]: shilhakInshushinak, [deioces.slug]: deioces, [cyaxares.slug]: cyaxares, [astyages.slug]: astyages, [cyrus.slug]: cyrus, [darius.slug]: darius, [cambyses.slug]: cambyses, [bardiya.slug]: bardiya, [xerxes.slug]: xerxes, [artaxerxes.slug]: artaxerxes,
   ...Object.fromEntries(lateKings.map((k) => [k.slug, k])),
   ...Object.fromEntries(arsacidKings.map((k) => [k.slug, k])),
   ...Object.fromEntries(sasanianKings.map((k) => [k.slug, k])),
