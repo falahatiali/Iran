@@ -20,7 +20,7 @@ test('the landing page tells the story, shows the standings, and asks a guest to
   await asNewVisitor(page)
   await page.goto('/games/nard')
   await dismissConsent(page)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('تخته‌نرد')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('تخته‌نرد آنلاین')
   await expect(page.getByRole('heading', { name: 'بازیِ بزرگمهر' })).toBeVisible()
   await expect(page.getByText('خوانش این سایت')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Antonio Panaino، دانشنامهٔ ایرانیکا' }).first()).toBeVisible()

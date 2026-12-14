@@ -41,6 +41,7 @@ export function seo({
   alternates,
   noindex = false,
   image,
+  schema,
 }: {
   title: string
   description: string
@@ -50,6 +51,8 @@ export function seo({
   noindex?: boolean
   /** site-relative or absolute og:image; pages without one share DEFAULT_OG_IMAGE */
   image?: string
+  /** schema.org node that replaces the default Article (e.g. a game); url, image, description and language are filled in */
+  schema?: Record<string, unknown>
 }) {
   const src = image ?? DEFAULT_OG_IMAGE
   const img = src.startsWith('http') ? src : SITE_URL + src
@@ -95,16 +98,18 @@ export function seo({
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
-            {
-              '@type': 'Article',
-              headline: title,
-              description,
-              inLanguage: lang,
-              url: SITE_URL + path,
-              image: img,
-              author: org,
-              publisher: org,
-            },
+            schema
+              ? { description, inLanguage: lang, url: SITE_URL + path, image: img, publisher: org, ...schema }
+              : {
+                  '@type': 'Article',
+                  headline: title,
+                  description,
+                  inLanguage: lang,
+                  url: SITE_URL + path,
+                  image: img,
+                  author: org,
+                  publisher: org,
+                },
             {
               '@type': 'BreadcrumbList',
               itemListElement: crumbs.map((c, i) => ({

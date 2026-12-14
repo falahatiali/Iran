@@ -113,7 +113,7 @@ export function NardLanding() {
         <Art />
         <div className="nd-hero-text">
           <p className="nd-kicker">بازی دو نفره · هر جای دنیا</p>
-          <h1>تخته‌نرد</h1>
+          <h1>تخته‌نرد آنلاین</h1>
           <p className="nd-lede">بازیِ بزرگمهر، از هزارسال پیش تا امروز. با دوستت در آن سوی دنیا، با یک ناشناس، یا با رایانه بازی کن.</p>
           <p><a href="#bazi" className="nd-btn is-big">بازی کن</a> <a href="#dastan" className="nd-btn is-quiet">اول داستانش</a></p>
           {counts && (counts.playing > 0 || counts.waiting > 0) && <p className="nd-fine">{fa(counts.playing * 2)} نفر همین حالا بازی می‌کنند{counts.waiting > 0 ? ` و ${fa(counts.waiting)} میز منتظر حریف است` : ''}.</p>}
