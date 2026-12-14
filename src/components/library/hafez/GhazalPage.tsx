@@ -1,18 +1,19 @@
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { GHAZAL_COUNT } from '../../../data/library/hafez/paths'
-import type { Ghazal, Sharh } from '../../../data/library/hafez/types'
+import type { FalReading, Ghazal, Sharh } from '../../../data/library/hafez/types'
 import { FalButton } from './Fal'
 import { Crumb, Source, fa } from './parts'
 import { VerseReader } from '../../verse/VerseReader'
 import { Bayt } from '../../verse/Bayt'
 import '../naskh.css'
 import './hafez.css'
+import './fal.css'
 import { track } from '../../../lib/engagement'
 
 export interface RelatedList { theme?: string; items: readonly { n: number; first: string }[] }
 
-export function GhazalPage({ g, commit, fal, sharh, related }: { g: Ghazal; commit: string; fal: boolean; sharh?: Sharh; related?: RelatedList }) {
+export function GhazalPage({ g, commit, fal, sharh, reading, related }: { g: Ghazal; commit: string; fal: boolean; sharh?: Sharh; reading?: FalReading; related?: RelatedList }) {
   const [meanings, setMeanings] = useState(false)
   const prev = g.n > 1 ? g.n - 1 : null
   const next = g.n < GHAZAL_COUNT ? g.n + 1 : null
@@ -34,6 +35,15 @@ export function GhazalPage({ g, commit, fal, sharh, related }: { g: Ghazal; comm
             {meanings ? 'بستن همهٔ معنی‌ها' : 'نمایش همهٔ معنی‌ها'}
           </button>
         </header>
+
+        {fal && reading && (
+          <section className="falm" aria-labelledby="falm-h">
+            <p className="k">فال تو · غزل {fa(g.n)}</p>
+            <h2 id="falm-h">{reading.title}</h2>
+            <p className="msg">{reading.fal}</p>
+            <small>برداشت این سایت از غزل است، نه پیشگویی؛ یک خوانش از خوانش‌های ممکن. تفسیر بیت‌به‌بیت را پایین همین صفحه بخوان.</small>
+          </section>
+        )}
 
         {g.summary && (
           <section className="hfg-summary" aria-labelledby="hfg-sum-h">
@@ -58,6 +68,8 @@ export function GhazalPage({ g, commit, fal, sharh, related }: { g: Ghazal; comm
             </ol>
           </VerseReader>
         </div>
+
+        {reading && <ReadingSection g={g} r={reading} />}
 
         {sharh && <SharhSection s={sharh} />}
 
@@ -129,6 +141,28 @@ function SharhSection({ s }: { s: Sharh }) {
           و شمارهٔ صفحه‌ها همان است که آن مقاله آورده؛ ما خود این کتاب‌ها را برگ‌به‌برگ ندیده‌ایم. چیزی از خود نیفزوده‌ایم.
         </p>
       </details>
+    </section>
+  )
+}
+
+/** «تفسیر این سایت»: our own bayt-by-bayt reading, written for the fal. */
+function ReadingSection({ g, r }: { g: Ghazal; r: FalReading }) {
+  return (
+    <section className="falt" id="tafsir" aria-labelledby="falt-h">
+      <h2 id="falt-h">تفسیر بیت‌به‌بیت</h2>
+      <p className="gist">{r.gist}</p>
+      <ol className="falt-l">
+        {g.bayts.map((b, i) => (
+          <li key={i} id={`t-${i + 1}`}>
+            <p className="falt-v"><span>{b.l[0]}</span><span>{b.l[1]}</span></p>
+            <p className="falt-t">{r.bayts[i]}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="falt-note">
+        این تفسیر خوانش خود این سایت است و دربارهٔ برخی بیت‌ها خوانش‌های دیگری هم هست؛ جایی که شعر دو معنا می‌دهد، هر دو آمده است.
+        برای معنی ساده‌تر و شرح شارحان، بخش‌های دیگر همین صفحه را ببین.
+      </p>
     </section>
   )
 }

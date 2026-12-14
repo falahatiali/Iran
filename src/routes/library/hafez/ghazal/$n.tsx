@@ -17,10 +17,10 @@ export const Route = createFileRoute('/library/hafez/ghazal/$n')({
     const n = Number(params.n)
     const g = Number.isInteger(n) && String(n) === params.n ? await divan.ghazal(n) : undefined
     if (!g) throw notFound()
-    const [sharh, themes, index] = await Promise.all([divan.sharh(n), divan.themes(), divan.index()])
+    const [sharh, themes, index, reading] = await Promise.all([divan.sharh(n), divan.themes(), divan.index(), divan.reading(n)])
     const rel = relatedGhazals(themes, n)
     const firsts = new Map(index.ghazals.map((e) => [e.n, e.first[0]]))
-    return { g, sharh, related: { theme: rel.theme, items: rel.items.map((r) => ({ n: r.n, first: firsts.get(r.n) ?? '' })) } }
+    return { g, sharh, reading, related: { theme: rel.theme, items: rel.items.map((r) => ({ n: r.n, first: firsts.get(r.n) ?? '' })) } }
   },
   head: ({ loaderData: m }) => {
     if (!m) return {}
@@ -31,7 +31,7 @@ export const Route = createFileRoute('/library/hafez/ghazal/$n')({
       description: composeDescription(...poemDescription({
         couplets: g.bayts.map((b) => b.l),
         what: `مطلع غزل ${fa(g.n)} حافظ`,
-        offers: `متن کامل با معنی بیت به بیت${g.summary ? ' و خلاصهٔ غزل' : ''}${m.sharh ? '، و شرحی کوتاه و مستند از نکته‌های شارحان' : ''}.`,
+        offers: `متن کامل با معنی بیت به بیت${m.reading ? '، تفسیر کامل و پیام فال' : ''}${g.summary ? ' و خلاصهٔ غزل' : ''}${m.sharh ? '، و شرحی کوتاه و مستند از نکته‌های شارحان' : ''}.`,
         metre: g.metre,
       })),
       path: ghazalPath(g.n),
@@ -47,7 +47,7 @@ export const Route = createFileRoute('/library/hafez/ghazal/$n')({
 })
 
 function GhazalRoute() {
-  const { g, sharh, related } = Route.useLoaderData()
+  const { g, sharh, reading, related } = Route.useLoaderData()
   const { fal } = Route.useSearch()
-  return <GhazalPage g={g} commit={indexMeta.commit} fal={fal === 1} sharh={sharh} related={related} />
+  return <GhazalPage g={g} commit={indexMeta.commit} fal={fal === 1} sharh={sharh} reading={reading} related={related} />
 }

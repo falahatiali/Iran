@@ -88,7 +88,18 @@ export interface ThemeMap {
   top: Record<string, readonly (readonly [number, number, string])[]>
 }
 
+/** «تفسیر این سایت»: our own reading of one ghazal, written for the fal. One entry per bayt, in order. */
+export interface FalReading {
+  n: number
+  title: string
+  gist: string
+  bayts: readonly string[]
+  fal: string
+}
+
 export interface DivanRepository {
+  /** the site's own reading of one ghazal (data/library/hafez/fal/N.json) */
+  reading(n: number): Promise<FalReading | undefined>
   themes(): Promise<ThemeMap>
   /** which ghazals have «شرح این سایت», and one ghazal's notes */
   sharhIndex(): Promise<readonly SharhEntry[]>

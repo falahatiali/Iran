@@ -143,6 +143,60 @@
    "rule": "arabic-yeh-kaf",
    "text": "سياوش",
    "reason": "آزمون عمداً «سیاوش» را با یای عربی می‌نویسد، چنان‌که بسیاری از صفحه‌کلیدها می‌نویسند، تا جست‌وجوی نام آن را بشناسد"
+  },
+  {
+   "file": "src/data/library/hafez/fal/111.json",
+   "rule": "zwnj-mi",
+   "text": "جام می افتاد",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/161.json",
+   "rule": "zwnj-mi",
+   "text": "جام می رسید",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/214.json",
+   "rule": "zwnj-mi",
+   "text": "پیاله می بود",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/274.json",
+   "rule": "zwnj-mi",
+   "text": "پیالهٔ می دانست",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/325.json",
+   "rule": "zwnj-mi",
+   "text": "می‌توان می دانست",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/387.json",
+   "rule": "zwnj-mi",
+   "text": "قدحی می داری",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/452.json",
+   "rule": "zwnj-mi",
+   "text": "می خواهی خورد",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/76.json",
+   "rule": "zwnj-mi",
+   "text": "و می دانست",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
+  },
+  {
+   "file": "src/data/library/hafez/fal/87.json",
+   "rule": "zwnj-mi",
+   "text": "جام می افتاد",
+   "reason": "«می» در اینجا اسم است (شراب)، نه پیشوند فعل"
   }
  ]
 }
