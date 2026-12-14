@@ -312,3 +312,82 @@ export const orodesIILens: Lens = {
   sources: ['plut-crassus', 'ir-orodes2', 'ir-carrhae'],
   link: PROP,
 }
+
+export const phraatesIVStory: Story = {
+  title: B('داستان فرهاد چهارم، ساده و کوتاه', 'The story of Phraates IV, short and plain'),
+  note: B('شش بخش کوتاه. بیشتر روایت رومی است؛ شمارها و انگیزه‌ها گاه فقط از یک نویسنده می‌آیند.', 'Six short parts. Most of the story is Roman; numbers and motives sometimes come from one writer only.'),
+  chapters: [
+    {
+      id: 'brothers',
+      title: B('تخت و برادران', 'The throne and the brothers'),
+      paras: {
+        fa: ['فرهاد پس از مرگ ارد برادرانش را کشت. یوستینوس می‌گوید هر سی برادر و حتی پسر بزرگ خودش را؛ این شمار تنها از یوستینوس است و دیو فقط از کشتن نابرادری‌های کماگنی و آنتیوخوس شاه کماگنه می‌گوید. بسیاری از بزرگان گریختند، از جمله مونایسس که نزد آنتونیوس رفت.'],
+        en: ['After Orodes died, Phraates killed his brothers. Justin says all thirty brothers and even his own eldest son; the figure is Justin’s alone, and Dio speaks only of the killing of half-brothers and of Antiochus, king of Commagene. Many nobles fled, among them Monaeses, who went to Antony.'],
+      },
+      sources: ['justin', 'dio', 'plut-antony'],
+    },
+    {
+      id: 'antony',
+      title: B('لشکرکشی آنتونیوس', 'Antony’s campaign'),
+      paras: {
+        fa: ['مارکوس آنتونیوس درفش‌ها و اسیران حران را خواست؛ فرهاد نپذیرفت. آنتونیوس در ارمنستان سپاهی بزرگ گرد آورد؛ به گفتهٔ پلوتارک ۶۰ هزار پیادهٔ رومی، ۱۰ هزار سوار و ۳۰ هزار از دیگر مردمان. این شمارها شاید بزرگ‌نمایی باشد. او از راه ارمنستان به ماد آتورپاتکان رفت و شتابان به سوی فراسپا رفت و ابزار محاصره را پشت سر گذاشت. فرهاد سواران بسیاری فرستاد، ابزار شکسته شد و آرتاوازد ارمنی با سپاهش بازگشت.'],
+        en: ['Mark Antony demanded the standards and prisoners of Carrhae; Phraates refused. Antony gathered a great army in Armenia; according to Plutarch 60,000 Roman foot, 10,000 horse and 30,000 of other peoples. These numbers may be exaggerated. He went by way of Armenia to Media Atropatene and hurried towards Phraaspa, leaving his siege train behind. Phraates sent many horsemen, the equipment was smashed and Artavasdes of Armenia went back with his army.'],
+      },
+      sources: ['plut-antony', 'ir-antony', 'dio'],
+    },
+    {
+      id: 'retreat',
+      title: B('عقب‌نشینی', 'The retreat'),
+      paras: {
+        fa: ['آنتونیوس با آمدن زمستان محاصره را رها کرد. ۲۷ روز تا رود ارس زیر یورش سواران پارتی، از گرسنگی و بیماری، راه پیمود. به گفتهٔ پلوتارک ۲۰ هزار پیاده و ۴ هزار سوار از دست داد که بیش از نیمی از بیماری مردند. جای فراسپا دانسته نیست؛ شومون (ایرانیکا) آن را احتمالاً نزدیک مراغه می‌داند. پلوتارک از گزارش دلیوس، افسر آنتونیوس، بهره برده و بیشتر گناه را به آرتاوازد می‌دهد.'],
+        en: ['With winter coming, Antony gave up the siege. He marched 27 days to the river Araxes under attack from Parthian horsemen, in hunger and sickness. According to Plutarch he lost 20,000 foot and 4,000 horse, over half of them to disease. Where Phraaspa lay is not known; Schippmann (Iranica) thinks probably near Maragheh. Plutarch used the account of Dellius, an officer of Antony’s, and puts most of the blame on Artavasdes.'],
+      },
+      sources: ['plut-antony', 'ir-antony', 'ir-phraates4'],
+    },
+    {
+      id: 'tiridates',
+      title: B('تیرداد و سکاها', 'Tiridates and the Sakas'),
+      paras: {
+        fa: ['مدعی‌ای به نام تیرداد چند بار فرهاد را بیرون کرد. فرهاد با یاری «سکاها» بازگشت. تیرداد نزد اوگوستوس گریخت و کوچک‌ترین پسر فرهاد را با خود برد. تاریخ‌ها از سکه‌های تیرداد و نوشته‌های پراکنده بازسازی شده‌اند و دقیق نیستند.'],
+        en: ['A pretender named Tiridates drove Phraates out several times. Phraates came back with the help of the “Sakas”. Tiridates fled to Augustus and took Phraates’s youngest son with him. The dates are rebuilt from Tiridates’s coins and scattered writings and are not exact.'],
+      },
+      sources: ['justin', 'ir-phraates4', 'sellwood'],
+    },
+    {
+      id: 'standards',
+      title: B('درفش‌ها و صلح', 'The standards and the peace'),
+      paras: {
+        fa: ['در ۲۰ پ.م. فرهاد درفش‌ها و اسیران بازماندهٔ کراسوس و آنتونیوس را پس داد. اوگوستوس آن را در سنگ‌نبشتهٔ کارهایش آورد و درفش‌ها را در پرستشگاه مارس انتقام‌گیر گذاشت. منابع رومی آن را تسلیم پارت می‌نمایانند. اما در واقع پیمانی میان دو هم‌تراز بود: فرات مرز شد و روم در برابرش از پشتیبانی تیرداد دست کشید. فرهاد نیازی به جنگ نداشت و تختش را امن کرد. روز ۱۲ مه تاریخ تقدیم درفش‌ها به پرستشگاه در روم است، نه لحظهٔ تحویل در فرات.'],
+        en: ['In 20 BCE Phraates gave back the standards and surviving prisoners of Crassus and Antony. Augustus put it in the inscription of his deeds and placed the standards in the temple of Mars the Avenger. Roman sources present it as Parthian submission. But in fact it was an arrangement between two equals: the Euphrates became the border and Rome in return dropped its support for Tiridates. Phraates did not need a war and made his throne safe. The date 12 May is that of the dedication of the standards at Rome, not of the handover on the Euphrates.'],
+      },
+      sources: ['res-gestae', 'ir-phraates4', 'debevoise', 'dio'],
+    },
+    {
+      id: 'end',
+      title: B('موسا و پایان', 'Musa and the end'),
+      paras: {
+        fa: ['یوسفوس می‌گوید کنیزی ایتالیایی به نام ترموسا، که «قیصر» به فرهاد پیشکش کرده بود، دل او را برد، همسر رسمی شد و پسرش فرهادک را زاد. سکه‌ها نامش را «موسا» می‌نویسند. فرهاد چهار پسر بزرگش را با خانواده‌هایشان به روم فرستاد. اوگوستوس آنان را «گروگان» می‌نامد؛ یوسفوس می‌گوید موسا چنین خواست تا راه پسر خودش باز شود. سرانجام موسا و فرهادک او را از میان بردند. برخی پژوهشگران موسا را کارگزار روم می‌دانند، که حدس است.'],
+        en: ['Josephus says an Italian slave girl named Thermousa, whom “Caesar” had sent to Phraates as a gift, won his heart, became his lawful wife and bore his son Phraataces. The coins write her name “Musa”. Phraates sent his four eldest sons and their families to Rome. Augustus calls them “hostages”; Josephus says Musa wanted this so that the way would be open for her own son. In the end Musa and Phraataces did away with him. Some scholars think Musa an agent of Rome, which is a guess.'],
+      },
+      sources: ['josephus', 'res-gestae', 'ir-phraates4', 'ir-phraates5'],
+    },
+  ],
+}
+
+export const phraatesIVLens: Lens = {
+  title: B('فرهاد چهارم از عینک مالکیت و آزادی', 'Phraates IV through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'فرهاد با سوار سبک و زدن پشت جبهه، سپاهی سه برابر را بی نبرد بزرگ فرسود. هزینهٔ جاه‌طلبی یک فرمانده را سربازان و روستاییان سر راه پرداختند. و صلح ۲۰ پ.م.، که بازرگانی را از فرات تا چین باز نگه داشت، بیش از هر نبردی به سود مردم دو سو بود.',
+      'برداشت ما این است: تبلیغات اوگوستوس یک بده‌بستان دیپلماتیک را «پیروزی» نامید، اما صلح میان دو قدرت بیش از غنیمت به سود مردم است. در برابر، فرستادن شاهزادگان به روم امنیت امروز را با نفوذ بیگانه در فردا خرید. این برداشت ماست، نه گزارش سند.',
+    ],
+    en: [
+      HOW.en,
+      'With light cavalry and strikes at the rear, Phraates wore down an army three times his size without a great battle. The cost of one commander’s ambition was paid by the soldiers and villagers on the way. And the peace of 20 BCE, which kept trade open from the Euphrates to China, benefited the people of both sides more than any battle.',
+      'Our reading is this: Augustus’s propaganda called a diplomatic bargain a “victory”, but peace between two powers helps the people more than plunder. Against that, sending princes to Rome bought safety today at the price of foreign influence tomorrow. This is our reading, not a report of the evidence.',
+    ],
+  },
+  sources: ['plut-antony', 'ir-phraates4', 'res-gestae'],
+  link: PROP,
+}
