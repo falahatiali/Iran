@@ -16,6 +16,7 @@ import { ERA_LINKS } from '../../data/library/eraLinks'
 import { ogImage } from '../../lib/og/card'
 import { FollowButton } from '../../components/following/FollowButton'
 import { dynastyDescription } from '../../lib/pageDescriptions'
+import { NardDoor } from '../../components/games/NardDoor'
 
 /** Pages that already exist for this dynasty. Labels match those pages' titles. */
 const DYNASTY_READING: Record<string, { href: string; label: string }[]> = {
@@ -126,6 +127,8 @@ function DynastyPage() {
             </div>
           </Reveal>
         )}
+
+        {d.slug === 'sasanians' && <Reveal><NardDoor /></Reveal>}
 
         <Divider />
         <h2 className="text-3xl font-black mb-8">{d.slug === 'islamic-republic' ? 'رهبران' : 'فرمانروایان'}</h2>
