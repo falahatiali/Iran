@@ -91,3 +91,86 @@ export const ardashirILens: Lens = {
   sources: ['ir-ardashir', 'ir-firuzabad', 'anrm'],
   link: PROP,
 }
+
+export const shapurIStory: Story = {
+  title: B('داستان شاپور یکم، ساده و کوتاه', 'The story of Shapur I, short and plain'),
+  note: B('شش بخش کوتاه. بیشتر روایت از کتیبهٔ خود شاپور است، که تبلیغ رسمی است، در کنار نوشتهٔ رومیان.', 'Six short parts. Most of the story is from Shapur’s own inscription, which is official propaganda, beside what the Romans wrote.'),
+  chapters: [
+    {
+      id: 'crown',
+      title: B('شاه در زمان پدر', 'King in his father’s lifetime'),
+      paras: {
+        fa: ['به گفتهٔ کدکس مانی کلن، در ۲۴۰ م. اردشیر هترا را گشود و شاپور دیهیم بزرگ شاهی را بر سر گذاشت. ایرانیکا روز را یکشنبه ۱۲ آوریل ۲۴۰ می‌داند. چند سالی پدر و پسر با هم شاه بودند. جای تاج‌گذاری معلوم نیست. شاپور حدود سی سال پادشاهی کرد.'],
+        en: ['According to the Cologne Mani Codex, in 240 CE Ardashir took Hatra and Shapur put on the great crown of kingship. Iranica dates the day to Sunday 12 April 240. For some years father and son were kings together. The place of the coronation is unknown. Shapur reigned about thirty years.'],
+      },
+      sources: ['cmc', 'ir-shapur1'],
+    },
+    {
+      id: 'mani',
+      title: B('مانی', 'Mani'),
+      paras: {
+        fa: ['مانی از ۲۴۰ م. دین خود را آشکارا تبلیغ کرد. کتابی به نام شاپور نوشت و زیر پشتیبانی شاه مبلغانش در شاهنشاهی پراکنده شدند. منابع مانوی از «گرویدن» شاه سخن می‌گویند؛ ایرانیکا می‌گوید مانی نتوانست او را به دین خود درآورد. سال نخستین دیدارشان روشن نیست.'],
+        en: ['From 240 CE Mani preached his religion openly. He wrote a book called Shābuhragān, and under the king’s protection his missionaries spread through the empire. Manichaean sources speak of the king’s “conversion”; Iranica says Mani could not win him over. The year of their first meeting is unclear.'],
+      },
+      sources: ['ir-mani', 'cmc', 'ir-shapur1'],
+    },
+    {
+      id: 'misiche',
+      title: B('مسیخه و گوردیانوس', 'Misiche and Gordian'),
+      paras: {
+        fa: ['به گفتهٔ شاپور، گوردیانوس سوم «از سراسر امپراتوری روم» سپاه گرد آورد و به آسورستان تاخت. در مسیخه، در مرز بابل، نبردی بزرگ شد؛ گوردیانوس کشته شد و فیلیپ، امپراتور تازه، ۵۰۰٬۰۰۰ دینار داد و باج‌گزار شد. شاپور مسیخه را «پیروز شاپور» نامید.',
+          'روایت رومی دیگر است. زوسیموس می‌گوید گوردیانوس در دل سرزمین دشمن کشته شد؛ زوناراس می‌گوید از اسب افتاد. برخی منابع رومی فیلیپ را در مرگ او دست‌اندرکار می‌دانند. آنچه هر دو سو می‌پذیرند این است که فیلیپ پول داد و صلح کرد.'],
+        en: ['According to Shapur, Gordian III gathered an army “from all the Roman empire” and marched on Asōristān. At Misiche, on the border of Babylonia, a great battle was fought; Gordian was killed, and Philip, the new emperor, gave 500,000 denarii and became tributary. Shapur called Misiche “Peroz-Shapur”, Victorious Shapur.',
+          'The Roman account differs. Zosimus says Gordian was killed deep in enemy land; Zonaras says he fell from his horse. Some Roman sources make Philip a party to his death. What both sides accept is that Philip paid money and made peace.'],
+      },
+      sources: ['skz', 'ir-shapur1'],
+    },
+    {
+      id: 'antioch',
+      title: B('بربالیسوس و انطاکیه', 'Barbalissos and Antioch'),
+      paras: {
+        fa: ['شاپور می‌گوید قیصر «باز دروغ گفت و به ارمنستان بد کرد»؛ پس او به امپراتوری روم تاخت و در بربالیسوس، کنار فرات، سپاهی ۶۰٬۰۰۰ نفری را نابود کرد. شمار از خود شاپور است. سپس ۳۷ شهر و دژ را نام می‌برد، از جمله انطاکیه، پایتخت ثروتمند شرق روم. سال بربالیسوس (۲۵۲ یا ۲۵۳) و سال گرفتن انطاکیه محل بحث است. پسرش هرمزد-اردشیر ارمنستان را گرفت و «شاه بزرگ ارمنیان» شد.'],
+        en: ['Shapur says Caesar “lied again and did wrong to Armenia”; so he marched into the Roman empire and at Barbalissos, on the Euphrates, destroyed an army of 60,000. The figure is Shapur’s own. Then he names 37 cities and forts, among them Antioch, the rich capital of the Roman east. The year of Barbalissos (252 or 253) and of the taking of Antioch is debated. His son Hormizd-Ardashir took Armenia and became “great king of the Armenians”.'],
+      },
+      sources: ['skz', 'ir-shapur1'],
+    },
+    {
+      id: 'valerian',
+      title: B('والرین، ۲۶۰ م.', 'Valerian, 260 CE'),
+      paras: {
+        fa: ['در لشکرکشی سوم شاپور حران و ادسا را محاصره کرد. والرین با ۷۰٬۰۰۰ تن آمد؛ این شمار ادعای شاپور است. «آن سوی حران و ادسا» نبردی بزرگ شد و شاپور می‌گوید والرین و فرماندهان را «با دست خود» اسیر کرد و به پارس برد. نویسندگان رومی شکست را به بیماری و خیانت هم‌پیمانان نسبت دادند و گفتند امپراتور پیر در گفت‌وگوی آتش‌بس فریب خورد. جای نبرد را دقیق نمی‌دانیم. شاپور سوریه، کیلیکیه و کاپادوکیه را سوزاند و غارت کرد و ۳۶ شهر دیگر را نام می‌برد.'],
+        en: ['In his third campaign Shapur besieged Harran and Edessa. Valerian came with 70,000 men; the figure is Shapur’s claim. “Beyond Harran and Edessa” a great battle was fought and Shapur says he took Valerian and the commanders prisoner “with his own hand” and led them to Persis. Roman writers put the defeat down to sickness and the treachery of allies and said the old emperor was tricked in a truce parley. We do not know the exact place. Shapur burned and plundered Syria, Cilicia and Cappadocia and names 36 more cities.'],
+      },
+      sources: ['skz', 'ir-edessa', 'ir-shapur1'],
+    },
+    {
+      id: 'cities',
+      title: B('اسیران، شهرها و پایان', 'Captives, cities and the end'),
+      paras: {
+        fa: ['شاپور می‌گوید مردان امپراتوری روم را کوچاند و در پارس، پارت، خوزستان و آسورستان نشاند. ایرانیکا می‌گوید گندی‌شاپور برای جای دادن اسیران انطاکیه «بنیاد» شد. شاپور شهر بیشاپور را ساخت و در تنگ چوگان نزدیک آن نقش‌های پیروزی خود را کند. به روایت رومیان، در بازگشت عربان پالمیر به رهبری اذینه بخشی از بار و بنهٔ او را زدند؛ ایرانیکا آن را رویدادی کوچک با تاریخ نامعلوم می‌داند.',
+          'شاپور حدود مه ۲۷۰ م.، در سی و یکمین سال پادشاهی، در بیشاپور درگذشت. پسرش هرمزد جانشین او شد. شاپور گزارش جنگ‌ها را به سه زبان پارسی میانه، پارتی و یونانی بر کعبهٔ زرتشت نوشت تا «هر که پس از ما آید نام و قدرت ما را بداند».'],
+        en: ['Shapur says he deported the men of the Roman empire and settled them in Persis, Parthia, Khuzestan and Asōristān. Iranica says Gundeshapur was “founded” to house the captives of Antioch. Shapur built the city of Bishapur and cut his victory reliefs in the Chogan gorge near it. According to the Romans, on his way back the Arabs of Palmyra under Odaenathus struck part of his baggage; Iranica calls it a small event of unknown date.',
+          'Shapur died about May 270 CE, in the thirty-first year of his reign, at Bishapur. His son Hormizd succeeded him. Shapur wrote the account of his wars in three languages, Middle Persian, Parthian and Greek, on the Ka’ba-ye Zardosht “so that whoever comes after us may know our name and power”.'],
+      },
+      sources: ['skz', 'ir-shapur1', 'ir-bishapur'],
+    },
+  ],
+}
+
+export const shapurILens: Lens = {
+  title: B('شاپور یکم از عینک مالکیت و آزادی', 'Shapur I through the lens of property and liberty'),
+  paras: {
+    fa: [
+      HOW.fa,
+      'کتیبهٔ شاپور سندی دست‌اول است، اما تبلیغ رسمی است: شکستی را یاد نمی‌کند و شمار دشمنان را بزرگ نشان می‌دهد. خود شاپور می‌گوید چرا نوشت: تا آیندگان نام و قدرت او را بدانند. در همین کتیبه شاپور پولی را که برای «خون‌بهای جان» سربازان گرفت با افتخار در سنگ نوشت، و می‌گوید مردان روم را از خانه‌هایشان کوچاند.',
+      'برداشت ما این است: سنگ‌نوشته‌های شاهان سند قدرت‌اند، نه سند زندگی مردم؛ برای شنیدن صدای شهرهای سوخته و خانواده‌های کوچانده‌شده باید جای دیگری را جست. در جنگ‌های شاهان جان سرباز هم کالایی است که خرید و فروش می‌شود. این برداشت ماست، نه گزارش سند.',
+    ],
+    en: [
+      HOW.en,
+      'Shapur’s inscription is a first-hand document, but it is official propaganda: it does not mention a defeat and makes the enemy numbers large. Shapur himself says why he wrote: that later generations may know his name and power. In the same inscription Shapur proudly cut into stone the money he took as “blood-price” for his soldiers’ lives, and says he deported the men of Rome from their homes.',
+      'Our reading is this: the stone inscriptions of kings are records of power, not of people’s lives; to hear the voice of the burned cities and the deported families one must look elsewhere. In the wars of kings the life of a soldier is also a good that is bought and sold. This is our reading, not a report of the evidence.',
+    ],
+  },
+  sources: ['skz', 'ir-shapur1', 'ir-bishapur'],
+  link: PROP,
+}
