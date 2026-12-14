@@ -796,3 +796,13 @@ These passes were committed without a log entry. Each one is listed here with it
 - Ghazal page: after a fal draw, a «فال تو» card with the message sits on top; every ghazal page gets a «تفسیر بیت‌به‌بیت» section. Meta description mentions it.
 - Tests: `fal.test.ts` (495 readings, one entry per bayt), e2e `hafez-fal.spec.ts`; the Persian style check passes (nine «می» = wine entries allowlisted).
 - Not verified: the interpretations were written in batches and spot-checked, not reviewed line by line by a Persian-literature expert; disputed bayts carry both readings.
+## 2026-12-14 — Achaemenid kings: a plain story and a labelled reading on seven pages
+
+**Done in this pass**
+
+- Seven king pages (Darius I, Xerxes I, Artaxerxes I, Darius II, Artaxerxes II, Artaxerxes III, Darius III) now open with the same short sourced story and the site's own reading in a separate frame, the pattern first built for Cyrus II. Five to seven short chapters each, simple Persian and English; every chapter names its sources and adds no fact beyond what the dossier already cites.
+- Where the account is only Greek (the war with Greece, the last years of Darius III, the Sidon and Egypt campaigns) the text says so. Disputed dates and numbers are called disputed; legend is called legend.
+- Tests: the generic featured-king test checks every chapter's sources and both languages; `e2e/king-story.spec.ts` checks the chapter counts and the label «برداشت ما» on all seven pages, and that a king without a story (Xerxes II) is unchanged.
+- Not verified against sources outside the repository (the cloud container cannot reach Iranica or Livius); every sentence was checked only against the dossiers and bibliographies already in the repo.
+
+**Open for the owner:** read the seven stories; Cambyses II and Bardiya still have a single paragraph each and need a dossier first; Teispes, Cyrus I and Cambyses I likewise.
