@@ -24,6 +24,7 @@ import { dariusEvents, dariusSources, dossier as dariusDossier, synthesis as dar
 import { xerxesBattles, xerxesCampaign, xerxesDossier, xerxesEvents, xerxesPhotos, xerxesPlaces, xerxesSources, xerxesSynthesis } from '../xerxes'
 import { artaxerxesCampaign, artaxerxesDossier, artaxerxesEvents, artaxerxesPhotos, artaxerxesPlaces, artaxerxesSources, artaxerxesSynthesis } from '../artaxerxes'
 import { dariusLens, dariusStory } from '../darius/story'
+import { xerxesLens, xerxesStory } from '../xerxes/story'
 import { lateKings } from '../late-achaemenid'
 import { arsacidKings } from '../arsacid'
 import { sasanianKings } from '../sasanian'
@@ -132,6 +133,8 @@ const xerxes: FeaturedKing = {
   dossier: xerxesDossier,
   synthesis: xerxesSynthesis,
   sources: xerxesSources,
+  story: xerxesStory,
+  lens: xerxesLens,
   photos: xerxesPhotos,
   related: [
     { href: { fa: '/king/darius-i', en: '/en/king/darius-i' }, label: { fa: 'داریوش بزرگ، پدرش', en: 'Darius the Great, his father' } },
