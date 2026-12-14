@@ -2,6 +2,7 @@
  * Mithridates I (c. 171–132 BCE; Assar c. 165–132): from a regional kingdom to an empire.
  * Spine: Justin 41.6, Strabo 11.9.2, Iranica (Schippmann), Olbrycht 2010, the Babylonian diaries.
  */
+import { mithridatesIStory, mithridatesILens } from './stories'
 import type { Bi, FeaturedKing, MapEvent } from '../featured/types'
 import {
   ARIA, ASSAR, BABYLON, BISOTUN, ECBATANA, ELYMAIS, HECATOMPYLUS, HYRCANIA, MERV, NISA, PAR, RHAGAE, SELEUCIA, SUSA, URUK,
@@ -96,6 +97,8 @@ export const mithridatesI: FeaturedKing = {
     en: ['Mithridates I took Parthia from the Caspian shore to the Tigris and turned a tribal kingdom into a multi-ethnic empire. More important than its extent was the manner of rule: he kept the Greek cities, the Babylonian scribes and the old satrapies and simply sat on top of them. That model held Parthia together for nearly four centuries.'],
   }, sources: ['justin', 'ir-arsacids', 'wolski'] },
   sources: pick('justin', 'strabo', 'diaries', 'ir-arsacids', 'assar', 'olbrycht2010', 'wolski', 'bivar', 'sellwood', 'curtis2019', 'kawami'),
+  story: mithridatesIStory,
+  lens: mithridatesILens,
   photos: photos('coin-mithridates1', 'nisa'),
   related: related(['phraates-i', 'فرهاد یکم، برادرش', 'Phraates I, his brother'], ['phraates-ii', 'فرهاد دوم، پسرش', 'Phraates II, his son'], ['mithridates-ii', 'مهرداد دوم', 'Mithridates II']),
   wikipedia: 'https://en.wikipedia.org/wiki/Mithridates_I_of_Parthia',

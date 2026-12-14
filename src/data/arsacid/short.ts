@@ -3,6 +3,7 @@
  * Phraates II and Artabanus I. Literary evidence is thin and late (Justin, Strabo, Polybius); the Nisa ostraca,
  * coins and Babylonian tablets are the only contemporary record, so every reconstruction is flagged.
  */
+import { arsacesIStory, arsacesILens } from './stories'
 import type { FeaturedKing } from '../featured/types'
 import {
   ASSAR, ASTAUENE, BABYLON, CASPIAN_GATES, CHARAX, ECBATANA, HECATOMPYLUS, HYRCANIA, LABUS, MARDI, MERV, NISA, PAR, RHAGAE, SELEUCIA, YUEZHI,
@@ -52,6 +53,8 @@ export const arsacesI: FeaturedKing = {
   ],
   synthesis: { title: { fa: 'جمع‌بندی', en: 'Synthesis' }, paras: { fa: ['ارشک یکم را بیشتر از روی کارش می‌شناسیم تا از روی سند: دولتی کوچک در شمال خراسان که سلوکیان نتوانستند پس بگیرند، تقویمی که از ۲۴۷ پ.م. شمرده شد، و نامی که پنج سده بر سکه‌ها ماند. داستان راهزنی و تیرداد و تبار هخامنشی همه روایت‌اند، نه شاهد.'], en: ['We know Arsaces I more by his results than by documents: a small state in northern Khorasan the Seleucids could not recover, an era counted from 247 BCE, and a name that stayed on the coins for five centuries. The bandit story, Tiridates and the Achaemenid pedigree are all narratives, not evidence.'] }, sources: ['justin', 'strabo', 'ir-arsacids'] },
   sources: pick('justin', 'strabo', 'ir-arsacids', 'bivar', 'nisa-ostraca', 'sellwood', 'wolski'),
+  story: arsacesIStory,
+  lens: arsacesILens,
   photos: photos('coin-arsaces1'),
   related: related(['arsaces-ii', 'ارشک دوم، پسرش', 'Arsaces II, his son'], ['mithridates-i', 'مهرداد یکم', 'Mithridates I']),
   wikipedia: 'https://en.wikipedia.org/wiki/Arsaces_I_of_Parthia',
