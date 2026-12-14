@@ -111,3 +111,17 @@ test('the home page shows «بازی‌های باستان» and leads to the ga
   await card.locator('.gmt-main').click()
   await expect(page).toHaveURL(/\/games\/nard$/)
 })
+
+test('the games hub lists every game and the Sasanian page leads to nard', async ({ page }) => {
+  await asNewVisitor(page)
+  await page.goto('/games')
+  await dismissConsent(page)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('بازی‌های باستان')
+  await expect(page.getByRole('link', { name: /گنج‌نامه/ }).first()).toHaveAttribute('href', '/ganjnameh')
+  await expect(page.getByRole('heading', { level: 2, name: 'تخته‌نرد' })).toBeVisible()
+  await page.goto('/dynasty/sasanians')
+  const door = page.getByTestId('nard-door')
+  await expect(door).toBeVisible()
+  await door.locator('.gmt-main').click()
+  await expect(page).toHaveURL(/\/games\/nard$/)
+})

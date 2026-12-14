@@ -113,6 +113,7 @@ import { Route as FirstsIndexRouteImport } from './routes/firsts/index'
 import { Route as FirstsSlugRouteImport } from './routes/firsts/$slug'
 import { Route as FoodIndexRouteImport } from './routes/food/index'
 import { Route as FoodSlugRouteImport } from './routes/food/$slug'
+import { Route as GamesIndexRouteImport } from './routes/games/index'
 import { Route as GanjnamehIndexRouteImport } from './routes/ganjnameh/index'
 import { Route as GanjnamehRahRouteImport } from './routes/ganjnameh/rah'
 import { Route as GeographyIndexRouteImport } from './routes/geography/index'
@@ -753,6 +754,11 @@ const FoodIndexRoute = FoodIndexRouteImport.update({
 const FoodSlugRoute = FoodSlugRouteImport.update({
   id: '/food/$slug',
   path: '/food/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GanjnamehIndexRoute = GanjnamehIndexRouteImport.update({
@@ -1509,6 +1515,7 @@ export interface FileRoutesByFullPath {
   '/festivals/': typeof FestivalsIndexRoute
   '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -1733,6 +1740,7 @@ export interface FileRoutesByTo {
   '/festivals': typeof FestivalsIndexRoute
   '/firsts': typeof FirstsIndexRoute
   '/food': typeof FoodIndexRoute
+  '/games': typeof GamesIndexRoute
   '/ganjnameh': typeof GanjnamehIndexRoute
   '/geography': typeof GeographyIndexRoute
   '/heritage': typeof HeritageIndexRoute
@@ -1960,6 +1968,7 @@ export interface FileRoutesById {
   '/festivals/': typeof FestivalsIndexRoute
   '/firsts/': typeof FirstsIndexRoute
   '/food/': typeof FoodIndexRoute
+  '/games/': typeof GamesIndexRoute
   '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
   '/heritage/': typeof HeritageIndexRoute
@@ -2188,6 +2197,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/firsts/'
     | '/food/'
+    | '/games/'
     | '/ganjnameh/'
     | '/geography/'
     | '/heritage/'
@@ -2412,6 +2422,7 @@ export interface FileRouteTypes {
     | '/festivals'
     | '/firsts'
     | '/food'
+    | '/games'
     | '/ganjnameh'
     | '/geography'
     | '/heritage'
@@ -2638,6 +2649,7 @@ export interface FileRouteTypes {
     | '/festivals/'
     | '/firsts/'
     | '/food/'
+    | '/games/'
     | '/ganjnameh/'
     | '/geography/'
     | '/heritage/'
@@ -2855,6 +2867,7 @@ export interface RootRouteChildren {
   FestivalsIndexRoute: typeof FestivalsIndexRoute
   FirstsIndexRoute: typeof FirstsIndexRoute
   FoodIndexRoute: typeof FoodIndexRoute
+  GamesIndexRoute: typeof GamesIndexRoute
   GanjnamehIndexRoute: typeof GanjnamehIndexRoute
   GeographyIndexRoute: typeof GeographyIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
@@ -3664,6 +3677,13 @@ declare module '@tanstack/react-router' {
       path: '/food/$slug'
       fullPath: '/food/$slug'
       preLoaderRoute: typeof FoodSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ganjnameh/': {
@@ -4685,6 +4705,7 @@ const rootRouteChildren: RootRouteChildren = {
   FestivalsIndexRoute: FestivalsIndexRoute,
   FirstsIndexRoute: FirstsIndexRoute,
   FoodIndexRoute: FoodIndexRoute,
+  GamesIndexRoute: GamesIndexRoute,
   GanjnamehIndexRoute: GanjnamehIndexRoute,
   GeographyIndexRoute: GeographyIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,

@@ -29,3 +29,6 @@ a.gmt-main, a.gmt-main:hover, a.gmt-main:focus-visible { color: #f4ecd8; text-de
 }
 @keyframes gmt-throw { to { translate: 0 -.4rem; rotate: 14deg; } }
 @keyframes gmt-pulse { 50% { box-shadow: 0 5px 0 #1d1208, 0 0 0 7px rgb(242 214 139 / .3); } }
+.gmt-slim { margin-block: 0 2.5rem; }
+.gmt-slim .gmt-title { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+@media (min-width: 820px) { .gmt-slim .gmt-main { min-block-size: 15rem; } .gmt-slim .gmt-art { block-size: 11rem; } }

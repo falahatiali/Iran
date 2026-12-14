@@ -4,6 +4,7 @@
 import './gamesTeaser.css'
 
 const OTHERS = [
+  { to: '/games', label: 'همهٔ بازی‌ها' },
   { to: '/ganjnameh', label: 'گنج‌نامه' },
   { to: '/chistan', label: 'چیستان تاریخ' },
   { to: '/quiz', label: 'آزمونک روز' },
