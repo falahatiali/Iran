@@ -38,9 +38,9 @@ export function FrameCorner({ className = '' }: { className?: string }) {
         {leaves.map((a, i) => (
           <path key={a} transform={`rotate(${a})`} d={i % 2 ? 'M8 0C20 -6 34 -6 46 0C34 6 20 6 8 0Z' : 'M8 0C18 -9 40 -9 62 0C40 9 18 9 8 0Z'} fill="currentColor" fillOpacity={i % 2 ? 0.1 : 0.2} />
         ))}
-        <circle r="8.5" fill="var(--vr-bg)" />
+        <circle r="8.5" fill="var(--vr-bg, #0e1734)" />
         <circle r="8.5" />
-        <circle r="3" fill="var(--vr-accent2)" stroke="none" />
+        <circle r="3" fill="var(--vr-accent2, #7fd1c7)" stroke="none" />
       </g>
       <path d="M72 11c8 0 12 5 12 10s-5 8-9 6" opacity=".8" />
       <path d="M11 72c0 8 5 12 10 12s8-5 6-9" opacity=".8" />
@@ -60,7 +60,7 @@ export function Sarlowh({ className = '' }: { className?: string }) {
       <g transform="translate(160 12)">
         <circle r="9" />
         <path d="M0 -9V9M-9 0H9M-6.4 -6.4L6.4 6.4M6.4 -6.4L-6.4 6.4" opacity=".7" />
-        <circle r="2.4" fill="var(--vr-accent2)" stroke="none" />
+        <circle r="2.4" fill="var(--vr-accent2, #7fd1c7)" stroke="none" />
       </g>
     </svg>
   )

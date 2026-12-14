@@ -2,6 +2,19 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+## 2026-12-14 — Shahnameh story page: one reading column
+
+The two sticky side columns (the list of stories on the right, the characters on the left, each with its own scroll
+bar) are gone. The page is now a single centred column:
+
+- The painting stands beside the title at every width from 720 px up (it used to disappear on wide screens), with a
+  small border band and a faint shamseh behind the title.
+- «در این داستان»: one chip per section that jumps to it.
+- «تالار شخصیت‌ها»: a card for each character with a seal, name, role and a short line, always in the page.
+- «نقشهٔ خواندن شاهنامه» at the end: every story, grouped by age, the current one marked.
+- The phone drawers («نقشه و داستان‌ها», «شخصیت و نگاره») and the glossary side box are removed; the book reader holds
+  the word meanings now. Tests: `e2e/shahnameh-story.spec.ts`.
+
 ## 2026-12-14 — Shahnameh «کتاب‌خوان»: a reading room for deep, quiet reading
 
 On the full-poem tab of every Shahnameh story there is now a «کتاب‌خوان» button. It opens a full-screen reading room

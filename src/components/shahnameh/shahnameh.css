@@ -200,31 +200,22 @@
   margin-top: 0;
 }
 
-/* Folio layout: use the empty side space on wide screens */
+/* Folio layout: one centred reading column; the painting, the characters and the map of stories all live in it */
 .shn-folio {
-  width: min(100%, 90rem);
+  width: min(100%, 54rem);
   margin-inline: auto;
-  padding: 2.75rem 1rem 4.5rem;
-  display: grid;
-  gap: 1.75rem;
-  align-items: start;
+  padding: 2.5rem 1rem 4.5rem;
 }
-@media (min-width: 1024px) {
-  .shn-folio {
-    grid-template-columns: 16rem minmax(0, 1fr);
-    padding-inline: 1.25rem;
-  }
-}
-@media (min-width: 1400px) {
-  .shn-folio {
-    grid-template-columns: 16.5rem minmax(36rem, 1fr) 16.5rem;
-  }
-}
+@media (min-width: 1024px) { .shn-folio { padding-inline: 1.5rem; } }
 
 /* Story hero: painting beside the title only while it is actually shown.
    A 2-column grid must never outlive the art, or the unused track becomes
    an empty gap (title stuck in one half of the reading column). */
-.shn-story-hero { margin-top: 2rem; }
+.shn-story-hero { position: relative; margin-top: 2rem; isolation: isolate; }
+.shn-hero-mark { position: absolute; z-index: -1; top: 50%; inset-inline-start: 50%; width: min(46rem, 110%); height: auto; translate: 50% -50%; color: var(--color-gold, #e4c36a); opacity: .06; pointer-events: none; }
+html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
+.shn-hero-band { display: block; width: min(15rem, 70%); height: auto; margin: 0 0 1rem; color: var(--color-gold, #e4c36a); opacity: .8; }
+.shn-hero-title { margin-top: .75rem; font-size: clamp(3rem, 8vw, 5.4rem); }
 .shn-story-hero-copy { margin-top: 2rem; }
 .shn-story-hero-art {
   overflow: hidden;
@@ -235,9 +226,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center 34%;
 }
 .shn-story-emblem {
   display: flex;
@@ -255,46 +246,18 @@
 @media (min-width: 640px) {
   .shn-story-hero-img { aspect-ratio: 4 / 3; }
 }
-@media (min-width: 1024px) and (max-width: 1399.98px) {
+@media (min-width: 720px) {
   .shn-story-hero-has-art {
     display: grid;
-    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
+    gap: 3rem;
     align-items: start;
   }
   .shn-story-hero-has-art > .shn-story-hero-copy { margin-top: 0.5rem; }
   .shn-story-hero-img { aspect-ratio: 3 / 4; }
 }
-@media (min-width: 1400px) {
-  .shn-story-hero-art { display: none; }
-  .shn-story-hero-copy { margin-top: 0; }
-}
 
 .shn-reading { min-width: 0; }
-.shn-rail { display: none; }
-@media (min-width: 1024px) {
-  .shn-rail-start { display: block; }
-}
-@media (min-width: 1400px) {
-  .shn-rail-end { display: block; }
-}
-.shn-rail-sticky {
-  position: sticky;
-  top: 5.25rem;
-  max-height: calc(100svh - 6.25rem);
-  overflow: auto;
-  padding-bottom: 1rem;
-}
-.shn-rail-card {
-  border: 1px solid rgb(228 195 106 / .28);
-  background:
-    linear-gradient(180deg, rgb(228 195 106 / .08), transparent 42%),
-    rgb(7 13 31 / .45);
-  box-shadow: inset 0 0 0 1px rgb(228 195 106 / .08);
-  border-radius: 1.25rem;
-  padding: 1rem 1.05rem 1.1rem;
-}
-.shn-rail-card + .shn-rail-card { margin-top: 0.85rem; }
 .shn-rail-kicker {
   font-size: 0.68rem;
   letter-spacing: 0.18em;
@@ -382,34 +345,6 @@
   content-visibility: auto;
   contain-intrinsic-size: 1px 48rem;
 }
-.shn-mobile-rails {
-  position: sticky;
-  bottom: 0.75rem;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  gap: 0.45rem;
-}
-@media (min-width: 1400px) {
-  .shn-mobile-rails { display: none; }
-}
-.shn-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  background: rgb(6 10 24 / .62);
-}
-.shn-drawer-panel {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: min(22rem, 92vw);
-  overflow: auto;
-  background: rgb(10 16 36 / .97);
-  border-inline-end: 1px solid rgb(228 195 106 / .28);
-  padding: 1.25rem;
-}
-
 /* the poem reader's toolbar parks just under the story's own tab bar */
 #panel-poem .vr-bar { top: 9rem; }
 @media (max-width: 640px) { #panel-poem .vr-bar { top: 8.6rem; } }
@@ -429,3 +364,46 @@
 }
 .shn-readbook-go:hover { transform: translateY(-1px); box-shadow: 0 8px 22px -10px rgb(228 195 106 / .7); }
 .shn-readbook-go.is-resume { background: none; color: var(--color-gold-bright, #f2d68b); }
+
+
+/* section chips, characters hall, map of stories */
+.shn-kicker { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .22em; color: var(--color-turquoise-soft, #7fd1c7); }
+.shn-toc { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .75rem; }
+.shn-toc-k { font-size: .72rem; font-weight: 800; letter-spacing: .14em; color: var(--color-gold, #e4c36a); }
+.shn-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.shn-toc a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding: 0 .9rem 0 .75rem; border-radius: 99px;
+  border: 1px solid rgb(228 195 106 / .3); background: rgb(7 13 31 / .35); color: rgb(247 238 216 / .9); font-size: .88rem; text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+.shn-toc a:hover, .shn-toc a:focus-visible { background: rgb(228 195 106 / .14); border-color: rgb(228 195 106 / .7); }
+.shn-toc b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: rgb(228 195 106 / .18); color: var(--color-gold-bright, #f2d68b); font-size: .75rem; }
+
+.shn-cast { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .9rem; }
+@media (min-width: 640px) { .shn-cast { grid-template-columns: 1fr 1fr; } }
+.shn-cast-card {
+  display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.1rem 1.1rem; border-radius: 1.4rem;
+  border: 1px solid rgb(228 195 106 / .26); background: linear-gradient(170deg, rgb(228 195 106 / .09), rgb(7 13 31 / .4) 60%);
+  box-shadow: inset 0 0 0 1px rgb(228 195 106 / .06);
+}
+.shn-cast-seal {
+  flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; font-size: 1.35rem; font-weight: 900;
+  color: var(--color-gold-bright, #f2d68b); background: radial-gradient(circle at 50% 35%, rgb(228 195 106 / .28), rgb(228 195 106 / .06));
+  box-shadow: 0 0 0 1px rgb(228 195 106 / .6), 0 0 0 4px rgb(10 16 36 / .9), 0 0 0 5px rgb(228 195 106 / .3);
+}
+.shn-cast-name { margin: 0; font-weight: 900; font-size: 1.1rem; color: var(--color-gold-bright, #f2d68b); }
+.shn-cast-role { margin: .1rem 0 0; font-size: .78rem; color: var(--color-turquoise-soft, #7fd1c7); }
+.shn-cast-blurb { margin: .45rem 0 0; font-size: .95rem; line-height: 2; color: rgb(247 238 216 / .82); text-align: start; text-wrap: pretty; }
+
+.shn-map { margin-top: 3.5rem; padding: 1.4rem 1.25rem 1.5rem; border-radius: 1.8rem; border: 1px solid rgb(228 195 106 / .3); background: linear-gradient(180deg, rgb(228 195 106 / .07), rgb(7 13 31 / .4)); }
+.shn-map-era { margin-top: 1.15rem; }
+.shn-map-era-t { margin: 0 0 .5rem; display: flex; align-items: baseline; gap: .6rem; font-weight: 800; color: var(--color-gold-bright, #f2d68b); }
+.shn-map-era-t small { font-size: .72rem; font-weight: 700; color: var(--color-turquoise-soft, #7fd1c7); letter-spacing: .08em; }
+.shn-map ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.shn-map li > :is(a, span) {
+  display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; border-radius: .9rem; font-size: .92rem; text-decoration: none;
+  border: 1px solid rgb(228 195 106 / .28); color: rgb(247 238 216 / .88); background: rgb(7 13 31 / .3);
+}
+.shn-map li > a:hover, .shn-map li > a:focus-visible { background: rgb(228 195 106 / .14); border-color: rgb(228 195 106 / .7); }
+.shn-map li > [aria-current] { background: linear-gradient(180deg, #f0d78a, #c9a227); color: #1a1406; font-weight: 800; border-color: transparent; }
+.shn-map li > .is-soon { opacity: .55; }
