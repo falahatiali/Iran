@@ -1,0 +1,55 @@
+/* The fal: a lapis night, gold rings, the prayer in the tradition's own words. Light: no images, only SVG and CSS. */
+.fal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: radial-gradient(ellipse at 50% 30%, #1d3f78 0%, #0d1a3d 55%, #070e26 100%); color: #f6e7c1; animation: fal-in .5s ease both; }
+@keyframes fal-in { from { opacity: 0; } to { opacity: 1; } }
+.fal-close { position: absolute; top: 14px; inset-inline-start: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(242 214 139 / .5); color: #f2d68b; font-size: 26px; line-height: 1; z-index: 2; }
+.fal-stars { position: absolute; inset: 0; pointer-events: none; opacity: .55; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #f2d68b, transparent), radial-gradient(1px 1px at 78% 12%, #fff, transparent), radial-gradient(1.4px 1.4px at 88% 64%, #f2d68b, transparent), radial-gradient(1px 1px at 24% 76%, #fff, transparent), radial-gradient(1.2px 1.2px at 52% 88%, #f2d68b, transparent), radial-gradient(1px 1px at 40% 8%, #fff, transparent), radial-gradient(1px 1px at 66% 40%, #f2d68b, transparent), radial-gradient(1px 1px at 6% 52%, #fff, transparent); animation: fal-tw 5s ease-in-out infinite alternate; }
+@keyframes fal-tw { from { opacity: .35; } to { opacity: .75; } }
+.fal-card { position: relative; width: min(520px, 100%); text-align: center; padding: 34px 20px 28px; }
+.fal-k { font-size: 13px; letter-spacing: .12em; color: #e0b95a; margin-bottom: 18px; }
+.fal-prayer { border: 1.5px solid rgb(242 214 139 / .55); border-radius: 160px 160px 22px 22px / 90px 90px 22px 22px; padding: 38px 18px 30px; background: linear-gradient(rgb(20 44 92 / .55), rgb(8 16 42 / .6)); box-shadow: 0 0 0 6px rgb(13 26 61 / .8), 0 0 0 7.5px rgb(242 214 139 / .35), 0 30px 70px -20px rgb(0 0 0 / .7); }
+.fal-prayer p { font-family: var(--naskh, inherit); font-weight: 700; font-size: clamp(19px, 5vw, 31px); line-height: 2.05; text-wrap: balance; color: #f8e4a6; opacity: 0; animation: fal-line 1.2s ease forwards; }
+.fal-prayer p:first-child { font-size: clamp(26px, 6.4vw, 38px); color: #fff3cc; }
+@keyframes fal-line { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.fal-hint { margin-top: 20px; font-size: 14.5px; line-height: 2; color: #cdd8f0; opacity: 0; animation: fal-line 1s ease forwards; }
+.fal-go { margin-top: 20px; min-height: 52px; padding: 12px 34px; border-radius: 99px; font-size: 17px; font-weight: 700; color: #1a1204; background: linear-gradient(#f9e29b, #d9a93d); border: 0; box-shadow: 0 10px 30px -8px rgb(242 190 70 / .6); opacity: 0; animation: fal-line 1s ease forwards; }
+.fal-go:hover { filter: brightness(1.07); }
+/* the wheel */
+.fal-wheel { position: relative; width: min(300px, 64vw); aspect-ratio: 1; margin: 0 auto; }
+.fal-wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fal-wheel .a { fill: #2d63ac; stroke: #f2d68b; stroke-width: .8; }
+.fal-wheel .b { fill: #b8862f; stroke: #fbe9ae; stroke-width: .8; }
+.fal-wheel .d { fill: #f2d68b; }
+.fal-wheel .r1 { fill: #0d1a3d; stroke: #f2d68b; stroke-width: 1.4; }
+.fal-wheel .r2 { fill: none; stroke: rgb(242 214 139 / .5); stroke-width: .6; stroke-dasharray: 2 3; }
+.fal-wheel .c { fill: #e8b94e; }
+.fal-ring { transform-origin: 0 0; animation: fal-spin 4.4s cubic-bezier(.12, .75, .15, 1) forwards; }
+.fal-ring2 { transform-origin: 0 0; animation: fal-spin-r 4.4s cubic-bezier(.12, .75, .15, 1) forwards; }
+@keyframes fal-spin { from { transform: rotate(0); } to { transform: rotate(1260deg); } }
+@keyframes fal-spin-r { from { transform: rotate(0); } to { transform: rotate(-900deg); } }
+.fal-num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--naskh, inherit); font-weight: 700; font-size: clamp(34px, 11vw, 50px); color: #fff3cc; text-shadow: 0 0 14px rgb(242 214 139 / .5); }
+.fal-verse { margin: 18px auto 0; min-height: 4.6em; max-width: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--naskh, inherit); font-weight: 700; font-size: clamp(16px, 4.4vw, 21px); line-height: 2; color: #fbe9ae; }
+.fal-wait { font-size: 30px; }
+.fal-status { margin-top: 12px; min-height: 2em; font-size: 18px; font-weight: 700; color: #f2d68b; }
+.is-reveal .fal-verse { color: #fff7da; text-shadow: 0 0 18px rgb(242 214 139 / .65); animation: fal-glow 1.4s ease both; }
+.is-reveal .fal-status { animation: fal-line 1s ease both; }
+@keyframes fal-glow { from { transform: scale(.9); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .fal, .fal-stars, .fal-prayer p, .fal-hint, .fal-go { animation-duration: .01s; animation-delay: 0s !important; }
+  .fal-ring, .fal-ring2 { animation: none; }
+}
+/* on the ghazal page: what the fal says */
+.falm { margin-top: 22px; padding: 22px 22px 20px; border-radius: 22px; text-align: center; color: #f6e7c1; background: radial-gradient(ellipse at 50% 0%, #1d3f78, #0d1a3d 75%); border: 1.5px solid #b8862f; box-shadow: 0 0 0 5px #f4ead2, 0 0 0 6.5px rgb(184 134 47 / .55), 0 24px 50px -24px rgb(15 28 66 / .6); }
+.falm .k { font-size: 13px; letter-spacing: .1em; color: #e0b95a; }
+.hf .falm h2 { color: #fbe9ae; font-size: clamp(24px, 5vw, 32px); margin: 4px 0 6px; }
+.falm .msg { font-size: 16.5px; line-height: 2.25; color: #f3ead2; text-align: justify; text-align-last: center; }
+.falm small { display: block; margin-top: 10px; font-size: 12px; color: #aab8d6; line-height: 1.9; }
+.falt { margin-top: 36px; }
+.hf .falt h2 { font-size: 26px; }
+.falt .gist { margin-top: 6px; font-size: 16px; line-height: 2.2; color: #3a2a14; }
+.falt-l { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: fb; }
+.falt-l li { position: relative; padding: 14px 18px 14px; padding-inline-start: 60px; border-radius: 18px; background: #fbf4e2; border: 1px solid rgb(184 134 47 / .4); scroll-margin-top: 90px; }
+.falt-l li::before { counter-increment: fb; content: counter(fb, persian); position: absolute; inset-inline-start: 14px; top: 14px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; color: #f6dc96; background: radial-gradient(circle at 35% 30%, #2f64a8, #0d1a3d); }
+.falt-v { font-family: var(--naskh, inherit); font-weight: 700; font-size: 16.5px; line-height: 2; color: #1d1a12; }
+.falt-v span { display: block; }
+.falt-t { margin-top: 6px; padding-top: 8px; border-top: 1px dashed rgb(184 134 47 / .45); font-size: 15.5px; line-height: 2.1; color: #3a3020; }
+.falt-note { margin-top: 12px; font-size: 12.5px; line-height: 2; color: #7a5a2a; }

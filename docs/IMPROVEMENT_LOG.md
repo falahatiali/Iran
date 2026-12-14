@@ -786,3 +786,13 @@ These passes were committed without a log entry. Each one is listed here with it
 
 **Open for the owner:** a paragraph in the privacy policy about public posts; whether search engines may index `/anjoman`; whether the home page should point to it.
 
+
+## 2026-12-14 — فال حافظ: دعا، چرخش و تفسیر
+
+**Done in this pass**
+
+- The fal button now opens a full-screen ritual: the traditional invocation appears line by line («ای حافظ شیرازی، تو محرم هر رازی…»), the reader says «نیت کردم؛ فال بگیر», a lapis-and-gold wheel turns while ghazal numbers and opening lines flicker and slow, then one ghazal is drawn (crypto random) and opened with `?fal=1`. Esc closes it; reduced motion skips the spin; without JavaScript the link still opens the ghazal index. Pure SVG and CSS, no images (`Fal.tsx`, `fal.css`).
+- New data `src/data/library/hafez/fal/N.json` for all 495 ghazals: a short title, an overview, one interpretation per bayt and a «پیام فال». It is the site's own reading, labelled as such, with no named sources or scholars. Loaded lazily per ghazal like the ghazal text itself.
+- Ghazal page: after a fal draw, a «فال تو» card with the message sits on top; every ghazal page gets a «تفسیر بیت‌به‌بیت» section. Meta description mentions it.
+- Tests: `fal.test.ts` (495 readings, one entry per bayt), e2e `hafez-fal.spec.ts`; the Persian style check passes (nine «می» = wine entries allowlisted).
+- Not verified: the interpretations were written in batches and spot-checked, not reviewed line by line by a Persian-literature expert; disputed bayts carry both readings.
