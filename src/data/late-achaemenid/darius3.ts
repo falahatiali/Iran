@@ -3,6 +3,7 @@
  * Babylonian documents give his personal name (Artašata) and dates, and everything else comes from
  * Alexander historians written centuries later. Battle diagrams are schematic (100×60, x east, y south).
  */
+import { dariusIIILens, dariusIIIStory } from './stories5'
 import type { BattleDiagram, BattleUnit, Coord, DossierSection, FeaturedKing } from '../featured/types'
 import { ACH, BABYLON, ECBATANA, MEMPHIS, PERSEPOLIS, SARDIS, SUSA, clipFor, battleClipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -316,6 +317,8 @@ export const dariusIII: FeaturedKing = {
   },
   shareImage: '/media/darius-iii/reign-en.png',
   dossier,
+  story: dariusIIIStory,
+  lens: dariusIIILens,
   synthesis: { title: B('جمع‌بندی: پایان یک امپراتوری شخصی', 'Synthesis: the end of a personal empire'), paras: {
     fa: ['داریوش سوم شاهی دلیر اما بی‌تجربه در فرماندهی بزرگ بود که با مشروعیت ضعیف به قدرت رسید و در برابر یکی از بزرگ‌ترین فرماندهان تاریخ قرار گرفت. ایسوس و گوگمل را باخت، اما روایت بزدلی او بیشتر ساختهٔ مورخان اسکندر است تا شواهد.', 'از دید آزادی و مالکیت، فروپاشی او درسی ساختاری دارد: امپراتوری‌ای که همه چیز آن، از فرماندهی تا مشروعیت، به جان یک تن بسته بود، با شکست آن تن فرو ریخت. آریان خود می‌پذیرد که این شاه در امور مدنی خودکامه نبود؛ اما ساختاری که حق مردم را به ارادهٔ شاه می‌بست، نهادی برای ایستادگی پس از او نداشت.'],
     en: ['Darius III was a brave king, inexperienced in high command, who came to power with weak legitimacy and faced one of history’s greatest generals. He lost Issus and Gaugamela, but the story of his cowardice owes more to the Alexander historians than to the evidence.', 'Through the lens of liberty and property his fall has a structural lesson: an empire in which everything, from command to legitimacy, hung on one life collapsed when that man was defeated. Arrian himself concedes that this king was not arbitrary in civil matters; but a structure that tied people’s rights to the king’s will had no institutions to stand after him.'],

@@ -3,6 +3,7 @@
  * Verbatim: ŠKZ (tr. Frye 1984, via Sasanika). Paraphrased: Iranica (Shahbazi “Šāpur I”, Lieu “Edessa”, Keall “Bīšāpūr”, Sundermann “Mani”).
  * The ŠKZ is Shapur's own account; where Roman writers differ, the page says so.
  */
+import { shapurILens, shapurIStory } from './stories'
 import type { BattleDiagram, BattleUnit, Bi, FeaturedKing } from '../featured/types'
 import { ANTIOCH, ARMENIA, BARBALISSOS, BISHAPUR, CAPPADOCIA, CARRHAE, CILICIA, CTESIPHON, DURA, EDESSA, GUNDESHAPUR, ISTAKHR, MISICHE, NISIBIS, SAMOSATA, SAS, SATALA, battleClipFor, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -224,6 +225,8 @@ export const shapurI: FeaturedKing = {
     sources: ['skz', 'ir-shapur1', 'ir-mani'],
   },
   sources: pick('skz', 'ir-shapur1', 'ir-edessa', 'ir-bishapur', 'ir-mani', 'cmc'),
+  story: shapurIStory,
+  lens: shapurILens,
   photos: photos('coin-shapur1', 'nr-shapur', 'bishapur3', 'mani-scroll'),
   related: related(['ardashir-i', 'اردشیر یکم، پدرش', 'Ardashir I, his father'], ['hormizd-i', 'هرمز یکم، پسرش', 'Hormizd I, his son'], ['bahram-i', 'بهرام یکم، پسرش', 'Bahram I, his son'], ['narseh', 'نرسی، پسرش', 'Narseh, his son']),
   wikipedia: 'https://en.wikipedia.org/wiki/Shapur_I',

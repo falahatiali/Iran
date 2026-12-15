@@ -3,6 +3,7 @@
  * Hellenica; Dakyns) is an eyewitness for Cunaxa and the King's Peace; Ctesias and Plutarch supply
  * the court and are flagged. The Babylonian last date (year 46) fixes the end of the reign.
  */
+import { artaxerxesIILens, artaxerxesIIStory } from './stories3'
 import type { Coord, DossierSection, FeaturedKing } from '../featured/types'
 import { ACH, BABYLON, CADUSIA, CYPRUS, MEMPHIS, PERSEPOLIS, SARDIS, SUSA, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -147,6 +148,8 @@ export const artaxerxesII: FeaturedKing = {
   },
   shareImage: '/media/artaxerxes-ii/reign-en.png',
   dossier,
+  story: artaxerxesIIStory,
+  lens: artaxerxesIILens,
   synthesis: { title: B('جمع‌بندی: امپراتوری پول و معامله', 'Synthesis: an empire of money and bargains'), paras: {
     fa: ['اردشیر دوم هیچ پیروزی بزرگ زمینی جز کوناکسا ندارد، اما امپراتوری را ۴۶ سال نگه داشت و با پول و دیپلماسی، یونان را تابع داوری خود کرد. در برابر، مصر را از دست داد و ساتراپ‌هایش تا مرز استقلال پیش رفتند.', 'از دید آزادی و حق مالکیت، «صلح شاه» درس روشنی دارد: شهرهای آسیا مانند ملکی میان قدرت‌ها جابه‌جا شدند، و خودمختاری دیگران، چون بخشش شاه بود، با ارادهٔ او هم پس گرفتنی بود. شاه و ساتراپ‌ها با هم معامله می‌کردند؛ مردمان شهرها طرف معامله نبودند.'],
     en: ['Artaxerxes II has no great land victory except Cunaxa, yet he held the empire for 46 years and, through money and diplomacy, made Greece submit to his arbitration. Against that, he lost Egypt and his satraps pushed to the edge of independence.', 'Through the lens of liberty and property, the King’s Peace teaches a clear lesson: the cities of Asia changed hands like property between powers, and the others’ autonomy, being the King’s gift, could be taken back at his will. King and satraps bargained with each other; the people of the cities were not party to the bargain.'],

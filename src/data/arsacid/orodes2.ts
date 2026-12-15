@@ -3,6 +3,7 @@
  * Spine: Plutarch Crassus 16–33 and Antony 33–34 (Dryden–Clough), Justin 42.4, Dio 40 and 48–49 (paraphrase),
  * Iranica (Olbrycht “Orodes II”, Shahbazi “Carrhae”), Debevoise, Pliny NH 6.47.
  */
+import { orodesIILens, orodesIIStory } from './stories'
 import type { BattleDiagram, BattleUnit, Bi, FeaturedKing, MapEvent } from '../featured/types'
 import {
   AMANUS, ANTIOCH, APAMEA, ARTAXATA, BALIKH, BABYLON, CARRHAE, CTESIPHON, ECBATANA, GINDARUS, ICHNAE, JERUSALEM, PAR, SELEUCIA, SINNACA, ZEUGMA,
@@ -210,6 +211,8 @@ export const orodesII: FeaturedKing = {
     sources: ['plut-crassus', 'ir-orodes2', 'ir-carrhae'],
   },
   sources: pick('plut-crassus', 'plut-antony', 'justin', 'dio', 'florus', 'pliny', 'ir-orodes2', 'ir-carrhae', 'ir-gindaros', 'ir-phraates4', 'ir-arsacids', 'debevoise', 'overtoom', 'kawami', 'dubs', 'sellwood'),
+  story: orodesIIStory,
+  lens: orodesIILens,
   photos: photos('coin-orodes2', 'surena-statue'),
   related: [{ href: { fa: '/battle/carrhae', en: '/en/battle/carrhae' }, label: B('نبرد حران (۵۳ پ.م.)', 'The Battle of Carrhae (53 BCE)') }, ...related(['mithridates-iii', 'مهرداد سوم، برادرش', 'Mithridates III, his brother'], ['phraates-iii', 'فرهاد سوم، پدرش', 'Phraates III, his father'], ['phraates-iv', 'فرهاد چهارم، پسرش', 'Phraates IV, his son'])],
   wikipedia: 'https://en.wikipedia.org/wiki/Orodes_II',

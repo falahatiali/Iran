@@ -805,3 +805,23 @@ These passes were committed without a log entry. Each one is listed here with it
 - Merged `feature/nard-seo`: SEO title, heading and share card for the Nard landing page (unit tests: 1502 pass, 0 fail; e2e not run locally).
 - Deploy scripts (`deploy/deploy.sh`, `deploy/deploy-zero-downtime.sh`): old images are now removed keeping the newest 3 (current plus two for rollback). `docker image prune` alone never removed the old sha-tagged images. Not run against the server yet; it takes effect on the next deploy.
 - Left out: the kings and dynasties texts (`feature/dynasty-texts`) live only in a cloud thread and were not available in this checkout.
+
+## 2026-12-14 — Achaemenid kings: a plain story and a labelled reading on seven pages
+
+**Done in this pass**
+
+- Seven king pages (Darius I, Xerxes I, Artaxerxes I, Darius II, Artaxerxes II, Artaxerxes III, Darius III) now open with the same short sourced story and the site's own reading in a separate frame, the pattern first built for Cyrus II. Five to seven short chapters each, simple Persian and English; every chapter names its sources and adds no fact beyond what the dossier already cites.
+- Where the account is only Greek (the war with Greece, the last years of Darius III, the Sidon and Egypt campaigns) the text says so. Disputed dates and numbers are called disputed; legend is called legend.
+- Tests: the generic featured-king test checks every chapter's sources and both languages; `e2e/king-story.spec.ts` checks the chapter counts and the label «برداشت ما» on all seven pages, and that a king without a story (Xerxes II) is unchanged.
+- Not verified against sources outside the repository (the cloud container cannot reach Iranica or Livius); every sentence was checked only against the dossiers and bibliographies already in the repo.
+
+- New short dossiers for Cambyses II and Bardiya (before: one paragraph each), with story and reading. Facts checked on 2026-12-14 against Iranica (Dandamayev, «Cambyses ii»), Livius (Cambyses II, two parts), the Behistun inscription and, for the scholars' debate on Bardiya and for Udjahorresnet, Wikipedia as a second-hand source. Photos reuse the two Behistun files already checked for /place/bisotun.
+- Not verified: Herodotus and Ctesias were not read at first hand; the two Wikipedia pages are second-hand; Iranica «Bardiya» and Livius «Bardiya» were not reachable.
+
+**Open for the owner:** read the stories; Teispes, Cyrus I and Cambyses I still have one paragraph each.
+
+## Seleucids, Parthians and Sasanians: plain stories (branch feature/dynasty-texts)
+- Seleucus I–IV and Antiochus III: fuller texts in `src/data/ancient.ts`, checked against Iranica (Strootman).
+- Plain sourced story and a labelled reading for Arsaces I, Mithridates I and II, Orodes II, Phraates IV, Vologases I (`src/data/arsacid/stories.ts`) and Ardashir I, Shapur I, Khosrow I (`src/data/sasanian/stories.ts`).
+- Not verified first-hand: the Parthian and Sasanian stories rest only on the dossiers already in the repo; classical authors (Tacitus, Justin, Procopius, Zosimus and others) were not read directly.
+- Still plain paragraphs: other Parthian and Sasanian kings.

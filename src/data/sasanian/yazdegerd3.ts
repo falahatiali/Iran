@@ -3,6 +3,7 @@
  * Narrative: Encyclopaedia Iranica (Morony “Arab ii”; Lewental “Qādesiya”; Bosworth “Nehāvand”; Compareti “China xv”), paraphrased.
  * Verbatim quotes: Ṭabarī XV tr. R. S. Humphreys (1990); Lewental and Morony in their own English.
  */
+import { yazdegerdIIILens, yazdegerdIIIStory } from './stories'
 import type { BattleDiagram, BattleUnit, Bi, FeaturedKing } from '../featured/types'
 import { CTESIPHON, FIRUZABAD, HIRA, HOLWAN, ISFAHAN, ISTAKHR, JALULA, KERMAN, MARV, NAHAVAND, QADISIYYAH, RAY, SAS, SHUSHTAR, SUYAB, ZARANJ, battleClipFor, clipFor, ev, note, photos, pick, related, sec } from './common'
 
@@ -158,6 +159,8 @@ export const yazdegerdIII: FeaturedKing = {
     en: ['Yazdegerd III inherited an empire exhausted by the Byzantine war, plague and succession wars. After Qadisiyyah and Nahavand, with Iraq and the plateau lost, he fled from city to city and was killed near Marw in 651. With him the Sasanian monarchy ended, though his sons bore the title “King of Persia” in China. The dates of the battles and the manner of his death are disputed.'],
   }, sources: ['ir-arab2', 'ir-china15'] },
   sources: pick('ir-arab2', 'ir-qadesiya', 'ir-nehavand', 'tabari15', 'tabari5', 'ir-china15'),
+  story: yazdegerdIIIStory,
+  lens: yazdegerdIIILens,
   photos: photos('coin-yazdegerd3', 'qianling-envoys'),
   related: related(['khosrow-ii', 'خسرو دوم، پدربزرگش', 'Khosrow II, his grandfather'], ['azarmidokht', 'آزرمیدخت و مدعیان، پیش از او', 'Azarmidokht and the claimants, before him']),
   wikipedia: 'https://en.wikipedia.org/wiki/Yazdegerd_III',

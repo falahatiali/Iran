@@ -23,6 +23,10 @@ import type { FeaturedKing } from './types'
 import { dariusEvents, dariusSources, dossier as dariusDossier, synthesis as dariusSynthesis } from '../darius'
 import { xerxesBattles, xerxesCampaign, xerxesDossier, xerxesEvents, xerxesPhotos, xerxesPlaces, xerxesSources, xerxesSynthesis } from '../xerxes'
 import { artaxerxesCampaign, artaxerxesDossier, artaxerxesEvents, artaxerxesPhotos, artaxerxesPlaces, artaxerxesSources, artaxerxesSynthesis } from '../artaxerxes'
+import { dariusLens, dariusStory } from '../darius/story'
+import { xerxesLens, xerxesStory } from '../xerxes/story'
+import { artaxerxesLens, artaxerxesStory } from '../artaxerxes/story'
+import { bardiya, cambyses } from '../cambyses'
 import { lateKings } from '../late-achaemenid'
 import { arsacidKings } from '../arsacid'
 import { sasanianKings } from '../sasanian'
@@ -52,6 +56,8 @@ const darius: FeaturedKing = {
   dossier: dariusDossier,
   synthesis: dariusSynthesis,
   sources: dariusSources,
+  story: dariusStory,
+  lens: dariusLens,
   related: [
     { href: { fa: '/place/bisotun', en: '/en/place/bisotun' }, label: { fa: 'بیستون: کوه، نقش و کتیبه', en: 'Bisotun: the mountain, relief and inscription' } },
     { href: { fa: '/archives', en: '/en/archives' }, label: { fa: 'بایگانی تخت‌جمشید', en: 'The Persepolis archives' } },
@@ -129,6 +135,8 @@ const xerxes: FeaturedKing = {
   dossier: xerxesDossier,
   synthesis: xerxesSynthesis,
   sources: xerxesSources,
+  story: xerxesStory,
+  lens: xerxesLens,
   photos: xerxesPhotos,
   related: [
     { href: { fa: '/king/darius-i', en: '/en/king/darius-i' }, label: { fa: 'داریوش بزرگ، پدرش', en: 'Darius the Great, his father' } },
@@ -175,6 +183,8 @@ const artaxerxes: FeaturedKing = {
   dossier: artaxerxesDossier,
   synthesis: artaxerxesSynthesis,
   sources: artaxerxesSources,
+  story: artaxerxesStory,
+  lens: artaxerxesLens,
   photos: artaxerxesPhotos,
   related: [
     { href: { fa: '/king/xerxes-i', en: '/en/king/xerxes-i' }, label: { fa: 'خشایارشا، پدرش', en: 'Xerxes I, his father' } },
@@ -185,7 +195,7 @@ const artaxerxes: FeaturedKing = {
 }
 
 /** Registry keyed by ruler slug. Add an entry here to give any king the extended page. */
-export const featuredKings: Record<string, FeaturedKing> = { [untash.slug]: untash, [shutrukNakhunte.slug]: shutrukNakhunte, [shilhakInshushinak.slug]: shilhakInshushinak, [deioces.slug]: deioces, [cyaxares.slug]: cyaxares, [astyages.slug]: astyages, [cyrus.slug]: cyrus, [darius.slug]: darius, [xerxes.slug]: xerxes, [artaxerxes.slug]: artaxerxes,
+export const featuredKings: Record<string, FeaturedKing> = { [untash.slug]: untash, [shutrukNakhunte.slug]: shutrukNakhunte, [shilhakInshushinak.slug]: shilhakInshushinak, [deioces.slug]: deioces, [cyaxares.slug]: cyaxares, [astyages.slug]: astyages, [cyrus.slug]: cyrus, [darius.slug]: darius, [cambyses.slug]: cambyses, [bardiya.slug]: bardiya, [xerxes.slug]: xerxes, [artaxerxes.slug]: artaxerxes,
   ...Object.fromEntries(lateKings.map((k) => [k.slug, k])),
   ...Object.fromEntries(arsacidKings.map((k) => [k.slug, k])),
   ...Object.fromEntries(sasanianKings.map((k) => [k.slug, k])),

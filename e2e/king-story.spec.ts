@@ -36,9 +36,19 @@ test.describe('king page: the plain story', () => {
   })
 
   test('a king without a story keeps his page as it was', async ({ page }) => {
-    await page.goto('/king/darius-i')
+    await page.goto('/king/xerxes-ii')
     await hydrated(page)
     await expect(page.locator('.ks')).toHaveCount(0)
     await expect(page.locator('#fk-h')).toBeVisible()
   })
+
+  const chapters: Record<string, number> = { 'arsaces-i': 4, 'vologases-i': 5, 'mithridates-i': 5, 'mithridates-ii': 5, 'orodes-ii': 6, 'phraates-iv': 6, 'cambyses-ii': 5, bardiya: 3, 'darius-i': 7, 'xerxes-i': 6, 'artaxerxes-i': 6, 'darius-ii': 5, 'artaxerxes-ii': 6, 'artaxerxes-iii': 5, 'darius-iii': 6, 'ardashir-i': 6, 'shapur-i': 6, 'khosrow-i': 6, 'yazdegerd-iii': 5 }
+  for (const [slug, n] of Object.entries(chapters)) {
+    test(`${slug} opens with a short sourced story and a labelled reading`, async ({ page }) => {
+      // read-only checks on server-rendered text: no need to wait for the page's clip to stop loading
+      await page.goto(`/king/${slug}`, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('.ks .ks-ch')).toHaveCount(n)
+      await expect(page.locator('.ks-lens .ks-lens-tag')).toHaveText('برداشت ما')
+    })
+  }
 })

@@ -3,6 +3,7 @@
  * Spine: Plutarch Antony 37–50 (Dryden–Clough), Justin 42.5, Res Gestae 29 and 32, Josephus Ant. 18.2.4, Dio 49 (paraphrase),
  * Iranica (Olbrycht “Phraates IV”, Chaumont “Antony”, “Arsacids”).
  */
+import { phraatesIVLens, phraatesIVStory } from './stories'
 import type { Bi, FeaturedKing, MapEvent } from '../featured/types'
 import {
   ARAXES, ARTAXATA, ATROPATENE, CARANA, CTESIPHON, PAR, PHRAASPA, SAMOSATA, ZEUGMA,
@@ -105,6 +106,8 @@ export const phraatesIV: FeaturedKing = {
     sources: ['plut-antony', 'res-gestae', 'josephus', 'ir-phraates4'],
   },
   sources: pick('plut-antony', 'justin', 'res-gestae', 'josephus', 'dio', 'ir-phraates4', 'ir-antony', 'ir-arsacids', 'ir-phraates5', 'debevoise', 'sellwood'),
+  story: phraatesIVStory,
+  lens: phraatesIVLens,
   photos: photos('coin-phraates4', 'augustus', 'coin-musa'),
   related: related(['orodes-ii', 'ارد دوم، پدرش', 'Orodes II, his father'], ['phraates-v', 'فرهادک، پسرش', 'Phraates V, his son'], ['vonones-i', 'ونن یکم، پسرش', 'Vonones I, his son']),
   wikipedia: 'https://en.wikipedia.org/wiki/Phraates_IV',

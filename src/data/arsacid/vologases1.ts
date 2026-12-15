@@ -3,6 +3,7 @@
  * Spine: Tacitus Annals 12.44–51, 13.6–9, 13.34–41, 14.23–26, 15.1–31 (Church & Brodribb, quoted),
  * Iranica (Schippmann “Arsacids ii”; Kellens “Avesta i”), Dąbrowa 1983. Dates after 66 rest on Iranica.
  */
+import { vologasesILens, vologasesIStory } from './stories'
 import type { Bi, FeaturedKing } from '../featured/types'
 import { ARSANIAS, ARTAXATA, CTESIPHON, HYRCANIA, PAR, SELEUCIA, ev, note, photos, pick, related, sec } from './common'
 
@@ -86,6 +87,8 @@ export const vologasesI: FeaturedKing = {
   ],
   synthesis: { title: B('جمع‌بندی', 'Synthesis'), paras: { fa: ['بلاش یکم از دیرپاترین شاهان پارت بود. او جنگ با روم را با سازش به پایان رساند: ارمنستان در خاندان اشکانی ماند و روم آبرویش را نگه داشت. شورش پسر و شورش گرگان نشان می‌دهند که داخل کشور آرام نبود. نسبت گردآوری اوستا به او یک سنت دیرین است، نه یک واقعیت ثابت‌شده.'], en: ['Vologases I was one of the longest-reigning Parthian kings. He ended the war with Rome with a compromise: Armenia stayed in the Arsacid house and Rome kept its face. His son’s revolt and the revolt of Hyrcania show that home was not quiet. Crediting him with collecting the Avesta is a later tradition, not an established fact.'] }, sources: ['tac-ann', 'ir-arsacids', 'ir-avesta'] },
   sources: pick('tac-ann', 'ir-arsacids', 'ir-avesta', 'dabrowa1983', 'sellwood'),
+  story: vologasesIStory,
+  lens: vologasesILens,
   photos: photos('coin-vologases1', 'coin-vologases1-tiara'),
   related: related(['vonones-ii', 'ونن دوم، پدرش', 'Vonones II, his father'], ['pacorus-ii', 'پاکر دوم، پسرش', 'Pacorus II, his son'], ['gotarzes-ii', 'گودرز دوم', 'Gotarzes II']),
   wikipedia: 'https://en.wikipedia.org/wiki/Vologases_I',
