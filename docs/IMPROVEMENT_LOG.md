@@ -796,3 +796,12 @@ These passes were committed without a log entry. Each one is listed here with it
 - Ghazal page: after a fal draw, a «فال تو» card with the message sits on top; every ghazal page gets a «تفسیر بیت‌به‌بیت» section. Meta description mentions it.
 - Tests: `fal.test.ts` (495 readings, one entry per bayt), e2e `hafez-fal.spec.ts`; the Persian style check passes (nine «می» = wine entries allowlisted).
 - Not verified: the interpretations were written in batches and spot-checked, not reviewed line by line by a Persian-literature expert; disputed bayts carry both readings.
+
+
+## 2026-12-15 — Nard SEO and deploy image cleanup merged to main
+
+**Done in this pass**
+
+- Merged `feature/nard-seo`: SEO title, heading and share card for the Nard landing page (unit tests: 1502 pass, 0 fail; e2e not run locally).
+- Deploy scripts (`deploy/deploy.sh`, `deploy/deploy-zero-downtime.sh`): old images are now removed keeping the newest 3 (current plus two for rollback). `docker image prune` alone never removed the old sha-tagged images. Not run against the server yet; it takes effect on the next deploy.
+- Left out: the kings and dynasties texts (`feature/dynasty-texts`) live only in a cloud thread and were not available in this checkout.

@@ -131,9 +131,12 @@ if [ -n "$OLD_CONTAINER" ]; then
     docker rm "$OLD_CONTAINER" 2>/dev/null || true
 fi
 
-# Prune old images for this project only
-echo "🧹 Pruning old images..."
-docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/falahatiali/Iran" || true
+# Remove old images for this project, keeping the newest 3 (current + two for rollback).
+# `docker image prune` without -a only removes dangling images; every deploy pulls a new sha tag,
+# so the old tagged images were never dangling and piled up (~1 GB each).
+echo "🧹 Removing old images (keeping newest 3)..."
+docker images ghcr.io/falahatiali/iran --format '{{.Repository}}:{{.Tag}}' \
+    | tail -n +4 | xargs -r docker rmi >/dev/null 2>&1 || true
 
 echo ""
 echo "✅ Zero-downtime deployment successful!"
