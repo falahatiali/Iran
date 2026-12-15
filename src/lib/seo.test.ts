@@ -59,3 +59,12 @@ test('the home page WebSite JSON-LD points its search at the timeline', () => {
   assert.equal(ld.url, SITE_URL)
   assert.equal(ld.potentialAction.target.urlTemplate, `${SITE_URL}/timeline?q={search_term_string}`)
 })
+
+test('a page can replace the Article node with its own schema', () => {
+  const h = seo({ title: 'بازی', description: 'شرح', path: '/games/x', schema: { '@type': 'VideoGame', name: 'بازی' } })
+  const graph = JSON.parse(h.scripts![0].children)['@graph']
+  assert.equal(graph[0]['@type'], 'VideoGame')
+  assert.equal(graph[0].url, SITE_URL + '/games/x')
+  assert.equal(graph[0].description, 'شرح')
+  assert.equal(graph[1]['@type'], 'BreadcrumbList')
+})
