@@ -31,10 +31,19 @@ test('every admin server function reads the session and is a POST', () => {
   }
   assert.ok(found.includes('adminApi.ts:adminGate'), found.join(', '))
   assert.ok(found.includes('adminApi.ts:adminListUsers'), found.join(', '))
+  for (const name of ['adminUserDetail', 'adminUpdateUser', 'adminSetRole', 'adminTeam', 'adminAudit', 'adminInsights']) assert.ok(found.includes(`adminApi.ts:${name}`), name)
   assert.ok(found.includes('commentsApi.ts:adminListComments'), found.join(', '))
   assert.ok(found.includes('commentsApi.ts:adminModerate'), found.join(', '))
   assert.ok(found.includes('commentsApi.ts:adminReply'), found.join(', '))
   assert.ok(found.includes('commentsApi.ts:adminBlockUser'), found.join(', '))
   assert.ok(found.includes('birthdayApi.ts:adminBirthdayReport'), found.join(', '))
   assert.ok(found.includes('birthdayApi.ts:adminBirthdayCsv'), found.join(', '))
+})
+
+test('every admin write checks the CSRF token', () => {
+  const src = fs.readFileSync(path.join(apiDir, 'adminApi.ts'), 'utf8')
+  for (const name of ['adminUpdateUser', 'adminSetRole']) {
+    const part = src.split(new RegExp(`export const ${name} = `))[1].split(/\nexport const /)[0]
+    assert.match(part, /checkCsrf\(\)/, `${name} must check the CSRF token`)
+  }
 })
