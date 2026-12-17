@@ -9,7 +9,6 @@ import { provinces } from '../../data/provinces'
 import { COURSE } from '../../data/play/course'
 import { ORDER_POOL, pickCards, type OrderCard } from '../../data/play/order'
 import { RECORD_COUNTS, busiestCenturies, longestDynasties, longestReigns, mostRulers, type RecordRow } from '../../data/play/records'
-import { WHO_QUESTIONS, whoResult } from '../../data/play/whoami'
 import { fa, range, year } from '../../lib/format'
 import { mulberry32, shuffle, tehranDaySeed } from '../../lib/play/rng'
 import './play.css'
@@ -104,41 +103,6 @@ export function OrderPage() {
         </>
       )}
       <p className="pl-note">بازی روزانه برای همه یکی است و هر روز عوض می‌شود. سال‌ها همان است که در صفحهٔ هر دودمان آمده.</p>
-    </div>
-  )
-}
-
-/* ---------- کدام فرمانروا؟ ---------- */
-export function WhoPage() {
-  const [ans, setAns] = useState<(number | null)[]>(() => WHO_QUESTIONS.map(() => null))
-  const [shown, setShown] = useState(false)
-  const full = ans.every((a) => a !== null)
-  const res = shown && full ? whoResult(ans as number[]) : null
-  return (
-    <div className="pl mx-auto max-w-3xl px-4 py-12">
-      <Head kicker="کدام فرمانروا؟" h1="کدام فرمانروا به تو نزدیک‌تر است؟" lede="شش پرسش کوتاه. این یک سرگرمی است، نه تاریخ: پاسخ‌ها فقط نشان می‌دهد سلیقهٔ تو به کدام یک از هشت فرمانروای نامدار نزدیک‌تر است." />
-      <form onSubmit={(e) => { e.preventDefault(); if (full) setShown(true) }}>
-        {WHO_QUESTIONS.map((q, qi) => (
-          <fieldset className="pl-q" key={q.q}>
-            <legend>{fa(qi + 1)}. {q.q}</legend>
-            {q.options.map((o, oi) => (
-              <label key={o.text}>
-                <input type="radio" name={`q${qi}`} checked={ans[qi] === oi} onChange={() => { setShown(false); setAns((a) => a.map((x, i) => (i === qi ? oi : x))) }} />
-                {o.text}
-              </label>
-            ))}
-          </fieldset>
-        ))}
-        <div className="pl-row"><button type="submit" className="pl-btn" disabled={!full}>نتیجه را نشانم بده</button></div>
-      </form>
-      {res && (
-        <div className="pl-result" role="status">
-          <b>{res[0].profile.name}</b>
-          <p>{res[0].profile.line}</p>
-          <p><Link to={res[0].profile.href as never}>بیشتر دربارهٔ {res[0].profile.name}</Link></p>
-          <p className="pl-note">نزدیک بعدی: <Link to={res[1].profile.href as never}>{res[1].profile.name}</Link></p>
-        </div>
-      )}
     </div>
   )
 }

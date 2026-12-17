@@ -14,7 +14,7 @@ for (const door of DOOR_METAS) {
 }
 
 test('the play pages open', async ({ page }) => {
-  for (const [path, h1] of [['/records', /کدام بزرگ‌ترین/], ['/order', /کدام زودتر/], ['/whoami', /کدام فرمانروا/], ['/surprise', /یک چیز تازه/], ['/mapgame', /استان را پیدا کن/], ['/course', /هفت روز|از هیچ/], ['/classroom', /برگه‌های چاپی/]] as const) {
+  for (const [path, h1] of [['/records', /کدام بزرگ‌ترین/], ['/order', /کدام زودتر/], ['/whoami', /کدام چهرهٔ تاریخ/], ['/surprise', /یک چیز تازه/], ['/mapgame', /استان را پیدا کن/], ['/course', /هفت روز|از هیچ/], ['/classroom', /برگه‌های چاپی/]] as const) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
   }

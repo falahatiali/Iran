@@ -42,7 +42,6 @@ import { Route as StartRouteImport } from './routes/start'
 import { Route as SurpriseRouteImport } from './routes/surprise'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
-import { Route as WhoamiRouteImport } from './routes/whoami'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
@@ -190,6 +189,7 @@ import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as WaterIndexRouteImport } from './routes/water/index'
 import { Route as WaterSlugRouteImport } from './routes/water/$slug'
+import { Route as WhoamiIndexRouteImport } from './routes/whoami/index'
 import { Route as WomenIndexRouteImport } from './routes/women/index'
 import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
@@ -230,8 +230,10 @@ import { Route as LibraryMantiqAlTayrSectionRouteImport } from './routes/library
 import { Route as PassportSNRouteImport } from './routes/passport/s/$n'
 import { Route as SeenMapCodeRouteImport } from './routes/seen/map/$code'
 import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
+import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
+import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CitySlugPosterSizeRouteImport } from './routes/city/$slug/poster/$size'
 import { Route as LibraryBustanChapterIndexRouteImport } from './routes/library/bustan/$chapter/index'
 import { Route as LibraryBustanChapterNRouteImport } from './routes/library/bustan/$chapter/$n'
@@ -410,11 +412,6 @@ const TgRouteRoute = TgRouteRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WhoamiRoute = WhoamiRouteImport.update({
-  id: '/whoami',
-  path: '/whoami',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
@@ -1153,6 +1150,11 @@ const WaterSlugRoute = WaterSlugRouteImport.update({
   path: '/water/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhoamiIndexRoute = WhoamiIndexRouteImport.update({
+  id: '/whoami/',
+  path: '/whoami/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WomenIndexRoute = WomenIndexRouteImport.update({
   id: '/women/',
   path: '/women/',
@@ -1355,6 +1357,11 @@ const VersusABRoute = VersusABRouteImport.update({
   path: '/versus/$a/$b',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhoamiRCodeRoute = WhoamiRCodeRouteImport.update({
+  id: '/whoami/r/$code',
+  path: '/whoami/r/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
   id: '/card/birthday/$md/$size',
   path: '/card/birthday/$md/$size',
@@ -1363,6 +1370,11 @@ const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
   id: '/card/seen/$code/$size',
   path: '/card/seen/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardWhoamiCodeSizeRoute = CardWhoamiCodeSizeRouteImport.update({
+  id: '/card/whoami/$code/$size',
+  path: '/card/whoami/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CitySlugPosterSizeRoute = CitySlugPosterSizeRouteImport.update({
@@ -1478,7 +1490,6 @@ export interface FileRoutesByFullPath {
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
-  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1628,6 +1639,7 @@ export interface FileRoutesByFullPath {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
@@ -1657,6 +1669,7 @@ export interface FileRoutesByFullPath {
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
@@ -1668,6 +1681,7 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
+  '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
@@ -1715,7 +1729,6 @@ export interface FileRoutesByTo {
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
-  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1865,6 +1878,7 @@ export interface FileRoutesByTo {
   '/treaties': typeof TreatiesIndexRoute
   '/versus': typeof VersusIndexRoute
   '/water': typeof WaterIndexRoute
+  '/whoami': typeof WhoamiIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
@@ -1894,6 +1908,7 @@ export interface FileRoutesByTo {
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/account/google': typeof AccountGoogleIndexRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
@@ -1905,6 +1920,7 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
+  '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
@@ -1955,7 +1971,6 @@ export interface FileRoutesById {
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
-  '/whoami': typeof WhoamiRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -2105,6 +2120,7 @@ export interface FileRoutesById {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
@@ -2134,6 +2150,7 @@ export interface FileRoutesById {
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/versus/$a/$b': typeof VersusABRoute
+  '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
@@ -2145,6 +2162,7 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
+  '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
@@ -2196,7 +2214,6 @@ export interface FileRouteTypes {
     | '/start'
     | '/surprise'
     | '/timeline'
-    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -2346,6 +2363,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/whoami/'
     | '/women/'
     | '/words/'
     | '/account/google/callback'
@@ -2375,6 +2393,7 @@ export interface FileRouteTypes {
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/versus/$a/$b'
+    | '/whoami/r/$code'
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
@@ -2386,6 +2405,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
     | '/card/seen/$code/$size'
+    | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
     | '/library/golestan/$chapter/$n'
@@ -2433,7 +2453,6 @@ export interface FileRouteTypes {
     | '/start'
     | '/surprise'
     | '/timeline'
-    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -2583,6 +2602,7 @@ export interface FileRouteTypes {
     | '/treaties'
     | '/versus'
     | '/water'
+    | '/whoami'
     | '/women'
     | '/words'
     | '/account/google/callback'
@@ -2612,6 +2632,7 @@ export interface FileRouteTypes {
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/versus/$a/$b'
+    | '/whoami/r/$code'
     | '/account/google'
     | '/city/$slug'
     | '/event/dey-1404'
@@ -2623,6 +2644,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr'
     | '/card/birthday/$md/$size'
     | '/card/seen/$code/$size'
+    | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
     | '/library/golestan/$chapter/$n'
@@ -2672,7 +2694,6 @@ export interface FileRouteTypes {
     | '/start'
     | '/surprise'
     | '/timeline'
-    | '/whoami'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -2822,6 +2843,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/whoami/'
     | '/women/'
     | '/words/'
     | '/account/google/callback'
@@ -2851,6 +2873,7 @@ export interface FileRouteTypes {
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/versus/$a/$b'
+    | '/whoami/r/$code'
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
@@ -2862,6 +2885,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
     | '/card/seen/$code/$size'
+    | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
     | '/library/golestan/$chapter/$n'
@@ -2912,7 +2936,6 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   SurpriseRoute: typeof SurpriseRoute
   TimelineRoute: typeof TimelineRoute
-  WhoamiRoute: typeof WhoamiRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
@@ -3048,6 +3071,7 @@ export interface RootRouteChildren {
   TreatiesIndexRoute: typeof TreatiesIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
   WaterIndexRoute: typeof WaterIndexRoute
+  WhoamiIndexRoute: typeof WhoamiIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
   AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
@@ -3077,6 +3101,7 @@ export interface RootRouteChildren {
   PassportSNRoute: typeof PassportSNRoute
   SeenMapCodeRoute: typeof SeenMapCodeRoute
   VersusABRoute: typeof VersusABRoute
+  WhoamiRCodeRoute: typeof WhoamiRCodeRoute
   AccountGoogleIndexRoute: typeof AccountGoogleIndexRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
@@ -3088,6 +3113,7 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
+  CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CitySlugPosterSizeRoute: typeof CitySlugPosterSizeRoute
   LibraryBustanChapterNRoute: typeof LibraryBustanChapterNRoute
   LibraryGolestanChapterNRoute: typeof LibraryGolestanChapterNRoute
@@ -3335,13 +3361,6 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/whoami': {
-      id: '/whoami'
-      path: '/whoami'
-      fullPath: '/whoami'
-      preLoaderRoute: typeof WhoamiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/confirm-email': {
@@ -4373,6 +4392,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaterSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/whoami/': {
+      id: '/whoami/'
+      path: '/whoami'
+      fullPath: '/whoami/'
+      preLoaderRoute: typeof WhoamiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/women/': {
       id: '/women/'
       path: '/women'
@@ -4653,6 +4679,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VersusABRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/whoami/r/$code': {
+      id: '/whoami/r/$code'
+      path: '/whoami/r/$code'
+      fullPath: '/whoami/r/$code'
+      preLoaderRoute: typeof WhoamiRCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/birthday/$md/$size': {
       id: '/card/birthday/$md/$size'
       path: '/card/birthday/$md/$size'
@@ -4665,6 +4698,13 @@ declare module '@tanstack/react-router' {
       path: '/card/seen/$code/$size'
       fullPath: '/card/seen/$code/$size'
       preLoaderRoute: typeof CardSeenCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/card/whoami/$code/$size': {
+      id: '/card/whoami/$code/$size'
+      path: '/card/whoami/$code/$size'
+      fullPath: '/card/whoami/$code/$size'
+      preLoaderRoute: typeof CardWhoamiCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/city/$slug/poster/$size': {
@@ -4849,7 +4889,6 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   SurpriseRoute: SurpriseRoute,
   TimelineRoute: TimelineRoute,
-  WhoamiRoute: WhoamiRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,
@@ -4985,6 +5024,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreatiesIndexRoute: TreatiesIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
   WaterIndexRoute: WaterIndexRoute,
+  WhoamiIndexRoute: WhoamiIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
   AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
@@ -5014,6 +5054,7 @@ const rootRouteChildren: RootRouteChildren = {
   PassportSNRoute: PassportSNRoute,
   SeenMapCodeRoute: SeenMapCodeRoute,
   VersusABRoute: VersusABRoute,
+  WhoamiRCodeRoute: WhoamiRCodeRoute,
   AccountGoogleIndexRoute: AccountGoogleIndexRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
@@ -5025,6 +5066,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
+  CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CitySlugPosterSizeRoute: CitySlugPosterSizeRoute,
   LibraryBustanChapterNRoute: LibraryBustanChapterNRoute,
   LibraryGolestanChapterNRoute: LibraryGolestanChapterNRoute,
