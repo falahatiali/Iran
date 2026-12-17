@@ -52,7 +52,7 @@ function inYear(e: YearEvent, q: YearQuery, jalaliYearOf: Map<string, number>) {
 
 let jalaliYears: Map<string, number> | null = null
 /** the Solar Hijri year of every exact-day entry (Common Era only) */
-function jalaliYearOf(): Map<string, number> {
+export function jalaliYearOf(): Map<string, number> {
   jalaliYears ??= new Map([
     ...allDayEntries().filter((d) => d.y > 0).map((d): [string, number] => [`day:${d.id}`, toJalali(d).y]),
     ...notables.filter((n) => n.kind === 'event' && n.y > 0).map((n): [string, number] => [`wd:${n.q}`, toJalali(n).y]),

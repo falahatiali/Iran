@@ -1,0 +1,52 @@
+/* «زندگی من کنار تاریخ»: the form, and a line of years with the reader's age on it. */
+.lf-root { max-width: 44rem; margin-inline: auto; padding: 0 1rem 5rem; display: grid; gap: 1.2rem; }
+.lf-hero { text-align: center; padding: 2.2rem 0 0; }
+.lf-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.lf-hero h1 { margin-top: .5rem; font-size: clamp(1.6rem, 6vw, 2.7rem); font-weight: 900; line-height: 1.5; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lf-hero > p:not(.lf-kicker) { margin: .7rem auto 0; max-width: 36rem; color: rgb(246 239 225 / .76); line-height: 2.05; }
+.lf-box { display: grid; gap: .9rem; min-width: 0; padding: 1.3rem 1.1rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.lf-center { justify-items: center; text-align: center; }
+.lf-root a:not(.sc-btn, .lf-btn, .lf-jump a) { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.lf-h { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); text-align: center; }
+.lf-note { font-size: .82rem; line-height: 1.95; color: rgb(246 239 225 / .62); text-align: center; }
+.lf-layer { padding: .8rem 1rem; border-radius: 1rem; font-size: .86rem; line-height: 2; color: rgb(246 239 225 / .78); border: 1px dashed rgb(79 209 197 / .35); background: rgb(79 209 197 / .05); }
+.lf-layer b { color: var(--color-turquoise-soft); }
+
+.lf-form { display: grid; gap: .8rem; justify-items: center; width: min(100%, 22rem); }
+.lf-cal { display: inline-flex; padding: .2rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .3); background: rgb(7 13 31 / .6); }
+.lf-cal button { min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 999px; font: inherit; font-weight: 700; color: rgb(246 239 225 / .75); background: none; cursor: pointer; }
+.lf-cal button.is-on { color: var(--color-night); background: var(--color-gold-bright); }
+.lf-year { display: grid; gap: .35rem; width: 100%; text-align: start; font-size: .85rem; font-weight: 700; color: rgb(246 239 225 / .78); }
+.lf-year input { width: 100%; min-height: 3.4rem; padding: 0 1rem; border-radius: 1rem; font: inherit; font-size: 1.5rem; font-weight: 900; text-align: center; letter-spacing: .1em; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .35); }
+.lf-year input[aria-invalid="true"] { border-color: #ff9c8f; }
+.lf-err { min-height: 1.4rem; font-size: .85rem; font-weight: 700; color: #ff9c8f; }
+.lf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.6rem; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); cursor: pointer; }
+.lf-btn.is-primary { width: 100%; font-size: 1.05rem; color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); box-shadow: 0 14px 30px -16px rgb(242 214 139 / .9); }
+.lf-btn:focus-visible, .lf-cal button:focus-visible, .lf-year input:focus-visible, .lf-jump a:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+
+.lf-stats { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
+.lf-stats div { padding: .8rem .4rem; border-radius: 1.1rem; border: 1px solid rgb(217 180 90 / .18); background: rgb(246 239 225 / .03); }
+.lf-stats dd { margin: 0; font-size: 1.8rem; font-weight: 900; color: var(--color-gold-bright); }
+.lf-stats dt { font-size: .78rem; color: rgb(246 239 225 / .65); }
+.lf-rulers { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.lf-rulers li { line-height: 1.9; font-weight: 700; }
+.lf-rulers span { font-weight: 500; color: rgb(246 239 225 / .6); }
+.lf-rulers em { display: block; font-style: normal; font-size: .85rem; font-weight: 500; color: rgb(246 239 225 / .7); }
+.lf-jump { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.lf-jump a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: 999px; font-size: .85rem; font-weight: 700; text-decoration: none; color: rgb(246 239 225 / .9); border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .04); }
+
+.lf-stage { display: grid; gap: .6rem; scroll-margin-top: 5rem; }
+.lf-stage-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .5rem .2rem; border-bottom: 1px solid rgb(217 180 90 / .3); font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
+.lf-stage-h small { font-size: .8rem; font-weight: 600; color: rgb(246 239 225 / .6); }
+.lf-line { list-style: none; margin: 0; padding: 0 1.1rem 0 0; display: grid; gap: .9rem; border-inline-start: 2px solid rgb(217 180 90 / .3); }
+.lf-year-row { position: relative; display: grid; gap: .45rem; }
+.lf-year-row::before { content: ''; position: absolute; inset-inline-start: calc(-1.1rem - 7px); top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--color-gold-bright); box-shadow: 0 0 0 4px rgb(11 20 36); }
+.lf-year-row h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+.lf-year-row h3 b { font-size: 1.1rem; font-weight: 900; color: var(--color-ivory); }
+.lf-year-row h3 span { font-size: .8rem; color: rgb(246 239 225 / .6); }
+.lf-year-row ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.lf-event { padding: .6rem .8rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .1); background: rgb(246 239 225 / .03); }
+.lf-event > a { font-weight: 800; line-height: 1.9; }
+.lf-meta { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .15rem; font-size: .76rem; line-height: 1.8; color: rgb(246 239 225 / .58); overflow-wrap: anywhere; }
+.lf-more { justify-self: start; font-size: .85rem; font-weight: 700; }
+.lf-gap { font-size: .8rem; line-height: 1.9; color: rgb(246 239 225 / .45); }

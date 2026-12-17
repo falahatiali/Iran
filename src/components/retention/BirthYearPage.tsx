@@ -19,6 +19,7 @@ export function BirthYearPage({ query, data }: { query: YearQuery | null; data: 
       </div>
       {query && !data && <p className="bd-error" role="alert">این سال در بازهٔ پذیرفتنی نیست.</p>}
       {data && <YearInHistoryView data={data} />}
+      {data && <p className="bd-life-door"><a href={`/life/${data.calendar === 'gregorian' ? `${data.year}g` : data.year}`}>از این سال تا امروز چه گذشت؟ خط زندگی‌ات را کنار تاریخ ایران ببین</a></p>}
     </div>
   )
 }

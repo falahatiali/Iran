@@ -141,6 +141,8 @@ import { Route as LibertyIndexRouteImport } from './routes/liberty/index'
 import { Route as LibertySlugRouteImport } from './routes/liberty/$slug'
 import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
+import { Route as LifeIndexRouteImport } from './routes/life/index'
+import { Route as LifeYearRouteImport } from './routes/life/$year'
 import { Route as MedalsIndexRouteImport } from './routes/medals/index'
 import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
 import { Route as MedicineIndexRouteImport } from './routes/medicine/index'
@@ -237,6 +239,7 @@ import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
 import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
 import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
+import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
 import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CitySlugPosterSizeRouteImport } from './routes/city/$slug/poster/$size'
@@ -916,6 +919,16 @@ const LibrarySaadiRoute = LibrarySaadiRouteImport.update({
   path: '/library/saadi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LifeIndexRoute = LifeIndexRouteImport.update({
+  id: '/life/',
+  path: '/life/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifeYearRoute = LifeYearRouteImport.update({
+  id: '/life/$year',
+  path: '/life/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MedalsIndexRoute = MedalsIndexRouteImport.update({
   id: '/medals/',
   path: '/medals/',
@@ -1398,6 +1411,11 @@ const CardDuelCodeSizeRoute = CardDuelCodeSizeRouteImport.update({
   path: '/card/duel/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardLifeYearSizeRoute = CardLifeYearSizeRouteImport.update({
+  id: '/card/life/$year/$size',
+  path: '/card/life/$year/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
   id: '/card/seen/$code/$size',
   path: '/card/seen/$code/$size',
@@ -1591,6 +1609,7 @@ export interface FileRoutesByFullPath {
   '/law/$slug': typeof LawSlugRoute
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/life/$year': typeof LifeYearRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -1655,6 +1674,7 @@ export interface FileRoutesByFullPath {
   '/law/': typeof LawIndexRoute
   '/liberty/': typeof LibertyIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/life/': typeof LifeIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
@@ -1721,6 +1741,7 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
+  '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -1836,6 +1857,7 @@ export interface FileRoutesByTo {
   '/law/$slug': typeof LawSlugRoute
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/life/$year': typeof LifeYearRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -1900,6 +1922,7 @@ export interface FileRoutesByTo {
   '/law': typeof LawIndexRoute
   '/liberty': typeof LibertyIndexRoute
   '/library': typeof LibraryIndexRoute
+  '/life': typeof LifeIndexRoute
   '/medals': typeof MedalsIndexRoute
   '/medicine': typeof MedicineIndexRoute
   '/military': typeof MilitaryIndexRoute
@@ -1966,6 +1989,7 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
+  '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -2084,6 +2108,7 @@ export interface FileRoutesById {
   '/law/$slug': typeof LawSlugRoute
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
+  '/life/$year': typeof LifeYearRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -2148,6 +2173,7 @@ export interface FileRoutesById {
   '/law/': typeof LawIndexRoute
   '/liberty/': typeof LibertyIndexRoute
   '/library/': typeof LibraryIndexRoute
+  '/life/': typeof LifeIndexRoute
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
@@ -2214,6 +2240,7 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
+  '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -2333,6 +2360,7 @@ export interface FileRouteTypes {
     | '/law/$slug'
     | '/liberty/$slug'
     | '/library/saadi'
+    | '/life/$year'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -2397,6 +2425,7 @@ export interface FileRouteTypes {
     | '/law/'
     | '/liberty/'
     | '/library/'
+    | '/life/'
     | '/medals/'
     | '/medicine/'
     | '/military/'
@@ -2463,6 +2492,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
+    | '/card/life/$year/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -2578,6 +2608,7 @@ export interface FileRouteTypes {
     | '/law/$slug'
     | '/liberty/$slug'
     | '/library/saadi'
+    | '/life/$year'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -2642,6 +2673,7 @@ export interface FileRouteTypes {
     | '/law'
     | '/liberty'
     | '/library'
+    | '/life'
     | '/medals'
     | '/medicine'
     | '/military'
@@ -2708,6 +2740,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
+    | '/card/life/$year/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -2825,6 +2858,7 @@ export interface FileRouteTypes {
     | '/law/$slug'
     | '/liberty/$slug'
     | '/library/saadi'
+    | '/life/$year'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -2889,6 +2923,7 @@ export interface FileRouteTypes {
     | '/law/'
     | '/liberty/'
     | '/library/'
+    | '/life/'
     | '/medals/'
     | '/medicine/'
     | '/military/'
@@ -2955,6 +2990,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
+    | '/card/life/$year/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -3063,6 +3099,7 @@ export interface RootRouteChildren {
   LawSlugRoute: typeof LawSlugRoute
   LibertySlugRoute: typeof LibertySlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
+  LifeYearRoute: typeof LifeYearRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
   MedicineSlugRoute: typeof MedicineSlugRoute
   MilitarySlugRoute: typeof MilitarySlugRoute
@@ -3124,6 +3161,7 @@ export interface RootRouteChildren {
   LawIndexRoute: typeof LawIndexRoute
   LibertyIndexRoute: typeof LibertyIndexRoute
   LibraryIndexRoute: typeof LibraryIndexRoute
+  LifeIndexRoute: typeof LifeIndexRoute
   MedalsIndexRoute: typeof MedalsIndexRoute
   MedicineIndexRoute: typeof MedicineIndexRoute
   MilitaryIndexRoute: typeof MilitaryIndexRoute
@@ -3189,6 +3227,7 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
+  CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
   CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CitySlugPosterSizeRoute: typeof CitySlugPosterSizeRoute
@@ -4134,6 +4173,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibrarySaadiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/life/': {
+      id: '/life/'
+      path: '/life'
+      fullPath: '/life/'
+      preLoaderRoute: typeof LifeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/life/$year': {
+      id: '/life/$year'
+      path: '/life/$year'
+      fullPath: '/life/$year'
+      preLoaderRoute: typeof LifeYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/medals/': {
       id: '/medals/'
       path: '/medals'
@@ -4806,6 +4859,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardDuelCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/life/$year/$size': {
+      id: '/card/life/$year/$size'
+      path: '/card/life/$year/$size'
+      fullPath: '/card/life/$year/$size'
+      preLoaderRoute: typeof CardLifeYearSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/seen/$code/$size': {
       id: '/card/seen/$code/$size'
       path: '/card/seen/$code/$size'
@@ -5064,6 +5124,7 @@ const rootRouteChildren: RootRouteChildren = {
   LawSlugRoute: LawSlugRoute,
   LibertySlugRoute: LibertySlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
+  LifeYearRoute: LifeYearRoute,
   MedalsSlugRoute: MedalsSlugRoute,
   MedicineSlugRoute: MedicineSlugRoute,
   MilitarySlugRoute: MilitarySlugRoute,
@@ -5125,6 +5186,7 @@ const rootRouteChildren: RootRouteChildren = {
   LawIndexRoute: LawIndexRoute,
   LibertyIndexRoute: LibertyIndexRoute,
   LibraryIndexRoute: LibraryIndexRoute,
+  LifeIndexRoute: LifeIndexRoute,
   MedalsIndexRoute: MedalsIndexRoute,
   MedicineIndexRoute: MedicineIndexRoute,
   MilitaryIndexRoute: MilitaryIndexRoute,
@@ -5190,6 +5252,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
+  CardLifeYearSizeRoute: CardLifeYearSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
   CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CitySlugPosterSizeRoute: CitySlugPosterSizeRoute,

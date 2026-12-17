@@ -277,3 +277,7 @@
 .bd-credit-btn:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
 .bd-credit { font-size: .7rem; line-height: 1.7; color: rgb(246 239 225 / .7); overflow-wrap: anywhere; }
 .bd-credit a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: .2em; }
+
+/* the door to «زندگی من کنار تاریخ» under a birth year */
+.bd-life-door { margin: 1.4rem auto 0; text-align: center; }
+.bd-life-door a { display: inline-flex; align-items: center; min-height: 3rem; padding: .4rem 1.3rem; border-radius: 999px; font-weight: 800; line-height: 1.8; text-decoration: none; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
