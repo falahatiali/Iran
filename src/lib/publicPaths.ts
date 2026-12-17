@@ -50,6 +50,8 @@ function allIndexablePaths(): string[] {
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
     ...festivals.list().map((f) => `/festivals/${f.slug}`),
+    // «کارت تبریک»: one studio per occasion (docs/greeting.md)
+    '/greeting/yalda', '/greeting/nowruz',
     // «نام تو در تاریخ»: every name of the sourced dataset has its page
     ...names.map((n) => namePath(n.slug)),
     // birthday days with an entry or a festival of their own; the rest are noindex
@@ -140,4 +142,4 @@ export const PRIVATE_PATHS: readonly string[] = [
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/', '/medals/', '/anjoman/p/', '/games/nard/']
+export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/', '/greeting/card/', '/medals/', '/anjoman/p/', '/games/nard/']

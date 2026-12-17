@@ -113,6 +113,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'درباره روش‌شناسی about methodology magi magic مالکیت منابع sources',
   },
   {
+    key: 'greeting', searchable: true,
+    fa: { path: '/greeting', label: 'کارت تبریک یلدا و نوروز', sub: 'کارت تبریک با بیت حافظ و نام خودت' },
+    keywords: 'کارت تبریک کارت پستال تبریک یلدا شب یلدا مبارک شب چله تبریک نوروز عید نوروز مبارک سال نو کارت تبریک با اسم استوری یلدا استوری نوروز شعر حافظ فال greeting card Yalda Nowruz ecard',
+  },
+  {
     key: 'birthday', searchable: true,
     fa: { path: '/birthday', label: 'تولد تو در تاریخ ایران', sub: 'در روز تولدت در تاریخ ایران چه گذشته؟' },
     keywords: 'تولد تو در تاریخ ایران زادروز روز تولد تاریخ تولد امروز در تاریخ در چنین روزی ماه تولد معنی ماه تولد جشن روز تولد سال تولد birthday on this day Iranian history birth date',

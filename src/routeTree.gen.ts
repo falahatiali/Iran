@@ -121,6 +121,8 @@ import { Route as GanjnamehIndexRouteImport } from './routes/ganjnameh/index'
 import { Route as GanjnamehRahRouteImport } from './routes/ganjnameh/rah'
 import { Route as GeographyIndexRouteImport } from './routes/geography/index'
 import { Route as GeographySlugRouteImport } from './routes/geography/$slug'
+import { Route as GreetingIndexRouteImport } from './routes/greeting/index'
+import { Route as GreetingOccasionRouteImport } from './routes/greeting/$occasion'
 import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
 import { Route as HeritageSlugRouteImport } from './routes/heritage/$slug'
 import { Route as HistoriansIndexRouteImport } from './routes/historians/index'
@@ -239,6 +241,8 @@ import { Route as LibraryHafezMontasabIndexRouteImport } from './routes/library/
 import { Route as LibraryHafezMontasabNRouteImport } from './routes/library/hafez/montasab/$n'
 import { Route as LibraryKhayyamNowruznameIndexRouteImport } from './routes/library/khayyam/nowruzname/index'
 import { Route as LibraryKhayyamNowruznameNRouteImport } from './routes/library/khayyam/nowruzname/$n'
+import { Route as GreetingCardOccasionVerseDesignRouteImport } from './routes/greeting/card/$occasion/$verse/$design'
+import { Route as CardGreetingOccasionVerseDesignSizeRouteImport } from './routes/card/greeting/$occasion/$verse/$design/$size'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -799,6 +803,16 @@ const GeographyIndexRoute = GeographyIndexRouteImport.update({
 const GeographySlugRoute = GeographySlugRouteImport.update({
   id: '/geography/$slug',
   path: '/geography/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreetingIndexRoute = GreetingIndexRouteImport.update({
+  id: '/greeting/',
+  path: '/greeting/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreetingOccasionRoute = GreetingOccasionRouteImport.update({
+  id: '/greeting/$occasion',
+  path: '/greeting/$occasion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeritageIndexRoute = HeritageIndexRouteImport.update({
@@ -1399,6 +1413,18 @@ const LibraryKhayyamNowruznameNRoute =
     path: '/library/khayyam/nowruzname/$n',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GreetingCardOccasionVerseDesignRoute =
+  GreetingCardOccasionVerseDesignRouteImport.update({
+    id: '/greeting/card/$occasion/$verse/$design',
+    path: '/greeting/card/$occasion/$verse/$design',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CardGreetingOccasionVerseDesignSizeRoute =
+  CardGreetingOccasionVerseDesignSizeRouteImport.update({
+    id: '/card/greeting/$occasion/$verse/$design/$size',
+    path: '/card/greeting/$occasion/$verse/$design/$size',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1489,6 +1515,7 @@ export interface FileRoutesByFullPath {
   '/food/$slug': typeof FoodSlugRoute
   '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
+  '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -1551,6 +1578,7 @@ export interface FileRoutesByFullPath {
   '/games/': typeof GamesIndexRoute
   '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
+  '/greeting/': typeof GreetingIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
@@ -1631,6 +1659,8 @@ export interface FileRoutesByFullPath {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
+  '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1719,6 +1749,7 @@ export interface FileRoutesByTo {
   '/food/$slug': typeof FoodSlugRoute
   '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
+  '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -1781,6 +1812,7 @@ export interface FileRoutesByTo {
   '/games': typeof GamesIndexRoute
   '/ganjnameh': typeof GanjnamehIndexRoute
   '/geography': typeof GeographyIndexRoute
+  '/greeting': typeof GreetingIndexRoute
   '/heritage': typeof HeritageIndexRoute
   '/historians': typeof HistoriansIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
@@ -1861,6 +1893,8 @@ export interface FileRoutesByTo {
   '/library/hafez/ghazals': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname': typeof LibraryKhayyamNowruznameIndexRoute
+  '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
+  '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1952,6 +1986,7 @@ export interface FileRoutesById {
   '/food/$slug': typeof FoodSlugRoute
   '/ganjnameh/rah': typeof GanjnamehRahRoute
   '/geography/$slug': typeof GeographySlugRoute
+  '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
@@ -2014,6 +2049,7 @@ export interface FileRoutesById {
   '/games/': typeof GamesIndexRoute
   '/ganjnameh/': typeof GanjnamehIndexRoute
   '/geography/': typeof GeographyIndexRoute
+  '/greeting/': typeof GreetingIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
@@ -2094,6 +2130,8 @@ export interface FileRoutesById {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
+  '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -2186,6 +2224,7 @@ export interface FileRouteTypes {
     | '/food/$slug'
     | '/ganjnameh/rah'
     | '/geography/$slug'
+    | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
@@ -2248,6 +2287,7 @@ export interface FileRouteTypes {
     | '/games/'
     | '/ganjnameh/'
     | '/geography/'
+    | '/greeting/'
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
@@ -2328,6 +2368,8 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/greeting/card/$occasion/$verse/$design'
+    | '/card/greeting/$occasion/$verse/$design/$size'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -2416,6 +2458,7 @@ export interface FileRouteTypes {
     | '/food/$slug'
     | '/ganjnameh/rah'
     | '/geography/$slug'
+    | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
@@ -2478,6 +2521,7 @@ export interface FileRouteTypes {
     | '/games'
     | '/ganjnameh'
     | '/geography'
+    | '/greeting'
     | '/heritage'
     | '/historians'
     | '/inscriptions'
@@ -2558,6 +2602,8 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals'
     | '/library/hafez/montasab'
     | '/library/khayyam/nowruzname'
+    | '/greeting/card/$occasion/$verse/$design'
+    | '/card/greeting/$occasion/$verse/$design/$size'
   id:
     | '__root__'
     | '/'
@@ -2648,6 +2694,7 @@ export interface FileRouteTypes {
     | '/food/$slug'
     | '/ganjnameh/rah'
     | '/geography/$slug'
+    | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
     | '/inscriptions/$slug'
@@ -2710,6 +2757,7 @@ export interface FileRouteTypes {
     | '/games/'
     | '/ganjnameh/'
     | '/geography/'
+    | '/greeting/'
     | '/heritage/'
     | '/historians/'
     | '/inscriptions/'
@@ -2790,6 +2838,8 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/greeting/card/$occasion/$verse/$design'
+    | '/card/greeting/$occasion/$verse/$design/$size'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2871,6 +2921,7 @@ export interface RootRouteChildren {
   FoodSlugRoute: typeof FoodSlugRoute
   GanjnamehRahRoute: typeof GanjnamehRahRoute
   GeographySlugRoute: typeof GeographySlugRoute
+  GreetingOccasionRoute: typeof GreetingOccasionRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
   HistoriansSlugRoute: typeof HistoriansSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
@@ -2930,6 +2981,7 @@ export interface RootRouteChildren {
   GamesIndexRoute: typeof GamesIndexRoute
   GanjnamehIndexRoute: typeof GanjnamehIndexRoute
   GeographyIndexRoute: typeof GeographyIndexRoute
+  GreetingIndexRoute: typeof GreetingIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
   HistoriansIndexRoute: typeof HistoriansIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
@@ -3009,6 +3061,8 @@ export interface RootRouteChildren {
   LibraryHafezGhazalsIndexRoute: typeof LibraryHafezGhazalsIndexRoute
   LibraryHafezMontasabIndexRoute: typeof LibraryHafezMontasabIndexRoute
   LibraryKhayyamNowruznameIndexRoute: typeof LibraryKhayyamNowruznameIndexRoute
+  GreetingCardOccasionVerseDesignRoute: typeof GreetingCardOccasionVerseDesignRoute
+  CardGreetingOccasionVerseDesignSizeRoute: typeof CardGreetingOccasionVerseDesignSizeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -3795,6 +3849,20 @@ declare module '@tanstack/react-router' {
       path: '/geography/$slug'
       fullPath: '/geography/$slug'
       preLoaderRoute: typeof GeographySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/greeting/': {
+      id: '/greeting/'
+      path: '/greeting'
+      fullPath: '/greeting/'
+      preLoaderRoute: typeof GreetingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/greeting/$occasion': {
+      id: '/greeting/$occasion'
+      path: '/greeting/$occasion'
+      fullPath: '/greeting/$occasion'
+      preLoaderRoute: typeof GreetingOccasionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heritage/': {
@@ -4623,6 +4691,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryKhayyamNowruznameNRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/greeting/card/$occasion/$verse/$design': {
+      id: '/greeting/card/$occasion/$verse/$design'
+      path: '/greeting/card/$occasion/$verse/$design'
+      fullPath: '/greeting/card/$occasion/$verse/$design'
+      preLoaderRoute: typeof GreetingCardOccasionVerseDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/card/greeting/$occasion/$verse/$design/$size': {
+      id: '/card/greeting/$occasion/$verse/$design/$size'
+      path: '/card/greeting/$occasion/$verse/$design/$size'
+      fullPath: '/card/greeting/$occasion/$verse/$design/$size'
+      preLoaderRoute: typeof CardGreetingOccasionVerseDesignSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -4752,6 +4834,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoodSlugRoute: FoodSlugRoute,
   GanjnamehRahRoute: GanjnamehRahRoute,
   GeographySlugRoute: GeographySlugRoute,
+  GreetingOccasionRoute: GreetingOccasionRoute,
   HeritageSlugRoute: HeritageSlugRoute,
   HistoriansSlugRoute: HistoriansSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
@@ -4811,6 +4894,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesIndexRoute: GamesIndexRoute,
   GanjnamehIndexRoute: GanjnamehIndexRoute,
   GeographyIndexRoute: GeographyIndexRoute,
+  GreetingIndexRoute: GreetingIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
   HistoriansIndexRoute: HistoriansIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,
@@ -4890,6 +4974,9 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryHafezGhazalsIndexRoute: LibraryHafezGhazalsIndexRoute,
   LibraryHafezMontasabIndexRoute: LibraryHafezMontasabIndexRoute,
   LibraryKhayyamNowruznameIndexRoute: LibraryKhayyamNowruznameIndexRoute,
+  GreetingCardOccasionVerseDesignRoute: GreetingCardOccasionVerseDesignRoute,
+  CardGreetingOccasionVerseDesignSizeRoute:
+    CardGreetingOccasionVerseDesignSizeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

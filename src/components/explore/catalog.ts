@@ -14,6 +14,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/chistan', label: 'چیستان تاریخ', hint: 'هر روز یک معما: «من کیستم؟»' },
       { href: '/quiz', label: 'آزمونک روز', hint: 'یک پرسش کوتاه هر روز' },
       { href: '/festivals', label: 'جشن‌های ایرانی', hint: 'از نوروز تا سده' },
+      { href: '/greeting', label: 'کارت تبریک یلدا و نوروز', hint: 'با بیت حافظ و نام خودت' },
       { href: '/calendar', label: 'تقویم و ساعت', hint: 'تاریخ امروز، مناسبت‌ها و تبدیل تاریخ' },
       { href: '/today/daftar', label: 'دفتر برگ‌های من', hint: 'برگ‌هایی که خوانده‌ای، روز به روز' },
     ],

@@ -76,6 +76,7 @@ const CULTURE: NavGroup = {
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),
+      page('/greeting'),
       page('/heritage'),
       page('/roads'),
       page('/provinces'),

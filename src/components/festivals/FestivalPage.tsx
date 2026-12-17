@@ -143,6 +143,16 @@ export function FestivalPage({ f, all }: { f: Festival; all: readonly FestivalSu
               </section>
             )}
 
+            {(f.slug === 'yalda' || f.slug === 'nowruz') && (
+              <a href={`/greeting/${f.slug}`} className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-gold/30 bg-gold/[.06] p-5 no-underline transition hover:border-gold/60">
+                <span>
+                  <strong className="block text-lg font-black text-gold-bright">کارت تبریک {f.slug === 'yalda' ? 'یلدا' : 'نوروز'} بساز</strong>
+                  <span className="mt-1 block text-sm leading-7 text-ivory/70">بیتی از حافظ یا فردوسی، یک طرح ایرانی و نام خودت؛ آمادهٔ فرستادن و استوری.</span>
+                </span>
+                <span className="rounded-full bg-gold px-5 py-2.5 text-sm font-black text-night">ساختن کارت</span>
+              </a>
+            )}
+
             <section id="history" aria-labelledby="history-h" className="mt-16 scroll-mt-32">
               <h2 id="history-h" className="text-2xl font-black text-gilded md:text-3xl">در گذر تاریخ</h2>
               <ol className="fest-timeline mt-6 grid gap-6">
