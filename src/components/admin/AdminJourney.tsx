@@ -284,6 +284,15 @@ export function AdminOverview() {
               <h3 className="ih-aj-h3">پرکارترین خوانندگان این دوره</h3>
               {o.active.length ? <ol className="ih-aj-active">{o.active.map((a) => <li key={a.id}><Link to="/admin/reader" search={{ id: a.id }}>{a.name}</Link><span>{n(a.views)} صفحه · {durShort(a.ms)} · {timeAgo(a.lastAt, 'fa')}</span></li>)}</ol> : <p className="ih-c-muted ih-c-small">در این دوره عضوی صفحه‌ای باز نکرده.</p>}
             </section>
+            <section className="ih-admin-panel"><h2 className="ih-admin-h2">سنگینی پایگاه داده</h2>
+              <ul className="ih-admin-stats ih-admin-stats-wide">
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value" dir="ltr">{o.weight.bytes ? `${(o.weight.bytes / 1_048_576).toLocaleString('fa-IR', { maximumFractionDigits: 1 })} MB` : '—'}</span><span className="ih-admin-stat-label">حجم فایل</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.pageViews)}</span><span className="ih-admin-stat-label">ردیف بازدید صفحه</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.visits)}</span><span className="ih-admin-stat-label">ردیف نشست</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.events)}</span><span className="ih-admin-stat-label">ردیف قدم</span></li>
+              </ul>
+              <p className="ih-c-small ih-c-muted">ردیف‌های لاگ پس از {n(o.weight.keepDays)} روز خودکار پاک می‌شوند تا پایگاه داده سنگین نشود. تا چند میلیون ردیف جای نگرانی نیست.</p>
+            </section>
             <section className="ih-admin-panel ih-aj-wide"><h2 className="ih-admin-h2">تازه‌ترین بازدیدها</h2><VisitTable rows={o.recent} /><p className="ih-aj-more"><Link to="/admin/visits" className="ih-c-link">همهٔ بازدیدها ←</Link></p></section>
           </div>
           <p className="ih-c-small ih-c-muted">این آمار از لاگ خود سایت است. کسانی که «ردیابی نکن» را روشن کرده‌اند یا آمار را نپذیرفته‌اند شمرده نمی‌شوند، پس شمارها از گوگل آنالیتیکس کمتر است. شهر، دستگاه و وی‌پی‌ان در برگهٔ <Link to="/admin/audience" className="ih-c-link">مخاطبان</Link> است.</p>

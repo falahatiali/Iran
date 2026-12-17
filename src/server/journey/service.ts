@@ -268,6 +268,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
         active: active.flatMap((a) => { const u = people.get(a.userId); return u ? [{ id: u.id, name: u.displayName || u.username || 'خواننده', username: u.username, views: a.views, ms: a.ms, lastAt: a.lastAt }] : [] }),
         recent: await visitRows(recent),
         queue: { comments: comments.pending, contributions: contributions.length, reports: reports.length },
+        weight: { ...(await db.audience.weight()), keepDays: JOURNEY.keep / DAY },
       }
     },
 

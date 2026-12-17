@@ -57,6 +57,8 @@ export interface AudienceRepository {
   /** newest first; `before` is the id of the last row of the page before */
   events(q: { feature?: string; visitId?: string; userId?: number; before?: number; limit: number }): Promise<FeatureEvent[]>
 
+  /** how heavy the log is: the database file in bytes (0 when it is not a file) and the rows of each log table */
+  weight(): Promise<{ bytes: number; pageViews: number; visits: number; events: number }>
   clearReader(userId: number): Promise<void>
   pruneBefore(time: number): Promise<number>
 }

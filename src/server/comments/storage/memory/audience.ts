@@ -56,6 +56,7 @@ export function memoryAudience() {
         .sort((a, b) => b.id - a.id).slice(0, q.limit).map((e) => ({ ...e }))
     },
 
+    async weight() { return { bytes: 0, pageViews: 0, visits: visits.size, events: events.length } },
     async clearReader(userId) { dropUser(userId) },
     async pruneBefore(time) {
       let n = 0

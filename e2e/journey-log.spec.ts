@@ -1,4 +1,5 @@
 /* «مسیر خواننده», the rank, private profiles with follow requests, and the admin's reports, through the real UI. */
+import type { Page } from '@playwright/test'
 import { asNewVisitor, dismissConsent, expect, journeyAdminEmail, registerAndVerify, signOutViaMenu, test, unique } from './accounts'
 import { hydrated } from './fixtures'
 
@@ -84,6 +85,13 @@ test('a private profile: ask to follow, the owner accepts, the door opens', asyn
   }
 })
 
+/** a section of the admin's side menu; on a phone the menu is opened first */
+async function adminNav(page: Page, name: string) {
+  const link = page.locator('.adm-side').getByRole('link', { name, exact: true })
+  if (!(await link.isVisible())) await page.getByRole('button', { name: 'باز و بسته کردن منو' }).click()
+  await link.click()
+}
+
 test('the admin sees the overview, the pages, a visit and one reader’s file', async ({ page }) => {
   await asNewVisitor(page)
   await registerAndVerify(page, journeyAdminEmail, password, 'مدیر گزارش')
@@ -95,14 +103,14 @@ test('the admin sees the overview, the pages, a visit and one reader’s file', 
   await expect(o.locator('.ih-aj-chart svg')).toBeVisible()
   await expect(o.getByRole('table', { name: 'پربازدیدترین صفحه‌ها' }).locator('a[href="/king/cyrus-ii"]')).toBeVisible()
 
-  await page.getByRole('link', { name: 'صفحه‌ها', exact: true }).click()
+  await adminNav(page, 'صفحه‌ها')
   const pages = page.getByTestId('admin-pages')
   await expect(pages.locator('a[href="/dynasty/achaemenids"]')).toBeVisible()
   await pages.getByRole('link', { name: /کوروش/ }).first().click()
   await expect(page.getByTestId('admin-page').getByText('از اینجا به کجا رفتند')).toBeVisible()
   await expect(page.getByTestId('admin-page').getByText('نرخ خروج')).toBeVisible()
 
-  await page.getByRole('link', { name: 'بازدیدها', exact: true }).click()
+  await adminNav(page, 'بازدیدها')
   const visits = page.getByTestId('admin-visits')
   await visits.getByRole('button', { name: 'اعضا' }).click()
   await visits.getByRole('link', { name: 'رهرو آزمایش' }).first().click()
@@ -114,13 +122,13 @@ test('the admin sees the overview, the pages, a visit and one reader’s file', 
   await expect(file.getByTestId('journey-steps').locator('a[href="/king/cyrus-ii"]')).toBeVisible()
 
   // «مخاطبان»: the machines and the connection of the visits; pressing a row narrows the page
-  await page.getByRole('link', { name: 'مخاطبان', exact: true }).click()
+  await adminNav(page, 'مخاطبان')
   const aud = page.getByTestId('admin-audience')
   await expect(aud.getByRole('heading', { name: 'سیستم‌عامل' })).toBeVisible()
   await expect(aud.getByRole('heading', { name: 'بازدیدهای این گروه' })).toBeVisible()
   await aud.getByRole('heading', { name: 'دستگاه' }).locator('..').getByRole('button').first().click()
   await expect(page).toHaveURL(/device=/)
   await expect(aud.getByRole('list', { name: 'فیلترهای فعال' })).toBeVisible()
-  await page.getByRole('link', { name: 'قدم‌ها', exact: true }).click()
+  await adminNav(page, 'قدم‌ها')
   await expect(page.getByTestId('admin-features').getByRole('heading', { name: 'قدم‌ها در فیچرها' })).toBeVisible()
 })

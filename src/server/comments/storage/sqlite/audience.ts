@@ -93,6 +93,12 @@ export function audienceRepo(db: Store): AudienceRepository {
       return (await db.all<Row>(`SELECT * FROM feature_events${where.length ? ` WHERE ${where.join(' AND ')}` : ''} ORDER BY id DESC LIMIT ?`, [...args, q.limit])).map(toEvent)
     },
 
+    async weight() {
+      const n = async (sql: string) => Number(Object.values((await db.get<Row>(sql)) ?? { n: 0 })[0] ?? 0)
+      let bytes = 0
+      try { bytes = (await n('PRAGMA page_count')) * (await n('PRAGMA page_size')) } catch { /* not a file */ }
+      return { bytes, pageViews: await n('SELECT COUNT(*) AS n FROM page_views'), visits: await n('SELECT COUNT(*) AS n FROM visit_facts'), events: await n('SELECT COUNT(*) AS n FROM feature_events') }
+    },
     async clearReader(userId) {
       await db.tx([{ sql: 'DELETE FROM visit_facts WHERE user_id = ?', args: [userId] }, { sql: 'DELETE FROM feature_events WHERE user_id = ?', args: [userId] }])
     },

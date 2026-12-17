@@ -90,6 +90,8 @@ export interface AdminOverview {
   active: { id: number; name: string; username: string | null; views: number; ms: number; lastAt: number }[]
   recent: VisitRow[]
   queue: { comments: number; contributions: number; reports: number }
+  /** how heavy the log has grown: the database file and the rows of the log tables */
+  weight: { bytes: number; pageViews: number; visits: number; events: number; keepDays: number }
 }
 
 export interface AdminPages { days: number; items: PageRow[]; total: number; limit: number; offset: number }

@@ -2,6 +2,21 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+
+## 2026-12-17 — Admin panel in its own dashboard frame (branch, not merged)
+
+**Done in this pass**
+
+- `/admin` no longer renders inside the public site's header and footer. `__root.tsx` gives it a bare frame, and `src/components/admin/AdminShell.tsx` draws the panel's own: a grouped side menu with icons (folds to icons on wide screens, slides over the page on phones), a top bar with breadcrumb, a link back to the site and the admin's account menu, and a footer strip.
+- `src/components/admin/adminShell.css` holds the panel's own dark look, scoped under `.adm`: flat cards with a header line, coloured number cards, blue and green chart marks (checked for colour-blind separation on the card surface). It re-dresses every existing admin page; no page component was rewritten and no CSS framework or icon package was added, so the public pages carry none of it.
+- The overview gained a «سنگینی پایگاه داده» card: file size and the row counts of the log tables (`AudienceRepository.weight()`), with the retention period, so growth is decided on numbers.
+- e2e: `signOutViaMenu` leaves `/admin` first (the site header is not there); `journey-log.spec.ts` opens the side menu on phones.
+
+**Not verified**
+
+- A light mode and a world map card are not built. The map needs country outlines that the repo does not have.
+- Checked with tsc, unit tests (1568), eslint, Persian check, build and the full Playwright suite (637 passed, one registration-step flake that passed on rerun).
+
 ## 2026-12-14 — Shahnameh story page: one reading column
 
 The two sticky side columns (the list of stories on the right, the characters on the left, each with its own scroll
