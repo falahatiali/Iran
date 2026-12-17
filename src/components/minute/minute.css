@@ -1,0 +1,52 @@
+/* «ایران در یک دقیقه»: a 9:16 stage with the story's frames, its marks and controls, and the export box. */
+.mn-root { max-width: 30rem; margin-inline: auto; padding: 0 1rem 5rem; display: grid; gap: 1rem; }
+.mn-hero { text-align: center; padding: 1rem 0 0; }
+/* on a phone the stage and its controls should fit under the heading without scrolling */
+@media (max-height: 52rem) { .mn-hero-kicker, .mn-hero > p:last-child { display: none; } .mn-hero h1 { font-size: 1.35rem; margin: 0; } .mn-root { gap: .7rem; } }
+.mn-hero-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.mn-hero h1 { margin-top: .3rem; font-size: clamp(1.7rem, 7vw, 2.4rem); font-weight: 900; line-height: 1.5; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mn-hero > p:last-child { margin-top: .2rem; color: rgb(246 239 225 / .74); }
+.mn-stage { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; aspect-ratio: 9 / 16; inline-size: min(100%, max(13.5rem, calc((100svh - 19.5rem) * 9 / 16))); margin-inline: auto; padding: 1rem 1.1rem 1.1rem; overflow: hidden; border-radius: 1.6rem; border: 1px solid rgb(217 180 90 / .35); background: radial-gradient(120% 70% at 50% 25%, #17384a, #121a38 55%, #0b1424); }
+.mn-stage.is-wait { opacity: .5; }
+.mn-marks { list-style: none; margin: 0; padding: 0; display: flex; gap: .3rem; }
+.mn-marks li { flex: 1; block-size: .25rem; border-radius: 999px; background: rgb(246 239 225 / .2); overflow: hidden; }
+.mn-marks i { display: block; block-size: 100%; background: var(--color-gold-bright); }
+.mn-head { display: flex; justify-content: space-between; gap: 1rem; margin-top: .7rem; font-size: .82rem; font-weight: 800; }
+.mn-head b { color: var(--color-turquoise-soft); }
+.mn-head span { color: rgb(246 239 225 / .8); }
+.mn-tap { position: absolute; inset: 0; z-index: 1; background: none; border: 0; cursor: pointer; border-radius: inherit; }
+.mn-tap:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: -4px; }
+.mn-body { display: grid; align-items: center; min-block-size: 0; }
+.mn-frame { display: grid; gap: .7rem; justify-items: center; text-align: center; animation: mn-in .35s ease-out; }
+@keyframes mn-in { from { opacity: 0; transform: translateY(.5rem); } }
+.mn-layer { padding: .2rem .9rem; border-radius: 999px; font-size: .78rem; font-weight: 800; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .6); background: rgb(217 180 90 / .1); }
+.mn-frame.is-reading .mn-layer { color: #e7b7a0; border-color: rgb(231 183 160 / .6); background: rgb(231 183 160 / .1); }
+.mn-kicker { font-weight: 800; color: var(--color-turquoise-soft); }
+.mn-stage { container-type: inline-size; }
+.mn-title { font-size: clamp(1.15rem, 8.4cqi, 2.1rem); font-weight: 900; line-height: 1.6; color: var(--color-ivory); text-wrap: balance; }
+.mn-frame.is-open .mn-title, .mn-frame.is-close .mn-title { font-size: clamp(1.8rem, 14cqi, 3.2rem); color: var(--color-gold-bright); }
+.mn-text { font-size: clamp(.82rem, 5.2cqi, 1.25rem); font-weight: 600; line-height: 1.95; color: var(--color-ivory); text-wrap: pretty; }
+.mn-items { list-style: none; margin: 0; padding: 0; inline-size: 100%; display: grid; gap: .45rem; }
+.mn-items li { display: flex; gap: .8rem; align-items: baseline; justify-content: space-between; padding: .65rem .8rem; border-radius: .9rem; text-align: start; border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .06); }
+.mn-items b { font-size: clamp(.78rem, 4.4cqi, .95rem); line-height: 1.7; color: var(--color-ivory); overflow-wrap: anywhere; }
+.mn-items span { flex: none; font-size: .82rem; font-weight: 700; color: var(--color-gold-bright); }
+.mn-foot { font-size: .86rem; line-height: 1.9; color: rgb(246 239 225 / .8); }
+.mn-count { text-align: center; font-size: .74rem; color: rgb(246 239 225 / .55); }
+.mn-controls, .mn-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.mn-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; min-inline-size: 5rem; padding: 0 1.2rem; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
+.mn-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); }
+.mn-btn:disabled { opacity: .45; cursor: default; }
+.mn-btn:focus-visible, .mn-doors a:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.mn-box { display: grid; gap: .9rem; padding: 1.2rem 1rem; border-radius: 1.4rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.mn-h { text-align: center; font-size: 1.1rem; font-weight: 900; color: var(--color-gold-bright); }
+.mn-note { font-size: .82rem; line-height: 1.95; text-align: center; color: rgb(246 239 225 / .62); }
+.mn-error { text-align: center; font-weight: 700; line-height: 1.9; color: #ffb4a8; }
+.mn-making { display: grid; gap: .6rem; justify-items: center; text-align: center; font-weight: 700; color: var(--color-ivory); }
+.mn-making progress { inline-size: 100%; block-size: .6rem; accent-color: var(--color-gold-bright); }
+.mn-video { display: grid; gap: .7rem; justify-items: center; }
+.mn-video video { inline-size: min(100%, 15rem); aspect-ratio: 9 / 16; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .3); background: #0b1424; }
+.mn-doors { display: grid; gap: .5rem; }
+.mn-doors a { display: grid; gap: .1rem; min-height: 3.2rem; padding: .7rem 1rem; border-radius: 1rem; text-decoration: none; border: 1px solid rgb(217 180 90 / .2); background: rgb(246 239 225 / .03); }
+.mn-doors b { color: var(--color-gold-bright); }
+.mn-doors span { font-size: .82rem; color: rgb(246 239 225 / .65); }
+@media (prefers-reduced-motion: reduce) { .mn-frame { animation: none; } }

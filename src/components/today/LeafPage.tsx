@@ -80,6 +80,7 @@ export function LeafPage({ fixed }: { fixed?: LeafData }) {
         <h2 id="lf-back-h" className="lf-back-h">پشت برگ</h2>
         {verseDay !== null && !future ? <VerseOfDay dayNum={verseDay} mode="bayt" /> : <div className="lf-back-wait" aria-hidden="true" />}
         <div className="lf-doors">
+          {leaf && <a className="lf-door" href={`/minute/${leaf.key}`}><span>ایران در یک دقیقه</span><b>همین برگ، چند قاب؛ عکس و ویدیو برای فرستادن</b></a>}
           <a className="lf-door" href="/chistan"><span>چیستان امروز</span><b>چند نشانه، یک نام. من کیستم؟</b></a>
           <a className="lf-door" href="/quiz"><span>آزمونک روز</span><b>یک رویداد، چهار سال. کدام درست است؟</b></a>
         </div>

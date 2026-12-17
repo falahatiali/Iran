@@ -184,6 +184,8 @@ import { Route as MedicineIndexRouteImport } from './routes/medicine/index'
 import { Route as MedicineSlugRouteImport } from './routes/medicine/$slug'
 import { Route as MilitaryIndexRouteImport } from './routes/military/index'
 import { Route as MilitarySlugRouteImport } from './routes/military/$slug'
+import { Route as MinuteIndexRouteImport } from './routes/minute/index'
+import { Route as MinuteKeyRouteImport } from './routes/minute/$key'
 import { Route as MonumentsIndexRouteImport } from './routes/monuments/index'
 import { Route as MonumentsSlugRouteImport } from './routes/monuments/$slug'
 import { Route as MythsIndexRouteImport } from './routes/myths/index'
@@ -317,6 +319,7 @@ import { Route as LibraryKhayyamNowruznameIndexRouteImport } from './routes/libr
 import { Route as LibraryKhayyamNowruznameNRouteImport } from './routes/library/khayyam/nowruzname/$n'
 import { Route as LibraryShamsGhazalNRouteImport } from './routes/library/shams/ghazal/$n'
 import { Route as CardCupWeekPubSizeRouteImport } from './routes/card/cup/$week/$pub/$size'
+import { Route as CardMinuteKeyFrameSizeRouteImport } from './routes/card/minute/$key/$frame/$size'
 import { Route as CardWhereDayCodeSizeRouteImport } from './routes/card/where/$day/$code/$size'
 import { Route as GreetingCardOccasionVerseDesignRouteImport } from './routes/greeting/card/$occasion/$verse/$design'
 import { Route as CardGreetingOccasionVerseDesignSizeRouteImport } from './routes/card/greeting/$occasion/$verse/$design/$size'
@@ -1199,6 +1202,16 @@ const MilitarySlugRoute = MilitarySlugRouteImport.update({
   path: '/military/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MinuteIndexRoute = MinuteIndexRouteImport.update({
+  id: '/minute/',
+  path: '/minute/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinuteKeyRoute = MinuteKeyRouteImport.update({
+  id: '/minute/$key',
+  path: '/minute/$key',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MonumentsIndexRoute = MonumentsIndexRouteImport.update({
   id: '/monuments/',
   path: '/monuments/',
@@ -1873,6 +1886,11 @@ const CardCupWeekPubSizeRoute = CardCupWeekPubSizeRouteImport.update({
   path: '/card/cup/$week/$pub/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardMinuteKeyFrameSizeRoute = CardMinuteKeyFrameSizeRouteImport.update({
+  id: '/card/minute/$key/$frame/$size',
+  path: '/card/minute/$key/$frame/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardWhereDayCodeSizeRoute = CardWhereDayCodeSizeRouteImport.update({
   id: '/card/where/$day/$code/$size',
   path: '/card/where/$day/$code/$size',
@@ -2038,6 +2056,7 @@ export interface FileRoutesByFullPath {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/minute/$key': typeof MinuteKeyRoute
   '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
@@ -2110,6 +2129,7 @@ export interface FileRoutesByFullPath {
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
+  '/minute/': typeof MinuteIndexRoute
   '/monuments/': typeof MonumentsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
@@ -2212,6 +2232,7 @@ export interface FileRoutesByFullPath {
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
   '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
+  '/card/minute/$key/$frame/$size': typeof CardMinuteKeyFrameSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -2351,6 +2372,7 @@ export interface FileRoutesByTo {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/minute/$key': typeof MinuteKeyRoute
   '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
@@ -2423,6 +2445,7 @@ export interface FileRoutesByTo {
   '/medals': typeof MedalsIndexRoute
   '/medicine': typeof MedicineIndexRoute
   '/military': typeof MilitaryIndexRoute
+  '/minute': typeof MinuteIndexRoute
   '/monuments': typeof MonumentsIndexRoute
   '/myths': typeof MythsIndexRoute
   '/name': typeof NameIndexRoute
@@ -2525,6 +2548,7 @@ export interface FileRoutesByTo {
   '/library/hafez/montasab': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname': typeof LibraryKhayyamNowruznameIndexRoute
   '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
+  '/card/minute/$key/$frame/$size': typeof CardMinuteKeyFrameSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -2667,6 +2691,7 @@ export interface FileRoutesById {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/minute/$key': typeof MinuteKeyRoute
   '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
@@ -2739,6 +2764,7 @@ export interface FileRoutesById {
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
+  '/minute/': typeof MinuteIndexRoute
   '/monuments/': typeof MonumentsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
@@ -2841,6 +2867,7 @@ export interface FileRoutesById {
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
   '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
+  '/card/minute/$key/$frame/$size': typeof CardMinuteKeyFrameSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -2984,6 +3011,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/minute/$key'
     | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
@@ -3056,6 +3084,7 @@ export interface FileRouteTypes {
     | '/medals/'
     | '/medicine/'
     | '/military/'
+    | '/minute/'
     | '/monuments/'
     | '/myths/'
     | '/name/'
@@ -3158,6 +3187,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
     | '/card/cup/$week/$pub/$size'
+    | '/card/minute/$key/$frame/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -3297,6 +3327,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/minute/$key'
     | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
@@ -3369,6 +3400,7 @@ export interface FileRouteTypes {
     | '/medals'
     | '/medicine'
     | '/military'
+    | '/minute'
     | '/monuments'
     | '/myths'
     | '/name'
@@ -3471,6 +3503,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab'
     | '/library/khayyam/nowruzname'
     | '/card/cup/$week/$pub/$size'
+    | '/card/minute/$key/$frame/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -3612,6 +3645,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/minute/$key'
     | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
@@ -3684,6 +3718,7 @@ export interface FileRouteTypes {
     | '/medals/'
     | '/medicine/'
     | '/military/'
+    | '/minute/'
     | '/monuments/'
     | '/myths/'
     | '/name/'
@@ -3786,6 +3821,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
     | '/card/cup/$week/$pub/$size'
+    | '/card/minute/$key/$frame/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -3911,6 +3947,7 @@ export interface RootRouteChildren {
   MedalsSlugRoute: typeof MedalsSlugRoute
   MedicineSlugRoute: typeof MedicineSlugRoute
   MilitarySlugRoute: typeof MilitarySlugRoute
+  MinuteKeyRoute: typeof MinuteKeyRoute
   MonumentsSlugRoute: typeof MonumentsSlugRoute
   MythsSlugRoute: typeof MythsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
@@ -3980,6 +4017,7 @@ export interface RootRouteChildren {
   MedalsIndexRoute: typeof MedalsIndexRoute
   MedicineIndexRoute: typeof MedicineIndexRoute
   MilitaryIndexRoute: typeof MilitaryIndexRoute
+  MinuteIndexRoute: typeof MinuteIndexRoute
   MonumentsIndexRoute: typeof MonumentsIndexRoute
   MythsIndexRoute: typeof MythsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
@@ -4081,6 +4119,7 @@ export interface RootRouteChildren {
   LibraryHafezMontasabIndexRoute: typeof LibraryHafezMontasabIndexRoute
   LibraryKhayyamNowruznameIndexRoute: typeof LibraryKhayyamNowruznameIndexRoute
   CardCupWeekPubSizeRoute: typeof CardCupWeekPubSizeRoute
+  CardMinuteKeyFrameSizeRoute: typeof CardMinuteKeyFrameSizeRoute
   CardWhereDayCodeSizeRoute: typeof CardWhereDayCodeSizeRoute
   GreetingCardOccasionVerseDesignRoute: typeof GreetingCardOccasionVerseDesignRoute
   CardGreetingOccasionVerseDesignSizeRoute: typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -5315,6 +5354,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilitarySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/minute/': {
+      id: '/minute/'
+      path: '/minute'
+      fullPath: '/minute/'
+      preLoaderRoute: typeof MinuteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minute/$key': {
+      id: '/minute/$key'
+      path: '/minute/$key'
+      fullPath: '/minute/$key'
+      preLoaderRoute: typeof MinuteKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/monuments/': {
       id: '/monuments/'
       path: '/monuments'
@@ -6246,6 +6299,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardCupWeekPubSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/minute/$key/$frame/$size': {
+      id: '/card/minute/$key/$frame/$size'
+      path: '/card/minute/$key/$frame/$size'
+      fullPath: '/card/minute/$key/$frame/$size'
+      preLoaderRoute: typeof CardMinuteKeyFrameSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/where/$day/$code/$size': {
       id: '/card/where/$day/$code/$size'
       path: '/card/where/$day/$code/$size'
@@ -6463,6 +6523,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedalsSlugRoute: MedalsSlugRoute,
   MedicineSlugRoute: MedicineSlugRoute,
   MilitarySlugRoute: MilitarySlugRoute,
+  MinuteKeyRoute: MinuteKeyRoute,
   MonumentsSlugRoute: MonumentsSlugRoute,
   MythsSlugRoute: MythsSlugRoute,
   NameSlugRoute: NameSlugRoute,
@@ -6532,6 +6593,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedalsIndexRoute: MedalsIndexRoute,
   MedicineIndexRoute: MedicineIndexRoute,
   MilitaryIndexRoute: MilitaryIndexRoute,
+  MinuteIndexRoute: MinuteIndexRoute,
   MonumentsIndexRoute: MonumentsIndexRoute,
   MythsIndexRoute: MythsIndexRoute,
   NameIndexRoute: NameIndexRoute,
@@ -6633,6 +6695,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryHafezMontasabIndexRoute: LibraryHafezMontasabIndexRoute,
   LibraryKhayyamNowruznameIndexRoute: LibraryKhayyamNowruznameIndexRoute,
   CardCupWeekPubSizeRoute: CardCupWeekPubSizeRoute,
+  CardMinuteKeyFrameSizeRoute: CardMinuteKeyFrameSizeRoute,
   CardWhereDayCodeSizeRoute: CardWhereDayCodeSizeRoute,
   GreetingCardOccasionVerseDesignRoute: GreetingCardOccasionVerseDesignRoute,
   CardGreetingOccasionVerseDesignSizeRoute:
