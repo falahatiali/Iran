@@ -1,7 +1,7 @@
 /* Persian normalization and fuzzy verse matching for Live Moshaereh («مشاعرهٔ زنده»). */
 
 const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g
-const ZWNJ_ZWJ = /[\u200C\u200D\u200E\u200F\uFEFF]/g
+const ZWNJ_ZWJ = /(?:\u200C|\u200D|\u200E|\u200F|\uFEFF)/g
 const NON_PERSIAN = /[^ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی]/g
 const NON_PERSIAN_OR_SPACE = /[^ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی\s]/g
 

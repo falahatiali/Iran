@@ -1,0 +1,84 @@
+/* «مشاعرهٔ زنده»: deep Persian lapis, warm gilded parchment, calligraphy-inspired verse cards. Scoped under .ms. */
+.ms { --lapis: #0e1a33; --lapis-2: #182b52; --gold: #e4b85e; --gold-2: #f7dfa0; --turq: #26a69a; --ivory: #f6efe0; --ink: #17130d; --rose: #c94b63; color: var(--color-ivory); }
+.ms h1, .ms h2, .ms h3, .ms p { margin: 0; }
+.ms a { color: inherit; }
+.ms-landing { max-inline-size: 68rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; }
+.ms-hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding-block: 1.2rem 2.2rem; }
+.ms-hero-text { display: grid; gap: .9rem; }
+.ms-kicker { font-weight: 800; color: var(--gold); }
+.ms-hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 900; color: var(--gold-2); line-height: 1.2; }
+.ms-lede { font-size: 1.1rem; line-height: 2; max-inline-size: 36rem; opacity: .92; }
+.ms-actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.ms-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-block-size: 2.75rem; padding: .45rem 1.25rem; border-radius: 999px; border: 2px solid #0b1222; background: linear-gradient(#f7df9d, #e0af4b); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; box-shadow: 0 3px 0 #0b1222; transition: transform .12s, box-shadow .12s; }
+.ms-btn:hover, .ms-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 5px 0 #0b1222; }
+.ms-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b1222; }
+.ms-btn[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: 0 3px 0 #0b1222; }
+.ms-btn.is-quiet { background: var(--ivory); color: var(--ink); }
+.ms-btn.is-ghost { background: rgba(255, 255, 255, .07); color: var(--ivory); border-color: rgba(228, 184, 94, .42); box-shadow: none; }
+.ms-btn.is-ghost:hover { background: rgba(228, 184, 94, .18); transform: translateY(-1px); box-shadow: none; }
+.ms-btn.is-danger { background: #6b1d2b; color: #fff; border-color: #360c13; }
+.ms-band { padding-block: 2rem; border-block-start: 1px solid rgba(228, 184, 94, .22); }
+.ms-band > h2 { font-size: 1.5rem; font-weight: 900; color: var(--gold-2); margin-block-end: 1rem; }
+.ms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.ms-card { background: linear-gradient(160deg, rgba(24, 43, 82, .85), rgba(14, 26, 51, .95)); border: 1.5px solid rgba(228, 184, 94, .32); border-radius: 1.2rem; padding: 1.2rem; display: grid; gap: .75rem; align-content: start; }
+.ms-card h3 { font-size: 1.15rem; font-weight: 900; color: var(--gold-2); }
+.ms-card p { font-size: .95rem; line-height: 1.95; opacity: .9; }
+.ms-fine { font-size: .86rem; line-height: 1.9; opacity: .8; }
+.ms-chip { min-block-size: 2.3rem; padding: .25rem .85rem; border-radius: 999px; border: 1.5px solid rgba(228, 184, 94, .4); background: rgba(255, 255, 255, .04); color: var(--ivory); font: inherit; font-weight: 700; cursor: pointer; }
+.ms-chip.is-on { background: var(--gold); color: var(--ink); border-color: var(--gold-2); }
+.ms-banner { padding: .7rem 1rem; border-radius: .85rem; background: rgba(228, 184, 94, .14); border: 1px solid rgba(228, 184, 94, .48); text-align: center; font-weight: 700; }
+.ms-banner.is-warn { background: #4d1924; border-color: #ff8a80; }
+
+/* ---- live stage ---- */
+.ms-stage { max-inline-size: 62rem; margin-inline: auto; padding: 1rem 1rem 3.5rem; display: grid; gap: 1.1rem; }
+.ms-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.ms-arena { display: grid; grid-template-columns: minmax(0, 1fr) 18.5rem; gap: 1.2rem; align-items: start; }
+.ms-hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: center; padding: 1rem; border-radius: 1.2rem; background: radial-gradient(circle at 50% 0%, #203766, #101d38 80%); border: 1.5px solid rgba(228, 184, 94, .38); }
+.ms-pbox { display: grid; gap: .3rem; padding: .55rem .75rem; border-radius: .85rem; border: 1.5px solid transparent; }
+.ms-pbox.is-turn { border-color: var(--gold); background: rgba(228, 184, 94, .12); }
+.ms-lives { display: inline-flex; gap: .25rem; font-size: 1rem; }
+.ms-letter-box { display: grid; justify-items: center; gap: .25rem; text-align: center; }
+.ms-timer-wrap { position: relative; inline-size: 5.4rem; block-size: 5.4rem; display: grid; place-items: center; }
+.ms-timer-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ms-timer-bg { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 5; }
+.ms-timer-fg { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .25s; }
+.ms-timer-fg.is-low { stroke: #ff6e6e; }
+.ms-letter { font-size: 2rem; font-weight: 900; color: var(--gold-2); line-height: 1; }
+.ms-sec { font-size: .78rem; opacity: .82; font-weight: 700; }
+
+.ms-stream { display: grid; gap: .7rem; max-block-size: 24rem; overflow-y: auto; padding: .35rem .25rem; }
+.ms-verse-card { padding: .95rem 1.15rem; border-radius: 1.05rem; background: rgba(255, 255, 255, .045); border: 1px solid rgba(228, 184, 94, .22); display: grid; gap: .35rem; }
+.ms-verse-card.is-me { background: rgba(38, 166, 154, .13); border-color: rgba(92, 230, 216, .35); }
+.ms-verse-card.is-opening { background: rgba(228, 184, 94, .11); border-color: rgba(228, 184, 94, .42); }
+.ms-verse-lines { display: grid; gap: .2rem; font-size: 1.06rem; font-weight: 700; line-height: 2; color: var(--ivory); }
+.ms-verse-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; font-size: .82rem; opacity: .78; }
+.ms-verse-meta a { text-decoration: underline; text-underline-offset: 3px; }
+.ms-miss-row { padding: .5rem .9rem; border-radius: .75rem; background: rgba(201, 75, 99, .18); border: 1px dashed rgba(255, 138, 128, .45); font-size: .88rem; text-align: center; }
+
+.ms-composer { display: grid; gap: .7rem; padding: 1rem; border-radius: 1.15rem; background: rgba(14, 26, 51, .92); border: 1.5px solid rgba(228, 184, 94, .35); }
+.ms-input-row { display: flex; gap: .55rem; }
+.ms-input { flex: 1; min-block-size: 2.85rem; padding: .55rem .95rem; border-radius: .85rem; border: 1.5px solid rgba(228, 184, 94, .38); background: rgba(255, 255, 255, .06); color: var(--ivory); font: inherit; font-size: 1rem; }
+.ms-input:focus { outline: none; border-color: var(--gold-2); background: rgba(255, 255, 255, .1); }
+.ms-suggestions { display: grid; gap: .45rem; }
+.ms-sug-btn { text-align: start; padding: .65rem .9rem; border-radius: .85rem; border: 1px solid rgba(228, 184, 94, .3); background: rgba(255, 255, 255, .04); color: var(--ivory); font: inherit; cursor: pointer; display: grid; gap: .15rem; transition: background .12s, border-color .12s; }
+.ms-sug-btn:hover { background: rgba(228, 184, 94, .14); border-color: var(--gold); }
+.ms-sug-meta { font-size: .78rem; color: var(--gold); opacity: .88; }
+
+.ms-share-card { display: grid; gap: .8rem; padding: 1.1rem; border-radius: 1.15rem; background: linear-gradient(155deg, rgba(30, 48, 88, .92), rgba(12, 22, 43, .96)); border: 1.5px solid rgba(228, 184, 94, .48); }
+.ms-share-img { inline-size: 100%; max-inline-size: 22rem; border-radius: .9rem; border: 1px solid rgba(228, 184, 94, .4); margin-inline: auto; display: block; }
+.ms-invite { display: grid; gap: .6rem; padding: 1rem; border-radius: 1rem; background: rgba(38, 166, 154, .14); border: 1.5px solid rgba(92, 230, 216, .45); }
+.ms-invite-url { font-family: ui-monospace, monospace; direction: ltr; font-size: .84rem; padding: .45rem .65rem; border-radius: .6rem; background: rgba(0, 0, 0, .35); overflow-x: auto; white-space: nowrap; }
+.ms-rule { padding: .95rem 1.1rem; border-inline-start: 4px solid var(--gold); background: rgba(255, 255, 255, .04); border-radius: .3rem .9rem .9rem .3rem; }
+.ms-rule h3 { font-size: 1.02rem; font-weight: 900; color: var(--gold-2); margin-block-end: .25rem; }
+.ms-rule p { font-size: .93rem; line-height: 1.95; opacity: .9; }
+.ms-tablewrap { overflow-x: auto; }
+.ms-standings { inline-size: 100%; border-collapse: collapse; font-size: .92rem; }
+.ms-standings th, .ms-standings td { padding: .6rem .75rem; border-block-end: 1px solid rgba(228, 184, 94, .18); text-align: start; }
+.ms-standings tr.is-me { background: rgba(228, 184, 94, .12); }
+@media (max-width: 860px) {
+  .ms-hero { grid-template-columns: 1fr; text-align: center; }
+  .ms-actions { justify-content: center; }
+  .ms-arena { grid-template-columns: 1fr; }
+  .ms-hud { grid-template-columns: 1fr; text-align: center; }
+  .ms-input-row { flex-direction: column; }
+}
