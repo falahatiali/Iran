@@ -107,6 +107,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/seen', label: 'چند درصد ایران را دیده‌ای؟', hint: 'نقشهٔ استان‌هایی که رفته‌ای' },
       { href: '/year', label: 'کارنامهٔ سال', hint: 'یک سال تو با تاریخ ایران' },
       { href: '/class', label: 'کلاس من', hint: 'درس و آزمون برای کلاس، با جدول نمره' },
+      { href: '/minute', label: 'ایران در یک دقیقه', hint: 'استوری هر روز، با عکس و ویدیو' },
       { href: '/cup', label: 'جام جمعه', hint: 'مسابقهٔ زنده، هر جمعه ساعت ۲۱' },
       { href: '/life', label: 'زندگی من کنار تاریخ', hint: 'از سال تولدت تا امروز، سال به سال' },
       { href: '/where', label: 'کجای ایران؟', hint: 'هر روز شکل یک استان؛ پنج حدس' },

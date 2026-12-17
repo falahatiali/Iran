@@ -128,6 +128,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'کلاس من معلم دانش‌آموز درس آزمون تکلیف نمره جدول کلاس مدرسه آموزش teacher class students quiz homework gradebook',
   },
   {
+    key: 'minute', searchable: true,
+    fa: { path: '/minute', label: 'ایران در یک دقیقه', sub: 'استوری هر روز، با خروجی عکس و ویدیو' },
+    keywords: 'ایران در یک دقیقه استوری روزانه ویدیو کوتاه ریلز امروز در تاریخ عکس استوری minute daily story video reel',
+  },
+  {
     key: 'cup', searchable: true,
     fa: { path: '/cup', label: 'جام جمعه', sub: 'مسابقهٔ زنده، هر جمعه ساعت ۲۱' },
     keywords: 'جام جمعه مسابقه زنده هفتگی آزمون تاریخ ایران جمعه شب مدال رقابت همزمان live quiz friday cup',
