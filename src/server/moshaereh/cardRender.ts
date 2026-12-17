@@ -5,7 +5,8 @@ import { getArena } from '../arenaApi'
 import { cardResponse, plainResponse } from '../og/draw'
 
 export async function moshaerehCardResponse(p: { code: string; size: string }): Promise<Response> {
-  if (!isMoshaerehSize(p.size)) return plainResponse(404, 'not found')
+  const size = p.size
+  if (!isMoshaerehSize(size)) return plainResponse(404, 'not found')
   const snap = await (await getArena()).publicSnapshot(p.code)
   if (!snap || snap.game !== 'moshaereh' || !soundMoshaereh(snap.state)) return plainResponse(404, 'not found')
   const st = snap.state
@@ -20,5 +21,5 @@ export async function moshaerehCardResponse(p: { code: string; size: string }): 
     scores: st.scores,
     winner: snap.winner === 0 || snap.winner === 1 ? snap.winner : null,
     verses,
-  }, p.size, measure))
+  }, size, measure))
 }
