@@ -12,7 +12,7 @@ import type { CommentsService } from './comments/service'
 const log = createLogger('arena')
 
 let arenaPromise: Promise<Arena> | null = null
-function arena(): Promise<Arena> {
+export function getArena(): Promise<Arena> {
   arenaPromise ??= (async () => {
     const a = createArena({ store: arenaStore(await openStore(commentsDbUrl())) })
     const sweep = () => a.sweep().catch((e) => log.warn('arena sweep failed', describeError(e)))
@@ -34,7 +34,7 @@ async function player(s: CommentsService): Promise<Player> {
 export const getArenaLobby = createServerFn({ method: 'POST' })
   .validator(v<{ game: string }>())
   .handler(async ({ data }) => guard(async (s) => {
-    const a = await arena()
+    const a = await getArena()
     const u = await current(s)
     const p = u && !u.blocked ? { id: u.id, displayName: u.displayName } : null
     const board = await a.standings(p, data.game)
@@ -44,26 +44,26 @@ export const getArenaLobby = createServerFn({ method: 'POST' })
 
 export const createArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ game: string; mode: string; level?: number }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await arena()).create(await player(s), data) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).create(await player(s), data) } }))
 
 /** open a link: takes the free seat if there is one */
 export const openArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await arena()).join(await player(s), data.code) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).join(await player(s), data.code) } }))
 
 export const getArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string }>())
-  .handler(async ({ data }) => guard(async (s) => ({ view: await (await arena()).view(await player(s), data.code) })))
+  .handler(async ({ data }) => guard(async (s) => ({ view: await (await getArena()).view(await player(s), data.code) })))
 
 export const actArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string; action: unknown }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await arena()).act(await player(s), data.code, data.action) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).act(await player(s), data.code, data.action) } }))
 
 /** Hold the request until the table moves past `version`, for at most twenty seconds; then answer with the new table. */
 export const waitArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string; version: number }>())
   .handler(async ({ data }) => guard(async (s) => {
-    const a = await arena()
+    const a = await getArena()
     const p = await player(s)
     const moved = await a.changed(p, data.code, Number(data.version) || 0, 20_000)
     return moved ? { moved: true as const, view: await a.view(p, data.code) } : { moved: false as const }
@@ -71,10 +71,10 @@ export const waitArenaTable = createServerFn({ method: 'POST' })
 
 export const queueArena = createServerFn({ method: 'POST' })
   .validator(v<{ game: string }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return (await arena()).queue(await player(s), data.game) }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return (await getArena()).queue(await player(s), data.game) }))
 
 export const queueArenaStatus = createServerFn({ method: 'POST' })
-  .handler(async () => guard(async (s) => (await arena()).queueStatus(await player(s))))
+  .handler(async () => guard(async (s) => (await getArena()).queueStatus(await player(s))))
 
 export const queueArenaLeave = createServerFn({ method: 'POST' })
-  .handler(async () => guard(async (s) => { checkCsrf(); await (await arena()).queueLeave(await player(s)); return {} }))
+  .handler(async () => guard(async (s) => { checkCsrf(); await (await getArena()).queueLeave(await player(s)); return {} }))

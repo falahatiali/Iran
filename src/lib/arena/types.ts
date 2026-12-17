@@ -1,12 +1,13 @@
-/* The games arena, as the page sees it: the shapes a table, a player and a standing have on the wire. The rules of a
- * game live beside the game (lib/nard); the lifecycle of a table (seats, links, idle closing, points) lives on the
- * server (server/arena). Nothing here knows how a table is stored. */
+/* The games arena, as the page sees it: the shapes a table, a player and a standing have on the wire. The rules of
+ * each game live beside the game (lib/nard, lib/morris, lib/moshaereh); the lifecycle of a table (seats, links, idle
+ * closing, points) lives on the server (server/arena). Nothing here knows how a table is stored. */
 import type { Move, Seat } from '../nard/rules'
 import type { NardState } from '../nard/game'
 
-export type GameId = 'nard'
+export type GameId = 'nard' | 'morris' | 'moshaereh'
 export type ArenaMode = 'friend' | 'random' | 'bot'
 export type ArenaStatus = 'waiting' | 'playing' | 'over' | 'closed'
+export type ArenaEndReason = 'bear' | 'resign' | 'timeout' | 'idle' | 'win' | 'draw'
 
 /** minutes without a sign of life after which a table is closed (and a player who owes a move forfeits) */
 export const IDLE_MINUTES = 15
@@ -21,7 +22,7 @@ export interface ArenaPlayer {
   award: number | null
 }
 
-export interface ArenaView {
+export interface ArenaView<S = NardState, L = Move> {
   code: string
   game: GameId
   mode: ArenaMode
@@ -34,15 +35,14 @@ export interface ArenaView {
   canJoin: boolean
   players: [ArenaPlayer | null, ArenaPlayer | null]
   version: number
-  /** the server's clock, so the page can show the idle countdown without trusting its own */
+  /** the server's clock, so the page can show countdowns without trusting its own */
   now: number
   /** when the table closes if nobody plays; null once it is over or closed */
   idleAt: number | null
-  endReason: 'bear' | 'resign' | 'timeout' | 'idle' | null
-  /** the whole table state; only for `nard` at the moment */
-  state: NardState
+  endReason: ArenaEndReason | null
+  state: S
   /** the steps the viewer may take now */
-  legal: Move[]
+  legal: L[]
 }
 
 export interface Standing {
@@ -60,7 +60,7 @@ export interface Board3 { all: Standing[]; week: Standing[]; me: { rank: number;
 
 export interface MyGame { code: string; mode: ArenaMode; status: ArenaStatus; opponent: string | null; updatedAt: number; yourTurn: boolean }
 
-/** rank titles by lifetime points: Bozorgmehr is the one the old books name as the maker of the game */
+/** rank titles by lifetime points: Bozorgmehr is the one the old books name as the maker of nard */
 export const TITLES: readonly { at: number; title: string }[] = [
   { at: 0, title: 'نوآموز' },
   { at: 30, title: 'مهره‌چین' },
@@ -70,10 +70,38 @@ export const TITLES: readonly { at: number; title: string }[] = [
   { at: 1200, title: 'استادِ نرد' },
   { at: 2500, title: 'بزرگمهر' },
 ]
-export function titleFor(points: number): { title: string; next: { title: string; at: number } | null } {
+
+export const MORRIS_TITLES: readonly { at: number; title: string }[] = [
+  { at: 0, title: 'نوآموز' },
+  { at: 30, title: 'سنگ‌چین' },
+  { at: 100, title: 'دوزباز' },
+  { at: 250, title: 'ردیف‌ساز' },
+  { at: 600, title: 'پهلوانِ دوز' },
+  { at: 1200, title: 'استادِ دوز' },
+  { at: 2500, title: 'نگهبانِ تخت‌جمشید' },
+]
+
+export const MOSHAEREH_TITLES: readonly { at: number; title: string }[] = [
+  { at: 0, title: 'نوآموز' },
+  { at: 30, title: 'بیت‌خوان' },
+  { at: 100, title: 'سخن‌سنج' },
+  { at: 250, title: 'مشاعره‌گر' },
+  { at: 600, title: 'شیرین‌سخن' },
+  { at: 1200, title: 'استادِ سخن' },
+  { at: 2500, title: 'حافظِ سخن' },
+]
+
+export function titlesFor(game: GameId = 'nard'): readonly { at: number; title: string }[] {
+  if (game === 'morris') return MORRIS_TITLES
+  if (game === 'moshaereh') return MOSHAEREH_TITLES
+  return TITLES
+}
+
+export function titleFor(points: number, game: GameId = 'nard'): { title: string; next: { title: string; at: number } | null } {
+  const list = titlesFor(game)
   let i = 0
-  for (let k = 0; k < TITLES.length; k++) if (points >= TITLES[k].at) i = k
-  return { title: TITLES[i].title, next: TITLES[i + 1] ?? null }
+  for (let k = 0; k < list.length; k++) if (points >= list[k].at) i = k
+  return { title: list[i].title, next: list[i + 1] ?? null }
 }
 
 /** points a win is worth: people give more than the computer, and a bigger win gives more */
