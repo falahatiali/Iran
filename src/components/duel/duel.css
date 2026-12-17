@@ -1,0 +1,55 @@
+/* «دوئل دوستان»: the clock, one question at a time, then the table. */
+.du-root { max-width: 42rem; margin-inline: auto; padding: 0 1rem 5rem; display: grid; gap: 1.2rem; }
+.du-hero { text-align: center; padding: 2.2rem 0 .2rem; }
+.du-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.du-hero h1 { margin-top: .5rem; font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 900; line-height: 1.5; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.du-hero > p:not(.du-kicker) { margin: .7rem auto 0; max-width: 34rem; color: rgb(246 239 225 / .74); line-height: 2; }
+.du-box { display: grid; gap: .9rem; min-width: 0; padding: 1.3rem 1.1rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.du-root a:not(.sc-btn, .du-btn) { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.du-wait { text-align: center; padding: 2rem 0; color: rgb(246 239 225 / .7); }
+.du-meta { font-size: .88rem; line-height: 1.95; color: rgb(246 239 225 / .7); }
+.du-intro { justify-items: center; text-align: center; }
+.du-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-weight: 700; color: rgb(246 239 225 / .88); }
+.du-rules li::before { content: '◆ '; color: var(--color-gold); font-size: .7em; }
+.du-name { display: grid; gap: .35rem; width: min(100%, 20rem); text-align: start; font-size: .85rem; font-weight: 700; color: rgb(246 239 225 / .78); }
+.du-name small { font-weight: 500; color: rgb(246 239 225 / .5); }
+.du-name input { width: 100%; min-height: 3rem; padding: 0 .95rem; border-radius: .9rem; font: inherit; font-size: 1rem; font-weight: 700; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .3); }
+.du-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.6rem; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); cursor: pointer; }
+.du-btn.is-primary { min-width: 11rem; font-size: 1.1rem; color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); box-shadow: 0 14px 30px -16px rgb(242 214 139 / .9); }
+.du-btn[disabled] { opacity: .5; cursor: default; }
+.du-btn:focus-visible, .du-opt:focus-visible, .du-name input:focus-visible, .du-review summary:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+
+.du-clock { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .9rem; }
+.du-time { grid-row: span 2; min-width: 3.2rem; text-align: center; font-size: 2.4rem; font-weight: 900; line-height: 1.1; color: var(--color-gold-bright); font-variant-numeric: tabular-nums; }
+.du-clock[data-low] .du-time { color: #ff8a7a; }
+.du-track { display: block; height: .5rem; border-radius: 999px; background: rgb(246 239 225 / .1); overflow: hidden; }
+.du-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-turquoise-soft), var(--color-gold-bright)); }
+.du-clock[data-low] .du-track i { background: #ff8a7a; }
+.du-count { font-size: .8rem; font-weight: 700; color: rgb(246 239 225 / .6); }
+.du-q { outline: none; font-size: clamp(1.1rem, 4.2vw, 1.4rem); font-weight: 900; line-height: 2; color: var(--color-ivory); }
+.du-opts { display: grid; gap: .55rem; }
+.du-opt { width: 100%; min-height: 3.4rem; padding: .7rem 1rem; border-radius: 1rem; font: inherit; font-weight: 700; line-height: 1.8; text-align: start; color: rgb(246 239 225 / .92); background: rgb(246 239 225 / .04); border: 1px solid rgb(217 180 90 / .22); cursor: pointer; touch-action: manipulation; }
+.du-opt:hover { border-color: rgb(217 180 90 / .6); }
+.du-opt:active { background: rgb(217 180 90 / .13); }
+
+.du-result { text-align: center; }
+.du-big { font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 900; line-height: 1.2; color: var(--color-gold-bright); }
+.du-sub { font-weight: 800; color: rgb(246 239 225 / .85); }
+.du-table { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .4rem; text-align: start; }
+.du-table li { display: grid; grid-template-columns: 2rem 1fr auto auto; align-items: center; gap: .6rem; min-height: 3rem; padding: .4rem .8rem; border-radius: .9rem; border: 1px solid rgb(217 180 90 / .16); background: rgb(246 239 225 / .03); }
+.du-table li.is-mine { border-color: var(--color-gold-bright); background: rgb(217 180 90 / .12); }
+.du-rank { font-weight: 900; color: var(--color-gold); text-align: center; }
+.du-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.du-who em { font-style: normal; font-weight: 500; font-size: .8rem; color: rgb(246 239 225 / .55); }
+.du-score { font-weight: 800; color: var(--color-gold-bright); white-space: nowrap; }
+.du-ms { font-size: .8rem; color: rgb(246 239 225 / .6); white-space: nowrap; }
+.du-review { text-align: start; }
+.du-review summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 800; color: var(--color-turquoise-soft); cursor: pointer; }
+.du-review ol { margin: .4rem 0 0; padding-inline-start: 1.3rem; display: grid; gap: .8rem; }
+.du-rq { font-weight: 800; line-height: 1.9; }
+.du-ra { font-size: .85rem; color: rgb(246 239 225 / .75); }
+.du-review li[data-right="true"] .du-ra b { color: #7fe0b0; }
+.du-review li[data-right="false"] .du-ra b { color: #ff9c8f; }
+.du-rf { font-size: .85rem; line-height: 1.95; color: rgb(246 239 225 / .7); }
+.du-send { justify-items: center; text-align: center; }
+.du-h { font-size: 1.1rem; font-weight: 900; color: var(--color-gold-bright); }

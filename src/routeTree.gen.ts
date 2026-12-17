@@ -93,6 +93,8 @@ import { Route as DebatesIndexRouteImport } from './routes/debates/index'
 import { Route as DebatesSlugRouteImport } from './routes/debates/$slug'
 import { Route as DilemmaIndexRouteImport } from './routes/dilemma/index'
 import { Route as DilemmaSlugRouteImport } from './routes/dilemma/$slug'
+import { Route as DuelIndexRouteImport } from './routes/duel/index'
+import { Route as DuelCodeRouteImport } from './routes/duel/$code'
 import { Route as DynastySlugRouteImport } from './routes/dynasty/$slug'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as EnArchivesRouteImport } from './routes/en/archives'
@@ -232,6 +234,7 @@ import { Route as SeenMapCodeRouteImport } from './routes/seen/map/$code'
 import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
 import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
+import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
 import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CitySlugPosterSizeRouteImport } from './routes/city/$slug/poster/$size'
@@ -668,6 +671,16 @@ const DilemmaIndexRoute = DilemmaIndexRouteImport.update({
 const DilemmaSlugRoute = DilemmaSlugRouteImport.update({
   id: '/dilemma/$slug',
   path: '/dilemma/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuelIndexRoute = DuelIndexRouteImport.update({
+  id: '/duel/',
+  path: '/duel/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuelCodeRoute = DuelCodeRouteImport.update({
+  id: '/duel/$code',
+  path: '/duel/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DynastySlugRoute = DynastySlugRouteImport.update({
@@ -1367,6 +1380,11 @@ const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
   path: '/card/birthday/$md/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardDuelCodeSizeRoute = CardDuelCodeSizeRouteImport.update({
+  id: '/card/duel/$code/$size',
+  path: '/card/duel/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
   id: '/card/seen/$code/$size',
   path: '/card/seen/$code/$size',
@@ -1525,6 +1543,7 @@ export interface FileRoutesByFullPath {
   '/crafts/$slug': typeof CraftsSlugRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
+  '/duel/$code': typeof DuelCodeRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/archives': typeof EnArchivesRoute
@@ -1599,6 +1618,7 @@ export interface FileRoutesByFullPath {
   '/crafts/': typeof CraftsIndexRoute
   '/debates/': typeof DebatesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
+  '/duel/': typeof DuelIndexRoute
   '/everyday/': typeof EverydayIndexRoute
   '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -1680,6 +1700,7 @@ export interface FileRoutesByFullPath {
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -1764,6 +1785,7 @@ export interface FileRoutesByTo {
   '/crafts/$slug': typeof CraftsSlugRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
+  '/duel/$code': typeof DuelCodeRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/archives': typeof EnArchivesRoute
@@ -1838,6 +1860,7 @@ export interface FileRoutesByTo {
   '/crafts': typeof CraftsIndexRoute
   '/debates': typeof DebatesIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
+  '/duel': typeof DuelIndexRoute
   '/everyday': typeof EverydayIndexRoute
   '/faiths': typeof FaithsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
@@ -1919,6 +1942,7 @@ export interface FileRoutesByTo {
   '/library/khayyam': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -2006,6 +2030,7 @@ export interface FileRoutesById {
   '/crafts/$slug': typeof CraftsSlugRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
+  '/duel/$code': typeof DuelCodeRoute
   '/dynasty/$slug': typeof DynastySlugRoute
   '/en/about': typeof EnAboutRoute
   '/en/archives': typeof EnArchivesRoute
@@ -2080,6 +2105,7 @@ export interface FileRoutesById {
   '/crafts/': typeof CraftsIndexRoute
   '/debates/': typeof DebatesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
+  '/duel/': typeof DuelIndexRoute
   '/everyday/': typeof EverydayIndexRoute
   '/faiths/': typeof FaithsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -2161,6 +2187,7 @@ export interface FileRoutesById {
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
@@ -2249,6 +2276,7 @@ export interface FileRouteTypes {
     | '/crafts/$slug'
     | '/debates/$slug'
     | '/dilemma/$slug'
+    | '/duel/$code'
     | '/dynasty/$slug'
     | '/en/about'
     | '/en/archives'
@@ -2323,6 +2351,7 @@ export interface FileRouteTypes {
     | '/crafts/'
     | '/debates/'
     | '/dilemma/'
+    | '/duel/'
     | '/everyday/'
     | '/faiths/'
     | '/festivals/'
@@ -2404,6 +2433,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
+    | '/card/duel/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -2488,6 +2518,7 @@ export interface FileRouteTypes {
     | '/crafts/$slug'
     | '/debates/$slug'
     | '/dilemma/$slug'
+    | '/duel/$code'
     | '/dynasty/$slug'
     | '/en/about'
     | '/en/archives'
@@ -2562,6 +2593,7 @@ export interface FileRouteTypes {
     | '/crafts'
     | '/debates'
     | '/dilemma'
+    | '/duel'
     | '/everyday'
     | '/faiths'
     | '/festivals'
@@ -2643,6 +2675,7 @@ export interface FileRouteTypes {
     | '/library/khayyam'
     | '/library/mantiq-al-tayr'
     | '/card/birthday/$md/$size'
+    | '/card/duel/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -2729,6 +2762,7 @@ export interface FileRouteTypes {
     | '/crafts/$slug'
     | '/debates/$slug'
     | '/dilemma/$slug'
+    | '/duel/$code'
     | '/dynasty/$slug'
     | '/en/about'
     | '/en/archives'
@@ -2803,6 +2837,7 @@ export interface FileRouteTypes {
     | '/crafts/'
     | '/debates/'
     | '/dilemma/'
+    | '/duel/'
     | '/everyday/'
     | '/faiths/'
     | '/festivals/'
@@ -2884,6 +2919,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/card/birthday/$md/$size'
+    | '/card/duel/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/city/$slug/poster/$size'
@@ -2961,6 +2997,7 @@ export interface RootRouteChildren {
   CraftsSlugRoute: typeof CraftsSlugRoute
   DebatesSlugRoute: typeof DebatesSlugRoute
   DilemmaSlugRoute: typeof DilemmaSlugRoute
+  DuelCodeRoute: typeof DuelCodeRoute
   DynastySlugRoute: typeof DynastySlugRoute
   EnAboutRoute: typeof EnAboutRoute
   EnArchivesRoute: typeof EnArchivesRoute
@@ -3032,6 +3069,7 @@ export interface RootRouteChildren {
   CraftsIndexRoute: typeof CraftsIndexRoute
   DebatesIndexRoute: typeof DebatesIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
+  DuelIndexRoute: typeof DuelIndexRoute
   EverydayIndexRoute: typeof EverydayIndexRoute
   FaithsIndexRoute: typeof FaithsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
@@ -3112,6 +3150,7 @@ export interface RootRouteChildren {
   LibraryKhayyamIndexRoute: typeof LibraryKhayyamIndexRoute
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
+  CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
   CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CitySlugPosterSizeRoute: typeof CitySlugPosterSizeRoute
@@ -3718,6 +3757,20 @@ declare module '@tanstack/react-router' {
       path: '/dilemma/$slug'
       fullPath: '/dilemma/$slug'
       preLoaderRoute: typeof DilemmaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duel/': {
+      id: '/duel/'
+      path: '/duel'
+      fullPath: '/duel/'
+      preLoaderRoute: typeof DuelIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duel/$code': {
+      id: '/duel/$code'
+      path: '/duel/$code'
+      fullPath: '/duel/$code'
+      preLoaderRoute: typeof DuelCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dynasty/$slug': {
@@ -4693,6 +4746,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardBirthdayMdSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/duel/$code/$size': {
+      id: '/card/duel/$code/$size'
+      path: '/card/duel/$code/$size'
+      fullPath: '/card/duel/$code/$size'
+      preLoaderRoute: typeof CardDuelCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/seen/$code/$size': {
       id: '/card/seen/$code/$size'
       path: '/card/seen/$code/$size'
@@ -4914,6 +4974,7 @@ const rootRouteChildren: RootRouteChildren = {
   CraftsSlugRoute: CraftsSlugRoute,
   DebatesSlugRoute: DebatesSlugRoute,
   DilemmaSlugRoute: DilemmaSlugRoute,
+  DuelCodeRoute: DuelCodeRoute,
   DynastySlugRoute: DynastySlugRoute,
   EnAboutRoute: EnAboutRoute,
   EnArchivesRoute: EnArchivesRoute,
@@ -4985,6 +5046,7 @@ const rootRouteChildren: RootRouteChildren = {
   CraftsIndexRoute: CraftsIndexRoute,
   DebatesIndexRoute: DebatesIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
+  DuelIndexRoute: DuelIndexRoute,
   EverydayIndexRoute: EverydayIndexRoute,
   FaithsIndexRoute: FaithsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
@@ -5065,6 +5127,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryKhayyamIndexRoute: LibraryKhayyamIndexRoute,
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
+  CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
   CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CitySlugPosterSizeRoute: CitySlugPosterSizeRoute,

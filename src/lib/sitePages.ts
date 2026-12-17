@@ -118,6 +118,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'کارت تبریک کارت پستال تبریک یلدا شب یلدا مبارک شب چله تبریک نوروز عید نوروز مبارک سال نو کارت تبریک با اسم استوری یلدا استوری نوروز شعر حافظ فال greeting card Yalda Nowruz ecard',
   },
   {
+    key: 'duel', searchable: true,
+    fa: { path: '/duel', label: 'دوئل دوستان', sub: 'پنج پرسش در شصت ثانیه، با دوستانت' },
+    keywords: 'دوئل دوستان مسابقه دو نفره چالش دوستانه پرسش تاریخ ایران شصت ثانیه رقابت duel quiz challenge friends',
+  },
+  {
     key: 'seen', searchable: true,
     fa: { path: '/seen', label: 'چند درصد ایران را دیده‌ای؟', sub: 'نقشهٔ استان‌هایی که رفته‌ای' },
     keywords: 'چند درصد ایران را دیده ای نقشه سفر استان هایی که رفته ام ایرانگردی نقشه رنگی ایران سفرهای من میراث جهانی یونسکو travel map Iran provinces visited',

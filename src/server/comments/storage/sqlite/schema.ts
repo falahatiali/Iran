@@ -538,4 +538,29 @@ ALTER TABLE users ADD COLUMN show_favorites INTEGER NOT NULL DEFAULT 1;
 ALTER TABLE users ADD COLUMN show_likes INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE users ADD COLUMN journey_off INTEGER NOT NULL DEFAULT 0`,
   },
+  {
+    // «دوئل دوستان» (docs/duel.md): a duel is a code and the seed of its five questions; a play is one reader's
+    // answers to them. No account is needed: a player is a random key kept in the browser, and a name only when
+    // the reader writes one. Additive (blue/green safe). Old duels are swept by the service.
+    version: 'c0030_duel',
+    up: `
+CREATE TABLE IF NOT EXISTS duels (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL UNIQUE,
+  seed INTEGER NOT NULL,
+  host TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_duels_created ON duels (created_at);
+CREATE TABLE IF NOT EXISTS duel_plays (
+  duel_id INTEGER NOT NULL REFERENCES duels (id) ON DELETE CASCADE,
+  player TEXT NOT NULL,
+  name TEXT,
+  picks TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  ms INTEGER NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (duel_id, player)
+)`,
+  },
 ]

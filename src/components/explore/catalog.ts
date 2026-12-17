@@ -105,6 +105,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     id: 'play', title: 'بازی و ابزار', blurb: 'بازی، آزمون و راهنما، همه از داده‌های خود سایت.',
     links: [
       { href: '/seen', label: 'چند درصد ایران را دیده‌ای؟', hint: 'نقشهٔ استان‌هایی که رفته‌ای' },
+      { href: '/duel', label: 'دوئل دوستان', hint: 'پنج پرسش در شصت ثانیه، با دوستانت' },
       ...PLAY_PAGES.map((m) => ({ href: m.path, label: m.label, hint: m.sub })),
     ],
   },
