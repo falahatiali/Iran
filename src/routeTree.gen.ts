@@ -49,10 +49,12 @@ import { Route as AccountRegisterRouteImport } from './routes/account/register'
 import { Route as AccountResetRouteImport } from './routes/account/reset'
 import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAudienceRouteImport } from './routes/admin/audience'
 import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
 import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
+import { Route as AdminFeaturesRouteImport } from './routes/admin/features'
 import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
 import { Route as AdminPagesRouteImport } from './routes/admin/pages'
 import { Route as AdminReaderRouteImport } from './routes/admin/reader'
@@ -464,6 +466,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminAudienceRoute = AdminAudienceRouteImport.update({
+  id: '/audience',
+  path: '/audience',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminBirthdaysRoute = AdminBirthdaysRouteImport.update({
   id: '/birthdays',
   path: '/birthdays',
@@ -482,6 +489,11 @@ const AdminCommentsRoute = AdminCommentsRouteImport.update({
 const AdminContributionsRoute = AdminContributionsRouteImport.update({
   id: '/contributions',
   path: '/contributions',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminFeaturesRoute = AdminFeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminGanjnamehRoute = AdminGanjnamehRouteImport.update({
@@ -1586,10 +1598,12 @@ export interface FileRoutesByFullPath {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/features': typeof AdminFeaturesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -1840,10 +1854,12 @@ export interface FileRoutesByTo {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/features': typeof AdminFeaturesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -2097,10 +2113,12 @@ export interface FileRoutesById {
   '/account/register': typeof AccountRegisterRoute
   '/account/reset': typeof AccountResetRoute
   '/account/verify': typeof AccountVerifyRoute
+  '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
+  '/admin/features': typeof AdminFeaturesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -2355,10 +2373,12 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/audience'
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/features'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -2609,10 +2629,12 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/audience'
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/features'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -2865,10 +2887,12 @@ export interface FileRouteTypes {
     | '/account/register'
     | '/account/reset'
     | '/account/verify'
+    | '/admin/audience'
     | '/admin/birthdays'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
+    | '/admin/features'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -3607,6 +3631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/audience': {
+      id: '/admin/audience'
+      path: '/audience'
+      fullPath: '/admin/audience'
+      preLoaderRoute: typeof AdminAudienceRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/birthdays': {
       id: '/admin/birthdays'
       path: '/birthdays'
@@ -3633,6 +3664,13 @@ declare module '@tanstack/react-router' {
       path: '/contributions'
       fullPath: '/admin/contributions'
       preLoaderRoute: typeof AdminContributionsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/features': {
+      id: '/admin/features'
+      path: '/features'
+      fullPath: '/admin/features'
+      preLoaderRoute: typeof AdminFeaturesRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/ganjnameh': {
@@ -5109,10 +5147,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteRouteChildren {
+  AdminAudienceRoute: typeof AdminAudienceRoute
   AdminBirthdaysRoute: typeof AdminBirthdaysRoute
   AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminContributionsRoute: typeof AdminContributionsRoute
+  AdminFeaturesRoute: typeof AdminFeaturesRoute
   AdminGanjnamehRoute: typeof AdminGanjnamehRoute
   AdminPagesRoute: typeof AdminPagesRoute
   AdminReaderRoute: typeof AdminReaderRoute
@@ -5123,10 +5163,12 @@ interface AdminRouteRouteChildren {
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAudienceRoute: AdminAudienceRoute,
   AdminBirthdaysRoute: AdminBirthdaysRoute,
   AdminCitiesRoute: AdminCitiesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   AdminContributionsRoute: AdminContributionsRoute,
+  AdminFeaturesRoute: AdminFeaturesRoute,
   AdminGanjnamehRoute: AdminGanjnamehRoute,
   AdminPagesRoute: AdminPagesRoute,
   AdminReaderRoute: AdminReaderRoute,

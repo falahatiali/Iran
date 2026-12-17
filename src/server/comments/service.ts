@@ -452,6 +452,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await db.aiCache.pruneBefore(t)
       await db.retention.pruneSendsBefore(t - LIMITS.sendLogKeep)
       await db.journey.pruneBefore(t - JOURNEY.keep)
+      await db.audience.pruneBefore(t - JOURNEY.keep)
       await db.maintain()
     },
   }

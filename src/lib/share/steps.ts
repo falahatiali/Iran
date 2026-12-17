@@ -4,13 +4,15 @@
  * `addStepSink` (the admin log's `logStep`). Props are ids, counts, scores and sizes only: never a name the reader
  * typed, never free text. Nothing here can throw into a page. */
 import { track } from '../engagement'
+import { logStep } from '../featureSteps'
 
 export type Feature = 'yalda-card' | 'iran-seen' | 'whoami' | 'duel' | 'where-iran' | 'life-line' | 'friday-cup' | 'year-report' | 'my-class' | 'one-minute'
 export type StepProps = Record<string, string | number | boolean>
 export type StepSink = (feature: Feature, step: string, props: StepProps) => void
 
 const STEP = /^[a-z][a-z0-9_-]{0,39}$/
-const sinks: StepSink[] = []
+// the admin's «قدم‌ها» report is always there; it keeps its own consent rule and never throws
+const sinks: StepSink[] = [logStep]
 
 /** Another place the steps should go (the admin log). Returns the way to take it out again. */
 export function addStepSink(sink: StepSink): () => void {

@@ -101,3 +101,32 @@
 .ih-aj-missing { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .ih-aj-missing a, .ih-aj-missing li.ih-c-muted { display: inline-flex; padding: .15rem .65rem; border-radius: 9999px; font-size: .78rem; border: 1px solid rgb(246 239 225 / .15); }
 .ih-aj-missing a:hover { border-color: #d9b45a; color: #f2d68b; }
+
+/* ---------- «مخاطبان» and «قدم‌ها» ---------- */
+.ih-aj-place { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .2rem; min-inline-size: 7rem; }
+.ih-aj-sys { font-size: .76rem; color: rgb(246 239 225 / .62); white-space: nowrap; }
+.ih-aj-ip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; color: #8fd6cf; white-space: nowrap; }
+.ih-aj-ip:hover { text-decoration: underline; }
+.ih-aj-net { display: inline-flex; align-items: center; gap: .35rem; padding: .08rem .55rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; white-space: nowrap; color: rgb(246 239 225 / .8); border: 1px solid rgb(246 239 225 / .22); background: rgb(246 239 225 / .05); }
+.ih-aj-net::before { content: ''; inline-size: .45rem; block-size: .45rem; border-radius: 50%; background: currentColor; }
+.ih-aj-net[data-net='iran'] { color: #7fe0d6; border-color: rgb(31 160 149 / .6); background: rgb(31 160 149 / .12); }
+.ih-aj-net[data-net='iran_vpn'] { color: #f2d68b; border-color: rgb(217 180 90 / .55); background: rgb(217 180 90 / .1); }
+.ih-aj-net[data-net='vpn'] { color: #f3a99a; border-color: rgb(229 115 95 / .55); background: rgb(229 115 95 / .1); }
+.ih-aj-step { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; color: #f6efe1; }
+.ih-aj-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ih-aj-chips button { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.4rem; padding: .2rem .8rem; border-radius: 9999px; font-size: .85rem; color: #f6efe1; background: rgb(217 180 90 / .12); border: 1px solid rgb(217 180 90 / .5); cursor: pointer; }
+.ih-aj-chips button:hover { background: rgb(217 180 90 / .22); }
+.ih-aj-chips small { color: rgb(246 239 225 / .6); }
+.ih-aj-chips i { font-style: normal; font-size: 1.05rem; line-height: 1; color: #f2d68b; }
+.ih-aj-chips .ih-aj-chip-clear { background: none; border-color: rgb(246 239 225 / .25); color: rgb(246 239 225 / .8); }
+.ih-aj-slices, .ih-aj-funnel { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.ih-aj-slices button { inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; padding: .4rem .55rem; border-radius: .7rem; border: 1px solid transparent; background: none; color: inherit; font: inherit; font-size: .88rem; text-align: start; cursor: pointer; }
+.ih-aj-slices button:hover { background: rgb(246 239 225 / .05); }
+.ih-aj-slices button[aria-pressed='true'] { background: rgb(217 180 90 / .1); border-color: rgb(217 180 90 / .5); }
+.ih-aj-slices button:focus-visible { outline: 2px solid #f2d68b; outline-offset: 2px; }
+.ih-aj-funnel li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; padding: .3rem 0; font-size: .88rem; }
+.ih-aj-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .1rem 1.4rem; }
+.ih-aj-facts > div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-block-end: 1px solid rgb(246 239 225 / .08); font-size: .9rem; }
+.ih-aj-facts dt { color: rgb(246 239 225 / .6); white-space: nowrap; }
+.ih-aj-facts dd { margin: 0; text-align: end; min-inline-size: 0; overflow-wrap: anywhere; }
+.ih-admin-panel[data-on] { border-color: rgb(217 180 90 / .55); }

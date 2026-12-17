@@ -2,8 +2,9 @@
  * reader, where the visit began, where it went next and where it ended. Pure of HTTP (server/journeyApi.ts is the edge).
  *
  * What is kept, and what is not:
- *  - a visit is a random id the browser makes for itself and keeps for one browser session; there is no IP, no user
- *    agent, no cookie and no fingerprint in the log, only «phone, tablet or desktop» and the host the visit came from;
+ *  - a visit is a random id the browser makes for itself and keeps for one browser session; the page rows carry no
+ *    address and no cookie. The facts of the visit as a whole (address, place, machine) are kept once, beside it:
+ *    see ./audience.ts;
  *  - the path only, never the query or the hash (a search term or a token never lands here); the admin pages, the
  *    account pages and the reader's own panel are not logged at all;
  *  - a signed-in reader's rows carry the account, go with the account when it is deleted, can be wiped by the reader,
@@ -22,6 +23,7 @@ import { standingFor } from '../accounts/standing'
 import { ADMIN_TIMEZONE, startOfDayInZone } from '../accounts/adminUsers'
 import { dynasties } from '../../data/dynasties'
 import { NOT_A_PLACE } from '../../lib/journeyTypes'
+import { audienceService, factsWire, type Origin } from './audience'
 import type {
   AdminOverview, AdminPage, AdminPages, AdminReader, AdminVisit, AdminVisits, CountRow, Coverage, JourneyPage, MyJourney, NextStep, PageRow, PageTally, StepWire, VisitRow,
 } from '../../lib/journeyTypes'
@@ -102,6 +104,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
     hit.n++
     return hit.n > JOURNEY.perIpHour
   }
+  const audience = audienceService(ctx, { tehranDay, visitRe: JOURNEY.visitRe, path: journeyPath })
   const needUser = (u: SessionUser | null): SessionUser => { if (!u) throw new AppError('unauthorized'); return u }
   const needAdmin = (u: SessionUser | null): SessionUser => { needUser(u); if (!u!.isAdmin) throw new AppError('forbidden'); return u! }
   const span = (days: number) => ({ since: now() - days * DAY, settled: now() - JOURNEY.settle })
@@ -119,11 +122,13 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
   async function visitRows(list: VisitSummary[]): Promise<VisitRow[]> {
     const title = await titler(list.flatMap((v) => [v.entry, v.exit]))
     const people = new Map((await db.users.findByIds([...new Set(list.flatMap((v) => (v.userId != null ? [v.userId] : [])))])).map((u) => [u.id, u]))
+    const facts = await audience.facts(list.map((v) => v.visitId))
     return list.map((v) => {
       const u = v.userId != null ? people.get(v.userId) : undefined
+      const f = facts.get(v.visitId)
       return {
         id: v.visitId, startedAt: v.startedAt, lastAt: v.lastAt, pages: v.pages, ms: v.ms, entry: v.entry, entryTitle: title(v.entry), exit: v.exit, exitTitle: title(v.exit),
-        device: v.device, refHost: v.refHost, reader: u ? { id: u.id, name: u.displayName || u.username || 'خواننده', username: u.username } : null,
+        device: v.device, refHost: v.refHost, reader: u ? { id: u.id, name: u.displayName || u.username || 'خواننده', username: u.username } : null, facts: f ? factsWire(f) : null,
       }
     })
   }
@@ -161,7 +166,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
 
   return {
     /** A page opened (and, in the same call, the page before it left). Never fails the page: a bad ping is dropped. */
-    async logView(user: SessionUser | null, input: unknown, req: RequestFacts): Promise<{ kept: boolean }> {
+    async logView(user: SessionUser | null, input: unknown, req: RequestFacts & Partial<Origin>): Promise<{ kept: boolean }> {
       const i = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
       const visitId = typeof i.v === 'string' && JOURNEY.visitRe.test(i.v) ? i.v : null
       const seq = typeof i.n === 'number' && Number.isInteger(i.n) && i.n >= 0 && i.n < JOURNEY.maxSeq ? i.n : null
@@ -184,6 +189,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       await log.record({
         visitId, seq, userId: user?.id ?? null, path, prevPath: prev, refHost: refHost && refHost !== own ? refHost : null, device, startedAt: t, day: tehranDay(t),
       })
+      await audience.noteVisit(user, visitId, i, device, refHost && refHost !== own ? refHost : null, { ip: req.ip, userAgent: req.userAgent, geo: req.geo })
       return { kept: true }
     },
 
@@ -200,6 +206,12 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       return { kept: true }
     },
 
+    /** A step inside a feature. The same rules as a page: nothing for a reader who turned the log off, nothing in a flood. */
+    async logStep(user: SessionUser | null, input: unknown, req: RequestFacts): Promise<{ kept: boolean }> {
+      if (user?.journeyOff || tooMany(req.ip)) return { kept: false }
+      return audience.noteStep(user, input)
+    },
+
     /* ---------- the reader's own road ---------- */
 
     async myJourney(user: SessionUser | null): Promise<MyJourney> {
@@ -214,7 +226,9 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       return { steps: views.map((v) => step(v, title)), next: views.length === JOURNEY.page ? views[views.length - 1].id : null }
     },
     async clearMyJourney(user: SessionUser | null): Promise<Record<string, never>> {
-      await log.clearReader(needUser(user).id)
+      const id = needUser(user).id
+      await log.clearReader(id)
+      await db.audience.clearReader(id)
       return {}
     },
 
@@ -254,6 +268,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
         active: active.flatMap((a) => { const u = people.get(a.userId); return u ? [{ id: u.id, name: u.displayName || u.username || 'خواننده', username: u.username, views: a.views, ms: a.ms, lastAt: a.lastAt }] : [] }),
         recent: await visitRows(recent),
         queue: { comments: comments.pending, contributions: contributions.length, reports: reports.length },
+        weight: { ...(await db.audience.weight()), keepDays: JOURNEY.keep / DAY },
       }
     },
 
@@ -293,6 +308,11 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       const i = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
       const before = Number(i.before)
       const limit = 25
+      // narrowed by place, machine or address: the facts pick the visits
+      if (i.facts === true) {
+        const hit = await audience.audienceVisitIds(i, limit)
+        return { items: await visitRows(await log.visitsByIds(hit.ids)), next: hit.next }
+      }
       const list = await log.visits({
         before: Number.isFinite(before) && before > 0 ? before : undefined, limit,
         signedIn: i.who === 'readers' ? true : i.who === 'guests' ? false : undefined,
@@ -305,13 +325,14 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       const id = (input as { id?: unknown } | null)?.id
       if (typeof id !== 'string' || !JOURNEY.visitRe.test(id)) throw new AppError('invalid_input')
       const views = await log.visit(id)
-      if (!views.length) return { visit: null, steps: [] }
+      if (!views.length) return { visit: null, steps: [], events: [] }
       const title = await titler(views.map((v) => v.path))
       const [visit] = await visitRows([{
         visitId: id, userId: views.find((v) => v.userId != null)?.userId ?? null, startedAt: views[0].startedAt, lastAt: views[views.length - 1].startedAt, pages: views.length,
         ms: views.reduce((a, v) => a + v.ms, 0), entry: views[0].path, exit: views[views.length - 1].path, device: views[0].device, refHost: views[0].refHost,
       }])
-      return { visit, steps: views.map((v) => step(v, title)) }
+      const events = await audience.eventRows((await db.audience.events({ visitId: id, limit: 200 })).reverse())
+      return { visit, steps: views.map((v) => step(v, title)), events }
     },
 
     /** One reader, for the admin: who they are, what they earned, the pages they opened and the ones they never did. */
@@ -338,6 +359,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
         social: { followers: follows.followers, following: follows.following, posts: posts.posts, comments, favorites: favorites.length, likesGiven: posts.liked },
         totals: mine.totals, days: mine.days, top: mine.top, coverage, visits: await visitRows(visits),
         reading: reading.map((r) => ({ path: r.path, title: r.title, percent: r.percent, updatedAt: r.updatedAt, done: r.completedAt != null })),
+        events: await audience.eventRows(await db.audience.events({ userId: u.id, limit: 40 })),
       }
     },
     async adminReaderSteps(user: SessionUser | null, input: unknown): Promise<JourneyPage> {
@@ -349,5 +371,9 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       const title = await titler(views.map((v) => v.path))
       return { steps: views.map((v) => step(v, title)), next: views.length === JOURNEY.page ? views[views.length - 1].id : null }
     },
+
+    adminAudience: audience.adminAudience,
+    adminFeatures: audience.adminFeatures,
+    adminFeatureEvents: audience.adminFeatureEvents,
   }
 }

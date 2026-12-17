@@ -2,6 +2,21 @@
 
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
+
+## 2026-12-17 — Admin panel in its own dashboard frame (branch, not merged)
+
+**Done in this pass**
+
+- `/admin` no longer renders inside the public site's header and footer. `__root.tsx` gives it a bare frame, and `src/components/admin/AdminShell.tsx` draws the panel's own: a grouped side menu with icons (folds to icons on wide screens, slides over the page on phones), a top bar with breadcrumb, a link back to the site and the admin's account menu, and a footer strip.
+- `src/components/admin/adminShell.css` holds the panel's own dark look, scoped under `.adm`: flat cards with a header line, coloured number cards, blue and green chart marks (checked for colour-blind separation on the card surface). It re-dresses every existing admin page; no page component was rewritten and no CSS framework or icon package was added, so the public pages carry none of it.
+- The overview gained a «سنگینی پایگاه داده» card: file size and the row counts of the log tables (`AudienceRepository.weight()`), with the retention period, so growth is decided on numbers.
+- e2e: `signOutViaMenu` leaves `/admin` first (the site header is not there); `journey-log.spec.ts` opens the side menu on phones.
+
+**Not verified**
+
+- A light mode and a world map card are not built. The map needs country outlines that the repo does not have.
+- Checked with tsc, unit tests (1568), eslint, Persian check, build and the full Playwright suite (637 passed, one registration-step flake that passed on rerun).
+
 ## 2026-12-14 — Shahnameh story page: one reading column
 
 The two sticky side columns (the list of stories on the right, the characters on the left, each with its own scroll
@@ -853,4 +868,21 @@ These passes were committed without a log entry. Each one is listed here with it
 - Lint could not run with the repo's plain `npm run lint` on this machine (other checkouts under the folder confuse the parser); it was run with an explicit project root and is clean.
 
 **Open for the owner:** the privacy paragraph in `/about` does not mention this log. It was not edited; decide whether it should.
+
+
+## 2026-12-17 — Audience report: address, city, device, VPN guess, and steps inside features (branch, not merged)
+
+**Done in this pass**
+
+- `visit_facts` and `feature_events` (migration `c0018_audience`, additive). Each visit keeps its IP address, the country and city Cloudflare gives for it, system and browser, the device's clock zone, language, screen, campaign tags, and a labelled guess whether it is Iran, Iran behind a VPN, another VPN, or abroad.
+- New admin pages `/admin/audience` (press any row to filter; filters live in the address) and `/admin/features` (a funnel per feature and the latest steps). Visit lists and one visit's page show place, machine and address; a reader's file shows their steps.
+- `logStep(feature, step, props?)` in `src/lib/featureSteps.ts` for the new shareable features.
+- Tests: `src/server/journey/audience.test.ts` on both adapters; `e2e/journey-log.spec.ts` opens the two pages.
+
+**Not verified**
+
+- The Cloudflare headers were simulated in tests and screenshots; they were not observed on the live site. Whether `CF-IPCountry` already arrives at the origin, and the exact spelling of city names, will only be seen in production.
+- No feature calls `logStep` yet, so the features page was only seen empty and through service tests.
+
+**Open for the owner:** the `/about` privacy text must change before this is merged (the site now stores IP addresses); cities need «Add visitor location headers» switched on in Cloudflare.
 

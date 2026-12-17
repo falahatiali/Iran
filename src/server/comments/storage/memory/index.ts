@@ -3,6 +3,7 @@ import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { memoryPosts } from './posts'
 import { memoryJourney } from './journey'
+import { memoryAudience } from './audience'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -32,6 +33,7 @@ export function memoryStorage(): Storage {
   const requests: { a: number; b: number; at: number }[] = []
   const agora = memoryPosts(users, follows)
   const journey = memoryJourney()
+  const audience = memoryAudience()
   const contributions: Contribution[] = []
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
@@ -137,6 +139,7 @@ export function memoryStorage(): Storage {
         caravan.delete(id)
         agora.dropUser(id)
         journey.dropUser(id)
+        audience.dropUser(id)
         for (let i = requests.length - 1; i >= 0; i--) if (requests[i].a === id || requests[i].b === id) requests.splice(i, 1)
       },
       async listForAdmin(q) {
@@ -503,6 +506,7 @@ export function memoryStorage(): Storage {
     },
     posts: agora.repo,
     journey: journey.repo,
+    audience: audience.repo,
     async maintain() {},
     close() {},
   }

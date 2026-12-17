@@ -135,6 +135,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function RootLayout() {
   const isEn = useRouterState({ select: (s) => s.location.pathname.startsWith('/en') })
   const miniApp = useRouterState({ select: (s) => isMiniAppPath(s.location.pathname) })
+  const admin = useRouterState({ select: (s) => /^\/admin(?:\/|$)/.test(s.location.pathname) })
   // the Telegram Mini App's own screens draw their own frame: no site header, footer, reading tool or comments
   if (miniApp) {
     return (
@@ -144,6 +145,8 @@ function RootLayout() {
       </>
     )
   }
+  // the admin panel is its own house: its own menu and frame, none of the public site's
+  if (admin) return <main id="main"><Outlet /></main>
   return (
     <>
       <TelegramBridge />

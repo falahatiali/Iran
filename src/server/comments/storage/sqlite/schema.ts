@@ -539,6 +539,53 @@ ALTER TABLE users ADD COLUMN show_likes INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE users ADD COLUMN journey_off INTEGER NOT NULL DEFAULT 0`,
   },
   {
+    // «مخاطبان»: the facts of each visit (address, place, machine, clock) and the steps taken inside a feature
+    version: 'c0018_audience',
+    up: `
+CREATE TABLE IF NOT EXISTS visit_facts (
+  visit_id TEXT PRIMARY KEY,
+  user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+  started_at INTEGER NOT NULL,
+  day TEXT NOT NULL,
+  ip TEXT,
+  country TEXT,
+  region TEXT,
+  city TEXT,
+  ip_zone TEXT,
+  device TEXT NOT NULL DEFAULT '',
+  os TEXT NOT NULL DEFAULT '',
+  os_version TEXT NOT NULL DEFAULT '',
+  browser TEXT NOT NULL DEFAULT '',
+  browser_version TEXT NOT NULL DEFAULT '',
+  zone TEXT,
+  lang TEXT,
+  screen TEXT,
+  net TEXT NOT NULL DEFAULT 'unknown',
+  source TEXT,
+  medium TEXT,
+  campaign TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_visit_facts_time ON visit_facts (started_at);
+CREATE INDEX IF NOT EXISTS idx_visit_facts_place ON visit_facts (country, city, started_at);
+CREATE INDEX IF NOT EXISTS idx_visit_facts_user ON visit_facts (user_id, started_at) WHERE user_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_visit_facts_ip ON visit_facts (ip, started_at) WHERE ip IS NOT NULL;
+CREATE TABLE IF NOT EXISTS feature_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  visit_id TEXT,
+  user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+  feature TEXT NOT NULL,
+  step TEXT NOT NULL,
+  detail TEXT,
+  path TEXT,
+  at INTEGER NOT NULL,
+  day TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_feature_events_feature ON feature_events (feature, at);
+CREATE INDEX IF NOT EXISTS idx_feature_events_time ON feature_events (at);
+CREATE INDEX IF NOT EXISTS idx_feature_events_visit ON feature_events (visit_id) WHERE visit_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_feature_events_user ON feature_events (user_id, at) WHERE user_id IS NOT NULL`,
+  },
+  {
     // «دوئل دوستان» (docs/duel.md): a duel is a code and the seed of its five questions; a play is one reader's
     // answers to them. No account is needed: a player is a random key kept in the browser, and a name only when
     // the reader writes one. Additive (blue/green safe). Old duels are swept by the service.

@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
-import { test as shared, expect } from './fixtures'
+import { test as shared, expect, hydrated } from './fixtures'
 
 export { expect }
 
@@ -127,6 +127,8 @@ export async function openAccountMenu(page: Page) {
 }
 
 export async function signOutViaMenu(page: Page) {
+  // the admin panel has its own frame, without the site's header
+  if (new URL(page.url()).pathname.startsWith('/admin')) { await page.goto('/'); await hydrated(page) }
   await openAccountMenu(page)
   await page.getByRole('menuitem', { name: 'خروج' }).click()
   await expect(accountTrigger(page)).toHaveAccessibleName('ورود یا ثبت‌نام')

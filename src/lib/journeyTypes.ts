@@ -1,5 +1,6 @@
 /* Shapes of «مسیر خواننده» shared by the server and the browser: the reader's own path, and the admin's reports. */
 import type { Standing } from './standing'
+import type { EventWire, VisitFactsWire } from './audience'
 
 /** pages that are a way to somewhere, not a place a reader is sent to or said to love */
 export const NOT_A_PLACE = /^\/(?:$|me$|u\/|anjoman|search|explore$|contribute|account|admin|games\/nard\/|passport$|medals$)/
@@ -19,6 +20,13 @@ export interface ViewPing {
   /** 'mobile' | 'tablet' | 'desktop' */
   d?: string
   e?: LeavePing
+  /** the device's clock zone, language, screen («390x844») and whether it has touch */
+  z?: string
+  l?: string
+  s?: string
+  tc?: boolean
+  /** campaign tags of the first address: utm_source, utm_medium, utm_campaign */
+  u?: { s?: string; m?: string; c?: string }
 }
 export interface LeavePing { n: number; ms: number; sc: number; t?: string }
 
@@ -59,6 +67,8 @@ export interface VisitRow {
   id: string; startedAt: number; lastAt: number; pages: number; ms: number; entry: string; entryTitle: string; exit: string; exitTitle: string
   device: string; refHost: string | null
   reader: { id: number; name: string; username: string | null } | null
+  /** where it came from and on what machine; null for visits older than «مخاطبان» */
+  facts: VisitFactsWire | null
 }
 export interface Totals { views: number; visits: number; readers: number; ms: number; bounces: number; pages: number }
 
@@ -80,6 +90,8 @@ export interface AdminOverview {
   active: { id: number; name: string; username: string | null; views: number; ms: number; lastAt: number }[]
   recent: VisitRow[]
   queue: { comments: number; contributions: number; reports: number }
+  /** how heavy the log has grown: the database file and the rows of the log tables */
+  weight: { bytes: number; pageViews: number; visits: number; events: number; keepDays: number }
 }
 
 export interface AdminPages { days: number; items: PageRow[]; total: number; limit: number; offset: number }
@@ -89,7 +101,7 @@ export interface AdminPage {
   from: CountRow[]; to: CountRow[]
 }
 export interface AdminVisits { items: VisitRow[]; next: number | null }
-export interface AdminVisit { visit: VisitRow | null; steps: StepWire[] }
+export interface AdminVisit { visit: VisitRow | null; steps: StepWire[]; events: EventWire[] }
 
 export interface Coverage { id: string; label: string; total: number; seen: number; missing: { path: string; title: string }[] }
 export interface AdminReader {
@@ -105,4 +117,6 @@ export interface AdminReader {
   coverage: Coverage[]
   visits: VisitRow[]
   reading: { path: string; title: string; percent: number; updatedAt: number; done: boolean }[]
+  /** the reader's latest steps inside features */
+  events: EventWire[]
 }

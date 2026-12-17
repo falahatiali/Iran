@@ -146,6 +146,11 @@ export function journeyRepo(db: Store): JourneyRepository {
       const rows = (await db.all<Row>(`SELECT * FROM page_views WHERE visit_id IN (${marks(ids.length)}) ORDER BY visit_id, seq`, ids)).map(toView)
       return ids.map((id) => summarize(rows.filter((r) => r.visitId === id)))
     },
+    async visitsByIds(ids) {
+      if (!ids.length) return []
+      const rows = (await db.all<Row>(`SELECT * FROM page_views WHERE visit_id IN (${marks(ids.length)}) ORDER BY visit_id, seq`, ids)).map(toView)
+      return ids.flatMap((id) => { const mine = rows.filter((r) => r.visitId === id); return mine.length ? [summarize(mine)] : [] })
+    },
     async visit(visitId) {
       return (await db.all<Row>('SELECT * FROM page_views WHERE visit_id = ? ORDER BY seq', [visitId])).map(toView)
     },

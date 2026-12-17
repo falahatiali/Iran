@@ -2,6 +2,7 @@
  * comings and goings, the visits, one visit step by step, and one reader's whole file. Read-only, behind the gate. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { NET_LABEL, NET_WHY, type EventWire, type Net, type VisitFactsWire } from '../../lib/audience'
 import type { AdminOverview as Overview, AdminPage, AdminPages as Pages, AdminReader as Reader, AdminVisit, CountRow, PageRow, StepWire, Totals, VisitRow } from '../../lib/journeyTypes'
 import { adminOverview, adminPage, adminPages, adminReader, adminReaderSteps, adminVisit, adminVisits } from '../../server/journeyApi'
 import { read } from '../agora/api'
@@ -11,14 +12,14 @@ import { num, timeAgo } from '../comments/strings'
 import '../account/panel.css'
 import './adminJourney.css'
 
-const n = (x: number) => num(x, 'fa')
+export const n = (x: number) => num(x, 'fa')
 const PERIODS: [number, string][] = [[1, 'امروز و دیروز'], [7, '۷ روز'], [30, '۳۰ روز'], [90, '۹۰ روز'], [365, 'یک سال']]
-const DEVICE: Record<string, string> = { mobile: 'گوشی', tablet: 'تبلت', desktop: 'رایانه' }
-const faTime = (ts: number) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short' }).format(ts)
+export const DEVICE: Record<string, string> = { mobile: 'گوشی', tablet: 'تبلت', desktop: 'رایانه' }
+export const faTime = (ts: number) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short' }).format(ts)
 const faDay = (day: string, long?: boolean) => new Intl.DateTimeFormat('fa-IR', long ? { dateStyle: 'full', timeZone: 'UTC' } : { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`))
 const tehranDay = (ms: number) => new Date(ms + 12_600_000).toISOString().slice(0, 10)
 
-function Period({ days, onChange }: { days: number; onChange: (d: number) => void }) {
+export function Period({ days, onChange }: { days: number; onChange: (d: number) => void }) {
   return (
     <div className="ih-p-seg" role="group" aria-label="بازهٔ زمانی">
       {PERIODS.map(([d, l]) => <button key={d} type="button" aria-pressed={days === d} onClick={() => onChange(d)}>{l}</button>)}
@@ -26,19 +27,19 @@ function Period({ days, onChange }: { days: number; onChange: (d: number) => voi
   )
 }
 
-function useReport<T>(load: () => Promise<T | null>, key: string) {
+export function useReport<T>(load: () => Promise<T | null>, key: string) {
   const [data, setData] = useState<T | null | undefined>(undefined)
   const fn = useRef(load)
   fn.current = load
   useEffect(() => { let live = true; setData(undefined); void fn.current().then((d) => { if (live) setData(d) }); return () => { live = false } }, [key])
   return data
 }
-const Waiting = () => <div className="ih-p-skeleton ih-aj-wait" aria-busy="true" />
-const Failed = () => <p className="ih-c-error" role="alert">گزارش نیامد. صفحه را دوباره باز کنید.</p>
+export const Waiting = () => <div className="ih-p-skeleton ih-aj-wait" aria-busy="true" />
+export const Failed = () => <p className="ih-c-error" role="alert">گزارش نیامد. صفحه را دوباره باز کنید.</p>
 
 /* ---------- pieces ---------- */
 
-function Kpi({ label, value, was, text, lowerIsBetter, hint }: { label: string; value: number; was?: number; text?: string; lowerIsBetter?: boolean; hint?: string }) {
+export function Kpi({ label, value, was, text, lowerIsBetter, hint }: { label: string; value: number; was?: number; text?: string; lowerIsBetter?: boolean; hint?: string }) {
   const delta = was != null && was > 0 ? Math.round(((value - was) / was) * 100) : null
   const good = delta == null || delta === 0 ? null : (delta > 0) !== !!lowerIsBetter
   return (
@@ -165,21 +166,72 @@ function PageTable({ rows, caption, cols = 'full' }: { rows: PageRow[]; caption:
 /** a number with a thin bar; the number is the label, so the bar never carries meaning alone */
 const Meter = ({ v, warn }: { v: number; warn?: boolean }) => <span className="ih-aj-meter" data-warn={warn && v >= 60 ? '' : undefined}>{n(Math.round(v))}٪<i><b style={{ inlineSize: `${Math.min(100, v)}%` }} /></i></span>
 
+let regionNames: Intl.DisplayNames | null | undefined
+/** «آلمان» for DE; the code itself when the browser has no name for it */
+export function countryName(code: string | null | undefined): string {
+  if (!code) return ''
+  if (code === 'T1') return 'شبکهٔ تور'
+  if (regionNames === undefined) { try { regionNames = new Intl.DisplayNames(['fa'], { type: 'region' }) } catch { regionNames = null } }
+  try { return regionNames?.of(code) ?? code } catch { return code }
+}
+/** the guess about the connection: always words, the colour only repeats them */
+export function NetBadge({ net }: { net: Net }) {
+  return <span className="ih-aj-net" data-net={net} title={NET_WHY[net]}>{NET_LABEL[net]}</span>
+}
+export function Place({ f }: { f: VisitFactsWire | null }) {
+  if (!f) return <span className="ih-c-muted">—</span>
+  const where = [f.city, countryName(f.country)].filter(Boolean).join('، ')
+  return <span className="ih-aj-place"><bdi>{where || 'نامشخص'}</bdi><NetBadge net={f.net} /></span>
+}
+export function Machine({ f, device }: { f: VisitFactsWire | null; device: string }) {
+  const sys = f ? [f.os && `${f.os}${f.osVersion ? ` ${f.osVersion}` : ''}`, f.browser && `${f.browser}${f.browserVersion ? ` ${f.browserVersion}` : ''}`].filter(Boolean).join(' · ') : ''
+  return <span className="ih-aj-place"><span>{DEVICE[device] ?? device}</span>{sys && <bdi dir="ltr" className="ih-aj-sys">{sys}</bdi>}</span>
+}
+export function Ip({ f }: { f: VisitFactsWire | null }) {
+  return f?.ip ? <Link to="/admin/audience" search={{ ip: f.ip }} className="ih-aj-ip" dir="ltr" title="همهٔ بازدیدها از این نشانی">{f.ip}</Link> : <span className="ih-c-muted">—</span>
+}
+
+/** steps inside features, oldest or newest first as given */
+export function EventTable({ rows, withVisit }: { rows: EventWire[]; withVisit?: boolean }) {
+  if (!rows.length) return <p className="ih-c-muted ih-c-small">قدمی ثبت نشده.</p>
+  return (
+    <div className="ih-admin-table-wrap"><table className="ih-admin-table ih-aj-table">
+      <caption className="sr-only">قدم‌ها در فیچرها</caption>
+      <thead><tr><th scope="col">کی</th><th scope="col">فیچر</th><th scope="col">قدم</th><th scope="col">جزئیات</th>{withVisit && <><th scope="col">چه کسی</th><th scope="col">کجا</th><th scope="col">دستگاه</th><th scope="col">نشانی اینترنتی</th></>}</tr></thead>
+      <tbody>
+        {rows.map((e) => (
+          <tr key={e.id}>
+            <th scope="row">{withVisit && e.visit ? <Link to="/admin/visits" search={{ id: e.visit }} className="ih-c-link" title={faTime(e.at)}>{timeAgo(e.at, 'fa')}</Link> : <span title={faTime(e.at)}>{timeAgo(e.at, 'fa')}</span>}</th>
+            <td><Link to="/admin/features" search={{ f: e.feature }} className="ih-c-link" dir="ltr">{e.feature}</Link></td>
+            <td><bdi dir="ltr" className="ih-aj-step">{e.step}</bdi></td>
+            <td>{e.detail ? <bdi dir="ltr" className="ih-aj-sys">{e.detail}</bdi> : <span className="ih-c-muted">—</span>}</td>
+            {withVisit && <>
+              <td>{e.reader ? <Link to="/admin/reader" search={{ id: e.reader.id }} className="ih-c-link">{e.reader.name}</Link> : <span className="ih-c-muted">مهمان</span>}</td>
+              <td><Place f={e.facts} /></td><td>{e.facts ? <Machine f={e.facts} device="" /> : <span className="ih-c-muted">—</span>}</td><td><Ip f={e.facts} /></td>
+            </>}
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+  )
+}
+
 function Who({ v }: { v: VisitRow }) {
   return v.reader ? <Link to="/admin/reader" search={{ id: v.reader.id }} className="ih-c-link">{v.reader.name}</Link> : <span className="ih-c-muted">مهمان</span>
 }
-function VisitTable({ rows }: { rows: VisitRow[] }) {
+export function VisitTable({ rows }: { rows: VisitRow[] }) {
   if (!rows.length) return <p className="ih-c-muted ih-c-small">هنوز بازدیدی ثبت نشده.</p>
   return (
     <div className="ih-admin-table-wrap"><table className="ih-admin-table ih-aj-table">
       <caption className="sr-only">بازدیدها</caption>
-      <thead><tr><th scope="col">کی</th><th scope="col">چه کسی</th><th scope="col">از کجا آغاز کرد</th><th scope="col">کجا تمام شد</th><th scope="col">صفحه</th><th scope="col">زمان</th><th scope="col">دستگاه</th><th scope="col">از</th></tr></thead>
+      <thead><tr><th scope="col">کی</th><th scope="col">چه کسی</th><th scope="col">کجا</th><th scope="col">دستگاه</th><th scope="col">نشانی اینترنتی</th><th scope="col">صفحهٔ ورود</th><th scope="col">کجا تمام شد</th><th scope="col">صفحه</th><th scope="col">زمان</th><th scope="col">از</th></tr></thead>
       <tbody>
         {rows.map((v) => (
           <tr key={v.id}>
             <th scope="row"><Link to="/admin/visits" search={{ id: v.id }} className="ih-c-link" title={faTime(v.startedAt)}>{timeAgo(v.startedAt, 'fa')}</Link></th>
-            <td><Who v={v} /></td><td><bdi>{v.entryTitle}</bdi></td><td><bdi>{v.exitTitle}</bdi></td>
-            <td>{n(v.pages)}</td><td>{durShort(v.ms)}</td><td>{DEVICE[v.device] ?? v.device}</td><td>{v.refHost ? <bdi dir="ltr">{v.refHost}</bdi> : <span className="ih-c-muted">مستقیم</span>}</td>
+            <td><Who v={v} /></td><td><Place f={v.facts} /></td><td><Machine f={v.facts} device={v.device} /></td><td><Ip f={v.facts} /></td>
+            <td><span className="ih-aj-page"><bdi>{v.entryTitle}</bdi><bdi dir="ltr" className="ih-aj-path">{v.entry}</bdi></span></td><td><bdi>{v.exitTitle}</bdi></td>
+            <td>{n(v.pages)}</td><td>{durShort(v.ms)}</td><td>{v.facts?.campaign ? <bdi dir="ltr" title="کمپین">{v.facts.source ?? ''} / {v.facts.campaign}</bdi> : v.refHost ?? v.facts?.source ? <bdi dir="ltr">{v.refHost ?? v.facts?.source}</bdi> : <span className="ih-c-muted">مستقیم</span>}</td>
           </tr>
         ))}
       </tbody>
@@ -232,9 +284,18 @@ export function AdminOverview() {
               <h3 className="ih-aj-h3">پرکارترین خوانندگان این دوره</h3>
               {o.active.length ? <ol className="ih-aj-active">{o.active.map((a) => <li key={a.id}><Link to="/admin/reader" search={{ id: a.id }}>{a.name}</Link><span>{n(a.views)} صفحه · {durShort(a.ms)} · {timeAgo(a.lastAt, 'fa')}</span></li>)}</ol> : <p className="ih-c-muted ih-c-small">در این دوره عضوی صفحه‌ای باز نکرده.</p>}
             </section>
+            <section className="ih-admin-panel"><h2 className="ih-admin-h2">سنگینی پایگاه داده</h2>
+              <ul className="ih-admin-stats ih-admin-stats-wide">
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value" dir="ltr">{o.weight.bytes ? `${(o.weight.bytes / 1_048_576).toLocaleString('fa-IR', { maximumFractionDigits: 1 })} MB` : '—'}</span><span className="ih-admin-stat-label">حجم فایل</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.pageViews)}</span><span className="ih-admin-stat-label">ردیف بازدید صفحه</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.visits)}</span><span className="ih-admin-stat-label">ردیف نشست</span></li>
+                <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.events)}</span><span className="ih-admin-stat-label">ردیف قدم</span></li>
+              </ul>
+              <p className="ih-c-small ih-c-muted">ردیف‌های لاگ پس از {n(o.weight.keepDays)} روز خودکار پاک می‌شوند تا پایگاه داده سنگین نشود. تا چند میلیون ردیف جای نگرانی نیست.</p>
+            </section>
             <section className="ih-admin-panel ih-aj-wide"><h2 className="ih-admin-h2">تازه‌ترین بازدیدها</h2><VisitTable rows={o.recent} /><p className="ih-aj-more"><Link to="/admin/visits" className="ih-c-link">همهٔ بازدیدها ←</Link></p></section>
           </div>
-          <p className="ih-c-small ih-c-muted">این آمار از لاگ خود سایت است: بدون نشانی اینترنتی و بدون کوکی. کسانی که «ردیابی نکن» را روشن کرده‌اند یا آمار را نپذیرفته‌اند شمرده نمی‌شوند، پس شمارها از گوگل آنالیتیکس کمتر است.</p>
+          <p className="ih-c-small ih-c-muted">این آمار از لاگ خود سایت است. کسانی که «ردیابی نکن» را روشن کرده‌اند یا آمار را نپذیرفته‌اند شمرده نمی‌شوند، پس شمارها از گوگل آنالیتیکس کمتر است. شهر، دستگاه و وی‌پی‌ان در برگهٔ <Link to="/admin/audience" className="ih-c-link">مخاطبان</Link> است.</p>
         </>
       )}
     </div>
@@ -331,8 +392,29 @@ function Road({ steps }: { steps: StepWire[] }) {
   return <StepList steps={steps} forward />
 }
 
+/** everything known about where one visit came from and on what machine */
+function VisitFacts({ f }: { f: VisitFactsWire }) {
+  const rows: [string, React.ReactNode][] = [
+    ['اتصال', <><NetBadge net={f.net} /> <small className="ih-c-muted">{NET_WHY[f.net]}</small></>],
+    ['نشانی اینترنتی', <Ip f={f} />],
+    ['جای نشانی', <bdi>{[f.city, f.region, countryName(f.country)].filter(Boolean).join('، ') || 'نامشخص'}</bdi>],
+    ['ساعت دستگاه', f.zone ? <bdi dir="ltr">{f.zone}</bdi> : '—'],
+    ['سیستم‌عامل', <bdi dir="ltr">{[f.os, f.osVersion].filter(Boolean).join(' ') || '—'}</bdi>],
+    ['مرورگر', <bdi dir="ltr">{[f.browser, f.browserVersion].filter(Boolean).join(' ') || '—'}</bdi>],
+    ['صفحه‌نمایش', f.screen ? <bdi dir="ltr">{f.screen}</bdi> : '—'],
+    ['زبان مرورگر', f.lang ? <bdi dir="ltr">{f.lang}</bdi> : '—'],
+    ['سرچشمه', <bdi dir="ltr">{[f.source, f.medium, f.campaign].filter(Boolean).join(' / ') || 'مستقیم'}</bdi>],
+  ]
+  return (
+    <section className="ih-admin-panel"><h2 className="ih-admin-h2">از کجا و با چه دستگاهی</h2>
+      <dl className="ih-aj-facts">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p className="ih-c-small ih-c-muted">«اتصال» یک حدس است، نه یک واقعیت: از مقایسهٔ کشور نشانی اینترنتی با ساعت دستگاه به دست می‌آید.</p>
+    </section>
+  )
+}
+
 function VisitReport({ id }: { id: string }) {
-  const d = useReport<AdminVisit>(async () => { const r = await read(adminVisit, { id }); return r.ok ? { visit: r.visit, steps: r.steps } : null }, id)
+  const d = useReport<AdminVisit>(async () => { const r = await read(adminVisit, { id }); return r.ok ? { visit: r.visit, steps: r.steps, events: r.events } : null }, id)
   const v = d?.visit
   return (
     <div className="ih-aj" data-testid="admin-visit">
@@ -345,7 +427,9 @@ function VisitReport({ id }: { id: string }) {
             <li className="ih-aj-kpi"><span className="ih-aj-kpi-label">چه کسی</span><b className="ih-aj-kpi-value ih-aj-kpi-text"><Who v={v} /></b><span className="ih-aj-delta"><small>{DEVICE[v.device] ?? v.device}{v.refHost ? ` · از ${v.refHost}` : ' · مستقیم'}</small></span></li>
             <li className="ih-aj-kpi"><span className="ih-aj-kpi-label">آغاز</span><b className="ih-aj-kpi-value ih-aj-kpi-text">{faTime(v.startedAt)}</b><span className="ih-aj-delta"><small>{timeAgo(v.startedAt, 'fa')}</small></span></li>
           </ul>
+          {v.facts && <VisitFacts f={v.facts} />}
           <section className="ih-admin-panel"><h2 className="ih-admin-h2">مسیر</h2><Road steps={d.steps} /></section>
+          <section className="ih-admin-panel"><h2 className="ih-admin-h2">قدم‌ها در فیچرها <small>(به ترتیب زمان)</small></h2><EventTable rows={d.events} /></section>
         </>
       )}
     </div>
@@ -416,6 +500,7 @@ function ReaderFile({ d }: { d: Reader }) {
         </section>
       </div>
       <section className="ih-admin-panel"><h2 className="ih-admin-h2">بازدیدهای اخیر</h2><VisitTable rows={d.visits} /></section>
+      <section className="ih-admin-panel"><h2 className="ih-admin-h2">قدم‌ها در فیچرها <small>(تازه‌ترین در بالا)</small></h2><EventTable rows={d.events} /></section>
       <section className="ih-admin-panel"><h2 className="ih-admin-h2">مسیر، گام به گام <small>(تازه‌ترین در بالا)</small></h2>
         {steps.state === 'loading' ? <Waiting /> : steps.items.length ? <><StepList steps={steps.items} /><More list={steps} /></> : <p className="ih-c-muted ih-c-small">گامی ثبت نشده.</p>}
       </section>
