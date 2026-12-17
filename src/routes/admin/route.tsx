@@ -13,6 +13,8 @@ const NAV = [
   { to: '/admin' as const, label: 'نمای کلی' },
   { to: '/admin/pages' as const, label: 'صفحه‌ها' },
   { to: '/admin/visits' as const, label: 'بازدیدها' },
+  { to: '/admin/audience' as const, label: 'مخاطبان' },
+  { to: '/admin/features' as const, label: 'قدم‌ها' },
   { to: '/admin/users' as const, label: 'کاربران' },
   { to: '/admin/birthdays' as const, label: 'آمار تولدها' },
   { to: '/admin/cities' as const, label: 'درخواست‌های شهرها' },

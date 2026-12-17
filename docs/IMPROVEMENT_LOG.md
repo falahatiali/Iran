@@ -854,3 +854,20 @@ These passes were committed without a log entry. Each one is listed here with it
 
 **Open for the owner:** the privacy paragraph in `/about` does not mention this log. It was not edited; decide whether it should.
 
+
+## 2026-12-17 — Audience report: address, city, device, VPN guess, and steps inside features (branch, not merged)
+
+**Done in this pass**
+
+- `visit_facts` and `feature_events` (migration `c0018_audience`, additive). Each visit keeps its IP address, the country and city Cloudflare gives for it, system and browser, the device's clock zone, language, screen, campaign tags, and a labelled guess whether it is Iran, Iran behind a VPN, another VPN, or abroad.
+- New admin pages `/admin/audience` (press any row to filter; filters live in the address) and `/admin/features` (a funnel per feature and the latest steps). Visit lists and one visit's page show place, machine and address; a reader's file shows their steps.
+- `logStep(feature, step, props?)` in `src/lib/featureSteps.ts` for the new shareable features.
+- Tests: `src/server/journey/audience.test.ts` on both adapters; `e2e/journey-log.spec.ts` opens the two pages.
+
+**Not verified**
+
+- The Cloudflare headers were simulated in tests and screenshots; they were not observed on the live site. Whether `CF-IPCountry` already arrives at the origin, and the exact spelling of city names, will only be seen in production.
+- No feature calls `logStep` yet, so the features page was only seen empty and through service tests.
+
+**Open for the owner:** the `/about` privacy text must change before this is merged (the site now stores IP addresses); cities need «Add visitor location headers» switched on in Cloudflare.
+

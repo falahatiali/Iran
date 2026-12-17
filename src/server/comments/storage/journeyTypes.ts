@@ -102,6 +102,8 @@ export interface JourneyRepository {
   /** newest first; `before` is the start time of the last visit of the page before */
   visits(q: { before?: number; limit: number; userId?: number; signedIn?: boolean }): Promise<VisitSummary[]>
   visit(visitId: string): Promise<PageView[]>
+  /** the visits named, in the order given; a visit with no page left is skipped */
+  visitsByIds(ids: string[]): Promise<VisitSummary[]>
   /** signed-in readers seen since `since`, most pages first */
   activeReaders(q: { since: number; limit: number }): Promise<{ userId: number; views: number; ms: number; lastAt: number }[]>
   /** forgets rows older than `time`; returns how many went */

@@ -143,6 +143,9 @@ export function memoryJourney() {
         .sort((a, b) => b.startedAt - a.startedAt || b.id - a.id).slice(0, q.limit)
       return heads.map((h) => summarize(rows.filter((r) => r.visitId === h.visitId).sort((a, b) => a.seq - b.seq).map(view)))
     },
+    async visitsByIds(ids) {
+      return ids.flatMap((id) => { const mine = rows.filter((r) => r.visitId === id).sort((a, b) => a.seq - b.seq).map(view); return mine.length ? [summarize(mine)] : [] })
+    },
     async visit(visitId) { return rows.filter((r) => r.visitId === visitId).sort((a, b) => a.seq - b.seq).map(view) },
     async activeReaders(q) {
       const m = new Map<number, { views: number; ms: number; lastAt: number }>()

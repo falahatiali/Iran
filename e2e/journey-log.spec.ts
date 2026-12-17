@@ -25,9 +25,10 @@ test('a reader sees their own road, their rank, and can turn the log off', async
   await asNewVisitor(page)
   await allowLog(page)
   await registerAndVerify(page, owner, password, 'رهرو آزمایش')
-  await page.goto('/king/cyrus-ii')
+  // each page's ping must leave before the next page replaces it
+  await page.goto('/king/cyrus-ii', { waitUntil: 'networkidle' })
   await page.mouse.wheel(0, 1500)
-  await page.goto('/dynasty/achaemenids')
+  await page.goto('/dynasty/achaemenids', { waitUntil: 'networkidle' })
   await page.goto('/me?tab=journey')
   await expect(page.getByTestId('standing-card')).toBeVisible()
   await expect(page.getByTestId('rank-chip')).toContainText('رهگذر')
@@ -111,4 +112,15 @@ test('the admin sees the overview, the pages, a visit and one reader’s file', 
   await expect(file.getByText('ثبت مسیر خاموش', { exact: true })).toBeVisible()
   await expect(file.getByText('دیده و ندیده')).toBeVisible()
   await expect(file.getByTestId('journey-steps').locator('a[href="/king/cyrus-ii"]')).toBeVisible()
+
+  // «مخاطبان»: the machines and the connection of the visits; pressing a row narrows the page
+  await page.getByRole('link', { name: 'مخاطبان', exact: true }).click()
+  const aud = page.getByTestId('admin-audience')
+  await expect(aud.getByRole('heading', { name: 'سیستم‌عامل' })).toBeVisible()
+  await expect(aud.getByRole('heading', { name: 'بازدیدهای این گروه' })).toBeVisible()
+  await aud.getByRole('heading', { name: 'دستگاه' }).locator('..').getByRole('button').first().click()
+  await expect(page).toHaveURL(/device=/)
+  await expect(aud.getByRole('list', { name: 'فیلترهای فعال' })).toBeVisible()
+  await page.getByRole('link', { name: 'قدم‌ها', exact: true }).click()
+  await expect(page.getByTestId('admin-features').getByRole('heading', { name: 'قدم‌ها در فیچرها' })).toBeVisible()
 })

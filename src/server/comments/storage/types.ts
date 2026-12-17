@@ -371,6 +371,8 @@ import type { PostRepository } from './postTypes'
 import type { JourneyRepository } from './journeyTypes'
 export * from './postTypes'
 export * from './journeyTypes'
+import type { AudienceRepository } from './audienceTypes'
+export * from './audienceTypes'
 
 /** Everything the comments system persists. One adapter = one implementation of this. */
 export interface Storage {
@@ -398,6 +400,7 @@ export interface Storage {
   cityRequests: CityRequestRepository
   posts: PostRepository
   journey: JourneyRepository
+  audience: AudienceRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
   close(): void

@@ -48,7 +48,20 @@ export function JourneyTracker() {
     writeVisit({ ...visit, prev: pathname })
     let ref: string | undefined
     if (seq === 0) { try { const h = document.referrer ? new URL(document.referrer).host : ''; if (h && h !== location.host) ref = h } catch { /* not a URL */ } }
-    void logView({ data: { v: visit.id, n: seq, p: pathname, r: step.prev ?? undefined, h: ref, d: deviceOf(window.innerWidth), e: end && seq > 0 ? end : undefined } }).catch(() => {})
+    // the visit's own facts ride on every page (a few bytes), so a lost first ping does not lose them
+    let zone: string | undefined, utm: { s?: string; m?: string; c?: string } | undefined
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch { /* old browser */ }
+    if (seq === 0) {
+      try {
+        const q = new URLSearchParams(location.search)
+        const s = q.get('utm_source') ?? undefined, m = q.get('utm_medium') ?? undefined, c = q.get('utm_campaign') ?? undefined
+        if (s || m || c) utm = { s: s?.slice(0, 60), m: m?.slice(0, 60), c: c?.slice(0, 60) }
+      } catch { /* no query */ }
+    }
+    void logView({ data: {
+      v: visit.id, n: seq, p: pathname, r: step.prev ?? undefined, h: ref, d: deviceOf(window.innerWidth), e: end && seq > 0 ? end : undefined,
+      z: zone, l: navigator.language || undefined, s: `${window.screen.width}x${window.screen.height}`, tc: navigator.maxTouchPoints > 0 || undefined, u: utm,
+    } }).catch(() => {})
 
     let ms = 0, scroll = 0, lastActive = now, lastTick = now, title = '', sent = -1
     const measure = () => {

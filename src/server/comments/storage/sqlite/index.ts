@@ -4,6 +4,7 @@ import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, 
 import { commentsDbUrl, openStore, type Store } from './client'
 import { postsRepo } from './posts'
 import { journeyRepo } from './journey'
+import { audienceRepo } from './audience'
 
 type Row = Record<string, unknown>
 const n = (v: unknown) => (v == null ? null : Number(v))
@@ -622,6 +623,7 @@ export function sqliteStorage(db: Store): Storage {
     },
     posts: postsRepo(db),
     journey: journeyRepo(db),
+    audience: audienceRepo(db),
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
       // write-ahead log into the main file without ever waiting on a reader or a writer
