@@ -7,6 +7,8 @@ interface Game { to: string; name: string; tag: string; text: string; hue: strin
 
 /** Order matters: the quick daily ones first, the long road last. */
 export const HUB_GAMES: readonly Game[] = [
+  { to: '/games/moshaereh', name: 'مشاعرهٔ زنده', tag: 'تازه · دو نفره و با ربات', text: 'از گنجینهٔ بیش از ۱۸ هزار بیتِ حافظ، شاهنامه و خیام: با لینک دعوت با دوستت مشاعره کن یا با ربات بنشین و کارت اشتراک بگیر.', hue: 'lapis' },
+  { to: '/games/dooz', name: 'دوز دوازده‌سنگه', tag: 'تازه · دو نفره و با ربات', text: 'بازی کهنِ ۲۴ گره با خط‌های مورب و پروازِ سه سنگ: فوری با ربات بازی کن یا لینک دعوت برای دوستت بفرست.', hue: 'turq' },
   { to: '/ganjnameh', name: 'گنج‌نامه', tag: 'معما · هفت خان', text: 'از درِ خانه‌ات تا دل کوهِ الوند: چهل‌ونه ایستگاه و معماهایی که برای هر مسافر تازه ساخته می‌شود.', hue: 'gold' },
   { to: '/chistan', name: 'چیستان تاریخ', tag: 'هر روز · شش سرنخ', text: 'فرمانروایی پنهان است. با هر سرنخ یک شمع روشن می‌شود؛ چند شمع لازم داری تا او را بشناسی؟', hue: 'turq' },
   { to: '/quiz', name: 'آزمونک روز', tag: 'هر روز · یک پرسش', text: 'سالِ رویداد را حدس بزن و ببین چقدر به تاریخ نزدیکی.', hue: 'lapis' },

@@ -220,6 +220,10 @@ import { Route as EnKingSlugRouteImport } from './routes/en/king/$slug'
 import { Route as EnPlaceSlugRouteImport } from './routes/en/place/$slug'
 import { Route as EventDey1404IndexRouteImport } from './routes/event/dey-1404/index'
 import { Route as EventDey1404ProvinceRouteImport } from './routes/event/dey-1404/$province'
+import { Route as GamesDoozIndexRouteImport } from './routes/games/dooz/index'
+import { Route as GamesDoozCodeRouteImport } from './routes/games/dooz/$code'
+import { Route as GamesMoshaerehIndexRouteImport } from './routes/games/moshaereh/index'
+import { Route as GamesMoshaerehCodeRouteImport } from './routes/games/moshaereh/$code'
 import { Route as GamesNardIndexRouteImport } from './routes/games/nard/index'
 import { Route as GamesNardCodeRouteImport } from './routes/games/nard/$code'
 import { Route as LibraryBustanIndexRouteImport } from './routes/library/bustan/index'
@@ -247,6 +251,7 @@ import { Route as YearRCodeRouteImport } from './routes/year/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
 import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
 import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
+import { Route as CardMoshaerehCodeSizeRouteImport } from './routes/card/moshaereh/$code/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
 import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CardYearCodeSizeRouteImport } from './routes/card/year/$code/$size'
@@ -1323,6 +1328,26 @@ const EventDey1404ProvinceRoute = EventDey1404ProvinceRouteImport.update({
   path: '/event/dey-1404/$province',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesDoozIndexRoute = GamesDoozIndexRouteImport.update({
+  id: '/games/dooz/',
+  path: '/games/dooz/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesDoozCodeRoute = GamesDoozCodeRouteImport.update({
+  id: '/games/dooz/$code',
+  path: '/games/dooz/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesMoshaerehIndexRoute = GamesMoshaerehIndexRouteImport.update({
+  id: '/games/moshaereh/',
+  path: '/games/moshaereh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesMoshaerehCodeRoute = GamesMoshaerehCodeRouteImport.update({
+  id: '/games/moshaereh/$code',
+  path: '/games/moshaereh/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesNardIndexRoute = GamesNardIndexRouteImport.update({
   id: '/games/nard/',
   path: '/games/nard/',
@@ -1458,6 +1483,11 @@ const CardDuelCodeSizeRoute = CardDuelCodeSizeRouteImport.update({
 const CardLifeYearSizeRoute = CardLifeYearSizeRouteImport.update({
   id: '/card/life/$year/$size',
   path: '/card/life/$year/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardMoshaerehCodeSizeRoute = CardMoshaerehCodeSizeRouteImport.update({
+  id: '/card/moshaereh/$code/$size',
+  path: '/card/moshaereh/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
@@ -1773,6 +1803,8 @@ export interface FileRoutesByFullPath {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/dooz/$code': typeof GamesDoozCodeRoute
+  '/games/moshaereh/$code': typeof GamesMoshaerehCodeRoute
   '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
@@ -1794,6 +1826,8 @@ export interface FileRoutesByFullPath {
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/dooz/': typeof GamesDoozIndexRoute
+  '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
@@ -1803,6 +1837,7 @@ export interface FileRoutesByFullPath {
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
+  '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2030,6 +2065,8 @@ export interface FileRoutesByTo {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/dooz/$code': typeof GamesDoozCodeRoute
+  '/games/moshaereh/$code': typeof GamesMoshaerehCodeRoute
   '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
@@ -2051,6 +2088,8 @@ export interface FileRoutesByTo {
   '/account/google': typeof AccountGoogleIndexRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
+  '/games/dooz': typeof GamesDoozIndexRoute
+  '/games/moshaereh': typeof GamesMoshaerehIndexRoute
   '/games/nard': typeof GamesNardIndexRoute
   '/library/bustan': typeof LibraryBustanIndexRoute
   '/library/golestan': typeof LibraryGolestanIndexRoute
@@ -2060,6 +2099,7 @@ export interface FileRoutesByTo {
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
+  '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2290,6 +2330,8 @@ export interface FileRoutesById {
   '/en/king/$slug': typeof EnKingSlugRoute
   '/en/place/$slug': typeof EnPlaceSlugRoute
   '/event/dey-1404/$province': typeof EventDey1404ProvinceRoute
+  '/games/dooz/$code': typeof GamesDoozCodeRoute
+  '/games/moshaereh/$code': typeof GamesMoshaerehCodeRoute
   '/games/nard/$code': typeof GamesNardCodeRoute
   '/library/hafez/about': typeof LibraryHafezAboutRoute
   '/library/hafez/masnavi': typeof LibraryHafezMasnaviRoute
@@ -2311,6 +2353,8 @@ export interface FileRoutesById {
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/dooz/': typeof GamesDoozIndexRoute
+  '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
@@ -2320,6 +2364,7 @@ export interface FileRoutesById {
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
+  '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2551,6 +2596,8 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/dooz/$code'
+    | '/games/moshaereh/$code'
     | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
@@ -2572,6 +2619,8 @@ export interface FileRouteTypes {
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/dooz/'
+    | '/games/moshaereh/'
     | '/games/nard/'
     | '/library/bustan/'
     | '/library/golestan/'
@@ -2581,6 +2630,7 @@ export interface FileRouteTypes {
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
+    | '/card/moshaereh/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -2808,6 +2858,8 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/dooz/$code'
+    | '/games/moshaereh/$code'
     | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
@@ -2829,6 +2881,8 @@ export interface FileRouteTypes {
     | '/account/google'
     | '/city/$slug'
     | '/event/dey-1404'
+    | '/games/dooz'
+    | '/games/moshaereh'
     | '/games/nard'
     | '/library/bustan'
     | '/library/golestan'
@@ -2838,6 +2892,7 @@ export interface FileRouteTypes {
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
+    | '/card/moshaereh/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3067,6 +3122,8 @@ export interface FileRouteTypes {
     | '/en/king/$slug'
     | '/en/place/$slug'
     | '/event/dey-1404/$province'
+    | '/games/dooz/$code'
+    | '/games/moshaereh/$code'
     | '/games/nard/$code'
     | '/library/hafez/about'
     | '/library/hafez/masnavi'
@@ -3088,6 +3145,8 @@ export interface FileRouteTypes {
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/dooz/'
+    | '/games/moshaereh/'
     | '/games/nard/'
     | '/library/bustan/'
     | '/library/golestan/'
@@ -3097,6 +3156,7 @@ export interface FileRouteTypes {
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
+    | '/card/moshaereh/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3310,6 +3370,8 @@ export interface RootRouteChildren {
   EnKingSlugRoute: typeof EnKingSlugRoute
   EnPlaceSlugRoute: typeof EnPlaceSlugRoute
   EventDey1404ProvinceRoute: typeof EventDey1404ProvinceRoute
+  GamesDoozCodeRoute: typeof GamesDoozCodeRoute
+  GamesMoshaerehCodeRoute: typeof GamesMoshaerehCodeRoute
   GamesNardCodeRoute: typeof GamesNardCodeRoute
   LibraryHafezAboutRoute: typeof LibraryHafezAboutRoute
   LibraryHafezMasnaviRoute: typeof LibraryHafezMasnaviRoute
@@ -3331,6 +3393,8 @@ export interface RootRouteChildren {
   AccountGoogleIndexRoute: typeof AccountGoogleIndexRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
+  GamesDoozIndexRoute: typeof GamesDoozIndexRoute
+  GamesMoshaerehIndexRoute: typeof GamesMoshaerehIndexRoute
   GamesNardIndexRoute: typeof GamesNardIndexRoute
   LibraryBustanIndexRoute: typeof LibraryBustanIndexRoute
   LibraryGolestanIndexRoute: typeof LibraryGolestanIndexRoute
@@ -3340,6 +3404,7 @@ export interface RootRouteChildren {
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
   CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
+  CardMoshaerehCodeSizeRoute: typeof CardMoshaerehCodeSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
   CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CardYearCodeSizeRoute: typeof CardYearCodeSizeRoute
@@ -4840,6 +4905,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventDey1404ProvinceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/dooz/': {
+      id: '/games/dooz/'
+      path: '/games/dooz'
+      fullPath: '/games/dooz/'
+      preLoaderRoute: typeof GamesDoozIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/dooz/$code': {
+      id: '/games/dooz/$code'
+      path: '/games/dooz/$code'
+      fullPath: '/games/dooz/$code'
+      preLoaderRoute: typeof GamesDoozCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/moshaereh/': {
+      id: '/games/moshaereh/'
+      path: '/games/moshaereh'
+      fullPath: '/games/moshaereh/'
+      preLoaderRoute: typeof GamesMoshaerehIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/moshaereh/$code': {
+      id: '/games/moshaereh/$code'
+      path: '/games/moshaereh/$code'
+      fullPath: '/games/moshaereh/$code'
+      preLoaderRoute: typeof GamesMoshaerehCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/nard/': {
       id: '/games/nard/'
       path: '/games/nard'
@@ -5027,6 +5120,13 @@ declare module '@tanstack/react-router' {
       path: '/card/life/$year/$size'
       fullPath: '/card/life/$year/$size'
       preLoaderRoute: typeof CardLifeYearSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/card/moshaereh/$code/$size': {
+      id: '/card/moshaereh/$code/$size'
+      path: '/card/moshaereh/$code/$size'
+      fullPath: '/card/moshaereh/$code/$size'
+      preLoaderRoute: typeof CardMoshaerehCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/card/seen/$code/$size': {
@@ -5410,6 +5510,8 @@ const rootRouteChildren: RootRouteChildren = {
   EnKingSlugRoute: EnKingSlugRoute,
   EnPlaceSlugRoute: EnPlaceSlugRoute,
   EventDey1404ProvinceRoute: EventDey1404ProvinceRoute,
+  GamesDoozCodeRoute: GamesDoozCodeRoute,
+  GamesMoshaerehCodeRoute: GamesMoshaerehCodeRoute,
   GamesNardCodeRoute: GamesNardCodeRoute,
   LibraryHafezAboutRoute: LibraryHafezAboutRoute,
   LibraryHafezMasnaviRoute: LibraryHafezMasnaviRoute,
@@ -5431,6 +5533,8 @@ const rootRouteChildren: RootRouteChildren = {
   AccountGoogleIndexRoute: AccountGoogleIndexRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
+  GamesDoozIndexRoute: GamesDoozIndexRoute,
+  GamesMoshaerehIndexRoute: GamesMoshaerehIndexRoute,
   GamesNardIndexRoute: GamesNardIndexRoute,
   LibraryBustanIndexRoute: LibraryBustanIndexRoute,
   LibraryGolestanIndexRoute: LibraryGolestanIndexRoute,
@@ -5440,6 +5544,7 @@ const rootRouteChildren: RootRouteChildren = {
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
   CardLifeYearSizeRoute: CardLifeYearSizeRoute,
+  CardMoshaerehCodeSizeRoute: CardMoshaerehCodeSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
   CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CardYearCodeSizeRoute: CardYearCodeSizeRoute,
@@ -5464,12 +5569,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

@@ -14,6 +14,8 @@ import { cityPosterJobs, genericCityPosterJob } from '../src/lib/city/posterMode
 import { tehranToday } from '../src/data/festivals/upcoming'
 import { nameCards, nameCoverCard } from '../src/server/names/og'
 import { nardCard } from '../src/data/nard/og'
+import { morrisCard } from '../src/data/morris/og'
+import { moshaerehCard } from '../src/data/moshaereh/og'
 import { NAME_CARD_LAYOUT, SHARE_SIZES, nameCardSvg, nameShareSvg } from '../src/lib/og/nameCard'
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -38,7 +40,7 @@ async function main() {
   const ghazals = readJson<{ ghazals: GhazalIndexEntry[] }>('src/data/library/hafez/text/index.json').ghazals
   const bustan = readJson<SaadiIndex>('src/data/library/saadi/text/bustan/index.json')
   const golestan = readJson<SaadiIndex>('src/data/library/saadi/text/golestan/index.json')
-  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...(await birthdayCards(tehranToday(new Date()))), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards(), nameCoverCard(), nardCard()]
+  const cards: OgCard[] = [...historyCards(), ...libraryCards(ghazals, bustan, golestan), ...(await birthdayCards(tehranToday(new Date()))), ...twinCards(tehranToday(new Date())), compareCard(), ...passportCards(), nameCoverCard(), nardCard(), morrisCard(), moshaerehCard()]
 
   const manifestFile = path.join(outDir, 'manifest.json')
   const old: Record<string, string> = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {}
