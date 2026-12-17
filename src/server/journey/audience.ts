@@ -11,7 +11,6 @@
  *  - the campaign tags of the first address (utm_source, utm_medium, utm_campaign), or the host the visit came from.
  *
  * The same opt-outs as the journey log apply (the edge and the browser drop the call before it gets here). */
-import { AppError } from '../comments/errors'
 import { cleanLine } from '../comments/sanitize'
 import type { FactsFilter, FeatureEvent, VisitFacts } from '../comments/storage/types'
 import type { SessionUser } from '../comments/service'
@@ -21,6 +20,7 @@ import {
   FEATURE_RE, guessNet, NETS, STEP_RE,
   type AdminAudience, type AdminFeatures, type AudienceFilter, type EventWire, type FeatureEvents, type FeatureRow, type Net, type Slice, type VisitFactsWire,
 } from '../../lib/audience'
+import { needPermission } from '../accounts/staff'
 
 const DAY = 86_400_000
 /** what the edge knows about the request, beyond the journey ping itself */
@@ -85,7 +85,7 @@ export function flatProps(raw: unknown): string | null {
 export function audienceService(ctx: Pick<AccountContext, 'db' | 'now'>, rules: { tehranDay: (ms: number) => string; visitRe: RegExp; path: (raw: unknown) => string | null }) {
   const { db, now } = ctx
   const aud = db.audience
-  const needAdmin = (u: SessionUser | null): SessionUser => { if (!u) throw new AppError('unauthorized'); if (!u.isAdmin) throw new AppError('forbidden'); return u }
+  const needAdmin = (u: SessionUser | null): SessionUser => needPermission(u, 'analytics.view')
   const daysOf = (v: unknown) => ([1, 7, 30, 90, 365] as const).find((d) => d === v) ?? 30
   const slices = (list: { value: string; visits: number; people: number }[], all: number): Slice[] => list.map((x) => ({ ...x, share: all > 0 ? Math.round((x.visits / all) * 100) : 0 }))
 

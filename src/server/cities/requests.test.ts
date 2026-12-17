@@ -33,7 +33,7 @@ test('the admin report needs an admin', async () => {
   const { log } = make()
   await assert.rejects(log.cityReport(null), /unauthorized/)
   await assert.rejects(log.cityReport({ isAdmin: false } as never), /forbidden/)
-  const r = await log.cityReport({ isAdmin: true } as never)
+  const r = await log.cityReport({ isAdmin: true, staff: { role: 'admin', permissions: ['analytics.view'], source: 'env' } } as never)
   assert.deepEqual(r.totals, { views: 0, unmatched: 0 })
 })
 

@@ -1,7 +1,8 @@
-/* The registered-readers list for the admin panel. Admins are the emails in ADMIN_EMAILS, not a database column. */
-import { AppError } from '../comments/errors'
+/* The registered-readers list for the admin panel, with each reader's panel role (server/accounts/staff.ts). */
 import type { SessionUser } from '../comments/service'
-import type { AdminUserList } from '../../lib/adminTypes'
+import type { AdminUserList, AdminUserStatus } from '../../lib/adminTypes'
+import { isFullAdmin } from '../../lib/staff'
+import { needPermission, resolveStaff } from './staff'
 import type { AccountContext } from './context'
 
 const DAY = 86_400_000
@@ -24,28 +25,33 @@ export function startOfDayInZone(now: number, timeZone: string): number {
 
 export function adminUsers(ctx: AccountContext) {
   const { db, config, now } = ctx
-  const isAdminEmail = (email: string) => config.adminEmails.has(email)
+  const STATUSES: AdminUserStatus[] = ['blocked', 'verified', 'unverified']
 
   return {
-    async listRegisteredUsers(user: SessionUser | null, q: { search?: unknown; limit?: unknown; offset?: unknown } = {}): Promise<AdminUserList> {
-      if (!user) throw new AppError('unauthorized')
-      if (!user.isAdmin) throw new AppError('forbidden')
+    async listRegisteredUsers(user: SessionUser | null, q: { search?: unknown; status?: unknown; limit?: unknown; offset?: unknown } = {}): Promise<AdminUserList> {
+      needPermission(user, 'users.view')
+      const status = STATUSES.find((s) => s === q.status)
       const search = typeof q.search === 'string' ? q.search.trim().slice(0, SEARCH_MAX) : ''
       const limit = Math.min(PAGE_MAX, Math.max(1, Number(q.limit) || PAGE))
       const offset = Math.max(0, Math.floor(Number(q.offset) || 0))
       const t = now()
       const today = startOfDayInZone(t, ADMIN_TIMEZONE)
       const filter = search || undefined
+      const narrowed = !!filter || !!status
       const [items, matched, all, todayCount, last7d, last30d] = await Promise.all([
-        db.users.listForAdmin({ search: filter, limit, offset }),
-        db.users.countForAdmin({ search: filter }),
-        filter ? db.users.countForAdmin() : Promise.resolve(null),
+        db.users.listForAdmin({ search: filter, status, limit, offset }),
+        db.users.countForAdmin({ search: filter, status }),
+        narrowed ? db.users.countForAdmin() : Promise.resolve(null),
         db.users.countForAdmin({ createdSince: today }),
         db.users.countForAdmin({ createdSince: t - 7 * DAY }),
         db.users.countForAdmin({ createdSince: t - 30 * DAY }),
       ])
+      const rows = await db.staff.getMany(items.map((r) => r.id))
       return {
-        items: items.map((row) => ({ ...row, isAdmin: isAdminEmail(row.email) })),
+        items: items.map((row) => {
+          const staff = resolveStaff(row.email, rows.get(row.id) ?? null, config)
+          return { ...row, isAdmin: isFullAdmin(staff), role: staff?.role ?? null }
+        }),
         total: matched, limit, offset,
         stats: { total: all ?? matched, today: todayCount, last7d, last30d },
       }

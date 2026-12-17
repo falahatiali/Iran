@@ -12,6 +12,7 @@ import { isShareMethod } from '../../lib/birthday/share'
 import { parseUserAgent } from '../../lib/userAgent'
 import type { AdminBirthdayRow, BirthdayClientFacts, BirthdayReport } from '../../lib/birthday/types'
 import { toJalali } from '../../data/festivals/calendar'
+import { needPermission } from '../accounts/staff'
 
 const DAY = 86_400_000
 const HOUR = 3_600_000
@@ -103,10 +104,7 @@ export function birthdayLookups(ctx: AccountContext) {
   const { db, rl, ipKey, now } = ctx
   /** the device cookie, keyed like an IP but in its own namespace (an IP never starts with "device:") */
   const visitorKey = (deviceId: string) => ipKey(`device:${deviceId}`)
-  const admin = (user: SessionUser | null) => {
-    if (!user) throw new AppError('unauthorized')
-    if (!user.isAdmin) throw new AppError('forbidden')
-  }
+  const admin = (user: SessionUser | null) => { needPermission(user, 'analytics.view') }
 
   return {
     /** Stores one lookup. Bots, an invalid date and a visitor over the hourly limit store nothing (and say so with id null). */

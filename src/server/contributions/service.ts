@@ -8,6 +8,7 @@ import type { AccountContext } from '../accounts/context'
 import type { Contribution, ContributionStatus } from '../comments/storage/types'
 import { cleanProposal, LIMITS, tidy } from '../../lib/contributions/rules'
 import { adminMail, decidedMail, receivedMail } from './mails'
+import { needPermission } from '../accounts/staff'
 
 const DAY = 86_400_000
 const LIST_MAX = 100
@@ -27,11 +28,7 @@ const wire = (c: Contribution): ContributionWire => ({
 export function contributionsService(ctx: Pick<AccountContext, 'db' | 'now' | 'mailer' | 'config' | 'notify'>) {
   const { db, now, mailer, config, notify } = ctx
   const mailOn = () => mailer.name !== 'disabled'
-  const requireAdmin = (u: SessionUser | null): SessionUser => {
-    if (!u) throw new AppError('unauthorized')
-    if (!u.isAdmin) throw new AppError('forbidden')
-    return u
-  }
+  const requireAdmin = (u: SessionUser | null): SessionUser => needPermission(u, 'content.manage')
 
   return {
     /** Stores a proposal and sends the receipt (and a heads-up to the admins). */

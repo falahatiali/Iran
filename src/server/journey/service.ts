@@ -27,6 +27,7 @@ import { audienceService, factsWire, type Origin } from './audience'
 import type {
   AdminOverview, AdminPage, AdminPages, AdminReader, AdminVisit, AdminVisits, CountRow, Coverage, JourneyPage, MyJourney, NextStep, PageRow, PageTally, StepWire, VisitRow,
 } from '../../lib/journeyTypes'
+import { needPermission } from '../accounts/staff'
 
 const MIN = 60_000
 const DAY = 86_400_000
@@ -106,7 +107,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
   }
   const audience = audienceService(ctx, { tehranDay, visitRe: JOURNEY.visitRe, path: journeyPath })
   const needUser = (u: SessionUser | null): SessionUser => { if (!u) throw new AppError('unauthorized'); return u }
-  const needAdmin = (u: SessionUser | null): SessionUser => { needUser(u); if (!u!.isAdmin) throw new AppError('forbidden'); return u! }
+  const needAdmin = (u: SessionUser | null): SessionUser => needPermission(u, 'analytics.view')
   const span = (days: number) => ({ since: now() - days * DAY, settled: now() - JOURNEY.settle })
   const daysOf = (v: unknown) => ([1, 7, 30, 90, 365] as const).find((d) => d === v) ?? 30
 

@@ -21,6 +21,8 @@ import { libraryService } from '../accounts/library'
 import { followingService } from '../following/service'
 import { socialService } from '../accounts/social'
 import { adminUsers } from '../accounts/adminUsers'
+import { needPermission, staffResolver, staffService } from '../accounts/staff'
+import { isFullAdmin, type Staff } from '../../lib/staff'
 import { cityRequests } from '../cities/requests'
 import { cityIndex } from '../cities/generated'
 import { getCity } from '../../data/cities'
@@ -97,6 +99,8 @@ export interface SessionUser {
   sessionExpiresAt: number; sessionRenewed: boolean
   /** the reader asked that the pages they open are not kept (server/journey) */
   journeyOff: boolean
+  /** the reader's place in the panel's team (lib/staff.ts), or null; `isAdmin` is true for the super admin and admins */
+  staff: Staff | null
 }
 
 
@@ -112,7 +116,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   const secret = await serviceSecret(db, config)
   const ipKey = (ip: string) => hmac(secret, `ip:${ip}`).slice(0, 22)
   const codeHash = (id: string, email: string, code: string) => hmac(secret, `code:${id}:${email}:${code}`)
-  const isAdminEmail = (email: string) => config.adminEmails.has(email)
+  const staffOf = staffResolver(db, config, now)
 
   /** Every session is long-lived and sliding; the only ways one ends are signing out, a password reset or change,
    * revoking it in the panel, deleting the account, or a block. */
@@ -148,7 +152,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   }
 
   function toMe(u: SessionUser | null): Me | null {
-    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email) }
+    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email), staff: u.staff }
   }
 
   const service = {
@@ -278,9 +282,10 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       const expiresAt = renewed ? t + LIMITS.sessionTtl : sess.expiresAt
       if (renewed) await db.sessions.touch(sess.idHash, t, expiresAt)
       const username = u.username ?? (await assignUsername(db.users, u))
+      const staff = await staffOf(u)
       return {
         id: u.id, email: u.email, displayName: u.displayName, hasPassword: !!u.passwordHash,
-        isAdmin: isAdminEmail(u.email), blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
+        isAdmin: isFullAdmin(staff), staff, blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
         sessionIdHash: sess.idHash, username, avatar: u.avatar, sessionExpiresAt: expiresAt, sessionRenewed: renewed, journeyOff: u.journeyOff,
       }
     },
@@ -384,10 +389,9 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     /* ---------------- moderation ---------------- */
 
 
+    /** the moderation queue's gate: comments, replies as the site, and blocking readers */
     requireAdmin(user: SessionUser | null): SessionUser {
-      if (!user) throw new AppError('unauthorized')
-      if (!user.isAdmin) throw new AppError('forbidden')
-      return user
+      return needPermission(user, 'moderation.manage')
     },
 
     async adminList(user: SessionUser | null, q: { status?: unknown; path?: unknown; limit?: unknown; offset?: unknown }) {
@@ -436,9 +440,13 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     },
 
     async setBlocked(user: SessionUser | null, rawUserId: unknown, blocked: boolean) {
-      service.requireAdmin(user)
+      const me = service.requireAdmin(user)
       const id = Number(rawUserId)
       if (!Number.isInteger(id) || id <= 0) throw new AppError('invalid_input')
+      // the super admin is never blocked, and only the super admin blocks an admin
+      const target = await db.users.findById(id)
+      const targetStaff = target ? await staffOf(target) : null
+      if (target && (targetStaff?.role === 'super_admin' || (isFullAdmin(targetStaff) && me.staff?.role !== 'super_admin') || target.id === me.id)) throw new AppError('forbidden')
       await db.users.setBlocked(id, blocked)
       if (blocked) await db.sessions.deleteForUser(id)
     },
@@ -465,6 +473,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
   const retention = retentionSubscriptions({ ...ctx, tokens: tokenSigner(secret), retention: deps.retention ?? readRetentionConfig(process.env, config.mail.transport) })
-  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx), Object.assign(gamesService(ctx), caravanService(ctx), medalsService(ctx), Object.assign(contributionsService(ctx), agoraService(ctx), Object.assign(ganjService(ctx), journeyService(ctx))))))))
+  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), Object.assign(adminUsers(ctx), staffService(ctx)), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx), Object.assign(gamesService(ctx), caravanService(ctx), medalsService(ctx), Object.assign(contributionsService(ctx), agoraService(ctx), Object.assign(ganjService(ctx), journeyService(ctx))))))))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

@@ -11,6 +11,7 @@ import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STAGE_COUNT, STOPS, effectiveL
 import { makePuzzle, type Made } from './puzzles'
 import { seeded } from './rng'
 import { STAGE_DEFS } from './stages'
+import { can } from '../../lib/staff'
 
 export const GANJ = {
   /** the wait after the 1st, 2nd, 3rd and 4th wrong answer in a row; the 4th also brings a fresh copy of the puzzle */
@@ -138,9 +139,9 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
   const finderNumbers = (players: GanjPlayer[]) => new Map(players.filter((p) => p.finishedAt != null && !p.excluded).sort((a, b) => a.finishedAt! - b.finishedAt! || a.userId - b.userId).map((p, i) => [p.userId, i + 1]))
   const must = (user: SessionUser | null) => { if (!user) throw new AppError('unauthorized'); if (user.blocked) throw new AppError('blocked'); return user }
   /** The admin's side answers `not_found` to everyone else, signed in or not: it does not say that it exists. Every
-   * call is checked here, on the server, against the session (the admin is whoever ADMIN_EMAILS names), and counted. */
+   * call is checked here, on the server, against the session (a member of the panel's team with content.manage), and counted. */
   const admin = async (user: SessionUser | null) => {
-    if (!user?.isAdmin || user.blocked) throw new AppError('not_found')
+    if (!user || !can(user.staff, 'content.manage') || user.blocked) throw new AppError('not_found')
     const bucket = `ganj:admin:${user.id}`
     if (await rl.exceeded(bucket, GANJ.adminCalls, 3_600_000)) throw new AppError('too_many_requests', { retryAfter: 600 })
     await rl.hit(bucket)

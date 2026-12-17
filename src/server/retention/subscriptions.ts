@@ -14,6 +14,7 @@ import { isJalaliDay, isOptInKind, type AnniversaryReminderState, type OptInKind
 import { CONFIRM_TTL, type TokenSigner } from './tokens'
 import type { RetentionConfig } from './config'
 import { confirmMail } from './messages'
+import { needPermission } from '../accounts/staff'
 
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
@@ -130,8 +131,7 @@ export function retentionSubscriptions(ctx: RetentionContext) {
 
     /** /admin: counts only, never an address. */
     async retentionStats(user: SessionUser | null): Promise<{ channels: { email: boolean; telegram: boolean; scheduler: boolean }; day: RetentionStats; month: RetentionStats }> {
-      if (!user) throw new AppError('unauthorized')
-      if (!user.isAdmin) throw new AppError('forbidden')
+      needPermission(user, 'analytics.view')
       const t = now()
       const [day, month] = await Promise.all([R.stats(t - DAY), R.stats(t - 30 * DAY)])
       return { channels: { email: retention.email, telegram: retention.telegram, scheduler: retention.scheduler }, day, month }

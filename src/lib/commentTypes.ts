@@ -2,8 +2,13 @@
 export type CommentStatus = 'pending' | 'approved' | 'rejected'
 
 import type { AvatarKey } from './accountTypes'
+import type { Staff } from './staff'
 
-export interface Me { email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey }
+export interface Me {
+  email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey
+  /** the reader's panel role and rights, or null (lib/staff.ts) */
+  staff: Staff | null
+}
 
 export interface PublicComment {
   id: number; anchor: string; quote: string | null; blockText: string | null; parentId: number | null

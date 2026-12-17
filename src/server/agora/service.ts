@@ -17,6 +17,7 @@ import type { PostRow } from '../comments/storage/types'
 import { avatarFor } from '../../lib/accountTypes'
 import { LIMITS, REPORT_IDS, REPORT_REASONS, cleanTopic, lengthOf, linksOf, looksLikeFlood, tagsOf } from '../../lib/agora/rules'
 import type { FeedPage, ModItem, Notice, PostWire, RepliesPage, Scope, ThreadPage } from '../../lib/agora/types'
+import { needPermission } from '../accounts/staff'
 
 const MIN = 60_000
 const HOUR = 60 * MIN
@@ -51,11 +52,7 @@ export function agoraService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl' | 'ip
     if (u.blocked) throw new AppError('blocked')
     return u
   }
-  const needAdmin = (u: SessionUser | null): SessionUser => {
-    if (!u) throw new AppError('unauthorized')
-    if (!u.isAdmin) throw new AppError('forbidden')
-    return u
-  }
+  const needAdmin = (u: SessionUser | null): SessionUser => needPermission(u, 'moderation.manage')
   const id = (v: unknown): number => {
     if (typeof v !== 'number' || !Number.isInteger(v) || v < 1) throw new AppError('invalid_input')
     return v

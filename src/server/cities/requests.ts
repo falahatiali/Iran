@@ -4,9 +4,9 @@
 import { createHmac, randomBytes } from 'node:crypto'
 import type { SessionUser } from '../comments/service'
 import type { CityRequest, Storage } from '../comments/storage/types'
-import { AppError } from '../comments/errors'
 import { isKnownCitySlug } from './generated'
 import { normalize } from '../../lib/search'
+import { needPermission } from '../accounts/staff'
 
 export const CITY_LOG_LIMITS = { perVisitorHour: 60, globalHour: 3000, top: 50, recent: 50, queryMax: 60 } as const
 const HOUR = 3_600_000
@@ -68,8 +68,7 @@ export function cityRequests(db: Storage, opts: { now?: () => number; cityName: 
     },
 
     async cityReport(user: SessionUser | null): Promise<CityReport> {
-      if (!user) throw new AppError('unauthorized')
-      if (!user.isAdmin) throw new AppError('forbidden')
+      needPermission(user, 'analytics.view')
       const t = now()
       const tehranDayStart = t - ((t + 12_600_000) % 86_400_000)
       const [totals, today, topCities, topUnmatched, recent] = await Promise.all([

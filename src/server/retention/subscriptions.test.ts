@@ -88,7 +88,7 @@ test('admin counts: admins only, never an address', async () => {
   await s.setTelegramReminder({ kind: 'daily' }, 1, req)
   await assert.rejects(s.retentionStats(null), fails('unauthorized'))
   await assert.rejects(s.retentionStats({ isAdmin: false } as SessionUser), fails('forbidden'))
-  const r = await s.retentionStats({ isAdmin: true } as SessionUser)
+  const r = await s.retentionStats({ isAdmin: true, staff: { role: 'admin', permissions: ['analytics.view'], source: 'env' } } as SessionUser)
   assert.deepEqual(r.month.subscriptions, [{ kind: 'daily', channel: 'telegram', count: 1 }])
   assert.doesNotMatch(JSON.stringify(r), /"1"|address/)
 })
