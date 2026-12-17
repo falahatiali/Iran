@@ -2,6 +2,7 @@
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { memoryPosts } from './posts'
+import { memoryJourney } from './journey'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -28,7 +29,9 @@ export function memoryStorage(): Storage {
   const ganjSettings = new Map<number, GanjSetting>()
   const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
+  const requests: { a: number; b: number; at: number }[] = []
   const agora = memoryPosts(users, follows)
+  const journey = memoryJourney()
   const contributions: Contribution[] = []
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
@@ -53,7 +56,7 @@ export function memoryStorage(): Storage {
   }
   const newUser = (email: string, displayName: string | null, now: number): User => ({
     id: ++userSeq, email, displayName, passwordHash: null, blocked: false, createdAt: now, lastLoginAt: null,
-    username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true,
+    username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true, showFavorites: true, showLikes: false, journeyOff: false,
   })
   const removeComment = (id: number) => {
     comments.delete(id)
@@ -133,6 +136,8 @@ export function memoryStorage(): Storage {
         for (let i = ganjAttempts.length - 1; i >= 0; i--) if (ganjAttempts[i].userId === id) ganjAttempts.splice(i, 1)
         caravan.delete(id)
         agora.dropUser(id)
+        journey.dropUser(id)
+        for (let i = requests.length - 1; i >= 0; i--) if (requests[i].a === id || requests[i].b === id) requests.splice(i, 1)
       },
       async listForAdmin(q) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search))
@@ -142,6 +147,15 @@ export function memoryStorage(): Storage {
       },
       async countForAdmin(q = {}) {
         return [...users.values()].filter((u) => matchesAdmin(u, q.search) && (q.createdSince == null || u.createdAt >= q.createdSince)).length
+      },
+      async discover(q) {
+        const text = q.search?.trim().toLowerCase()
+        return [...users.values()]
+          .filter((u) => u.profilePublic && !u.blocked && u.username != null && u.id !== q.exceptId
+            && (!text || (u.displayName ?? '').toLowerCase().includes(text) || u.username.includes(text)))
+          .map((u) => ({ user: copy(u), followers: follows.filter((f) => f.b === u.id).length }))
+          .sort((a, b) => b.followers - a.followers || b.user.createdAt - a.user.createdAt || b.user.id - a.user.id)
+          .slice(0, q.limit)
       },
     },
     tokens: {
@@ -277,6 +291,18 @@ export function memoryStorage(): Storage {
       async following(id, limit) { return follows.filter((f) => f.a === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.b) },
       async followers(id, limit) { return follows.filter((f) => f.b === id).sort((x, y) => y.at - x.at).slice(0, limit).map((f) => f.a) },
       async counts(id) { return { followers: follows.filter((f) => f.b === id).length, following: follows.filter((f) => f.a === id).length } },
+      async page(id, q) {
+        const list = follows.filter((f) => (q.dir === 'followers' ? f.b : f.a) === id).map((f) => ({ userId: q.dir === 'followers' ? f.a : f.b, at: f.at }))
+          .sort((x, y) => y.at - x.at || y.userId - x.userId)
+        const b = q.before
+        return (b ? list.filter((x) => x.at < b.at || (x.at === b.at && x.userId < b.userId)) : list).slice(0, q.limit)
+      },
+      async followedAmong(id, ids) { return follows.filter((f) => f.a === id && ids.includes(f.b)).map((f) => f.b) },
+      async request(a, b, at) { if (a !== b && !requests.some((r) => r.a === a && r.b === b)) requests.push({ a, b, at }) },
+      async dropRequest(a, b) { const i = requests.findIndex((r) => r.a === a && r.b === b); if (i >= 0) requests.splice(i, 1); return i >= 0 },
+      async hasRequest(a, b) { return requests.some((r) => r.a === a && r.b === b) },
+      async requestsFor(id, limit) { return requests.filter((r) => r.b === id).sort((x, y) => y.at - x.at || y.a - x.a).slice(0, limit).map((r) => ({ userId: r.a, at: r.at })) },
+      async countRequests(id) { return requests.filter((r) => r.b === id).length },
     },
     aiCache: {
       async get(key, now) { const e = aiCache.get(key); return e && e.expiresAt > now ? e.value : null },
@@ -476,6 +502,7 @@ export function memoryStorage(): Storage {
       },
     },
     posts: agora.repo,
+    journey: journey.repo,
     async maintain() {},
     close() {},
   }

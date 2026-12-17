@@ -20,6 +20,12 @@ export interface User {
   avatar: string | null
   profilePublic: boolean
   showReading: boolean
+  /** the hearted figures are on the public profile */
+  showFavorites: boolean
+  /** the posts the reader liked are on the public profile */
+  showLikes: boolean
+  /** the reader asked that their path through the site is not kept */
+  journeyOff: boolean
 }
 
 export interface ProfilePatch {
@@ -29,6 +35,9 @@ export interface ProfilePatch {
   avatar?: string | null
   profilePublic?: boolean
   showReading?: boolean
+  showFavorites?: boolean
+  showLikes?: boolean
+  journeyOff?: boolean
 }
 
 export type EmailTokenKind = 'verify' | 'reset' | 'email_change'
@@ -118,6 +127,9 @@ export interface UserRepository {
   /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
   listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
   countForAdmin(q?: { search?: string; createdSince?: number }): Promise<number>
+  /** readers others can find: a public profile with a username, not blocked, never `exceptId`; the most followed
+   * first, then the newest. `search` matches the name or the username. */
+  discover(q: { exceptId?: number; search?: string; limit: number }): Promise<{ user: User; followers: number }[]>
 }
 
 /** Columns the admin users list may read. No password hash, bio, avatar, or session secrets. */
@@ -257,6 +269,18 @@ export interface FollowRepository {
   following(userId: number, limit: number): Promise<number[]>
   followers(userId: number, limit: number): Promise<number[]>
   counts(userId: number): Promise<{ followers: number; following: number }>
+  /** one page of a list, newest first. `before` is the `at` and `userId` of the last row of the page before. */
+  page(userId: number, q: { dir: 'followers' | 'following'; before?: { at: number; userId: number }; limit: number }): Promise<{ userId: number; at: number }[]>
+  /** which of `ids` this reader follows */
+  followedAmong(followerId: number, ids: number[]): Promise<number[]>
+  /** a request to follow a private profile: kept until its owner answers or the asker takes it back */
+  request(requesterId: number, targetId: number, at: number): Promise<void>
+  /** true when there was one to remove */
+  dropRequest(requesterId: number, targetId: number): Promise<boolean>
+  hasRequest(requesterId: number, targetId: number): Promise<boolean>
+  /** who asked to follow this reader, newest first */
+  requestsFor(targetId: number, limit: number): Promise<{ userId: number; at: number }[]>
+  countRequests(targetId: number): Promise<number>
 }
 
 export interface SecretRepository {
@@ -344,7 +368,9 @@ export interface BirthdayLookupRepository {
 }
 
 import type { PostRepository } from './postTypes'
+import type { JourneyRepository } from './journeyTypes'
 export * from './postTypes'
+export * from './journeyTypes'
 
 /** Everything the comments system persists. One adapter = one implementation of this. */
 export interface Storage {
@@ -371,6 +397,7 @@ export interface Storage {
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
   posts: PostRepository
+  journey: JourneyRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
   close(): void

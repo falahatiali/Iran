@@ -32,7 +32,7 @@ for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
     const again = await db.users.ensure('a@example.com', 99)
     assert.equal(again.id, a.id)
     assert.equal(again.createdAt, 10)
-    assert.deepEqual({ ...a, id: 0 }, { id: 0, email: 'a@example.com', displayName: null, passwordHash: null, blocked: false, createdAt: 10, lastLoginAt: null, username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true })
+    assert.deepEqual({ ...a, id: 0 }, { id: 0, email: 'a@example.com', displayName: null, passwordHash: null, blocked: false, createdAt: 10, lastLoginAt: null, username: null, emailVerifiedAt: null, bio: null, avatar: null, profilePublic: true, showReading: true, showFavorites: true, showLikes: false, journeyOff: false })
     const b = await db.users.ensure('b@example.com', 11)
     assert.notEqual(b.id, a.id)
     await db.users.recordLogin(a.id, 50)

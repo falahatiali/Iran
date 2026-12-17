@@ -1,5 +1,6 @@
 /* Accounts, one-time codes, sessions, and comments. Pure of HTTP: the server functions in
  * src/server/commentsApi.ts hand it the request facts (ip hash, user agent) and the cookies. */
+import { JOURNEY, journeyService } from '../journey/service'
 import type { Comment, Storage, User } from './storage/types'
 import type { Mailer } from './mailer'
 import { MailUnavailableError } from './mailer'
@@ -94,6 +95,8 @@ export interface SessionUser {
   authMethod: string; sessionCreatedAt: number; sessionIdHash: string; username: string | null; avatar: string | null
   /** when this session now expires, and whether it was just extended (the edge then sends the browser a fresh cookie) */
   sessionExpiresAt: number; sessionRenewed: boolean
+  /** the reader asked that the pages they open are not kept (server/journey) */
+  journeyOff: boolean
 }
 
 
@@ -278,7 +281,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       return {
         id: u.id, email: u.email, displayName: u.displayName, hasPassword: !!u.passwordHash,
         isAdmin: isAdminEmail(u.email), blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
-        sessionIdHash: sess.idHash, username, avatar: u.avatar, sessionExpiresAt: expiresAt, sessionRenewed: renewed,
+        sessionIdHash: sess.idHash, username, avatar: u.avatar, sessionExpiresAt: expiresAt, sessionRenewed: renewed, journeyOff: u.journeyOff,
       }
     },
 
@@ -448,6 +451,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await db.tokens.deleteExpiredBefore(t - DAY)
       await db.aiCache.pruneBefore(t)
       await db.retention.pruneSendsBefore(t - LIMITS.sendLogKeep)
+      await db.journey.pruneBefore(t - JOURNEY.keep)
       await db.maintain()
     },
   }
@@ -460,6 +464,6 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   // each feature adds its methods to the one service (Object.assign is typed for up to three sources at a time)
   const accounts = Object.assign(service, flows, recovery(ctx, links), accountSettings(ctx, links))
   const retention = retentionSubscriptions({ ...ctx, tokens: tokenSigner(secret), retention: deps.retention ?? readRetentionConfig(process.env, config.mail.transport) })
-  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx), Object.assign(gamesService(ctx), caravanService(ctx), medalsService(ctx), Object.assign(contributionsService(ctx), agoraService(ctx), ganjService(ctx)))))))
+  return Object.assign(accounts, ownComments(ctx), Object.assign(libraryService(ctx), followingService(ctx)), Object.assign(socialService(ctx), adminUsers(ctx), Object.assign(birthdayLookups(ctx), cities, Object.assign(retention, passportService(ctx), Object.assign(gamesService(ctx), caravanService(ctx), medalsService(ctx), Object.assign(contributionsService(ctx), agoraService(ctx), Object.assign(ganjService(ctx), journeyService(ctx))))))))
 }
 export type CommentsService = Awaited<ReturnType<typeof createService>>

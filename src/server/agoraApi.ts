@@ -5,7 +5,7 @@ import { AppError } from './comments/errors'
 import { checkCsrf, current, facts, guard, signedIn, v } from './http'
 
 export const agoraFeed = createServerFn({ method: 'POST' })
-  .validator(v<{ scope?: string; at?: number; tag?: string; by?: string }>())
+  .validator(v<{ scope?: string; at?: number; tag?: string; by?: string; only?: string }>())
   .handler(async ({ data }) => guard(async (s) => s.agoraFeed(await current(s), data)))
 
 export const agoraThread = createServerFn({ method: 'POST' })

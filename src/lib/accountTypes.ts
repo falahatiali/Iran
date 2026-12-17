@@ -43,6 +43,26 @@ export interface Badge { id: string; title: string; hint: string; icon: string }
 
 export interface ProfileComment { id: number; path: string; body: string; createdAt: number; quote: string | null }
 
+/** how the viewer stands to a reader: not following, following, or waiting for a private profile's owner to answer */
+export type FollowState = 'none' | 'following' | 'requested'
+
+/** one reader in a list of people */
+export interface PersonCard {
+  username: string
+  displayName: string
+  avatar: AvatarKey
+  bio: string | null
+  followers: number
+  state: FollowState
+  isMe: boolean
+  /** the profile is private: following it is a request its owner answers */
+  locked: boolean
+}
+/** `next` goes back as `before` for the page after */
+export interface PeoplePage { people: PersonCard[]; next: string | null }
+
+export interface ProfileStanding { points: number; level: number; title: string; progress: number; nextTitle: string | null; toNext: number }
+
 export interface PublicProfile {
   username: string
   displayName: string
@@ -50,13 +70,24 @@ export interface PublicProfile {
   bio: string | null
   joinedAt: number
   isMe: boolean
+  /** true when the viewer may not see inside: a private profile they do not follow */
   isPrivate: boolean
+  /** the owner keeps the profile private (the viewer may still be inside, as a follower or the owner) */
+  locked: boolean
   following: boolean
-  stats: { read: number; completed: number; comments: number; followers: number; following: number; favorites: number }
+  followState: FollowState
+  /** this reader follows the viewer */
+  followsYou: boolean
+  stats: { read: number; completed: number; comments: number; followers: number; following: number; favorites: number; posts: number; likes: number }
+  standing: ProfileStanding | null
   favorites: FavoriteFigure[]
   recentReading: ReadingItem[]
   comments: ProfileComment[]
   badges: Badge[]
+  /** the pages this reader keeps coming back to (only when they show their reading) */
+  devoted: { path: string; title: string; days: number; views: number }[]
+  /** which shelves the owner opened to visitors */
+  shows: { reading: boolean; favorites: boolean; likes: boolean }
 }
 
 export interface MyComment {
@@ -82,6 +113,12 @@ export interface AccountSettings {
   avatar: AvatarKey
   profilePublic: boolean
   showReading: boolean
+  /** the favourite figures are shown on the profile */
+  showFavorites: boolean
+  /** the posts this reader liked are shown on the profile */
+  showLikes: boolean
+  /** the pages this reader opens are not kept */
+  journeyOff: boolean
   hasPassword: boolean
   createdAt: number
 }

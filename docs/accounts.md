@@ -2,6 +2,8 @@
 
 Readers can make an account, keep what they read and the figures they love, manage their own comments, and have a public profile. Everything here is additive to the comments system ([COMMENTS.md](COMMENTS.md)): same database file, same sessions, same security rules.
 
+The journey log, points and ranks, follow requests and the profile's tabs are described in [journey.md](journey.md).
+
 ## Pages
 
 | Path | What it is |

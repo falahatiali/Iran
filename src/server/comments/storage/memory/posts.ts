@@ -50,9 +50,9 @@ export function memoryPosts(users: Map<number, User>, follows: { a: number; b: n
     async getMany(ids) { return ids.map((i) => posts.get(i)).filter((p): p is Rec => !!p).sort((a, b) => a.id - b.id).map(row) },
     async feed(q: FeedQuery) {
       let list = [...posts.values()].filter((p) => shown(p))
-      if (q.scope !== 'user' && q.scope !== 'bookmarks') list = list.filter((p) => p.parentId == null)
+      if (q.scope !== 'user' && q.scope !== 'bookmarks' && q.scope !== 'liked') list = list.filter((p) => p.parentId == null)
       if (q.scope === 'following') { const f = new Set(follows.filter((x) => x.a === q.viewerId).map((x) => x.b)); list = list.filter((p) => f.has(p.userId)) }
-      if (q.scope === 'user') list = list.filter((p) => p.userId === q.authorId)
+      if (q.scope === 'user') list = list.filter((p) => p.userId === q.authorId && (!q.only || (q.only === 'posts') === (p.parentId == null)))
       if (q.scope === 'tag') { const ids = new Set(tags.filter((t) => t.tag === q.tag).map((t) => t.postId)); list = list.filter((p) => ids.has(p.id)) }
       if (q.scope === 'hot') {
         list = list.filter((p) => p.createdAt >= (q.since ?? 0)).sort((a, b) => (b.likeCount + 2 * b.replyCount) - (a.likeCount + 2 * a.replyCount) || b.id - a.id)
@@ -63,6 +63,11 @@ export function memoryPosts(users: Map<number, User>, follows: { a: number; b: n
         const byId = new Map(list.map((p) => [p.id, p]))
         const ordered = mine.map((m) => byId.get(m.postId)).filter((p): p is Rec => !!p)
         return ordered.slice(q.offset ?? 0, (q.offset ?? 0) + q.limit).map(row)
+      }
+      if (q.scope === 'liked') {
+        const mine = likes.filter((l) => l.userId === q.authorId).sort((a, b) => b.at - a.at || b.postId - a.postId)
+        const byId = new Map(list.map((p) => [p.id, p]))
+        return mine.map((l) => byId.get(l.postId)).filter((p): p is Rec => !!p).slice(q.offset ?? 0, (q.offset ?? 0) + q.limit).map(row)
       }
       list = list.sort((a, b) => b.id - a.id)
       if (q.before != null) list = list.filter((p) => p.id < q.before!)
@@ -131,6 +136,10 @@ export function memoryPosts(users: Map<number, User>, follows: { a: number; b: n
       return [...m].sort((a, b) => b[1].n - a[1].n || b[1].last - a[1].last).slice(0, limit).map(([tag, x]) => ({ tag, count: x.n }))
     },
     async countByUser(userId) { return [...posts.values()].filter((p) => p.userId === userId && p.state === 'visible').length },
+    async standing(userId) {
+      const mine = [...posts.values()].filter((p) => p.userId === userId && p.state === 'visible')
+      return { posts: mine.length, threads: mine.filter((p) => p.parentId == null).length, likes: mine.reduce((a, p) => a + p.likeCount, 0), liked: likes.filter((l) => l.userId === userId).length }
+    },
     async notifications(userId, limit) {
       const replies = [...posts.values()].filter((p) => p.state === 'visible' && p.userId !== userId && p.parentId != null && posts.get(p.parentId)?.userId === userId && !users.get(p.userId)?.blocked)
         .sort((a, b) => b.id - a.id).slice(0, limit).map(row)

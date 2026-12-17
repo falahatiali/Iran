@@ -1,4 +1,4 @@
-import { Link, createFileRoute, stripSearchParams, useNavigate } from '@tanstack/react-router'
+import { Link, createFileRoute, stripSearchParams, useNavigate, useRouterState } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Reveal } from '../components/Reveal'
@@ -9,6 +9,7 @@ import { DeyBanner } from '../components/dey1404/DeyBanner'
 import { ShareLink } from '../components/ShareLink'
 import { eraNames, fa, range } from '../lib/format'
 import { normalize } from '../lib/search'
+import { keepHashInView } from '../lib/hashAnchor'
 import { seo } from '../lib/seo'
 import { HOME_DEFAULTS, filterByQuery, hasNonDefaultSearch, homeSearchSchema, type HomeSearch } from '../lib/searchSchema'
 import { useDraftQuery } from '../lib/useDraftQuery'
@@ -50,6 +51,9 @@ function Explore() {
   })
   const [active, setActive] = useState(data.dynasties[0]?.slug ?? '')
   const navRef = useRef<HTMLDivElement>(null)
+  // a link to a part of this page (`#dynasties` from the menu) stays on its target while the cards above fill in
+  const hash = useRouterState({ select: (s) => s.location.hash })
+  useEffect(() => (hash ? keepHashInView(hash) : undefined), [hash])
 
   const filtered = useMemo(() => {
     const n = normalize(q)

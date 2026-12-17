@@ -69,6 +69,11 @@ export function postsRepo(db: Store): PostRepository {
           break
         case 'user':
           where.push('p.user_id = ?'); args.push(q.authorId ?? 0); top = false
+          if (q.only) where.push(q.only === 'posts' ? 'p.parent_id IS NULL' : 'p.parent_id IS NOT NULL')
+          break
+        case 'liked':
+          from = `SELECT ${COLS} FROM post_likes l JOIN posts p ON p.id = l.post_id ${JOINS}`
+          where.push('l.user_id = ?'); args.push(q.authorId ?? 0); order = 'l.created_at DESC, p.id DESC'; top = false
           break
         case 'tag':
           where.push('p.id IN (SELECT post_id FROM post_tags WHERE tag = ?)'); args.push(q.tag ?? '')
@@ -87,9 +92,9 @@ export function postsRepo(db: Store): PostRepository {
       if (top) where.push('p.parent_id IS NULL')
       // a list shows only what is shown: a hidden or deleted post is left out here (a thread keeps it as a placeholder)
       where.push(`p.state = 'visible' AND u.blocked = 0`)
-      if (q.before != null && q.scope !== 'hot' && q.scope !== 'bookmarks') { where.push('p.id < ?'); args.push(q.before) }
+      if (q.before != null && q.scope !== 'hot' && q.scope !== 'bookmarks' && q.scope !== 'liked') { where.push('p.id < ?'); args.push(q.before) }
       const sql = `${from} WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ? OFFSET ?`
-      const offset = q.scope === 'hot' || q.scope === 'bookmarks' ? q.offset ?? 0 : 0
+      const offset = q.scope === 'hot' || q.scope === 'bookmarks' || q.scope === 'liked' ? q.offset ?? 0 : 0
       return (await db.all<Row>(sql, [...args, q.limit, offset])).map(toPost)
     },
     async replies(parentId, q) {
@@ -165,6 +170,12 @@ export function postsRepo(db: Store): PostRepository {
     },
     async countByUser(userId) {
       return Number((await db.get<Row>(`SELECT COUNT(*) AS n FROM posts WHERE user_id = ? AND state = 'visible'`, [userId]))!.n)
+    },
+    async standing(userId) {
+      const r = (await db.get<Row>(`SELECT COUNT(*) AS posts, SUM(CASE WHEN parent_id IS NULL THEN 1 ELSE 0 END) AS threads, SUM(like_count) AS likes
+        FROM posts WHERE user_id = ? AND state = 'visible'`, [userId]))!
+      const l = await db.get<Row>('SELECT COUNT(*) AS n FROM post_likes WHERE user_id = ?', [userId])
+      return { posts: Number(r.posts), threads: Number(r.threads ?? 0), likes: Number(r.likes ?? 0), liked: Number(l?.n ?? 0) }
     },
     async notifications(userId, limit) {
       const replies = (await db.all<Row>(`${SELECT} WHERE pp.user_id = ? AND p.user_id <> ? AND p.state = 'visible' AND u.blocked = 0 ORDER BY p.id DESC LIMIT ?`, [userId, userId, limit])).map(toPost)

@@ -102,11 +102,11 @@ export function agoraService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl' | 'ip
     /** A page of posts. Guests see the open scopes; «following» and «bookmarks» need an account. */
     async agoraFeed(viewer: SessionUser | null, input: unknown): Promise<FeedPage> {
       const i = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>
-      const scope = (['latest', 'hot', 'following', 'bookmarks', 'user', 'tag'] as const).includes(i.scope as Scope) ? (i.scope as Scope) : 'latest'
+      const scope = (['latest', 'hot', 'following', 'bookmarks', 'user', 'tag', 'liked'] as const).includes(i.scope as Scope) ? (i.scope as Scope) : 'latest'
       if ((scope === 'following' || scope === 'bookmarks') && !viewer) throw new AppError('unauthorized')
       const limit = LIMITS.feedPage
       const q: Parameters<typeof posts.feed>[0] = { scope, limit, viewerId: viewer?.id }
-      const paged = scope === 'hot' || scope === 'bookmarks'
+      const paged = scope === 'hot' || scope === 'bookmarks' || scope === 'liked'
       const at = typeof i.at === 'number' && Number.isInteger(i.at) && i.at > 0 ? i.at : undefined
       if (paged) q.offset = Math.min(at ?? 0, 400); else q.before = at
       if (scope === 'hot') q.since = now() - AGORA_LIMITS.hotWindow
@@ -120,6 +120,17 @@ export function agoraService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl' | 'ip
         const author = name ? await db.users.findByUsername(name) : null
         if (!author) throw new AppError('not_found')
         q.authorId = author.id
+        if (i.only === 'posts' || i.only === 'replies') q.only = i.only
+      }
+      if (scope === 'liked') {
+        // the posts a reader liked: their own to see, and others' only when they chose to show them and the profile is open to the viewer
+        const name = wireText(i.by, 30).toLowerCase()
+        const who = name ? await db.users.findByUsername(name) : null
+        if (!who || who.blocked) throw new AppError('not_found')
+        const mine = viewer?.id === who.id
+        const open = who.profilePublic || (!!viewer && (await db.follows.isFollowing(viewer.id, who.id)))
+        if (!mine && !(who.showLikes && open)) throw new AppError('not_found')
+        q.authorId = who.id
       }
       const rows = await posts.feed(q)
       const page: FeedPage = {

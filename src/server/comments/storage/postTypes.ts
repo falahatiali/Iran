@@ -15,11 +15,13 @@ export interface PostRow {
 
 export interface NewPost { userId: number; parentId: number | null; body: string; bodyHash: string; topic: string; tags: string[]; createdAt: number }
 
-export type FeedScope = 'latest' | 'hot' | 'following' | 'bookmarks' | 'user' | 'tag'
+export type FeedScope = 'latest' | 'hot' | 'following' | 'bookmarks' | 'user' | 'tag' | 'liked'
 export interface FeedQuery {
   scope: FeedScope; limit: number
   viewerId?: number; authorId?: number; tag?: string
-  /** newest-first scopes page by id; «hot» and bookmarks page by offset */
+  /** scope `user`: only the posts that start a thread, or only the answers (both when omitted) */
+  only?: 'posts' | 'replies'
+  /** newest-first scopes page by id; «hot», bookmarks and «liked» (the posts `authorId` liked) page by offset */
   before?: number; offset?: number
   /** «hot» looks back this far */
   since?: number
@@ -56,6 +58,8 @@ export interface PostRepository {
   countHash(userId: number | null, hash: string, since: number): Promise<number>
   topTags(since: number, limit: number): Promise<{ tag: string; count: number }[]>
   countByUser(userId: number): Promise<number>
+  /** likes on the reader's shown posts, and how many of those posts start a thread */
+  standing(userId: number): Promise<{ posts: number; threads: number; likes: number; liked: number }>
   notifications(userId: number, limit: number): Promise<PostNotifications>
   unread(userId: number): Promise<number>
   markSeen(userId: number, at: number): Promise<void>

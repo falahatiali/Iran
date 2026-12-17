@@ -119,7 +119,7 @@ export const REDIRECT_PATHS: readonly string[] = isLocaleEnabled('en')
 
 /** Routes that exist but are not for search engines (noindex, kept out of the sitemap). */
 export const PRIVATE_PATHS: readonly string[] = [
-  '/admin', '/admin/comments', '/admin/users', '/admin/birthdays', '/admin/cities', '/admin/contributions', '/admin/retention', '/me',
+  '/admin', '/admin/comments', '/admin/users', '/admin/pages', '/admin/visits', '/admin/reader', '/admin/birthdays', '/admin/cities', '/admin/contributions', '/admin/retention', '/me',
   // the reader's own book of leaves, kept in the browser (lib/today/day.ts)
   '/today/daftar',
   // a subscriber's own confirm and unsubscribe links (docs/retention.md)

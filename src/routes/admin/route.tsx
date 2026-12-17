@@ -10,7 +10,10 @@ import '../../components/admin/admin.css'
 
 const t = strings('fa')
 const NAV = [
-  { to: '/admin/users' as const, label: 'کاربران ثبت‌نام‌شده' },
+  { to: '/admin' as const, label: 'نمای کلی' },
+  { to: '/admin/pages' as const, label: 'صفحه‌ها' },
+  { to: '/admin/visits' as const, label: 'بازدیدها' },
+  { to: '/admin/users' as const, label: 'کاربران' },
   { to: '/admin/birthdays' as const, label: 'آمار تولدها' },
   { to: '/admin/cities' as const, label: 'درخواست‌های شهرها' },
   { to: '/admin/contributions' as const, label: 'پیشنهادهای اصلاح' },
@@ -32,6 +35,8 @@ function AdminShell() {
   const { me, loaded } = useSession()
   const router = useRouter()
   const path = useRouterState({ select: (s) => s.location.pathname })
+  const here = path.replace(/\/$/, '') || '/admin'
+  const on = (to: string) => here === to || (to === '/admin/users' && here === '/admin/reader')
   const access = !loaded ? gate.access : me?.isAdmin ? 'admin' : me ? 'forbidden' : 'guest'
 
   useEffect(() => {
@@ -61,7 +66,7 @@ function AdminShell() {
         <div className="ih-admin-bar">
           <nav className="ih-admin-tabs" aria-label="بخش‌های پنل مدیریت">
             {NAV.map((l) => (
-              <Link key={l.to} to={l.to} className={`ih-admin-tab ${path === l.to ? 'is-on' : ''}`}>{l.label}</Link>
+              <Link key={l.to} to={l.to} className={`ih-admin-tab ${on(l.to) ? 'is-on' : ''}`}>{l.label}</Link>
             ))}
           </nav>
           <AccountBar locale="fa" />

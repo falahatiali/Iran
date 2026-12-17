@@ -12,6 +12,7 @@ import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { ReadingTracker } from '../components/progress/ReadingTracker'
+import { JourneyTracker } from '../components/journey/JourneyTracker'
 import { PassportTracker } from '../components/passport/PassportTracker'
 import { MedalCeremony } from '../components/medals/MedalCeremony'
 import { GameSync } from '../components/games/GameSync'
@@ -152,6 +153,7 @@ function RootLayout() {
       <BackToTop />
       <IdleReadingTool locale={isEn ? 'en' : 'fa'} />
       <ReadingTracker />
+      <JourneyTracker />
       <AccountSync />
       <PassportTracker />
       <MedalCeremony />

@@ -21,6 +21,8 @@ export const siteDir = () => current().dir
 export const adminEmail = 'admin@e2e.test'
 /** a second admin for the birthday report, so its suite never races the users panel for the first one */
 export const birthdayAdminEmail = 'birthdays-admin@e2e.test'
+/** a third admin for the reports of «مسیر خواننده» (journey-log.spec.ts) */
+export const journeyAdminEmail = 'journey-admin@e2e.test'
 
 async function startSite(index: number): Promise<{ site: Site; child: ChildProcess }> {
   const port = Number(process.env.E2E_ACCOUNTS_PORT ?? 3520) + index
@@ -35,7 +37,7 @@ async function startSite(index: number): Promise<{ site: Site; child: ChildProce
       HOST: '127.0.0.1',
       MAIL_TRANSPORT: 'console',
       VITE_SITE_URL: s.origin,
-      ADMIN_EMAILS: `${adminEmail},${birthdayAdminEmail}`,
+      ADMIN_EMAILS: `${adminEmail},${birthdayAdminEmail},${journeyAdminEmail}`,
       TRUST_PROXY_HOPS: '1',
       // email reminders (retention-email.spec.ts); the sender itself stays off in tests
       RETENTION_NOTIFICATIONS: 'on',

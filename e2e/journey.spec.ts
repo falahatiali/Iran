@@ -78,7 +78,7 @@ test('change password in settings needs the current one', async ({ page }) => {
 test('dashboard: every tab opens; the heart on a figure lands in favorites', async ({ page }) => {
   await loginWithPassword(page, email, password)
   await expect(page).toHaveURL(/\/me/)
-  for (const tab of ['نمای کلی', 'خوانده‌ها', 'محبوب‌ها', 'نظرهای من', 'دنبال‌شده‌ها', 'تنظیمات']) {
+  for (const tab of ['نمای کلی', 'سفر من', 'خوانده‌ها', 'محبوب‌ها', 'نظرهای من', 'شبکهٔ من', 'تنظیمات']) {
     await page.locator('.ih-p-tabs').getByText(tab).click()
     await expect(page.locator('.ih-p-tab[aria-current=page]')).toContainText(tab)
   }
