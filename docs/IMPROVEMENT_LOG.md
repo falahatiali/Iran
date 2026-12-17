@@ -3,6 +3,22 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-17 — Admin panel upgrade: charts, reader files, roles and one super admin (branch, not merged)
+
+**Done in this pass**
+
+- **Charts and detail.** The overview `/admin` gained «مردم، تیم و سامانه» (`AdminInsights.tsx`): member counts with sparklines, a membership trend for 7, 30, 90 or 365 days with a tooltip on hover and on the arrow keys, a ring of the team by role, a split meter of account status (verified, unverified, blocked), the comment review queue, the size of each table in the readers' database and the latest changes. The readers page shows its own counts and a 30-day sign-up trend; the audience page shows rings for connections, devices, operating systems and countries. The charts (`charts.tsx`, `charts.css`) are plain SVG and HTML, with no chart package, and each has a text table for screen readers.
+- **Reader files and editing.** `/admin/users` has search, a status filter (all, verified, unverified, blocked, team) and a file for each reader (`?id=`, `AdminUserDrawer.tsx`): record, dates, sessions, comments, and an edit form for display name, username, bio, email and blocked state. Collisions of username or email are refused; changing an email is for the super admin only and ends that reader's sessions; nobody blocks their own account.
+- **Roles and permissions.** `/admin/roles` (`AdminRoles.tsx`): the four roles (مدیر ارشد، مدیر، ناظر، ویراستار), the team matrix of six permissions, adding a member by email, per-member switches, and the audit log. The side menu shows only the sections a member's permissions allow, and every admin server function checks its own permission (`src/server/accounts/staff.ts`).
+- **Exactly one super admin.** The bootstrap email (`SUPER_ADMIN_EMAIL`, or else the first `ADMIN_EMAILS` address) is the super admin on every request. Nobody can demote, block, delete or strip them, and no second one can be made: the service refuses it, and migration `c0032_admin_roles` adds a unique partial index and two triggers that abort it in the database. Only the super admin grants or revokes the admin role and edits an admin's permissions. Every change is written to `admin_audit`.
+- Two fixes found on the way: the readers search is now parenthesised, so the status filter combines with it correctly; on a phone the wide team matrix scrolls inside its card instead of widening the page.
+- e2e: `e2e/admin-panel.spec.ts` (dashboard, roles page, edit a reader, make a moderator, the moderator's view). The shared admin account signs in with one password across suites (`signInOrRegister`).
+- Docs: `docs/accounts.md` has a «Roles and permissions» section and `SUPER_ADMIN_EMAIL`.
+
+**Not verified**
+
+- Nothing pushed or deployed; the branch waits for review.
+
 ## 2026-12-17 — Admin panel in its own dashboard frame (branch, not merged)
 
 **Done in this pass**

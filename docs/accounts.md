@@ -161,9 +161,36 @@ MAIL_TRANSPORT=resend
 RESEND_API_KEY=…
 ```
 
-Optional: `ADMIN_EMAILS` (who may open `/admin`; comma-separated, checked at sign-in, not stored as a role), `AUTH_SECRET` (32+ characters; optional, otherwise one is generated once and kept in `comments.db` on the volume, not per process), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
+Optional: `ADMIN_EMAILS` (admins from the environment; comma-separated, see [Roles and permissions](#roles-and-permissions)), `SUPER_ADMIN_EMAIL` (the one super admin; defaults to the first address of `ADMIN_EMAILS`), `AUTH_SECRET` (32+ characters; optional, otherwise one is generated once and kept in `comments.db` on the volume, not per process), `TRUST_PROXY_HOPS` (Traefik = 1). For good delivery, publish SPF and DKIM (and ideally DMARC) for the sending domain, as the provider describes.
 
 For local development, `MAIL_TRANSPORT=console` (the default outside production) prints each email, links included, to the server log.
+
+## Roles and permissions
+
+The panel has four roles (`src/lib/staff.ts`):
+
+| Role | Persian | What it may do |
+|---|---|---|
+| `super_admin` | مدیر ارشد | everything; exactly one, protected |
+| `admin` | مدیر | every permission by default; cannot grant or revoke the admin role |
+| `moderator` | ناظر | `users.view`, `moderation.manage` by default |
+| `editor` | ویراستار | `analytics.view`, `content.manage` by default |
+
+Permissions: `analytics.view`, `users.view`, `users.manage`, `moderation.manage`, `content.manage`, `system.view`. Each can be switched on or off per member in the panel.
+
+**Where a role comes from.** The super admin is the bootstrap email: `SUPER_ADMIN_EMAIL`, or else the first address in `ADMIN_EMAILS`. It is resolved from the configuration on every request, so the owner can never be locked out. The other addresses in `ADMIN_EMAILS` are admins, unless the panel gave them another role or revoked them (a stored role of `user`). Every other member's role is stored by the panel.
+
+**Exactly one super admin.**
+
+- Nobody can demote, block, delete or strip the super admin, and nobody can make a second one. The panel never offers `super_admin` as a choice, and the service refuses it.
+- The database enforces it too (migration `c0032_admin_roles`): a unique partial index `admin_roles_one_super` allows one `super_admin` row, and the triggers `admin_roles_keep_super` and `admin_roles_no_demote` abort a delete or a role change of that row, which also stops a cascade delete of the super admin's account.
+- Only the super admin grants or revokes the admin role and edits an admin's permissions. An admin with `users.manage` can manage moderators, editors and readers, never another admin.
+
+**Pages.** `/admin/users`: search and status filter, and a file for each reader (`?id=`) with their record, sessions, edit form (display name, username, bio, email, blocked) and, for the super admin, role and permissions. `/admin/roles`: the roles, the team matrix, adding a member by email, and the audit log. The overview `/admin` shows «مردم، تیم و سامانه»: members, team by role, account status, the comment queue, table sizes and recent changes.
+
+**Safety of edits.** Every write is a POST with the CSRF check. Username and email collisions are refused with a message. Changing an email is for the super admin only and ends that reader's sessions. Nobody can block their own account. Every change of a profile or a role is written to `admin_audit` (who, whom, what, when); the audit never stores the email address itself.
+
+The tables `admin_roles` and `admin_audit` are created by `c0032_admin_roles` in `comments.db`, automatically and idempotently (every statement uses `IF NOT EXISTS`).
 
 ## Tests
 

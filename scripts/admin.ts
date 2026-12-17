@@ -1,4 +1,5 @@
-/* Print or check the ADMIN_EMAILS allowlist. Admin is not a database role; edit the env and restart to grant or revoke. */
+/* Print or check the ADMIN_EMAILS allowlist and the super admin. Roles given in the panel (/admin/roles) are stored
+ * in the database and are not listed here; the super admin is SUPER_ADMIN_EMAIL, or else the first ADMIN_EMAILS address. */
 import { readConfig } from '../src/server/comments/config'
 import { normalizeEmail } from '../src/server/comments/sanitize'
 
