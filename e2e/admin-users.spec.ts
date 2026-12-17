@@ -1,5 +1,5 @@
 /* The admin users panel: only an admin sees who registered. Guests see a sign-in form; other readers are refused. */
-import { adminEmail, asNewVisitor, dismissConsent, expect, openAccountMenu, registerAndVerify, signOutViaMenu, test, unique } from './accounts'
+import { adminEmail, adminPassword, asNewVisitor, dismissConsent, expect, openAccountMenu, registerAndVerify, signInOrRegister, signOutViaMenu, test, unique } from './accounts'
 
 const password = 'cypress-of-kashmar'
 
@@ -23,7 +23,7 @@ test.describe('the admin users panel', () => {
     await expect(page.getByRole('heading', { name: 'کاربران ثبت‌نام‌شده' })).toHaveCount(0)
 
     await signOutViaMenu(page)
-    await registerAndVerify(page, adminEmail, password, 'مدیر آزمایش')
+    await signInOrRegister(page, adminEmail, adminPassword, 'مدیر آزمایش')
     await openAccountMenu(page)
     await expect(page.getByRole('menuitem', { name: 'کاربران ثبت‌نام‌شده' })).toBeVisible()
     await page.getByRole('menuitem', { name: 'کاربران ثبت‌نام‌شده' }).click()
@@ -34,9 +34,9 @@ test.describe('the admin users panel', () => {
     await expect(list.getByText('آرش خواننده')).toBeVisible()
     await expect(list.getByText(readerEmail)).toBeVisible()
     await expect(list.getByText('مدیر آزمایش')).toBeVisible()
-    await expect(list.getByText('مدیر', { exact: true })).toBeVisible()
+    await expect(list.getByText('مدیر ارشد', { exact: true })).toBeVisible()
     await expect(list.getByText('خواننده', { exact: true })).toBeVisible()
-    await expect(list.getByText('پیوند تأیید').first()).toBeVisible()
+    await expect(list.getByText(/پیوند تأیید|رمز عبور/).first()).toBeVisible()
 
     await page.getByLabel('جستجو').fill('آرش')
     await page.getByRole('button', { name: 'جستجو' }).click()

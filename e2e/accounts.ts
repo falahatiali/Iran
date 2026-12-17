@@ -19,6 +19,8 @@ export const origin = () => current().origin
 /** this worker's server: its throwaway folder (comments.db inside) and the env its process runs with */
 export const siteDir = () => current().dir
 export const adminEmail = 'admin@e2e.test'
+/** one password for the shared admin, so any suite can sign in to the account another suite registered */
+export const adminPassword = 'cypress-of-kashmar'
 /** a second admin for the birthday report, so its suite never races the users panel for the first one */
 export const birthdayAdminEmail = 'birthdays-admin@e2e.test'
 /** a third admin for the reports of «مسیر خواننده» (journey-log.spec.ts) */
@@ -140,6 +142,13 @@ export async function loginWithPassword(page: Page, email: string, password: str
   await page.locator('input[type=email]').fill(email)
   await page.locator('input[autocomplete=current-password]').fill(password)
   await page.locator('button.ih-a-submit').click()
+}
+
+/** An admin account is shared by every suite on this worker's server: sign in if it exists, else register it. */
+export async function signInOrRegister(page: Page, email: string, password: string, name: string) {
+  await loginWithPassword(page, email, password)
+  const signedIn = await expect(accountTrigger(page)).not.toHaveAccessibleName('ورود یا ثبت‌نام', { timeout: 5000 }).then(() => true, () => false)
+  if (!signedIn) await registerAndVerify(page, email, password, name)
 }
 
 /** Each test looks like a different visitor behind the proxy (TRUST_PROXY_HOPS=1 above), so the

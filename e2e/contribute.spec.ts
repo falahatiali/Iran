@@ -1,6 +1,6 @@
 /* «پیشنهاد اصلاح»: a guest is sent to sign in, a reader proposes a correction and sees it wait, an admin accepts it,
  * and the reader then holds «نشان بیهقی». Only the admin sees the admin tab. */
-import { asNewVisitor, adminEmail, dismissConsent, expect, registerAndVerify, test, unique } from './accounts'
+import { asNewVisitor, adminEmail, adminPassword, dismissConsent, expect, registerAndVerify, signInOrRegister, test, unique } from './accounts'
 import { hydrated } from './fixtures'
 
 const password = 'pasargadae-cypress-58'
@@ -38,7 +38,7 @@ test('a reader proposes, an admin accepts, the reader gets «نشان بیهقی
   const ctx = await browser.newContext()
   const admin = await ctx.newPage()
   await asNewVisitor(admin)
-  await registerAndVerify(admin, adminEmail, password, 'مدیر آزمایش')
+  await signInOrRegister(admin, adminEmail, adminPassword, 'مدیر آزمایش')
   await admin.goto('/admin/contributions')
   await hydrated(admin)
   const row = admin.getByTestId('admin-contribution').filter({ hasText: proposal })

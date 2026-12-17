@@ -1,6 +1,6 @@
 /* «انجمن»: a guest reads but is asked to sign in; a reader posts, likes, bookmarks and follows a #tag; replies nest
  * several levels with the chain above each one; readers' reports hide a post and an admin brings it back. */
-import { asNewVisitor, adminEmail, dismissConsent, expect, registerAndVerify, test, unique } from './accounts'
+import { asNewVisitor, adminEmail, adminPassword, dismissConsent, expect, registerAndVerify, signInOrRegister, test, unique } from './accounts'
 import { hydrated } from './fixtures'
 
 const password = 'pasargadae-cypress-58'
@@ -121,7 +121,7 @@ test('two reports hide a new reader\'s post; an admin brings it back; the author
   const ctx = await browser.newContext({ baseURL: url })
   const admin = await ctx.newPage()
   await asNewVisitor(admin)
-  await registerAndVerify(admin, adminEmail, password, 'مدیر آزمایش')
+  await signInOrRegister(admin, adminEmail, adminPassword, 'مدیر آزمایش')
   await admin.goto('/anjoman/mod')
   await hydrated(admin)
   const row = admin.getByTestId('agora-mod').locator('li').filter({ hasText: text })
