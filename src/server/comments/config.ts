@@ -8,6 +8,8 @@ export interface CommentsConfig {
   production: boolean
   siteUrl: string
   adminEmails: Set<string>
+  /** the one super admin (SUPER_ADMIN_EMAIL, or else the first address of ADMIN_EMAILS); always also in adminEmails */
+  superAdminEmail: string | null
   authSecret: string | null
   mail: {
     transport: MailTransport
@@ -20,6 +22,8 @@ export interface CommentsConfig {
 }
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): CommentsConfig {
+  const listed = (env.ADMIN_EMAILS ?? '').split(/[,\s]+/).map(normalizeEmail).filter((e): e is string => !!e)
+  const superAdminEmail = normalizeEmail(env.SUPER_ADMIN_EMAIL ?? '') ?? listed[0] ?? null
   const production = env.NODE_ENV === 'production'
   const explicit = (env.MAIL_TRANSPORT ?? '').trim().toLowerCase()
   const transport: MailTransport =
@@ -31,7 +35,8 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): CommentsConfig
   return {
     production,
     siteUrl: (env.VITE_SITE_URL || env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, ''),
-    adminEmails: new Set((env.ADMIN_EMAILS ?? '').split(/[,\s]+/).map(normalizeEmail).filter((e): e is string => !!e)),
+    adminEmails: new Set(superAdminEmail ? [superAdminEmail, ...listed] : listed),
+    superAdminEmail,
     authSecret: secret && secret.length >= 32 ? secret : null,
     mail: {
       transport,

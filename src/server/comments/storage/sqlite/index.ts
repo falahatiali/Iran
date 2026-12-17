@@ -1,10 +1,11 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, AdminUserStatus, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 import { postsRepo } from './posts'
 import { journeyRepo } from './journey'
 import { audienceRepo } from './audience'
+import { staffRepo } from './staff'
 
 type Row = Record<string, unknown>
 const n = (v: unknown) => (v == null ? null : Number(v))
@@ -17,14 +18,21 @@ const toAdminUser = (r: Row): AdminUserRecord => ({
   blocked: !!Number(r.blocked), createdAt: Number(r.created_at), lastLoginAt: n(r.last_login_at),
   emailVerifiedAt: n(r.email_verified_at), lastSeenAt: n(r.last_seen_at), lastAuthMethod: s(r.last_auth_method),
 })
-const adminSearch = (search?: string) => {
-  const q = search?.trim()
-  if (!q) return { sql: '', args: [] as unknown[] }
-  const like = `%${escapeLike(q)}%`
-  return {
-    sql: " WHERE u.email LIKE ? ESCAPE '\\' OR IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR IFNULL(u.username, '') LIKE ? ESCAPE '\\'",
-    args: [like, like, like],
+/** the admin list's WHERE: the search (one group, so later conditions cannot slip into its ORs), the status, the date */
+const adminWhere = (q: { search?: string; status?: AdminUserStatus; createdSince?: number }) => {
+  const parts: string[] = []
+  const args: unknown[] = []
+  const text = q.search?.trim()
+  if (text) {
+    const like = `%${escapeLike(text)}%`
+    parts.push("(u.email LIKE ? ESCAPE '\\' OR IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR IFNULL(u.username, '') LIKE ? ESCAPE '\\')")
+    args.push(like, like, like)
   }
+  if (q.status === 'blocked') parts.push('u.blocked = 1')
+  else if (q.status === 'verified') parts.push('u.email_verified_at IS NOT NULL')
+  else if (q.status === 'unverified') parts.push('u.email_verified_at IS NULL')
+  if (q.createdSince != null) { parts.push('u.created_at >= ?'); args.push(q.createdSince) }
+  return { sql: parts.length ? ` WHERE ${parts.join(' AND ')}` : '', args }
 }
 const adminUserFrom = `FROM users u
 LEFT JOIN sessions s ON s.id_hash = (
@@ -166,14 +174,12 @@ export function sqliteStorage(db: Store): Storage {
       },
       async delete(id) { await db.run('DELETE FROM users WHERE id = ?', [id]) },
       async listForAdmin(q) {
-        const { sql, args } = adminSearch(q.search)
+        const { sql, args } = adminWhere({ search: q.search, status: q.status })
         return (await db.all<Row>(`${adminUserSelect}${sql} ORDER BY u.created_at DESC, u.id DESC LIMIT ? OFFSET ?`, [...args, q.limit, q.offset])).map(toAdminUser)
       },
       async countForAdmin(q = {}) {
-        const { sql, args } = adminSearch(q.search)
-        const since = q.createdSince != null ? `${sql ? ' AND' : ' WHERE'} u.created_at >= ?` : ''
-        const sinceArgs = q.createdSince != null ? [q.createdSince] : []
-        return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM users u${sql}${since}`, [...args, ...sinceArgs]))?.c ?? 0)
+        const { sql, args } = adminWhere(q)
+        return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM users u${sql}`, args))?.c ?? 0)
       },
       async discover(q) {
         const where = ['u.profile_public = 1', 'u.blocked = 0', 'u.username IS NOT NULL']
@@ -624,6 +630,7 @@ export function sqliteStorage(db: Store): Storage {
     posts: postsRepo(db),
     journey: journeyRepo(db),
     audience: audienceRepo(db),
+    staff: staffRepo(db),
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
       // write-ahead log into the main file without ever waiting on a reader or a writer

@@ -125,12 +125,16 @@ export interface UserRepository {
   /** removes the account and everything that hangs on it (sessions, comments, reading, favorites, follows, passport, game days, caravan) */
   delete(id: number): Promise<void>
   /** registered readers for the admin panel: never includes password hashes, tokens or session secrets */
-  listForAdmin(q: { search?: string; limit: number; offset: number }): Promise<AdminUserRecord[]>
-  countForAdmin(q?: { search?: string; createdSince?: number }): Promise<number>
+  listForAdmin(q: { search?: string; status?: AdminUserStatus; limit: number; offset: number }): Promise<AdminUserRecord[]>
+  countForAdmin(q?: { search?: string; status?: AdminUserStatus; createdSince?: number }): Promise<number>
   /** readers others can find: a public profile with a username, not blocked, never `exceptId`; the most followed
    * first, then the newest. `search` matches the name or the username. */
   discover(q: { exceptId?: number; search?: string; limit: number }): Promise<{ user: User; followers: number }[]>
 }
+
+/** The admin list's narrowing: blocked readers, or readers who have (not) confirmed their email. */
+import type { AdminUserStatus } from '../../../lib/adminTypes'
+export type { AdminUserStatus }
 
 /** Columns the admin users list may read. No password hash, bio, avatar, or session secrets. */
 export interface AdminUserRecord {
@@ -373,6 +377,8 @@ export * from './postTypes'
 export * from './journeyTypes'
 import type { AudienceRepository } from './audienceTypes'
 export * from './audienceTypes'
+import type { StaffRepository } from './staffTypes'
+export * from './staffTypes'
 
 /** Everything the comments system persists. One adapter = one implementation of this. */
 export interface Storage {
@@ -401,6 +407,7 @@ export interface Storage {
   posts: PostRepository
   journey: JourneyRepository
   audience: AudienceRepository
+  staff: StaffRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
   close(): void

@@ -636,4 +636,33 @@ CREATE TABLE IF NOT EXISTS cup_plays (
 );
 CREATE INDEX IF NOT EXISTS idx_cup_plays_rank ON cup_plays (week, score DESC, ms, done_at) WHERE done_at IS NOT NULL`,
   },
+  {
+    // The panel's team (docs/accounts.md, "Roles and permissions"): one row per member given a role in the panel, and
+    // the audit log of every change made to a reader or to the team. The database keeps the one-super-admin rule on
+    // its own: a unique index lets only one row hold the role, and two triggers refuse to delete or demote it (so a
+    // reader's deletion cascading here cannot remove it either). Additive (blue/green safe), every statement repeatable.
+    version: 'c0032_admin_roles',
+    up: `
+CREATE TABLE IF NOT EXISTS admin_roles (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('super_admin', 'admin', 'moderator', 'editor', 'user')),
+  permissions TEXT NOT NULL DEFAULT '[]',
+  granted_by INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  granted_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS admin_roles_one_super ON admin_roles (role) WHERE role = 'super_admin';
+CREATE TRIGGER IF NOT EXISTS admin_roles_keep_super BEFORE DELETE ON admin_roles WHEN OLD.role = 'super_admin' BEGIN SELECT RAISE(ABORT, 'super_admin_protected'); END;
+CREATE TRIGGER IF NOT EXISTS admin_roles_no_demote BEFORE UPDATE OF role ON admin_roles WHEN OLD.role = 'super_admin' AND NEW.role <> 'super_admin' BEGIN SELECT RAISE(ABORT, 'super_admin_protected'); END;
+CREATE TABLE IF NOT EXISTS admin_audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  actor_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  target_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  action TEXT NOT NULL,
+  detail TEXT,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS admin_audit_target ON admin_audit (target_id, id);
+CREATE INDEX IF NOT EXISTS admin_audit_at ON admin_audit (at)`,
+  },
 ]

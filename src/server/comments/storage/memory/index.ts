@@ -1,9 +1,10 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
 import type { CommentStatus } from '../../../../lib/commentTypes'
-import type { AdminUserRecord, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
+import type { AdminUserRecord, AdminUserStatus, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { memoryPosts } from './posts'
 import { memoryJourney } from './journey'
 import { memoryAudience } from './audience'
+import { memoryStaff } from './staff'
 
 const copy = <T extends object>(x: T): T => ({ ...x })
 
@@ -34,6 +35,10 @@ export function memoryStorage(): Storage {
   const agora = memoryPosts(users, follows)
   const journey = memoryJourney()
   const audience = memoryAudience()
+  const staff = memoryStaff(users, () => [
+    { name: 'users', rows: users.size, bytes: null }, { name: 'sessions', rows: sessions.size, bytes: null },
+    { name: 'comments', rows: comments.size, bytes: null }, { name: 'reading_progress', rows: [...reading.values()].reduce((a, m) => a + m.size, 0), bytes: null },
+  ])
   const contributions: Contribution[] = []
   const cityRequests: CityRequest[] = []
   const birthdays: BirthdayLookup[] = []
@@ -68,8 +73,11 @@ export function memoryStorage(): Storage {
   let commentSeq = 0
   const byNewest = (a: LoginCode, b: LoginCode) => b.createdAt - a.createdAt || codeOrder.indexOf(b.id) - codeOrder.indexOf(a.id)
   const byTime = (dir: 1 | -1) => (a: Comment, b: Comment) => dir * (a.createdAt - b.createdAt || a.id - b.id)
-  const matchesAdmin = (u: User, search?: string) => {
-    const q = search?.trim().toLowerCase()
+  const matchesAdmin = (u: User, f: { search?: string; status?: AdminUserStatus }) => {
+    if (f.status === 'blocked' && !u.blocked) return false
+    if (f.status === 'verified' && u.emailVerifiedAt == null) return false
+    if (f.status === 'unverified' && u.emailVerifiedAt != null) return false
+    const q = f.search?.trim().toLowerCase()
     if (!q) return true
     return u.email.toLowerCase().includes(q) || (u.displayName ?? '').toLowerCase().includes(q) || (u.username ?? '').toLowerCase().includes(q)
   }
@@ -119,6 +127,7 @@ export function memoryStorage(): Storage {
         return true
       },
       async delete(id) {
+        staff.dropUser(id)
         users.delete(id)
         for (const b of birthdays) if (b.userId === id) b.userId = null
         for (const [h, x] of sessions) if (x.userId === id) sessions.delete(h)
@@ -143,13 +152,13 @@ export function memoryStorage(): Storage {
         for (let i = requests.length - 1; i >= 0; i--) if (requests[i].a === id || requests[i].b === id) requests.splice(i, 1)
       },
       async listForAdmin(q) {
-        return [...users.values()].filter((u) => matchesAdmin(u, q.search))
+        return [...users.values()].filter((u) => matchesAdmin(u, q))
           .sort((a, b) => b.createdAt - a.createdAt || b.id - a.id)
           .slice(q.offset, q.offset + q.limit)
           .map(toAdminUser)
       },
       async countForAdmin(q = {}) {
-        return [...users.values()].filter((u) => matchesAdmin(u, q.search) && (q.createdSince == null || u.createdAt >= q.createdSince)).length
+        return [...users.values()].filter((u) => matchesAdmin(u, q) && (q.createdSince == null || u.createdAt >= q.createdSince)).length
       },
       async discover(q) {
         const text = q.search?.trim().toLowerCase()
@@ -507,6 +516,7 @@ export function memoryStorage(): Storage {
     posts: agora.repo,
     journey: journey.repo,
     audience: audience.repo,
+    staff: staff.repo,
     async maintain() {},
     close() {},
   }
