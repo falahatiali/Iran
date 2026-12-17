@@ -119,11 +119,11 @@ export function libraryService(ctx: AccountContext) {
       const username = u.username ?? (await assignUsername(db.users, u))
       return {
         email: u.email, displayName: u.displayName, username, bio: u.bio, avatar: avatarFor(u.avatar, u.email),
-        profilePublic: u.profilePublic, showReading: u.showReading, hasPassword: !!u.passwordHash, createdAt: u.createdAt,
+        profilePublic: u.profilePublic, showReading: u.showReading, showFavorites: u.showFavorites, showLikes: u.showLikes, journeyOff: u.journeyOff, hasPassword: !!u.passwordHash, createdAt: u.createdAt,
       }
     },
 
-    async updateProfile(user: SessionUser | null, p: { displayName?: unknown; username?: unknown; bio?: unknown; avatar?: unknown; profilePublic?: unknown; showReading?: unknown }) {
+    async updateProfile(user: SessionUser | null, p: { displayName?: unknown; username?: unknown; bio?: unknown; avatar?: unknown; profilePublic?: unknown; showReading?: unknown; showFavorites?: unknown; showLikes?: unknown; journeyOff?: unknown }) {
       const u = need(user)
       if (u.blocked) throw new AppError('blocked')
       const patch: Parameters<typeof db.users.updateProfile>[1] = {}
@@ -146,6 +146,13 @@ export function libraryService(ctx: AccountContext) {
       if (p.avatar !== undefined) { if (!isAvatarKey(p.avatar)) throw new AppError('invalid_input'); patch.avatar = p.avatar }
       if (p.profilePublic !== undefined) patch.profilePublic = !!p.profilePublic
       if (p.showReading !== undefined) patch.showReading = !!p.showReading
+      if (p.showFavorites !== undefined) patch.showFavorites = !!p.showFavorites
+      if (p.showLikes !== undefined) patch.showLikes = !!p.showLikes
+      if (p.journeyOff !== undefined) patch.journeyOff = !!p.journeyOff
+      // a profile opened to everyone has nobody left waiting at its door: those who asked are let in
+      if (patch.profilePublic === true) {
+        for (const r of await db.follows.requestsFor(u.id, 500)) { await db.follows.follow(r.userId, u.id, now()); await db.follows.dropRequest(r.userId, u.id) }
+      }
       if (!(await db.users.updateProfile(u.id, patch))) throw new AppError('username_taken')
       return api.settings(u)
     },

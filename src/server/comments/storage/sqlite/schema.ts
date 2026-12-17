@@ -488,4 +488,54 @@ CREATE TABLE IF NOT EXISTS arena_queue (
   code TEXT
 )`,
   },
+  {
+    // «مسیر خواننده» and the wider social layer. Additive (blue/green safe): new tables, and new columns with defaults.
+    //  - page_views: one row per page opened in a visit, with the page before and after it, the attentive time and the
+    //    furthest point seen. No IP, no user agent, no cookie id; the account only when the reader is signed in, and
+    //    the rows go with the account.
+    //  - page_titles: a readable name for a path, as the page itself showed it.
+    //  - follow_requests: asking to follow a private profile.
+    //  - users: what a public profile shows (favorites, liked posts) and the reader's «do not keep my path».
+    version: 'c0017_journey_social',
+    up: `
+CREATE TABLE IF NOT EXISTS page_views (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  visit_id TEXT NOT NULL,
+  seq INTEGER NOT NULL,
+  user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+  path TEXT NOT NULL,
+  prev_path TEXT,
+  next_path TEXT,
+  ref_host TEXT,
+  device TEXT NOT NULL DEFAULT '',
+  started_at INTEGER NOT NULL,
+  day TEXT NOT NULL,
+  ms INTEGER NOT NULL DEFAULT 0,
+  scroll INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (visit_id, seq)
+);
+CREATE INDEX IF NOT EXISTS idx_page_views_time ON page_views (started_at);
+CREATE INDEX IF NOT EXISTS idx_page_views_path ON page_views (path, started_at);
+CREATE INDEX IF NOT EXISTS idx_page_views_user ON page_views (user_id, started_at) WHERE user_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_page_views_entry ON page_views (started_at) WHERE seq = 0;
+CREATE TABLE IF NOT EXISTS page_titles (
+  path TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS follow_requests (
+  requester_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  target_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (requester_id, target_id),
+  CHECK (requester_id <> target_id)
+);
+CREATE INDEX IF NOT EXISTS idx_follow_requests_target ON follow_requests (target_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_follows_followee_at ON follows (followee_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_follows_follower_at ON follows (follower_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_post_likes_user ON post_likes (user_id, created_at);
+ALTER TABLE users ADD COLUMN show_favorites INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE users ADD COLUMN show_likes INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN journey_off INTEGER NOT NULL DEFAULT 0`,
+  },
 ]

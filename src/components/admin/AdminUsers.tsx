@@ -142,7 +142,7 @@ function NameCell({ u }: { u: AdminRegisteredUser }) {
   const name = u.displayName?.trim() || 'بدون نام'
   return (
     <span className="ih-admin-name">
-      <span>{name}</span>
+      <a href={`/admin/reader?id=${u.id}`} className="ih-c-link" title="پرونده و مسیر این خواننده">{name}</a>
       {u.username && <a href={`/u/${u.username}`} className="ih-c-link ih-admin-handle" dir="ltr">@{u.username}</a>}
     </span>
   )

@@ -5,7 +5,7 @@ import { checkCsrf, clearSession, facts, guard, signedIn, v } from './http'
 export const getSettings = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => ({ settings: await s.settings(await signedIn(s)) })))
 
 export const updateProfile = createServerFn({ method: 'POST' })
-  .validator(v<{ displayName?: string; username?: string; bio?: string; avatar?: string; profilePublic?: boolean; showReading?: boolean }>())
+  .validator(v<{ displayName?: string; username?: string; bio?: string; avatar?: string; profilePublic?: boolean; showReading?: boolean; showFavorites?: boolean; showLikes?: boolean; journeyOff?: boolean }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { settings: await s.updateProfile(await signedIn(s), data) } }))
 
 export const requestEmailChange = createServerFn({ method: 'POST' })

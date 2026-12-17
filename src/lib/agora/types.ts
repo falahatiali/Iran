@@ -28,7 +28,7 @@ export interface PostWire {
   children?: PostWire[]
 }
 
-export type Scope = 'latest' | 'hot' | 'following' | 'bookmarks' | 'user' | 'tag'
+export type Scope = 'latest' | 'hot' | 'following' | 'bookmarks' | 'user' | 'tag' | 'liked'
 
 export interface FeedPage { posts: PostWire[]; next: number | null; tags?: { tag: string; count: number }[] }
 export interface ThreadPage { focus: PostWire; ancestors: PostWire[]; replies: PostWire[]; hasMore: boolean }

@@ -4,9 +4,8 @@ import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore 
 import { Link, useNavigate } from '@tanstack/react-router'
 import { deleteAccount, getSettings, listSessions, requestEmailChange, revokeSession, updateProfile } from '../../server/settingsApi'
 import { clearReading, getFavorites, getSuggestions } from '../../server/libraryApi'
-import { getFeed } from '../../server/socialApi'
 import { deleteMyComment, editComment, getMyComments, setAccountPassword } from '../../server/commentsApi'
-import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type FeedItem, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
+import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
 import { DONE_AT, readingShelf as readingStore, type ProgressEntry } from '../../lib/progress/shelf'
 import { mutate } from '../comments/call'
 import { setSession, useSession } from '../comments/session'
@@ -19,6 +18,9 @@ import './panel.css'
 import '../comments/comments.css'
 
 import { PANEL_TABS, type PanelTab } from './panelTabs'
+import { JourneyTab, NextSteps, StandingCard, useMyJourney } from './PanelJourney'
+import { NetworkTab } from './PanelNetwork'
+import type { MyJourney } from '../../lib/journeyTypes'
 const t = strings('fa')
 const fmtDate = (ms: number) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(ms)
 const pct = (n: number) => `${num(Math.round(n), 'fa')}٪`
@@ -30,25 +32,28 @@ function useReading(): ProgressEntry[] {
 
 export function Panel({ tab }: { tab: PanelTab }) {
   const { me, loaded } = useSession()
-  const navigate = useNavigate()
   const [settings, setSettings] = useState<AccountSettings | null>(null)
   useEffect(() => { if (me) void getSettings().then((r) => { if (r.ok) setSettings(r.settings) }) }, [me])
   if (!loaded) return <div className="ih-p-shell" aria-busy="true"><div className="ih-p-skeleton" /></div>
-  if (!me) {
-    return (
-      <section className="ih-a-page ih-c-ui" dir="rtl">
-        <div className="ih-a-card">
-          <h1 className="ih-a-card-title text-gilded">پنل من</h1>
-          <p className="ih-a-card-lede">برای دیدن خوانده‌ها، محبوب‌ها و نظرهایتان وارد شوید.</p>
-          <AuthForm locale="fa" initial="login" headless />
-        </div>
-      </section>
-    )
-  }
+  if (me) return <Room tab={tab} settings={settings} setSettings={setSettings} />
+  return (
+    <section className="ih-a-page ih-c-ui" dir="rtl">
+      <div className="ih-a-card">
+        <h1 className="ih-a-card-title text-gilded">پنل من</h1>
+        <p className="ih-a-card-lede">برای دیدن خوانده‌ها، محبوب‌ها و نظرهایتان وارد شوید.</p>
+        <AuthForm locale="fa" initial="login" headless />
+      </div>
+    </section>
+  )
+}
+
+function Room({ tab, settings, setSettings }: { tab: PanelTab; settings: AccountSettings | null; setSettings: (s: AccountSettings) => void }) {
+  const navigate = useNavigate()
+  const { journey, reload } = useMyJourney()
   const go = (id: PanelTab) => void navigate({ to: '/me', search: id === 'overview' ? {} : { tab: id }, replace: true, resetScroll: false })
   return (
     <div className="ih-p-shell ih-c-ui" dir="rtl">
-      <Hero settings={settings} />
+      <Hero settings={settings} journey={journey ?? null} />
       <nav className="ih-p-tabs" aria-label="بخش‌های پنل">
         {PANEL_TABS.map((x) => (
           <button key={x.id} type="button" className="ih-p-tab" aria-current={tab === x.id ? 'page' : undefined} onClick={() => go(x.id)}>
@@ -57,18 +62,19 @@ export function Panel({ tab }: { tab: PanelTab }) {
         ))}
       </nav>
       <div className="ih-p-body">
-        {tab === 'overview' && <Overview go={go} />}
+        {tab === 'overview' && <Overview go={go} journey={journey} />}
+        {tab === 'journey' && <JourneyTab j={journey} reload={reload} onSettings={() => go('settings')} />}
         {tab === 'reading' && <ReadingTab />}
         {tab === 'favorites' && <FavoritesTab />}
         {tab === 'comments' && <CommentsTab />}
-        {tab === 'social' && <SocialTab />}
-        {tab === 'settings' && <SettingsTab settings={settings} onSaved={setSettings} />}
+        {tab === 'social' && <NetworkTab username={settings?.username ?? null} />}
+        {tab === 'settings' && <SettingsTab settings={settings} onSaved={(x) => { setSettings(x); reload() }} />}
       </div>
     </div>
   )
 }
 
-function Hero({ settings }: { settings: AccountSettings | null }) {
+function Hero({ settings, journey }: { settings: AccountSettings | null; journey: MyJourney | null }) {
   const { me } = useSession()
   const reading = useReading()
   const done = reading.filter((r) => r.completedAt != null || r.percent >= DONE_AT).length
@@ -78,11 +84,12 @@ function Hero({ settings }: { settings: AccountSettings | null }) {
       <div className="ih-p-hero-glow" aria-hidden="true" />
       <Avatar name={name} palette={settings?.avatar ?? me?.avatar} seed={me?.username || me?.email} size={92} ring />
       <div className="ih-p-hero-text">
-        <p className="ih-p-kicker">پنل من</p>
+        <p className="ih-p-kicker">پنل من{journey && <span className="ih-j-chip" data-testid="rank-chip">{journey.standing.rank.title} · {num(journey.standing.points, 'fa')} امتیاز</span>}</p>
         <h1 className="ih-p-name">{name}</h1>
         <p className="ih-p-handle">
           {settings?.username && <><span dir="ltr">@{settings.username}</span> · <Link to="/u/$username" params={{ username: settings.username }} className="ih-c-link">نمایهٔ عمومی ↗</Link></>}
           {settings && <> · عضو از {fmtDate(settings.createdAt)}</>}
+          {settings && !settings.profilePublic && <> · <span className="ih-j-lock-note">🔒 نمایهٔ خصوصی</span></>}
         </p>
       </div>
       <dl className="ih-p-stats">
@@ -121,7 +128,7 @@ function useSuggestions() {
   return items
 }
 
-function Overview({ go }: { go: (t: PanelTab) => void }) {
+function Overview({ go, journey }: { go: (t: PanelTab) => void; journey: MyJourney | null | undefined }) {
   const reading = useReading()
   const inProgress = reading.filter((r) => r.percent < DONE_AT && r.completedAt == null).slice(0, 3)
   const suggestions = useSuggestions()
@@ -129,6 +136,8 @@ function Overview({ go }: { go: (t: PanelTab) => void }) {
   useEffect(() => { void getFavorites().then((r) => setFavs(r.ok ? r.figures : [])) }, [])
   return (
     <div className="ih-p-grid">
+      <StandingCard j={journey} onOpen={() => go('journey')} />
+      {journey && <NextSteps j={journey} />}
       <section className="ih-p-card ih-p-span">
         <div className="ih-p-card-head"><h2>ادامهٔ خواندن</h2>{reading.length > 0 && <button type="button" className="ih-c-link" onClick={() => go('reading')}>همه ←</button>}</div>
         {inProgress.length ? <ul className="ih-p-reads">{inProgress.map((r) => <ReadingCard key={r.key} r={r} />)}</ul>
@@ -316,45 +325,12 @@ function MyCommentItem({ c, onChange }: { c: MyComment; onChange: () => void }) 
   )
 }
 
-function SocialTab() {
-  const [data, setData] = useState<{ items: FeedItem[]; following: { username: string; displayName: string; avatar: string }[] } | null>(null)
-  useEffect(() => { void getFeed().then((r) => setData(r.ok ? { items: r.items, following: r.following } : { items: [], following: [] })) }, [])
-  if (!data) return <div className="ih-p-card"><div className="ih-p-skeleton" /></div>
-  return (
-    <div className="ih-p-grid">
-      <section className="ih-p-card ih-p-span">
-        <div className="ih-p-card-head"><h2>تازه‌های دنبال‌شده‌ها</h2></div>
-        {data.items.length ? (
-          <ol className="ih-p-feed">
-            {data.items.map((f, i) => (
-              <li key={i} className="ih-p-feed-item">
-                <Link to="/u/$username" params={{ username: f.user.username }}><Avatar name={f.user.displayName} palette={f.user.avatar} size={36} /></Link>
-                <div>
-                  <p><Link to="/u/$username" params={{ username: f.user.username }} className="font-bold hover:text-gold">{f.user.displayName}</Link>
-                    {f.kind === 'comment' ? ' نظری نوشت' : <> <a href={f.path} className="ih-c-link">{f.text}</a> را به محبوب‌هایش افزود</>}
-                    <span className="ih-c-small ih-c-muted"> · {timeAgo(f.at, 'fa')}</span></p>
-                  {f.kind === 'comment' && <a href={f.path} className="ih-p-feed-quote"><bdi>{f.text}</bdi></a>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        ) : <Empty icon="👥" text="هنوز کسی را دنبال نمی‌کنید. روی نام نویسندهٔ هر نظر بزنید تا نمایه‌اش را ببینید و دنبالش کنید." />}
-      </section>
-      {data.following.length > 0 && (
-        <section className="ih-p-card ih-p-span">
-          <div className="ih-p-card-head"><h2>دنبال می‌کنید</h2></div>
-          <ul className="ih-p-people">{data.following.map((p) => <li key={p.username}><Link to="/u/$username" params={{ username: p.username }} className="ih-p-person"><Avatar name={p.displayName} palette={p.avatar} size={44} /><span>{p.displayName}</span><span className="ih-c-small ih-c-muted" dir="ltr">@{p.username}</span></Link></li>)}</ul>
-        </section>
-      )}
-    </div>
-  )
-}
-
 function SettingsTab({ settings, onSaved }: { settings: AccountSettings | null; onSaved: (s: AccountSettings) => void }) {
   if (!settings) return <div className="ih-p-card"><div className="ih-p-skeleton" /></div>
   return (
     <div className="ih-p-grid">
       <ProfileForm s={settings} onSaved={onSaved} />
+      <PrivacyForm s={settings} onSaved={onSaved} />
       <PasswordForm hasPassword={settings.hasPassword} onSaved={() => onSaved({ ...settings, hasPassword: true })} />
       <EmailForm s={settings} />
       <Sessions />
@@ -371,7 +347,7 @@ function useForm() {
 
 function ProfileForm({ s, onSaved }: { s: AccountSettings; onSaved: (s: AccountSettings) => void }) {
   const { me } = useSession()
-  const [v, setV] = useState({ displayName: s.displayName ?? '', username: s.username, bio: s.bio ?? '', avatar: s.avatar as AvatarKey, profilePublic: s.profilePublic, showReading: s.showReading })
+  const [v, setV] = useState({ displayName: s.displayName ?? '', username: s.username, bio: s.bio ?? '', avatar: s.avatar as AvatarKey })
   const f = useForm()
   const ids = { n: useId(), u: useId(), b: useId() }
   async function save(e: React.FormEvent) {
@@ -403,11 +379,41 @@ function ProfileForm({ s, onSaved }: { s: AccountSettings; onSaved: (s: AccountS
       <div className="ih-p-prefix" dir="ltr"><span>iiraan.com/u/</span><input id={ids.u} className="ih-c-input" maxLength={24} pattern="[a-z0-9_]{3,24}" value={v.username} onChange={(e) => setV({ ...v, username: e.target.value.toLowerCase() })} /></div>
       <label htmlFor={ids.b} className="ih-c-label">دربارهٔ من <span className="ih-c-muted ih-c-small">({num(v.bio.length, 'fa')}/{num(280, 'fa')})</span></label>
       <textarea id={ids.b} className="ih-c-textarea" dir="auto" rows={3} maxLength={280} value={v.bio} onChange={(e) => setV({ ...v, bio: e.target.value })} placeholder="مثلاً: دوستدار شاهنامه و تاریخ هخامنشیان" />
-      <label className="ih-a-check"><input type="checkbox" checked={v.profilePublic} onChange={(e) => setV({ ...v, profilePublic: e.target.checked })} /><span>نمایهٔ من برای همه دیده شود</span></label>
-      <label className="ih-a-check"><input type="checkbox" checked={v.showReading} disabled={!v.profilePublic} onChange={(e) => setV({ ...v, showReading: e.target.checked })} /><span>خوانده‌های اخیرم در نمایه دیده شود</span></label>
       {f.msg && <p className={f.msg.ok ? 'ih-c-ok' : 'ih-c-error'} role="status">{f.msg.text}</p>}
       <div className="ih-c-row ih-c-row-end"><button type="submit" className="ih-c-btn ih-c-btn-primary" disabled={f.busy}>ذخیرهٔ نمایه</button></div>
     </form>
+  )
+}
+
+/** Who sees what. Each switch is saved the moment it is flipped. */
+function PrivacyForm({ s, onSaved }: { s: AccountSettings; onSaved: (s: AccountSettings) => void }) {
+  const [busy, setBusy] = useState('')
+  const [err, setErr] = useState('')
+  // the switch moves at once and goes back if the save fails
+  const [shown, setShown] = useState<Record<string, boolean>>({})
+  async function flip(key: 'profilePublic' | 'showReading' | 'showFavorites' | 'showLikes' | 'journeyOff', value: boolean, checked: boolean) {
+    setBusy(key); setErr(''); setShown((x) => ({ ...x, [key]: checked }))
+    const r = await mutate(updateProfile, { [key]: value })
+    setBusy(''); setShown((x) => { const y = { ...x }; delete y[key]; return y })
+    if (!r.ok) { setErr(errorText(t, 'fa', r)); return }
+    onSaved(r.settings)
+  }
+  const row = (k: Parameters<typeof flip>[0], on: boolean, title: string, hint: string) => (
+    <label className="ih-j-switch" key={k}>
+      <span><b>{title}</b><small>{hint}</small></span>
+      <input type="checkbox" role="switch" checked={shown[k] ?? on} aria-busy={busy === k} onChange={(e) => { if (!busy) void flip(k, k === 'profilePublic' || k === 'journeyOff' ? !e.target.checked : e.target.checked, e.target.checked) }} />
+    </label>
+  )
+  return (
+    <section className="ih-p-card" aria-labelledby="ih-privacy-h" data-testid="privacy">
+      <div className="ih-p-card-head"><h2 id="ih-privacy-h">حریم نمایه</h2></div>
+      {row('profilePublic', !s.profilePublic, 'نمایهٔ خصوصی', 'فقط کسانی که درخواستشان را بپذیری درون نمایه‌ات را می‌بینند. نوشته‌هایت در انجمن همچنان همگانی است.')}
+      {row('showReading', s.showReading, 'نمایش خوانده‌ها', 'تازه‌خوانده‌ها و دلبستگی‌هایت در نمایه دیده شود.')}
+      {row('showFavorites', s.showFavorites, 'نمایش شخصیت‌های محبوب', 'فهرست محبوب‌هایت در نمایه و در تازه‌های دنبال‌کننده‌ها دیده شود.')}
+      {row('showLikes', s.showLikes, 'نمایش پسندها', 'نوشته‌هایی که در انجمن پسندیده‌ای در نمایه‌ات دیده شود.')}
+      {row('journeyOff', !s.journeyOff, 'ثبت مسیر من', 'صفحه‌هایی که باز می‌کنی برای «سفر من» و گام بعدی نگه داشته شود. فقط خودت و مدیر سایت آن را می‌بینید.')}
+      {err && <p className="ih-c-error" role="alert">{err}</p>}
+    </section>
   )
 }
 

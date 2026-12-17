@@ -3,6 +3,7 @@ import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
 import { postsRepo } from './posts'
+import { journeyRepo } from './journey'
 
 type Row = Record<string, unknown>
 const n = (v: unknown) => (v == null ? null : Number(v))
@@ -88,6 +89,7 @@ const toUser = (r: Row): User => ({
   blocked: !!Number(r.blocked), createdAt: Number(r.created_at), lastLoginAt: n(r.last_login_at),
   username: s(r.username), emailVerifiedAt: n(r.email_verified_at), bio: s(r.bio), avatar: s(r.avatar),
   profilePublic: r.profile_public == null ? true : !!Number(r.profile_public), showReading: r.show_reading == null ? true : !!Number(r.show_reading),
+  showFavorites: r.show_favorites == null ? true : !!Number(r.show_favorites), showLikes: !!Number(r.show_likes ?? 0), journeyOff: !!Number(r.journey_off ?? 0),
 })
 const toToken = (r: Row): EmailToken => ({
   idHash: String(r.id_hash), kind: String(r.kind) as EmailTokenKind, userId: Number(r.user_id), email: String(r.email), payload: s(r.payload),
@@ -155,6 +157,9 @@ export function sqliteStorage(db: Store): Storage {
         if (p.avatar !== undefined) put('avatar', p.avatar)
         if (p.profilePublic !== undefined) put('profile_public', p.profilePublic ? 1 : 0)
         if (p.showReading !== undefined) put('show_reading', p.showReading ? 1 : 0)
+        if (p.showFavorites !== undefined) put('show_favorites', p.showFavorites ? 1 : 0)
+        if (p.showLikes !== undefined) put('show_likes', p.showLikes ? 1 : 0)
+        if (p.journeyOff !== undefined) put('journey_off', p.journeyOff ? 1 : 0)
         if (!cols.length) return true
         try { await db.run(`UPDATE users SET ${cols.join(', ')} WHERE id = ?`, [...args, id]); return true } catch (e) { if (isUnique(e)) return false; throw e }
       },
@@ -168,6 +173,19 @@ export function sqliteStorage(db: Store): Storage {
         const since = q.createdSince != null ? `${sql ? ' AND' : ' WHERE'} u.created_at >= ?` : ''
         const sinceArgs = q.createdSince != null ? [q.createdSince] : []
         return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM users u${sql}${since}`, [...args, ...sinceArgs]))?.c ?? 0)
+      },
+      async discover(q) {
+        const where = ['u.profile_public = 1', 'u.blocked = 0', 'u.username IS NOT NULL']
+        const args: unknown[] = []
+        if (q.exceptId != null) { where.push('u.id <> ?'); args.push(q.exceptId) }
+        const text = q.search?.trim()
+        if (text) {
+          const like = `%${escapeLike(text)}%`
+          where.push("(IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR u.username LIKE ? ESCAPE '\\')"); args.push(like, like)
+        }
+        const rows = await db.all<Row>(`SELECT u.*, (SELECT COUNT(*) FROM follows f WHERE f.followee_id = u.id) AS followers FROM users u
+          WHERE ${where.join(' AND ')} ORDER BY followers DESC, u.created_at DESC, u.id DESC LIMIT ?`, [...args, q.limit])
+        return rows.map((r) => ({ user: toUser(r), followers: Number(r.followers) }))
       },
     },
     tokens: {
@@ -339,6 +357,26 @@ export function sqliteStorage(db: Store): Storage {
         const b = await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?', [id])
         return { followers: Number(a?.c ?? 0), following: Number(b?.c ?? 0) }
       },
+      async page(id, q) {
+        // keyset on (created_at, the other reader): the next page starts where the last one ended, however long the list
+        const [mine, other] = q.dir === 'followers' ? ['followee_id', 'follower_id'] : ['follower_id', 'followee_id']
+        const after = q.before ? ` AND (created_at < ? OR (created_at = ? AND ${other} < ?))` : ''
+        const args = q.before ? [id, q.before.at, q.before.at, q.before.userId, q.limit] : [id, q.limit]
+        return (await db.all<Row>(`SELECT ${other} AS o, created_at FROM follows WHERE ${mine} = ?${after} ORDER BY created_at DESC, ${other} DESC LIMIT ?`, args))
+          .map((r) => ({ userId: Number(r.o), at: Number(r.created_at) }))
+      },
+      async followedAmong(id, ids) {
+        if (!ids.length) return []
+        return (await db.all<Row>(`SELECT followee_id FROM follows WHERE follower_id = ? AND followee_id IN (${marks(ids.length)})`, [id, ...ids])).map((r) => Number(r.followee_id))
+      },
+      async request(a, b, at) { await db.run('INSERT INTO follow_requests (requester_id, target_id, created_at) VALUES (?,?,?) ON CONFLICT DO NOTHING', [a, b, at]) },
+      async dropRequest(a, b) { return (await db.run('DELETE FROM follow_requests WHERE requester_id = ? AND target_id = ?', [a, b])) > 0 },
+      async hasRequest(a, b) { return !!(await db.get('SELECT 1 AS x FROM follow_requests WHERE requester_id = ? AND target_id = ?', [a, b])) },
+      async requestsFor(id, limit) {
+        return (await db.all<Row>('SELECT requester_id, created_at FROM follow_requests WHERE target_id = ? ORDER BY created_at DESC, requester_id DESC LIMIT ?', [id, limit]))
+          .map((r) => ({ userId: Number(r.requester_id), at: Number(r.created_at) }))
+      },
+      async countRequests(id) { return Number((await db.get<{ c: number }>('SELECT COUNT(*) AS c FROM follow_requests WHERE target_id = ?', [id]))?.c ?? 0) },
     },
     aiCache: {
       async get(key, now) {
@@ -583,6 +621,7 @@ export function sqliteStorage(db: Store): Storage {
       },
     },
     posts: postsRepo(db),
+    journey: journeyRepo(db),
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
       // write-ahead log into the main file without ever waiting on a reader or a writer

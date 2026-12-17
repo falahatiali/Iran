@@ -825,3 +825,32 @@ These passes were committed without a log entry. Each one is listed here with it
 - Plain sourced story and a labelled reading for Arsaces I, Mithridates I and II, Orodes II, Phraates IV, Vologases I (`src/data/arsacid/stories.ts`) and Ardashir I, Shapur I, Khosrow I (`src/data/sasanian/stories.ts`).
 - Not verified first-hand: the Parthian and Sasanian stories rest only on the dossiers already in the repo; classical authors (Tacitus, Justin, Procopius, Zosimus and others) were not read directly.
 - Still plain paragraphs: other Parthian and Sasanian kings.
+
+
+## 2026-12-17 — The reader's journey log, points and ranks, a fuller social layer, a new admin panel
+
+**Done in this pass**
+
+- CI: `e2e/menu.spec.ts` («desktop keyboard: arrows walk a panel…») failed on main because `/explore#dynasties` scrolled to the heading before cards above it finished filling in, which pushed it out of view. `/explore` now keeps a hash target in view until the page settles or the reader touches it (`src/lib/hashAnchor.ts`). The failure was a timing flake, not caused by the commit it ran on.
+- First-party journey log (`docs/journey.md`): table `page_views` (migration `c0017_journey_social`, additive), one small POST per page view. No IP, user agent or cookie; path only; attentive time and scroll depth. Not logged: Do Not Track, Global Privacy Control, visitors who declined analytics, readers who switched it off, and `/admin`, `/account`, `/me`. Rows are pruned after 400 days.
+- Points and ranks, computed from existing data and never stored (`src/lib/standing.ts`): eight ranks. A page returned to on five different days earns the badge «دلداده».
+- `/me`: rank card on the overview, new tabs «سفر من» and «شبکهٔ من», and «حریم نمایه» switches that save at once.
+- `/u/<username>`: tabs for posts, answers, likes, comments, followers and following, all paged by cursor. Private profiles now take follow requests; the owner accepts or declines. Likes are hidden unless the owner shows them; favourites have their own switch.
+- Admin: `/admin` is now an overview (numbers with change from the period before, daily chart, top pages, exit pages, entry pages, paths, hours, devices, sources, latest visits, moderation queue); new `/admin/pages`, `/admin/visits`, `/admin/reader` (one reader's file with seen and not-seen pages). Names in `/admin/users` link to the file.
+- Tests: unit and service tests on both storage adapters; `e2e/journey-log.spec.ts` on phone and desktop. Screens were looked at in a headless browser at 1280 and 390 px.
+
+**Decided without the owner (he asked for this); easy to change**
+
+- Likes are private by default; favourites public by default.
+- A reader's «انجمن» posts stay public even when the profile is private.
+- Visitors who declined the analytics banner are not logged either, so admin numbers are lower than real traffic.
+- `/admin` now opens the overview instead of redirecting to the users list.
+
+**Not verified**
+
+- Not tried against the production database; the migration only adds tables, indexes and three columns with defaults.
+- With real traffic the overview queries are untested for speed (they use the new indexes; the log is pruned at 400 days).
+- Lint could not run with the repo's plain `npm run lint` on this machine (other checkouts under the folder confuse the parser); it was run with an explicit project root and is clean.
+
+**Open for the owner:** the privacy paragraph in `/about` does not mention this log. It was not edited; decide whether it should.
+

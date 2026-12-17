@@ -178,7 +178,12 @@ test('a public profile never carries an email, and a private one shows only the 
   const priv = (await t.s.profile(viewer, me.username!)).profile
   assert.equal(priv.isPrivate, true)
   assert.deepEqual([priv.favorites.length, priv.comments.length, priv.recentReading.length, priv.badges.length], [0, 0, 0, 0])
-  assert.equal(await code(t.s.setFollow(viewer, me.username!, true)), 'not_found')
+  // following a private profile is a request: nothing opens until its owner says yes
+  assert.deepEqual(await t.s.setFollow(viewer, me.username!, true), { on: false, requested: true, followers: 0 })
+  const waiting = (await t.s.profile(viewer, me.username!)).profile
+  assert.deepEqual([waiting.isPrivate, waiting.bio, waiting.standing, waiting.devoted.length], [true, null, null, 0])
+  assert.equal(await code(t.s.people(viewer, { username: me.username!, dir: 'followers' })), 'not_found')
+  assert.equal(await code(t.s.agoraFeed(viewer, { scope: 'liked', by: me.username! })), 'not_found')
 })
 
 test('reading sync refuses foreign shapes and keeps nothing it cannot validate', async () => {

@@ -55,8 +55,11 @@ import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
 import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
+import { Route as AdminPagesRouteImport } from './routes/admin/pages'
+import { Route as AdminReaderRouteImport } from './routes/admin/reader'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as AdminVisitsRouteImport } from './routes/admin/visits'
 import { Route as AdviceIndexRouteImport } from './routes/advice/index'
 import { Route as AdviceSlugRouteImport } from './routes/advice/$slug'
 import { Route as AnjomanIndexRouteImport } from './routes/anjoman/index'
@@ -467,6 +470,16 @@ const AdminGanjnamehRoute = AdminGanjnamehRouteImport.update({
   path: '/ganjnameh',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminPagesRoute = AdminPagesRouteImport.update({
+  id: '/pages',
+  path: '/pages',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminReaderRoute = AdminReaderRouteImport.update({
+  id: '/reader',
+  path: '/reader',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminRetentionRoute = AdminRetentionRouteImport.update({
   id: '/retention',
   path: '/retention',
@@ -475,6 +488,11 @@ const AdminRetentionRoute = AdminRetentionRouteImport.update({
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminVisitsRoute = AdminVisitsRouteImport.update({
+  id: '/visits',
+  path: '/visits',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdviceIndexRoute = AdviceIndexRouteImport.update({
@@ -1428,8 +1446,11 @@ export interface FileRoutesByFullPath {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
+  '/admin/pages': typeof AdminPagesRoute
+  '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
   '/anjoman/mod': typeof AnjomanModRoute
   '/anjoman/notices': typeof AnjomanNoticesRoute
@@ -1655,8 +1676,11 @@ export interface FileRoutesByTo {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
+  '/admin/pages': typeof AdminPagesRoute
+  '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
   '/anjoman/mod': typeof AnjomanModRoute
   '/anjoman/notices': typeof AnjomanNoticesRoute
@@ -1885,8 +1909,11 @@ export interface FileRoutesById {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
+  '/admin/pages': typeof AdminPagesRoute
+  '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
   '/admin/users': typeof AdminUsersRoute
+  '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
   '/anjoman/mod': typeof AnjomanModRoute
   '/anjoman/notices': typeof AnjomanNoticesRoute
@@ -2116,8 +2143,11 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/ganjnameh'
+    | '/admin/pages'
+    | '/admin/reader'
     | '/admin/retention'
     | '/admin/users'
+    | '/admin/visits'
     | '/advice/$slug'
     | '/anjoman/mod'
     | '/anjoman/notices'
@@ -2343,8 +2373,11 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/ganjnameh'
+    | '/admin/pages'
+    | '/admin/reader'
     | '/admin/retention'
     | '/admin/users'
+    | '/admin/visits'
     | '/advice/$slug'
     | '/anjoman/mod'
     | '/anjoman/notices'
@@ -2572,8 +2605,11 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/ganjnameh'
+    | '/admin/pages'
+    | '/admin/reader'
     | '/admin/retention'
     | '/admin/users'
+    | '/admin/visits'
     | '/advice/$slug'
     | '/anjoman/mod'
     | '/anjoman/notices'
@@ -3299,6 +3335,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminGanjnamehRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/pages': {
+      id: '/admin/pages'
+      path: '/pages'
+      fullPath: '/admin/pages'
+      preLoaderRoute: typeof AdminPagesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/reader': {
+      id: '/admin/reader'
+      path: '/reader'
+      fullPath: '/admin/reader'
+      preLoaderRoute: typeof AdminReaderRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/retention': {
       id: '/admin/retention'
       path: '/retention'
@@ -3311,6 +3361,13 @@ declare module '@tanstack/react-router' {
       path: '/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/visits': {
+      id: '/admin/visits'
+      path: '/visits'
+      fullPath: '/admin/visits'
+      preLoaderRoute: typeof AdminVisitsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/advice/': {
@@ -4575,8 +4632,11 @@ interface AdminRouteRouteChildren {
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminContributionsRoute: typeof AdminContributionsRoute
   AdminGanjnamehRoute: typeof AdminGanjnamehRoute
+  AdminPagesRoute: typeof AdminPagesRoute
+  AdminReaderRoute: typeof AdminReaderRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  AdminVisitsRoute: typeof AdminVisitsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -4586,8 +4646,11 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCommentsRoute: AdminCommentsRoute,
   AdminContributionsRoute: AdminContributionsRoute,
   AdminGanjnamehRoute: AdminGanjnamehRoute,
+  AdminPagesRoute: AdminPagesRoute,
+  AdminReaderRoute: AdminReaderRoute,
   AdminRetentionRoute: AdminRetentionRoute,
   AdminUsersRoute: AdminUsersRoute,
+  AdminVisitsRoute: AdminVisitsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
