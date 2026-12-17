@@ -39,3 +39,11 @@ Storage: table `game_days (user_id, game, day, progress, done, data, updated_at)
 `src/lib/games/record.test.ts`, `src/lib/chistan/journey.test.ts` (merge rules), `src/server/games/service.test.ts`
 (cleaning, merge, per storage adapter), `src/server/comments/storage/contract.test.ts` (the repository),
 `e2e/games-account.spec.ts` (two browsers, sign-in, sign-out).
+
+## Arena multiplayer & instant solo games (`/games`)
+
+In addition to the daily browser-synced games above, `/games` hosts three Persian heritage games on the shared arena engine (`docs/arena.md`):
+
+- **«تخته‌نرد»** (`/games/nard`): online backgammon with friend links, random queue, and 3-level computer play.
+- **«مشاعرهٔ زنده»** (`/games/moshaereh`): live Persian poetry chain (two-player online via invite link and instant solo vs bot) backed by 18,000+ authentic verses from Hafez, Shahnameh, and Khayyam (`src/server/moshaereh/corpus.ts`), 30-second server-authoritative turn timer, 3 lives, live search/suggestions, and on-demand PNG share cards (`/card/moshaereh/<code>/<size>`).
+- **«دوز دوازده‌سنگه»** (`/games/dooz`): Twelve Men's Morris (24 points, 20 mills including diagonal corner lines, flying at 3 stones, standard draw rules) with instant solo play vs 3-level alpha-beta AI (with undo) and online 2-player tables.

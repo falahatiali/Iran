@@ -70,3 +70,9 @@ text; it has not been added (the owner is to decide).
 `src/lib/nard/rules.test.ts` (every rule, 200 random games to the end), `ai.test.ts`, `pieces.test.ts`,
 `src/server/arena/service.test.ts` (seats and links, idle closing, forfeit, points, caps, the line, a race, waiting
 request), `e2e/nard.spec.ts`.
+
+## Plugged-in games
+
+1. `nard` (`/games/nard`, `/games/nard/<code>`): Backgammon.
+2. `morris` (`/games/dooz`, `/games/dooz/<code>`): Twelve Men's Morris (`src/lib/morris/rules.ts`, `ai.ts`). Supports draw results (`board_full`, `threefold`, `fifty_moves`) with `winner = null`.
+3. `moshaereh` (`/games/moshaereh`, `/games/moshaereh/<code>`): Live Moshaereh (`src/lib/moshaereh/rules.ts`, `normalize.ts`, `src/server/moshaereh/corpus.ts`). Uses `GameModule.tick` and `nextTickAt` for server-authoritative 30-second turn timeouts.

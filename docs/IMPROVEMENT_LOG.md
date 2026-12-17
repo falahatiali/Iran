@@ -3,6 +3,14 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-17 — Live Moshaereh («مشاعرهٔ زنده») and Twelve Men's Morris («دوز دوازده‌سنگه»)
+
+**Done in this pass**
+
+- **Twelve Men's Morris (`/games/dooz`, `/games/dooz/$code`):** Pure functional rules engine (`src/lib/morris/rules.ts`) covering all 24 intersections, 40 edges (orthogonal + diagonal corner lines), 20 mill lines, placing, sliding, flying at 3 stones, mill capture protection and all-in-mill exception, double mill = 1 capture, and all three draw conditions (`board_full`, `threefold`, `fifty_moves`). Fast 3-level alpha-beta AI (`src/lib/morris/ai.ts`), carved stone Persian SVG board with >=44px touch targets, instant solo play with undo, and full online 2-player arena tables + standings.
+- **Live Moshaereh (`/games/moshaereh`, `/games/moshaereh/$code`):** Server-only indexed corpus (`src/server/moshaereh/corpus.ts`) of 18,000+ authentic verses directly from the site's Hafez (495 ghazals), Shahnameh (19 stories), and Khayyam (Foroughi rubaiyat) data. Robust Persian normalization (`src/lib/moshaereh/normalize.ts`) with diacritic/ZWNJ stripping, Arabic-to-Persian unification, fuzzy matching, duplicate prevention, automatic rare-letter phonetic fallbacks, 30-second server-authoritative turn timer (`GameModule.tick`), 3 lives, live corpus search & 3-suggestion helper, instant solo vs bot, online invite-link play, and on-demand PNG share cards (`/card/moshaereh/<code>/<size>`).
+- **Integration & tests:** Added both games to `/games`, `/explore`, search, sitemap, OG cards, `llms.txt`, and `logStep` journey tracking. Added unit tests (`src/lib/morris/*.test.ts`, `src/lib/moshaereh/*.test.ts`, `src/server/moshaereh/corpus.test.ts`, `src/server/arena/games.test.ts`) and Playwright e2e suites (`e2e/morris.spec.ts`, `e2e/moshaereh.spec.ts`).
+
 ## 2026-12-17 — Admin panel upgrade: charts, reader files, roles and one super admin (branch, not merged)
 
 **Done in this pass**
