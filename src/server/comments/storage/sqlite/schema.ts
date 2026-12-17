@@ -563,4 +563,30 @@ CREATE TABLE IF NOT EXISTS duel_plays (
   PRIMARY KEY (duel_id, player)
 )`,
   },
+  {
+    // «جام جمعه» (docs/cup.md): a cup is a Friday and the seed of its ten questions, made when its first player
+    // comes (so the questions cannot be known before the doors open); a play is one reader's answers. No account:
+    // a player is a random key kept in the browser. `pub` is the play's public name in links and cards.
+    // Additive (blue/green safe).
+    version: 'c0031_cup',
+    up: `
+CREATE TABLE IF NOT EXISTS cups (
+  week TEXT PRIMARY KEY,
+  seed INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS cup_plays (
+  week TEXT NOT NULL REFERENCES cups (week) ON DELETE CASCADE,
+  player TEXT NOT NULL,
+  pub TEXT NOT NULL UNIQUE,
+  name TEXT,
+  started_at INTEGER NOT NULL,
+  picks TEXT,
+  score INTEGER,
+  ms INTEGER,
+  done_at INTEGER,
+  PRIMARY KEY (week, player)
+);
+CREATE INDEX IF NOT EXISTS idx_cup_plays_rank ON cup_plays (week, score DESC, ms, done_at) WHERE done_at IS NOT NULL`,
+  },
 ]

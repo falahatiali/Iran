@@ -46,6 +46,8 @@ export default defineConfig({
       DATABASE_URL: 'file:data/iran.db',
       COMMENTS_DATABASE_URL: 'file:.e2e/comments.db',
       ENGAGE_DATABASE_URL: 'file:.e2e/engage.db',
+      // the Friday cup's clock, moved by e2e/cup.spec.ts (the file does not exist until that spec writes it)
+      CUP_CLOCK_FILE: '.e2e/cup-clock',
       // a placeholder channel, so the follow CTA's Telegram button can be checked
       TELEGRAM_CHANNEL_URL: 'https://t.me/iiraan_e2e',
       // a throwaway token (no real bot; also in e2e/telegramMock.ts) so the Mini App's launch check can be exercised

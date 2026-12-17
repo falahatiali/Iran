@@ -5,9 +5,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { cleanName, NAME_MAX } from '../../lib/birthday/cardName'
-import { DUEL_NAME_STORE, DUEL_PLAYER_STORE, DUEL_SIZES, duelFileName, duelImagePath, duelPagePath, duelText, playerLabel, secondsFa, type DuelSize, type DuelView } from '../../lib/duel/model'
+import { DUEL_NAME_STORE, DUEL_SIZES, duelFileName, duelImagePath, duelPagePath, duelText, playerLabel, secondsFa, type DuelSize, type DuelView } from '../../lib/duel/model'
 import { DUEL_QUESTIONS, DUEL_SECONDS, duelQuestions } from '../../lib/duel/questions'
 import { fa } from '../../lib/format'
+import { playerKey } from '../../lib/share/player'
 import { step } from '../../lib/share/steps'
 import { getDuel, makeDuel, playDuel } from '../../server/duelApi'
 import { csrfHeaders } from '../comments/session'
@@ -21,17 +22,6 @@ const ERRORS: Record<string, string> = {
   too_many_requests: 'امروز دوئل‌های زیادی ساخته‌ای. فردا دوباره بیا.',
 }
 const errorText = (code: string) => ERRORS[code] ?? 'کار انجام نشد. اینترنت را نگاه کن و دوباره امتحان کن.'
-
-function playerKey(): string {
-  try {
-    const kept = localStorage.getItem(DUEL_PLAYER_STORE)
-    if (kept && /^[A-Za-z0-9_-]{16,40}$/.test(kept)) return kept
-  } catch { /* storage is off */ }
-  const bytes = crypto.getRandomValues(new Uint8Array(16))
-  const key = Array.from(bytes, (b) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[b & 63]).join('') + 'aaaaaa'
-  try { localStorage.setItem(DUEL_PLAYER_STORE, key) } catch { /* storage is off */ }
-  return key
-}
 
 /** The game itself: five questions against one clock. Calls back once, with the picks and the time used. */
 function Game({ seed, onDone, onAnswer }: { seed: number; onDone: (picks: number[], ms: number) => void; onAnswer: (q: number, kind: string) => void }) {

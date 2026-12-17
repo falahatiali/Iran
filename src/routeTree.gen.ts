@@ -89,6 +89,8 @@ import { Route as ContemporariesIndexRouteImport } from './routes/contemporaries
 import { Route as ContemporariesYearRouteImport } from './routes/contemporaries/$year'
 import { Route as CraftsIndexRouteImport } from './routes/crafts/index'
 import { Route as CraftsSlugRouteImport } from './routes/crafts/$slug'
+import { Route as CupIndexRouteImport } from './routes/cup/index'
+import { Route as CupWeekRouteImport } from './routes/cup/$week'
 import { Route as DebatesIndexRouteImport } from './routes/debates/index'
 import { Route as DebatesSlugRouteImport } from './routes/debates/$slug'
 import { Route as DilemmaIndexRouteImport } from './routes/dilemma/index'
@@ -254,6 +256,7 @@ import { Route as LibraryHafezMontasabIndexRouteImport } from './routes/library/
 import { Route as LibraryHafezMontasabNRouteImport } from './routes/library/hafez/montasab/$n'
 import { Route as LibraryKhayyamNowruznameIndexRouteImport } from './routes/library/khayyam/nowruzname/index'
 import { Route as LibraryKhayyamNowruznameNRouteImport } from './routes/library/khayyam/nowruzname/$n'
+import { Route as CardCupWeekPubSizeRouteImport } from './routes/card/cup/$week/$pub/$size'
 import { Route as CardWhereDayCodeSizeRouteImport } from './routes/card/where/$day/$code/$size'
 import { Route as GreetingCardOccasionVerseDesignRouteImport } from './routes/greeting/card/$occasion/$verse/$design'
 import { Route as CardGreetingOccasionVerseDesignSizeRouteImport } from './routes/card/greeting/$occasion/$verse/$design/$size'
@@ -657,6 +660,16 @@ const CraftsIndexRoute = CraftsIndexRouteImport.update({
 const CraftsSlugRoute = CraftsSlugRouteImport.update({
   id: '/crafts/$slug',
   path: '/crafts/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CupIndexRoute = CupIndexRouteImport.update({
+  id: '/cup/',
+  path: '/cup/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CupWeekRoute = CupWeekRouteImport.update({
+  id: '/cup/$week',
+  path: '/cup/$week',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DebatesIndexRoute = DebatesIndexRouteImport.update({
@@ -1492,6 +1505,11 @@ const LibraryKhayyamNowruznameNRoute =
     path: '/library/khayyam/nowruzname/$n',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CardCupWeekPubSizeRoute = CardCupWeekPubSizeRouteImport.update({
+  id: '/card/cup/$week/$pub/$size',
+  path: '/card/cup/$week/$pub/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardWhereDayCodeSizeRoute = CardWhereDayCodeSizeRouteImport.update({
   id: '/card/where/$day/$code/$size',
   path: '/card/where/$day/$code/$size',
@@ -1577,6 +1595,7 @@ export interface FileRoutesByFullPath {
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
+  '/cup/$week': typeof CupWeekRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/duel/$code': typeof DuelCodeRoute
@@ -1654,6 +1673,7 @@ export interface FileRoutesByFullPath {
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/crafts/': typeof CraftsIndexRoute
+  '/cup/': typeof CupIndexRoute
   '/debates/': typeof DebatesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/duel/': typeof DuelIndexRoute
@@ -1756,6 +1776,7 @@ export interface FileRoutesByFullPath {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -1825,6 +1846,7 @@ export interface FileRoutesByTo {
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
+  '/cup/$week': typeof CupWeekRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/duel/$code': typeof DuelCodeRoute
@@ -1902,6 +1924,7 @@ export interface FileRoutesByTo {
   '/concessions': typeof ConcessionsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
   '/crafts': typeof CraftsIndexRoute
+  '/cup': typeof CupIndexRoute
   '/debates': typeof DebatesIndexRoute
   '/dilemma': typeof DilemmaIndexRoute
   '/duel': typeof DuelIndexRoute
@@ -2004,6 +2027,7 @@ export interface FileRoutesByTo {
   '/library/hafez/ghazals': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -2076,6 +2100,7 @@ export interface FileRoutesById {
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
+  '/cup/$week': typeof CupWeekRoute
   '/debates/$slug': typeof DebatesSlugRoute
   '/dilemma/$slug': typeof DilemmaSlugRoute
   '/duel/$code': typeof DuelCodeRoute
@@ -2153,6 +2178,7 @@ export interface FileRoutesById {
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/crafts/': typeof CraftsIndexRoute
+  '/cup/': typeof CupIndexRoute
   '/debates/': typeof DebatesIndexRoute
   '/dilemma/': typeof DilemmaIndexRoute
   '/duel/': typeof DuelIndexRoute
@@ -2255,6 +2281,7 @@ export interface FileRoutesById {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/cup/$week/$pub/$size': typeof CardCupWeekPubSizeRoute
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -2328,6 +2355,7 @@ export interface FileRouteTypes {
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
+    | '/cup/$week'
     | '/debates/$slug'
     | '/dilemma/$slug'
     | '/duel/$code'
@@ -2405,6 +2433,7 @@ export interface FileRouteTypes {
     | '/concessions/'
     | '/contemporaries/'
     | '/crafts/'
+    | '/cup/'
     | '/debates/'
     | '/dilemma/'
     | '/duel/'
@@ -2507,6 +2536,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/card/cup/$week/$pub/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -2576,6 +2606,7 @@ export interface FileRouteTypes {
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
+    | '/cup/$week'
     | '/debates/$slug'
     | '/dilemma/$slug'
     | '/duel/$code'
@@ -2653,6 +2684,7 @@ export interface FileRouteTypes {
     | '/concessions'
     | '/contemporaries'
     | '/crafts'
+    | '/cup'
     | '/debates'
     | '/dilemma'
     | '/duel'
@@ -2755,6 +2787,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals'
     | '/library/hafez/montasab'
     | '/library/khayyam/nowruzname'
+    | '/card/cup/$week/$pub/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -2826,6 +2859,7 @@ export interface FileRouteTypes {
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
+    | '/cup/$week'
     | '/debates/$slug'
     | '/dilemma/$slug'
     | '/duel/$code'
@@ -2903,6 +2937,7 @@ export interface FileRouteTypes {
     | '/concessions/'
     | '/contemporaries/'
     | '/crafts/'
+    | '/cup/'
     | '/debates/'
     | '/dilemma/'
     | '/duel/'
@@ -3005,6 +3040,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/card/cup/$week/$pub/$size'
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
@@ -3067,6 +3103,7 @@ export interface RootRouteChildren {
   ConcessionsSlugRoute: typeof ConcessionsSlugRoute
   ContemporariesYearRoute: typeof ContemporariesYearRoute
   CraftsSlugRoute: typeof CraftsSlugRoute
+  CupWeekRoute: typeof CupWeekRoute
   DebatesSlugRoute: typeof DebatesSlugRoute
   DilemmaSlugRoute: typeof DilemmaSlugRoute
   DuelCodeRoute: typeof DuelCodeRoute
@@ -3141,6 +3178,7 @@ export interface RootRouteChildren {
   ConcessionsIndexRoute: typeof ConcessionsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
   CraftsIndexRoute: typeof CraftsIndexRoute
+  CupIndexRoute: typeof CupIndexRoute
   DebatesIndexRoute: typeof DebatesIndexRoute
   DilemmaIndexRoute: typeof DilemmaIndexRoute
   DuelIndexRoute: typeof DuelIndexRoute
@@ -3242,6 +3280,7 @@ export interface RootRouteChildren {
   LibraryHafezGhazalsIndexRoute: typeof LibraryHafezGhazalsIndexRoute
   LibraryHafezMontasabIndexRoute: typeof LibraryHafezMontasabIndexRoute
   LibraryKhayyamNowruznameIndexRoute: typeof LibraryKhayyamNowruznameIndexRoute
+  CardCupWeekPubSizeRoute: typeof CardCupWeekPubSizeRoute
   CardWhereDayCodeSizeRoute: typeof CardWhereDayCodeSizeRoute
   GreetingCardOccasionVerseDesignRoute: typeof GreetingCardOccasionVerseDesignRoute
   CardGreetingOccasionVerseDesignSizeRoute: typeof CardGreetingOccasionVerseDesignSizeRoute
@@ -3807,6 +3846,20 @@ declare module '@tanstack/react-router' {
       path: '/crafts/$slug'
       fullPath: '/crafts/$slug'
       preLoaderRoute: typeof CraftsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cup/': {
+      id: '/cup/'
+      path: '/cup'
+      fullPath: '/cup/'
+      preLoaderRoute: typeof CupIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cup/$week': {
+      id: '/cup/$week'
+      path: '/cup/$week'
+      fullPath: '/cup/$week'
+      preLoaderRoute: typeof CupWeekRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/debates/': {
@@ -4964,6 +5017,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryKhayyamNowruznameNRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/cup/$week/$pub/$size': {
+      id: '/card/cup/$week/$pub/$size'
+      path: '/card/cup/$week/$pub/$size'
+      fullPath: '/card/cup/$week/$pub/$size'
+      preLoaderRoute: typeof CardCupWeekPubSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/where/$day/$code/$size': {
       id: '/card/where/$day/$code/$size'
       path: '/card/where/$day/$code/$size'
@@ -5092,6 +5152,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConcessionsSlugRoute: ConcessionsSlugRoute,
   ContemporariesYearRoute: ContemporariesYearRoute,
   CraftsSlugRoute: CraftsSlugRoute,
+  CupWeekRoute: CupWeekRoute,
   DebatesSlugRoute: DebatesSlugRoute,
   DilemmaSlugRoute: DilemmaSlugRoute,
   DuelCodeRoute: DuelCodeRoute,
@@ -5166,6 +5227,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConcessionsIndexRoute: ConcessionsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
   CraftsIndexRoute: CraftsIndexRoute,
+  CupIndexRoute: CupIndexRoute,
   DebatesIndexRoute: DebatesIndexRoute,
   DilemmaIndexRoute: DilemmaIndexRoute,
   DuelIndexRoute: DuelIndexRoute,
@@ -5267,6 +5329,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryHafezGhazalsIndexRoute: LibraryHafezGhazalsIndexRoute,
   LibraryHafezMontasabIndexRoute: LibraryHafezMontasabIndexRoute,
   LibraryKhayyamNowruznameIndexRoute: LibraryKhayyamNowruznameIndexRoute,
+  CardCupWeekPubSizeRoute: CardCupWeekPubSizeRoute,
   CardWhereDayCodeSizeRoute: CardWhereDayCodeSizeRoute,
   GreetingCardOccasionVerseDesignRoute: GreetingCardOccasionVerseDesignRoute,
   CardGreetingOccasionVerseDesignSizeRoute:
