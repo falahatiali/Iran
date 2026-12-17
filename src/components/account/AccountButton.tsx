@@ -8,22 +8,24 @@ import { Dropdown } from '../nav/Dropdown'
 import { NavLink } from '../nav/NavLink'
 import { Avatar } from './Avatar'
 import { signOut } from './sync'
+import { can, type Permission } from '../../lib/staff'
 
 type Me = NonNullable<ReturnType<typeof useSession>['me']>
 
 /** The name shown for the reader: the display name, else the email. */
 export const shownName = (me: Pick<Me, 'displayName' | 'email'>) => me.displayName?.trim() || me.email
 
-export function accountLinks(me: Pick<Me, 'username' | 'isAdmin'>): { href: string; label: string }[] {
+export function accountLinks(me: Pick<Me, 'username' | 'staff'>): { href: string; label: string }[] {
+  const may = (p: Permission) => can(me.staff, p)
   return [
     { href: '/me', label: 'پنل من' },
     me.username ? { href: `/u/${me.username}`, label: 'پروفایل' } : null,
     { href: '/me?tab=comments', label: 'کامنت‌های من' },
     { href: '/me?tab=settings', label: 'تنظیمات' },
-    me.isAdmin ? { href: '/admin', label: 'پنل مدیریت' } : null,
-    me.isAdmin ? { href: '/admin/users', label: 'کاربران ثبت‌نام‌شده' } : null,
-    me.isAdmin ? { href: '/admin/birthdays', label: 'آمار تولدها' } : null,
-    me.isAdmin ? { href: '/admin/comments', label: 'مدیریت نظرها' } : null,
+    me.staff ? { href: '/admin', label: 'پنل مدیریت' } : null,
+    may('users.view') ? { href: '/admin/users', label: 'کاربران ثبت‌نام‌شده' } : null,
+    may('analytics.view') ? { href: '/admin/birthdays', label: 'آمار تولدها' } : null,
+    may('moderation.manage') ? { href: '/admin/comments', label: 'مدیریت نظرها' } : null,
   ].filter((x): x is { href: string; label: string } => !!x)
 }
 

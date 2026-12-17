@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { seo } from '../../lib/seo'
 
-const View = lazy(() => import('../../components/admin/AdminJourney').then((m) => ({ default: m.AdminOverview })))
+const View = lazy(() => import('../../components/admin/AdminHome').then((m) => ({ default: m.AdminHome })))
 
 export const Route = createFileRoute('/admin/')({
   head: () => seo({ title: 'نمای کلی مدیریت', description: 'گزارش پنل مدیریت تاریخ ایران.', path: '/admin', noindex: true }),

@@ -8,6 +8,7 @@ import { read } from '../agora/api'
 import { More, useInfinite } from '../account/bits'
 import { timeAgo } from '../comments/strings'
 import { countryName, DEVICE, EventTable, Failed, Kpi, n, Period, useReport, VisitTable, Waiting } from './AdminJourney'
+import { Donut } from './charts'
 import '../account/panel.css'
 import './adminJourney.css'
 
@@ -80,6 +81,14 @@ export function AdminAudience({ search }: { search: Record<string, unknown> }) {
           {!a.hasCities && a.totals.visits > 0 && (
             <p className="ih-j-note">هنوز شهری ثبت نشده است. شهر را Cloudflare به سایت می‌دهد و باید یک بار در پنل Cloudflare روشن شود: Rules، سپس Transform Rules، سپس Managed Transforms، گزینهٔ «Add visitor location headers». کشور بدون این هم ثبت می‌شود.</p>
           )}
+          <div className="adm-donuts" aria-label="سهم‌ها در یک نگاه">
+            {([['سهم اتصال‌ها', 'net', a.net], ['سهم دستگاه‌ها', 'device', a.devices], ['سهم سیستم‌عامل‌ها', 'os', a.os], ['سهم کشورها', 'country', a.countries]] as const).map(([title, k, rows]) => (
+              <section key={k} className="adm-card adm-card-tight" aria-label={title}>
+                <header className="adm-card-head"><p className="adm-card-title">{title}</p></header>
+                <Donut label={title} center="نشست" slices={[...rows.slice(0, 5).map((r) => ({ label: show(k, r.value), value: r.visits })), ...(rows.length > 5 ? [{ label: 'دیگر', value: rows.slice(5).reduce((x, r) => x + r.visits, 0) }] : [])]} />
+              </section>
+            ))}
+          </div>
           <div className="ih-aj-grid2">
             <Slices title="اتصال: ایران، وی‌پی‌ان یا خارج" hint="حدس است، نه واقعیت: کشور نشانی اینترنتی با ساعت دستگاه مقایسه می‌شود. ایرانیِ پشت وی‌پی‌ان نشانی خارجی دارد ولی ساعتش روی وقت تهران است." k="net" rows={a.net} on={filter.net} set={set} />
             <Slices title="شهرها" hint="شهرِ نشانی اینترنتی. برای کسی که وی‌پی‌ان دارد، شهرِ سرور وی‌پی‌ان است." k="city" rows={a.cities} on={filter.city} set={set} empty="شهری ثبت نشده." />

@@ -6,6 +6,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Avatar } from '../account/Avatar'
 import { signOut } from '../account/sync'
 import { useSession } from '../comments/session'
+import { can, type Permission } from '../../lib/staff'
+import { RoleBadge } from './adminUi'
 import './adminShell.css'
 
 /** small line icons, drawn here so the panel needs no icon package */
@@ -26,31 +28,34 @@ const PATHS = {
   out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   menu: 'M4 6h16M4 12h16M4 18h16',
   exit: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
+  key: 'M14.5 10a4.5 4.5 0 1 0-4 4.47V21h3v-2h2v-2h2v-3.5M8.5 9.5v.01',
 } as const
 type IconName = keyof typeof PATHS
 function Icon({ name }: { name: IconName }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name]} /></svg>
 }
 
-type Item = { to: string; label: string; icon: IconName; also?: string[] }
+/** every door names the right that opens it; the server refuses the same calls without it */
+type Item = { to: string; label: string; icon: IconName; perm: Permission; also?: string[] }
 export const ADMIN_NAV: { title: string; items: Item[] }[] = [
-  { title: 'داشبورد', items: [{ to: '/admin', label: 'نمای کلی', icon: 'dash' }] },
+  { title: 'داشبورد', items: [{ to: '/admin', label: 'نمای کلی', icon: 'dash', perm: 'users.view' }] },
   { title: 'گزارش‌ها', items: [
-    { to: '/admin/audience', label: 'مخاطبان', icon: 'pin' },
-    { to: '/admin/visits', label: 'بازدیدها', icon: 'steps' },
-    { to: '/admin/pages', label: 'صفحه‌ها', icon: 'file' },
-    { to: '/admin/features', label: 'قدم‌ها', icon: 'bars' },
+    { to: '/admin/audience', label: 'مخاطبان', icon: 'pin', perm: 'analytics.view' },
+    { to: '/admin/visits', label: 'بازدیدها', icon: 'steps', perm: 'analytics.view' },
+    { to: '/admin/pages', label: 'صفحه‌ها', icon: 'file', perm: 'analytics.view' },
+    { to: '/admin/features', label: 'قدم‌ها', icon: 'bars', perm: 'analytics.view' },
   ] },
   { title: 'مردم', items: [
-    { to: '/admin/users', label: 'کاربران', icon: 'users', also: ['/admin/reader'] },
-    { to: '/admin/birthdays', label: 'آمار تولدها', icon: 'cake' },
-    { to: '/admin/retention', label: 'یادآوری‌ها', icon: 'bell' },
+    { to: '/admin/users', label: 'کاربران', icon: 'users', perm: 'users.view', also: ['/admin/reader'] },
+    { to: '/admin/roles', label: 'نقش‌ها و دسترسی‌ها', icon: 'key', perm: 'users.view' },
+    { to: '/admin/birthdays', label: 'آمار تولدها', icon: 'cake', perm: 'analytics.view' },
+    { to: '/admin/retention', label: 'یادآوری‌ها', icon: 'bell', perm: 'analytics.view' },
   ] },
   { title: 'بررسی و محتوا', items: [
-    { to: '/admin/comments', label: 'مدیریت نظرها', icon: 'chat' },
-    { to: '/admin/contributions', label: 'پیشنهادهای اصلاح', icon: 'pen' },
-    { to: '/admin/cities', label: 'درخواست‌های شهرها', icon: 'city' },
-    { to: '/admin/ganjnameh', label: 'گنج‌نامه', icon: 'gem' },
+    { to: '/admin/comments', label: 'مدیریت نظرها', icon: 'chat', perm: 'moderation.manage' },
+    { to: '/admin/contributions', label: 'پیشنهادهای اصلاح', icon: 'pen', perm: 'content.manage' },
+    { to: '/admin/cities', label: 'درخواست‌های شهرها', icon: 'city', perm: 'analytics.view' },
+    { to: '/admin/ganjnameh', label: 'گنج‌نامه', icon: 'gem', perm: 'content.manage' },
   ] },
 ]
 const ALL = ADMIN_NAV.flatMap((g) => g.items.map((i) => ({ ...i, group: g.title })))
@@ -77,12 +82,15 @@ export function AdminShell({ path, children }: { path: string; children: ReactNo
     else setOpen((o) => !o)
   }
   const name = me?.displayName || me?.username || 'مدیر'
+  const staff = me?.staff ?? null
+  // the overview is every member's home; the other doors show only with their right
+  const nav = ADMIN_NAV.map((g) => ({ ...g, items: g.items.filter((i) => i.to === '/admin' || can(staff, i.perm)) })).filter((g) => g.items.length)
   return (
     <div className="adm ih-c-ui" dir="rtl" data-mini={mini ? '' : undefined} data-open={open ? '' : undefined}>
       <aside className="adm-side" aria-label="منوی پنل مدیریت">
         <Link to="/admin" className="adm-brand"><span className="adm-brand-mark" aria-hidden="true">ا</span><span className="adm-brand-text">تاریخ ایران <small>مدیریت</small></span></Link>
         <nav className="adm-nav">
-          {ADMIN_NAV.map((g) => (
+          {nav.map((g) => (
             <div key={g.title} className="adm-nav-group">
               <p className="adm-nav-title">{g.title}</p>
               <ul>
@@ -95,7 +103,7 @@ export function AdminShell({ path, children }: { path: string; children: ReactNo
           <div className="adm-nav-group">
             <p className="adm-nav-title">بیرون از پنل</p>
             <ul>
-              <li><a href="/anjoman/mod" className="adm-nav-link" title="گزارش‌های انجمن"><Icon name="shield" /><span>گزارش‌های انجمن</span></a></li>
+              {can(staff, 'moderation.manage') && <li><a href="/anjoman/mod" className="adm-nav-link" title="گزارش‌های انجمن"><Icon name="shield" /><span>گزارش‌های انجمن</span></a></li>}
               <li><a href="/anjoman" className="adm-nav-link" title="انجمن"><Icon name="users" /><span>انجمن</span></a></li>
               <li><a href="/" className="adm-nav-link" title="دیدن سایت"><Icon name="out" /><span>دیدن سایت</span></a></li>
             </ul>
@@ -115,7 +123,7 @@ export function AdminShell({ path, children }: { path: string; children: ReactNo
             <a href="/" className="adm-top-link"><Icon name="out" /><span>دیدن سایت</span></a>
             {me && (
               <details className="adm-user">
-                <summary><Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={30} /><span>{name}</span></summary>
+                <summary><Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={30} /><span>{name}</span>{staff && <RoleBadge role={staff.role} />}</summary>
                 <div className="adm-user-menu">
                   <p><bdi dir="ltr">{me.email}</bdi></p>
                   <a href="/me">پنل من</a>

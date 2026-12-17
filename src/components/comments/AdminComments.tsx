@@ -1,9 +1,10 @@
-/* Moderation: every reader comment waits here until an admin (ADMIN_EMAILS) approves it. */
+/* Moderation: every reader comment waits here until a member with moderation.manage approves it. */
 import { useCallback, useEffect, useState } from 'react'
 import { adminBlockUser, adminListComments, adminModerate, adminReply } from '../../server/commentsApi'
 import type { AdminComment } from '../../lib/commentTypes'
 import { mutate } from './call'
 import { useSession } from './session'
+import { can } from '../../lib/staff'
 import { errorText, num, strings, timeAgo } from './strings'
 import './comments.css'
 
@@ -30,9 +31,9 @@ export function AdminComments() {
     } catch { setError(t.errors.network) } finally { setBusy(false) }
   }, [status, path])
 
-  useEffect(() => { if (me?.isAdmin) void load() }, [me, load])
+  useEffect(() => { if (can(me?.staff, 'moderation.manage')) void load() }, [me, load])
 
-  if (!loaded || !me?.isAdmin) return <p className="ih-c-muted">…</p>
+  if (!loaded || !can(me?.staff, 'moderation.manage')) return <p className="ih-c-muted">…</p>
 
   async function act(c: AdminComment, action: 'approve' | 'reject' | 'pending' | 'delete') {
     if (action === 'delete' && !window.confirm('این نظر و پاسخ‌هایش برای همیشه پاک شوند؟')) return

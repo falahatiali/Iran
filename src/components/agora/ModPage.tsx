@@ -10,6 +10,7 @@ import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 import { Shell } from './Shell'
 import { agoraError } from './errors'
+import { can } from '../../lib/staff'
 
 export function ModPage() {
   const { me, loaded } = useSession()
@@ -22,7 +23,7 @@ export function ModPage() {
     if (!r.ok) { setError(agoraError(r.error)); return }
     setItems(r.items); setReasons(r.reasons)
   }, [])
-  useEffect(() => { if (loaded && me?.isAdmin) void reload() }, [loaded, me, reload])
+  useEffect(() => { if (loaded && can(me?.staff, 'moderation.manage')) void reload() }, [loaded, me, reload])
   async function act(id: number, action: 'hide' | 'restore' | 'delete' | 'dismiss') {
     const r = await mutate(agoraModerate, { id, action })
     if (!r.ok) { setError(agoraError(r.error)); return }
@@ -36,7 +37,7 @@ export function ModPage() {
   const now = Date.now()
   return (
     <Shell back title="صف بررسی" kicker="فقط برای مدیر">
-      {loaded && !me?.isAdmin ? <p className="ag-empty">این صفحه فقط برای مدیر است.</p>
+      {loaded && !can(me?.staff, 'moderation.manage') ? <p className="ag-empty">این صفحه فقط برای مدیر است.</p>
         : error ? <p className="ag-empty" role="alert">{error}</p>
         : items === null ? <div className="ag-skeletons" aria-hidden="true"><div className="ag-skeleton" /></div>
         : items.length === 0 ? <p className="ag-empty" data-testid="agora-mod-empty">گزارش بازی نیست. همه‌چیز آرام است.</p>

@@ -13,6 +13,7 @@ import { useSession } from '../comments/session'
 import { agoraError } from './errors'
 import { BookmarkIcon, EyeOffIcon, FlagIcon, LikeIcon, LinkIcon, MoreIcon, PageIcon, ReplyIcon, TrashIcon } from './Icons'
 import { PostBody } from './PostBody'
+import { can } from '../../lib/staff'
 
 const TITLES = new Map(EXPLORE_GROUPS.flatMap((g) => g.links).map((l) => [l.href, l.label]))
 export type Variant = 'feed' | 'reply' | 'focus' | 'ancestor'
@@ -122,7 +123,7 @@ export function PostCard({ post, variant = 'feed', onRemoved, onReply, replyOpen
                 {post.mine ? <button type="button" role="menuitem" onClick={remove}><TrashIcon />پاک کردن</button> : (
                   <button type="button" role="menuitem" onClick={() => needMe(() => { setMenu(false); setReporting(true) })}><FlagIcon />گزارش</button>
                 )}
-                {me?.isAdmin && !post.mine ? <>
+                {can(me?.staff, 'moderation.manage') && !post.mine ? <>
                   <button type="button" role="menuitem" onClick={hide}><EyeOffIcon />پنهان کردن (مدیر)</button>
                   <button type="button" role="menuitem" onClick={remove}><TrashIcon />پاک کردن (مدیر)</button>
                 </> : null}

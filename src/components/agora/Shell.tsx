@@ -66,10 +66,12 @@ export function Shell({ children, tab, rail, title, kicker, back }: {
               <li>پست آزارنده را گزارش کن؛ ما می‌بینیم.</li>
             </ul>
             <p>خطایی در خودِ سایت دیدی؟ <Link to="/contribute" search={{}}>پیشنهاد اصلاح بفرست</Link>.</p>
-            {me?.isAdmin ? <p><Link to="/anjoman/mod">صف بررسی گزارش‌ها</Link></p> : null}
+            {can(me?.staff, 'moderation.manage') ? <p><Link to="/anjoman/mod">صف بررسی گزارش‌ها</Link></p> : null}
           </section>
         </aside>
       </div>
     </div>
   )
 }
+
+import { can } from '../../lib/staff'

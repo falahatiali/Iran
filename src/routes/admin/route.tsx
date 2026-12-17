@@ -7,6 +7,7 @@ import { useSession } from '../../components/comments/session'
 import { strings } from '../../components/comments/strings'
 import '../../components/comments/comments.css'
 import '../../components/admin/admin.css'
+import '../../components/admin/adminPanel.css'
 import { AdminShell } from '../../components/admin/AdminShell'
 
 const t = strings('fa')
@@ -24,11 +25,12 @@ function AdminGate() {
   const { me, loaded } = useSession()
   const router = useRouter()
   const path = useRouterState({ select: (s) => s.location.pathname })
-  const access = !loaded ? gate.access : me?.isAdmin ? 'admin' : me ? 'forbidden' : 'guest'
+  // any member of the panel's team may enter; each page and each call then checks its own right
+  const access = !loaded ? gate.access : me?.staff ? 'admin' : me ? 'forbidden' : 'guest'
 
   useEffect(() => {
     if (!loaded) return
-    const next = me?.isAdmin ? 'admin' : me ? 'forbidden' : 'guest'
+    const next = me?.staff ? 'admin' : me ? 'forbidden' : 'guest'
     if (next !== gate.access) void router.invalidate()
   }, [loaded, me, gate.access, router])
 

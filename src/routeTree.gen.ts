@@ -59,6 +59,7 @@ import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
 import { Route as AdminPagesRouteImport } from './routes/admin/pages'
 import { Route as AdminReaderRouteImport } from './routes/admin/reader'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
+import { Route as AdminRolesRouteImport } from './routes/admin/roles'
 import { Route as AdminUsersRouteImport } from './routes/admin/users'
 import { Route as AdminVisitsRouteImport } from './routes/admin/visits'
 import { Route as AdviceIndexRouteImport } from './routes/advice/index'
@@ -514,6 +515,11 @@ const AdminReaderRoute = AdminReaderRouteImport.update({
 const AdminRetentionRoute = AdminRetentionRouteImport.update({
   id: '/retention',
   path: '/retention',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminRolesRoute = AdminRolesRouteImport.update({
+  id: '/roles',
+  path: '/roles',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -1608,6 +1614,7 @@ export interface FileRoutesByFullPath {
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -1864,6 +1871,7 @@ export interface FileRoutesByTo {
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -2123,6 +2131,7 @@ export interface FileRoutesById {
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/admin/users': typeof AdminUsersRoute
   '/admin/visits': typeof AdminVisitsRoute
   '/advice/$slug': typeof AdviceSlugRoute
@@ -2383,6 +2392,7 @@ export interface FileRouteTypes {
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
+    | '/admin/roles'
     | '/admin/users'
     | '/admin/visits'
     | '/advice/$slug'
@@ -2639,6 +2649,7 @@ export interface FileRouteTypes {
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
+    | '/admin/roles'
     | '/admin/users'
     | '/admin/visits'
     | '/advice/$slug'
@@ -2897,6 +2908,7 @@ export interface FileRouteTypes {
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
+    | '/admin/roles'
     | '/admin/users'
     | '/admin/visits'
     | '/advice/$slug'
@@ -3699,6 +3711,13 @@ declare module '@tanstack/react-router' {
       path: '/retention'
       fullPath: '/admin/retention'
       preLoaderRoute: typeof AdminRetentionRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/roles': {
+      id: '/admin/roles'
+      path: '/roles'
+      fullPath: '/admin/roles'
+      preLoaderRoute: typeof AdminRolesRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/users': {
@@ -5157,6 +5176,7 @@ interface AdminRouteRouteChildren {
   AdminPagesRoute: typeof AdminPagesRoute
   AdminReaderRoute: typeof AdminReaderRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
+  AdminRolesRoute: typeof AdminRolesRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminVisitsRoute: typeof AdminVisitsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -5173,6 +5193,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminPagesRoute: AdminPagesRoute,
   AdminReaderRoute: AdminReaderRoute,
   AdminRetentionRoute: AdminRetentionRoute,
+  AdminRolesRoute: AdminRolesRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminVisitsRoute: AdminVisitsRoute,
   AdminIndexRoute: AdminIndexRoute,

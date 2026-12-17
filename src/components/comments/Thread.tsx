@@ -250,7 +250,7 @@ export function AccountBar({ locale }: { locale: Locale }) {
           {t.signedInAs} <bdi dir="ltr">{me.email}</bdi>
         </span>
         <span className="ih-c-row">
-          {me.isAdmin && <a className="ih-c-link ih-c-small" href="/admin/comments">{locale === 'en' ? 'Moderate' : 'مدیریت نظرها'}</a>}
+          {can(me.staff, 'moderation.manage') && <a className="ih-c-link ih-c-small" href="/admin/comments">{locale === 'en' ? 'Moderate' : 'مدیریت نظرها'}</a>}
           <a className="ih-c-link ih-c-small" href="/me?tab=comments">{t.myPanel}</a>
           <a className="ih-c-link ih-c-small" href="/me?tab=settings">{t.accountSettings}</a>
           <button type="button" className="ih-c-link ih-c-small" onClick={() => void signOut()}>{t.logout}</button>
@@ -259,3 +259,5 @@ export function AccountBar({ locale }: { locale: Locale }) {
     </div>
   )
 }
+
+import { can } from '../../lib/staff'
