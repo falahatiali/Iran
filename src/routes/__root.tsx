@@ -192,9 +192,9 @@ function RootError() {
 
 /** pages with nothing to comment on: the home page is the caravan's welcome, not an article; under the puzzle game a
  * thread would be the place where answers get passed around */
-const NO_COMMENTS = new Set(['/', '/ganjnameh', '/ganjnameh/rah'])
+const NO_COMMENTS = new Set(['/', '/ganjnameh', '/ganjnameh/rah', '/class'])
 /** a game table is for its players only (docs/arena.md); a greeting card is made, not discussed */
-const NO_COMMENTS_UNDER = ['/games/nard/', '/greeting', '/seen', '/whoami', '/duel', '/where', '/life', '/cup', '/year']
+const NO_COMMENTS_UNDER = ['/games/nard/', '/greeting', '/seen', '/whoami', '/duel', '/where', '/life', '/cup', '/year', '/class/']
 
 /** true once the browser is idle after hydration: for UI that must never compete with the first paint */
 function useIdle(): boolean {

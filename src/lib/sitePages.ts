@@ -123,6 +123,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'کارنامه سال کارنامهٔ من خلاصه سال مرور سال نوروز چه خواندم آمار من year in review wrapped report',
   },
   {
+    key: 'class', searchable: true,
+    fa: { path: '/class', label: 'کلاس من', sub: 'درس و آزمون برای کلاس، با جدول نمره' },
+    keywords: 'کلاس من معلم دانش‌آموز درس آزمون تکلیف نمره جدول کلاس مدرسه آموزش teacher class students quiz homework gradebook',
+  },
+  {
     key: 'cup', searchable: true,
     fa: { path: '/cup', label: 'جام جمعه', sub: 'مسابقهٔ زنده، هر جمعه ساعت ۲۱' },
     keywords: 'جام جمعه مسابقه زنده هفتگی آزمون تاریخ ایران جمعه شب مدال رقابت همزمان live quiz friday cup',

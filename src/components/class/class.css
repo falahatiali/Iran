@@ -1,0 +1,74 @@
+/* «کلاس من»: the teacher's desk, the student's bench, the questions and the class table (which prints). */
+.kl-root { max-width: 46rem; margin-inline: auto; padding: 0 1rem 5rem; display: grid; gap: 1.2rem; }
+.kl-hero { text-align: center; padding: 2.2rem 0 0; }
+.kl-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.kl-hero h1 { margin-top: .4rem; font-size: clamp(1.9rem, 7vw, 3rem); font-weight: 900; line-height: 1.5; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kl-hero > p:not(.kl-kicker) { margin: .5rem auto 0; max-width: 36rem; color: rgb(246 239 225 / .76); line-height: 2.05; }
+.kl-wait { text-align: center; padding: 3rem 0; color: rgb(246 239 225 / .7); }
+.kl-box { display: grid; gap: .9rem; min-width: 0; padding: 1.3rem 1.1rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.kl-center { justify-items: center; text-align: center; margin-top: 3rem; }
+.kl-root a:not(.kl-btn, .sc-btn, .kl-mine a) { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.kl-h { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); text-align: center; }
+.kl-note { font-size: .84rem; line-height: 1.95; color: rgb(246 239 225 / .64); text-align: center; }
+.kl-note b { color: var(--color-gold-bright); }
+.kl-error { text-align: center; font-weight: 700; color: #ffb4a8; }
+.kl-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.kl-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.kl-form { display: grid; gap: .9rem; justify-items: center; }
+.kl-field { display: grid; gap: .35rem; width: min(100%, 24rem); text-align: start; font-size: .88rem; font-weight: 700; color: rgb(246 239 225 / .8); }
+.kl-field small { font-weight: 500; color: rgb(246 239 225 / .5); }
+.kl-field input, .kl-field select { width: 100%; min-height: 3rem; padding: 0 .95rem; border-radius: .9rem; font: inherit; font-size: 1rem; font-weight: 700; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .3); }
+.kl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.3rem; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
+.kl-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); }
+.kl-btn.is-danger { color: #ffb4a8; border-color: rgb(255 180 168 / .4); background: rgb(255 180 168 / .06); }
+.kl-btn:disabled { opacity: .55; cursor: default; }
+.kl-btn:focus-visible, .kl-opt:focus-visible, .kl-skip:focus-visible, .kl-x:focus-visible, .kl-field input:focus-visible, .kl-field select:focus-visible, .kl-mine a:focus-visible, .kl-q:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.kl-mine, .kl-how, .kl-lessons, .kl-answers, .kl-peek { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.kl-mine a { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; justify-content: space-between; min-height: 3.2rem; padding: .7rem 1rem; border-radius: 1rem; text-decoration: none; border: 1px solid rgb(217 180 90 / .22); background: rgb(246 239 225 / .04); }
+.kl-mine b { color: var(--color-gold-bright); font-size: 1.05rem; }
+.kl-mine span { font-size: .82rem; color: rgb(246 239 225 / .65); }
+.kl-how { counter-reset: how; }
+.kl-how li { counter-increment: how; display: grid; grid-template-columns: 2.4rem 1fr; gap: .1rem .7rem; align-items: start; }
+.kl-how li::before { content: counter(how, persian); grid-row: span 2; display: grid; place-items: center; inline-size: 2.4rem; block-size: 2.4rem; border-radius: 50%; font-weight: 900; color: var(--color-night); background: var(--color-gold-bright); }
+.kl-how b { color: var(--color-ivory); }
+.kl-how span { font-size: .88rem; line-height: 1.9; color: rgb(246 239 225 / .7); }
+.kl-link { text-align: center; font-weight: 800; font-size: 1.05rem; color: var(--color-ivory); overflow-wrap: anywhere; }
+.kl-lessons > li { display: grid; gap: .6rem; padding: .9rem; border-radius: 1.1rem; border: 1px solid rgb(217 180 90 / .2); background: rgb(246 239 225 / .03); }
+.kl-lessons > li.is-done { border-color: rgb(111 208 196 / .4); }
+.kl-lesson-head { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; justify-content: space-between; }
+.kl-lesson-head b { font-size: 1.05rem; color: var(--color-ivory); }
+.kl-lesson-head span { font-size: .84rem; color: rgb(246 239 225 / .68); }
+.kl-add { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; justify-content: center; }
+.kl-peek { counter-reset: pk; padding-top: .3rem; }
+.kl-peek li { counter-increment: pk; display: grid; gap: .1rem; font-size: .9rem; line-height: 1.9; color: rgb(246 239 225 / .9); }
+.kl-peek li::before { content: counter(pk, persian) '.'; font-weight: 800; color: var(--color-gold-bright); }
+.kl-peek span { font-size: .82rem; color: rgb(246 239 225 / .6); }
+.kl-quiz, .kl-review { display: grid; gap: .9rem; }
+.kl-progress { text-align: center; font-size: .86rem; font-weight: 700; color: rgb(246 239 225 / .7); }
+.kl-bar { block-size: .4rem; border-radius: 999px; background: rgb(246 239 225 / .1); overflow: hidden; }
+.kl-bar i { display: block; block-size: 100%; background: var(--color-gold-bright); transition: inline-size .25s; }
+.kl-q { text-align: center; font-size: 1.25rem; font-weight: 900; line-height: 1.9; color: var(--color-ivory); }
+.kl-opts { display: grid; gap: .55rem; }
+.kl-opt { min-height: 3.4rem; padding: .6rem 1rem; border-radius: 1rem; font: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer; color: var(--color-ivory); border: 1px solid rgb(217 180 90 / .3); background: rgb(246 239 225 / .05); }
+.kl-opt:hover { border-color: var(--color-gold-bright); }
+.kl-skip { justify-self: center; min-height: 2.75rem; padding: 0 1rem; font: inherit; font-size: .88rem; cursor: pointer; color: rgb(246 239 225 / .65); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.kl-big { text-align: center; font-size: 3rem; font-weight: 900; line-height: 1.3; color: var(--color-gold-bright); }
+.kl-answers li { display: grid; gap: .2rem; padding: .8rem .9rem; border-radius: 1rem; border: 1px solid rgb(246 239 225 / .12); border-inline-start: .3rem solid #ffb4a8; line-height: 1.9; }
+.kl-answers li.is-right { border-inline-start-color: var(--color-turquoise-soft); }
+.kl-aq { font-weight: 800; color: var(--color-ivory); }
+.kl-fact { font-size: .85rem; color: rgb(246 239 225 / .68); }
+.kl-scroll { overflow-x: auto; }
+.kl-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.kl-table th, .kl-table td { padding: .6rem .55rem; border: 1px solid rgb(217 180 90 / .22); text-align: center; white-space: nowrap; }
+.kl-table thead th { font-weight: 800; color: var(--color-gold-bright); background: rgb(217 180 90 / .07); white-space: normal; min-inline-size: 5rem; }
+.kl-table tbody th { text-align: start; font-weight: 800; color: var(--color-ivory); }
+.kl-table small { color: rgb(246 239 225 / .55); }
+.kl-x { inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; font: inherit; font-size: 1.2rem; cursor: pointer; color: #ffb4a8; border: 1px solid rgb(255 180 168 / .35); background: none; }
+@media (prefers-reduced-motion: reduce) { .kl-bar i { transition: none; } }
+@media print {
+  header:not(.kl-hero), footer, nav, .kl-noprint, .kl-root > .kl-box:not(.kl-sheet) { display: none !important; }
+  .kl-root, .kl-box, .kl-sheet { color: #000 !important; background: #fff !important; border: 0 !important; max-width: none; padding: 0; }
+  .kl-hero h1, .kl-h, .kl-table th, .kl-table td, .kl-table small, .kl-note { color: #000 !important; -webkit-text-fill-color: #000; background: none !important; }
+  .kl-table th, .kl-table td { border-color: #777; }
+  .kl-scroll { overflow: visible; }
+}
