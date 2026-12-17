@@ -137,7 +137,7 @@ export function MoshaerehStage({
       {/* HUD: players, lives, required letter & 30s countdown ring */}
       <div className="ms-hud">
         <div className={`ms-pbox${playing && state.phase === 'play' && state.turn === 0 ? ' is-turn' : ''}`}>
-          <div style={{ fontWeight: 900 }}>{players[0]}{mySeat === 0 ? ' (تو)' : ''}</div>
+          <div style={{ fontWeight: 900 }}>{players[0]}{mySeat === 0 && players[0] !== 'تو' ? ' (تو)' : ''}</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.5rem' }}>
             <Lives count={state.lives[0]} />
             <span className="ms-fine">{fa(state.scores[0])} بیت</span>
@@ -161,7 +161,7 @@ export function MoshaerehStage({
         </div>
 
         <div className={`ms-pbox${playing && state.phase === 'play' && state.turn === 1 ? ' is-turn' : ''}`}>
-          <div style={{ fontWeight: 900 }}>{players[1]}{mySeat === 1 ? ' (تو)' : ''}</div>
+          <div style={{ fontWeight: 900 }}>{players[1]}{mySeat === 1 && players[1] !== 'تو' ? ' (تو)' : ''}</div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '.5rem' }}>
             <Lives count={state.lives[1]} />
             <span className="ms-fine">{fa(state.scores[1])} بیت</span>
