@@ -37,7 +37,6 @@ test('dooz online invite link seats a friend and syncs moves live between two br
   await asNewVisitor(pb)
   await registerAndVerify(pb, unique('dooz-b'), password, 'مینا')
   await pb.goto(link)
-  await hydrated(pb)
   await expect(pb.locator('.mr-svg')).toBeVisible()
   await expect(page.getByText('لینک دعوت برای دوستت')).toHaveCount(0, { timeout: 15_000 })
 

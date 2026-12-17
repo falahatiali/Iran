@@ -41,7 +41,6 @@ test('moshaereh online invite link syncs two players and renders the PNG share c
   await asNewVisitor(pb)
   await registerAndVerify(pb, unique('mosh-b'), password, 'حافظ')
   await pb.goto(link)
-  await hydrated(pb)
   await expect(page.locator('.ms-invite')).toHaveCount(0, { timeout: 15_000 })
 
   // Creator plays a suggested verse; friend sees it live
