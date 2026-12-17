@@ -110,6 +110,8 @@ import { Route as CapitalsSlugRouteImport } from './routes/capitals/$slug'
 import { Route as CityIndexRouteImport } from './routes/city/index'
 import { Route as CivilizationsIndexRouteImport } from './routes/civilizations/index'
 import { Route as CivilizationsSlugRouteImport } from './routes/civilizations/$slug'
+import { Route as ClassIndexRouteImport } from './routes/class/index'
+import { Route as ClassCodeRouteImport } from './routes/class/$code'
 import { Route as ConcessionsIndexRouteImport } from './routes/concessions/index'
 import { Route as ConcessionsSlugRouteImport } from './routes/concessions/$slug'
 import { Route as ContemporariesIndexRouteImport } from './routes/contemporaries/index'
@@ -292,6 +294,7 @@ import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
 import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as YearRCodeRouteImport } from './routes/year/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
+import { Route as CardClassCodeSizeRouteImport } from './routes/card/class/$code/$size'
 import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
 import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
 import { Route as CardMoshaerehCodeSizeRouteImport } from './routes/card/moshaereh/$code/$size'
@@ -824,6 +827,16 @@ const CivilizationsIndexRoute = CivilizationsIndexRouteImport.update({
 const CivilizationsSlugRoute = CivilizationsSlugRouteImport.update({
   id: '/civilizations/$slug',
   path: '/civilizations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassIndexRoute = ClassIndexRouteImport.update({
+  id: '/class/',
+  path: '/class/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassCodeRoute = ClassCodeRouteImport.update({
+  id: '/class/$code',
+  path: '/class/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConcessionsIndexRoute = ConcessionsIndexRouteImport.update({
@@ -1738,6 +1751,11 @@ const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
   path: '/card/birthday/$md/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardClassCodeSizeRoute = CardClassCodeSizeRouteImport.update({
+  id: '/card/class/$code/$size',
+  path: '/card/class/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardDuelCodeSizeRoute = CardDuelCodeSizeRouteImport.update({
   id: '/card/duel/$code/$size',
   path: '/card/duel/$code/$size',
@@ -1976,6 +1994,7 @@ export interface FileRoutesByFullPath {
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/class/$code': typeof ClassCodeRoute
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
@@ -2061,6 +2080,7 @@ export interface FileRoutesByFullPath {
   '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/class/': typeof ClassIndexRoute
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/crafts/': typeof CraftsIndexRoute
@@ -2169,6 +2189,7 @@ export interface FileRoutesByFullPath {
   '/library/shams/': typeof LibraryShamsIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/class/$code/$size': typeof CardClassCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -2286,6 +2307,7 @@ export interface FileRoutesByTo {
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/class/$code': typeof ClassCodeRoute
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
@@ -2371,6 +2393,7 @@ export interface FileRoutesByTo {
   '/capitals': typeof CapitalsIndexRoute
   '/city': typeof CityIndexRoute
   '/civilizations': typeof CivilizationsIndexRoute
+  '/class': typeof ClassIndexRoute
   '/concessions': typeof ConcessionsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
   '/crafts': typeof CraftsIndexRoute
@@ -2479,6 +2502,7 @@ export interface FileRoutesByTo {
   '/library/shams': typeof LibraryShamsIndexRoute
   '/shahnameh/character': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/class/$code/$size': typeof CardClassCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -2599,6 +2623,7 @@ export interface FileRoutesById {
   '/calendar/season.ics': typeof CalendarSeasonDoticsRoute
   '/capitals/$slug': typeof CapitalsSlugRoute
   '/civilizations/$slug': typeof CivilizationsSlugRoute
+  '/class/$code': typeof ClassCodeRoute
   '/concessions/$slug': typeof ConcessionsSlugRoute
   '/contemporaries/$year': typeof ContemporariesYearRoute
   '/crafts/$slug': typeof CraftsSlugRoute
@@ -2684,6 +2709,7 @@ export interface FileRoutesById {
   '/capitals/': typeof CapitalsIndexRoute
   '/city/': typeof CityIndexRoute
   '/civilizations/': typeof CivilizationsIndexRoute
+  '/class/': typeof ClassIndexRoute
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
   '/crafts/': typeof CraftsIndexRoute
@@ -2792,6 +2818,7 @@ export interface FileRoutesById {
   '/library/shams/': typeof LibraryShamsIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
+  '/card/class/$code/$size': typeof CardClassCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -2913,6 +2940,7 @@ export interface FileRouteTypes {
     | '/calendar/season.ics'
     | '/capitals/$slug'
     | '/civilizations/$slug'
+    | '/class/$code'
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
@@ -2998,6 +3026,7 @@ export interface FileRouteTypes {
     | '/capitals/'
     | '/city/'
     | '/civilizations/'
+    | '/class/'
     | '/concessions/'
     | '/contemporaries/'
     | '/crafts/'
@@ -3106,6 +3135,7 @@ export interface FileRouteTypes {
     | '/library/shams/'
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
+    | '/card/class/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3223,6 +3253,7 @@ export interface FileRouteTypes {
     | '/calendar/season.ics'
     | '/capitals/$slug'
     | '/civilizations/$slug'
+    | '/class/$code'
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
@@ -3308,6 +3339,7 @@ export interface FileRouteTypes {
     | '/capitals'
     | '/city'
     | '/civilizations'
+    | '/class'
     | '/concessions'
     | '/contemporaries'
     | '/crafts'
@@ -3416,6 +3448,7 @@ export interface FileRouteTypes {
     | '/library/shams'
     | '/shahnameh/character'
     | '/card/birthday/$md/$size'
+    | '/card/class/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3535,6 +3568,7 @@ export interface FileRouteTypes {
     | '/calendar/season.ics'
     | '/capitals/$slug'
     | '/civilizations/$slug'
+    | '/class/$code'
     | '/concessions/$slug'
     | '/contemporaries/$year'
     | '/crafts/$slug'
@@ -3620,6 +3654,7 @@ export interface FileRouteTypes {
     | '/capitals/'
     | '/city/'
     | '/civilizations/'
+    | '/class/'
     | '/concessions/'
     | '/contemporaries/'
     | '/crafts/'
@@ -3728,6 +3763,7 @@ export interface FileRouteTypes {
     | '/library/shams/'
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
+    | '/card/class/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3831,6 +3867,7 @@ export interface RootRouteChildren {
   CalendarSeasonDoticsRoute: typeof CalendarSeasonDoticsRoute
   CapitalsSlugRoute: typeof CapitalsSlugRoute
   CivilizationsSlugRoute: typeof CivilizationsSlugRoute
+  ClassCodeRoute: typeof ClassCodeRoute
   ConcessionsSlugRoute: typeof ConcessionsSlugRoute
   ContemporariesYearRoute: typeof ContemporariesYearRoute
   CraftsSlugRoute: typeof CraftsSlugRoute
@@ -3913,6 +3950,7 @@ export interface RootRouteChildren {
   CapitalsIndexRoute: typeof CapitalsIndexRoute
   CityIndexRoute: typeof CityIndexRoute
   CivilizationsIndexRoute: typeof CivilizationsIndexRoute
+  ClassIndexRoute: typeof ClassIndexRoute
   ConcessionsIndexRoute: typeof ConcessionsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
   CraftsIndexRoute: typeof CraftsIndexRoute
@@ -4020,6 +4058,7 @@ export interface RootRouteChildren {
   LibraryShamsIndexRoute: typeof LibraryShamsIndexRoute
   ShahnamehCharacterIndexRoute: typeof ShahnamehCharacterIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
+  CardClassCodeSizeRoute: typeof CardClassCodeSizeRoute
   CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
   CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
   CardMoshaerehCodeSizeRoute: typeof CardMoshaerehCodeSizeRoute
@@ -4756,6 +4795,20 @@ declare module '@tanstack/react-router' {
       path: '/civilizations/$slug'
       fullPath: '/civilizations/$slug'
       preLoaderRoute: typeof CivilizationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/class/': {
+      id: '/class/'
+      path: '/class'
+      fullPath: '/class/'
+      preLoaderRoute: typeof ClassIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/class/$code': {
+      id: '/class/$code'
+      path: '/class/$code'
+      fullPath: '/class/$code'
+      preLoaderRoute: typeof ClassCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/concessions/': {
@@ -6032,6 +6085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardBirthdayMdSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/class/$code/$size': {
+      id: '/card/class/$code/$size'
+      path: '/card/class/$code/$size'
+      fullPath: '/card/class/$code/$size'
+      preLoaderRoute: typeof CardClassCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/duel/$code/$size': {
       id: '/card/duel/$code/$size'
       path: '/card/duel/$code/$size'
@@ -6359,6 +6419,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarSeasonDoticsRoute: CalendarSeasonDoticsRoute,
   CapitalsSlugRoute: CapitalsSlugRoute,
   CivilizationsSlugRoute: CivilizationsSlugRoute,
+  ClassCodeRoute: ClassCodeRoute,
   ConcessionsSlugRoute: ConcessionsSlugRoute,
   ContemporariesYearRoute: ContemporariesYearRoute,
   CraftsSlugRoute: CraftsSlugRoute,
@@ -6441,6 +6502,7 @@ const rootRouteChildren: RootRouteChildren = {
   CapitalsIndexRoute: CapitalsIndexRoute,
   CityIndexRoute: CityIndexRoute,
   CivilizationsIndexRoute: CivilizationsIndexRoute,
+  ClassIndexRoute: ClassIndexRoute,
   ConcessionsIndexRoute: ConcessionsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
   CraftsIndexRoute: CraftsIndexRoute,
@@ -6548,6 +6610,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryShamsIndexRoute: LibraryShamsIndexRoute,
   ShahnamehCharacterIndexRoute: ShahnamehCharacterIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
+  CardClassCodeSizeRoute: CardClassCodeSizeRoute,
   CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
   CardLifeYearSizeRoute: CardLifeYearSizeRoute,
   CardMoshaerehCodeSizeRoute: CardMoshaerehCodeSizeRoute,

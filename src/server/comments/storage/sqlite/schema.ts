@@ -673,8 +673,7 @@ CREATE TABLE IF NOT EXISTS cup_plays (
   PRIMARY KEY (week, player)
 );
 CREATE INDEX IF NOT EXISTS idx_cup_plays_rank ON cup_plays (week, score DESC, ms, done_at) WHERE done_at IS NOT NULL`,
-  },
-  {
+  },  {
     // The panel's team (docs/accounts.md, "Roles and permissions"): one row per member given a role in the panel, and
     // the audit log of every change made to a reader or to the team. The database keeps the one-super-admin rule on
     // its own: a unique index lets only one row hold the role, and two triggers refuse to delete or demote it (so a
@@ -712,6 +711,50 @@ END $$`,
       'DROP TRIGGER IF EXISTS admin_roles_keep_super ON admin_roles',
       'CREATE TRIGGER admin_roles_keep_super BEFORE DELETE OR UPDATE OF role ON admin_roles FOR EACH ROW EXECUTE FUNCTION admin_roles_guard()',
     ],
+  },
+  {
+    // «کلاس من» (docs/class.md): a class is a code, a name and the hash of its teacher's key; lessons are a topic
+    // and a seed; a student is a random key kept in the browser and the first name they wrote; a result keeps the
+    // first and the best score of a student in a lesson. Additive (blue/green safe). Idle classes are swept.
+    version: 'c0032_class',
+    up: `
+CREATE TABLE IF NOT EXISTS classes (
+  code TEXT PRIMARY KEY,
+  key_hash TEXT NOT NULL,
+  title TEXT NOT NULL,
+  teacher TEXT,
+  maker TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  touched_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_classes_maker ON classes (maker, created_at);
+CREATE TABLE IF NOT EXISTS class_lessons (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL REFERENCES classes (code) ON DELETE CASCADE,
+  topic TEXT NOT NULL,
+  seed INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_class_lessons_code ON class_lessons (code, id);
+CREATE TABLE IF NOT EXISTS class_students (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL REFERENCES classes (code) ON DELETE CASCADE,
+  player TEXT NOT NULL,
+  name TEXT NOT NULL,
+  joined_at INTEGER NOT NULL,
+  UNIQUE (code, player)
+);
+CREATE TABLE IF NOT EXISTS class_results (
+  lesson_id INTEGER NOT NULL REFERENCES class_lessons (id) ON DELETE CASCADE,
+  student_id INTEGER NOT NULL REFERENCES class_students (id) ON DELETE CASCADE,
+  first_score INTEGER NOT NULL,
+  best_score INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  tries INTEGER NOT NULL,
+  first_at INTEGER NOT NULL,
+  last_at INTEGER NOT NULL,
+  PRIMARY KEY (lesson_id, student_id)
+)`,
   },
   {
     // Unified, PostgreSQL-migration-ready game play & match telemetry log for /games and /admin/games.
