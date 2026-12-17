@@ -191,6 +191,8 @@ import { Route as UUsernameRouteImport } from './routes/u/$username'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as WaterIndexRouteImport } from './routes/water/index'
 import { Route as WaterSlugRouteImport } from './routes/water/$slug'
+import { Route as WhereIndexRouteImport } from './routes/where/index'
+import { Route as WhereDayRouteImport } from './routes/where/$day'
 import { Route as WhoamiIndexRouteImport } from './routes/whoami/index'
 import { Route as WomenIndexRouteImport } from './routes/women/index'
 import { Route as WomenSlugRouteImport } from './routes/women/$slug'
@@ -249,6 +251,7 @@ import { Route as LibraryHafezMontasabIndexRouteImport } from './routes/library/
 import { Route as LibraryHafezMontasabNRouteImport } from './routes/library/hafez/montasab/$n'
 import { Route as LibraryKhayyamNowruznameIndexRouteImport } from './routes/library/khayyam/nowruzname/index'
 import { Route as LibraryKhayyamNowruznameNRouteImport } from './routes/library/khayyam/nowruzname/$n'
+import { Route as CardWhereDayCodeSizeRouteImport } from './routes/card/where/$day/$code/$size'
 import { Route as GreetingCardOccasionVerseDesignRouteImport } from './routes/greeting/card/$occasion/$verse/$design'
 import { Route as CardGreetingOccasionVerseDesignSizeRouteImport } from './routes/card/greeting/$occasion/$verse/$design/$size'
 
@@ -1163,6 +1166,16 @@ const WaterSlugRoute = WaterSlugRouteImport.update({
   path: '/water/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WhereIndexRoute = WhereIndexRouteImport.update({
+  id: '/where/',
+  path: '/where/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhereDayRoute = WhereDayRouteImport.update({
+  id: '/where/$day',
+  path: '/where/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhoamiIndexRoute = WhoamiIndexRouteImport.update({
   id: '/whoami/',
   path: '/whoami/',
@@ -1461,6 +1474,11 @@ const LibraryKhayyamNowruznameNRoute =
     path: '/library/khayyam/nowruzname/$n',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CardWhereDayCodeSizeRoute = CardWhereDayCodeSizeRouteImport.update({
+  id: '/card/where/$day/$code/$size',
+  path: '/card/where/$day/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GreetingCardOccasionVerseDesignRoute =
   GreetingCardOccasionVerseDesignRouteImport.update({
     id: '/greeting/card/$occasion/$verse/$design',
@@ -1600,6 +1618,7 @@ export interface FileRoutesByFullPath {
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -1659,6 +1678,7 @@ export interface FileRoutesByFullPath {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/where/': typeof WhereIndexRoute
   '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
@@ -1715,6 +1735,7 @@ export interface FileRoutesByFullPath {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
@@ -1842,6 +1863,7 @@ export interface FileRoutesByTo {
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -1901,6 +1923,7 @@ export interface FileRoutesByTo {
   '/treaties': typeof TreatiesIndexRoute
   '/versus': typeof VersusIndexRoute
   '/water': typeof WaterIndexRoute
+  '/where': typeof WhereIndexRoute
   '/whoami': typeof WhoamiIndexRoute
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
@@ -1957,6 +1980,7 @@ export interface FileRoutesByTo {
   '/library/hafez/ghazals': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
@@ -2087,6 +2111,7 @@ export interface FileRoutesById {
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -2146,6 +2171,7 @@ export interface FileRoutesById {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/where/': typeof WhereIndexRoute
   '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
@@ -2202,6 +2228,7 @@ export interface FileRoutesById {
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
   '/library/hafez/montasab/': typeof LibraryHafezMontasabIndexRoute
   '/library/khayyam/nowruzname/': typeof LibraryKhayyamNowruznameIndexRoute
+  '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
 }
@@ -2333,6 +2360,7 @@ export interface FileRouteTypes {
     | '/treaties/$slug'
     | '/u/$username'
     | '/water/$slug'
+    | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
@@ -2392,6 +2420,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/where/'
     | '/whoami/'
     | '/women/'
     | '/words/'
@@ -2448,6 +2477,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
   fileRoutesByTo: FileRoutesByTo
@@ -2575,6 +2605,7 @@ export interface FileRouteTypes {
     | '/treaties/$slug'
     | '/u/$username'
     | '/water/$slug'
+    | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin'
@@ -2634,6 +2665,7 @@ export interface FileRouteTypes {
     | '/treaties'
     | '/versus'
     | '/water'
+    | '/where'
     | '/whoami'
     | '/women'
     | '/words'
@@ -2690,6 +2722,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals'
     | '/library/hafez/montasab'
     | '/library/khayyam/nowruzname'
+    | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
   id:
@@ -2819,6 +2852,7 @@ export interface FileRouteTypes {
     | '/treaties/$slug'
     | '/u/$username'
     | '/water/$slug'
+    | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
     | '/admin/'
@@ -2878,6 +2912,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/where/'
     | '/whoami/'
     | '/women/'
     | '/words/'
@@ -2934,6 +2969,7 @@ export interface FileRouteTypes {
     | '/library/hafez/ghazals/'
     | '/library/hafez/montasab/'
     | '/library/khayyam/nowruzname/'
+    | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
   fileRoutesById: FileRoutesById
@@ -3052,6 +3088,7 @@ export interface RootRouteChildren {
   TreatiesSlugRoute: typeof TreatiesSlugRoute
   UUsernameRoute: typeof UUsernameRoute
   WaterSlugRoute: typeof WaterSlugRoute
+  WhereDayRoute: typeof WhereDayRoute
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
   AdviceIndexRoute: typeof AdviceIndexRoute
@@ -3109,6 +3146,7 @@ export interface RootRouteChildren {
   TreatiesIndexRoute: typeof TreatiesIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
   WaterIndexRoute: typeof WaterIndexRoute
+  WhereIndexRoute: typeof WhereIndexRoute
   WhoamiIndexRoute: typeof WhoamiIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
@@ -3165,6 +3203,7 @@ export interface RootRouteChildren {
   LibraryHafezGhazalsIndexRoute: typeof LibraryHafezGhazalsIndexRoute
   LibraryHafezMontasabIndexRoute: typeof LibraryHafezMontasabIndexRoute
   LibraryKhayyamNowruznameIndexRoute: typeof LibraryKhayyamNowruznameIndexRoute
+  CardWhereDayCodeSizeRoute: typeof CardWhereDayCodeSizeRoute
   GreetingCardOccasionVerseDesignRoute: typeof GreetingCardOccasionVerseDesignRoute
   CardGreetingOccasionVerseDesignSizeRoute: typeof CardGreetingOccasionVerseDesignSizeRoute
 }
@@ -4445,6 +4484,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaterSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/where/': {
+      id: '/where/'
+      path: '/where'
+      fullPath: '/where/'
+      preLoaderRoute: typeof WhereIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/where/$day': {
+      id: '/where/$day'
+      path: '/where/$day'
+      fullPath: '/where/$day'
+      preLoaderRoute: typeof WhereDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/whoami/': {
       id: '/whoami/'
       path: '/whoami'
@@ -4851,6 +4904,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryKhayyamNowruznameNRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/where/$day/$code/$size': {
+      id: '/card/where/$day/$code/$size'
+      path: '/card/where/$day/$code/$size'
+      fullPath: '/card/where/$day/$code/$size'
+      preLoaderRoute: typeof CardWhereDayCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/greeting/card/$occasion/$verse/$design': {
       id: '/greeting/card/$occasion/$verse/$design'
       path: '/greeting/card/$occasion/$verse/$design'
@@ -5029,6 +5089,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreatiesSlugRoute: TreatiesSlugRoute,
   UUsernameRoute: UUsernameRoute,
   WaterSlugRoute: WaterSlugRoute,
+  WhereDayRoute: WhereDayRoute,
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
   AdviceIndexRoute: AdviceIndexRoute,
@@ -5086,6 +5147,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreatiesIndexRoute: TreatiesIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
   WaterIndexRoute: WaterIndexRoute,
+  WhereIndexRoute: WhereIndexRoute,
   WhoamiIndexRoute: WhoamiIndexRoute,
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
@@ -5142,6 +5204,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryHafezGhazalsIndexRoute: LibraryHafezGhazalsIndexRoute,
   LibraryHafezMontasabIndexRoute: LibraryHafezMontasabIndexRoute,
   LibraryKhayyamNowruznameIndexRoute: LibraryKhayyamNowruznameIndexRoute,
+  CardWhereDayCodeSizeRoute: CardWhereDayCodeSizeRoute,
   GreetingCardOccasionVerseDesignRoute: GreetingCardOccasionVerseDesignRoute,
   CardGreetingOccasionVerseDesignSizeRoute:
     CardGreetingOccasionVerseDesignSizeRoute,
