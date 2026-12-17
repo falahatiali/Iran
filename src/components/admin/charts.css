@@ -1,0 +1,79 @@
+/* The panel's charts (charts.tsx). Scoped under .adm, loaded only with the admin pages. */
+.adm .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.adm-chart-empty { display: grid; place-items: center; gap: .35rem; min-block-size: 9rem; padding: 1.2rem; border: 1px dashed var(--adm-line); border-radius: .7rem; color: var(--adm-muted); font-size: .88rem; text-align: center; }
+.adm-chart-empty span { font-size: 1.6rem; opacity: .5; line-height: 1; }
+
+.adm-legend { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--adm-muted); }
+.adm-legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.adm-legend i { inline-size: .7rem; block-size: .7rem; border-radius: .2rem; }
+.adm-legend b { color: var(--adm-text); font-weight: 700; }
+
+/* trend */
+.adm-trend { margin: 0; position: relative; }
+.adm-trend-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); gap: .5rem; }
+.adm-trend-y { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--adm-muted); text-align: start; min-inline-size: 2.2rem; order: 2; margin-block: -.55em; }
+.adm-trend-plot { position: relative; order: 1; border-radius: .4rem; outline: none; touch-action: pan-y; cursor: crosshair; }
+.adm-trend-plot:focus-visible { box-shadow: 0 0 0 2px var(--adm-blue); }
+.adm-trend-plot svg { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.adm-grid { stroke: rgb(255 255 255 / .07); stroke-width: 1; }
+.adm-cross { stroke: rgb(255 255 255 / .35); stroke-width: 1; stroke-dasharray: 3 3; }
+.adm-dot { position: absolute; inline-size: .7rem; block-size: .7rem; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--adm-card); pointer-events: none; }
+.adm-tip { position: absolute; inset-block-start: .2rem; transform: translateX(-50%); z-index: 3; display: grid; gap: .15rem; min-inline-size: 9rem; padding: .55rem .75rem; border-radius: .55rem; background: #0f1215ee; border: 1px solid var(--adm-line); box-shadow: 0 14px 30px -12px #000; font-size: .78rem; pointer-events: none; backdrop-filter: blur(6px); }
+.adm-tip b { font-size: .8rem; margin-block-end: .15rem; }
+.adm-tip span { display: flex; align-items: center; gap: .4rem; color: var(--adm-muted); }
+.adm-tip span bdi { margin-inline-start: auto; color: var(--adm-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.adm-tip i { inline-size: .55rem; block-size: .55rem; border-radius: 50%; }
+.adm-trend-x { position: relative; list-style: none; margin: .4rem 0 0; padding: 0; block-size: 1.3rem; font-size: .72rem; color: var(--adm-muted); margin-inline-end: 2.7rem; }
+.adm-trend-x li { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.adm-trend-x li:first-child { transform: none; }
+.adm-trend-x li:last-child { transform: translateX(-100%); }
+
+/* donut */
+.adm-donut { margin: 0; display: grid; grid-template-columns: minmax(7.5rem, 9.5rem) minmax(0, 1fr); align-items: center; gap: 1.1rem; }
+.adm-donut-ring { position: relative; aspect-ratio: 1; }
+.adm-donut-ring svg { inline-size: 100%; block-size: 100%; transform: scaleX(-1); }
+.adm-donut-ring circle { transition: stroke-width .15s, opacity .15s; cursor: pointer; }
+.adm-donut-ring circle[data-dim] { opacity: .35; }
+.adm-donut-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.adm-donut-center b { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+.adm-donut-center small { font-size: .72rem; color: var(--adm-muted); max-inline-size: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-donut-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; font-size: .84rem; min-inline-size: 0; }
+.adm-donut-legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem; padding: .25rem .45rem; border-radius: .4rem; }
+.adm-donut-legend li[data-on] { background: rgb(255 255 255 / .06); }
+.adm-donut-legend i { inline-size: .65rem; block-size: .65rem; border-radius: .2rem; }
+.adm-donut-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-donut-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.adm-donut-num small { font-weight: 400; color: var(--adm-muted); margin-inline-start: .7rem; }
+
+/* bars */
+.adm-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.adm-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .6rem; font-size: .86rem; }
+.adm-bars-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-bars-label small { color: var(--adm-muted); margin-inline-start: .45rem; font-size: .74rem; }
+.adm-bars-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.adm-bars-track { grid-column: 1 / -1; block-size: .42rem; border-radius: 99px; background: rgb(255 255 255 / .06); overflow: hidden; }
+.adm-bars-track i { display: block; block-size: 100%; border-radius: inherit; }
+
+/* meter */
+.adm-meter-bar { display: flex; gap: 2px; block-size: .7rem; border-radius: 99px; overflow: hidden; background: rgb(255 255 255 / .06); margin-block-end: .6rem; }
+.adm-meter-bar i { min-inline-size: 3px; }
+
+/* number cards */
+.adm-stats { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: .8rem; }
+.adm-stat { position: relative; display: grid; gap: .15rem; align-content: start; padding: 1rem 1.1rem .9rem; border-radius: .8rem; background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 16%, var(--adm-card)), var(--adm-card) 60%); border: 1px solid color-mix(in srgb, var(--tone) 28%, var(--adm-line)); overflow: hidden; }
+.adm-stat::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: 0; block-size: 3px; background: var(--tone); opacity: .85; }
+.adm-stat-label { font-size: .8rem; color: var(--adm-muted); }
+.adm-stat-value { font-size: 1.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.adm-stat-delta { font-size: .76rem; color: #f87171; }
+.adm-stat-delta[data-up] { color: #4ade80; }
+.adm-stat-delta small { color: var(--adm-muted); }
+.adm-stat-delta i { font-style: normal; font-size: .62rem; margin-inline-end: .2rem; }
+.adm-spark { display: block; inline-size: 100%; block-size: 2rem; margin-block-start: .35rem; }
+
+@media (max-width: 36rem) {
+  .adm-donut { grid-template-columns: 1fr; justify-items: center; }
+  .adm-donut-ring { inline-size: 10rem; }
+  .adm-donut-legend { inline-size: 100%; }
+  .adm-stat-value { font-size: 1.45rem; }
+  .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+}
