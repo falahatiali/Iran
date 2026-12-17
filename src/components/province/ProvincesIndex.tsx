@@ -14,6 +14,7 @@ export function ProvincesIndex({ list }: { list: ProvinceSummary[] }) {
         <p className="prov-lede">روی نقشه یک استان را بزن و شهرهایش را ببین. هر استان صفحهٔ خودش را دارد: مرکز، جمعیت در سرشماری {CENSUS_YEAR.fa} و هرچه پرونده‌های سایت دربارهٔ آن گفته‌اند.</p>
       </header>
       <ProvinceAtlas list={list} />
+      <p className="prov-seen"><a href="/seen">چند درصد ایران را دیده‌ای؟ استان‌هایی را که رفته‌ای علامت بزن و نقشهٔ خودت را بساز ←</a></p>
       <h2 className="prov-h prov-list-h" id="prov-list">فهرست همهٔ استان‌ها</h2>
       <ul className="prov-grid" aria-labelledby="prov-list">
         {list.map((p) => (

@@ -7,7 +7,7 @@ test.describe('greeting cards', () => {
     await page.goto('/greeting/yalda')
     await hydrated(page)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('کارت تبریک شب یلدا')
-    const card = page.locator('.gr-card')
+    const card = page.locator('.sc-card')
     await expect(card).toBeVisible({ timeout: 20_000 })
 
     await page.getByRole('radio', { name: /رسید مژده که/ }).click()

@@ -1,0 +1,19 @@
+/* The share card block (components/share/ShareCard.tsx): one look wherever a feature ends in an image to send. */
+.sc { display: grid; gap: .9rem; justify-items: center; padding: 1.25rem 1rem; border-radius: 1.75rem; border: 1px solid rgb(217 180 90 / .28); background: radial-gradient(36rem 14rem at 50% 0%, rgb(217 180 90 / .13), transparent 70%), rgb(7 13 31 / .72); }
+.sc-frame { width: 100%; display: grid; place-items: center; border-radius: 1.1rem; overflow: hidden; background: rgb(246 239 225 / .04); border: 1px solid rgb(217 180 90 / .22); box-shadow: 0 28px 55px -32px rgb(0 0 0 / .95); }
+.sc-card { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sc-wait { padding: 1.5rem; text-align: center; font-size: .9rem; line-height: 2; color: rgb(246 239 225 / .6); }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-frame[data-loading] { background: linear-gradient(100deg, rgb(246 239 225 / .03) 30%, rgb(246 239 225 / .1) 50%, rgb(246 239 225 / .03) 70%); background-size: 220% 100%; animation: sc-wait 1.4s linear infinite; }
+  .sc-card { animation: sc-in .35s ease-out; }
+}
+@keyframes sc-wait { to { background-position: -220% 0; } }
+@keyframes sc-in { from { opacity: 0; transform: scale(.985); } }
+.sc-sizes, .sc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.sc-chip { min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; font-weight: 800; font-size: .88rem; color: rgb(246 239 225 / .82); background: rgb(246 239 225 / .05); border: 1px solid rgb(217 180 90 / .25); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.sc-chip:hover { border-color: rgb(217 180 90 / .6); }
+.sc-chip.is-on { color: var(--color-night); background: linear-gradient(180deg, var(--color-gold-bright), var(--color-gold)); border-color: transparent; }
+.sc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: 0 1.2rem; border-radius: 999px; font-weight: 800; text-decoration: none; color: var(--color-gold-bright); border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); cursor: pointer; }
+.sc-btn.is-primary { color: var(--color-night); border-color: transparent; background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); box-shadow: 0 14px 30px -16px rgb(242 214 139 / .9); }
+.sc-btn:active { transform: scale(.98); }
+.sc-note { font-size: .8rem; line-height: 1.9; color: rgb(246 239 225 / .55); text-align: center; }

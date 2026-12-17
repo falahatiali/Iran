@@ -13,44 +13,10 @@ import {
 } from '../../lib/greeting/model'
 import { designSwatchSvg } from '../../lib/og/greetingCard'
 import { tehranToday } from '../../data/festivals/upcoming'
-import { SITE_URL } from '../../lib/seo'
-import { shareUrl } from '../../lib/telegram/links'
+import { ShareCard } from '../share/ShareCard'
+import { useSettled } from '../share/useCardFile'
 import { step } from '../../lib/share/steps'
 import './greeting.css'
-
-const SIZES = Object.keys(GREETING_SIZES) as GreetingSize[]
-const withUtm = (url: string, medium: string) => `${url}${url.includes('?') ? '&' : '?'}utm_source=greeting_card&utm_medium=${medium}`
-
-function useSettled<T>(value: T, ms: number): T {
-  const [settled, setSettled] = useState(value)
-  useEffect(() => { const t = setTimeout(() => setSettled(value), ms); return () => clearTimeout(t) }, [value, ms])
-  return settled
-}
-
-/** The card's image, fetched as a file so the share sheet can open straight from the tap; a busy server is asked again. */
-function useCardFile(src: string, name: string) {
-  const [state, setState] = useState<{ src: string; file: File | null; url: string | null; failed: boolean }>({ src, file: null, url: null, failed: false })
-  useEffect(() => {
-    let live = true
-    let made: string | null = null
-    let timer: ReturnType<typeof setTimeout> | undefined
-    setState({ src, file: null, url: null, failed: false })
-    const load = (left: number) => {
-      fetch(src).then(async (r) => {
-        if (!live) return
-        if (r.status === 503 && left > 0) { timer = setTimeout(() => load(left - 1), 2500); return }
-        if (!r.ok) { setState({ src, file: null, url: null, failed: true }); return }
-        const b = await r.blob()
-        if (!live) return
-        made = URL.createObjectURL(b)
-        setState({ src, file: new File([b], name, { type: 'image/png' }), url: made, failed: false })
-      }).catch(() => { if (live) setState({ src, file: null, url: null, failed: true }) })
-    }
-    load(4)
-    return () => { live = false; clearTimeout(timer); if (made) URL.revokeObjectURL(made) }
-  }, [src, name])
-  return state.src === src ? state : { src, file: null, url: null, failed: false }
-}
 
 export function VerseLines({ verse }: { verse: GreetingVerse }) {
   return (
@@ -69,9 +35,7 @@ export function GreetingStudio({ occasion, preset }: { occasion: Occasion; prese
   const [poet, setPoet] = useState<Poet | 'all'>('all')
   const [toTyped, setToTyped] = useState('')
   const [fromTyped, setFromTyped] = useState('')
-  const [size, setSize] = useState<GreetingSize>('story')
   const [year, setYear] = useState(() => cardYear(occasion, tehranToday(new Date())))
-  const [copied, setCopied] = useState(false)
   const named = useRef({ to: false, from: false })
 
   // what a link brought (a reply to a card, «one like this») and today's year, once the page is in the browser
@@ -89,15 +53,10 @@ export function GreetingStudio({ occasion, preset }: { occasion: Occasion; prese
   const to = cleanName(useSettled(toTyped, 600))
   const from = cleanName(useSettled(fromTyped, 600))
   const g: Greeting = useMemo(() => ({ occasion, verse, design, line, year, to, from }), [occasion, verse, design, line, year, to, from])
-  const image = greetingImagePath(g, size)
-  const fileName = greetingFileName(g, size)
-  const card = useCardFile(image, fileName)
-  const page = `${SITE_URL}${greetingPagePath(g)}`
   const text = greetingText(g)
   const poets = useMemo(() => [...new Set(verses.map((v) => v.poet))], [verses])
   const shown = poet === 'all' ? verses : verses.filter((v) => v.poet === poet)
 
-  const facts = () => ({ occasion, verse: verse.id, design, size, line, to: !!to, from: !!from })
   const pickVerse = (v: GreetingVerse, how: 'list' | 'random') => { setVerse(v); step('yalda-card', 'pick-verse', { occasion, verse: v.id, how }) }
   const random = () => {
     const pool = verses.filter((v) => v.id !== verse.id)
@@ -110,32 +69,6 @@ export function GreetingStudio({ occasion, preset }: { occasion: Occasion; prese
     if (value.trim() && !named.current[which]) { named.current[which] = true; step('yalda-card', 'name-set', { occasion, which }) }
   }
 
-  const nav = typeof navigator !== 'undefined' ? navigator : null
-  const canShareFile = !!card.file && !!nav?.canShare?.({ files: [card.file] })
-  const canShare = typeof nav?.share === 'function'
-
-  async function share() {
-    try {
-      if (canShareFile) await nav!.share({ files: [card.file!], title: `کارت تبریک ${OCCASION_NAME[occasion]}`, text: `${text}\n${withUtm(page, 'web_share')}` })
-      else await nav!.share({ title: `کارت تبریک ${OCCASION_NAME[occasion]}`, text, url: withUtm(page, 'web_share') })
-      step('yalda-card', 'share', { ...facts(), method: canShareFile ? 'file' : 'link' })
-    } catch { /* dismissed */ }
-  }
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(`${text}\n${withUtm(page, 'copy')}`)
-      setCopied(true); setTimeout(() => setCopied(false), 2200)
-      step('yalda-card', 'copy-link', facts())
-    } catch { /* denied */ }
-  }
-  const openShare = (method: 'telegram' | 'whatsapp') => {
-    const link = withUtm(page, method)
-    const href = method === 'telegram' ? shareUrl(link, text) : `https://wa.me/?text=${encodeURIComponent(`${text}\n${link}`)}`
-    window.open(href, '_blank', 'noopener,noreferrer')
-    step('yalda-card', 'share', { ...facts(), method })
-  }
-
-  const { w, h } = GREETING_SIZES[size]
   return (
     <div className="gr-root" data-occasion={occasion}>
       <header className="gr-hero">
@@ -149,28 +82,13 @@ export function GreetingStudio({ occasion, preset }: { occasion: Occasion; prese
       </header>
 
       <div className="gr-grid">
-        <section className="gr-stage" aria-label="پیش‌نمایش کارت">
-          <div className="gr-frame" data-size={size} data-loading={card.url ? undefined : 'true'}>
-            {card.url
-              ? <img className="gr-card" src={card.url} alt={text} width={w} height={h} decoding="async" />
-              : <div className="gr-wait" role="status">{card.failed ? 'کارت کشیده نشد. چند لحظهٔ دیگر یک گزینه را عوض کن تا دوباره بکشیم.' : 'کارت در حال کشیده شدن…'}</div>}
-          </div>
-          <div className="gr-sizes" role="radiogroup" aria-label="اندازهٔ کارت">
-            {SIZES.map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={size === s} className={`gr-chip${size === s ? ' is-on' : ''}`} onClick={() => { setSize(s); step('yalda-card', 'pick-size', { occasion, size: s }) }}>
-                {GREETING_SIZES[s].label}
-              </button>
-            ))}
-          </div>
-          <div className="gr-actions">
-            {canShare && <button type="button" className="gr-btn is-primary" onClick={() => void share()}>فرستادن کارت</button>}
-            <a className={`gr-btn${canShare ? '' : ' is-primary'}`} href={card.url ?? image} download={fileName} onClick={() => step('yalda-card', 'save-image', facts())}>ذخیرهٔ تصویر</a>
-            <button type="button" className="gr-btn" onClick={() => openShare('telegram')}>تلگرام</button>
-            <button type="button" className="gr-btn" onClick={() => openShare('whatsapp')}>واتس‌اپ</button>
-            <button type="button" className="gr-btn" onClick={() => void copy()} aria-live="polite">{copied ? 'رونوشت شد ✓' : 'رونوشت پیوند'}</button>
-          </div>
-          <p className="gr-note">نام‌ها فقط در پیوند خود کارت می‌مانند و جایی نگه داشته نمی‌شوند.</p>
-        </section>
+        <div className="gr-stage">
+          <ShareCard feature="yalda-card" sizes={GREETING_SIZES} initial="story"
+            image={(size: GreetingSize) => greetingImagePath(g, size)} fileName={(size: GreetingSize) => greetingFileName(g, size)}
+            page={greetingPagePath(g)} text={text} title={`کارت تبریک ${OCCASION_NAME[occasion]}`}
+            facts={{ occasion, verse: verse.id, design, line, to: !!to, from: !!from }}
+            note="نام‌ها فقط در پیوند خود کارت می‌مانند و جایی نگه داشته نمی‌شوند." />
+        </div>
 
         <div className="gr-controls">
           <fieldset className="gr-step">

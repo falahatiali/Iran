@@ -141,3 +141,7 @@
 .prov:has(.atlas) .prov-hero { margin-top: 0; }
 .prov:has(.atlas) .prov-title { font-size: clamp(2.2rem, 6vw, 3.2rem); }
 .prov:has(.atlas) .prov-lede { font-size: 1rem; line-height: 2; }
+
+/* the door to «چند درصد ایران را دیده‌ای؟» (docs/seen.md) */
+.prov-seen { margin: 1.2rem 0 0; text-align: center; }
+.prov-seen a { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .3rem 1.2rem; border-radius: 999px; font-weight: 800; line-height: 1.8; color: var(--color-gold-bright); text-decoration: none; border: 1px solid rgb(217 180 90 / .45); background: rgb(217 180 90 / .07); }
