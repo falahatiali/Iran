@@ -5,6 +5,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { type Board3, type MyGame, type Standing } from '../../lib/arena/types'
 import { fa } from '../../lib/format'
 import { logStep } from '../../lib/featureSteps'
+import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
 import { playMorrisBotTurn } from '../../lib/morris/ai'
 import {
   actMorris, countStones, legalMorrisMoves, newMorrisGame, playerMode, type MorrisState,
@@ -82,6 +83,7 @@ export function MorrisLanding() {
   const [selected, setSelected] = useState<number | null>(null)
   const [botThinking, setBotThinking] = useState(false)
   const botTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const soloPlay = useRef<GamePlayHandle | null>(null)
 
   const refresh = useCallback(() => {
     void getArenaLobby({ data: { game: 'morris' } }).then((r) => {
@@ -120,7 +122,10 @@ export function MorrisLanding() {
     }
     if (solo.phase === 'place') {
       if (soloLegal.some((m) => m.type === 'place' && m.to === pt)) {
-        if (solo.turns[0] === 0) logStep('morris', 'solo-start', { level })
+        if (solo.turns[0] === 0) {
+          logStep('morris', 'solo-start', { level })
+          soloPlay.current = startGamePlay({ gameId: 'dooz', mode: 'bot', level })
+        }
         setHistory((h) => [...h, solo])
         setSolo(actMorris(solo, 0, { type: 'place', to: pt }))
         setSelected(null)
@@ -139,9 +144,19 @@ export function MorrisLanding() {
     }
   }
 
+  useEffect(() => {
+    if (solo.phase === 'over' && soloPlay.current) {
+      const res = solo.result
+      const outcome = !res ? 'completed' : res.winner === 0 ? 'win' : res.winner === 1 ? 'loss' : 'draw'
+      soloPlay.current.finish({ outcome, endReason: res?.how, movesCount: solo.turns[0] + solo.turns[1] })
+      soloPlay.current = null
+    }
+  }, [solo])
+
   const resetSolo = () => {
     if (botTimer.current) clearTimeout(botTimer.current)
     setBotThinking(false)
+    soloPlay.current = null
     setSolo(newMorrisGame(0))
     setHistory([])
     setSelected(null)

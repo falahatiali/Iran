@@ -5,6 +5,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { type Board3, type MyGame, type Standing } from '../../lib/arena/types'
 import { fa } from '../../lib/format'
 import { logStep } from '../../lib/featureSteps'
+import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
 import type { MoshaerehState } from '../../lib/moshaereh/rules'
 import { MOSHAEREH_RULES, MOSHAEREH_STORY } from '../../data/moshaereh/story'
 import { createArenaTable, getArenaLobby, queueArena, queueArenaLeave, queueArenaStatus } from '../../server/arenaApi'
@@ -64,6 +65,7 @@ export function MoshaerehLanding() {
   const [soloSkew, setSoloSkew] = useState(0)
   const [soloBusy, setSoloBusy] = useState(false)
   const [soloError, setSoloError] = useState<string | null>(null)
+  const soloPlay = useRef<GamePlayHandle | null>(null)
 
   const refresh = useCallback(() => {
     void getArenaLobby({ data: { game: 'moshaereh' } }).then((r) => {
@@ -73,6 +75,14 @@ export function MoshaerehLanding() {
   }, [])
   useEffect(() => { if (loaded) refresh() }, [loaded, me, refresh])
   useEffect(() => () => { if (poll.current) clearInterval(poll.current) }, [])
+  useEffect(() => {
+    if (solo?.phase === 'over' && soloPlay.current) {
+      const res = solo.result
+      const outcome = !res ? 'completed' : res.winner === 0 ? 'win' : res.winner === 1 ? 'loss' : 'draw'
+      soloPlay.current.finish({ outcome, endReason: res?.how, movesCount: solo.turns[0] + solo.turns[1] })
+      soloPlay.current = null
+    }
+  }, [solo])
 
   const startSolo = async () => {
     setSoloBusy(true); setSoloError(null)
@@ -81,6 +91,7 @@ export function MoshaerehLanding() {
     if (r && r.ok) {
       setSolo(r.state)
       setSoloSkew(r.now - Date.now())
+      soloPlay.current = startGamePlay({ gameId: 'moshaereh', mode: 'bot', level })
       logStep('moshaereh', 'solo-start', { level })
     } else {
       setSoloError(r ? arenaErrorFa(r.error) : 'خطا در شروع مشاعره')

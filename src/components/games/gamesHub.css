@@ -17,3 +17,11 @@
 .gmh-gold { --c: #f2d68b; } .gmh-turq { --c: #5fd6c9; } .gmh-lapis { --c: #8fb0ff; } .gmh-garnet { --c: #ff9aa8; } .gmh-olive { --c: #c9d97a; }
 .gmh-foot { margin-block-start: 2rem; text-align: center; color: rgb(244 236 216 / .78); line-height: 2; }
 @media (prefers-reduced-motion: reduce) { .gmh-card { transition: none; } }
+
+.gmh-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem .8rem; margin-block-start: auto; padding-block-start: .5rem; }
+.gmh-card-foot .gmh-go { margin-block-start: 0; }
+.gmh-feature-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; margin-block-start: .3rem; }
+.gmh-feature-foot .gmt-btn { margin-block-start: 0; }
+.gmh-stat { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 1.75rem; padding: .18rem .7rem; border-radius: 999px; background: rgb(29 18 8 / .48); border: 1px solid color-mix(in srgb, var(--c, #e0b45c) 38%, transparent); color: rgb(244 236 216 / .86); font-size: .82rem; font-weight: 700; line-height: 1.5; transition: opacity .2s; }
+.gmh-stat svg { inline-size: .95rem; block-size: .95rem; color: var(--c, #f2d68b); flex-shrink: 0; }
+.gmh-stat.is-loading { opacity: 0; border-color: transparent; background: transparent; }

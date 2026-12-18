@@ -6,6 +6,7 @@ import { fa } from '../../lib/format'
 import { EMPTY_QUIZ, quizStats, quizWeek, recordAnswer, type DailyQuiz as Quiz, type QuizState, type QuizVerdict } from '../../lib/retention/quiz'
 import { quizStore } from '../../lib/retention/quizStore'
 import { track } from '../../lib/engagement'
+import { startGamePlay } from '../../lib/games/track'
 import { getDailyQuiz, judgeDailyQuiz } from '../../server/retentionApi'
 import { useTehranDay } from '../daily/useTehranDay'
 import { Countdown } from '../chistan/Countdown'
@@ -63,6 +64,8 @@ export function DailyQuiz() {
       const next = recordAnswer(state, date, choice, v.correct)
       save(next); setState(next); setVerdict(v)
       earnQuizStamps(quizStats(next, date))
+      const h = startGamePlay({ gameId: 'quiz', mode: 'quiz' })
+      h.finish({ outcome: v.correct ? 'win' : 'loss', score: v.correct ? 1 : 0 })
       track('quiz_answer', { correct: v.correct })
     } catch { setFailed(true) } finally { setBusy(false) }
   }

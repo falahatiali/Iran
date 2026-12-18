@@ -7,6 +7,7 @@ import { fa } from '../../lib/format'
 import { trackEvent } from '../../lib/metrics'
 import { SITE_URL } from '../../lib/seo'
 import { track } from '../../lib/engagement'
+import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
 import { useProgress } from '../../lib/progress/useProgress'
 import { getChistan, judgeChistan, revealChistan } from '../../server/dailyApi'
 import { useTehranDay } from '../daily/useTehranDay'
@@ -57,6 +58,7 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
   const [said, setSaid] = useState('')
   const [state, save] = useProgress<ChistanState>('chistan', EMPTY_STATE)
   const started = useRef<string | null>(null)
+  const playHandle = useRef<GamePlayHandle | null>(null)
   const signedIn = !!useSession().me
 
   useEffect(() => {
@@ -124,7 +126,11 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
 
   const guess = async (g: Guessable) => {
     if (busy || result?.done) return
-    if (started.current !== date) { started.current = date; track('game_start', { game: 'chistan', puzzle: puzzleNumber(date) }) }
+    if (started.current !== date) {
+      started.current = date
+      playHandle.current = startGamePlay({ gameId: 'chistan', mode: 'daily' })
+      track('game_start', { game: 'chistan', puzzle: puzzleNumber(date) })
+    }
     setBusy(true)
     try {
       const f = await judgeChistan({ data: { date, id: g.id } })
@@ -135,7 +141,11 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
       if (f.correct) { setBurst((b) => b + 1); play('win'); setSaid(`درست است! پاسخ ${f.name} بود.`) }
       else if (next.done) { setShake((s) => s + 1); play('lose'); setSaid('آخرین شمع هم خاموش شد. بازی تمام شد.') }
       else { setShake((s) => s + 1); setFresh(next.guesses.length); play('wrong'); window.setTimeout(() => play('open'), 380); setSaid(`${f.name} نبود. سرنخ ${fa(next.guesses.length + 1)} گشوده شد.`) }
-      if (next.done) track('game_finish', { game: 'chistan', puzzle: puzzleNumber(date), won: next.won ? 1 : 0, guesses: next.guesses.length })
+      if (next.done) {
+        playHandle.current?.finish({ outcome: next.won ? 'win' : 'loss', score: next.guesses.length, movesCount: next.guesses.length })
+        playHandle.current = null
+        track('game_finish', { game: 'chistan', puzzle: puzzleNumber(date), won: next.won ? 1 : 0, guesses: next.guesses.length })
+      }
       if (next.done && next.won) trackEvent('chistan_solved', { guesses: next.guesses.length, where: 'game' })
     } finally { setBusy(false) }
   }

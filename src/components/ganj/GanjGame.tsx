@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type ClipboardEvent } from 'r
 import { Link } from '@tanstack/react-router'
 import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STOPS, levelName, type GanjState } from '../../lib/ganj/types'
 import { fa } from '../../lib/format'
+import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
 import { answerGanj, getGanjState, hintGanj, modeGanj, startGanj } from '../../server/ganjApi'
 import { AuthForm } from '../comments/AuthForm'
 import { mutate } from '../comments/call'
@@ -45,6 +46,7 @@ export function GanjGame() {
   const sig = useRef(0)
   const skew = useRef(0)
   const scroller = useRef<HTMLDivElement>(null)
+  const playHandle = useRef<GamePlayHandle | null>(null)
 
   const take = useCallback((s: GanjState) => { skew.current = s.now - Date.now(); setState(s) }, [])
   useEffect(() => {
@@ -105,13 +107,18 @@ export function GanjGame() {
     setBusy(true); setError(null)
     const r = await mutate(startGanj, { mode })
     setBusy(false)
-    if (r.ok) take(r.state); else setError(say(r.error))
+    if (r.ok) {
+      playHandle.current = startGamePlay({ gameId: 'ganjnameh', mode: 'solo' })
+      take(r.state)
+    } else setError(say(r.error))
   }
   async function send(answer: string) {
     setBusy(true); setError(null); setResult(null)
     const r = await mutate(answerGanj, { answer, sig: sig.current })
     setBusy(false)
     if (!r.ok) { setError(say(r.error)); return }
+    if (!playHandle.current) playHandle.current = startGamePlay({ gameId: 'ganjnameh', mode: 'solo' })
+    if (r.result === 'right') { playHandle.current.finish({ outcome: 'completed' }); playHandle.current = null }
     take(r.state)
     if (r.result === 'right' || r.result === 'wrong') setResult(r.result)
     setNotice(r.notice ? (r.trap ? `trap-${r.notice}` : r.notice) : null)

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { dynasties } from '../../data/dynasties'
 import { DOORS } from '../../data/doors'
@@ -11,6 +11,7 @@ import { ORDER_POOL, pickCards, type OrderCard } from '../../data/play/order'
 import { RECORD_COUNTS, busiestCenturies, longestDynasties, longestReigns, mostRulers, type RecordRow } from '../../data/play/records'
 import { fa, range, year } from '../../lib/format'
 import { mulberry32, shuffle, tehranDaySeed } from '../../lib/play/rng'
+import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
 import './play.css'
 
 function Head({ kicker, h1, lede }: { kicker: string; h1: string; lede: string }) {
@@ -61,15 +62,23 @@ export function OrderPage() {
   const [seed, setSeed] = useState<number | null>(null)
   const [picked, setPicked] = useState<string[]>([])
   const [done, setDone] = useState(false)
+  const playHandle = useRef<GamePlayHandle | null>(null)
   useEffect(() => { setSeed(tehranDaySeed()) }, [])
   const cards = useMemo<OrderCard[]>(() => (seed === null ? [] : shuffle(pickCards(seed), mulberry32(seed + 7))), [seed])
   const truth = useMemo(() => [...cards].sort((a, b) => a.year - b.year), [cards])
   const correct = done ? picked.filter((id, i) => truth[i]?.id === id).length : 0
   const toggle = (id: string) => {
     if (done) return
+    if (!playHandle.current) playHandle.current = startGamePlay({ gameId: 'order', mode: 'daily' })
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
   }
-  const again = () => { setSeed(Math.floor(Math.random() * 1e9)); setPicked([]); setDone(false) }
+  const checkOrder = () => {
+    setDone(true)
+    const right = picked.filter((id, i) => truth[i]?.id === id).length
+    playHandle.current?.finish({ outcome: right === cards.length ? 'win' : 'completed', score: right, movesCount: cards.length })
+    playHandle.current = null
+  }
+  const again = () => { playHandle.current = null; setSeed(Math.floor(Math.random() * 1e9)); setPicked([]); setDone(false) }
   return (
     <div className="pl mx-auto max-w-3xl px-4 py-12">
       <Head kicker="ردیف‌کن" h1="کدام زودتر بود؟" lede={`پنج رویداد از ${fa(ORDER_POOL.length)} رویداد مهم سایت. به ترتیب زمان، از کهن‌ترین به تازه‌ترین، رویه‌رو را بزن تا شماره بگیرند.`} />
@@ -90,7 +99,7 @@ export function OrderPage() {
             })}
           </ul>
           <div className="pl-row">
-            <button type="button" className="pl-btn" disabled={picked.length !== cards.length || done} onClick={() => setDone(true)}>بررسی کن</button>
+            <button type="button" className="pl-btn" disabled={picked.length !== cards.length || done} onClick={checkOrder}>بررسی کن</button>
             <button type="button" className="pl-btn" onClick={() => { setPicked([]); setDone(false) }}>از نو</button>
             <button type="button" className="pl-btn" onClick={again}>بازی تازه</button>
           </div>
@@ -140,12 +149,20 @@ export function MapGamePage() {
   const [score, setScore] = useState(0)
   const [state, setState] = useState<Record<string, 'right' | 'wrong'>>({})
   const [tries, setTries] = useState(0)
+  const playHandle = useRef<GamePlayHandle | null>(null)
   useEffect(() => { setOrder(shuffle(slugs, Math.random).slice(0, ROUNDS)) }, [slugs])
+  useEffect(() => {
+    if (order.length > 0 && at >= order.length && playHandle.current) {
+      playHandle.current.finish({ outcome: 'completed', score, movesCount: order.length })
+      playHandle.current = null
+    }
+  }, [at, order.length, score])
   const target = order[at]
   const name = (s: string) => provinces.find((p) => p.slug === s)?.name ?? s
   const finished = order.length > 0 && at >= order.length
   const click = (s: string) => {
     if (!target || finished) return
+    if (!playHandle.current) playHandle.current = startGamePlay({ gameId: 'mapgame', mode: 'solo' })
     if (s === target) {
       setScore((x) => x + (tries === 0 ? 1 : 0))
       setState((m) => ({ ...m, [s]: 'right' }))
@@ -156,7 +173,7 @@ export function MapGamePage() {
       if (tries >= 1) { setState({ [target]: 'right' }); setTimeout(() => { setState({}); setAt((a) => a + 1); setTries(0) }, 900) }
     }
   }
-  const restart = () => { setOrder(shuffle(slugs, Math.random).slice(0, ROUNDS)); setAt(0); setScore(0); setState({}); setTries(0) }
+  const restart = () => { playHandle.current = null; setOrder(shuffle(slugs, Math.random).slice(0, ROUNDS)); setAt(0); setScore(0); setState({}); setTries(0) }
   return (
     <div className="pl mx-auto max-w-4xl px-4 py-12">
       <Head kicker="نقشه‌بازی" h1="استان را پیدا کن" lede={`${fa(ROUNDS)} پرسش: نام یک استان را می‌بینی و باید آن را روی نقشه بزنی. دو بار اشتباه، پاسخ را نشان می‌دهیم.`} />
