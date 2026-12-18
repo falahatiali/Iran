@@ -6,6 +6,7 @@ import { commentsDbUrl, openStore } from './comments/storage/sqlite/client'
 import { checkCsrf, current, guard, signedIn, v } from './http'
 import { createLogger, describeError } from './log'
 import { createArena, type Arena, type Player } from './arena/service'
+import { invalidateGameStatsCache, syncArenaTelemetry } from './games/runtime'
 import { arenaStore } from './arena/store'
 import type { CommentsService } from './comments/service'
 
@@ -44,12 +45,12 @@ export const getArenaLobby = createServerFn({ method: 'POST' })
 
 export const createArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ game: string; mode: string; level?: number }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).create(await player(s), data) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); const view = await (await getArena()).create(await player(s), data); void syncArenaTelemetry(view.code); return { view } }))
 
 /** open a link: takes the free seat if there is one */
 export const openArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).join(await player(s), data.code) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); const view = await (await getArena()).join(await player(s), data.code); void syncArenaTelemetry(view.code); return { view } }))
 
 export const getArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string }>())
@@ -57,7 +58,7 @@ export const getArenaTable = createServerFn({ method: 'POST' })
 
 export const actArenaTable = createServerFn({ method: 'POST' })
   .validator(v<{ code: string; action: unknown }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return { view: await (await getArena()).act(await player(s), data.code, data.action) } }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); const view = await (await getArena()).act(await player(s), data.code, data.action); if (view.status === 'over' || view.status === 'closed') void syncArenaTelemetry(view.code); return { view } }))
 
 /** Hold the request until the table moves past `version`, for at most twenty seconds; then answer with the new table. */
 export const waitArenaTable = createServerFn({ method: 'POST' })
@@ -71,7 +72,7 @@ export const waitArenaTable = createServerFn({ method: 'POST' })
 
 export const queueArena = createServerFn({ method: 'POST' })
   .validator(v<{ game: string }>())
-  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return (await getArena()).queue(await player(s), data.game) }))
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); const res = await (await getArena()).queue(await player(s), data.game); if (res.code) void syncArenaTelemetry(res.code); else invalidateGameStatsCache(); return res }))
 
 export const queueArenaStatus = createServerFn({ method: 'POST' })
   .handler(async () => guard(async (s) => (await getArena()).queueStatus(await player(s))))

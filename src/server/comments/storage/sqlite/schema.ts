@@ -665,4 +665,45 @@ CREATE TABLE IF NOT EXISTS admin_audit (
 CREATE INDEX IF NOT EXISTS admin_audit_target ON admin_audit (target_id, id);
 CREATE INDEX IF NOT EXISTS admin_audit_at ON admin_audit (at)`,
   },
+  {
+    // Unified, PostgreSQL-migration-ready game play & match telemetry log for /games and /admin/games.
+    // Standard SQL types, CHECK constraints, epoch-ms timestamps (BIGINT in Postgres), nullable FKs and composite
+    // analytics indexes. Privacy-safe: stores no raw IP addresses, only coarse country/city/device and hashed keys.
+    // Additive (blue/green safe), every statement repeatable.
+    version: 'c0033_game_plays',
+    up: `
+CREATE TABLE IF NOT EXISTS game_plays (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  play_key TEXT NOT NULL UNIQUE,
+  game_id TEXT NOT NULL,
+  player_key TEXT NOT NULL,
+  user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  opponent_user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  opponent_key TEXT,
+  arena_game_id INTEGER REFERENCES arena_games (id) ON DELETE SET NULL,
+  match_code TEXT,
+  mode TEXT NOT NULL DEFAULT 'solo' CHECK (mode IN ('solo', 'bot', 'friend', 'random', 'daily', 'quiz')),
+  outcome TEXT NOT NULL DEFAULT 'started' CHECK (outcome IN ('started', 'completed', 'win', 'loss', 'draw', 'abandoned')),
+  end_reason TEXT CHECK (end_reason IS NULL OR end_reason IN ('win', 'bear', 'resign', 'timeout', 'idle', 'draw', 'completed')),
+  level INTEGER CHECK (level IS NULL OR (level >= 1 AND level <= 3)),
+  score INTEGER,
+  moves_count INTEGER,
+  duration_ms INTEGER,
+  country_code TEXT,
+  region TEXT,
+  city TEXT,
+  device_kind TEXT CHECK (device_kind IS NULL OR device_kind IN ('mobile', 'tablet', 'desktop')),
+  meta_json TEXT,
+  created_at INTEGER NOT NULL,
+  finished_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_game_plays_game_time ON game_plays (game_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_game_plays_game_player ON game_plays (game_id, player_key);
+CREATE INDEX IF NOT EXISTS idx_game_plays_time ON game_plays (created_at);
+CREATE INDEX IF NOT EXISTS idx_game_plays_user ON game_plays (user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_game_plays_opponent ON game_plays (opponent_user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_game_plays_country ON game_plays (country_code, created_at);
+CREATE INDEX IF NOT EXISTS idx_game_plays_arena ON game_plays (arena_game_id);
+CREATE INDEX IF NOT EXISTS idx_game_plays_match_code ON game_plays (match_code)`,
+  },
 ]
