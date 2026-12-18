@@ -1,0 +1,277 @@
+/* Homepage poster/banner for the Interactive 3D Iranian Monuments showcase (/monuments).
+ * Iranian lapis, Persian turquoise, travertine terracotta and gilded manuscript double borders.
+ * Artwork is vector SVG in CSS so / HTML stays lean; all motion stops under prefers-reduced-motion. */
+.mpo {
+  inline-size: min(100% - 2rem, 76rem);
+  margin: 2.25rem auto 2rem;
+  box-sizing: border-box;
+}
+.mpo *, .mpo *::before, .mpo *::after { box-sizing: border-box; }
+.mpo p { text-align: start; text-justify: auto; }
+
+.mpo-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.15rem;
+  padding: 1.4rem 1.5rem 1.25rem;
+  border-radius: 1.6rem;
+  color: #f6efe1;
+  overflow: hidden;
+  border: 1.5px solid rgb(227 184 80 / .55);
+  background:
+    radial-gradient(95% 85% at 12% 0%, rgb(46 196 182 / .36), transparent 58%),
+    radial-gradient(85% 80% at 92% 100%, rgb(227 184 80 / .32), transparent 58%),
+    radial-gradient(70% 60% at 50% 100%, rgb(198 102 52 / .24), transparent 62%),
+    linear-gradient(148deg, #0a183f 0%, #103258 46%, #0d4b59 78%, #2a241b 100%);
+  box-shadow: 0 20px 46px rgb(6 10 26 / .52), 0 0 0 1px rgb(255 244 214 / .08) inset;
+}
+
+/* gilded manuscript inner hairline frame */
+.mpo-card::after {
+  content: '';
+  position: absolute;
+  inset: .52rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgb(242 214 139 / .26);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mpo-main {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (min-width: 860px) {
+  .mpo-main {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 1.6rem;
+  }
+}
+
+.mpo-copy {
+  display: grid;
+  gap: .7rem;
+  min-inline-size: 0;
+}
+
+.mpo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.mpo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .28rem .78rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 900;
+  color: #131b2e;
+  background: linear-gradient(135deg, #fbe4a4, #e0af42);
+  box-shadow: 0 2px 12px rgb(0 0 0 / .24);
+}
+.mpo-meta {
+  font-size: .78rem;
+  font-weight: 800;
+  color: #f4d88c;
+  padding: .24rem .68rem;
+  border-radius: 999px;
+  background: rgb(10 16 36 / .46);
+  border: 1px solid rgb(242 214 139 / .3);
+}
+
+.mpo-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 3.3vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.38;
+  color: #fff9ec;
+  text-shadow: 0 2px 18px rgb(8 14 34 / .45);
+}
+.mpo-desc {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.95;
+  color: rgb(246 239 225 / .9);
+  max-inline-size: 48ch;
+}
+
+.mpo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-block-start: .25rem;
+}
+.hm a.mpo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-block-size: 3rem;
+  padding: .6rem 1.35rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 900;
+  color: #121a2d;
+  background: linear-gradient(135deg, #fce6a8 0%, #e4b445 60%, #d4982c 100%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .32), 0 0 0 1px rgb(255 248 225 / .45) inset;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.hm a.mpo-cta:hover, .hm a.mpo-cta:focus-visible {
+  color: #121a2d;
+  text-decoration: none;
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .4), 0 0 24px rgb(227 184 80 / .35);
+}
+.mpo-arrow { display: inline-block; transition: transform .2s ease; }
+.hm a.mpo-cta:hover .mpo-arrow { transform: translateX(-4px); }
+
+.mpo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.mpo-pills span {
+  font-size: .76rem;
+  font-weight: 700;
+  color: #d9faf6;
+  padding: .24rem .62rem;
+  border-radius: 999px;
+  background: rgb(46 196 182 / .16);
+  border: 1px solid rgb(123 236 224 / .3);
+}
+
+/* Architectural skyline poster stage */
+.hm a.mpo-stage {
+  position: relative;
+  display: block;
+  min-block-size: 13.5rem;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgb(242 214 139 / .38);
+  background:
+    radial-gradient(80% 70% at 50% 45%, rgb(46 196 182 / .18), transparent 70%),
+    linear-gradient(180deg, rgb(8 15 36 / .72), rgb(18 26 42 / .86));
+  box-shadow: 0 14px 32px rgb(5 10 24 / .42) inset, 0 10px 26px rgb(5 10 24 / .35);
+  text-decoration: none;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.hm a.mpo-stage:hover, .hm a.mpo-stage:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f6dc91;
+  box-shadow: 0 14px 32px rgb(5 10 24 / .42) inset, 0 14px 32px rgb(227 184 80 / .22);
+  text-decoration: none;
+}
+.mpo-stage-art {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20420%20240'%20fill%3D'none'%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D'g1'%20cx%3D'50%25'%20cy%3D'48%25'%20r%3D'54%25'%3E%20%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23f7d67e'%20stop-opacity%3D'.42'%2F%3E%20%3Cstop%20offset%3D'52%25'%20stop-color%3D'%232ec4b6'%20stop-opacity%3D'.18'%2F%3E%20%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230a193d'%20stop-opacity%3D'0'%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D'arch'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%20%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23f2ca74'%2F%3E%20%3Cstop%20offset%3D'55%25'%20stop-color%3D'%23c98e46'%2F%3E%20%3Cstop%20offset%3D'100%25'%20stop-color%3D'%237d4b26'%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D'vault'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%20%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23ffe7a6'%20stop-opacity%3D'.85'%2F%3E%20%3Cstop%20offset%3D'60%25'%20stop-color%3D'%23c97a35'%20stop-opacity%3D'.45'%2F%3E%20%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230e1b3c'%20stop-opacity%3D'.9'%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D'dome'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%20%3Cstop%20offset%3D'0%25'%20stop-color%3D'%237ff0e4'%2F%3E%20%3Cstop%20offset%3D'55%25'%20stop-color%3D'%231ca3a8'%2F%3E%20%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230e5866'%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D'420'%20height%3D'240'%20fill%3D'url(%23g1)'%2F%3E%20%3Cg%20stroke%3D'%23e3b850'%20stroke-opacity%3D'.22'%20stroke-width%3D'1'%3E%20%3Cpath%20d%3D'M16%20206H404M46%20218H374M78%20230H342'%2F%3E%20%3Cpath%20d%3D'M210%20194L120%20236M210%20194L300%20236M210%20194V236M140%20194L34%20236M280%20194L386%20236'%2F%3E%20%3C%2Fg%3E%20%3Cg%20transform%3D'translate(210%2042)'%3E%20%3Crect%20x%3D'-10'%20y%3D'-10'%20width%3D'20'%20height%3D'20'%20stroke%3D'%23fae29c'%20stroke-width%3D'1.3'%20fill%3D'%23e3b850'%20fill-opacity%3D'.18'%2F%3E%20%3Crect%20x%3D'-10'%20y%3D'-10'%20width%3D'20'%20height%3D'20'%20transform%3D'rotate(45)'%20stroke%3D'%23fae29c'%20stroke-width%3D'1.3'%20fill%3D'%232ec4b6'%20fill-opacity%3D'.16'%2F%3E%20%3Ccircle%20r%3D'3.5'%20fill%3D'%23fff4d1'%2F%3E%20%3C%2Fg%3E%20%3Ccircle%20cx%3D'58'%20cy%3D'46'%20r%3D'2'%20fill%3D'%23fae29c'%20fill-opacity%3D'.85'%2F%3E%20%3Ccircle%20cx%3D'364'%20cy%3D'42'%20r%3D'2.2'%20fill%3D'%237bece0'%20fill-opacity%3D'.85'%2F%3E%20%3Ccircle%20cx%3D'322'%20cy%3D'68'%20r%3D'1.6'%20fill%3D'%23fae29c'%20fill-opacity%3D'.65'%2F%3E%20%3Ccircle%20cx%3D'104'%20cy%3D'64'%20r%3D'1.6'%20fill%3D'%237bece0'%20fill-opacity%3D'.65'%2F%3E%20%3Cg%20fill%3D'%239b6b3c'%20stroke%3D'%23f2d68b'%20stroke-opacity%3D'.55'%20stroke-width%3D'1.1'%3E%20%3Crect%20x%3D'22'%20y%3D'170'%20width%3D'68'%20height%3D'24'%20rx%3D'2'%2F%3E%20%3Crect%20x%3D'30'%20y%3D'152'%20width%3D'52'%20height%3D'18'%20rx%3D'2'%2F%3E%20%3Crect%20x%3D'39'%20y%3D'136'%20width%3D'34'%20height%3D'16'%20rx%3D'2'%2F%3E%20%3Crect%20x%3D'48'%20y%3D'124'%20width%3D'16'%20height%3D'12'%20rx%3D'1.5'%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Cpath%20d%3D'M86%20194V142c0-20%2014-36%2030-42%2016%206%2030%2022%2030%2042v52z'%20fill%3D'url(%23dome)'%20stroke%3D'%23fae29c'%20stroke-width%3D'1.4'%2F%3E%20%3Cpath%20d%3D'M116%20100V88'%20stroke%3D'%23fae29c'%20stroke-width%3D'1.8'%20stroke-linecap%3D'round'%2F%3E%20%3Ccircle%20cx%3D'116'%20cy%3D'86'%20r%3D'2.6'%20fill%3D'%23fae29c'%2F%3E%20%3Cpath%20d%3D'M100%20194v-30c0-9%207-16%2016-16s16%207%2016%2016v30'%20fill%3D'%230c223f'%20stroke%3D'%23f2d68b'%20stroke-width%3D'1.2'%2F%3E%20%3C%2Fg%3E%20%3Cg%3E%20%3Cpath%20d%3D'M144%20194V82h132v112H144z'%20fill%3D'url(%23arch)'%20stroke%3D'%23fae29c'%20stroke-width%3D'1.6'%2F%3E%20%3Cpath%20d%3D'M154%2096h112M154%20110h112'%20stroke%3D'%23fff2cb'%20stroke-opacity%3D'.38'%20stroke-width%3D'1.2'%20stroke-dasharray%3D'8%206'%2F%3E%20%3Cpath%20d%3D'M168%20194v-54c0-32%2018-52%2042-56%2024%204%2042%2024%2042%2056v54z'%20fill%3D'url(%23vault)'%20stroke%3D'%23fae29c'%20stroke-width%3D'2'%2F%3E%20%3Cpath%20d%3D'M178%20194v-48c0-24%2014-39%2032-43%2018%204%2032%2019%2032%2043v48'%20stroke%3D'%23fff1c9'%20stroke-opacity%3D'.55'%20stroke-width%3D'1.2'%20stroke-dasharray%3D'3%204'%2F%3E%20%3Crect%20x%3D'150'%20y%3D'132'%20width%3D'12'%20height%3D'22'%20rx%3D'6'%20fill%3D'%2328180d'%20stroke%3D'%23f2d68b'%20stroke-opacity%3D'.55'%2F%3E%20%3Crect%20x%3D'258'%20y%3D'132'%20width%3D'12'%20height%3D'22'%20rx%3D'6'%20fill%3D'%2328180d'%20stroke%3D'%23f2d68b'%20stroke-opacity%3D'.55'%2F%3E%20%3Crect%20x%3D'150'%20y%3D'162'%20width%3D'12'%20height%3D'22'%20rx%3D'6'%20fill%3D'%2328180d'%20stroke%3D'%23f2d68b'%20stroke-opacity%3D'.55'%2F%3E%20%3Crect%20x%3D'258'%20y%3D'162'%20width%3D'12'%20height%3D'22'%20rx%3D'6'%20fill%3D'%2328180d'%20stroke%3D'%23f2d68b'%20stroke-opacity%3D'.55'%2F%3E%20%3C%2Fg%3E%20%3Cg%20stroke%3D'%23fae29c'%20stroke-width%3D'1.3'%3E%20%3Crect%20x%3D'288'%20y%3D'182'%20width%3D'108'%20height%3D'12'%20rx%3D'2'%20fill%3D'%236d4a2b'%2F%3E%20%3Crect%20x%3D'298'%20y%3D'112'%20width%3D'12'%20height%3D'70'%20fill%3D'%23d7b57c'%2F%3E%20%3Crect%20x%3D'326'%20y%3D'102'%20width%3D'13'%20height%3D'80'%20fill%3D'%23e6c68b'%2F%3E%20%3Crect%20x%3D'356'%20y%3D'112'%20width%3D'12'%20height%3D'70'%20fill%3D'%23d7b57c'%2F%3E%20%3Crect%20x%3D'380'%20y%3D'128'%20width%3D'10'%20height%3D'54'%20fill%3D'%23c59f64'%2F%3E%20%3Cpath%20d%3D'M294%20112h20M321%20102h23M352%20112h20M376%20128h18'%20stroke%3D'%23fff3cf'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D'M12%20194H408'%20stroke%3D'%23f2d68b'%20stroke-width%3D'1.6'%20stroke-opacity%3D'.75'%2F%3E%20%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform .35s ease;
+}
+.hm a.mpo-stage:hover .mpo-stage-art { transform: scale(1.03); }
+
+.mpo-chip {
+  position: absolute;
+  z-index: 2;
+  font-size: .72rem;
+  font-weight: 800;
+  padding: .2rem .58rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.mpo-chip-top {
+  inset-block-start: .6rem;
+  inset-inline-end: .65rem;
+  color: #7ef2e5;
+  background: rgb(8 16 36 / .68);
+  border: 1px solid rgb(126 242 229 / .35);
+}
+.mpo-chip-bot {
+  inset-block-end: .6rem;
+  inset-inline-start: .65rem;
+  color: #fae29c;
+  background: rgb(8 16 36 / .72);
+  border: 1px solid rgb(242 214 139 / .35);
+}
+
+/* Quick-jump pills strip */
+.mpo-jumps {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .55rem;
+  padding-block-start: .95rem;
+  border-block-start: 1px solid rgb(242 214 139 / .24);
+}
+.mpo-jumps-label {
+  font-size: .8rem;
+  font-weight: 800;
+  color: #f2d68b;
+  margin-inline-end: .25rem;
+}
+.hm a.mpo-jump {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.35rem;
+  padding: .22rem .82rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 800;
+  color: #f6efe1;
+  background: rgb(255 255 255 / .09);
+  border: 1px solid rgb(242 214 139 / .3);
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.hm a.mpo-jump:hover, .hm a.mpo-jump:focus-visible {
+  color: #fff9ec;
+  background: rgb(46 196 182 / .24);
+  border-color: #7ef2e5;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* Light mode harmony: exhibition poster mounted on warm manuscript paper */
+@media (prefers-color-scheme: light) {
+  .mpo-card {
+    border-color: rgb(122 87 16 / .58);
+    box-shadow: 0 18px 38px rgb(20 32 63 / .2), 0 0 0 1px rgb(255 246 224 / .14) inset;
+  }
+}
+
+@media (max-width: 480px) {
+  .mpo { inline-size: calc(100% - 1.5rem); margin-block: 1.75rem 1.5rem; }
+  .mpo-card { padding: 1.1rem 1rem 1.05rem; border-radius: 1.3rem; }
+  .mpo-card::after { inset: .42rem; border-radius: .95rem; }
+  .hm a.mpo-stage { min-block-size: 11.25rem; }
+  .hm a.mpo-cta { inline-size: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpo, .mpo *, .mpo *::before, .mpo *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .hm a.mpo-cta:hover, .hm a.mpo-cta:focus-visible,
+  .hm a.mpo-cta:hover .mpo-arrow,
+  .hm a.mpo-stage:hover, .hm a.mpo-stage:focus-visible,
+  .hm a.mpo-stage:hover .mpo-stage-art,
+  .hm a.mpo-jump:hover, .hm a.mpo-jump:focus-visible {
+    transform: none !important;
+  }
+}

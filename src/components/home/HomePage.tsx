@@ -8,6 +8,7 @@ import { AlmanacSection } from '../almanac/AlmanacSection'
 import { GamesTeaser } from '../games/GamesTeaser'
 import { GanjTeaser } from '../ganj/GanjTeaser'
 import { MedalsTeaser } from '../medals/MedalsTeaser'
+import { MonumentsPoster } from '../monuments/MonumentsPoster'
 import { Gateway } from './Gateway'
 import { Hero } from './Hero'
 import { NewVisitor } from './NewVisitor'
@@ -37,6 +38,7 @@ export function HomePage({ test, gateway }: { test: boolean; gateway: GatewayDat
           <ReturningView picks={gateway} />
         </Suspense>
       )}
+      <MonumentsPoster />
       <AlmanacSection />
       <GanjTeaser />
       <GamesTeaser />

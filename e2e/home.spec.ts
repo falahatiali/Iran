@@ -326,9 +326,9 @@ test('weight: the home page HTML stays small and loads no comments or reading-to
   const res = await page.goto('/')
   const html = await res!.body()
   // every turning point and every door is in the HTML, so the day's choice needs no request (about 28 KB gzipped; the library shelf and the day's door added to it)
-  expect(html.length, 'home HTML bytes').toBeLessThan(120 * 1024)
+  expect(html.length, 'home HTML bytes').toBeLessThan(124 * 1024)
   await hydrated(page)
-  expect(scripts.some((s) => /CommentsRoot|FirstStop|ReturningView|TestPanel/.test(s.url)), scripts.map((s) => s.url).join('\n')).toBe(false)
+  expect(scripts.some((s) => /CommentsRoot|FirstStop|ReturningView|TestPanel|three|MonumentViewport/i.test(s.url)), scripts.map((s) => s.url).join('\n')).toBe(false)
 })
 
 test('the road: every dynasty once in the order of time, great stations with their doors, and the other rooms after it', async ({ page }) => {
@@ -431,4 +431,36 @@ test('the road remembers: stations read are sealed, the guide points at the next
   await expect(guide).toContainText('۲ منزل از ۱۵ منزل بزرگ را دیده‌ای')
   await expect(guide.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
   await expect(guide.getByRole('link', { name: 'ادامهٔ راه: اشکانیان' })).toHaveAttribute('href', '/dynasty/parthians')
+})
+
+test('3D monuments poster: renders on home with /monuments CTA and featured monument links in dark/light, 360px and reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' })
+  await page.goto('/')
+  await hydrated(page)
+
+  const poster = page.getByTestId('home-monuments-poster')
+  await expect(poster).toBeVisible()
+  await expect(poster.getByRole('heading', { level: 2 })).toHaveText('بناهای ماندگار تاریخ ایران در سه‌بعدی')
+  const cta = poster.getByTestId('monuments-poster-cta')
+  await expect(cta).toBeVisible()
+  await expect(cta).toHaveAttribute('href', '/monuments')
+
+  for (const [name, href] of [
+    ['طاق کسری', '/monuments/taq-kasra'],
+    ['تخت‌جمشید', '/monuments/persepolis'],
+    ['چغازنبیل', '/monuments/chogha-zanbil'],
+    ['میدان نقش جهان', '/monuments/naqsh-e-jahan'],
+  ] as const) {
+    await expect(poster.getByRole('link', { name })).toHaveAttribute('href', href)
+  }
+
+  const over = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(await over()).toBeLessThanOrEqual(0)
+  expect(await cta.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s')
+  expect(await cta.evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
+
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+  await expect(poster).toBeVisible()
+  expect(await over()).toBeLessThanOrEqual(0)
 })
