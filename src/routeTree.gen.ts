@@ -55,6 +55,7 @@ import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
 import { Route as AdminFeaturesRouteImport } from './routes/admin/features'
+import { Route as AdminGamesRouteImport } from './routes/admin/games'
 import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
 import { Route as AdminPagesRouteImport } from './routes/admin/pages'
 import { Route as AdminReaderRouteImport } from './routes/admin/reader'
@@ -500,6 +501,11 @@ const AdminContributionsRoute = AdminContributionsRouteImport.update({
 const AdminFeaturesRoute = AdminFeaturesRouteImport.update({
   id: '/features',
   path: '/features',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminGamesRoute = AdminGamesRouteImport.update({
+  id: '/games',
+  path: '/games',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminGanjnamehRoute = AdminGanjnamehRouteImport.update({
@@ -1640,6 +1646,7 @@ export interface FileRoutesByFullPath {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/features': typeof AdminFeaturesRoute
+  '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -1902,6 +1909,7 @@ export interface FileRoutesByTo {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/features': typeof AdminFeaturesRoute
+  '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -2167,6 +2175,7 @@ export interface FileRoutesById {
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
   '/admin/features': typeof AdminFeaturesRoute
+  '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
@@ -2433,6 +2442,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/features'
+    | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -2695,6 +2705,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/features'
+    | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -2959,6 +2970,7 @@ export interface FileRouteTypes {
     | '/admin/comments'
     | '/admin/contributions'
     | '/admin/features'
+    | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/pages'
     | '/admin/reader'
@@ -3748,6 +3760,13 @@ declare module '@tanstack/react-router' {
       path: '/features'
       fullPath: '/admin/features'
       preLoaderRoute: typeof AdminFeaturesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/games': {
+      id: '/admin/games'
+      path: '/games'
+      fullPath: '/admin/games'
+      preLoaderRoute: typeof AdminGamesRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/ganjnameh': {
@@ -5272,6 +5291,7 @@ interface AdminRouteRouteChildren {
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminContributionsRoute: typeof AdminContributionsRoute
   AdminFeaturesRoute: typeof AdminFeaturesRoute
+  AdminGamesRoute: typeof AdminGamesRoute
   AdminGanjnamehRoute: typeof AdminGanjnamehRoute
   AdminPagesRoute: typeof AdminPagesRoute
   AdminReaderRoute: typeof AdminReaderRoute
@@ -5289,6 +5309,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminCommentsRoute: AdminCommentsRoute,
   AdminContributionsRoute: AdminContributionsRoute,
   AdminFeaturesRoute: AdminFeaturesRoute,
+  AdminGamesRoute: AdminGamesRoute,
   AdminGanjnamehRoute: AdminGanjnamehRoute,
   AdminPagesRoute: AdminPagesRoute,
   AdminReaderRoute: AdminReaderRoute,

@@ -1,0 +1,24 @@
+/* /admin/games (AdminGames.tsx): scoped under .adm-games to match the panel's dark analytical aesthetic. */
+.adm-games-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+
+.adm-range { display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .28rem; border-radius: .7rem; background: rgb(255 255 255 / .04); border: 1px solid var(--adm-line); }
+.adm-range-btn { min-block-size: 2.15rem; padding: 0 .85rem; border: 0; border-radius: .5rem; background: transparent; color: var(--adm-muted); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: background-color .14s, color .14s; }
+.adm-range-btn:hover { color: var(--adm-text); background: rgb(255 255 255 / .06); }
+.adm-range-btn[aria-pressed='true'] { background: var(--adm-blue, #4c8dff); color: #0c1424; }
+.adm-range-btn:focus-visible { outline: 2px solid var(--adm-blue, #4c8dff); outline-offset: 2px; }
+
+.adm-table-wrap { overflow-x: auto; max-inline-size: 100%; }
+.adm-games-table { min-inline-size: 54rem; }
+.adm-recent-table { min-inline-size: 52rem; }
+.adm-game-name { font-weight: 700; font-size: .9rem; }
+.adm-vs { color: var(--adm-muted); font-size: .82rem; }
+.adm-sort-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.adm-sort-btn:hover { color: var(--adm-text); }
+.adm-sort-btn:focus-visible { outline: 2px solid var(--adm-blue, #4c8dff); outline-offset: 2px; border-radius: 3px; }
+.adm-rate-cell { display: inline-flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.adm-modes-cell { font-size: .8rem; color: var(--adm-muted); max-inline-size: 14rem; line-height: 1.7; }
+.adm-spark-cell { inline-size: 7.5rem; }
+.adm-spark-cell .adm-spark { block-size: 1.65rem; inline-size: 6.5rem; }
+
+.adm-games-arena { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-start: .4rem; }
+.adm-live-badges { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }

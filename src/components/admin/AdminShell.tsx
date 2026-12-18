@@ -24,6 +24,7 @@ const PATHS = {
   pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   city: 'M3 21h18M5 21V8l6-3v16M11 21V11l8 3v7M8 11v.01M8 15v.01M15 17v.01',
   gem: 'M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l-2 6 5 12 5-12-2-6',
+  game: 'M6 9h12a4 4 0 0 1 3.9 4.8l-.8 3.6A2.5 2.5 0 0 1 18.6 19a2.5 2.5 0 0 1-2-.9L15 16.5H9L7.4 18.1a2.5 2.5 0 0 1-2 .9 2.5 2.5 0 0 1-2.5-1.6l-.8-3.6A4 4 0 0 1 6 9zM8 12v4M6 14h4M15.5 13h.01M17.5 15h.01',
   shield: 'M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM12 8v5M12 16v.01',
   out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   menu: 'M4 6h16M4 12h16M4 18h16',
@@ -44,6 +45,7 @@ export const ADMIN_NAV: { title: string; items: Item[] }[] = [
     { to: '/admin/visits', label: 'بازدیدها', icon: 'steps', perm: 'analytics.view' },
     { to: '/admin/pages', label: 'صفحه‌ها', icon: 'file', perm: 'analytics.view' },
     { to: '/admin/features', label: 'قدم‌ها', icon: 'bars', perm: 'analytics.view' },
+    { to: '/admin/games', label: 'بازی‌ها', icon: 'game', perm: 'analytics.view' },
   ] },
   { title: 'مردم', items: [
     { to: '/admin/users', label: 'کاربران', icon: 'users', perm: 'users.view', also: ['/admin/reader'] },
