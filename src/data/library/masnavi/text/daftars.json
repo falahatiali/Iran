@@ -1,0 +1,44 @@
+[
+  {
+    "num": 1,
+    "title": "دفتر اول",
+    "sections": 172,
+    "bayts": 4013,
+    "chunks": 9
+  },
+  {
+    "num": 2,
+    "title": "دفتر دوم",
+    "sections": 115,
+    "bayts": 3819,
+    "chunks": 6
+  },
+  {
+    "num": 3,
+    "title": "دفتر سوم",
+    "sections": 228,
+    "bayts": 4809,
+    "chunks": 12
+  },
+  {
+    "num": 4,
+    "title": "دفتر چهارم",
+    "sections": 139,
+    "bayts": 3851,
+    "chunks": 7
+  },
+  {
+    "num": 5,
+    "title": "دفتر پنجم",
+    "sections": 178,
+    "bayts": 4233,
+    "chunks": 9
+  },
+  {
+    "num": 6,
+    "title": "دفتر ششم",
+    "sections": 140,
+    "bayts": 4912,
+    "chunks": 7
+  }
+]

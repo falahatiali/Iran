@@ -2,7 +2,7 @@
  * last content change, from src/data/sitemap-lastmod.json (written by `npm run sitemap:dates` from git history;
  * the Docker build has no .git, so the dates are committed). */
 
-export const SECTIONS = ['pages', 'history', 'shahnameh', 'library-hafez', 'library-saadi', 'library-khayyam', 'library-mantiq', 'civilizations', 'festivals'] as const
+export const SECTIONS = ['pages', 'history', 'shahnameh', 'library-hafez', 'library-saadi', 'library-khayyam', 'library-mantiq', 'library-rumi', 'civilizations', 'festivals'] as const
 export type Section = (typeof SECTIONS)[number]
 
 /** The git paths whose history dates each section. */
@@ -14,6 +14,7 @@ export const SECTION_SOURCES: Record<Section, readonly string[]> = {
   'library-saadi': ['src/data/library/saadi', 'src/data/library/ghazaliyat', 'src/routes/library/bustan', 'src/routes/library/golestan', 'src/routes/library/ghazaliyat', 'src/routes/library/saadi.tsx', 'src/components/library/saadi', 'src/components/library/ghazaliyat'],
   'library-khayyam': ['src/data/library/khayyam', 'src/routes/library/khayyam', 'src/components/library/khayyam'],
   'library-mantiq': ['src/data/library/mantiq', 'src/routes/library/mantiq-al-tayr', 'src/components/library/MantiqSectionPage.tsx', 'src/components/library/mantiq'],
+  'library-rumi': ['src/data/library/rumi', 'src/data/library/masnavi', 'src/data/library/shams', 'src/routes/library/masnavi', 'src/routes/library/shams', 'src/components/library/rumi', 'src/components/library/masnavi', 'src/components/library/shams'],
   civilizations: ['src/data/civilizations', 'src/routes/civilizations', 'src/components/civilizations', 'public/media/civ'],
   festivals: ['src/data/festivals', 'src/routes/festivals', 'src/components/festivals', 'public/media/festivals'],
 }
@@ -24,6 +25,7 @@ export function sectionOf(path: string): Section {
   if (/^\/library\/(bustan|golestan|ghazaliyat|saadi)(\/|$)/.test(p)) return 'library-saadi'
   if (p.startsWith('/library/khayyam')) return 'library-khayyam'
   if (p.startsWith('/library/mantiq-al-tayr')) return 'library-mantiq'
+  if (/^\/library\/(masnavi|shams)(\/|$)/.test(p)) return 'library-rumi'
   if (p.startsWith('/shahnameh')) return 'shahnameh'
   if (p.startsWith('/civilizations')) return 'civilizations'
   if (p.startsWith('/festivals')) return 'festivals'

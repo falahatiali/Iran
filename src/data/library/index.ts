@@ -9,18 +9,21 @@ import { khayyam } from './books/khayyam'
 import { mantiqAlTayr } from './books/mantiq-al-tayr'
 import { masnavi } from './books/masnavi'
 import { shahnameh } from './books/shahnameh'
+import { shams } from './books/shams'
 import { isReady, type LibraryBook, type ReadyBook } from './types'
 import { MANTIQ_SECTIONS, sectionPath } from './mantiq/sections'
 import { KHAYYAM_PAGES, nowruzPaths } from './khayyam/paths'
 import { HAFEZ_PAGES, ghazalPaths, letterPaths, montasabPaths } from './hafez/paths'
 import { saadiPaths } from './saadi/paths'
 import { saadiGhazalPaths } from './ghazaliyat/paths'
+import { masnaviSectionPaths } from './masnavi/paths'
+import { shamsGhazalPaths } from './shams/paths'
 
 export * from './types'
 
 export const LIBRARY_PATH = '/library'
 
-export const BOOKS: readonly LibraryBook[] = [khamseh, masnavi, shahnameh, mantiqAlTayr, hafez, golestan, bustan, ghazaliyat, khayyam]
+export const BOOKS: readonly LibraryBook[] = [khamseh, masnavi, shahnameh, mantiqAlTayr, shams, hafez, golestan, bustan, ghazaliyat, khayyam]
 
 export function bookBySlug(slug: string): LibraryBook | undefined {
   return BOOKS.find((b) => b.slug === slug)
@@ -57,5 +60,7 @@ export function librarySitemapPaths(): string[] {
     ...nowruzPaths(),
     ...saadiPaths(),
     ...saadiGhazalPaths(),
+    ...masnaviSectionPaths(),
+    ...shamsGhazalPaths(),
   ]
 }

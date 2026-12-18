@@ -1,0 +1,14 @@
+{
+  "source": "Ganjoor API (api.ganjoor.net/api/ganjoor/cat/104..109)",
+  "fetchedAt": "2026-12-18T22:50:09.975884+00:00",
+  "chunkSize": 20,
+  "stats": {
+    "daftars": 6,
+    "sections": 972,
+    "bayts": 25637,
+    "human": 1479,
+    "ai": 24158,
+    "ps_human": 28,
+    "ps_ai": 944
+  }
+}

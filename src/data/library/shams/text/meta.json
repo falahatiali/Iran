@@ -1,0 +1,15 @@
+{
+  "source": "Ganjoor API (api.ganjoor.net/api/ganjoor/cat/99)",
+  "fetchedAt": "2026-12-18T22:54:32.910749+00:00",
+  "chunkSize": 50,
+  "chunks": 65,
+  "stats": {
+    "ghazals": 3230,
+    "bayts": 34661,
+    "human": 1599,
+    "ai": 33062,
+    "ps_human": 44,
+    "ps_ai": 3186,
+    "letters": 23
+  }
+}
