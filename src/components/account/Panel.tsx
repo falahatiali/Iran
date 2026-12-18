@@ -2,7 +2,8 @@
  * their comments (edit, delete), the people they follow, and every setting of the account. */
 import { useCallback, useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { deleteAccount, getSettings, listSessions, requestEmailChange, revokeSession, updateProfile } from '../../server/settingsApi'
+import { deleteAccount, getSettings, listSessions, listSocialAccounts, requestEmailChange, revokeSession, unlinkSocialAccount, updateProfile } from '../../server/settingsApi'
+import { TelegramLoginWidget } from '../comments/TelegramLoginWidget'
 import { clearReading, getFavorites, getSuggestions } from '../../server/libraryApi'
 import { deleteMyComment, editComment, getMyComments, setAccountPassword } from '../../server/commentsApi'
 import { AVATAR_PALETTES, type AccountSettings, type AvatarKey, type FavoriteFigure, type MyComment, type SessionInfo, type Suggestion } from '../../lib/accountTypes'
@@ -333,6 +334,7 @@ function SettingsTab({ settings, onSaved }: { settings: AccountSettings | null; 
       <PrivacyForm s={settings} onSaved={onSaved} />
       <PasswordForm hasPassword={settings.hasPassword} onSaved={() => onSaved({ ...settings, hasPassword: true })} />
       <EmailForm s={settings} />
+      <ConnectedAccounts />
       <Sessions />
       <DangerZone hasPassword={settings.hasPassword} />
     </div>
@@ -471,6 +473,88 @@ function EmailForm({ s }: { s: AccountSettings }) {
       {f.msg && <p className={f.msg.ok ? 'ih-c-ok' : 'ih-c-error'} role="status"><bdi>{f.msg.text}</bdi></p>}
       <div className="ih-c-row ih-c-row-end"><button type="submit" className="ih-c-btn ih-c-btn-primary" disabled={f.busy}>فرستادن پیوند تأیید</button></div>
     </form>
+  )
+}
+
+const SOCIAL_NOTICES: Record<string, { ok: boolean; text: string }> = {
+  'telegram-linked': { ok: true, text: 'حساب تلگرام با موفقیت متصل شد.' },
+  'github-linked': { ok: true, text: 'حساب گیت‌هاب با موفقیت متصل شد.' },
+  'telegram-taken': { ok: false, text: 'این حساب تلگرام قبلاً به کاربر دیگری متصل شده است.' },
+  'github-taken': { ok: false, text: 'این حساب گیت‌هاب قبلاً به کاربر دیگری متصل شده است.' },
+  'telegram-expired': { ok: false, text: 'مهلت تأیید تلگرام گذشت. دوباره امتحان کنید.' },
+  'github-cancelled': { ok: false, text: 'اتصال گیت‌هاب نیمه‌کاره ماند.' },
+  'github-unverified': { ok: false, text: 'ایمیل تأییدشده‌ای در این حساب گیت‌هاب پیدا نشد.' },
+}
+
+function ConnectedAccounts() {
+  const { github, telegramBot } = useSession()
+  const [list, setList] = useState<{ provider: 'telegram' | 'github'; username: string | null; displayName: string | null; createdAt: number }[] | null>(null)
+  const [busy, setBusy] = useState<string>('')
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+
+  const load = useCallback(() => void listSocialAccounts().then((r) => setList(r.ok ? r.accounts : [])), [])
+  useEffect(() => {
+    load()
+    if (typeof window !== 'undefined') {
+      const s = new URLSearchParams(window.location.search).get('social')
+      if (s) setMsg(SOCIAL_NOTICES[s] ?? { ok: false, text: 'اتصال حساب ناکام ماند. دوباره امتحان کنید.' })
+    }
+  }, [load])
+
+  const linkedTg = list?.find((x) => x.provider === 'telegram') ?? null
+  const linkedGh = list?.find((x) => x.provider === 'github') ?? null
+  if (!github && !telegramBot && !linkedTg && !linkedGh) return null
+
+  async function unlink(provider: 'telegram' | 'github') {
+    setBusy(provider); setMsg(null)
+    const r = await mutate(unlinkSocialAccount, { provider })
+    setBusy('')
+    if (!r.ok) { setMsg({ ok: false, text: errorText(t, 'fa', r) }); return }
+    setMsg({ ok: true, text: provider === 'telegram' ? 'اتصال تلگرام قطع شد.' : 'اتصال گیت‌هاب قطع شد.' })
+    load()
+  }
+
+  return (
+    <section className="ih-p-card ih-p-span">
+      <div className="ih-p-card-head"><h2>حساب‌های متصل</h2></div>
+      <ul className="ih-p-social-list">
+        {(telegramBot || linkedTg) && (
+          <li className="ih-p-social-row">
+            <div className="ih-p-social-info">
+              <b>تلگرام</b>
+              <span className="ih-c-small ih-c-muted">
+                {linkedTg ? (linkedTg.username ? `@${linkedTg.username}` : linkedTg.displayName ?? 'متصل') : 'متصل نیست'}
+              </span>
+            </div>
+            <div className="ih-p-social-act">
+              {linkedTg ? (
+                <button type="button" className="ih-c-link ih-p-danger" disabled={busy === 'telegram'} onClick={() => void unlink('telegram')}>قطع اتصال</button>
+              ) : telegramBot ? (
+                <TelegramLoginWidget botUsername={telegramBot} authUrl="/account/telegram/callback?mode=link" label="اتصال تلگرام" />
+              ) : null}
+            </div>
+          </li>
+        )}
+        {(github || linkedGh) && (
+          <li className="ih-p-social-row">
+            <div className="ih-p-social-info">
+              <b>گیت‌هاب</b>
+              <span className="ih-c-small ih-c-muted">
+                {linkedGh ? (linkedGh.username ? `@${linkedGh.username}` : linkedGh.displayName ?? 'متصل') : 'متصل نیست'}
+              </span>
+            </div>
+            <div className="ih-p-social-act">
+              {linkedGh ? (
+                <button type="button" className="ih-c-link ih-p-danger" disabled={busy === 'github'} onClick={() => void unlink('github')}>قطع اتصال</button>
+              ) : github ? (
+                <a className="ih-c-btn ih-a-github" href="/account/github?mode=link" rel="nofollow">اتصال گیت‌هاب</a>
+              ) : null}
+            </div>
+          </li>
+        )}
+      </ul>
+      {msg && <p className={msg.ok ? 'ih-c-ok' : 'ih-c-error'} role="status">{msg.text}</p>}
+    </section>
   )
 }
 

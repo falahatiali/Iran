@@ -12,6 +12,7 @@ import { mutate } from './call'
 import { broadcastAuth, pendingAuth, pendingRegistration, setSession, usePendingAuth, useSession, type PendingAuth } from './session'
 import { errorText, num, strings, type Locale } from './strings'
 import { fa as A } from '../account/strings'
+import { TelegramLoginWidget } from './TelegramLoginWidget'
 import '../account/account.css'
 
 export type AuthMode = 'login' | 'register' | 'sent' | 'forgot' | 'forgotSent' | 'email' | 'code'
@@ -44,18 +45,47 @@ const GOOGLE_ERRORS: Record<string, string> = {
   off: 'ورود با گوگل فعلاً در دسترس نیست.',
 }
 
-/** «ادامه با گوگل»: a plain link, because the whole round trip is server-side (see src/server/google). Shown only when the server has Google keys. */
-function GoogleButton() {
-  const { google } = useSession()
-  if (!google) return null
+const GITHUB_ERRORS: Record<string, string> = {
+  cancelled: 'ورود با گیت‌هاب نیمه‌کاره ماند. اگر خواستید دوباره امتحان کنید.',
+  unverified: 'ایمیل تأییدشده‌ای در این حساب گیت‌هاب پیدا نشد.',
+  blocked: 'این حساب مسدود است.',
+  state: 'ورود با گیت‌هاب ناکام ماند. دوباره امتحان کنید.',
+  failed: 'ورود با گیت‌هاب ناکام ماند. دوباره امتحان کنید.',
+  off: 'ورود با گیت‌هاب فعلاً در دسترس نیست.',
+}
+
+const TELEGRAM_ERRORS: Record<string, string> = {
+  expired: 'مهلت تأیید ورود با تلگرام گذشت. دوباره امتحان کنید.',
+  blocked: 'این حساب مسدود است.',
+  failed: 'ورود با تلگرام ناکام ماند. دوباره امتحان کنید.',
+  off: 'ورود با تلگرام فعلاً در دسترس نیست.',
+}
+
+/** Social sign-in buttons (Google, GitHub, Telegram). Each stays hidden until its server keys are configured. */
+function SocialAuthButtons() {
+  const { google, github, telegramBot } = useSession()
+  if (!google && !github && !telegramBot) return null
   const next = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('next')
-  const href = next ? `/account/google?next=${encodeURIComponent(next)}` : '/account/google'
+  const q = next ? `?next=${encodeURIComponent(next)}` : ''
   return (
     <>
-      <a className="ih-c-btn ih-a-google" href={href} rel="nofollow">
-        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-        <span>ادامه با گوگل</span>
-      </a>
+      <div className="ih-a-social">
+        {google && (
+          <a className="ih-c-btn ih-a-google" href={`/account/google${q}`} rel="nofollow">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            <span>ادامه با گوگل</span>
+          </a>
+        )}
+        {github && (
+          <a className="ih-c-btn ih-a-github" href={`/account/github${q}`} rel="nofollow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>ورود با گیت‌هاب</span>
+          </a>
+        )}
+        {telegramBot && (
+          <TelegramLoginWidget botUsername={telegramBot} authUrl={`/account/telegram/callback${q}`} label="ورود با تلگرام" />
+        )}
+      </div>
       <div className="ih-a-or"><span>{A.orDivider}</span></div>
     </>
   )
@@ -91,8 +121,13 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
 
   // the verify link was opened in another tab: this one is signed in too
   useEffect(() => {
-    const g = new URLSearchParams(window.location.search).get('google')
+    const qs = new URLSearchParams(window.location.search)
+    const g = qs.get('google')
+    const gh = qs.get('github')
+    const tg = qs.get('telegram')
     if (g) setError(GOOGLE_ERRORS[g] ?? GOOGLE_ERRORS.failed)
+    else if (gh) setError(GITHUB_ERRORS[gh] ?? GITHUB_ERRORS.failed)
+    else if (tg) setError(TELEGRAM_ERRORS[tg] ?? TELEGRAM_ERRORS.failed)
   }, [])
   useEffect(() => { if (me && mode === 'sent') { pendingRegistration.set(null); onSignedIn?.(me) } }, [me, mode, onSignedIn])
   useEffect(() => {
@@ -328,7 +363,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
     return (
       <form className="ih-c-auth" onSubmit={register} aria-describedby={error ? ids.err : undefined}>
         {tabs}
-        <GoogleButton />
+        <SocialAuthButtons />
         {!headless && <h3 className="ih-c-auth-title">{A.registerTitle}</h3>}
         {!compact && <p className="ih-c-muted ih-c-small">{A.registerLede}</p>}
         <label htmlFor={ids.name} className="ih-c-label">{A.name}</label>
@@ -348,7 +383,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
     return (
       <form className="ih-c-auth" onSubmit={loginPw} aria-describedby={error ? ids.err : undefined}>
         {tabs}
-        <GoogleButton />
+        <SocialAuthButtons />
         {!headless && <h3 className="ih-c-auth-title">{title ?? A.loginTitle}</h3>}
         {emailField}
         {passwordField(false)}

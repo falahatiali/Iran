@@ -706,4 +706,20 @@ CREATE INDEX IF NOT EXISTS idx_game_plays_country ON game_plays (country_code, c
 CREATE INDEX IF NOT EXISTS idx_game_plays_arena ON game_plays (arena_game_id);
 CREATE INDEX IF NOT EXISTS idx_game_plays_match_code ON game_plays (match_code)`,
   },
+  {
+    // Linked social identities (Telegram Login Widget, GitHub OAuth). Additive (blue/green safe).
+    version: 'c0034_social_accounts',
+    up: `
+CREATE TABLE IF NOT EXISTS social_accounts (
+  provider TEXT NOT NULL,
+  provider_user_id TEXT NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  username TEXT,
+  display_name TEXT,
+  avatar_url TEXT,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (provider, provider_user_id)
+);
+CREATE INDEX IF NOT EXISTS social_accounts_user ON social_accounts (user_id)`,
+  },
 ]

@@ -31,6 +31,7 @@ export function memoryStorage(): Storage {
   const ganjSettings = new Map<number, GanjSetting>()
   const medals = new Map<number, Map<string, MedalAward>>()
   const caravan = new Map<number, string>()
+  const socialAccounts = new Map<string, import('../types').SocialAccount>()
   const requests: { a: number; b: number; at: number }[] = []
   const agora = memoryPosts(users, follows)
   const journey = memoryJourney()
@@ -147,6 +148,7 @@ export function memoryStorage(): Storage {
         for (let i = ganjAttempts.length - 1; i >= 0; i--) if (ganjAttempts[i].userId === id) ganjAttempts.splice(i, 1)
         caravan.delete(id)
         agora.dropUser(id)
+        for (const [k, v] of socialAccounts) if (v.userId === id) socialAccounts.delete(k)
         journey.dropUser(id)
         audience.dropUser(id)
         for (let i = requests.length - 1; i >= 0; i--) if (requests[i].a === id || requests[i].b === id) requests.splice(i, 1)
@@ -517,6 +519,30 @@ export function memoryStorage(): Storage {
     journey: journey.repo,
     audience: audience.repo,
     staff: staff.repo,
+    social: {
+      async findByProvider(provider, providerUserId) {
+        const hit = socialAccounts.get(`${provider}:${providerUserId}`)
+        return hit ? { ...hit } : null
+      },
+      async listForUser(userId) {
+        return [...socialAccounts.values()].filter((x) => x.userId === userId).sort((a, b) => a.createdAt - b.createdAt).map((x) => ({ ...x }))
+      },
+      async link(a) {
+        const key = `${a.provider}:${a.providerUserId}`
+        for (const [k, v] of socialAccounts) {
+          if (v.userId === a.userId && v.provider === a.provider && k !== key) socialAccounts.delete(k)
+        }
+        const prev = socialAccounts.get(key)
+        socialAccounts.set(key, { ...a, createdAt: prev?.createdAt ?? a.createdAt })
+      },
+      async unlink(userId, provider) {
+        let removed = false
+        for (const [k, v] of socialAccounts) {
+          if (v.userId === userId && v.provider === provider) { socialAccounts.delete(k); removed = true }
+        }
+        return removed
+      },
+    },
     async maintain() {},
     close() {},
   }

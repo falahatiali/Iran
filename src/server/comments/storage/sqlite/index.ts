@@ -631,6 +631,49 @@ export function sqliteStorage(db: Store): Storage {
     journey: journeyRepo(db),
     audience: audienceRepo(db),
     staff: staffRepo(db),
+    social: {
+      async findByProvider(provider, providerUserId) {
+        const r = await db.get<Row>('SELECT * FROM social_accounts WHERE provider = ? AND provider_user_id = ?', [provider, providerUserId])
+        if (!r) return null
+        return {
+          provider: String(r.provider) as 'telegram' | 'github',
+          providerUserId: String(r.provider_user_id),
+          userId: Number(r.user_id),
+          username: s(r.username),
+          displayName: s(r.display_name),
+          avatarUrl: s(r.avatar_url),
+          createdAt: Number(r.created_at),
+        }
+      },
+      async listForUser(userId) {
+        const rows = await db.all<Row>('SELECT * FROM social_accounts WHERE user_id = ? ORDER BY created_at ASC', [userId])
+        return rows.map((r) => ({
+          provider: String(r.provider) as 'telegram' | 'github',
+          providerUserId: String(r.provider_user_id),
+          userId: Number(r.user_id),
+          username: s(r.username),
+          displayName: s(r.display_name),
+          avatarUrl: s(r.avatar_url),
+          createdAt: Number(r.created_at),
+        }))
+      },
+      async link(a) {
+        await db.run('DELETE FROM social_accounts WHERE user_id = ? AND provider = ? AND provider_user_id <> ?', [a.userId, a.provider, a.providerUserId])
+        await db.run(
+          `INSERT INTO social_accounts (provider, provider_user_id, user_id, username, display_name, avatar_url, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (provider, provider_user_id) DO UPDATE SET
+             user_id = excluded.user_id,
+             username = excluded.username,
+             display_name = excluded.display_name,
+             avatar_url = excluded.avatar_url`,
+          [a.provider, a.providerUserId, a.userId, a.username, a.displayName, a.avatarUrl, a.createdAt],
+        )
+      },
+      async unlink(userId, provider) {
+        return (await db.run('DELETE FROM social_accounts WHERE user_id = ? AND provider = ?', [userId, provider])) > 0
+      },
+    },
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
       // write-ahead log into the main file without ever waiting on a reader or a writer

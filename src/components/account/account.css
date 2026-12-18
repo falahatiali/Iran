@@ -63,4 +63,11 @@
 .ih-acct-name { max-inline-size: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ih-acct-trigger { color: rgb(246 239 225 / .9); }
 
-.ih-a-google { text-decoration: none; color: inherit; }
+.ih-a-social { display: grid; gap: .6rem; }
+.ih-a-google, .ih-a-github, .ih-a-telegram { text-decoration: none; color: inherit; justify-content: center; gap: .6rem; inline-size: 100%; }
+.ih-a-github { border-color: rgb(148 163 184 / .32); }
+.ih-a-github:hover { border-color: rgb(148 163 184 / .6); }
+.ih-a-telegram { border-color: rgb(41 169 235 / .4); }
+.ih-a-tg-wrap { display: flex; flex-direction: column; align-items: center; inline-size: 100%; }
+.ih-a-tg-widget { display: flex; justify-content: center; inline-size: 100%; }
+.ih-a-tg-wrap:not(.is-ready) .ih-a-tg-widget { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; opacity: 0; pointer-events: none; }

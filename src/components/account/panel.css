@@ -108,3 +108,9 @@
   .ih-p-tabs { inset-block-start: 4rem; border-radius: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ih-p-skeleton { animation: none; } .ih-p-read-link:hover { transform: none; } }
+
+/* connected social accounts */
+.ih-p-social-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.ih-p-social-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .85rem; border-radius: .75rem; border: 1px solid rgb(217 180 90 / .16); background: rgb(7 13 31 / .28); }
+.ih-p-social-info { display: flex; flex-direction: column; gap: .15rem; }
+.ih-p-social-act { display: flex; align-items: center; }

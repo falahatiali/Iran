@@ -8,6 +8,7 @@ export type ErrorCode =
   | 'too_deep' | 'new_account'
   | 'not_your_turn' | 'bad_phase' | 'illegal_move' | 'nothing_to_undo' | 'game_over' | 'game_closed' | 'own_game' | 'too_many_games'
   | 'verse_not_found' | 'wrong_letter' | 'verse_already_used'
+  | 'already_linked' | 'cannot_unlink_last'
 
 export class AppError extends Error {
   constructor(public code: ErrorCode, public extra: Record<string, number | string> = {}) { super(code) }

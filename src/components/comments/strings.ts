@@ -57,6 +57,8 @@ const fa = {
     reauth_required: 'برای این کار، چند دقیقه پیش باید وارد شده باشید. خارج شوید، دوباره وارد شوید و برگردید.',
     invalid_name: 'نام نمایشی را بنویسید.',
     same_email: 'این همان ایمیل فعلی شماست.',
+    already_linked: 'این حساب قبلاً به کاربر دیگری متصل شده است.',
+    cannot_unlink_last: 'پیش از قطع آخرین راه ورود، یک ایمیل یا رمز عبور برای حساب خود بگذارید.',
   } as Record<string, string>,
   remaining: (n: string) => `${n} تلاش دیگر باقی است.`,
 }
@@ -108,6 +110,8 @@ const en: typeof fa = {
     token_used: 'This link was already used.', username_taken: 'That username is taken.',
     invalid_username: 'Use 3–24 lowercase letters, digits or _.', reauth_required: 'Sign in again first, then retry.',
     invalid_name: 'Enter a display name.', same_email: 'That is already your email.',
+    already_linked: 'That social account is already linked to another user.',
+    cannot_unlink_last: 'Add a real email or password before unlinking your only sign-in method.',
   },
   remaining: (n) => `${n} tries left.`,
 }

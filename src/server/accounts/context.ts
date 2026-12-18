@@ -14,7 +14,7 @@ export interface AccountContext {
   now: () => number
   rl: RateLimiter
   ipKey: (ip: string) => string
-  startSession: (user: User, method: 'code' | 'password' | 'link' | 'google', req: RequestFacts) => Promise<{ token: string; expiresAt: number; persistent: boolean }>
+  startSession: (user: User, method: 'code' | 'password' | 'link' | 'google' | 'telegram' | 'github', req: RequestFacts) => Promise<{ token: string; expiresAt: number; persistent: boolean }>
   /** best effort: a notice must not fail the request */
   notify: (to: string, mail: MailBody) => Promise<void>
   /** the request depends on this mail */

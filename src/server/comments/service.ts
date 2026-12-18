@@ -120,7 +120,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
   /** Every session is long-lived and sliding; the only ways one ends are signing out, a password reset or change,
    * revoking it in the panel, deleting the account, or a block. */
-  async function startSession(user: User, method: 'code' | 'password' | 'link' | 'google', req: RequestFacts) {
+  async function startSession(user: User, method: 'code' | 'password' | 'link' | 'google' | 'telegram' | 'github', req: RequestFacts) {
     const token = randomToken(32)
     const t = now()
     const ttl = LIMITS.sessionTtl
@@ -136,6 +136,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
   /** Mail that must not fail the request (notices). Errors are logged without the address. */
   async function notify(to: string, mail: { subject: string; text: string; html: string }) {
+    if (to.endsWith('@telegram.iiraan.local')) return
     try { await mailer.send({ to, ...mail }) } catch (e) { log.error('notice mail failed', e) }
   }
   /** Mail the request depends on (a link): a failure is the reader's error to see. */
@@ -270,6 +271,134 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       return startSession(user, 'google', req)
     },
 
+    /** Sign in with Telegram Login Widget. The caller has already verified Telegram's HMAC-SHA-256 signature and auth_date. */
+    async loginWithTelegram(tg: TelegramLoginPayload, req: RequestFacts) {
+      if (!Number.isSafeInteger(tg.id) || tg.id <= 0) throw new AppError('invalid_input')
+      const ip = ipKey(req.ip)
+      if (await rl.exceeded(`telegram:ip:${ip}`, 30, HOUR)) throw new AppError('too_many_attempts')
+      await rl.hit(`telegram:ip:${ip}`)
+      const t = now()
+      const providerUserId = String(tg.id)
+      const fullName = cleanLine([tg.firstName, tg.lastName].filter(Boolean).join(' ') || tg.username || '', LIMITS.nameMax)
+      const existing = await db.social.findByProvider('telegram', providerUserId)
+      let user: User | null = existing ? await db.users.findById(existing.userId) : null
+      if (!user) {
+        const syntheticEmail = `tg.${tg.id}@telegram.iiraan.local`
+        user = await db.users.ensure(syntheticEmail, t)
+      }
+      if (user.blocked) throw new AppError('blocked')
+      await db.users.markVerified(user.id, t)
+      if (!user.displayName && fullName) await db.users.setDisplayName(user.id, fullName)
+      await db.social.link({
+        provider: 'telegram',
+        providerUserId,
+        userId: user.id,
+        username: tg.username,
+        displayName: fullName || null,
+        avatarUrl: tg.photoUrl,
+        createdAt: existing?.createdAt ?? t,
+      })
+      return startSession(user, 'telegram', req)
+    },
+
+    /** Link a verified Telegram account to the currently signed-in reader. */
+    async linkTelegram(user: SessionUser | null, tg: TelegramLoginPayload) {
+      if (!user) throw new AppError('unauthorized')
+      if (user.blocked) throw new AppError('blocked')
+      if (!Number.isSafeInteger(tg.id) || tg.id <= 0) throw new AppError('invalid_input')
+      const providerUserId = String(tg.id)
+      const existing = await db.social.findByProvider('telegram', providerUserId)
+      if (existing && existing.userId !== user.id) throw new AppError('already_linked')
+      const fullName = cleanLine([tg.firstName, tg.lastName].filter(Boolean).join(' ') || tg.username || '', LIMITS.nameMax)
+      await db.social.link({
+        provider: 'telegram',
+        providerUserId,
+        userId: user.id,
+        username: tg.username,
+        displayName: fullName || null,
+        avatarUrl: tg.photoUrl,
+        createdAt: existing?.createdAt ?? now(),
+      })
+      return {}
+    },
+
+    /** Sign in with GitHub OAuth. The caller has already traded the code and fetched a verified GitHub email. */
+    async loginWithGitHub(gh: GitHubProfile, req: RequestFacts) {
+      const email = normalizeEmail(gh.email)
+      if (!email) throw new AppError('invalid_email')
+      if (!gh.id || !/^\d{1,20}$/.test(gh.id)) throw new AppError('invalid_input')
+      const ip = ipKey(req.ip)
+      if (await rl.exceeded(`github:ip:${ip}`, 30, HOUR)) throw new AppError('too_many_attempts')
+      await rl.hit(`github:ip:${ip}`)
+      const t = now()
+      const displayName = cleanLine(gh.name || gh.username || '', LIMITS.nameMax)
+      const existing = await db.social.findByProvider('github', gh.id)
+      let user: User | null = existing ? await db.users.findById(existing.userId) : null
+      if (!user) user = await db.users.ensure(email, t)
+      if (user.blocked) throw new AppError('blocked')
+      await db.users.markVerified(user.id, t)
+      if (!user.displayName && displayName) await db.users.setDisplayName(user.id, displayName)
+      await db.social.link({
+        provider: 'github',
+        providerUserId: gh.id,
+        userId: user.id,
+        username: gh.username,
+        displayName: displayName || null,
+        avatarUrl: gh.avatarUrl,
+        createdAt: existing?.createdAt ?? t,
+      })
+      return startSession(user, 'github', req)
+    },
+
+    /** Link a verified GitHub account to the currently signed-in reader. */
+    async linkGitHub(user: SessionUser | null, gh: GitHubProfile) {
+      if (!user) throw new AppError('unauthorized')
+      if (user.blocked) throw new AppError('blocked')
+      if (!gh.id || !/^\d{1,20}$/.test(gh.id)) throw new AppError('invalid_input')
+      const existing = await db.social.findByProvider('github', gh.id)
+      if (existing && existing.userId !== user.id) throw new AppError('already_linked')
+      const displayName = cleanLine(gh.name || gh.username || '', LIMITS.nameMax)
+      await db.social.link({
+        provider: 'github',
+        providerUserId: gh.id,
+        userId: user.id,
+        username: gh.username,
+        displayName: displayName || null,
+        avatarUrl: gh.avatarUrl,
+        createdAt: existing?.createdAt ?? now(),
+      })
+      return {}
+    },
+
+    async listSocialAccounts(user: SessionUser | null) {
+      if (!user) throw new AppError('unauthorized')
+      const rows = await db.social.listForUser(user.id)
+      return {
+        accounts: rows.map((r) => ({
+          provider: r.provider,
+          username: r.username,
+          displayName: r.displayName,
+          createdAt: r.createdAt,
+        })),
+      }
+    },
+
+    async unlinkSocialAccount(user: SessionUser | null, rawProvider: unknown) {
+      if (!user) throw new AppError('unauthorized')
+      if (rawProvider !== 'telegram' && rawProvider !== 'github') throw new AppError('invalid_input')
+      const provider: SocialProvider = rawProvider
+      const linked = await db.social.listForUser(user.id)
+      const target = linked.find((x) => x.provider === provider)
+      if (!target) throw new AppError('not_found')
+      const hasRealEmail = !user.email.endsWith('@telegram.iiraan.local')
+      const remainingSocial = linked.filter((x) => x.provider !== provider).length
+      if (!hasRealEmail && !user.hasPassword && remainingSocial === 0) {
+        throw new AppError('cannot_unlink_last')
+      }
+      await db.social.unlink(user.id, provider)
+      return {}
+    },
+
     async sessionUser(token: string | undefined): Promise<SessionUser | null> {
       if (!token || token.length > 100) return null
       const t = now()
@@ -297,7 +426,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
     async setPassword(user: SessionUser, newPassword: unknown, currentPassword: unknown) {
       if (typeof newPassword !== 'string' || newPassword.length < LIMITS.passwordMin || newPassword.length > LIMITS.passwordMax || !/\S/.test(newPassword))
         throw new AppError('weak_password', { min: LIMITS.passwordMin })
-      const fresh = (user.authMethod === 'code' || user.authMethod === 'google') && now() - user.sessionCreatedAt < LIMITS.freshLogin
+      const fresh = (user.authMethod === 'code' || user.authMethod === 'google' || user.authMethod === 'telegram' || user.authMethod === 'github') && now() - user.sessionCreatedAt < LIMITS.freshLogin
       if (user.hasPassword && !fresh) {
         const row = await db.users.findById(user.id)
         if (typeof currentPassword !== 'string' || !(await verifyPassword(currentPassword, row?.passwordHash ?? null)))

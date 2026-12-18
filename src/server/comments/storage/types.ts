@@ -65,7 +65,27 @@ export interface LoginCode {
   ipHash: string | null
 }
 
-export type AuthMethod = 'code' | 'password' | 'google'
+export type AuthMethod = 'code' | 'password' | 'google' | 'telegram' | 'github'
+
+export type SocialProvider = 'telegram' | 'github'
+
+export interface SocialAccount {
+  provider: SocialProvider
+  providerUserId: string
+  userId: number
+  username: string | null
+  displayName: string | null
+  avatarUrl: string | null
+  createdAt: number
+}
+
+export interface SocialAccountRepository {
+  findByProvider(provider: SocialProvider, providerUserId: string): Promise<SocialAccount | null>
+  listForUser(userId: number): Promise<SocialAccount[]>
+  /** links (or updates metadata for) a social identity; replaces any previous link of the same provider on that user */
+  link(account: SocialAccount): Promise<void>
+  unlink(userId: number, provider: SocialProvider): Promise<boolean>
+}
 
 export interface Session {
   idHash: string
@@ -408,6 +428,7 @@ export interface Storage {
   journey: JourneyRepository
   audience: AudienceRepository
   staff: StaffRepository
+  social: SocialAccountRepository
   /** the adapter's own upkeep (query statistics, journal size); safe to call at any time, and never throws */
   maintain(): Promise<void>
   close(): void

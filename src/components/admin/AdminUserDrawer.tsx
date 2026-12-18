@@ -12,7 +12,7 @@ import { AuditList, RoleBadge, faDate, faDay } from './adminUi'
 import { n } from './charts'
 
 const t = strings('fa')
-const METHOD: Record<string, string> = { code: 'کد ایمیل', password: 'رمز عبور', link: 'پیوند تأیید', google: 'گوگل' }
+const METHOD: Record<string, string> = { code: 'کد ایمیل', password: 'رمز عبور', link: 'پیوند تأیید', google: 'گوگل', telegram: 'تلگرام', github: 'گیت‌هاب' }
 
 export function UserDrawer({ id, onClose, onChanged }: { id: number; onClose: () => void; onChanged?: () => void }) {
   const [d, setD] = useState<AdminUserDetail | null | undefined>(undefined)

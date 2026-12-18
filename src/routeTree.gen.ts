@@ -209,8 +209,11 @@ import { Route as WomenSlugRouteImport } from './routes/women/$slug'
 import { Route as WordsIndexRouteImport } from './routes/words/index'
 import { Route as WordsSlugRouteImport } from './routes/words/$slug'
 import { Route as YearIndexRouteImport } from './routes/year/index'
+import { Route as AccountGithubIndexRouteImport } from './routes/account/github/index'
+import { Route as AccountGithubCallbackRouteImport } from './routes/account/github/callback'
 import { Route as AccountGoogleIndexRouteImport } from './routes/account/google/index'
 import { Route as AccountGoogleCallbackRouteImport } from './routes/account/google/callback'
+import { Route as AccountTelegramCallbackRouteImport } from './routes/account/telegram/callback'
 import { Route as AnjomanPIdRouteImport } from './routes/anjoman/p/$id'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
@@ -1282,6 +1285,16 @@ const YearIndexRoute = YearIndexRouteImport.update({
   path: '/year/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountGithubIndexRoute = AccountGithubIndexRouteImport.update({
+  id: '/account/github/',
+  path: '/account/github/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountGithubCallbackRoute = AccountGithubCallbackRouteImport.update({
+  id: '/account/github/callback',
+  path: '/account/github/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountGoogleIndexRoute = AccountGoogleIndexRouteImport.update({
   id: '/account/google/',
   path: '/account/google/',
@@ -1290,6 +1303,11 @@ const AccountGoogleIndexRoute = AccountGoogleIndexRouteImport.update({
 const AccountGoogleCallbackRoute = AccountGoogleCallbackRouteImport.update({
   id: '/account/google/callback',
   path: '/account/google/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountTelegramCallbackRoute = AccountTelegramCallbackRouteImport.update({
+  id: '/account/telegram/callback',
+  path: '/account/telegram/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnjomanPIdRoute = AnjomanPIdRouteImport.update({
@@ -1851,7 +1869,9 @@ export interface FileRoutesByFullPath {
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/year/': typeof YearIndexRoute
+  '/account/github/callback': typeof AccountGithubCallbackRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/account/telegram/callback': typeof AccountTelegramCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -1882,6 +1902,7 @@ export interface FileRoutesByFullPath {
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
+  '/account/github/': typeof AccountGithubIndexRoute
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
@@ -2122,7 +2143,9 @@ export interface FileRoutesByTo {
   '/women': typeof WomenIndexRoute
   '/words': typeof WordsIndexRoute
   '/year': typeof YearIndexRoute
+  '/account/github/callback': typeof AccountGithubCallbackRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/account/telegram/callback': typeof AccountTelegramCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -2153,6 +2176,7 @@ export interface FileRoutesByTo {
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
+  '/account/github': typeof AccountGithubIndexRoute
   '/account/google': typeof AccountGoogleIndexRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
@@ -2396,7 +2420,9 @@ export interface FileRoutesById {
   '/women/': typeof WomenIndexRoute
   '/words/': typeof WordsIndexRoute
   '/year/': typeof YearIndexRoute
+  '/account/github/callback': typeof AccountGithubCallbackRoute
   '/account/google/callback': typeof AccountGoogleCallbackRoute
+  '/account/telegram/callback': typeof AccountTelegramCallbackRoute
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
@@ -2427,6 +2453,7 @@ export interface FileRoutesById {
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
+  '/account/github/': typeof AccountGithubIndexRoute
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
@@ -2671,7 +2698,9 @@ export interface FileRouteTypes {
     | '/women/'
     | '/words/'
     | '/year/'
+    | '/account/github/callback'
     | '/account/google/callback'
+    | '/account/telegram/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -2702,6 +2731,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
+    | '/account/github/'
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
@@ -2942,7 +2972,9 @@ export interface FileRouteTypes {
     | '/women'
     | '/words'
     | '/year'
+    | '/account/github/callback'
     | '/account/google/callback'
+    | '/account/telegram/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -2973,6 +3005,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
+    | '/account/github'
     | '/account/google'
     | '/city/$slug'
     | '/event/dey-1404'
@@ -3215,7 +3248,9 @@ export interface FileRouteTypes {
     | '/women/'
     | '/words/'
     | '/year/'
+    | '/account/github/callback'
     | '/account/google/callback'
+    | '/account/telegram/callback'
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
@@ -3246,6 +3281,7 @@ export interface FileRouteTypes {
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
+    | '/account/github/'
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
@@ -3471,7 +3507,9 @@ export interface RootRouteChildren {
   WomenIndexRoute: typeof WomenIndexRoute
   WordsIndexRoute: typeof WordsIndexRoute
   YearIndexRoute: typeof YearIndexRoute
+  AccountGithubCallbackRoute: typeof AccountGithubCallbackRoute
   AccountGoogleCallbackRoute: typeof AccountGoogleCallbackRoute
+  AccountTelegramCallbackRoute: typeof AccountTelegramCallbackRoute
   AnjomanPIdRoute: typeof AnjomanPIdRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
@@ -3502,6 +3540,7 @@ export interface RootRouteChildren {
   VersusABRoute: typeof VersusABRoute
   WhoamiRCodeRoute: typeof WhoamiRCodeRoute
   YearRCodeRoute: typeof YearRCodeRoute
+  AccountGithubIndexRoute: typeof AccountGithubIndexRoute
   AccountGoogleIndexRoute: typeof AccountGoogleIndexRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
@@ -4946,6 +4985,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YearIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/github/': {
+      id: '/account/github/'
+      path: '/account/github'
+      fullPath: '/account/github/'
+      preLoaderRoute: typeof AccountGithubIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/github/callback': {
+      id: '/account/github/callback'
+      path: '/account/github/callback'
+      fullPath: '/account/github/callback'
+      preLoaderRoute: typeof AccountGithubCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/google/': {
       id: '/account/google/'
       path: '/account/google'
@@ -4958,6 +5011,13 @@ declare module '@tanstack/react-router' {
       path: '/account/google/callback'
       fullPath: '/account/google/callback'
       preLoaderRoute: typeof AccountGoogleCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/telegram/callback': {
+      id: '/account/telegram/callback'
+      path: '/account/telegram/callback'
+      fullPath: '/account/telegram/callback'
+      preLoaderRoute: typeof AccountTelegramCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anjoman/p/$id': {
@@ -5684,7 +5744,9 @@ const rootRouteChildren: RootRouteChildren = {
   WomenIndexRoute: WomenIndexRoute,
   WordsIndexRoute: WordsIndexRoute,
   YearIndexRoute: YearIndexRoute,
+  AccountGithubCallbackRoute: AccountGithubCallbackRoute,
   AccountGoogleCallbackRoute: AccountGoogleCallbackRoute,
+  AccountTelegramCallbackRoute: AccountTelegramCallbackRoute,
   AnjomanPIdRoute: AnjomanPIdRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
@@ -5715,6 +5777,7 @@ const rootRouteChildren: RootRouteChildren = {
   VersusABRoute: VersusABRoute,
   WhoamiRCodeRoute: WhoamiRCodeRoute,
   YearRCodeRoute: YearRCodeRoute,
+  AccountGithubIndexRoute: AccountGithubIndexRoute,
   AccountGoogleIndexRoute: AccountGoogleIndexRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,

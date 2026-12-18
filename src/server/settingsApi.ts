@@ -30,3 +30,9 @@ export const deleteAccount = createServerFn({ method: 'POST' })
 export const confirmEmailChange = createServerFn({ method: 'POST' })
   .validator(v<{ token: string }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.confirmEmailChange(data.token) }))
+
+export const listSocialAccounts = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.listSocialAccounts(await signedIn(s))))
+
+export const unlinkSocialAccount = createServerFn({ method: 'POST' })
+  .validator(v<{ provider: 'telegram' | 'github' }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.unlinkSocialAccount(await signedIn(s), data.provider) }))

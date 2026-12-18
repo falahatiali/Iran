@@ -13,7 +13,7 @@ import { useReport } from './AdminJourney'
 import './adminPanel.css'
 
 const t = strings('fa')
-const METHOD: Record<string, string> = { code: 'کد ایمیل', password: 'رمز عبور', link: 'پیوند تأیید', google: 'گوگل' }
+const METHOD: Record<string, string> = { code: 'کد ایمیل', password: 'رمز عبور', link: 'پیوند تأیید', google: 'گوگل', telegram: 'تلگرام', github: 'گیت‌هاب' }
 const STATUS: [AdminUserStatus | '', string][] = [['', 'همه'], ['verified', 'تأییدشده'], ['unverified', 'تأییدنشده'], ['blocked', 'مسدود']]
 
 function useWideTable() {

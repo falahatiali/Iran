@@ -4,13 +4,17 @@ import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
 import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession, signedIn, v } from './http'
 import { readGoogleConfig } from './google/oauth'
+import { readGitHubConfig } from './github/oauth'
+import { readTelegramLoginConfig } from './telegram/auth'
 import type { AdminComment, Me, PublicComment } from '../lib/commentTypes'
 
 export const getMe = createServerFn({ method: 'POST' }).handler(async () =>
-  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean; google: boolean }> => {
+  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean; google: boolean; github: boolean; telegramBot: string | null }> => {
     const csrf = ensureCsrf()
     const google = readGoogleConfig(process.env, config.siteUrl)
-    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled', google: !!google }
+    const github = readGitHubConfig(process.env, config.siteUrl)
+    const telegram = readTelegramLoginConfig(process.env)
+    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled', google: !!google, github: !!github, telegramBot: telegram?.botUsername ?? null }
   }))
 
 export const requestLoginCode = createServerFn({ method: 'POST' })
