@@ -205,13 +205,17 @@ export default function MonumentViewport({
     setWebglFailed(false)
 
     const gl = renderer.getContext()
-    const dbg = gl?.getExtension('WEBGL_debug_renderer_info')
-    const rendererInfo = String(
-      (dbg ? gl?.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER)) ?? '',
-    )
-    const isSoftwareGl = /SwiftShader|llvmpipe|Software|Google/i.test(rendererInfo)
+    const rendererInfo = String(gl?.getParameter(gl.RENDERER) ?? '')
+    const debugExt = gl?.getExtension('WEBGL_debug_renderer_info')
+    const unmasked = debugExt ? String(gl?.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) ?? '') : ''
+    // Chromium masks gl.RENDERER as "WebKit WebGL"; the unmasked name reveals SwiftShader on GPU-less CI
+    const isSoftwareGl = /SwiftShader|llvmpipe|Software|Mesa OffScreen/i.test(`${rendererInfo} ${unmasked}`)
 
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2))
+    // Software rasterisers pay per pixel: keep the drawing buffer near phone size (~480px wide), CSS scales it up
+    const softwarePixelRatio = (w: number) => Math.min(1, 480 / Math.max(1, w))
+    renderer.setPixelRatio(
+      isSoftwareGl ? softwarePixelRatio(container.clientWidth || 800) : Math.min(window.devicePixelRatio || 1, 2),
+    )
     renderer.setSize(container.clientWidth || 800, container.clientHeight || 500)
     renderer.shadowMap.enabled = !isSoftwareGl
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -391,6 +395,7 @@ export default function MonumentViewport({
       const h = Math.max(1, container.clientHeight || 500)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
+      if (isSoftwareGl) renderer.setPixelRatio(softwarePixelRatio(w))
       renderer.setSize(w, h)
     })
     ro.observe(container)
@@ -406,7 +411,7 @@ export default function MonumentViewport({
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate)
       // On software WebGL (e.g. headless CI), cap frame rate so UI stays snappy
-      if (isSoftwareGl && now - lastFrame < 75) return
+      if (isSoftwareGl && now - lastFrame < 120) return
       const dt = Math.min(0.05, (now - lastFrame) / 1000)
       lastFrame = now
       const elapsed = now * 0.001
