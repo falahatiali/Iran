@@ -47,3 +47,13 @@ In addition to the daily browser-synced games above, `/games` hosts three Persia
 - **«تخته‌نرد»** (`/games/nard`): online backgammon with friend links, random queue, and 3-level computer play.
 - **«مشاعرهٔ زنده»** (`/games/moshaereh`): live Persian poetry chain (two-player online via invite link and instant solo vs bot) backed by 18,000+ authentic verses from Hafez, Shahnameh, and Khayyam (`src/server/moshaereh/corpus.ts`), 30-second server-authoritative turn timer, 3 lives, live search/suggestions, and on-demand PNG share cards (`/card/moshaereh/<code>/<size>`).
 - **«دوز دوازده‌سنگه»** (`/games/dooz`): Twelve Men's Morris (24 points, 20 mills including diagonal corner lines, flying at 3 stones, standard draw rules) with instant solo play vs 3-level alpha-beta AI (with undo) and online 2-player tables.
+
+## Unified game stats, match telemetry & admin report (`/games`, `/admin/games`)
+
+- **Storage (`c0033_game_plays`):** PostgreSQL-migration-ready `game_plays` table with standard SQL types, `CHECK` constraints, epoch-ms timestamps (`BIGINT` in PostgreSQL), nullable FKs (`user_id`, `opponent_user_id`, `arena_game_id`), match metrics (`match_code`, `mode`, `outcome`, `end_reason`, `level`, `score`, `moves_count`, `duration_ms`, `meta_json`), privacy-safe edge geo/device context (`country_code`, `region`, `city`, `device_kind` — no raw IP stored), and composite analytics indexes.
+- **Sources & deduplication (`src/server/games/stats.ts`):** Combines `game_plays`, `arena_games` (`nard`, `morris` mapped to `dooz`, `moshaereh`), historical `ganj_players`, and historical `game_days` (`chistan`, `quiz`). Signed-in users are keyed as `u:<user_id>` and anonymous browsers as `g:<sha256_24>`, so repeated rounds count as 1 unique player publicly while every round and arena match is tracked for admin analytics with zero double-counting.
+- **Endpoints (`src/server/gameStatsApi.ts`):**
+  - `getPublicGameStats`: returns strictly `Record<GameSlug, number>` (unique players per game), cached in-memory for 30s and invalidated on new plays/tables.
+  - `recordGamePlay` / `finishGamePlay`: fire-and-forget, rate-limited play event endpoints extracting privacy-safe country/city/device headers on the server.
+  - `syncArenaTelemetry`: links Arena table lifecycle (`create`, `join`, finish) into `game_plays` with opponent, moves, duration, and geo/device context.
+  - `adminGamesReport`: gated by `analytics.view`, powers `/admin/games` with 7d/30d/all time windows, daily trends, per-game metrics & average duration, country/device breakdowns, recent matches feed, and an Arena deep-dive.

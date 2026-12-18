@@ -3,6 +3,15 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-18 — Public game player counts (/games) and rich admin games report (/admin/games)
+
+**Done in this pass**
+
+- **PostgreSQL-migration-ready play telemetry (`c0033_game_plays`, `src/server/games/stats.ts`, `src/lib/games/track.ts`):** Added additive SQLite migration `c0033_game_plays` with standard SQL types, `CHECK` constraints, epoch-ms timestamps (portable to `BIGINT` in PostgreSQL), nullable FKs (`user_id`, `opponent_user_id`, `arena_game_id`), match telemetry (`match_code`, `mode`, `outcome`, `end_reason`, `level`, `score`, `moves_count`, `duration_ms`, `meta_json`), privacy-safe edge geo/device context (`country_code`, `region`, `city`, `device_kind` — no raw IP stored), and composite analytics indexes. Syncs live Arena matches (`nard`, `morris` -> `dooz`, `moshaereh`) and merges historical `arena_games`, `ganj_players`, and `game_days` with strict deduplication and zero double-counting.
+- **Public `/games` counts (`src/components/games/GamesHub.tsx`):** Added one clean Persian-digit stat pill under every game card (featured Nard card + all 7 hub cards) backed by a 30s in-memory cached `getPublicGameStats` endpoint returning strictly unique player counts («تا الان X نفر بازی کرده‌اند», or «نخستین بازیکن باش» when 0 — no invented numbers). Wired real play events into Moshaereh solo, Dooz solo, Ganjnameh, Chistan, Quiz, Order, and Mapgame.
+- **Admin Games Report (`/admin/games`, `src/components/admin/AdminGames.tsx`):** Added a dedicated `analytics.view`-protected admin report wired into `AdminShell` under «گزارش‌ها» with 5 KPI summary cards, 7d/30d/All time range switcher, daily plays & unique players SVG trend chart, per-game comparison bar charts, sortable 8-game table with average duration & mini sparklines, country distribution, mobile/desktop/tablet device donut, recent matches & sessions feed (player vs opponent, mode, outcome, duration, moves/score, location/device), and an Arena deep-dive.
+- **Tests:** Added unit tests (`src/server/games/stats.test.ts`) and Playwright e2e suite (`e2e/game-stats.spec.ts`).
+
 ## 2026-12-17 — Live Moshaereh («مشاعرهٔ زنده») and Twelve Men's Morris («دوز دوازده‌سنگه»)
 
 **Done in this pass**
