@@ -11,7 +11,7 @@ export const SECTION_SOURCES: Record<Section, readonly string[]> = {
   history: ['src/data', 'src/routes/dynasty', 'src/routes/king', ':(exclude)src/data/library', ':(exclude)src/data/shahnameh', ':(exclude)src/data/sitemap-lastmod.json', ':(exclude)src/data/civilizations', ':(exclude)src/data/festivals'],
   shahnameh: ['src/data/shahnameh', 'src/routes/shahnameh', 'src/components/shahnameh'],
   'library-hafez': ['src/data/library/hafez', 'src/routes/library/hafez', 'src/components/library/hafez'],
-  'library-saadi': ['src/data/library/saadi', 'src/routes/library/bustan', 'src/routes/library/golestan', 'src/routes/library/saadi.tsx', 'src/components/library/saadi'],
+  'library-saadi': ['src/data/library/saadi', 'src/data/library/ghazaliyat', 'src/routes/library/bustan', 'src/routes/library/golestan', 'src/routes/library/ghazaliyat', 'src/routes/library/saadi.tsx', 'src/components/library/saadi', 'src/components/library/ghazaliyat'],
   'library-khayyam': ['src/data/library/khayyam', 'src/routes/library/khayyam', 'src/components/library/khayyam'],
   'library-mantiq': ['src/data/library/mantiq', 'src/routes/library/mantiq-al-tayr', 'src/components/library/MantiqSectionPage.tsx', 'src/components/library/mantiq'],
   civilizations: ['src/data/civilizations', 'src/routes/civilizations', 'src/components/civilizations', 'public/media/civ'],
@@ -21,7 +21,7 @@ export const SECTION_SOURCES: Record<Section, readonly string[]> = {
 export function sectionOf(path: string): Section {
   const p = path.replace(/^\/en(?=\/)/, '')
   if (p.startsWith('/library/hafez')) return 'library-hafez'
-  if (/^\/library\/(bustan|golestan|saadi)(\/|$)/.test(p)) return 'library-saadi'
+  if (/^\/library\/(bustan|golestan|ghazaliyat|saadi)(\/|$)/.test(p)) return 'library-saadi'
   if (p.startsWith('/library/khayyam')) return 'library-khayyam'
   if (p.startsWith('/library/mantiq-al-tayr')) return 'library-mantiq'
   if (p.startsWith('/shahnameh')) return 'shahnameh'

@@ -7,7 +7,7 @@ export const khayyam: ReadyBook = {
   title: 'رباعیات خیام',
   author: 'خیام',
   shelf: 2,
-  order: 4,
+  order: 5,
   spine: { leather: '#6a1f3e', width: 46, height: 192 },
   href: '/library/khayyam',
   genre: 'رباعی · حکمت',

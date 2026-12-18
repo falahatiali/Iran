@@ -230,6 +230,7 @@ import { Route as GamesMoshaerehCodeRouteImport } from './routes/games/moshaereh
 import { Route as GamesNardIndexRouteImport } from './routes/games/nard/index'
 import { Route as GamesNardCodeRouteImport } from './routes/games/nard/$code'
 import { Route as LibraryBustanIndexRouteImport } from './routes/library/bustan/index'
+import { Route as LibraryGhazaliyatIndexRouteImport } from './routes/library/ghazaliyat/index'
 import { Route as LibraryGolestanIndexRouteImport } from './routes/library/golestan/index'
 import { Route as LibraryHafezIndexRouteImport } from './routes/library/hafez/index'
 import { Route as LibraryHafezAboutRouteImport } from './routes/library/hafez/about'
@@ -261,6 +262,7 @@ import { Route as CardYearCodeSizeRouteImport } from './routes/card/year/$code/$
 import { Route as CitySlugPosterSizeRouteImport } from './routes/city/$slug/poster/$size'
 import { Route as LibraryBustanChapterIndexRouteImport } from './routes/library/bustan/$chapter/index'
 import { Route as LibraryBustanChapterNRouteImport } from './routes/library/bustan/$chapter/$n'
+import { Route as LibraryGhazaliyatGhazalNRouteImport } from './routes/library/ghazaliyat/ghazal/$n'
 import { Route as LibraryGolestanChapterIndexRouteImport } from './routes/library/golestan/$chapter/index'
 import { Route as LibraryGolestanChapterNRouteImport } from './routes/library/golestan/$chapter/$n'
 import { Route as LibraryHafezGhazalNRouteImport } from './routes/library/hafez/ghazal/$n'
@@ -1381,6 +1383,11 @@ const LibraryBustanIndexRoute = LibraryBustanIndexRouteImport.update({
   path: '/library/bustan/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryGhazaliyatIndexRoute = LibraryGhazaliyatIndexRouteImport.update({
+  id: '/library/ghazaliyat/',
+  path: '/library/ghazaliyat/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryGolestanIndexRoute = LibraryGolestanIndexRouteImport.update({
   id: '/library/golestan/',
   path: '/library/golestan/',
@@ -1539,6 +1546,12 @@ const LibraryBustanChapterNRoute = LibraryBustanChapterNRouteImport.update({
   path: '/library/bustan/$chapter/$n',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryGhazaliyatGhazalNRoute =
+  LibraryGhazaliyatGhazalNRouteImport.update({
+    id: '/library/ghazaliyat/ghazal/$n',
+    path: '/library/ghazaliyat/ghazal/$n',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LibraryGolestanChapterIndexRoute =
   LibraryGolestanChapterIndexRouteImport.update({
     id: '/library/golestan/$chapter/',
@@ -1851,6 +1864,7 @@ export interface FileRoutesByFullPath {
   '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
+  '/library/ghazaliyat/': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
@@ -1864,6 +1878,7 @@ export interface FileRoutesByFullPath {
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
+  '/library/ghazaliyat/ghazal/$n': typeof LibraryGhazaliyatGhazalNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
   '/library/hafez/ghazal/$n': typeof LibraryHafezGhazalNRoute
   '/library/hafez/ghazals/$harf': typeof LibraryHafezGhazalsHarfRoute
@@ -2116,6 +2131,7 @@ export interface FileRoutesByTo {
   '/games/moshaereh': typeof GamesMoshaerehIndexRoute
   '/games/nard': typeof GamesNardIndexRoute
   '/library/bustan': typeof LibraryBustanIndexRoute
+  '/library/ghazaliyat': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan': typeof LibraryGolestanIndexRoute
   '/library/hafez': typeof LibraryHafezIndexRoute
   '/library/khayyam': typeof LibraryKhayyamIndexRoute
@@ -2129,6 +2145,7 @@ export interface FileRoutesByTo {
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
+  '/library/ghazaliyat/ghazal/$n': typeof LibraryGhazaliyatGhazalNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
   '/library/hafez/ghazal/$n': typeof LibraryHafezGhazalNRoute
   '/library/hafez/ghazals/$harf': typeof LibraryHafezGhazalsHarfRoute
@@ -2384,6 +2401,7 @@ export interface FileRoutesById {
   '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
   '/library/bustan/': typeof LibraryBustanIndexRoute
+  '/library/ghazaliyat/': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
@@ -2397,6 +2415,7 @@ export interface FileRoutesById {
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
   '/city/$slug/poster/$size': typeof CitySlugPosterSizeRoute
   '/library/bustan/$chapter/$n': typeof LibraryBustanChapterNRoute
+  '/library/ghazaliyat/ghazal/$n': typeof LibraryGhazaliyatGhazalNRoute
   '/library/golestan/$chapter/$n': typeof LibraryGolestanChapterNRoute
   '/library/hafez/ghazal/$n': typeof LibraryHafezGhazalNRoute
   '/library/hafez/ghazals/$harf': typeof LibraryHafezGhazalsHarfRoute
@@ -2653,6 +2672,7 @@ export interface FileRouteTypes {
     | '/games/moshaereh/'
     | '/games/nard/'
     | '/library/bustan/'
+    | '/library/ghazaliyat/'
     | '/library/golestan/'
     | '/library/hafez/'
     | '/library/khayyam/'
@@ -2666,6 +2686,7 @@ export interface FileRouteTypes {
     | '/card/year/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
+    | '/library/ghazaliyat/ghazal/$n'
     | '/library/golestan/$chapter/$n'
     | '/library/hafez/ghazal/$n'
     | '/library/hafez/ghazals/$harf'
@@ -2918,6 +2939,7 @@ export interface FileRouteTypes {
     | '/games/moshaereh'
     | '/games/nard'
     | '/library/bustan'
+    | '/library/ghazaliyat'
     | '/library/golestan'
     | '/library/hafez'
     | '/library/khayyam'
@@ -2931,6 +2953,7 @@ export interface FileRouteTypes {
     | '/card/year/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
+    | '/library/ghazaliyat/ghazal/$n'
     | '/library/golestan/$chapter/$n'
     | '/library/hafez/ghazal/$n'
     | '/library/hafez/ghazals/$harf'
@@ -3185,6 +3208,7 @@ export interface FileRouteTypes {
     | '/games/moshaereh/'
     | '/games/nard/'
     | '/library/bustan/'
+    | '/library/ghazaliyat/'
     | '/library/golestan/'
     | '/library/hafez/'
     | '/library/khayyam/'
@@ -3198,6 +3222,7 @@ export interface FileRouteTypes {
     | '/card/year/$code/$size'
     | '/city/$slug/poster/$size'
     | '/library/bustan/$chapter/$n'
+    | '/library/ghazaliyat/ghazal/$n'
     | '/library/golestan/$chapter/$n'
     | '/library/hafez/ghazal/$n'
     | '/library/hafez/ghazals/$harf'
@@ -3435,6 +3460,7 @@ export interface RootRouteChildren {
   GamesMoshaerehIndexRoute: typeof GamesMoshaerehIndexRoute
   GamesNardIndexRoute: typeof GamesNardIndexRoute
   LibraryBustanIndexRoute: typeof LibraryBustanIndexRoute
+  LibraryGhazaliyatIndexRoute: typeof LibraryGhazaliyatIndexRoute
   LibraryGolestanIndexRoute: typeof LibraryGolestanIndexRoute
   LibraryHafezIndexRoute: typeof LibraryHafezIndexRoute
   LibraryKhayyamIndexRoute: typeof LibraryKhayyamIndexRoute
@@ -3448,6 +3474,7 @@ export interface RootRouteChildren {
   CardYearCodeSizeRoute: typeof CardYearCodeSizeRoute
   CitySlugPosterSizeRoute: typeof CitySlugPosterSizeRoute
   LibraryBustanChapterNRoute: typeof LibraryBustanChapterNRoute
+  LibraryGhazaliyatGhazalNRoute: typeof LibraryGhazaliyatGhazalNRoute
   LibraryGolestanChapterNRoute: typeof LibraryGolestanChapterNRoute
   LibraryHafezGhazalNRoute: typeof LibraryHafezGhazalNRoute
   LibraryHafezGhazalsHarfRoute: typeof LibraryHafezGhazalsHarfRoute
@@ -5013,6 +5040,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryBustanIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library/ghazaliyat/': {
+      id: '/library/ghazaliyat/'
+      path: '/library/ghazaliyat'
+      fullPath: '/library/ghazaliyat/'
+      preLoaderRoute: typeof LibraryGhazaliyatIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/golestan/': {
       id: '/library/golestan/'
       path: '/library/golestan'
@@ -5228,6 +5262,13 @@ declare module '@tanstack/react-router' {
       path: '/library/bustan/$chapter/$n'
       fullPath: '/library/bustan/$chapter/$n'
       preLoaderRoute: typeof LibraryBustanChapterNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/ghazaliyat/ghazal/$n': {
+      id: '/library/ghazaliyat/ghazal/$n'
+      path: '/library/ghazaliyat/ghazal/$n'
+      fullPath: '/library/ghazaliyat/ghazal/$n'
+      preLoaderRoute: typeof LibraryGhazaliyatGhazalNRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library/golestan/$chapter/': {
@@ -5600,6 +5641,7 @@ const rootRouteChildren: RootRouteChildren = {
   GamesMoshaerehIndexRoute: GamesMoshaerehIndexRoute,
   GamesNardIndexRoute: GamesNardIndexRoute,
   LibraryBustanIndexRoute: LibraryBustanIndexRoute,
+  LibraryGhazaliyatIndexRoute: LibraryGhazaliyatIndexRoute,
   LibraryGolestanIndexRoute: LibraryGolestanIndexRoute,
   LibraryHafezIndexRoute: LibraryHafezIndexRoute,
   LibraryKhayyamIndexRoute: LibraryKhayyamIndexRoute,
@@ -5613,6 +5655,7 @@ const rootRouteChildren: RootRouteChildren = {
   CardYearCodeSizeRoute: CardYearCodeSizeRoute,
   CitySlugPosterSizeRoute: CitySlugPosterSizeRoute,
   LibraryBustanChapterNRoute: LibraryBustanChapterNRoute,
+  LibraryGhazaliyatGhazalNRoute: LibraryGhazaliyatGhazalNRoute,
   LibraryGolestanChapterNRoute: LibraryGolestanChapterNRoute,
   LibraryHafezGhazalNRoute: LibraryHafezGhazalNRoute,
   LibraryHafezGhazalsHarfRoute: LibraryHafezGhazalsHarfRoute,

@@ -30,6 +30,7 @@ export function AboutPage() {
         <p className="sd-ctas">
           <Link className="sd-btn is-primary" to="/library/bustan">بوستان</Link>
           <Link className="sd-btn is-primary" to="/library/golestan">گلستان</Link>
+          <Link className="sd-btn is-primary" to="/library/ghazaliyat">غزلیات سعدی</Link>
         </p>
       </div>
       <Sources />
