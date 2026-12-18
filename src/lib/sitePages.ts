@@ -188,9 +188,14 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'رویاروی مقایسه فرمانروایان مقایسه شاهان کوروش داریوش مقایسه دو شاه کنار هم versus compare rulers kings',
   },
   {
+    key: 'monuments', searchable: true,
+    fa: { path: '/monuments', label: 'بناهای سه‌بعدی ایران', sub: 'طاق کسری، تخت‌جمشید، چغازنبیل و پنج اثر دیگر — امروز و بازسازی‌شده' },
+    keywords: 'بناهای سه بعدی سه‌بعدی طاق کسری تخت‌جمشید پاسارگاد آرامگاه کوروش چغازنبیل ارگ بم گنبد قابوس نقش جهان برج آزادی بازسازی 3D monuments Iran Taq Kasra Persepolis Pasargadae',
+  },
+  {
     key: 'heritage', searchable: true,
     fa: { path: '/heritage', label: 'گنج‌نامهٔ میراث', sub: 'سی اثر جهانی ایران، از غارهای کهن تا الموت' },
-    keywords: 'میراث جهانی یونسکو تخت جمشید پاسارگاد شوش چغازنبیل بیستون نقش جهان گنبد قابوس سلطانیه الموت لوت جنگل هیرکانی قنات باغ ایرانی کاروانسرا UNESCO world heritage Iran',
+    keywords: 'میراث جهانی یونسکو تخت‌جمشید پاسارگاد شوش چغازنبیل بیستون نقش جهان گنبد قابوس سلطانیه الموت لوت جنگل هیرکانی قنات باغ ایرانی کاروانسرا UNESCO world heritage Iran',
   },
   {
     key: 'words', searchable: true,

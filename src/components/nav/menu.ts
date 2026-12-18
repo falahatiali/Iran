@@ -59,7 +59,7 @@ const HISTORY: NavGroup = {
 
 const CULTURE: NavGroup = {
   kind: 'group', id: 'culture', label: 'فرهنگ و ادب', icon: 'culture',
-  covers: [['province'], ['place']],
+  covers: [['province'], ['place'], ['monuments']],
   sections: [
     { title: 'ادبیات و اسناد', items: [
       page('/library'),
@@ -73,6 +73,7 @@ const CULTURE: NavGroup = {
       page('/women'),
       page('/words'),
       page('/coins'),
+      page('/monuments', { isNew: true }),
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),

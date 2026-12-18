@@ -24,6 +24,7 @@ import { YEAR_KEYS, leafPath } from './today/day'
 import { DILEMMAS } from '../data/dilemmas'
 import { VERSUS_PAIRS } from '../data/versus'
 import { HERITAGE } from '../data/heritage'
+import { MONUMENTS } from '../data/monuments'
 import { WORDS } from '../data/words'
 import { PERIODS } from '../data/everyday'
 import { anchorYears, yearParam } from './contemporaries/contemporaries'
@@ -64,6 +65,8 @@ function allIndexablePaths(): string[] {
     ...YEAR_KEYS.map(leafPath),
     // «دوراهی تاریخ»: one page per choice
     ...DILEMMAS.map((d) => `/dilemma/${d.slug}`),
+    // «بناهای سه‌بعدی ایران»: interactive 3D monuments (today & reconstructed)
+    ...MONUMENTS.map((m) => `/monuments/${m.slug}`),
     // «گنج‌نامهٔ میراث»: one page per UNESCO property of Iran
     ...HERITAGE.map((h) => `/heritage/${h.slug}`),
     // «واژه‌نامهٔ تاریخ»: one page per word
