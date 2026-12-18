@@ -1,0 +1,282 @@
+/* Flagship 3D Monuments of Iran — Vibrant Persian Turquoise, Lapis, Gold & Warm Travertine */
+
+.mon-page {
+  --mon-travertine: #faf6ee;
+  --mon-travertine-deep: #f2eadc;
+  --mon-ink: #172033;
+  --mon-muted: #4b5563;
+  --mon-turquoise: #0d9488;
+  --mon-turquoise-bright: #14b8a6;
+  --mon-lapis: #1e3a8a;
+  --mon-gold: #d97706;
+  --mon-gold-bright: #f59e0b;
+  --mon-pomegranate: #be123c;
+  --mon-terracotta: #c2410c;
+  background: var(--mon-travertine);
+  color: var(--mon-ink);
+  min-height: 100vh;
+}
+
+/* Subtle Persian geometric girih lattice overlay */
+.mon-girih-bg {
+  background-color: #0d2247;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(20, 184, 166, 0.34), transparent 44%),
+    radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.30), transparent 42%),
+    radial-gradient(circle at 52% 92%, rgba(190, 18, 60, 0.22), transparent 48%),
+    linear-gradient(135deg, #0b1e42 0%, #113a5e 48%, #0e5862 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.mon-girih-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23fcd34d' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%235eead4' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.mon-hero-stage {
+  position: relative;
+  height: 430px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1.5px solid rgba(251, 191, 36, 0.4);
+  box-shadow:
+    0 24px 60px -16px rgba(7, 17, 38, 0.65),
+    0 0 0 1px rgba(45, 212, 191, 0.22) inset;
+  background: linear-gradient(180deg, #0f3b5f 0%, #165e73 60%, #d4b07f 100%);
+}
+
+@media (min-width: 1024px) {
+  .mon-hero-stage {
+    height: 520px;
+  }
+}
+
+.mon-explorer-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 4rem);
+  min-height: 520px;
+  max-height: 860px;
+  overflow: hidden;
+  background: #0c1f3d;
+}
+
+/* Translucent RTL Glass HUD */
+.mon-hud-glass {
+  background: rgba(11, 24, 48, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fef9ef;
+  box-shadow: 0 12px 32px rgba(5, 12, 28, 0.35);
+}
+
+.mon-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mon-hud-btn:hover {
+  background: rgba(20, 184, 166, 0.24);
+  border-color: rgba(45, 212, 191, 0.55);
+  transform: translateY(-1px);
+}
+
+.mon-hud-btn-active {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  border-color: #99f6e4;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.45);
+}
+
+.mon-hud-btn-gold {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  border-color: #fde68a;
+  color: #172033;
+  font-weight: 800;
+}
+
+/* Projected 3D Hotspot Pins */
+.mon-hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(11, 24, 48, 0.82);
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  color: #fef9ef;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.mon-hotspot-pin:hover,
+.mon-hotspot-active {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: rgba(13, 148, 136, 0.92);
+  border-color: #fef08a;
+}
+
+.mon-hotspot-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: #fbbf24;
+  box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
+  animation: mon-pulse 2.2s infinite;
+}
+
+@keyframes mon-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(251, 191, 36, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+}
+
+.mon-hotspot-label {
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mini-map */
+.mon-minimap {
+  position: absolute;
+  left: 1rem;
+  display: none;
+  bottom: 5.5rem;
+  z-index: 16;
+  padding: 0.5rem;
+  border-radius: 0.95rem;
+  background: rgba(11, 24, 48, 0.78);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+/* Mobile/Desktop Walk D-Pad */
+.mon-dpad {
+  position: absolute;
+  right: 1rem;
+  bottom: 5.5rem;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem;
+  border-radius: 1rem;
+  background: rgba(11, 24, 48, 0.78);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.mon-dpad-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mon-dpad-btn:active {
+  background: #0d9488;
+}
+
+/* Morph Slider */
+.mon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #d97706 0%, #14b8a6 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.mon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 9999px;
+  background: #fef9ef;
+  border: 2.5px solid #0d9488;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Gallery Card */
+.mon-card {
+  background: #ffffff;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  border-radius: 1.35rem;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  box-shadow: 0 10px 28px -12px rgba(23, 32, 51, 0.12);
+}
+
+.mon-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(13, 148, 136, 0.55);
+  box-shadow: 0 20px 44px -14px rgba(13, 148, 136, 0.24);
+}
+
+.mon-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mon-hotspot-dot {
+    animation: none;
+  }
+  .mon-card,
+  .mon-hud-btn,
+  .mon-hotspot-pin {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .mon-minimap {
+    display: block;
+  }
+}

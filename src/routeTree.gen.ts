@@ -155,6 +155,8 @@ import { Route as MedicineIndexRouteImport } from './routes/medicine/index'
 import { Route as MedicineSlugRouteImport } from './routes/medicine/$slug'
 import { Route as MilitaryIndexRouteImport } from './routes/military/index'
 import { Route as MilitarySlugRouteImport } from './routes/military/$slug'
+import { Route as MonumentsIndexRouteImport } from './routes/monuments/index'
+import { Route as MonumentsSlugRouteImport } from './routes/monuments/$slug'
 import { Route as MythsIndexRouteImport } from './routes/myths/index'
 import { Route as MythsSlugRouteImport } from './routes/myths/$slug'
 import { Route as NameIndexRouteImport } from './routes/name/index'
@@ -1004,6 +1006,16 @@ const MilitarySlugRoute = MilitarySlugRouteImport.update({
   path: '/military/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MonumentsIndexRoute = MonumentsIndexRouteImport.update({
+  id: '/monuments/',
+  path: '/monuments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonumentsSlugRoute = MonumentsSlugRouteImport.update({
+  id: '/monuments/$slug',
+  path: '/monuments/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MythsIndexRoute = MythsIndexRouteImport.update({
   id: '/myths/',
   path: '/myths/',
@@ -1708,6 +1720,7 @@ export interface FileRoutesByFullPath {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
@@ -1774,6 +1787,7 @@ export interface FileRoutesByFullPath {
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
+  '/monuments/': typeof MonumentsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/neighbors/': typeof NeighborsIndexRoute
@@ -1971,6 +1985,7 @@ export interface FileRoutesByTo {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
@@ -2037,6 +2052,7 @@ export interface FileRoutesByTo {
   '/medals': typeof MedalsIndexRoute
   '/medicine': typeof MedicineIndexRoute
   '/military': typeof MilitaryIndexRoute
+  '/monuments': typeof MonumentsIndexRoute
   '/myths': typeof MythsIndexRoute
   '/name': typeof NameIndexRoute
   '/neighbors': typeof NeighborsIndexRoute
@@ -2237,6 +2253,7 @@ export interface FileRoutesById {
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
+  '/monuments/$slug': typeof MonumentsSlugRoute
   '/myths/$slug': typeof MythsSlugRoute
   '/name/$slug': typeof NameSlugRoute
   '/neighbors/$slug': typeof NeighborsSlugRoute
@@ -2303,6 +2320,7 @@ export interface FileRoutesById {
   '/medals/': typeof MedalsIndexRoute
   '/medicine/': typeof MedicineIndexRoute
   '/military/': typeof MilitaryIndexRoute
+  '/monuments/': typeof MonumentsIndexRoute
   '/myths/': typeof MythsIndexRoute
   '/name/': typeof NameIndexRoute
   '/neighbors/': typeof NeighborsIndexRoute
@@ -2504,6 +2522,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
@@ -2570,6 +2589,7 @@ export interface FileRouteTypes {
     | '/medals/'
     | '/medicine/'
     | '/military/'
+    | '/monuments/'
     | '/myths/'
     | '/name/'
     | '/neighbors/'
@@ -2767,6 +2787,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
@@ -2833,6 +2854,7 @@ export interface FileRouteTypes {
     | '/medals'
     | '/medicine'
     | '/military'
+    | '/monuments'
     | '/myths'
     | '/name'
     | '/neighbors'
@@ -3032,6 +3054,7 @@ export interface FileRouteTypes {
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
+    | '/monuments/$slug'
     | '/myths/$slug'
     | '/name/$slug'
     | '/neighbors/$slug'
@@ -3098,6 +3121,7 @@ export interface FileRouteTypes {
     | '/medals/'
     | '/medicine/'
     | '/military/'
+    | '/monuments/'
     | '/myths/'
     | '/name/'
     | '/neighbors/'
@@ -3284,6 +3308,7 @@ export interface RootRouteChildren {
   MedalsSlugRoute: typeof MedalsSlugRoute
   MedicineSlugRoute: typeof MedicineSlugRoute
   MilitarySlugRoute: typeof MilitarySlugRoute
+  MonumentsSlugRoute: typeof MonumentsSlugRoute
   MythsSlugRoute: typeof MythsSlugRoute
   NameSlugRoute: typeof NameSlugRoute
   NeighborsSlugRoute: typeof NeighborsSlugRoute
@@ -3347,6 +3372,7 @@ export interface RootRouteChildren {
   MedalsIndexRoute: typeof MedalsIndexRoute
   MedicineIndexRoute: typeof MedicineIndexRoute
   MilitaryIndexRoute: typeof MilitaryIndexRoute
+  MonumentsIndexRoute: typeof MonumentsIndexRoute
   MythsIndexRoute: typeof MythsIndexRoute
   NameIndexRoute: typeof NameIndexRoute
   NeighborsIndexRoute: typeof NeighborsIndexRoute
@@ -4462,6 +4488,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilitarySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/monuments/': {
+      id: '/monuments/'
+      path: '/monuments'
+      fullPath: '/monuments/'
+      preLoaderRoute: typeof MonumentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monuments/$slug': {
+      id: '/monuments/$slug'
+      path: '/monuments/$slug'
+      fullPath: '/monuments/$slug'
+      preLoaderRoute: typeof MonumentsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/myths/': {
       id: '/myths/'
       path: '/myths'
@@ -5433,6 +5473,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedalsSlugRoute: MedalsSlugRoute,
   MedicineSlugRoute: MedicineSlugRoute,
   MilitarySlugRoute: MilitarySlugRoute,
+  MonumentsSlugRoute: MonumentsSlugRoute,
   MythsSlugRoute: MythsSlugRoute,
   NameSlugRoute: NameSlugRoute,
   NeighborsSlugRoute: NeighborsSlugRoute,
@@ -5496,6 +5537,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedalsIndexRoute: MedalsIndexRoute,
   MedicineIndexRoute: MedicineIndexRoute,
   MilitaryIndexRoute: MilitaryIndexRoute,
+  MonumentsIndexRoute: MonumentsIndexRoute,
   MythsIndexRoute: MythsIndexRoute,
   NameIndexRoute: NameIndexRoute,
   NeighborsIndexRoute: NeighborsIndexRoute,
