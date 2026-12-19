@@ -209,14 +209,19 @@ export default function MonumentViewport({
     const debugExt = gl?.getExtension('WEBGL_debug_renderer_info')
     const unmasked = debugExt ? String(gl?.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) ?? '') : ''
     // Chromium masks gl.RENDERER as "WebKit WebGL"; the unmasked name reveals SwiftShader on GPU-less CI
-    const isSoftwareGl = /SwiftShader|llvmpipe|Software|Mesa OffScreen/i.test(`${rendererInfo} ${unmasked}`)
-
-    // Software rasterisers pay per pixel: keep the drawing buffer near phone size (~480px wide), CSS scales it up
-    const softwarePixelRatio = (w: number) => Math.min(1, 480 / Math.max(1, w))
-    renderer.setPixelRatio(
-      isSoftwareGl ? softwarePixelRatio(container.clientWidth || 800) : Math.min(window.devicePixelRatio || 1, 2),
+    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Mesa OffScreen|Basic Render Driver/i.test(
+      `${rendererInfo} ${unmasked}`,
     )
-    renderer.setSize(container.clientWidth || 800, container.clientHeight || 500)
+
+    // Software rasterisers pay per pixel: cap total drawing-buffer pixels (~110k px) equally on desktop & portrait mobile
+    const softwarePixelRatio = (w: number, h: number) =>
+      Math.min(1, Math.sqrt(110_000 / Math.max(1, w * h)))
+    const initW = container.clientWidth || 800
+    const initH = Math.max(1, container.clientHeight || 500)
+    renderer.setPixelRatio(
+      isSoftwareGl ? softwarePixelRatio(initW, initH) : Math.min(window.devicePixelRatio || 1, 2),
+    )
+    renderer.setSize(initW, initH)
     renderer.shadowMap.enabled = !isSoftwareGl
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -395,7 +400,7 @@ export default function MonumentViewport({
       const h = Math.max(1, container.clientHeight || 500)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
-      if (isSoftwareGl) renderer.setPixelRatio(softwarePixelRatio(w))
+      if (isSoftwareGl) renderer.setPixelRatio(softwarePixelRatio(w, h))
       renderer.setSize(w, h)
     })
     ro.observe(container)
@@ -403,6 +408,7 @@ export default function MonumentViewport({
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     let rafId = 0
     let lastFrame = performance.now()
+    let lastRenderEnd = 0
     let lastUiSync = 0
     let lastTourIndex = -1
     const projVec = new THREE.Vector3()
@@ -410,8 +416,9 @@ export default function MonumentViewport({
     let lastPinsKey = ''
     const animate = (now: number) => {
       rafId = requestAnimationFrame(animate)
-      // On software WebGL (e.g. headless CI), cap frame rate so UI stays snappy
-      if (isSoftwareGl && now - lastFrame < 120) return
+      // On software WebGL (e.g. GPU-less CI), enforce a post-render cooldown so even slow
+      // frames on busy CPUs always leave idle main-thread time for input, hit-testing and React
+      if (isSoftwareGl && now - lastRenderEnd < 180) return
       const dt = Math.min(0.05, (now - lastFrame) / 1000)
       lastFrame = now
       const elapsed = now * 0.001
@@ -499,9 +506,11 @@ export default function MonumentViewport({
       camera.position.copy(cs.pos)
       camera.lookAt(cs.target)
       renderer.render(scene, camera)
+      if (isSoftwareGl) lastRenderEnd = performance.now()
 
-      // Project 3D hotspots & mini-map pose at ~18Hz to keep React super snappy
-      if (!compact && now - lastUiSync > 55) {
+      // Project 3D hotspots & mini-map pose (~18Hz on GPU, ~4Hz on software WebGL)
+      const uiSyncInterval = isSoftwareGl ? 250 : 55
+      if (!compact && now - lastUiSync > uiSyncInterval) {
         lastUiSync = now
         const w = container.clientWidth || 800
         const h = container.clientHeight || 500

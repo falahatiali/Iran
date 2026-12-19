@@ -113,7 +113,7 @@ export function MonumentExplorer({ monument }: { monument: Monument }) {
         )}
 
         {/* TOP HUD BAR */}
-        <div className="absolute top-3 right-3 left-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="absolute top-3 right-3 left-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           <div className="pointer-events-auto mon-hud-glass rounded-2xl px-3 py-2 flex flex-wrap items-center gap-2">
             <Link
               to="/monuments"
@@ -229,7 +229,7 @@ export function MonumentExplorer({ monument }: { monument: Monument }) {
           <aside
             data-testid="hotspot-drawer"
             aria-label={activeHotspot.title}
-            className="absolute top-20 right-3 z-20 w-[calc(100%-1.5rem)] sm:w-96 mon-hud-glass rounded-2xl p-4 space-y-2.5"
+            className="absolute top-28 sm:top-20 right-3 z-20 w-[calc(100%-1.5rem)] sm:w-96 max-h-[45%] sm:max-h-none overflow-y-auto mon-hud-glass rounded-2xl p-4 space-y-2.5"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -260,7 +260,7 @@ export function MonumentExplorer({ monument }: { monument: Monument }) {
         )}
 
         {/* BOTTOM HUD BAR: Camera Presets + Walk Mode + Guided Tour */}
-        <div className="absolute bottom-3 right-3 left-16 sm:left-20 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="absolute bottom-3 right-3 left-16 sm:left-20 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           <div className="pointer-events-auto mon-hud-glass rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto max-w-full">
             {CAMERA_PRESETS.map((p) => (
               <button
