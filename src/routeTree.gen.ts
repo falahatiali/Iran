@@ -51,6 +51,7 @@ import { Route as AccountVerifyRouteImport } from './routes/account/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAudienceRouteImport } from './routes/admin/audience'
 import { Route as AdminBirthdaysRouteImport } from './routes/admin/birthdays'
+import { Route as AdminCampaignsRouteImport } from './routes/admin/campaigns'
 import { Route as AdminCitiesRouteImport } from './routes/admin/cities'
 import { Route as AdminCommentsRouteImport } from './routes/admin/comments'
 import { Route as AdminContributionsRouteImport } from './routes/admin/contributions'
@@ -198,6 +199,7 @@ import { Route as TravelersSlugRouteImport } from './routes/travelers/$slug'
 import { Route as TreatiesIndexRouteImport } from './routes/treaties/index'
 import { Route as TreatiesSlugRouteImport } from './routes/treaties/$slug'
 import { Route as UUsernameRouteImport } from './routes/u/$username'
+import { Route as UnsubscribeCampaignRouteImport } from './routes/unsubscribe/campaign'
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as WaterIndexRouteImport } from './routes/water/index'
 import { Route as WaterSlugRouteImport } from './routes/water/$slug'
@@ -492,6 +494,11 @@ const AdminAudienceRoute = AdminAudienceRouteImport.update({
 const AdminBirthdaysRoute = AdminBirthdaysRouteImport.update({
   id: '/birthdays',
   path: '/birthdays',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCampaignsRoute = AdminCampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCitiesRoute = AdminCitiesRouteImport.update({
@@ -1230,6 +1237,11 @@ const UUsernameRoute = UUsernameRouteImport.update({
   path: '/u/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnsubscribeCampaignRoute = UnsubscribeCampaignRouteImport.update({
+  id: '/unsubscribe/campaign',
+  path: '/unsubscribe/campaign',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VersusIndexRoute = VersusIndexRouteImport.update({
   id: '/versus/',
   path: '/versus/',
@@ -1710,6 +1722,7 @@ export interface FileRoutesByFullPath {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/campaigns': typeof AdminCampaignsRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
@@ -1800,6 +1813,7 @@ export interface FileRoutesByFullPath {
   '/travelers/$slug': typeof TravelersSlugRoute
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
@@ -1984,6 +1998,7 @@ export interface FileRoutesByTo {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/campaigns': typeof AdminCampaignsRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
@@ -2074,6 +2089,7 @@ export interface FileRoutesByTo {
   '/travelers/$slug': typeof TravelersSlugRoute
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
@@ -2261,6 +2277,7 @@ export interface FileRoutesById {
   '/account/verify': typeof AccountVerifyRoute
   '/admin/audience': typeof AdminAudienceRoute
   '/admin/birthdays': typeof AdminBirthdaysRoute
+  '/admin/campaigns': typeof AdminCampaignsRoute
   '/admin/cities': typeof AdminCitiesRoute
   '/admin/comments': typeof AdminCommentsRoute
   '/admin/contributions': typeof AdminContributionsRoute
@@ -2351,6 +2368,7 @@ export interface FileRoutesById {
   '/travelers/$slug': typeof TravelersSlugRoute
   '/treaties/$slug': typeof TreatiesSlugRoute
   '/u/$username': typeof UUsernameRoute
+  '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
@@ -2539,6 +2557,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/audience'
     | '/admin/birthdays'
+    | '/admin/campaigns'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
@@ -2629,6 +2648,7 @@ export interface FileRouteTypes {
     | '/travelers/$slug'
     | '/treaties/$slug'
     | '/u/$username'
+    | '/unsubscribe/campaign'
     | '/water/$slug'
     | '/where/$day'
     | '/women/$slug'
@@ -2813,6 +2833,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/audience'
     | '/admin/birthdays'
+    | '/admin/campaigns'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
@@ -2903,6 +2924,7 @@ export interface FileRouteTypes {
     | '/travelers/$slug'
     | '/treaties/$slug'
     | '/u/$username'
+    | '/unsubscribe/campaign'
     | '/water/$slug'
     | '/where/$day'
     | '/women/$slug'
@@ -3089,6 +3111,7 @@ export interface FileRouteTypes {
     | '/account/verify'
     | '/admin/audience'
     | '/admin/birthdays'
+    | '/admin/campaigns'
     | '/admin/cities'
     | '/admin/comments'
     | '/admin/contributions'
@@ -3179,6 +3202,7 @@ export interface FileRouteTypes {
     | '/travelers/$slug'
     | '/treaties/$slug'
     | '/u/$username'
+    | '/unsubscribe/campaign'
     | '/water/$slug'
     | '/where/$day'
     | '/women/$slug'
@@ -3440,6 +3464,7 @@ export interface RootRouteChildren {
   TravelersSlugRoute: typeof TravelersSlugRoute
   TreatiesSlugRoute: typeof TreatiesSlugRoute
   UUsernameRoute: typeof UUsernameRoute
+  UnsubscribeCampaignRoute: typeof UnsubscribeCampaignRoute
   WaterSlugRoute: typeof WaterSlugRoute
   WhereDayRoute: typeof WhereDayRoute
   WomenSlugRoute: typeof WomenSlugRoute
@@ -3877,6 +3902,13 @@ declare module '@tanstack/react-router' {
       path: '/birthdays'
       fullPath: '/admin/birthdays'
       preLoaderRoute: typeof AdminBirthdaysRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/campaigns': {
+      id: '/admin/campaigns'
+      path: '/campaigns'
+      fullPath: '/admin/campaigns'
+      preLoaderRoute: typeof AdminCampaignsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/cities': {
@@ -4908,6 +4940,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unsubscribe/campaign': {
+      id: '/unsubscribe/campaign'
+      path: '/unsubscribe/campaign'
+      fullPath: '/unsubscribe/campaign'
+      preLoaderRoute: typeof UnsubscribeCampaignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/versus/': {
       id: '/versus/'
       path: '/versus'
@@ -5509,6 +5548,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteRouteChildren {
   AdminAudienceRoute: typeof AdminAudienceRoute
   AdminBirthdaysRoute: typeof AdminBirthdaysRoute
+  AdminCampaignsRoute: typeof AdminCampaignsRoute
   AdminCitiesRoute: typeof AdminCitiesRoute
   AdminCommentsRoute: typeof AdminCommentsRoute
   AdminContributionsRoute: typeof AdminContributionsRoute
@@ -5527,6 +5567,7 @@ interface AdminRouteRouteChildren {
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAudienceRoute: AdminAudienceRoute,
   AdminBirthdaysRoute: AdminBirthdaysRoute,
+  AdminCampaignsRoute: AdminCampaignsRoute,
   AdminCitiesRoute: AdminCitiesRoute,
   AdminCommentsRoute: AdminCommentsRoute,
   AdminContributionsRoute: AdminContributionsRoute,
@@ -5677,6 +5718,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravelersSlugRoute: TravelersSlugRoute,
   TreatiesSlugRoute: TreatiesSlugRoute,
   UUsernameRoute: UUsernameRoute,
+  UnsubscribeCampaignRoute: UnsubscribeCampaignRoute,
   WaterSlugRoute: WaterSlugRoute,
   WhereDayRoute: WhereDayRoute,
   WomenSlugRoute: WomenSlugRoute,

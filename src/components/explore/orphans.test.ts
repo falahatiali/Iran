@@ -8,7 +8,7 @@ import { test } from 'node:test'
 import { exploreHrefs } from './catalog'
 
 /** Not pages a reader browses to: sign-in, back office, probes, mini-app, mail links, a redirect, the account panel (opened from the account button). */
-const NOT_BROWSED = ['/__root', '/account', '/admin', '/healthz', '/tg', '/remind', '/darius', '/en', '/me']
+const NOT_BROWSED = ['/__root', '/account', '/admin', '/healthz', '/tg', '/remind', '/unsubscribe', '/darius', '/en', '/me']
 
 function routePaths(dir: string, base = ''): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

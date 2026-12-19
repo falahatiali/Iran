@@ -20,6 +20,7 @@ const PATHS = {
   users: 'M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-6A3.5 3.5 0 0 0 3 18.5V20M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
   cake: 'M4 21v-8h16v8zM2 21h20M8 13V9M12 13V9M16 13V9M8 6v.01M12 6v.01M16 6v.01',
   bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   chat: 'M4 5h16v11H9l-5 4z',
   pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
   city: 'M3 21h18M5 21V8l6-3v16M11 21V11l8 3v7M8 11v.01M8 15v.01M15 17v.01',
@@ -52,6 +53,7 @@ export const ADMIN_NAV: { title: string; items: Item[] }[] = [
     { to: '/admin/roles', label: 'نقش‌ها و دسترسی‌ها', icon: 'key', perm: 'users.view' },
     { to: '/admin/birthdays', label: 'آمار تولدها', icon: 'cake', perm: 'analytics.view' },
     { to: '/admin/retention', label: 'یادآوری‌ها', icon: 'bell', perm: 'analytics.view' },
+    { to: '/admin/campaigns', label: 'کمپین‌های ایمیل', icon: 'mail', perm: 'users.manage' },
   ] },
   { title: 'بررسی و محتوا', items: [
     { to: '/admin/comments', label: 'مدیریت نظرها', icon: 'chat', perm: 'moderation.manage' },

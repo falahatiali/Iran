@@ -722,4 +722,65 @@ CREATE TABLE IF NOT EXISTS social_accounts (
 );
 CREATE INDEX IF NOT EXISTS social_accounts_user ON social_accounts (user_id)`,
   },
+  {
+    // Admin Email Campaigns Studio: reusable dynamic templates, run history, per-recipient delivery log for cooldowns,
+    // and one-click marketing unsubscribes. Additive (blue/green safe), every statement repeatable.
+    version: 'c0035_email_campaigns',
+    up: `
+CREATE TABLE IF NOT EXISTS email_campaigns (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  template_id TEXT NOT NULL,
+  format TEXT NOT NULL DEFAULT 'classic-gold',
+  enabled INTEGER NOT NULL DEFAULT 0,
+  subject TEXT NOT NULL,
+  intro TEXT NOT NULL DEFAULT '',
+  footer_note TEXT NOT NULL DEFAULT '',
+  cta_label TEXT NOT NULL DEFAULT '',
+  cta_url TEXT NOT NULL DEFAULT '',
+  segment TEXT NOT NULL DEFAULT 'all_verified',
+  schedule_kind TEXT NOT NULL DEFAULT 'manual',
+  schedule_weekday INTEGER NOT NULL DEFAULT 5,
+  schedule_hour INTEGER NOT NULL DEFAULT 9,
+  schedule_timezone TEXT NOT NULL DEFAULT 'Asia/Tehran',
+  min_days_between_sends INTEGER NOT NULL DEFAULT 7,
+  options_json TEXT NOT NULL DEFAULT '{}',
+  last_run_at INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS campaign_runs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  campaign_id INTEGER NOT NULL REFERENCES email_campaigns (id) ON DELETE CASCADE,
+  trigger_kind TEXT NOT NULL CHECK (trigger_kind IN ('manual', 'scheduled')),
+  status TEXT NOT NULL CHECK (status IN ('completed', 'partial', 'failed')),
+  eligible_count INTEGER NOT NULL DEFAULT 0,
+  sent_count INTEGER NOT NULL DEFAULT 0,
+  failed_count INTEGER NOT NULL DEFAULT 0,
+  skipped_count INTEGER NOT NULL DEFAULT 0,
+  started_at INTEGER NOT NULL,
+  finished_at INTEGER,
+  error_summary TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_campaign_runs_campaign ON campaign_runs (campaign_id, started_at DESC);
+CREATE INDEX IF NOT EXISTS idx_campaign_runs_started ON campaign_runs (started_at DESC);
+CREATE TABLE IF NOT EXISTS campaign_deliveries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  campaign_id INTEGER NOT NULL REFERENCES email_campaigns (id) ON DELETE CASCADE,
+  run_id INTEGER REFERENCES campaign_runs (id) ON DELETE SET NULL,
+  recipient_email TEXT NOT NULL,
+  user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  status TEXT NOT NULL CHECK (status IN ('sent', 'failed', 'skipped')),
+  error TEXT,
+  sent_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_campaign_deliveries_cooldown ON campaign_deliveries (campaign_id, recipient_email, status, sent_at);
+CREATE INDEX IF NOT EXISTS idx_campaign_deliveries_run ON campaign_deliveries (run_id);
+CREATE TABLE IF NOT EXISTS campaign_unsubscribes (
+  email TEXT PRIMARY KEY,
+  reason TEXT,
+  unsubscribed_at INTEGER NOT NULL
+)`,
+  },
 ]
