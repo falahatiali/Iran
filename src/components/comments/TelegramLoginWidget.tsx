@@ -36,7 +36,7 @@ export function TelegramLoginWidget({
     script.setAttribute('data-telegram-login', botUsername)
     script.setAttribute('data-size', 'large')
     script.setAttribute('data-radius', '10')
-    script.setAttribute('data-auth-url', authUrl)
+    script.setAttribute('data-auth-url', new URL(authUrl, window.location.origin).toString())
     script.setAttribute('data-request-access', 'write')
     host.appendChild(script)
 

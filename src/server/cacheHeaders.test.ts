@@ -25,7 +25,7 @@ test('the anniversary calendar depends only on its link: shared, for hours (cale
 
 const header = (route: string, name: string) => rules[route]?.headers?.[name]
 
-test('the Telegram Mini App is private, framable only by Telegram Web, and the only place Telegram\'s script may load', () => {
+test('the Telegram Mini App is private, and the only route Telegram Web may frame', () => {
   for (const route of ['/tg', '/tg/**']) {
     assert.equal(cc(route), 'private, no-store')
     const policy = header(route, 'Content-Security-Policy')!
@@ -35,8 +35,13 @@ test('the Telegram Mini App is private, framable only by Telegram Web, and the o
   }
   const site = header('/**', 'Content-Security-Policy')!
   assert.match(site, /frame-ancestors 'self';/)
-  assert.doesNotMatch(site, /telegram/)
   assert.equal(header('/**', 'X-Frame-Options'), 'SAMEORIGIN')
+  // the Login Widget: its script and its button iframe, on every page; only /tg may be framed by Telegram Web
+  assert.match(site, /script-src [^;]*https:\/\/telegram\.org/)
+  assert.match(site, /frame-src 'self' https:\/\/oauth\.telegram\.org/)
+  assert.doesNotMatch(site, /web\.telegram\.org/)
+  const framable = Object.keys(rules).filter((r) => /web\.telegram\.org/.test(header(r, 'Content-Security-Policy') ?? ''))
+  assert.deepEqual(framable.sort(), ['/tg', '/tg/**'])
 })
 
 test('nitro applies the central policy to every path it lists, and nothing else sets Cache-Control', () => {
