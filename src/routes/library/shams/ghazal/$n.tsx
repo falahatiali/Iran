@@ -5,6 +5,7 @@ import { SHAMS_COUNT, shamsGhazalPath } from '../../../../data/library/shams/pat
 import { loadShamsGhazal } from '../../../../data/library/shams/repository'
 import { faNum } from '../../../../lib/verseReader'
 import { seo } from '../../../../lib/seo'
+import { shamsGhazalDescription } from '../../../../lib/persianStyle/libraryMeta'
 
 export const Route = createFileRoute('/library/shams/ghazal/$n')({
   validateSearch: (search: Record<string, unknown>): { focus?: '1'; bayt?: number } => {
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/library/shams/ghazal/$n')({
     const first = g.bayts[0]?.l[0] ?? ''
     const s = seo({
       title: `غزل شمارهٔ ${faNum(g.n)} دیوان شمس: ${first} · مولانا`,
-      description: `متن کامل غزل شمارهٔ ${faNum(g.n)} دیوان شمس مولانا («${first}») با حالت کتاب‌خوان فوکوس بیت‌به‌بیت، معنی هر بیت و واژه‌نامهٔ عرفانی.`,
+      description: shamsGhazalDescription(g.n, first),
       path: shamsGhazalPath(g.n),
       image: '/media/library/og-shams.jpg',
     })

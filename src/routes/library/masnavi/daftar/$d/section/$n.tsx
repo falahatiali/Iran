@@ -5,6 +5,7 @@ import { isValidMasnaviRef, masnaviSectionPath } from '../../../../../../data/li
 import { loadMasnaviSection } from '../../../../../../data/library/masnavi/repository'
 import { faNum } from '../../../../../../lib/verseReader'
 import { seo } from '../../../../../../lib/seo'
+import { masnaviSectionDescription } from '../../../../../../lib/persianStyle/libraryMeta'
 
 export const Route = createFileRoute('/library/masnavi/daftar/$d/section/$n')({
   validateSearch: (search: Record<string, unknown>): { focus?: '1'; bayt?: number } => {
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/library/masnavi/daftar/$d/section/$n')({
     if (!sec) return {}
     const s = seo({
       title: `${sec.title} (دفتر ${faNum(sec.d)}) · مثنوی معنوی مولانا`,
-      description: `متن کامل ${sec.title} از دفتر ${faNum(sec.d)} مثنوی معنوی مولانا با حالت کتاب‌خوان فوکوس بیت‌به‌بیت، معنی هر بیت و واژه‌نامهٔ عرفانی.`,
+      description: masnaviSectionDescription(sec.d, sec.n, sec.title),
       path: masnaviSectionPath(sec.d, sec.n),
       image: '/media/library/og-masnavi.jpg',
     })

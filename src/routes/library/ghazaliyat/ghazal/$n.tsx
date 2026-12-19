@@ -5,6 +5,7 @@ import { GHAZALIYAT_COUNT, saadiGhazalPath } from '../../../../data/library/ghaz
 import { loadSaadiGhazal } from '../../../../data/library/ghazaliyat/repository'
 import { faNum } from '../../../../lib/verseReader'
 import { seo } from '../../../../lib/seo'
+import { saadiGhazalDescription } from '../../../../lib/persianStyle/libraryMeta'
 
 export const Route = createFileRoute('/library/ghazaliyat/ghazal/$n')({
   validateSearch: (search: Record<string, unknown>): { focus?: '1'; bayt?: number } => {
@@ -29,7 +30,7 @@ export const Route = createFileRoute('/library/ghazaliyat/ghazal/$n')({
     const first = g.bayts[0]?.l[0] ?? ''
     const s = seo({
       title: `غزل شمارهٔ ${faNum(g.n)} سعدی: ${first} · دیوان و غزلیات سعدی`,
-      description: `متن کامل غزل شمارهٔ ${faNum(g.n)} سعدی شیرازی («${first}») با حالت کتاب‌خوان فوکوس بیت‌به‌بیت، معنی هر بیت، واژه‌نامه و وزن عروضی.`,
+      description: saadiGhazalDescription(g.n, first),
       path: saadiGhazalPath(g.n),
       image: '/media/library/og-ghazaliyat.jpg',
     })
