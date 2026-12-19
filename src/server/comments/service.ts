@@ -1,7 +1,9 @@
 /* Accounts, one-time codes, sessions, and comments. Pure of HTTP: the server functions in
  * src/server/commentsApi.ts hand it the request facts (ip hash, user agent) and the cookies. */
 import { JOURNEY, journeyService } from '../journey/service'
-import type { Comment, Storage, User } from './storage/types'
+import type { Comment, SocialProvider, Storage, User } from './storage/types'
+import type { GitHubProfile } from '../github/oauth'
+import type { TelegramLoginPayload } from '../telegram/auth'
 import type { Mailer } from './mailer'
 import { MailUnavailableError } from './mailer'
 import type { CommentsConfig } from './config'
