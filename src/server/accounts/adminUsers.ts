@@ -49,7 +49,7 @@ export function adminUsers(ctx: AccountContext) {
       const rows = await db.staff.getMany(items.map((r) => r.id))
       return {
         items: items.map((row) => {
-          const staff = resolveStaff(row.email, rows.get(row.id) ?? null, config)
+          const staff = resolveStaff(row.email ?? '', rows.get(row.id) ?? null, config)
           return { ...row, isAdmin: isFullAdmin(staff), role: staff?.role ?? null }
         }),
         total: matched, limit, offset,

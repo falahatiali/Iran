@@ -122,7 +122,7 @@ export function AdminUsers({ open }: { open?: number }) {
                       <td>{u.lastAuthMethod ? METHOD[u.lastAuthMethod] ?? u.lastAuthMethod : '—'}</td>
                       <td><RoleBadge role={u.role} /></td>
                       <td><Status u={u} /></td>
-                      <td><button type="button" className="adm-row-btn" onClick={() => openUser(u.id)} aria-label={`پروندهٔ ${u.displayName || u.email}`}>پرونده</button></td>
+                      <td><button type="button" className="adm-row-btn" onClick={() => openUser(u.id)} aria-label={`پروندهٔ ${u.displayName || u.email || u.username || u.id}`}>پرونده</button></td>
                     </tr>
                   ))}
                 </tbody>

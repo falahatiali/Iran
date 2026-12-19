@@ -1,4 +1,5 @@
 /* In-memory adapter: no persistence. Proves the storage contract is database-agnostic, and keeps tests fast. */
+import { realEmail } from '../../../../lib/accountEmail'
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, AdminUserStatus, Contribution, CityRequest, MedalAward, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, Favorite, GameDay, GanjAttempt, GanjPlayer, GanjSetting, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { memoryPosts } from './posts'
@@ -85,7 +86,7 @@ export function memoryStorage(): Storage {
   const toAdminUser = (u: User): AdminUserRecord => {
     const latest = [...sessions.values()].filter((s) => s.userId === u.id).sort((a, b) => b.lastSeenAt - a.lastSeenAt || b.createdAt - a.createdAt || b.idHash.localeCompare(a.idHash))[0]
     return {
-      id: u.id, email: u.email, displayName: u.displayName, username: u.username, blocked: u.blocked,
+      id: u.id, email: realEmail(u.email), displayName: u.displayName, username: u.username, blocked: u.blocked,
       createdAt: u.createdAt, lastLoginAt: u.lastLoginAt, emailVerifiedAt: u.emailVerifiedAt,
       lastSeenAt: latest?.lastSeenAt ?? null, lastAuthMethod: latest?.authMethod ?? null,
     }

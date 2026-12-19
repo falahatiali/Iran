@@ -83,7 +83,7 @@ function Hero({ settings, journey }: { settings: AccountSettings | null; journey
   return (
     <header className="ih-p-hero">
       <div className="ih-p-hero-glow" aria-hidden="true" />
-      <Avatar name={name} palette={settings?.avatar ?? me?.avatar} seed={me?.username || me?.email} size={92} ring />
+      <Avatar name={name} palette={settings?.avatar ?? me?.avatar} seed={me?.username || me?.email || undefined} size={92} ring />
       <div className="ih-p-hero-text">
         <p className="ih-p-kicker">پنل من{journey && <span className="ih-j-chip" data-testid="rank-chip">{journey.standing.rank.title} · {num(journey.standing.points, 'fa')} امتیاز</span>}</p>
         <h1 className="ih-p-name">{name}</h1>
@@ -332,7 +332,7 @@ function SettingsTab({ settings, onSaved }: { settings: AccountSettings | null; 
     <div className="ih-p-grid">
       <ProfileForm s={settings} onSaved={onSaved} />
       <PrivacyForm s={settings} onSaved={onSaved} />
-      <PasswordForm hasPassword={settings.hasPassword} onSaved={() => onSaved({ ...settings, hasPassword: true })} />
+      <PasswordForm hasPassword={settings.hasPassword} hasEmail={!!settings.email} onSaved={() => onSaved({ ...settings, hasPassword: true })} />
       <EmailForm s={settings} />
       <ConnectedAccounts />
       <Sessions />
@@ -419,7 +419,7 @@ function PrivacyForm({ s, onSaved }: { s: AccountSettings; onSaved: (s: AccountS
   )
 }
 
-function PasswordForm({ hasPassword, onSaved }: { hasPassword: boolean; onSaved: () => void }) {
+function PasswordForm({ hasPassword, hasEmail, onSaved }: { hasPassword: boolean; hasEmail: boolean; onSaved: () => void }) {
   const [cur, setCur] = useState('')
   const [pw, setPw] = useState('')
   const f = useForm()
@@ -442,7 +442,7 @@ function PasswordForm({ hasPassword, onSaved }: { hasPassword: boolean; onSaved:
         <input id={ids.c} className="ih-c-input" type="password" dir="ltr" autoComplete="current-password" required value={cur} onChange={(e) => setCur(e.target.value)} /></>}
       <label htmlFor={ids.n} className="ih-c-label">رمز تازه</label>
       <input id={ids.n} className="ih-c-input" type="password" dir="ltr" autoComplete="new-password" minLength={8} required value={pw} onChange={(e) => setPw(e.target.value)} />
-      {!hasPassword && <p className="ih-c-small ih-c-muted">اختیاری است؛ با کد ایمیلی هم همیشه می‌توانید وارد شوید.</p>}
+      {!hasPassword && <p className="ih-c-small ih-c-muted">{hasEmail ? 'اختیاری است؛ با کد ایمیلی هم همیشه می‌توانید وارد شوید.' : 'اختیاری است؛ ورود با حساب متصل‌شده همیشه کار می‌کند. رمز به کار ورود با ایمیل می‌آید، پس اول ایمیلی بیفزایید.'}</p>}
       {f.msg && <p className={f.msg.ok ? 'ih-c-ok' : 'ih-c-error'} role="status">{f.msg.text}</p>}
       <div className="ih-c-row ih-c-row-end"><button type="submit" className="ih-c-btn ih-c-btn-primary" disabled={f.busy}>ذخیره</button></div>
     </form>
@@ -460,13 +460,19 @@ function EmailForm({ s }: { s: AccountSettings }) {
     f.setBusy(false)
     if (!r.ok) { f.setMsg({ ok: false, text: errorText(t, 'fa', r) }); return }
     setPw('')
-    f.setMsg({ ok: true, text: `پیوند تأیید به ${r.email} فرستاده شد. تا آن را باز نکنید، ایمیل فعلی می‌ماند.` })
+    f.setMsg({ ok: true, text: s.email
+      ? `پیوند تأیید به ${r.email} فرستاده شد. تا آن را باز نکنید، ایمیل فعلی می‌ماند.`
+      : `پیوند تأیید به ${r.email} فرستاده شد. با باز کردن آن، ایمیل روی حسابتان ثبت می‌شود.` })
   }
   return (
     <form className="ih-p-card ih-p-form" onSubmit={save}>
       <div className="ih-p-card-head"><h2>ایمیل</h2></div>
-      <p className="ih-c-small ih-c-muted">ایمیل فعلی: <bdi dir="ltr">{s.email}</bdi></p>
-      <label htmlFor={ids.e} className="ih-c-label">ایمیل تازه</label>
+      {s.email ? (
+        <p className="ih-c-small ih-c-muted">ایمیل فعلی: <bdi dir="ltr">{s.email}</bdi></p>
+      ) : (
+        <p className="ih-p-note" data-testid="no-email-note">هنوز ایمیلی روی حسابتان نیست، و لازم هم نیست: ورود و همهٔ بخش‌های سایت بی‌ایمیل کار می‌کنند. اگر بخواهید، ایمیلی بیفزایید تا راه دیگری برای ورود و بازیابی حساب داشته باشید و یادآوری‌ها را با نامه بگیرید.</p>
+      )}
+      <label htmlFor={ids.e} className="ih-c-label">{s.email ? 'ایمیل تازه' : 'ایمیل'}</label>
       <input id={ids.e} className="ih-c-input" type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />
       {s.hasPassword && <><label htmlFor={ids.p} className="ih-c-label">رمز فعلی</label>
         <input id={ids.p} className="ih-c-input" type="password" dir="ltr" autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} /></>}

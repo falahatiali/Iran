@@ -5,7 +5,8 @@ import type { AvatarKey } from './accountTypes'
 import type { Staff } from './staff'
 
 export interface Me {
-  email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey
+  /** null: the account has no email yet (Telegram sign-in) */
+  email: string | null; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey
   /** the reader's panel role and rights, or null (lib/staff.ts) */
   staff: Staff | null
 }

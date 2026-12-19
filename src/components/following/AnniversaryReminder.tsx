@@ -15,7 +15,7 @@ export function AnniversaryReminder() {
   const signedIn = !!me
   useEffect(() => {
     let live = true
-    getAnniversaryReminder().then((r) => { if (live) setState(r.ok ? { available: r.available, signedIn: r.signedIn, on: r.on } : null) }).catch(() => { if (live) setState(null) })
+    getAnniversaryReminder().then((r) => { if (live) setState(r.ok ? { available: r.available, signedIn: r.signedIn, on: r.on, noEmail: r.noEmail } : null) }).catch(() => { if (live) setState(null) })
     return () => { live = false }
   }, [signedIn])
   if (!state?.available) return null
@@ -37,6 +37,11 @@ export function AnniversaryReminder() {
             <a className="fw-btn is-primary" href="/account/login?next=%2Ffollowing">ورود</a>
             <a className="fw-btn" href="/account/register?next=%2Ffollowing">ثبت‌نام</a>
           </div>
+        </>
+      ) : state.noEmail ? (
+        <>
+          <p className="fw-text" data-testid="anniversary-reminder-no-email">برای یادآوری با نامه، حسابتان یک ایمیل لازم دارد. آن را هر وقت خواستید در تنظیمات حساب بیفزایید؛ بقیهٔ سایت بی‌ایمیل هم کار می‌کند.</p>
+          <div className="fw-actions"><a className="fw-btn is-primary" href="/me?tab=settings">افزودن ایمیل</a></div>
         </>
       ) : (
         <>

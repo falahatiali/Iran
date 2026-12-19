@@ -66,7 +66,7 @@ export function accountSettings(ctx: AccountContext, links: LinkTokens) {
       await confirmIdentity(user, password)
       const email = user.email
       await db.users.delete(user.id)
-      await ctx.notify(email, accountDeletedEmail({ siteUrl: config.siteUrl }))
+      if (email) await ctx.notify(email, accountDeletedEmail({ siteUrl: config.siteUrl }))
       return {}
     },
   }

@@ -30,7 +30,7 @@ export function UserDrawer({ id, onClose, onChanged }: { id: number; onClose: ()
     return () => { window.removeEventListener('keydown', esc); prev?.focus?.() }
   }, [onClose])
   const changed = () => { void load(); onChanged?.() }
-  const name = d ? d.user.displayName || d.user.username || d.user.email : ''
+  const name = d ? d.user.displayName || d.user.username || d.user.email || 'بدون نام' : ''
   return (
     <div className="adm-drawer-wrap">
       <button type="button" className="adm-drawer-scrim" aria-label="بستن پرونده" onClick={onClose} tabIndex={-1} />
@@ -45,7 +45,7 @@ export function UserDrawer({ id, onClose, onChanged }: { id: number; onClose: ()
               <span className="adm-person-mark" aria-hidden="true">{name.trim().charAt(0) || '؟'}</span>
               <div>
                 <p className="adm-person-name">{name} {d.user.username && <a className="adm-handle" dir="ltr" href={`/u/${d.user.username}`}>@{d.user.username}</a>}</p>
-                <p className="adm-muted" dir="ltr"><bdi>{d.user.email}</bdi></p>
+                <p className="adm-muted" dir="ltr"><bdi>{d.user.email ?? 'بدون ایمیل'}</bdi></p>
                 <p className="adm-person-flags">
                   <RoleBadge role={d.staff?.role ?? null} />
                   {d.user.emailVerifiedAt ? <span className="adm-flag" data-ok="">ایمیل تأییدشده</span> : <span className="adm-flag" data-warn="">ایمیل تأییدنشده</span>}
@@ -93,7 +93,7 @@ export function UserDrawer({ id, onClose, onChanged }: { id: number; onClose: ()
 }
 
 function EditForm({ d, onDone }: { d: AdminUserDetail; onDone: () => void }) {
-  const [f, setF] = useState({ displayName: d.user.displayName ?? '', username: d.user.username ?? '', bio: d.user.bio ?? '', email: d.user.email, profilePublic: d.user.profilePublic, blocked: d.user.blocked })
+  const [f, setF] = useState({ displayName: d.user.displayName ?? '', username: d.user.username ?? '', bio: d.user.bio ?? '', email: d.user.email ?? '', profilePublic: d.user.profilePublic, blocked: d.user.blocked })
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [busy, setBusy] = useState(false)
   async function save(e: FormEvent) {
@@ -105,7 +105,7 @@ function EditForm({ d, onDone }: { d: AdminUserDetail; onDone: () => void }) {
     if (f.username !== (d.user.username ?? '')) patch.username = f.username
     if (f.bio !== (d.user.bio ?? '')) patch.bio = f.bio
     if (f.profilePublic !== d.user.profilePublic) patch.profilePublic = f.profilePublic
-    if (d.may.email && f.email !== d.user.email) patch.email = f.email
+    if (d.may.email && f.email && f.email !== (d.user.email ?? '')) patch.email = f.email
     if (d.may.block && f.blocked !== d.user.blocked) patch.blocked = f.blocked
     const r = await mutate(adminUpdateUser, { id: d.user.id, ...patch })
     setBusy(false)

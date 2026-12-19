@@ -1,5 +1,6 @@
 /* Input cleaning for everything a reader can send. Output is always rendered as plain text
  * (React escapes it), so cleaning here is about shape and abuse, not HTML. */
+import { isPlaceholderEmail } from '../../lib/accountEmail'
 
 // C0/C1 controls except \n and \t, bidi overrides/isolates (text-spoofing), zero-width joiners kept (Persian needs ZWNJ U+200C).
 // eslint-disable-next-line no-control-regex
@@ -29,7 +30,7 @@ export function normalizeEmail(input: unknown): string | null {
   const e = input.normalize('NFKC').trim().toLowerCase()
   if (e.length > 254 || !EMAIL.test(e)) return null
   const tld = e.slice(e.lastIndexOf('.') + 1)
-  return /^[a-z]{2,}$|^xn--/.test(tld) ? e : null
+  return /^[a-z]{2,}$|^xn--/.test(tld) && !isPlaceholderEmail(e) ? e : null
 }
 
 /** Persian and Arabic-Indic digits to ASCII; everything else dropped. */

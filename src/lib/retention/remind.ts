@@ -27,7 +27,7 @@ export const isOptInKind = (v: unknown): v is OptInKind => v === 'birthday' || v
 export const isReminderKind = (v: unknown): v is ReminderKind => isOptInKind(v) || v === 'anniversary'
 
 /** «یادآوری سالگردها» for the reader on /following: offered when email reminders are on; kept for a signed-in reader */
-export interface AnniversaryReminderState { available: boolean; signedIn: boolean; on: boolean }
+export interface AnniversaryReminderState { available: boolean; signedIn: boolean; on: boolean; /** signed in, but the account has no email yet */ noEmail?: boolean }
 
 /** A Solar Hijri month and day that exists in some year (Esfand 30 only in leap years). */
 export const isJalaliDay = (m: unknown, d: unknown): boolean =>

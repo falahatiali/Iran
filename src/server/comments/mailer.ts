@@ -1,4 +1,5 @@
 /* Pluggable mail sending. The transport and its credentials come only from server env vars. */
+import { isPlaceholderEmail } from '../../lib/accountEmail'
 import type { CommentsConfig } from './config'
 
 export interface Mail {
@@ -10,7 +11,13 @@ export interface Mailer { readonly name: string; send(mail: Mail): Promise<void>
 
 export class MailUnavailableError extends Error {}
 
+/** Every real transport, behind one rule: a placeholder address (lib/accountEmail) is never mailed. */
 export function createMailer(cfg: CommentsConfig['mail']): Mailer {
+  const t = transport(cfg)
+  return { name: t.name, async send(m) { if (!isPlaceholderEmail(m.to)) await t.send(m) } }
+}
+
+function transport(cfg: CommentsConfig['mail']): Mailer {
   switch (cfg.transport) {
     case 'console':
       return {

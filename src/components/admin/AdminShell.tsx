@@ -125,9 +125,9 @@ export function AdminShell({ path, children }: { path: string; children: ReactNo
             <a href="/" className="adm-top-link"><Icon name="out" /><span>دیدن سایت</span></a>
             {me && (
               <details className="adm-user">
-                <summary><Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={30} /><span>{name}</span>{staff && <RoleBadge role={staff.role} />}</summary>
+                <summary><Avatar name={name} palette={me.avatar} seed={me.username || me.email || undefined} size={30} /><span>{name}</span>{staff && <RoleBadge role={staff.role} />}</summary>
                 <div className="adm-user-menu">
-                  <p><bdi dir="ltr">{me.email}</bdi></p>
+                  {me.email && <p><bdi dir="ltr">{me.email}</bdi></p>}
                   <a href="/me">پنل من</a>
                   <a href="/me?tab=settings">تنظیمات حساب</a>
                   <button type="button" onClick={() => void signOut()}><Icon name="exit" />خروج</button>

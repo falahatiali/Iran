@@ -159,7 +159,8 @@ export type { AdminUserStatus }
 /** Columns the admin users list may read. No password hash, bio, avatar, or session secrets. */
 export interface AdminUserRecord {
   id: number
-  email: string
+  /** null: no real email (lib/accountEmail) */
+  email: string | null
   displayName: string | null
   username: string | null
   blocked: boolean

@@ -38,11 +38,14 @@ eachDriver((test, driver) => {
     assert.equal(meAgain?.id, me?.id)
     assert.equal((await t.s.listSocialAccounts(meAgain)).accounts[0].username, 'kourosh_new')
 
-    // Cannot unlink Telegram when it is the only login method (synthetic email + no password)
+    // Cannot unlink Telegram when it is the only way in: no email, and a password alone signs nobody in
     await rejects(t.s.unlinkSocialAccount(meAgain, 'telegram'), 'cannot_unlink_last')
-
-    // Once a password is set, unlinking succeeds
     await t.s.setPassword(meAgain!, 'StrongPass123!', undefined)
+    await rejects(t.s.unlinkSocialAccount(await t.s.sessionUser(again.token), 'telegram'), 'cannot_unlink_last')
+
+    // Once a real email is confirmed, unlinking succeeds
+    await t.s.requestEmailChange(await t.s.sessionUser(again.token), 'kourosh@example.com', 'StrongPass123!', t.req)
+    await t.s.confirmEmailChange(t.lastLink())
     const refreshed = await t.s.sessionUser(again.token)
     await t.s.unlinkSocialAccount(refreshed, 'telegram')
     assert.equal((await t.s.listSocialAccounts(refreshed)).accounts.length, 0)

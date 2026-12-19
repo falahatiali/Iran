@@ -1,4 +1,5 @@
 /* SQLite adapter (libSQL client: a local file, or Turso via a libsql:// URL). The only place with SQL. */
+import { realEmail } from '../../../../lib/accountEmail'
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, AdminUserStatus, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
@@ -14,7 +15,7 @@ const marks = (k: number) => Array.from({ length: k }, () => '?').join(',')
 /** literal substring for LIKE: %, _ and \ are themselves */
 const escapeLike = (s: string) => s.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_')
 const toAdminUser = (r: Row): AdminUserRecord => ({
-  id: Number(r.id), email: String(r.email), displayName: s(r.display_name), username: s(r.username),
+  id: Number(r.id), email: realEmail(String(r.email)), displayName: s(r.display_name), username: s(r.username),
   blocked: !!Number(r.blocked), createdAt: Number(r.created_at), lastLoginAt: n(r.last_login_at),
   emailVerifiedAt: n(r.email_verified_at), lastSeenAt: n(r.last_seen_at), lastAuthMethod: s(r.last_auth_method),
 })

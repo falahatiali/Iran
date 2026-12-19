@@ -13,6 +13,7 @@
  *
  * What it is for: the reader sees their own road (and gets a next step from it); the admin sees which pages hold
  * readers and which lose them, and one reader's road when a bug or a question needs it. */
+import { realEmail } from '../../lib/accountEmail'
 import { AppError } from '../comments/errors'
 import { cleanLine } from '../comments/sanitize'
 import type { PageStat, PageView, ReaderPage, VisitSummary } from '../comments/storage/types'
@@ -353,7 +354,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
       })
       return {
         user: {
-          id: u.id, email: u.email, name: u.displayName || u.username || 'بدون نام', username: u.username, blocked: u.blocked, isAdmin: config.adminEmails.has(u.email),
+          id: u.id, email: realEmail(u.email), name: u.displayName || u.username || 'بدون نام', username: u.username, blocked: u.blocked, isAdmin: config.adminEmails.has(u.email),
           createdAt: u.createdAt, lastLoginAt: u.lastLoginAt, verified: u.emailVerifiedAt != null, profilePublic: u.profilePublic, journeyOff: u.journeyOff, bio: u.bio,
         },
         standing: mine.standing,

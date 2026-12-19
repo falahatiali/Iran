@@ -5,6 +5,7 @@
  * - only the super admin gives or takes the admin role and edits an admin's rights;
  * - an admin with users.manage handles moderators, editors and readers, and can hand out only rights they hold;
  * - nobody changes their own role. */
+import { realEmail } from '../../lib/accountEmail'
 import { AppError } from '../comments/errors'
 import { cleanLine, cleanText, normalizeEmail } from '../comments/sanitize'
 import type { SessionUser } from '../comments/service'
@@ -86,7 +87,7 @@ export function staffResolver(db: Storage, config: CommentsConfig, now: () => nu
 export function staffService(ctx: AccountContext) {
   const { db, config, now, limits: L } = ctx
   const staffOf = staffResolver(db, config, now)
-  const nameOf = (u: User | undefined) => (u ? u.displayName || u.username || u.email : '')
+  const nameOf = (u: User | undefined) => (u ? u.displayName || u.username || realEmail(u.email) || String(u.id) : '')
 
   async function auditRows(entries: AuditEntry[]): Promise<AdminAuditRow[]> {
     const ids = [...new Set(entries.flatMap((e) => [e.actorId, e.targetId]).filter((x): x is number => x != null))]
@@ -128,7 +129,7 @@ export function staffService(ctx: AccountContext) {
       const live = sessions.filter((s) => s.expiresAt > t).sort((a, b) => b.lastSeenAt - a.lastSeenAt)
       return {
         user: {
-          id: user.id, email: user.email, displayName: user.displayName, username: user.username, bio: user.bio, blocked: user.blocked,
+          id: user.id, email: realEmail(user.email), displayName: user.displayName, username: user.username, bio: user.bio, blocked: user.blocked,
           profilePublic: user.profilePublic, createdAt: user.createdAt, emailVerifiedAt: user.emailVerifiedAt, lastLoginAt: user.lastLoginAt,
           hasPassword: !!user.passwordHash, avatar: user.avatar,
         },
@@ -237,7 +238,7 @@ export function staffService(ctx: AccountContext) {
         const by = row?.grantedBy != null ? byId.get(row.grantedBy) ?? (await db.users.findById(row.grantedBy)) ?? undefined : undefined
         const sessions = await db.sessions.listForUser(u.id)
         members.push({
-          id: u.id, email: u.email, displayName: u.displayName, username: u.username, role: staff.role, permissions: staff.permissions, source: staff.source,
+          id: u.id, email: realEmail(u.email), displayName: u.displayName, username: u.username, role: staff.role, permissions: staff.permissions, source: staff.source,
           grantedAt: row?.grantedAt ?? null, grantedBy: by ? nameOf(by) : null,
           lastSeenAt: sessions.reduce<number | null>((a, s) => (a == null || s.lastSeenAt > a ? s.lastSeenAt : a), null),
           may: mayFor(me, u.id, staff),

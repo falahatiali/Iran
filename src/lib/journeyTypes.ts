@@ -106,7 +106,7 @@ export interface AdminVisit { visit: VisitRow | null; steps: StepWire[]; events:
 export interface Coverage { id: string; label: string; total: number; seen: number; missing: { path: string; title: string }[] }
 export interface AdminReader {
   user: {
-    id: number; email: string; name: string; username: string | null; blocked: boolean; isAdmin: boolean; createdAt: number
+    id: number; email: string | null; name: string; username: string | null; blocked: boolean; isAdmin: boolean; createdAt: number
     lastLoginAt: number | null; verified: boolean; profilePublic: boolean; journeyOff: boolean; bio: string | null
   }
   standing: Standing

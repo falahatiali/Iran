@@ -4,7 +4,8 @@ export type SignInMethod = 'code' | 'password' | 'link'
 
 export interface AdminRegisteredUser {
   id: number
-  email: string
+  /** null: no email yet (a Telegram sign-in) */
+  email: string | null
   displayName: string | null
   username: string | null
   blocked: boolean
@@ -61,7 +62,7 @@ export interface AdminMay {
 
 export interface AdminUserDetail {
   user: {
-    id: number; email: string; displayName: string | null; username: string | null; bio: string | null; blocked: boolean
+    id: number; email: string | null; displayName: string | null; username: string | null; bio: string | null; blocked: boolean
     profilePublic: boolean; createdAt: number; emailVerifiedAt: number | null; lastLoginAt: number | null; hasPassword: boolean
     avatar: string | null
   }
@@ -74,7 +75,7 @@ export interface AdminUserDetail {
 
 export interface AdminTeamMember {
   id: number
-  email: string
+  email: string | null
   displayName: string | null
   username: string | null
   role: StaffRole

@@ -113,6 +113,8 @@ export function retentionSubscriptions(ctx: RetentionContext) {
     async anniversaryReminder(user: SessionUser | null): Promise<AnniversaryReminderState> {
       const available = retention.email
       if (!user) return { available, signedIn: false, on: false }
+      // an account with no email yet (a Telegram sign-in) has no address to send to: the card says so instead
+      if (!user.email) return { available, signedIn: true, on: false, noEmail: true }
       return { available, signedIn: true, on: available && !!(await R.find('anniversary', 'email', user.email)) }
     },
 
@@ -124,6 +126,7 @@ export function retentionSubscriptions(ctx: RetentionContext) {
       if (!user) throw new AppError('unauthorized')
       if (typeof on !== 'boolean') throw new AppError('invalid_input')
       await limit([[`rt:ann:user:${user.id}`, RETENTION_LIMITS.accountPerHour, HOUR]])
+      if (!user.email) throw new AppError('email_required')
       if (on === true) await R.upsert({ kind: 'anniversary', channel: 'email', address: user.email, month: null, day: null, at: now() })
       else await R.remove('anniversary', 'email', user.email)
       return { available: true, signedIn: true, on: on === true }

@@ -44,7 +44,7 @@ export function contributionsService(ctx: Pick<AccountContext, 'db' | 'now' | 'm
       const saved = await db.contributions.add({ userId: user.id, ...checked.value, createdAt: t })
       if (mailOn()) {
         const siteUrl = config.siteUrl
-        void notify(user.email, receivedMail(siteUrl, saved))
+        if (user.email) void notify(user.email, receivedMail(siteUrl, saved))
         for (const to of config.adminEmails) void notify(to, adminMail(siteUrl, saved))
       }
       return { contribution: wire(saved) }

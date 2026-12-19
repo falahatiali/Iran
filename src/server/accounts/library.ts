@@ -1,5 +1,6 @@
 /* The reader's own shelf: reading progress, favorite figures, suggestions, and profile settings.
  * Reading and favorites merge with what the browser kept before sign-in. */
+import { realEmail } from '../../lib/accountEmail'
 import { AppError } from '../comments/errors'
 import { cleanLine, cleanPath, cleanText } from '../comments/sanitize'
 import type { ReadingEntry, Storage } from '../comments/storage/types'
@@ -118,7 +119,7 @@ export function libraryService(ctx: AccountContext) {
       const u = (await db.users.findById(need(user).id))!
       const username = u.username ?? (await assignUsername(db.users, u))
       return {
-        email: u.email, displayName: u.displayName, username, bio: u.bio, avatar: avatarFor(u.avatar, u.email),
+        email: realEmail(u.email), displayName: u.displayName, username, bio: u.bio, avatar: avatarFor(u.avatar, u.email),
         profilePublic: u.profilePublic, showReading: u.showReading, showFavorites: u.showFavorites, showLikes: u.showLikes, journeyOff: u.journeyOff, hasPassword: !!u.passwordHash, createdAt: u.createdAt,
       }
     },

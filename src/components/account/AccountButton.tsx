@@ -13,7 +13,7 @@ import { can, type Permission } from '../../lib/staff'
 type Me = NonNullable<ReturnType<typeof useSession>['me']>
 
 /** The name shown for the reader: the display name, else the email. */
-export const shownName = (me: Pick<Me, 'displayName' | 'email'>) => me.displayName?.trim() || me.email
+export const shownName = (me: Pick<Me, 'displayName' | 'email'>) => me.displayName?.trim() || me.email || 'حساب من'
 
 export function accountLinks(me: Pick<Me, 'username' | 'staff'>): { href: string; label: string }[] {
   const may = (p: Permission) => can(me.staff, p)
@@ -71,10 +71,10 @@ export function AccountButton({ open, onOpenChange }: { open: boolean; onOpenCha
       onOpenChange={onOpenChange}
       ariaLabel={`حساب ${name}`}
       triggerClassName="ih-acct-trigger !ps-1"
-      label={<><Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={34} ring /><span className="ih-acct-name hidden sm:inline">{name}</span></>}
+      label={<><Avatar name={name} palette={me.avatar} seed={me.username || me.email || undefined} size={34} ring /><span className="ih-acct-name hidden sm:inline">{name}</span></>}
       head={
         <div className="ih-a-menu-head">
-          <Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={44} />
+          <Avatar name={name} palette={me.avatar} seed={me.username || me.email || undefined} size={44} />
           <div className="min-w-0"><p className="font-bold truncate">{name}</p>{me.username && <p className="text-xs text-ivory/60" dir="ltr">@{me.username}</p>}</div>
         </div>
       }

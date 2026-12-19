@@ -114,3 +114,6 @@
 .ih-p-social-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .85rem; border-radius: .75rem; border: 1px solid rgb(217 180 90 / .16); background: rgb(7 13 31 / .28); }
 .ih-p-social-info { display: flex; flex-direction: column; gap: .15rem; }
 .ih-p-social-act { display: flex; align-items: center; }
+
+/* the email card when the account has none yet (a Telegram sign-in): an invitation, not a warning */
+.ih-p-note { margin: 0; padding: .8rem 1rem; border-radius: 1rem; background: rgb(217 180 90 / .08); border: 1px solid rgb(217 180 90 / .22); line-height: 1.9; font-size: .92rem; }

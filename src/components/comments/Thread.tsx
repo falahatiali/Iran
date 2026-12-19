@@ -246,8 +246,8 @@ export function AccountBar({ locale }: { locale: Locale }) {
     <div className="ih-c-account">
       <div className="ih-c-row">
         <span className="ih-c-row ih-c-small ih-c-muted">
-          <Avatar name={name} palette={me.avatar} seed={me.username || me.email} size={24} />
-          {t.signedInAs} <bdi dir="ltr">{me.email}</bdi>
+          <Avatar name={name} palette={me.avatar} seed={me.username || me.email || undefined} size={24} />
+          {t.signedInAs} {me.email ? <bdi dir="ltr">{me.email}</bdi> : <bdi>{name}</bdi>}
         </span>
         <span className="ih-c-row">
           {can(me.staff, 'moderation.manage') && <a className="ih-c-link ih-c-small" href="/admin/comments">{locale === 'en' ? 'Moderate' : 'مدیریت نظرها'}</a>}

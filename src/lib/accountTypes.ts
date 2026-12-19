@@ -106,7 +106,8 @@ export interface FeedItem {
 }
 
 export interface AccountSettings {
-  email: string
+  /** null: no email yet (a Telegram sign-in); sign-in and the site never need one */
+  email: string | null
   displayName: string | null
   username: string
   bio: string | null

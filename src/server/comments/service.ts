@@ -1,5 +1,6 @@
 /* Accounts, one-time codes, sessions, and comments. Pure of HTTP: the server functions in
  * src/server/commentsApi.ts hand it the request facts (ip hash, user agent) and the cookies. */
+import { isPlaceholderEmail, placeholderEmail, realEmail } from '../../lib/accountEmail'
 import { JOURNEY, journeyService } from '../journey/service'
 import type { Comment, SocialProvider, Storage, User } from './storage/types'
 import type { GitHubProfile } from '../github/oauth'
@@ -95,7 +96,8 @@ export const LIMITS = {
 
 export interface RequestFacts { ip: string; userAgent?: string; deviceId?: string }
 export interface SessionUser {
-  id: number; email: string; displayName: string | null; hasPassword: boolean; isAdmin: boolean; blocked: boolean
+  /** null when the account has no real email (a Telegram sign-in); never the storage placeholder */
+  id: number; email: string | null; displayName: string | null; hasPassword: boolean; isAdmin: boolean; blocked: boolean
   authMethod: string; sessionCreatedAt: number; sessionIdHash: string; username: string | null; avatar: string | null
   /** when this session now expires, and whether it was just extended (the edge then sends the browser a fresh cookie) */
   sessionExpiresAt: number; sessionRenewed: boolean
@@ -138,7 +140,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
 
   /** Mail that must not fail the request (notices). Errors are logged without the address. */
   async function notify(to: string, mail: { subject: string; text: string; html: string }) {
-    if (to.endsWith('@telegram.iiraan.local')) return
+    if (isPlaceholderEmail(to)) return
     try { await mailer.send({ to, ...mail }) } catch (e) { log.error('notice mail failed', e) }
   }
   /** Mail the request depends on (a link): a failure is the reader's error to see. */
@@ -155,7 +157,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   }
 
   function toMe(u: SessionUser | null): Me | null {
-    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email), staff: u.staff }
+    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email ?? String(u.id)), staff: u.staff }
   }
 
   const service = {
@@ -285,8 +287,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       const existing = await db.social.findByProvider('telegram', providerUserId)
       let user: User | null = existing ? await db.users.findById(existing.userId) : null
       if (!user) {
-        const syntheticEmail = `tg.${tg.id}@telegram.iiraan.local`
-        user = await db.users.ensure(syntheticEmail, t)
+        user = await db.users.ensure(placeholderEmail('telegram', providerUserId), t)
       }
       if (user.blocked) throw new AppError('blocked')
       await db.users.markVerified(user.id, t)
@@ -392,9 +393,9 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       const linked = await db.social.listForUser(user.id)
       const target = linked.find((x) => x.provider === provider)
       if (!target) throw new AppError('not_found')
-      const hasRealEmail = !user.email.endsWith('@telegram.iiraan.local')
+      // with no email there is no other way in (a password signs in with an email), so the last provider stays
       const remainingSocial = linked.filter((x) => x.provider !== provider).length
-      if (!hasRealEmail && !user.hasPassword && remainingSocial === 0) {
+      if (!user.email && remainingSocial === 0) {
         throw new AppError('cannot_unlink_last')
       }
       await db.social.unlink(user.id, provider)
@@ -415,7 +416,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       const username = u.username ?? (await assignUsername(db.users, u))
       const staff = await staffOf(u)
       return {
-        id: u.id, email: u.email, displayName: u.displayName, hasPassword: !!u.passwordHash,
+        id: u.id, email: realEmail(u.email), displayName: u.displayName, hasPassword: !!u.passwordHash,
         isAdmin: isFullAdmin(staff), staff, blocked: u.blocked, authMethod: sess.authMethod, sessionCreatedAt: sess.createdAt,
         sessionIdHash: sess.idHash, username, avatar: u.avatar, sessionExpiresAt: expiresAt, sessionRenewed: renewed, journeyOff: u.journeyOff,
       }
@@ -438,7 +439,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       if (user.hasPassword) {
         // a changed password ends every other session, and the owner hears about it
         await db.sessions.deleteOthers(user.id, user.sessionIdHash)
-        await notify(user.email, passwordChangedEmail({ siteUrl: config.siteUrl }))
+        if (user.email) await notify(user.email, passwordChangedEmail({ siteUrl: config.siteUrl }))
       }
     },
 
