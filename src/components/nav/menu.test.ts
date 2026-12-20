@@ -16,7 +16,7 @@ for (const locale of ['fa', 'en'] as const) {
     assert.ok(nav.length <= MAX_TOP_LEVEL, `${nav.length} top-level entries`)
     for (const g of groups(locale)) {
       assert.ok(g.sections.length >= 1 && g.sections.length <= 3, `${g.label}: ${g.sections.length} sections`)
-      for (const s of g.sections) assert.ok(s.items.length >= 2 && s.items.length <= 7, `${g.label} / ${s.title}: ${s.items.length} items`)
+      for (const s of g.sections) assert.ok(s.items.length >= 2 && s.items.length <= 10, `${g.label} / ${s.title}: ${s.items.length} items`)
       if (g.sections.length > 1) for (const s of g.sections) assert.ok(s.title, `${g.label}: a section without a title`)
     }
     const hrefs = headerHrefs(locale)

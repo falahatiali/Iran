@@ -68,6 +68,8 @@ const CULTURE: NavGroup = {
       page('/archives'),
       page('/inscriptions'),
       page('/nuqal'),
+      page('/music', { isNew: true }),
+      page('/arts', { isNew: true }),
     ] },
     { title: 'مردم، واژه‌ها و پول', items: [
       page('/women'),
@@ -76,6 +78,8 @@ const CULTURE: NavGroup = {
       page('/coins'),
       page('/purchasing-power', { isNew: true }),
       page('/trade-routes', { isNew: true }),
+      page('/engineering', { isNew: true }),
+      page('/astronomy', { isNew: true }),
       page('/monuments'),
     ] },
     { title: 'جشن‌ها و جاها', items: [

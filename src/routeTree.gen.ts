@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as ArchivesRouteImport } from './routes/archives'
+import { Route as ArtsRouteImport } from './routes/arts'
+import { Route as AstronomyRouteImport } from './routes/astronomy'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as ClassroomRouteImport } from './routes/classroom'
@@ -23,6 +25,7 @@ import { Route as CourseRouteImport } from './routes/course'
 import { Route as CuneiformRouteImport } from './routes/cuneiform'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
+import { Route as EngineeringRouteImport } from './routes/engineering'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FollowingRouteImport } from './routes/following'
 import { Route as HealthzRouteImport } from './routes/healthz'
@@ -31,6 +34,7 @@ import { Route as KingsRouteImport } from './routes/kings'
 import { Route as LoanwordsRouteImport } from './routes/loanwords'
 import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as MusicRouteImport } from './routes/music'
 import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as PocketRouteImport } from './routes/pocket'
@@ -310,6 +314,16 @@ const ArchivesRoute = ArchivesRouteImport.update({
   path: '/archives',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArtsRoute = ArtsRouteImport.update({
+  id: '/arts',
+  path: '/arts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AstronomyRoute = AstronomyRouteImport.update({
+  id: '/astronomy',
+  path: '/astronomy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtlasRoute = AtlasRouteImport.update({
   id: '/atlas',
   path: '/atlas',
@@ -360,6 +374,11 @@ const DariusRoute = DariusRouteImport.update({
   path: '/darius',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngineeringRoute = EngineeringRouteImport.update({
+  id: '/engineering',
+  path: '/engineering',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
@@ -398,6 +417,11 @@ const MapgameRoute = MapgameRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicRoute = MusicRouteImport.update({
+  id: '/music',
+  path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotebookRoute = NotebookRouteImport.update({
@@ -1710,6 +1734,8 @@ export interface FileRoutesByFullPath {
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/arts': typeof ArtsRoute
+  '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -1720,6 +1746,7 @@ export interface FileRoutesByFullPath {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
   '/healthz': typeof HealthzRoute
@@ -1728,6 +1755,7 @@ export interface FileRoutesByFullPath {
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
+  '/music': typeof MusicRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -1990,6 +2018,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/arts': typeof ArtsRoute
+  '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -2000,6 +2030,7 @@ export interface FileRoutesByTo {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
   '/healthz': typeof HealthzRoute
@@ -2008,6 +2039,7 @@ export interface FileRoutesByTo {
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
+  '/music': typeof MusicRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -2273,6 +2305,8 @@ export interface FileRoutesById {
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/archives': typeof ArchivesRoute
+  '/arts': typeof ArtsRoute
+  '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -2283,6 +2317,7 @@ export interface FileRoutesById {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
   '/healthz': typeof HealthzRoute
@@ -2291,6 +2326,7 @@ export interface FileRoutesById {
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
+  '/music': typeof MusicRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -2557,6 +2593,8 @@ export interface FileRouteTypes {
     | '/tg'
     | '/about'
     | '/archives'
+    | '/arts'
+    | '/astronomy'
     | '/atlas'
     | '/chistan'
     | '/classroom'
@@ -2567,6 +2605,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/engineering'
     | '/explore'
     | '/following'
     | '/healthz'
@@ -2575,6 +2614,7 @@ export interface FileRouteTypes {
     | '/loanwords'
     | '/mapgame'
     | '/me'
+    | '/music'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -2837,6 +2877,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/archives'
+    | '/arts'
+    | '/astronomy'
     | '/atlas'
     | '/chistan'
     | '/classroom'
@@ -2847,6 +2889,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/engineering'
     | '/explore'
     | '/following'
     | '/healthz'
@@ -2855,6 +2898,7 @@ export interface FileRouteTypes {
     | '/loanwords'
     | '/mapgame'
     | '/me'
+    | '/music'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -3119,6 +3163,8 @@ export interface FileRouteTypes {
     | '/tg'
     | '/about'
     | '/archives'
+    | '/arts'
+    | '/astronomy'
     | '/atlas'
     | '/chistan'
     | '/classroom'
@@ -3129,6 +3175,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/engineering'
     | '/explore'
     | '/following'
     | '/healthz'
@@ -3137,6 +3184,7 @@ export interface FileRouteTypes {
     | '/loanwords'
     | '/mapgame'
     | '/me'
+    | '/music'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -3402,6 +3450,8 @@ export interface RootRouteChildren {
   TgRouteRoute: typeof TgRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ArchivesRoute: typeof ArchivesRoute
+  ArtsRoute: typeof ArtsRoute
+  AstronomyRoute: typeof AstronomyRoute
   AtlasRoute: typeof AtlasRoute
   ChistanRoute: typeof ChistanRoute
   ClassroomRoute: typeof ClassroomRoute
@@ -3412,6 +3462,7 @@ export interface RootRouteChildren {
   CuneiformRoute: typeof CuneiformRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
+  EngineeringRoute: typeof EngineeringRoute
   ExploreRoute: typeof ExploreRoute
   FollowingRoute: typeof FollowingRoute
   HealthzRoute: typeof HealthzRoute
@@ -3420,6 +3471,7 @@ export interface RootRouteChildren {
   LoanwordsRoute: typeof LoanwordsRoute
   MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
+  MusicRoute: typeof MusicRoute
   NotebookRoute: typeof NotebookRoute
   OrderRoute: typeof OrderRoute
   PocketRoute: typeof PocketRoute
@@ -3690,6 +3742,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArchivesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arts': {
+      id: '/arts'
+      path: '/arts'
+      fullPath: '/arts'
+      preLoaderRoute: typeof ArtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/astronomy': {
+      id: '/astronomy'
+      path: '/astronomy'
+      fullPath: '/astronomy'
+      preLoaderRoute: typeof AstronomyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/atlas': {
       id: '/atlas'
       path: '/atlas'
@@ -3760,6 +3826,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DariusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/engineering': {
+      id: '/engineering'
+      path: '/engineering'
+      fullPath: '/engineering'
+      preLoaderRoute: typeof EngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
@@ -3814,6 +3887,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music': {
+      id: '/music'
+      path: '/music'
+      fullPath: '/music'
+      preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notebook': {
@@ -5688,6 +5768,8 @@ const rootRouteChildren: RootRouteChildren = {
   TgRouteRoute: TgRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ArchivesRoute: ArchivesRoute,
+  ArtsRoute: ArtsRoute,
+  AstronomyRoute: AstronomyRoute,
   AtlasRoute: AtlasRoute,
   ChistanRoute: ChistanRoute,
   ClassroomRoute: ClassroomRoute,
@@ -5698,6 +5780,7 @@ const rootRouteChildren: RootRouteChildren = {
   CuneiformRoute: CuneiformRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
+  EngineeringRoute: EngineeringRoute,
   ExploreRoute: ExploreRoute,
   FollowingRoute: FollowingRoute,
   HealthzRoute: HealthzRoute,
@@ -5706,6 +5789,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoanwordsRoute: LoanwordsRoute,
   MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,
+  MusicRoute: MusicRoute,
   NotebookRoute: NotebookRoute,
   OrderRoute: OrderRoute,
   PocketRoute: PocketRoute,
