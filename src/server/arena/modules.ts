@@ -59,7 +59,7 @@ const nard: GameModule = {
   parse(raw) {
     const r = raw as Record<string, unknown> | null
     if (!r || typeof r !== 'object') throw new AppError('invalid_input')
-    if (r.type === 'roll' || r.type === 'undo' || r.type === 'resign') return { type: r.type }
+    if (r.type === 'roll' || r.type === 'undo' || r.type === 'end' || r.type === 'resign') return { type: r.type }
     if (r.type === 'move') {
       const from = r.from === 'bar' ? 'bar' : r.from
       const to = r.to === 'off' ? 'off' : r.to
@@ -84,11 +84,11 @@ const nard: GameModule = {
     while (s.phase !== 'over' && s.turn === seat && guard++ < 12) {
       if (s.phase === 'roll') { s = nardAct(s, seat, { type: 'roll' }, die); continue }
       const plan = chooseTurn(s.board, seat, s.left, level, chance)
-      if (plan.length === 0) break
       for (const m of plan) {
         s = nardAct(s, seat, { type: 'move', from: m.from, to: m.to, die: m.die }, die)
         if (s.phase !== 'move') break
       }
+      if (s.phase === 'move' && s.turn === seat) s = nardAct(s, seat, { type: 'end' }, die)
     }
     return s
   },

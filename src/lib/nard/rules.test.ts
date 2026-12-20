@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { act, legalNow, newGame, NardError, type NardState } from './game'
+import { act, canEnd, legalNow, newGame, NardError, type NardState } from './game'
 import {
   CHECKERS, allHome, applyStep, cloneBoard, diceOf, legalSteps, maxPlay, other, outcome, pips, startBoard, stepsFor, validBoard,
   type Board, type Seat,
@@ -169,7 +169,12 @@ function playRandom(seed: number): NardState {
   while (s.phase !== 'over' && guard++ < 5000) {
     if (s.phase === 'roll') { s = act(s, s.turn, { type: 'roll' }, die); continue }
     const legal = legalNow(s)
-    assert.ok(legal.length > 0, 'a turn in the move phase always has a legal step')
+    if (legal.length === 0) {
+      assert.ok(s.steps.length > 0, 'a turn with nothing to play at all passes by itself and never waits here')
+      s = act(s, s.turn, { type: 'end' }, die)
+      continue
+    }
+    assert.throws(() => act(s, s.turn, { type: 'end' }, die), (e) => e instanceof NardError && e.code === 'must_play')
     const m = legal[rnd(legal.length)]
     s = act(s, s.turn, { type: 'move', from: m.from, to: m.to, die: m.die }, die)
     assert.ok(validBoard(s.board), 'every position keeps fifteen checkers per side')
@@ -216,11 +221,68 @@ test('a step can be taken back inside the turn, and the dice come back', () => {
   const m = legalNow(s)[0]
   const left0 = s.left.slice()
   s = act(s, me, { type: 'move', from: m.from, to: m.to, die: m.die }, die)
-  if (s.phase === 'move') {
-    s = act(s, me, { type: 'undo' }, die)
-    assert.deepEqual(s.left.slice().sort(), left0.slice().sort())
-    assert.deepEqual(s.board, s.start)
-  }
+  assert.equal(s.phase, 'move')
+  s = act(s, me, { type: 'undo' }, die)
+  assert.deepEqual(s.left.slice().sort(), left0.slice().sort())
+  assert.deepEqual(s.board, s.start)
+})
+
+test('the turn stays with the player until they end it: every step can be taken back, then played differently', () => {
+  const die = seededDie(5)
+  let s = newGame(die)
+  const me = s.turn, foe = other(me)
+  const first = JSON.stringify(s.board)
+  const dice0 = s.left.slice().sort()
+  // play every die
+  while (legalNow(s).length) { const m = legalNow(s)[0]; s = act(s, me, { type: 'move', from: m.from, to: m.to, die: m.die }, die) }
+  assert.equal(s.phase, 'move', 'the last die does not hand the turn over')
+  assert.equal(s.turn, me)
+  assert.equal(s.left.length, 0)
+  assert.equal(canEnd(s), true)
+  // the other side cannot throw, end or take anything back meanwhile
+  for (const type of ['roll', 'end', 'undo'] as const) assert.throws(() => act(s, foe, { type }, die), (e) => e instanceof NardError && e.code === 'not_your_turn')
+  // take all of it back, one step at a time
+  const played = s.steps.length
+  for (let i = 0; i < played; i++) s = act(s, me, { type: 'undo' }, die)
+  assert.equal(JSON.stringify(s.board), first)
+  assert.deepEqual(s.left.slice().sort(), dice0)
+  assert.throws(() => act(s, me, { type: 'undo' }, die), (e) => e instanceof NardError && e.code === 'nothing_to_undo')
+  // with dice still to play the turn cannot be ended
+  assert.equal(canEnd(s), false)
+  assert.throws(() => act(s, me, { type: 'end' }, die), (e) => e instanceof NardError && e.code === 'must_play')
+  // another way round, then the end: now the turn is the other side's, and nothing can be taken back
+  while (legalNow(s).length) { const l = legalNow(s); const m = l[l.length - 1]; s = act(s, me, { type: 'move', from: m.from, to: m.to, die: m.die }, die) }
+  s = act(s, me, { type: 'end' }, die)
+  assert.equal(s.turn, foe)
+  assert.equal(s.phase, 'roll')
+  assert.deepEqual(s.turns[me], 1)
+  assert.equal(s.events[s.events.length - 1].kind, 'end')
+  assert.throws(() => act(s, me, { type: 'undo' }, die), (e) => e instanceof NardError && e.code === 'not_your_turn')
+  assert.throws(() => act(s, foe, { type: 'undo' }, die), (e) => e instanceof NardError && e.code === 'bad_phase')
+})
+
+test('a hit that is taken back puts the hit checker back on its point', () => {
+  const die = seededDie(1)
+  const s0 = newGame(die)
+  const b = board({ 6: 14, 8: 1 }, { 5: 1, 19: 14 })
+  const s: NardState = { ...s0, board: b, turn: 0, phase: 'move', dice: [3, 2], left: [3, 2], start: cloneBoard(b), steps: [] }
+  let t = act(s, 0, { type: 'move', from: 8, to: 5, die: 3 }, die)
+  assert.equal(t.board.bar[1], 1)
+  t = act(t, 0, { type: 'undo' }, die)
+  assert.deepEqual(t.board, b)
+  assert.equal(t.board.bar[1], 0)
+})
+
+test('the last checker off ends the game at once, with no end to press', () => {
+  const die = seededDie(1)
+  const s0 = newGame(die)
+  const b = board({ 1: 1 }, { 19: 15 }, [0, 0])
+  b.off = [14, 0]
+  const s: NardState = { ...s0, board: b, turn: 0, phase: 'move', dice: [3, 2], left: [3, 2], start: cloneBoard(b), steps: [] }
+  const m = legalNow(s)[0]
+  const t = act(s, 0, { type: 'move', from: m.from, to: m.to, die: m.die }, die)
+  assert.equal(t.phase, 'over')
+  assert.equal(t.result?.winner, 0)
 })
 
 test('when nothing can be played the turn passes by itself', () => {

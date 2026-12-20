@@ -42,6 +42,7 @@ function play(seed: number, levels: [1 | 2 | 3, 1 | 2 | 3]): NardState {
       s = act(s, s.turn, { type: 'move', from: m.from, to: m.to, die: m.die }, r.die)
       if (s.phase !== 'move') break
     }
+    if (s.phase === 'move') s = act(s, s.turn, { type: 'end' }, r.die)
   }
   return s
 }

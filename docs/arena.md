@@ -22,12 +22,18 @@ The table's code is not the table's id: 8 characters from a 31-letter alphabet, 
 | game module | `src/server/arena/modules.ts` | the interface the table lifecycle needs from a game |
 | lifecycle | `src/server/arena/service.ts`, `store.ts` | seats, links, presence, idle closing, points, the line for a random opponent |
 | HTTP edge | `src/server/arenaApi.ts` | server functions, CSRF on every change, sign-in on everything but the standings |
-| page | `src/components/nard/*` | the board (SVG), the dice (CSS 3D), sounds (WebAudio), the live table hook |
+| page | `src/components/nard/*` | the board (SVG; a wide drawing, and an upright one for phones up to 640px with the borne-off checkers in trays above and below), the dice (CSS 3D), sounds (WebAudio), the live table hook, the information above the board (each name with its checkers, the hand, whose turn) |
 
 ## Rules the lifecycle keeps
 
 - The server rolls the dice (`crypto.randomInt`) and judges every action; the page only asks. The opening: each side
   throws one die, the higher starts and plays both, a tie is thrown again.
+- A turn of nard belongs to the player until they end it. Playing the last die does not hand it over: the player may
+  take steps back one at a time (`undo`, the «غلط کردم» button) and play them differently, and then says `end`
+  («اتمام حرکت»). `end` is refused (`must_play`) while a die can still be played, so the rule "play as many dice as
+  you can" is kept by the server. Only then is the other player on turn. Two things end a turn by themselves: a
+  throw with nothing to play (a `pass`), and bearing off the last checker (the game is over). The computer ends its
+  own turns.
 - The state of a table is one row (`arena_games.state` as JSON, `version`). A write names the version it was made from
   and changes nothing if someone wrote first, so two phones, and the two blue/green containers, never overwrite
   each other. Nothing lives only in memory.

@@ -38,6 +38,7 @@ export const sounds = {
   dice() { const c = audio(); if (!c) return; const t = c.currentTime; for (let i = 0; i < 7; i++) noise(c, t + i * 0.085 + Math.random() * 0.03, 0.07, 1800 + Math.random() * 1800, 0.35 - i * 0.03) },
   knock() { const c = audio(); if (!c) return; const t = c.currentTime; noise(c, t, 0.05, 900, 0.5); tone(c, t, 170, 0.09, 0.25, 'triangle') },
   hit() { const c = audio(); if (!c) return; const t = c.currentTime; noise(c, t, 0.12, 400, 0.6); tone(c, t, 95, 0.22, 0.4, 'triangle') },
+  turn() { const c = audio(); if (!c) return; const t = c.currentTime; tone(c, t, 660, 0.18, 0.14); tone(c, t + 0.13, 880, 0.3, 0.14) },
   win() { const c = audio(); if (!c) return; const t = c.currentTime; [523, 659, 784, 1047].forEach((f, i) => tone(c, t + i * 0.12, f, 0.5, 0.18)) },
   lose() { const c = audio(); if (!c) return; const t = c.currentTime; [392, 330, 262].forEach((f, i) => tone(c, t + i * 0.16, f, 0.5, 0.15)) },
 }

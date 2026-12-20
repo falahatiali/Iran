@@ -8,7 +8,7 @@ import type { Spot } from '../../lib/nard/pieces'
 import { AuthForm } from '../comments/AuthForm'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
-import { Board } from './Board'
+import { Board, TALL, WIDE, diceLeft } from './Board'
 import { Dice } from './Dice'
 import { setSound, soundOn } from './sound'
 import { useTable } from './useTable'
@@ -21,24 +21,47 @@ function clock(ms: number): string {
   return `${fa(Math.floor(s / 60))}:${fa(String(s % 60).padStart(2, '0'))}`
 }
 
+/** seat 0 plays the ivory checkers, seat 1 the garnet ones */
+const PIECE = ['مهرهٔ سفید', 'مهرهٔ قرمز']
+const ORDINAL = ['', 'اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم']
+/** «دستِ اول», «دستِ دوم», … and plain numbers after the tenth */
+export const handName = (n: number): string => `دستِ ${ORDINAL[n] ?? fa(n)}`
+
+/** One line of the information above the board: who, with which checkers, and, for the player on turn, which hand
+ * this is and that it is theirs to play. */
 function Strip({ view, seat, turn }: { view: ArenaView; seat: Seat; turn: boolean }) {
   const p = view.players[seat]
   const st = view.state
   const you = view.seat === seat
   return (
-    <div className={`nd-strip${turn ? ' is-turn' : ''}`}>
+    <div className={`nd-strip${turn ? ' is-turn' : ''}`} data-seat={seat}>
       <span className={`nd-swatch nd-swatch-${seat}`} aria-hidden="true" />
       <div className="nd-strip-who">
-        <b>{p ? p.name : 'منتظر حریف…'}{you && ' (تو)'}</b>
-        <small>
+        <b>{p ? p.name : 'منتظر حریف…'}{you && ' (تو)'} <span className="nd-arrow" aria-hidden="true">←</span> <span className="nd-piece">{PIECE[seat]}</span></b>
+        <small className="nd-chips">
           {p && !p.bot && (p.online || you ? <span className="nd-on">آنلاین</span> : <span className="nd-away">قطع</span>)}
           {p?.bot && <span>رایانه</span>}
+          {turn && <span className="nd-chip">{handName(st.turns[seat] + 1)}</span>}
+          {turn && <span className="nd-chip is-go" data-testid="nard-turn">{you ? 'نوبت توئه' : view.seat === -1 ? 'نوبت اوست' : 'نوبت حریفه'}</span>}
         </small>
       </div>
       <div className="nd-strip-n"><b>{fa(pips(st.board, seat))}</b><small>گام تا پایان</small></div>
       <div className="nd-strip-n"><b>{fa(st.board.off[seat])}<i>/۱۵</i></b><small>بیرون‌رفته</small></div>
     </div>
   )
+}
+
+/** a phone held upright gets the upright board */
+function useNarrow(): boolean {
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const m = window.matchMedia('(max-width: 640px)')
+    const on = () => setNarrow(m.matches)
+    on()
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [])
+  return narrow
 }
 
 function ShareBox({ code, mode }: { code: string; mode: string }) {
@@ -71,6 +94,8 @@ export function NardTable({ code }: { code: string }) {
   const [sound, setSoundState] = useState(true)
   const [confirmQuit, setConfirmQuit] = useState(false)
   const [tick, setTick] = useState(0)
+  const [undone, setUndone] = useState(false)
+  const narrow = useNarrow()
   const auto = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => setSoundState(soundOn()), [])
   useEffect(() => { const id = setInterval(() => setTick((x) => x + 1), 1000); return () => clearInterval(id) }, [])
@@ -80,19 +105,25 @@ export function NardTable({ code }: { code: string }) {
   const canMove = myTurn && view!.state.phase === 'move' && !t.busy
   const canRoll = myTurn && view!.state.phase === 'roll' && !t.busy
   const legal: Move[] = useMemo(() => (canMove ? view!.legal : []), [canMove, view])
+  // every die that can be played is played: the turn can be handed over (or a step taken back first)
+  const canEnd = canMove && legal.length === 0
+  const canUndo = canMove && view!.state.steps.length > 0
+  const turnKey = view ? `${view.state.turn}:${view.state.phase}` : ''
+  useEffect(() => setUndone(false), [turnKey])
 
   // a selection that no longer means anything is dropped
   useEffect(() => { if (sel != null && !legal.some((m) => m.from === sel)) setSel(null) }, [legal, sel])
   // a forced step (the only one there is) is played after a breath, as a good player's hand would
   useEffect(() => {
     if (auto.current) clearTimeout(auto.current)
-    if (canMove && legal.length === 1) {
+    // (not after «غلط کردم»: the player took a step back to think, so the hand is theirs)
+    if (canMove && legal.length === 1 && !undone) {
       const m = legal[0]
       auto.current = setTimeout(() => { void t.send({ type: 'move', from: m.from, to: m.to, die: m.die }, m) }, 750)
     }
     return () => { if (auto.current) clearTimeout(auto.current) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canMove, legal])
+  }, [canMove, legal, undone])
 
   const pick = (spot: Spot) => {
     if (!canMove) return
@@ -142,16 +173,22 @@ export function NardTable({ code }: { code: string }) {
   const over = view.status === 'over', closed = view.status === 'closed', waiting = view.status === 'waiting'
   const iWon = over && st.result?.winner === view.seat
 
+  const myName = view.seat === -1 ? '' : view.players[view.seat]?.name ?? ''
   const status = waiting ? 'منتظر حریف' : closed ? 'بازی بسته شد' : over ? 'بازی تمام شد'
     : view.seat === -1 ? `نوبت ${view.players[st.turn]?.name ?? ''}`
-      : myTurn ? (st.phase === 'roll' ? 'نوبت توست: تاس را بریز' : legal.length ? 'نوبت توست: مهره را بردار' : 'نوبت توست')
+      : myTurn ? `${myName} ← نوبت توئه`
         : t.showing ? 'حریف بازی می‌کند…' : `نوبت ${view.players[st.turn]?.name ?? 'حریف'}`
+  const hint = !playing || view.seat === -1 ? null
+    : !myTurn ? (t.showing ? null : 'تا حریف «اتمام حرکت» را نزند، نوبت اوست.')
+      : st.phase === 'roll' ? 'تاس را بریز.'
+        : canEnd ? 'اگر از حرکتت راضی هستی «اتمام حرکت» را بزن؛ اگر نه، «غلط کردم».'
+          : 'مهره‌ات را حرکت بده.'
 
   return (
     <div className="nd nd-table" dir="rtl">
       <div className="nd-top">
         <Link to="/games/nard" className="nd-back">← تخته‌نرد</Link>
-        <h1 className="nd-status" aria-live="polite">{status}</h1>
+        <h1 className="nd-status" aria-live="polite">{status}{hint && <small>{hint}</small>}</h1>
         <button type="button" className="nd-icon" aria-pressed={sound} aria-label={sound ? 'خاموش‌کردن صدا' : 'روشن‌کردن صدا'} onClick={() => { setSound(!sound); setSoundState(!sound) }}>{sound ? '🔊' : '🔈'}</button>
       </div>
 
@@ -161,10 +198,13 @@ export function NardTable({ code }: { code: string }) {
       {playing && msLeft != null && msLeft < 5 * 60_000 && <p className="nd-banner is-warn">اگر تا {clock(msLeft)} دیگر حرکتی نشود، بازی بسته می‌شود.</p>}
       {t.notice && <p className="nd-banner">{t.notice}</p>}
 
-      <Strip view={view} seat={foe} turn={playing && st.turn === foe} />
+      <div className="nd-info">
+        <Strip view={view} seat={foe} turn={playing && st.turn === foe} />
+        <Strip view={view} seat={seat as Seat} turn={playing && st.turn === seat} />
+      </div>
       <div className="nd-stage" dir="ltr">
-        <Board viewer={seat as Seat} pieces={t.pieces} legal={legal} selected={sel} moving={t.moving} onSpot={pick} onOff={() => sel != null && play(sel, 'off')} />
-        <div className="nd-dice-wrap">
+        <Board viewer={seat as Seat} pieces={t.pieces} legal={legal} selected={sel} moving={t.moving} onSpot={pick} onOff={() => sel != null && play(sel, 'off')} tall={narrow} />
+        <div className="nd-dice-wrap" style={{ ['--dice-x' as string]: diceLeft(narrow ? TALL : WIDE) }}>
           <Dice show={t.dice} left={left} canRoll={canRoll} onClick={() => void t.send({ type: 'roll' })} />
         </div>
         {waiting && (
@@ -201,16 +241,21 @@ export function NardTable({ code }: { code: string }) {
           </div>
         )}
       </div>
-      <Strip view={view} seat={seat as Seat} turn={playing && st.turn === seat} />
 
-      {playing && view.seat !== -1 && (
+      {playing && view.seat !== -1 && <>
         <div className="nd-controls">
-          {canRoll && <button type="button" className="nd-btn is-big is-pulse" onClick={() => void t.send({ type: 'roll' })}>تاس بریز</button>}
-          <button type="button" className="nd-btn is-quiet" disabled={!myTurn || t.busy || st.steps.length === 0} onClick={() => void t.send({ type: 'undo' })}>برگردان حرکت</button>
-          {!confirmQuit ? <button type="button" className="nd-btn is-quiet" onClick={() => setConfirmQuit(true)}>واگذار می‌کنم</button>
-            : <span className="nd-confirm">مطمئنی؟ <button type="button" className="nd-btn" onClick={() => { setConfirmQuit(false); void t.send({ type: 'resign' }) }}>بله، واگذار</button> <button type="button" className="nd-btn is-quiet" onClick={() => setConfirmQuit(false)}>نه</button></span>}
+          <div className="nd-controls-main">
+            {myTurn && st.phase === 'roll'
+              ? <button type="button" className={`nd-btn nd-go${canRoll ? ' is-pulse' : ''}`} disabled={!canRoll} onClick={() => void t.send({ type: 'roll' })}>تاس بریز</button>
+              : <button type="button" className={`nd-btn nd-go${canEnd ? ' is-pulse' : ''}`} disabled={!canEnd} onClick={() => void t.send({ type: 'end' })}>اتمام حرکت ✓</button>}
+            <button type="button" className="nd-btn nd-undo" disabled={!canUndo} title="حرکت آخر را برمی‌گرداند" onClick={() => { setUndone(true); setSel(null); void t.send({ type: 'undo' }) }}>↩ غلط کردم</button>
+          </div>
         </div>
-      )}
+        <div className="nd-actions nd-extra">
+          {!confirmQuit ? <button type="button" className="nd-btn is-quiet is-small" onClick={() => setConfirmQuit(true)}>واگذار می‌کنم</button>
+            : <span className="nd-confirm">مطمئنی؟ <button type="button" className="nd-btn is-small" onClick={() => { setConfirmQuit(false); void t.send({ type: 'resign' }) }}>بله، واگذار</button> <button type="button" className="nd-btn is-quiet is-small" onClick={() => setConfirmQuit(false)}>نه</button></span>}
+        </div>
+      </>}
       {playing && view.mode === 'friend' && view.seat !== -1 && <details className="nd-more"><summary>نشانی بازی برای دوست</summary><ShareBox code={code} mode={view.mode} /></details>}
 
       {/* the same moves for keyboards and screen readers */}

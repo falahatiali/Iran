@@ -18,6 +18,7 @@ test('replaying every step of a whole game on the pieces always matches the serv
   let guard = 0
   while (s.phase !== 'over' && guard++ < 4000) {
     if (s.phase === 'roll') { s = act(s, s.turn, { type: 'roll' }, die); continue }
+    if (legalNow(s).length === 0) { s = act(s, s.turn, { type: 'end' }, die); continue }
     const m = legalNow(s)[guard % legalNow(s).length]
     const seat = s.turn
     s = act(s, seat, { type: 'move', from: m.from, to: m.to, die: m.die }, die)

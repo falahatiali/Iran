@@ -46,7 +46,7 @@ async function step(s: S, code: string, players: Player[]) {
     if (v.status !== 'playing' || v.seat === -1 || v.state.turn !== v.seat) continue
     if (v.state.phase === 'roll') return s.arena.act(u, code, { type: 'roll' })
     const m = v.legal[0]
-    assert.ok(m, 'on turn with dice, there is a legal step')
+    if (!m) return s.arena.act(u, code, { type: 'end' })
     return s.arena.act(u, code, { type: 'move', from: m.from, to: m.to, die: m.die })
   }
   throw new Error('nobody is on turn')
@@ -182,7 +182,9 @@ test('a computer table: it answers at once, plays legal turns to the end, and pa
   let v = t
   for (let i = 0; i < 4000 && v.status === 'playing'; i++) {
     if (v.state.turn !== 0) throw new Error('the computer left the turn with it')
-    v = v.state.phase === 'roll' ? await s.arena.act(a, t.code, { type: 'roll' }) : await s.arena.act(a, t.code, { type: 'move', from: v.legal[0].from, to: v.legal[0].to, die: v.legal[0].die })
+    v = v.state.phase === 'roll' ? await s.arena.act(a, t.code, { type: 'roll' })
+      : v.legal.length === 0 ? await s.arena.act(a, t.code, { type: 'end' })
+        : await s.arena.act(a, t.code, { type: 'move', from: v.legal[0].from, to: v.legal[0].to, die: v.legal[0].die })
   }
   assert.equal(v.status, 'over')
   const won = v.state.result!.winner === 0
@@ -225,6 +227,35 @@ test('two moves at the same moment: one wins, the other is refused, the table st
   assert.equal(r.filter((x) => x.status === 'fulfilled').length, 1)
   const bad = r.find((x) => x.status === 'rejected') as PromiseRejectedResult
   assert.ok(bad.reason instanceof AppError && ['illegal_move', 'not_your_turn'].includes(bad.reason.code), String(bad.reason?.code))
+})
+
+test('a turn is handed over only when the player ends it; until then a step can be taken back, and only by them', async () => {
+  const s = await setup(11)
+  const [a, b] = [await s.user('a'), await s.user('b')]
+  let t = await s.arena.create(a, { game: 'nard', mode: 'friend' })
+  t = await s.arena.join(b, t.code)
+  const [me, foe] = t.state.turn === 0 ? [a, b] : [b, a]
+  const all = async () => {
+    let v = await s.arena.view(me, t.code)
+    while (v.legal.length) v = await s.arena.act(me, t.code, { type: 'move', from: v.legal[0].from, to: v.legal[0].to, die: v.legal[0].die })
+    return v
+  }
+  let v = await all()
+  assert.equal(v.state.turn, v.seat, 'every die is played and the turn is still theirs')
+  assert.equal(v.state.phase, 'move')
+  await rejects(s.arena.act(foe, t.code, { type: 'roll' }), 'not_your_turn')
+  await rejects(s.arena.act(foe, t.code, { type: 'undo' }), 'not_your_turn')
+  await rejects(s.arena.act(foe, t.code, { type: 'end' }), 'not_your_turn')
+  v = await s.arena.act(me, t.code, { type: 'undo' })
+  assert.ok(v.legal.length > 0, 'the die is back in the hand')
+  await rejects(s.arena.act(me, t.code, { type: 'end' }), 'must_play')
+  await all()
+  v = await s.arena.act(me, t.code, { type: 'end' })
+  assert.notEqual(v.state.turn, v.seat)
+  const theirs = await s.arena.view(foe, t.code)
+  assert.equal(theirs.state.turn, theirs.seat, 'the other player is on turn now')
+  assert.equal(theirs.state.phase, 'roll')
+  await rejects(s.arena.act(me, t.code, { type: 'undo' }), 'not_your_turn')
 })
 
 test('a waiting request returns as soon as the table moves, and not before', async () => {

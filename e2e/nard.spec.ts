@@ -100,6 +100,74 @@ test('a link opens the same table for a friend; a third visitor only watches', a
   await friend.close(); await watcher.close()
 })
 
+/** play dice from the keyboard list until every die that can be played is played (the turn is not handed over) */
+async function playDice(page: Page): Promise<void> {
+  const end = page.getByRole('button', { name: /اتمام حرکت/ })
+  for (let i = 0; i < 14 && !(await end.isEnabled()); i++) {
+    const step = page.locator('.nd-sr button').first()
+    if (await step.count()) { await step.focus(); await page.keyboard.press('Enter') }
+    await page.waitForTimeout(450)
+  }
+  await expect(end).toBeEnabled()
+}
+
+test('a turn is the player\'s until «اتمام حرکت»: «غلط کردم» takes a step back, and then the other is told it is their turn', async ({ page, browser }) => {
+  await asNewVisitor(page)
+  await registerAndVerify(page, unique('nard-d'), password, 'علی')
+  await page.goto('/games/nard')
+  await hydrated(page)
+  await page.getByRole('button', { name: 'نشانی بساز' }).click()
+  await expect(page.getByText('منتظر دوستت هستیم')).toBeVisible()
+  const link = await page.locator('.nd-share input').first().inputValue()
+  const friend = await otherVisitor(browser)
+  const pb = await friend.newPage()
+  await asNewVisitor(pb)
+  await registerAndVerify(pb, unique('nard-e'), password, 'سعید')
+  await pb.goto(link)
+  await expect(pb.locator('.nd-board')).toBeVisible()
+
+  // the information above the board: each name with its checkers, the hand, and whose turn it is
+  for (const p of [page, pb]) {
+    await expect(p.locator('.nd-strip[data-seat="0"]')).toContainText('علی')
+    await expect(p.locator('.nd-strip[data-seat="0"]')).toContainText('مهرهٔ سفید')
+    await expect(p.locator('.nd-strip[data-seat="1"]')).toContainText('سعید')
+    await expect(p.locator('.nd-strip[data-seat="1"]')).toContainText('مهرهٔ قرمز')
+    await expect(p.locator('.nd-strip.is-turn')).toContainText('دستِ اول')
+    await expect(p.getByTestId('nard-turn')).toHaveCount(1)
+  }
+  const first = (await page.getByTestId('nard-turn').textContent()) === 'نوبت توئه'
+  const [cur, oth] = first ? [page, pb] : [pb, page]
+  await expect(cur.getByTestId('nard-turn')).toHaveText('نوبت توئه')
+  await expect(oth.getByTestId('nard-turn')).toHaveText('نوبت حریفه')
+  const undo = cur.getByRole('button', { name: /غلط کردم/ })
+  const end = cur.getByRole('button', { name: /اتمام حرکت/ })
+  await expect(undo).toBeDisabled()
+  await expect(end).toBeDisabled()
+
+  // both dice played: the turn is still theirs, and the other player cannot throw
+  await playDice(cur)
+  await expect(undo).toBeEnabled()
+  await expect(oth.getByTestId('nard-turn')).toHaveText('نوبت حریفه')
+  await expect(oth.getByRole('button', { name: 'تاس بریز' })).toHaveCount(0)
+  // a step back: the die is in the hand again, so the turn cannot be ended, and nothing is played for them
+  await undo.click()
+  await expect(end).toBeDisabled()
+  await expect(cur.locator('.nd-sr button').first()).toBeAttached()
+  await cur.waitForTimeout(1200)
+  await expect(end).toBeDisabled()
+  // played again and ended: now the other is told
+  await playDice(cur)
+  await end.click()
+  await expect(oth.getByTestId('nard-turn')).toHaveText('نوبت توئه', { timeout: 15_000 })
+  await expect(oth.locator('.nd-status')).toContainText('سعید ← نوبت توئه'.replace('سعید', first ? 'سعید' : 'علی'))
+  await expect(oth.getByRole('button', { name: 'تاس بریز' })).toBeEnabled()
+  await expect(oth.locator('.nd-strip.is-turn')).toContainText('دستِ اول')
+  await expect(cur.getByTestId('nard-turn')).toHaveText('نوبت حریفه')
+  await expect(undo).toBeDisabled()
+  await expect(cur.locator('.nd-board .nd-chk')).toHaveCount(30)
+  await friend.close()
+})
+
 test('the home page shows «بازی‌های باستان» and leads to the game', async ({ page }) => {
   await asNewVisitor(page)
   await page.goto('/')

@@ -12,13 +12,15 @@ export type NardEvent =
   | { n: number; seat: Seat; kind: 'move'; from: number | 'bar'; to: number | 'off'; die: number; hit: boolean }
   | { n: number; seat: Seat; kind: 'pass'; why: 'blocked' }
   | { n: number; seat: Seat; kind: 'undo' }
+  | { n: number; seat: Seat; kind: 'end' }
   | { n: number; seat: Seat; kind: 'resign' }
 
 export interface NardState {
   board: Board
   /** whose turn it is */
   turn: Seat
-  /** `roll`: the player on turn must throw; `move`: dice are on the table; `over`: finished */
+  /** `roll`: the player on turn must throw; `move`: dice are on the table, and the turn stays here (steps can still be
+   * taken back) until the player says it is done; `over`: finished */
   phase: 'roll' | 'move' | 'over'
   /** the dice thrown this turn, as thrown */
   dice: number[]
@@ -39,10 +41,11 @@ export type NardAction =
   | { type: 'roll' }
   | { type: 'move'; from: number | 'bar'; to: number | 'off'; die: number }
   | { type: 'undo' }
+  | { type: 'end' }
   | { type: 'resign' }
 
 export class NardError extends Error {
-  constructor(public code: 'not_your_turn' | 'bad_phase' | 'illegal_move' | 'nothing_to_undo' | 'game_over') { super(code) }
+  constructor(public code: 'not_your_turn' | 'bad_phase' | 'illegal_move' | 'nothing_to_undo' | 'must_play' | 'game_over') { super(code) }
 }
 
 const KEEP = 80
@@ -83,6 +86,11 @@ function finishTurn(s: NardState): void {
   s.dice = []; s.left = []; s.start = null; s.steps = []
 }
 
+/** has the player on turn played every die that can be played, so the turn can be handed over */
+export function canEnd(s: NardState): boolean {
+  return s.phase === 'move' && legalSteps(s.board, s.turn, s.left).length === 0
+}
+
 /** Applies one action by `seat`. Throws NardError for anything not allowed; the state is only changed on success. */
 export function act(state: NardState, seat: Seat, a: NardAction, die: () => number): NardState {
   if (state.phase === 'over') throw new NardError('game_over')
@@ -121,6 +129,13 @@ export function act(state: NardState, seat: Seat, a: NardAction, die: () => numb
     push(s, { seat, kind: 'undo' })
     return s
   }
+  if (a.type === 'end') {
+    // the dice that can be played must be played; only then may the turn be handed over
+    if (legalSteps(s.board, seat, s.left).length > 0) throw new NardError('must_play')
+    push(s, { seat, kind: 'end' })
+    finishTurn(s)
+    return s
+  }
   const legal = legalSteps(s.board, seat, s.left)
   const m = legal.find((x) => x.from === a.from && x.to === a.to && x.die === a.die)
   if (!m) throw new NardError('illegal_move')
@@ -129,7 +144,8 @@ export function act(state: NardState, seat: Seat, a: NardAction, die: () => numb
   s.steps.push(m)
   s.left.splice(s.left.indexOf(m.die), 1)
   push(s, { seat, kind: 'move', from: m.from, to: m.to, die: m.die, hit })
-  if (s.left.length === 0 || legalSteps(s.board, seat, s.left).length === 0) finishTurn(s)
+  // the last checker off ends the game at once; any other turn waits for `end`, so its steps can still be taken back
+  if (outcome(s.board)) finishTurn(s)
   return s
 }
 

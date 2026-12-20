@@ -16,6 +16,7 @@ export const ERRORS: Record<string, string> = {
   bad_phase: 'الان نمی‌شود این کار را کرد.',
   illegal_move: 'این حرکت مجاز نیست.',
   nothing_to_undo: 'چیزی برای برگرداندن نیست.',
+  must_play: 'هنوز تاسی داری که باید بازی کنی.',
   game_over: 'این بازی تمام شده است.',
   game_closed: 'این بازی بسته شده است.',
   forbidden: 'تو در این بازی نیستی.',
@@ -83,6 +84,9 @@ export function useTable(code: string, enabled: boolean) {
           if (!r) { snap(v); break }
           setP(r.pieces); setMoving(new Set(r.moved)); if (e.hit) sounds.hit(); else sounds.knock()
           await sleep(e.hit ? 520 : 420)
+        } else if (e.kind === 'end') {
+          // the other player has handed the turn over: a small chime says it is yours
+          if (v.seat !== -1 && e.seat !== v.seat) sounds.turn()
         } else if (e.kind === 'pass') {
           setNotice(e.seat === v.seat ? 'حرکتی نداشتی؛ نوبت به حریف رسید.' : 'حریف حرکتی نداشت؛ نوبت توست.')
           await sleep(1500); setNotice(null)
