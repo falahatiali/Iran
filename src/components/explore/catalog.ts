@@ -54,6 +54,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/everyday', label: 'روزگار مردم', hint: 'زندگی روزمرهٔ مردم در هر دوره' },
       { href: '/contemporaries', label: 'هم‌روزگاران', hint: 'ایران و جهان در یک سال' },
       { href: '/kings', label: 'فرمانروایان در یک نگاه' },
+      { href: '/luminaries', label: 'مشاهیر و دانشمندان ایران', hint: '۴۰ چهرهٔ تاریخ‌ساز علم، ادب و هنر با فیلتر شهر و هم‌عصران' },
       { href: '/lineage', label: 'شجره‌نامه و شبکهٔ استاد و شاگرد', hint: 'شجره‌نامهٔ دودمان‌ها و زنجیرهٔ دانشمندان و شاعران' },
       { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
       { href: '/king/darius-i', label: 'داریوش بزرگ' },

@@ -31,6 +31,7 @@ import { anchorYears, yearParam } from './contemporaries/contemporaries'
 import { INSCRIPTIONS } from '../data/inscriptions'
 import { DOORS } from '../data/doors'
 import { WOMEN } from '../data/women'
+import { LUMINARIES } from '../data/luminaries'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -73,6 +74,8 @@ function allIndexablePaths(): string[] {
     ...WORDS.map((w) => `/words/${w.slug}`),
     // «بانوان ایران‌زمین»: one page per woman
     ...WOMEN.map((w) => `/women/${w.slug}`),
+    // «مشاهیر و دانشمندان ایران»: one full profile page per luminary
+    ...LUMINARIES.map((l) => `/luminary/${l.slug}`),
     // «سنگ‌نبشته‌ها»: one page per inscription
     ...INSCRIPTIONS.map((i) => `/inscriptions/${i.slug}`),
     // «گنجینه‌ها»: one page per entry of every catalogue door

@@ -27,12 +27,13 @@ export const DYNASTIES_HREF = '/explore#dynasties'
 
 const HISTORY: NavGroup = {
   kind: 'group', id: 'history', label: 'تاریخ', icon: 'history',
-  covers: [['dynasty'], ['king'], ['era'], ['event'], ['battle']],
+  covers: [['dynasty'], ['king'], ['era'], ['event'], ['battle'], ['luminary']],
   sections: [
     { title: 'از آغاز تا امروز', items: [
       { href: DYNASTIES_HREF, label: 'دودمان‌ها و فرمانروایان', hint: 'همه، به ترتیب زمان' },
       page('/timeline'),
       page('/kings'),
+      page('/luminaries', { isNew: true }),
       page('/lineage', { isNew: true }),
       page('/civilizations'),
       page('/king/cyrus-ii'),

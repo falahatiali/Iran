@@ -35,6 +35,7 @@ import { Route as KingsRouteImport } from './routes/kings'
 import { Route as LettersRouteImport } from './routes/letters'
 import { Route as LineageRouteImport } from './routes/lineage'
 import { Route as LoanwordsRouteImport } from './routes/loanwords'
+import { Route as LuminariesRouteImport } from './routes/luminaries'
 import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as MusicRouteImport } from './routes/music'
@@ -161,6 +162,7 @@ import { Route as LibraryIndexRouteImport } from './routes/library/index'
 import { Route as LibrarySaadiRouteImport } from './routes/library/saadi'
 import { Route as LifeIndexRouteImport } from './routes/life/index'
 import { Route as LifeYearRouteImport } from './routes/life/$year'
+import { Route as LuminarySlugRouteImport } from './routes/luminary/$slug'
 import { Route as MedalsIndexRouteImport } from './routes/medals/index'
 import { Route as MedalsSlugRouteImport } from './routes/medals/$slug'
 import { Route as MedicineIndexRouteImport } from './routes/medicine/index'
@@ -425,6 +427,11 @@ const LineageRoute = LineageRouteImport.update({
 const LoanwordsRoute = LoanwordsRouteImport.update({
   id: '/loanwords',
   path: '/loanwords',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LuminariesRoute = LuminariesRouteImport.update({
+  id: '/luminaries',
+  path: '/luminaries',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapgameRoute = MapgameRouteImport.update({
@@ -1056,6 +1063,11 @@ const LifeIndexRoute = LifeIndexRouteImport.update({
 const LifeYearRoute = LifeYearRouteImport.update({
   id: '/life/$year',
   path: '/life/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LuminarySlugRoute = LuminarySlugRouteImport.update({
+  id: '/luminary/$slug',
+  path: '/luminary/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MedalsIndexRoute = MedalsIndexRouteImport.update({
@@ -1774,6 +1786,7 @@ export interface FileRoutesByFullPath {
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
+  '/luminaries': typeof LuminariesRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
@@ -1863,6 +1876,7 @@ export interface FileRoutesByFullPath {
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/life/$year': typeof LifeYearRoute
+  '/luminary/$slug': typeof LuminarySlugRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -2061,6 +2075,7 @@ export interface FileRoutesByTo {
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
+  '/luminaries': typeof LuminariesRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
@@ -2150,6 +2165,7 @@ export interface FileRoutesByTo {
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/life/$year': typeof LifeYearRoute
+  '/luminary/$slug': typeof LuminarySlugRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -2351,6 +2367,7 @@ export interface FileRoutesById {
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
+  '/luminaries': typeof LuminariesRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
@@ -2440,6 +2457,7 @@ export interface FileRoutesById {
   '/liberty/$slug': typeof LibertySlugRoute
   '/library/saadi': typeof LibrarySaadiRoute
   '/life/$year': typeof LifeYearRoute
+  '/luminary/$slug': typeof LuminarySlugRoute
   '/medals/$slug': typeof MedalsSlugRoute
   '/medicine/$slug': typeof MedicineSlugRoute
   '/military/$slug': typeof MilitarySlugRoute
@@ -2642,6 +2660,7 @@ export interface FileRouteTypes {
     | '/letters'
     | '/lineage'
     | '/loanwords'
+    | '/luminaries'
     | '/mapgame'
     | '/me'
     | '/music'
@@ -2731,6 +2750,7 @@ export interface FileRouteTypes {
     | '/liberty/$slug'
     | '/library/saadi'
     | '/life/$year'
+    | '/luminary/$slug'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -2929,6 +2949,7 @@ export interface FileRouteTypes {
     | '/letters'
     | '/lineage'
     | '/loanwords'
+    | '/luminaries'
     | '/mapgame'
     | '/me'
     | '/music'
@@ -3018,6 +3039,7 @@ export interface FileRouteTypes {
     | '/liberty/$slug'
     | '/library/saadi'
     | '/life/$year'
+    | '/luminary/$slug'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -3218,6 +3240,7 @@ export interface FileRouteTypes {
     | '/letters'
     | '/lineage'
     | '/loanwords'
+    | '/luminaries'
     | '/mapgame'
     | '/me'
     | '/music'
@@ -3307,6 +3330,7 @@ export interface FileRouteTypes {
     | '/liberty/$slug'
     | '/library/saadi'
     | '/life/$year'
+    | '/luminary/$slug'
     | '/medals/$slug'
     | '/medicine/$slug'
     | '/military/$slug'
@@ -3508,6 +3532,7 @@ export interface RootRouteChildren {
   LettersRoute: typeof LettersRoute
   LineageRoute: typeof LineageRoute
   LoanwordsRoute: typeof LoanwordsRoute
+  LuminariesRoute: typeof LuminariesRoute
   MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
   MusicRoute: typeof MusicRoute
@@ -3582,6 +3607,7 @@ export interface RootRouteChildren {
   LibertySlugRoute: typeof LibertySlugRoute
   LibrarySaadiRoute: typeof LibrarySaadiRoute
   LifeYearRoute: typeof LifeYearRoute
+  LuminarySlugRoute: typeof LuminarySlugRoute
   MedalsSlugRoute: typeof MedalsSlugRoute
   MedicineSlugRoute: typeof MedicineSlugRoute
   MilitarySlugRoute: typeof MilitarySlugRoute
@@ -3933,6 +3959,13 @@ declare module '@tanstack/react-router' {
       path: '/loanwords'
       fullPath: '/loanwords'
       preLoaderRoute: typeof LoanwordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luminaries': {
+      id: '/luminaries'
+      path: '/luminaries'
+      fullPath: '/luminaries'
+      preLoaderRoute: typeof LuminariesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapgame': {
@@ -4815,6 +4848,13 @@ declare module '@tanstack/react-router' {
       path: '/life/$year'
       fullPath: '/life/$year'
       preLoaderRoute: typeof LifeYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luminary/$slug': {
+      id: '/luminary/$slug'
+      path: '/luminary/$slug'
+      fullPath: '/luminary/$slug'
+      preLoaderRoute: typeof LuminarySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/medals/': {
@@ -5850,6 +5890,7 @@ const rootRouteChildren: RootRouteChildren = {
   LettersRoute: LettersRoute,
   LineageRoute: LineageRoute,
   LoanwordsRoute: LoanwordsRoute,
+  LuminariesRoute: LuminariesRoute,
   MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,
   MusicRoute: MusicRoute,
@@ -5924,6 +5965,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibertySlugRoute: LibertySlugRoute,
   LibrarySaadiRoute: LibrarySaadiRoute,
   LifeYearRoute: LifeYearRoute,
+  LuminarySlugRoute: LuminarySlugRoute,
   MedalsSlugRoute: MedalsSlugRoute,
   MedicineSlugRoute: MedicineSlugRoute,
   MilitarySlugRoute: MilitarySlugRoute,
