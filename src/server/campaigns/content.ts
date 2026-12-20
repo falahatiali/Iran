@@ -4,6 +4,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { dynasties } from '../../data/dynasties'
+import { findWhatsNewBySlug, getSpotlightEntries, WHATS_NEW_ENTRIES } from '../../data/whatsNew'
 import { dayNumber, fromDayNumber, isoDate, tehranToday, type YMD } from '../../lib/daily/calendar'
 import type { DayEntry } from '../../lib/daily/types'
 import { fa } from '../../lib/format'
@@ -75,6 +76,18 @@ export interface WelcomeTourPick {
     summary: string
     href: string
   }[]
+}
+
+export interface FeatureSpotlightPick {
+  slug: string
+  title: string
+  subtitle: string
+  summary: string
+  pitch: string
+  category: string
+  jalaliDate: string
+  highlights: readonly string[]
+  path: string
 }
 
 function findDataRoot(): string {
@@ -324,5 +337,24 @@ export function loadWelcomeTourPick(): WelcomeTourPick {
         href: '/library',
       },
     ],
+  }
+}
+
+/** Picks a spotlight feature from src/data/whatsNew.ts (pinned via options.featureSlug or rotated weekly). */
+export function loadFeatureSpotlightPick(options: CampaignOptions = {}, now: Date = new Date()): FeatureSpotlightPick {
+  const pinned = options.featureSlug ? findWhatsNewBySlug(options.featureSlug) : undefined
+  const pool = getSpotlightEntries()
+  const fallbackPool = pool.length > 0 ? pool : WHATS_NEW_ENTRIES
+  const entry = pinned ?? fallbackPool[weekIndex(now) % fallbackPool.length]
+  return {
+    slug: entry.slug,
+    title: entry.title,
+    subtitle: entry.subtitle,
+    summary: entry.summary,
+    pitch: entry.pitch ?? entry.summary,
+    category: entry.category,
+    jalaliDate: entry.jalaliDate,
+    highlights: entry.highlights,
+    path: entry.path,
   }
 }

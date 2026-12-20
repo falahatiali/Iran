@@ -7,6 +7,7 @@ export const CAMPAIGN_TEMPLATES = [
   'winback-passport',
   'poetry-spotlight',
   'welcome-tour',
+  'feature-spotlight',
 ] as const
 export type CampaignTemplateId = (typeof CAMPAIGN_TEMPLATES)[number]
 
@@ -36,6 +37,8 @@ export interface CampaignOptions {
   poetrySource?: 'auto' | 'masnavi' | 'saadi'
   /** For winback-passport: which curated landmark to highlight. */
   winbackHighlight?: 'cylinder' | 'monuments'
+  /** For feature-spotlight: pin a specific slug from src/data/whatsNew.ts, or null/empty for automatic weekly rotation. */
+  featureSlug?: string | null
 }
 
 export interface EmailCampaign {
@@ -144,6 +147,12 @@ export const TEMPLATE_META: Record<CampaignTemplateId, { label: string; summary:
     summary: 'معرفی گرم بخش‌های ویژهٔ سایت: منشور کوروش، بناهای سه‌بعدی، آزمون چهرهٔ تاریخی و کتابخانهٔ ادب فارسی.',
     defaultCta: 'آغاز گشت در تاریخ ایران',
     defaultUrl: '/explore',
+  },
+  'feature-spotlight': {
+    label: 'این بخش سایت را دیدی؟',
+    summary: 'معرفی یکی از بخش‌های تازه یا کمتر دیده‌شدهٔ تاریخ ایران (با چرخش خودکار هفتگی یا انتخاب دستی) همراه با ویژگی‌ها و پیوند مستقیم.',
+    defaultCta: 'مشاهدهٔ این بخش در سایت',
+    defaultUrl: '/whats-new',
   },
 }
 

@@ -292,6 +292,26 @@ export const SITE_PAGES: readonly SitePage[] = [
     fa: { path: '/start', label: 'از اینجا شروع کنید', sub: 'راهنمای پنج‌دقیقه‌ای سایت برای تازه‌واردها' },
     keywords: 'شروع راهنما تازه وارد معرفی start here guide welcome',
   },
+  {
+    key: 'whats-new', searchable: true,
+    fa: { path: '/whats-new', label: 'تازه‌های تاریخ ایران', sub: 'تایملاین زمانی بخش‌ها و امکانات تازه‌افزوده‌شده به سایت' },
+    keywords: 'تازه ها تازه‌های سایت تایملاین جدیدترین امکانات تغییرات whats new changelog timeline',
+  },
+  {
+    key: 'loanwords', searchable: true,
+    fa: { path: '/loanwords', label: 'اطلس جهانی واژه‌های فارسی', sub: 'نقشهٔ تعاملی بیش از ۴۰ واژهٔ فارسی در زبان‌های جهان با ریشه و منبع' },
+    keywords: 'واژه های فارسی اطلس زبان انگلیسی عربی ترکی روسی هندی پردیس شاه مات بازار کاروان loanwords persian words paradise bazaar checkmate',
+  },
+  {
+    key: 'purchasing-power', searchable: true,
+    fa: { path: '/purchasing-power', label: 'ماشین‌حساب قدرت خرید و دستمزد', sub: 'سنجش قیمت کالاها و دستمزد مشاغل در پنج دورهٔ تاریخ ایران' },
+    keywords: 'قدرت خرید دستمزد قیمت نان گوشت دریک درهم عباسی تومان هخامنشی ساسانی صفوی قاجار پهلوی purchasing power wages prices',
+  },
+  {
+    key: 'trade-routes', searchable: true,
+    fa: { path: '/trade-routes', label: 'شبیه‌ساز سفر در راه شاهی و جادهٔ ابریشم', sub: 'محاسبهٔ فرسنگ و زمان سفر با چاپار یا کاروان، کاروان‌سراها و کالاها' },
+    keywords: 'راه شاهی جاده ابریشم چاپار کاروان کاروانسرا شوش سارد نیشابور اصفهان بندرعباس شبیه ساز سفر trade routes royal road silk road',
+  },
 ]
 
 export function sitePage(key: string): SitePage {

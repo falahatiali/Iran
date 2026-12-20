@@ -174,6 +174,25 @@ export const DEFAULT_CAMPAIGNS: readonly DefaultSeed[] = [
     minDaysBetweenSends: 30,
     options: {},
   },
+  {
+    slug: 'feature-spotlight',
+    title: 'این بخش سایت را دیدی؟',
+    templateId: 'feature-spotlight',
+    format: 'classic-gold',
+    enabled: false,
+    subject: 'این بخش تاریخ ایران را دیدی؟ — پیشنهاد ویژهٔ {{week}}',
+    intro: 'در تاریخ ایران بخش‌های تعاملی و خواندنی بسیاری هست که شاید میان ده‌ها صفحه از چشمتان دور مانده باشد. پیشنهاد ۳دقیقه‌ای این هفته را ببینید.',
+    footerNote: 'همهٔ بخش‌های تازهٔ سایت را می‌توانید به ترتیب تاریخ در صفحهٔ «تازه‌های تاریخ ایران» ببینید.',
+    ctaLabel: '',
+    ctaUrl: '',
+    segment: 'all_verified',
+    scheduleKind: 'weekly',
+    scheduleWeekday: 3, // چهارشنبه
+    scheduleHour: 18,
+    scheduleTimezone: 'Asia/Tehran',
+    minDaysBetweenSends: 7,
+    options: { featureSlug: null },
+  },
 ]
 
 function parseOptions(raw: string): CampaignOptions {

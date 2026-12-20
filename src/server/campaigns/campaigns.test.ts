@@ -30,27 +30,27 @@ async function setup(nowMs = Date.UTC(2026, 11, 20, 8, 0, 0)) {
   }
 }
 
-test('seeds all 5 default dynamic campaigns disabled by default', async () => {
+test('seeds all 6 default dynamic campaigns disabled by default', async () => {
   const { svc, store } = await setup()
   try {
     const list = await svc.listCampaigns()
-    assert.equal(list.length, 5)
+    assert.equal(list.length, 6)
     assert.deepEqual(
       list.map((c) => c.slug),
-      ['hafez-fal', 'week-in-history', 'winback-passport', 'poetry-spotlight', 'welcome-tour'],
+      ['hafez-fal', 'week-in-history', 'winback-passport', 'poetry-spotlight', 'welcome-tour', 'feature-spotlight'],
     )
     for (const c of list) {
       assert.equal(c.enabled, false, `campaign ${c.slug} must start disabled`)
     }
     // Idempotent seeding does not duplicate rows
     await svc.ensureSeeded()
-    assert.equal((await svc.listCampaigns()).length, 5)
+    assert.equal((await svc.listCampaigns()).length, 6)
   } finally {
     store.close()
   }
 })
 
-test('all 5 dynamic templates render valid RTL HTML and text with real corpus data and unsubscribe link', async () => {
+test('all 6 dynamic templates render valid RTL HTML and text with real corpus data and unsubscribe link', async () => {
   const { svc, store } = await setup()
   try {
     const list = await svc.listCampaigns()

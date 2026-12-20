@@ -309,6 +309,7 @@ export function Footer() {
  * page; «تماس» opens a letter to the site's address. */
 export const HOME_FOOTER_LINKS = [
   { href: '/explore', label: 'کاوش' },
+  { href: '/whats-new', label: 'تازه‌های سایت' },
   { href: '/about', label: 'دربارهٔ ما' },
   { href: '/about#refs-h', label: 'منابع' },
   { href: '/about#privacy', label: 'حریم خصوصی' },

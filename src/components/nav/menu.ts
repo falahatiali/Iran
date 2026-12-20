@@ -72,8 +72,11 @@ const CULTURE: NavGroup = {
     { title: 'مردم، واژه‌ها و پول', items: [
       page('/women'),
       page('/words'),
+      page('/loanwords', { isNew: true }),
       page('/coins'),
-      page('/monuments', { isNew: true }),
+      page('/purchasing-power', { isNew: true }),
+      page('/trade-routes', { isNew: true }),
+      page('/monuments'),
     ] },
     { title: 'جشن‌ها و جاها', items: [
       page('/festivals'),
@@ -116,6 +119,7 @@ const ME: NavGroup = {
       page('/dilemma'),
       page('/calendar'),
       page('/today/daftar'),
+      page('/whats-new', { isNew: true }),
     ] },
   ],
 }

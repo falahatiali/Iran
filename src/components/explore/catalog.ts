@@ -17,6 +17,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/greeting', label: 'کارت تبریک یلدا و نوروز', hint: 'با بیت حافظ و نام خودت' },
       { href: '/calendar', label: 'تقویم و ساعت', hint: 'تاریخ امروز، مناسبت‌ها و تبدیل تاریخ' },
       { href: '/today/daftar', label: 'دفتر برگ‌های من', hint: 'برگ‌هایی که خوانده‌ای، روز به روز' },
+      { href: '/whats-new', label: 'تازه‌های سایت', hint: 'تایملاین بخش‌های تازه‌افزوده‌شده' },
     ],
   },
   {
@@ -59,6 +60,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/versus', label: 'رویاروی', hint: 'دو فرمانروا را کنار هم بسنج' },
       { href: '/property', label: 'حقوق مالکیت' },
       { href: '/coins', label: 'سکه‌خانه', hint: 'پول ایران، از دریک تا ریال' },
+      { href: '/purchasing-power', label: 'قدرت خرید و دستمزد', hint: 'با دریک و درهم و تومان چه می‌شد خرید؟' },
       { href: '/era/ancient', label: 'ایران باستان', hint: 'دودمان‌های این دوران' },
       { href: '/era/classical', label: 'دوران کلاسیک', hint: 'دودمان‌های این دوران' },
       { href: '/era/medieval', label: 'سده‌های میانه', hint: 'دودمان‌های این دوران' },
@@ -81,6 +83,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، خیام، عطار' },
       { href: '/words', label: 'واژه‌نامهٔ تاریخ', hint: 'ساتراپ، اتابک، تیول، وقف و دیگر واژه‌ها' },
+      { href: '/loanwords', label: 'اطلس واژه‌های فارسی', hint: 'از پردیس تا شاه‌مات در زبان‌های جهان' },
       { href: '/women', label: 'بانوان ایران‌زمین', hint: 'زنان نام‌دار تاریخ ایران، با منبع' },
       { href: '/shahnameh', label: 'شاهنامه' },
       { href: '/cylinder', label: 'استوانهٔ کوروش' },
@@ -94,6 +97,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/monuments', label: 'بناهای سه‌بعدی ایران', hint: 'هشت بنای ماندگار در حالت امروز و بازسازی‌شده' },
       { href: '/heritage', label: 'گنج‌نامهٔ میراث', hint: 'سی اثر جهانی ایران' },
       { href: '/roads', label: 'راه‌ها', hint: 'راه شاهی، راه خراسان و راه ابریشم' },
+      { href: '/trade-routes', label: 'شبیه‌ساز راه شاهی و ابریشم', hint: 'سفر با چاپار یا کاروان، ایستگاه به ایستگاه' },
       { href: '/provinces', label: 'ایران من', hint: '۳۱ استان' },
       { href: '/place/bisotun', label: 'بیستون' },
     ],

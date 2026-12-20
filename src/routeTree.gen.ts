@@ -28,6 +28,7 @@ import { Route as FollowingRouteImport } from './routes/following'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
+import { Route as LoanwordsRouteImport } from './routes/loanwords'
 import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as NotebookRouteImport } from './routes/notebook'
@@ -35,6 +36,7 @@ import { Route as OrderRouteImport } from './routes/order'
 import { Route as PocketRouteImport } from './routes/pocket'
 import { Route as PropertyRouteImport } from './routes/property'
 import { Route as ProvincesRouteImport } from './routes/provinces'
+import { Route as PurchasingPowerRouteImport } from './routes/purchasing-power'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RecordsRouteImport } from './routes/records'
 import { Route as RoadsRouteImport } from './routes/roads'
@@ -42,6 +44,8 @@ import { Route as StartRouteImport } from './routes/start'
 import { Route as SurpriseRouteImport } from './routes/surprise'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as TradeRoutesRouteImport } from './routes/trade-routes'
+import { Route as WhatsNewRouteImport } from './routes/whats-new'
 import { Route as AccountConfirmEmailRouteImport } from './routes/account/confirm-email'
 import { Route as AccountForgotRouteImport } from './routes/account/forgot'
 import { Route as AccountLoginRouteImport } from './routes/account/login'
@@ -381,6 +385,11 @@ const KingsRoute = KingsRouteImport.update({
   path: '/kings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoanwordsRoute = LoanwordsRouteImport.update({
+  id: '/loanwords',
+  path: '/loanwords',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MapgameRoute = MapgameRouteImport.update({
   id: '/mapgame',
   path: '/mapgame',
@@ -416,6 +425,11 @@ const ProvincesRoute = ProvincesRouteImport.update({
   path: '/provinces',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PurchasingPowerRoute = PurchasingPowerRouteImport.update({
+  id: '/purchasing-power',
+  path: '/purchasing-power',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizRoute = QuizRouteImport.update({
   id: '/quiz',
   path: '/quiz',
@@ -449,6 +463,16 @@ const TgRouteRoute = TgRouteRouteImport.update({
 const TimelineRoute = TimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TradeRoutesRoute = TradeRoutesRouteImport.update({
+  id: '/trade-routes',
+  path: '/trade-routes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsNewRoute = WhatsNewRouteImport.update({
+  id: '/whats-new',
+  path: '/whats-new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccountConfirmEmailRoute = AccountConfirmEmailRouteImport.update({
@@ -1701,6 +1725,7 @@ export interface FileRoutesByFullPath {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
@@ -1708,12 +1733,15 @@ export interface FileRoutesByFullPath {
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
+  '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/trade-routes': typeof TradeRoutesRoute
+  '/whats-new': typeof WhatsNewRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -1977,6 +2005,7 @@ export interface FileRoutesByTo {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
@@ -1984,12 +2013,15 @@ export interface FileRoutesByTo {
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
+  '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/trade-routes': typeof TradeRoutesRoute
+  '/whats-new': typeof WhatsNewRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -2256,6 +2288,7 @@ export interface FileRoutesById {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/notebook': typeof NotebookRoute
@@ -2263,12 +2296,15 @@ export interface FileRoutesById {
   '/pocket': typeof PocketRoute
   '/property': typeof PropertyRoute
   '/provinces': typeof ProvincesRoute
+  '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
+  '/trade-routes': typeof TradeRoutesRoute
+  '/whats-new': typeof WhatsNewRoute
   '/account/confirm-email': typeof AccountConfirmEmailRoute
   '/account/forgot': typeof AccountForgotRoute
   '/account/login': typeof AccountLoginRoute
@@ -2536,6 +2572,7 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/loanwords'
     | '/mapgame'
     | '/me'
     | '/notebook'
@@ -2543,12 +2580,15 @@ export interface FileRouteTypes {
     | '/pocket'
     | '/property'
     | '/provinces'
+    | '/purchasing-power'
     | '/quiz'
     | '/records'
     | '/roads'
     | '/start'
     | '/surprise'
     | '/timeline'
+    | '/trade-routes'
+    | '/whats-new'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -2812,6 +2852,7 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/loanwords'
     | '/mapgame'
     | '/me'
     | '/notebook'
@@ -2819,12 +2860,15 @@ export interface FileRouteTypes {
     | '/pocket'
     | '/property'
     | '/provinces'
+    | '/purchasing-power'
     | '/quiz'
     | '/records'
     | '/roads'
     | '/start'
     | '/surprise'
     | '/timeline'
+    | '/trade-routes'
+    | '/whats-new'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -3090,6 +3134,7 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/loanwords'
     | '/mapgame'
     | '/me'
     | '/notebook'
@@ -3097,12 +3142,15 @@ export interface FileRouteTypes {
     | '/pocket'
     | '/property'
     | '/provinces'
+    | '/purchasing-power'
     | '/quiz'
     | '/records'
     | '/roads'
     | '/start'
     | '/surprise'
     | '/timeline'
+    | '/trade-routes'
+    | '/whats-new'
     | '/account/confirm-email'
     | '/account/forgot'
     | '/account/login'
@@ -3369,6 +3417,7 @@ export interface RootRouteChildren {
   HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
+  LoanwordsRoute: typeof LoanwordsRoute
   MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
   NotebookRoute: typeof NotebookRoute
@@ -3376,12 +3425,15 @@ export interface RootRouteChildren {
   PocketRoute: typeof PocketRoute
   PropertyRoute: typeof PropertyRoute
   ProvincesRoute: typeof ProvincesRoute
+  PurchasingPowerRoute: typeof PurchasingPowerRoute
   QuizRoute: typeof QuizRoute
   RecordsRoute: typeof RecordsRoute
   RoadsRoute: typeof RoadsRoute
   StartRoute: typeof StartRoute
   SurpriseRoute: typeof SurpriseRoute
   TimelineRoute: typeof TimelineRoute
+  TradeRoutesRoute: typeof TradeRoutesRoute
+  WhatsNewRoute: typeof WhatsNewRoute
   AccountConfirmEmailRoute: typeof AccountConfirmEmailRoute
   AccountForgotRoute: typeof AccountForgotRoute
   AccountLoginRoute: typeof AccountLoginRoute
@@ -3743,6 +3795,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loanwords': {
+      id: '/loanwords'
+      path: '/loanwords'
+      fullPath: '/loanwords'
+      preLoaderRoute: typeof LoanwordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mapgame': {
       id: '/mapgame'
       path: '/mapgame'
@@ -3792,6 +3851,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProvincesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/purchasing-power': {
+      id: '/purchasing-power'
+      path: '/purchasing-power'
+      fullPath: '/purchasing-power'
+      preLoaderRoute: typeof PurchasingPowerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz': {
       id: '/quiz'
       path: '/quiz'
@@ -3839,6 +3905,20 @@ declare module '@tanstack/react-router' {
       path: '/timeline'
       fullPath: '/timeline'
       preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trade-routes': {
+      id: '/trade-routes'
+      path: '/trade-routes'
+      fullPath: '/trade-routes'
+      preLoaderRoute: typeof TradeRoutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whats-new': {
+      id: '/whats-new'
+      path: '/whats-new'
+      fullPath: '/whats-new'
+      preLoaderRoute: typeof WhatsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/account/confirm-email': {
@@ -5623,6 +5703,7 @@ const rootRouteChildren: RootRouteChildren = {
   HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
+  LoanwordsRoute: LoanwordsRoute,
   MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,
   NotebookRoute: NotebookRoute,
@@ -5630,12 +5711,15 @@ const rootRouteChildren: RootRouteChildren = {
   PocketRoute: PocketRoute,
   PropertyRoute: PropertyRoute,
   ProvincesRoute: ProvincesRoute,
+  PurchasingPowerRoute: PurchasingPowerRoute,
   QuizRoute: QuizRoute,
   RecordsRoute: RecordsRoute,
   RoadsRoute: RoadsRoute,
   StartRoute: StartRoute,
   SurpriseRoute: SurpriseRoute,
   TimelineRoute: TimelineRoute,
+  TradeRoutesRoute: TradeRoutesRoute,
+  WhatsNewRoute: WhatsNewRoute,
   AccountConfirmEmailRoute: AccountConfirmEmailRoute,
   AccountForgotRoute: AccountForgotRoute,
   AccountLoginRoute: AccountLoginRoute,

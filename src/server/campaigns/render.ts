@@ -3,6 +3,7 @@
 import { fa } from '../../lib/format'
 import type { CampaignFormat, CampaignPreview, EmailCampaign } from '../../lib/campaigns'
 import {
+  loadFeatureSpotlightPick,
   loadHafezPick,
   loadPoetrySpotlightPick,
   loadWeekInHistoryPick,
@@ -316,6 +317,50 @@ export function renderCampaignEmail(campaign: EmailCampaign, ctx: RenderContext)
       if (c.meaning) textLines.push(`معنی: ${c.meaning}`)
       textLines.push('')
     }
+  } else if (campaign.templateId === 'feature-spotlight') {
+    const pick = loadFeatureSpotlightPick(campaign.options, now)
+    kicker = `این بخش سایت را دیدی؟ · ${pick.category}`
+    heading = pick.title
+    preheader = pick.subtitle.slice(0, 115)
+    defaultCtaLabel = `مشاهدهٔ «${pick.title}»`
+    defaultCtaPath = pick.path
+    contentNote = `معرفی بخش «${pick.title}» (${pick.path}) — افزوده‌شده در ${pick.jalaliDate}`
+
+    const bulletsHtml = pick.highlights
+      .map(
+        (h) =>
+          `<li style="margin:0 0 8px;font-size:13px;line-height:1.85;color:${theme.text};">${esc(h)}</li>`,
+      )
+      .join('')
+
+    bodyHtml = `
+      <div style="padding:18px 20px;border:1px solid ${theme.cardBorder};border-radius:12px;background:${theme.verseBg};margin-bottom:16px;">
+        <div style="font-size:12px;color:${theme.accent};font-weight:700;margin-bottom:6px;">${esc(pick.category)} · افزوده‌شده در ${esc(pick.jalaliDate)}</div>
+        <div style="font-size:17px;font-weight:900;color:${theme.text};margin-bottom:6px;">${esc(pick.title)}</div>
+        <div style="font-size:13px;font-weight:700;color:${theme.accent};margin-bottom:10px;">${esc(pick.subtitle)}</div>
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.9;color:${theme.text};">${esc(pick.pitch)}</p>
+        <div style="font-size:12px;font-weight:800;color:${theme.muted};margin-bottom:6px;">چرا ارزش ۳ دقیقه وقت گذاشتن را دارد؟</div>
+        <ul style="margin:0;padding:0 18px 0 0;">${bulletsHtml}</ul>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.85;color:${theme.muted};">
+        می‌خواهید ببینید چه بخش‌های تازهٔ دیگری به سایت اضافه شده است؟
+        <a href="${esc(absUrl(ctx.siteUrl, '/whats-new'))}" style="color:${theme.accent};font-weight:700;text-decoration:none;">تایملاین تازه‌های تاریخ ایران را ببینید ←</a>
+      </p>
+    `
+
+    textLines.push(
+      '',
+      `این بخش تاریخ ایران را دیدی؟ — ${pick.title}`,
+      pick.subtitle,
+      '',
+      pick.pitch,
+      '',
+      'ویژگی‌های این بخش:',
+      ...pick.highlights.map((h) => `- ${h}`),
+      '',
+      `نشانی صفحه: ${absUrl(ctx.siteUrl, pick.path)}`,
+      `تایملاین تازه‌های سایت: ${absUrl(ctx.siteUrl, '/whats-new')}`,
+    )
   } else {
     const pick = loadWelcomeTourPick()
     kicker = 'خوش‌آمدگویی'

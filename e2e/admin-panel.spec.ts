@@ -93,7 +93,7 @@ test.describe('the admin panel', () => {
     await expect(nav.locator('a[href="/admin/audience"]')).toHaveCount(0)
   })
 
-  test('the email campaigns studio lists the 5 paused templates, previews live RTL HTML, and saves edits', async ({ page }) => {
+  test('the email campaigns studio lists the 6 paused templates, previews live RTL HTML, and saves edits', async ({ page }) => {
     await asNewVisitor(page)
     await asSuperAdmin(page)
     await page.goto('/admin/campaigns')
@@ -102,7 +102,7 @@ test.describe('the admin panel', () => {
     const studio = page.getByTestId('admin-campaigns')
     await expect(studio.getByRole('heading', { name: 'کمپین‌های ایمیل' })).toBeVisible()
     const tabs = studio.getByRole('tab')
-    await expect(tabs).toHaveCount(5)
+    await expect(tabs).toHaveCount(6)
     await expect(tabs.first()).toContainText('متوقف')
     await expect(studio.locator('iframe[title="پیش‌نمایش ایمیل"]')).toBeVisible()
     await studio.getByLabel('متن آغازین دلخواه (اختیاری)').fill('آغاز هفته با غزلی تازه از دیوان حافظ.')

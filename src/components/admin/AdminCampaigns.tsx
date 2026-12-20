@@ -1,6 +1,7 @@
 /* Admin Email Campaigns Studio (/admin/campaigns):
  * Full control over the 5 dynamic email templates, audience segments, scheduling, live RTL HTML preview,
  * test send, manual run with recipient confirmation, and run history. */
+import { getSpotlightEntries } from '../../data/whatsNew'
 import { useCallback, useEffect, useState } from 'react'
 import {
   CAMPAIGN_FORMATS,
@@ -379,6 +380,24 @@ export function AdminCampaigns() {
                       >
                         <option value="cylinder">منشور کوروش و میراث آزادی (/cylinder)</option>
                         <option value="monuments">بناهای سه‌بعدی ایران (/monuments)</option>
+                      </select>
+                    </div>
+                  )}
+
+                  {draft.templateId === 'feature-spotlight' && (
+                    <div className="adm-camp-field adm-camp-field-full">
+                      <label htmlFor="camp-feature">بخش معرفی‌شده در ایمیل «این بخش سایت را دیدی؟»</label>
+                      <select
+                        id="camp-feature"
+                        value={draft.options.featureSlug ?? ''}
+                        onChange={(e) => patchDraft('options', { ...draft.options, featureSlug: e.target.value || null })}
+                      >
+                        <option value="">چرخش خودکار هفتگی میان بخش‌های برگزیده</option>
+                        {getSpotlightEntries().map((entry) => (
+                          <option key={entry.slug} value={entry.slug}>
+                            {entry.title} ({entry.path})
+                          </option>
+                        ))}
                       </select>
                     </div>
                   )}
