@@ -54,6 +54,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/everyday', label: 'روزگار مردم', hint: 'زندگی روزمرهٔ مردم در هر دوره' },
       { href: '/contemporaries', label: 'هم‌روزگاران', hint: 'ایران و جهان در یک سال' },
       { href: '/kings', label: 'فرمانروایان در یک نگاه' },
+      { href: '/lineage', label: 'شجره‌نامه و شبکهٔ استاد و شاگرد', hint: 'شجره‌نامهٔ دودمان‌ها و زنجیرهٔ دانشمندان و شاعران' },
       { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
       { href: '/king/darius-i', label: 'داریوش بزرگ' },
       { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
@@ -76,6 +77,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/event/28-mordad', label: '۲۸ مرداد ۱۳۳۲' },
       { href: '/event/jashn-2500', label: 'جشن‌های ۲۵۰۰ ساله' },
       { href: '/battle/carrhae', label: 'نبرد حران' },
+      { href: '/battles', label: 'اطلس تاکتیکی نبردهای ایران', hint: 'نقشهٔ مرحله‌به‌مرحلهٔ ۹ نبرد بزرگ از حران تا کرنال' },
     ],
   },
   {
@@ -91,6 +93,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/cylinder', label: 'استوانهٔ کوروش' },
       { href: '/archives', label: 'بایگانی تخت‌جمشید' },
       { href: '/inscriptions', label: 'سنگ‌نبشته‌ها', hint: 'بیستون، کعبهٔ زردشت و دیگر سندهای نوشته' },
+      { href: '/letters', label: 'نامه‌ها و فرمان‌های تاریخ‌ساز', hint: 'از فرمان داریوش و سیاست‌نامه تا امیرکبیر و ستارخان' },
     ],
   },
   {

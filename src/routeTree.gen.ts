@@ -16,6 +16,7 @@ import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ArtsRouteImport } from './routes/arts'
 import { Route as AstronomyRouteImport } from './routes/astronomy'
 import { Route as AtlasRouteImport } from './routes/atlas'
+import { Route as BattlesRouteImport } from './routes/battles'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as ClassroomRouteImport } from './routes/classroom'
 import { Route as CoinsRouteImport } from './routes/coins'
@@ -31,6 +32,8 @@ import { Route as FollowingRouteImport } from './routes/following'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
+import { Route as LettersRouteImport } from './routes/letters'
+import { Route as LineageRouteImport } from './routes/lineage'
 import { Route as LoanwordsRouteImport } from './routes/loanwords'
 import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
@@ -329,6 +332,11 @@ const AtlasRoute = AtlasRouteImport.update({
   path: '/atlas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattlesRoute = BattlesRouteImport.update({
+  id: '/battles',
+  path: '/battles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChistanRoute = ChistanRouteImport.update({
   id: '/chistan',
   path: '/chistan',
@@ -402,6 +410,16 @@ const JourneysRoute = JourneysRouteImport.update({
 const KingsRoute = KingsRouteImport.update({
   id: '/kings',
   path: '/kings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LettersRoute = LettersRouteImport.update({
+  id: '/letters',
+  path: '/letters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LineageRoute = LineageRouteImport.update({
+  id: '/lineage',
+  path: '/lineage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoanwordsRoute = LoanwordsRouteImport.update({
@@ -1737,6 +1755,7 @@ export interface FileRoutesByFullPath {
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
+  '/battles': typeof BattlesRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -1752,6 +1771,8 @@ export interface FileRoutesByFullPath {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/letters': typeof LettersRoute
+  '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
@@ -2021,6 +2042,7 @@ export interface FileRoutesByTo {
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
+  '/battles': typeof BattlesRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -2036,6 +2058,8 @@ export interface FileRoutesByTo {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/letters': typeof LettersRoute
+  '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
@@ -2308,6 +2332,7 @@ export interface FileRoutesById {
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
+  '/battles': typeof BattlesRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -2323,6 +2348,8 @@ export interface FileRoutesById {
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
+  '/letters': typeof LettersRoute
+  '/lineage': typeof LineageRoute
   '/loanwords': typeof LoanwordsRoute
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
@@ -2596,6 +2623,7 @@ export interface FileRouteTypes {
     | '/arts'
     | '/astronomy'
     | '/atlas'
+    | '/battles'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -2611,6 +2639,8 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/letters'
+    | '/lineage'
     | '/loanwords'
     | '/mapgame'
     | '/me'
@@ -2880,6 +2910,7 @@ export interface FileRouteTypes {
     | '/arts'
     | '/astronomy'
     | '/atlas'
+    | '/battles'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -2895,6 +2926,8 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/letters'
+    | '/lineage'
     | '/loanwords'
     | '/mapgame'
     | '/me'
@@ -3166,6 +3199,7 @@ export interface FileRouteTypes {
     | '/arts'
     | '/astronomy'
     | '/atlas'
+    | '/battles'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -3181,6 +3215,8 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/journeys'
     | '/kings'
+    | '/letters'
+    | '/lineage'
     | '/loanwords'
     | '/mapgame'
     | '/me'
@@ -3453,6 +3489,7 @@ export interface RootRouteChildren {
   ArtsRoute: typeof ArtsRoute
   AstronomyRoute: typeof AstronomyRoute
   AtlasRoute: typeof AtlasRoute
+  BattlesRoute: typeof BattlesRoute
   ChistanRoute: typeof ChistanRoute
   ClassroomRoute: typeof ClassroomRoute
   CoinsRoute: typeof CoinsRoute
@@ -3468,6 +3505,8 @@ export interface RootRouteChildren {
   HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
+  LettersRoute: typeof LettersRoute
+  LineageRoute: typeof LineageRoute
   LoanwordsRoute: typeof LoanwordsRoute
   MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
@@ -3763,6 +3802,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AtlasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battles': {
+      id: '/battles'
+      path: '/battles'
+      fullPath: '/battles'
+      preLoaderRoute: typeof BattlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chistan': {
       id: '/chistan'
       path: '/chistan'
@@ -3866,6 +3912,20 @@ declare module '@tanstack/react-router' {
       path: '/kings'
       fullPath: '/kings'
       preLoaderRoute: typeof KingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letters': {
+      id: '/letters'
+      path: '/letters'
+      fullPath: '/letters'
+      preLoaderRoute: typeof LettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lineage': {
+      id: '/lineage'
+      path: '/lineage'
+      fullPath: '/lineage'
+      preLoaderRoute: typeof LineageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loanwords': {
@@ -5771,6 +5831,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArtsRoute: ArtsRoute,
   AstronomyRoute: AstronomyRoute,
   AtlasRoute: AtlasRoute,
+  BattlesRoute: BattlesRoute,
   ChistanRoute: ChistanRoute,
   ClassroomRoute: ClassroomRoute,
   CoinsRoute: CoinsRoute,
@@ -5786,6 +5847,8 @@ const rootRouteChildren: RootRouteChildren = {
   HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
+  LettersRoute: LettersRoute,
+  LineageRoute: LineageRoute,
   LoanwordsRoute: LoanwordsRoute,
   MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,

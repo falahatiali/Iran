@@ -33,6 +33,7 @@ const HISTORY: NavGroup = {
       { href: DYNASTIES_HREF, label: 'دودمان‌ها و فرمانروایان', hint: 'همه، به ترتیب زمان' },
       page('/timeline'),
       page('/kings'),
+      page('/lineage', { isNew: true }),
       page('/civilizations'),
       page('/king/cyrus-ii'),
       page('/king/darius-i'),
@@ -44,6 +45,7 @@ const HISTORY: NavGroup = {
       page('/event/28-mordad'),
       page('/event/jashn-2500'),
       page('/battle/carrhae'),
+      page('/battles', { isNew: true }),
     ] },
     { title: 'دوره‌ها و سال‌ها', items: [
       page('/era/ancient'),
@@ -70,6 +72,7 @@ const CULTURE: NavGroup = {
       page('/nuqal'),
       page('/music', { isNew: true }),
       page('/arts', { isNew: true }),
+      page('/letters', { isNew: true }),
     ] },
     { title: 'مردم، واژه‌ها و پول', items: [
       page('/women'),
