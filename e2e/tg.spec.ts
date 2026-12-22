@@ -50,7 +50,9 @@ test.describe('Telegram Mini App', () => {
   test('the home screen: next festival with a countdown, ways in, dynasties and the day in history', async ({ page }) => {
     await openTg(page)
     await expect(page.locator('.tg-fest-name')).not.toBeEmpty()
-    await expect(page.locator('.tg-count dd')).toHaveCount(4)
+    // a festival that is on today shows «امروز جشن است!» instead of the four countdown numbers, so the test holds on any day
+    await expect(page.locator('.tg-count dd, .tg-fest-live').first()).toBeVisible()
+    if (!(await page.locator('.tg-fest-live').count())) await expect(page.locator('.tg-count dd')).toHaveCount(4)
     await expect(page.locator('.tg-door')).toHaveCount(5)
     await expect(page.locator('.tg-dyn-chip').first()).toBeVisible()
     await expect(page.locator('#today-h')).toBeVisible()
