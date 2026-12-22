@@ -363,6 +363,16 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'تاریخ ایران کنار تاریخ جهان هم زمان ساز هم عصران کوروش ابن سینا حافظ شاه عباس اروپا چین هند sync world history timeline',
   },
   {
+    key: 'cuisine', searchable: true,
+    fa: { path: '/cuisine', label: 'سفره و آشپزخانهٔ تاریخ ایران', sub: '۱۲ خوراک تاریخی از خسرو و ریدگ ساسانی تا رساله‌های صفوی و قاجار با نقشهٔ ادویه‌ها و دستور پخت' },
+    keywords: 'سفره آشپزخانه تاریخ ایران خوراک غذا آشپزی خسرو و ریدگ سکباج فسنجان قورمه سبزی مرصع پلو زعفران پسته انار گلاب cuisine food persian recipes',
+  },
+  {
+    key: 'ancient-games', searchable: true,
+    fa: { path: '/ancient-games', label: 'بازی‌های کهن ایران در مرورگر', sub: 'بازی ۵۸ خانهٔ شهر سوخته، ۴ معمای شترنج ساسانی و رمزنگاری نجومی نرد بزرگمهر در مرورگر' },
+    keywords: 'بازی های کهن ایران شهر سوخته ۵۸ خانه جیرفت شترنج ساسانی شطرنج شاه مات نرد بزرگمهر تاس انوشیروان ancient games shatranj nard 58 holes',
+  },
+  {
     key: 'geometry', searchable: true,
     fa: { path: '/geometry', label: 'کارگاه گره‌چینی و کاشی‌کاری ایرانی', sub: 'طراحی تعاملی شمسهٔ ۶ تا ۱۲ پر و گرهٔ شبه‌بلوری اصفهان با دانلود SVG و PNG' },
     keywords: 'کارگاه گره چینی کاشی کاری ایرانی شمسه هندسه معماری ابوالوفا بوزجانی درب امام اصفهان فیروزه لاجورد geometry girih shamseh tile',

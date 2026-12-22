@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as AncientGamesRouteImport } from './routes/ancient-games'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ArtsRouteImport } from './routes/arts'
 import { Route as AstronomyRouteImport } from './routes/astronomy'
@@ -24,6 +25,7 @@ import { Route as CoinsRouteImport } from './routes/coins'
 import { Route as CompassRouteImport } from './routes/compass'
 import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as CourseRouteImport } from './routes/course'
+import { Route as CuisineRouteImport } from './routes/cuisine'
 import { Route as CuneiformRouteImport } from './routes/cuneiform'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
@@ -319,6 +321,11 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AncientGamesRoute = AncientGamesRouteImport.update({
+  id: '/ancient-games',
+  path: '/ancient-games',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArchivesRoute = ArchivesRouteImport.update({
   id: '/archives',
   path: '/archives',
@@ -377,6 +384,11 @@ const ContributeRoute = ContributeRouteImport.update({
 const CourseRoute = CourseRouteImport.update({
   id: '/course',
   path: '/course',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuisineRoute = CuisineRouteImport.update({
+  id: '/cuisine',
+  path: '/cuisine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CuneiformRoute = CuneiformRouteImport.update({
@@ -1793,6 +1805,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
@@ -1805,6 +1818,7 @@ export interface FileRoutesByFullPath {
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/course': typeof CourseRoute
+  '/cuisine': typeof CuisineRoute
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -2087,6 +2101,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
@@ -2099,6 +2114,7 @@ export interface FileRoutesByTo {
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/course': typeof CourseRoute
+  '/cuisine': typeof CuisineRoute
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -2384,6 +2400,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteRouteWithChildren
   '/tg': typeof TgRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/astronomy': typeof AstronomyRoute
@@ -2396,6 +2413,7 @@ export interface FileRoutesById {
   '/compass': typeof CompassRoute
   '/contribute': typeof ContributeRoute
   '/course': typeof CourseRoute
+  '/cuisine': typeof CuisineRoute
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
@@ -2682,6 +2700,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/tg'
     | '/about'
+    | '/ancient-games'
     | '/archives'
     | '/arts'
     | '/astronomy'
@@ -2694,6 +2713,7 @@ export interface FileRouteTypes {
     | '/compass'
     | '/contribute'
     | '/course'
+    | '/cuisine'
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
@@ -2976,6 +2996,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ancient-games'
     | '/archives'
     | '/arts'
     | '/astronomy'
@@ -2988,6 +3009,7 @@ export interface FileRouteTypes {
     | '/compass'
     | '/contribute'
     | '/course'
+    | '/cuisine'
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
@@ -3272,6 +3294,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/tg'
     | '/about'
+    | '/ancient-games'
     | '/archives'
     | '/arts'
     | '/astronomy'
@@ -3284,6 +3307,7 @@ export interface FileRouteTypes {
     | '/compass'
     | '/contribute'
     | '/course'
+    | '/cuisine'
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
@@ -3569,6 +3593,7 @@ export interface RootRouteChildren {
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   TgRouteRoute: typeof TgRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AncientGamesRoute: typeof AncientGamesRoute
   ArchivesRoute: typeof ArchivesRoute
   ArtsRoute: typeof ArtsRoute
   AstronomyRoute: typeof AstronomyRoute
@@ -3581,6 +3606,7 @@ export interface RootRouteChildren {
   CompassRoute: typeof CompassRoute
   ContributeRoute: typeof ContributeRoute
   CourseRoute: typeof CourseRoute
+  CuisineRoute: typeof CuisineRoute
   CuneiformRoute: typeof CuneiformRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
@@ -3865,6 +3891,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ancient-games': {
+      id: '/ancient-games'
+      path: '/ancient-games'
+      fullPath: '/ancient-games'
+      preLoaderRoute: typeof AncientGamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/archives': {
       id: '/archives'
       path: '/archives'
@@ -3947,6 +3980,13 @@ declare module '@tanstack/react-router' {
       path: '/course'
       fullPath: '/course'
       preLoaderRoute: typeof CourseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuisine': {
+      id: '/cuisine'
+      path: '/cuisine'
+      fullPath: '/cuisine'
+      preLoaderRoute: typeof CuisineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cuneiform': {
@@ -5967,6 +6007,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRouteRoute: AdminRouteRouteWithChildren,
   TgRouteRoute: TgRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AncientGamesRoute: AncientGamesRoute,
   ArchivesRoute: ArchivesRoute,
   ArtsRoute: ArtsRoute,
   AstronomyRoute: AstronomyRoute,
@@ -5979,6 +6020,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompassRoute: CompassRoute,
   ContributeRoute: ContributeRoute,
   CourseRoute: CourseRoute,
+  CuisineRoute: CuisineRoute,
   CuneiformRoute: CuneiformRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,

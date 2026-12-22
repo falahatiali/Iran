@@ -58,6 +58,7 @@ const HISTORY: NavGroup = {
       page('/era/modern'),
       page('/contemporaries'),
       page('/sync', { isNew: true }),
+      page('/myths', { isNew: true }),
       page('/everyday'),
     ] },
   ],
@@ -96,6 +97,7 @@ const CULTURE: NavGroup = {
       page('/greeting'),
       page('/heritage'),
       page('/geometry', { isNew: true }),
+      page('/cuisine', { isNew: true }),
       page('/roads'),
       page('/provinces'),
       page('/atlas'),
@@ -128,6 +130,7 @@ const ME: NavGroup = {
     ] },
     { title: 'هر روز', items: [
       page('/anjoman', { isNew: true }),
+      page('/ancient-games', { isNew: true }),
       page('/chistan'),
       page('/quiz'),
       page('/dilemma'),
