@@ -9,6 +9,7 @@ import {
   type CoinMetal,
   type MuseumCoin,
 } from '../data/coins/museum'
+import { CoinsPage } from '../components/coins/CoinsPage'
 import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/coins')({
@@ -660,6 +661,9 @@ function InteractiveCoinsMuseumPage() {
             <li key={src}>{src}</li>
           ))}
         </ul>
+      </section>
+      <section aria-label="بایگانی زمانی سکه‌ها" className="mt-6">
+        <CoinsPage embedded />
       </section>
     </main>
   )

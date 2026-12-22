@@ -381,7 +381,7 @@ function CapitalsAtlasPage() {
           <p className="text-xs font-bold text-gold">{door.kicker}</p>
           <h2 className="mt-1 text-xl font-extrabold text-ink">پرونده‌های تفصیلی پایتخت‌ها</h2>
           <p className="mt-1 text-xs leading-6 text-ink-soft sm:text-sm">{door.lede.replace('{n}', String(door.entries.length))}</p>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="dr-list mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {door.entries.map((entry) => (
               <Link
                 key={entry.slug}

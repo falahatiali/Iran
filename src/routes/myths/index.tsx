@@ -29,6 +29,7 @@ function MythRadarPage() {
   const [query, setQuery] = useState('')
   const [guesses, setGuesses] = useState<Record<string, MythVerdict>>({})
   const [archiveRevealAll, setArchiveRevealAll] = useState(false)
+  const { door } = Route.useLoaderData()
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -281,6 +282,25 @@ function MythRadarPage() {
             })}
           </div>
         )}
+      </section>
+
+      <section aria-label="پرونده‌های تفصیلی باورها" className="mx-auto max-w-6xl px-4 pt-2 pb-12 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-ink/15 bg-surface/75 p-6">
+          <h2 className="text-xl font-extrabold text-ink">پرونده‌های تفصیلی باورها</h2>
+          <div className="dr-list mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {door.entries.map((entry) => (
+              <Link
+                key={entry.slug}
+                to="/myths/$slug"
+                params={{ slug: entry.slug }}
+                className="rounded-2xl border border-ink/12 bg-canvas/65 p-4 transition hover:border-gold/50"
+              >
+                <p className="text-sm font-extrabold text-ink">{entry.name}</p>
+                <p className="mt-1 text-xs text-ink-soft">{entry.line}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   )
