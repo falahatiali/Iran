@@ -31,6 +31,7 @@ import { Route as DecisionsRouteImport } from './routes/decisions'
 import { Route as EngineeringRouteImport } from './routes/engineering'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FollowingRouteImport } from './routes/following'
+import { Route as GeometryRouteImport } from './routes/geometry'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
 import { Route as KingsRouteImport } from './routes/kings'
@@ -53,6 +54,7 @@ import { Route as RoadsRouteImport } from './routes/roads'
 import { Route as ScriptsRouteImport } from './routes/scripts'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SurpriseRouteImport } from './routes/surprise'
+import { Route as SyncRouteImport } from './routes/sync'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as TradeRoutesRouteImport } from './routes/trade-routes'
@@ -412,6 +414,11 @@ const FollowingRoute = FollowingRouteImport.update({
   path: '/following',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GeometryRoute = GeometryRouteImport.update({
+  id: '/geometry',
+  path: '/geometry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HealthzRoute = HealthzRouteImport.update({
   id: '/healthz',
   path: '/healthz',
@@ -520,6 +527,11 @@ const StartRoute = StartRouteImport.update({
 const SurpriseRoute = SurpriseRouteImport.update({
   id: '/surprise',
   path: '/surprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SyncRoute = SyncRouteImport.update({
+  id: '/sync',
+  path: '/sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TgRouteRoute = TgRouteRouteImport.update({
@@ -1800,6 +1812,7 @@ export interface FileRoutesByFullPath {
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
@@ -1822,6 +1835,7 @@ export interface FileRoutesByFullPath {
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
+  '/sync': typeof SyncRoute
   '/timeline': typeof TimelineRoute
   '/trade-routes': typeof TradeRoutesRoute
   '/whats-new': typeof WhatsNewRoute
@@ -2092,6 +2106,7 @@ export interface FileRoutesByTo {
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
@@ -2114,6 +2129,7 @@ export interface FileRoutesByTo {
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
+  '/sync': typeof SyncRoute
   '/timeline': typeof TimelineRoute
   '/trade-routes': typeof TradeRoutesRoute
   '/whats-new': typeof WhatsNewRoute
@@ -2387,6 +2403,7 @@ export interface FileRoutesById {
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
+  '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
   '/kings': typeof KingsRoute
@@ -2409,6 +2426,7 @@ export interface FileRoutesById {
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
+  '/sync': typeof SyncRoute
   '/timeline': typeof TimelineRoute
   '/trade-routes': typeof TradeRoutesRoute
   '/whats-new': typeof WhatsNewRoute
@@ -2683,6 +2701,7 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/explore'
     | '/following'
+    | '/geometry'
     | '/healthz'
     | '/journeys'
     | '/kings'
@@ -2705,6 +2724,7 @@ export interface FileRouteTypes {
     | '/scripts'
     | '/start'
     | '/surprise'
+    | '/sync'
     | '/timeline'
     | '/trade-routes'
     | '/whats-new'
@@ -2975,6 +2995,7 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/explore'
     | '/following'
+    | '/geometry'
     | '/healthz'
     | '/journeys'
     | '/kings'
@@ -2997,6 +3018,7 @@ export interface FileRouteTypes {
     | '/scripts'
     | '/start'
     | '/surprise'
+    | '/sync'
     | '/timeline'
     | '/trade-routes'
     | '/whats-new'
@@ -3269,6 +3291,7 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/explore'
     | '/following'
+    | '/geometry'
     | '/healthz'
     | '/journeys'
     | '/kings'
@@ -3291,6 +3314,7 @@ export interface FileRouteTypes {
     | '/scripts'
     | '/start'
     | '/surprise'
+    | '/sync'
     | '/timeline'
     | '/trade-routes'
     | '/whats-new'
@@ -3564,6 +3588,7 @@ export interface RootRouteChildren {
   EngineeringRoute: typeof EngineeringRoute
   ExploreRoute: typeof ExploreRoute
   FollowingRoute: typeof FollowingRoute
+  GeometryRoute: typeof GeometryRoute
   HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
   KingsRoute: typeof KingsRoute
@@ -3586,6 +3611,7 @@ export interface RootRouteChildren {
   ScriptsRoute: typeof ScriptsRoute
   StartRoute: typeof StartRoute
   SurpriseRoute: typeof SurpriseRoute
+  SyncRoute: typeof SyncRoute
   TimelineRoute: typeof TimelineRoute
   TradeRoutesRoute: typeof TradeRoutesRoute
   WhatsNewRoute: typeof WhatsNewRoute
@@ -3972,6 +3998,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FollowingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/geometry': {
+      id: '/geometry'
+      path: '/geometry'
+      fullPath: '/geometry'
+      preLoaderRoute: typeof GeometryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/healthz': {
       id: '/healthz'
       path: '/healthz'
@@ -4124,6 +4157,13 @@ declare module '@tanstack/react-router' {
       path: '/surprise'
       fullPath: '/surprise'
       preLoaderRoute: typeof SurpriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sync': {
+      id: '/sync'
+      path: '/sync'
+      fullPath: '/sync'
+      preLoaderRoute: typeof SyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tg': {
@@ -5946,6 +5986,7 @@ const rootRouteChildren: RootRouteChildren = {
   EngineeringRoute: EngineeringRoute,
   ExploreRoute: ExploreRoute,
   FollowingRoute: FollowingRoute,
+  GeometryRoute: GeometryRoute,
   HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
   KingsRoute: KingsRoute,
@@ -5968,6 +6009,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScriptsRoute: ScriptsRoute,
   StartRoute: StartRoute,
   SurpriseRoute: SurpriseRoute,
+  SyncRoute: SyncRoute,
   TimelineRoute: TimelineRoute,
   TradeRoutesRoute: TradeRoutesRoute,
   WhatsNewRoute: WhatsNewRoute,

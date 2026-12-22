@@ -91,3 +91,5 @@ export const COINS: readonly Coin[] = [
     see: [{ href: '/king/reza-shah', label: 'رضاشاه' }, { href: '/dynasty/pahlavis', label: 'پهلوی' }],
   },
 ]
+
+export * from './museum'

@@ -214,7 +214,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   },
   {
     key: 'coins', searchable: true,
-    fa: { path: '/coins', label: 'سکه‌خانه', sub: 'پول ایران، از دریک هخامنشی تا ریال' },
+    fa: { path: '/coins', label: 'موزهٔ تعاملی سکه و مُهر ایران', sub: '۱۲ سکهٔ تاریخی ایران از دریک هخامنشی تا تومان قاجار با نمای دوطرفه و محاسبه‌گر وزن فلز' },
     keywords: 'سکه سکه خانه سکه‌خانه دریک سیگلوس درهم دینار تومان قران ریال پول ایران عباسی ساسانی اشکانی coins daric drachm dinar currency money',
   },
   {
@@ -356,6 +356,16 @@ export const SITE_PAGES: readonly SitePage[] = [
     key: 'decisions', searchable: true,
     fa: { path: '/decisions', label: 'جای شاه و وزیر: شبیه‌ساز تصمیم‌گیری', sub: '۶ دوراهی واقعی تاریخ از داریوش و انوشیروان تا نظام‌الملک، شاه عباس، امیرکبیر و مشروطه' },
     keywords: 'جای شاه و وزیر شبیه ساز تصمیم گیری دوراهی تاریخی داریوش انوشیروان نظام الملک شاه عباس امیرکبیر مشروطه کشورداری decisions simulator',
+  },
+  {
+    key: 'sync', searchable: true,
+    fa: { path: '/sync', label: 'تاریخ ایران کنار تاریخ جهان', sub: 'هم‌زمانی ۲۶۰۰ سالهٔ ایران با اروپا، چین، هند، آمریکا و آفریقا در ۲۴ ایستگاه تاریخی' },
+    keywords: 'تاریخ ایران کنار تاریخ جهان هم زمان ساز هم عصران کوروش ابن سینا حافظ شاه عباس اروپا چین هند sync world history timeline',
+  },
+  {
+    key: 'geometry', searchable: true,
+    fa: { path: '/geometry', label: 'کارگاه گره‌چینی و کاشی‌کاری ایرانی', sub: 'طراحی تعاملی شمسهٔ ۶ تا ۱۲ پر و گرهٔ شبه‌بلوری اصفهان با دانلود SVG و PNG' },
+    keywords: 'کارگاه گره چینی کاشی کاری ایرانی شمسه هندسه معماری ابوالوفا بوزجانی درب امام اصفهان فیروزه لاجورد geometry girih shamseh tile',
   },
   {
     key: 'chapar', searchable: true,
