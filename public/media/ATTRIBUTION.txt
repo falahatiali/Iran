@@ -764,3 +764,5 @@ library/cover-masnavi.{avif,webp}, library/masnavi-konya-{640,960,1280}.{avif,we
 
 library/cover-shams.{avif,webp}, library/shams-sama-{640,960,1280}.{avif,webp}, library/og-shams.jpg
   Custom crimson-gold solar leather book cover and whirling-sama Konya headpiece generated for iiraan.com Divan-e Shams library edition.
+- library/cover-khamseh (avif, webp): plum leather cover with gilt shamseh for Khamseh of Nezami — original artwork generated for this site.
+- library/khamseh-ganjeh (640/960/1280 avif, webp) & library/og-khamseh (jpg): Persian miniature of Haft Peykar pavilions for Khamseh of Nezami — original artwork generated for this site.

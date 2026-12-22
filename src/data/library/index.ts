@@ -18,6 +18,7 @@ import { saadiPaths } from './saadi/paths'
 import { saadiGhazalPaths } from './ghazaliyat/paths'
 import { masnaviSectionPaths } from './masnavi/paths'
 import { shamsGhazalPaths } from './shams/paths'
+import { khamsehSectionPaths } from './khamseh/paths'
 
 export * from './types'
 
@@ -62,5 +63,6 @@ export function librarySitemapPaths(): string[] {
     ...saadiGhazalPaths(),
     ...masnaviSectionPaths(),
     ...shamsGhazalPaths(),
+    ...khamsehSectionPaths(),
   ]
 }

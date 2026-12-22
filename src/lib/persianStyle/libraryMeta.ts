@@ -42,3 +42,14 @@ export function masnaviSectionDescription(d: number, n: number, title: string): 
     `متن کامل بخش ${N} از دفتر ${D} مثنوی معنوی مولانا جلال‌الدین محمد بلخی ${READER}، معنی هر بیت و واژه‌نامهٔ عرفانی.`,
   ])
 }
+
+export function khamsehSectionDescription(g: number, bookTitle: string, n: number, title: string): string {
+  const N = faNum(n)
+  const G = faNum(g)
+  return fitMetaDescription([
+    `متن کامل ${title} از ${bookTitle} (خمسهٔ نظامی گنجوی) ${READER}، معنی هر بیت و واژه‌نامه.`,
+    `${title} از ${bookTitle}، خمسهٔ نظامی گنجوی، با متن کامل، معنی هر بیت و واژه‌نامهٔ ادب پارسی.`,
+    `${title} (${bookTitle} · خمسهٔ نظامی) با متن کامل و معنی هر بیت.`,
+    `متن کامل بخش ${N} از ${bookTitle} (گنج ${G} خمسهٔ نظامی گنجوی) ${READER}، معنی هر بیت و واژه‌نامه.`,
+  ])
+}

@@ -49,7 +49,7 @@ export interface RumiQuickItem {
 }
 
 export interface RumiBookReaderProps {
-  bookKey: 'masnavi' | 'shams'
+  bookKey: 'masnavi' | 'shams' | 'khamseh'
   bookLabel: string
   headingA: string
   headingB: string
@@ -69,6 +69,8 @@ export interface RumiBookReaderProps {
   onSaveBayt?: (baytIndex: number) => void
   searchItems: (query: string) => RumiQuickItem[]
   famousItems: readonly RumiQuickItem[]
+  extractGlossary?: (a: string, b: string) => { word: string; meaning: string }[]
+  analyzeArtistry?: (a: string, b: string, metre: string, rhyme?: string) => string[]
   onClose: () => void
 }
 
@@ -93,6 +95,8 @@ export function RumiBookReader({
   onSaveBayt,
   searchItems,
   famousItems,
+  extractGlossary = extractRumiBaytGlossary,
+  analyzeArtistry = analyzeRumiBaytArtistry,
   onClose,
 }: RumiBookReaderProps) {
   const total = bayts.length
@@ -228,9 +232,9 @@ export function RumiBookReader({
   }
 
   const bayt = bayts[cur]
-  const glossary = useMemo(() => (bayt ? extractRumiBaytGlossary(bayt.l[0], bayt.l[1]) : []), [bayt])
+  const glossary = useMemo(() => (bayt ? extractGlossary(bayt.l[0], bayt.l[1]) : []), [bayt, extractGlossary])
   const words = useMemo(() => glossary.map((g) => g.word), [glossary])
-  const artistry = useMemo(() => (bayt ? analyzeRumiBaytArtistry(bayt.l[0], bayt.l[1], metre, rhyme) : []), [bayt, metre, rhyme])
+  const artistry = useMemo(() => (bayt ? analyzeArtistry(bayt.l[0], bayt.l[1], metre, rhyme) : []), [bayt, metre, rhyme, analyzeArtistry])
   const hits = useMemo(() => searchItems(q), [searchItems, q])
 
   const flash = (what: string) => {
@@ -244,7 +248,7 @@ export function RumiBookReader({
   const copy = async (what: 'text' | 'link') => {
     try {
       await navigator.clipboard.writeText(what === 'text' ? verseShareText(lines, `${cite}، بیت ${faNum(cur + 1)}`, url) : url)
-      track('share', { method: what === 'text' ? 'copy_text' : 'copy_link', content_type: 'bayt', book: `rumi-${bookKey}` })
+      track('share', { method: what === 'text' ? 'copy_text' : 'copy_link', content_type: 'bayt', book: bookKey === 'khamseh' ? 'nezami-khamseh' : `rumi-${bookKey}` })
       flash(what)
     } catch {
       // clipboard blocked
@@ -254,7 +258,7 @@ export function RumiBookReader({
   const card = async () => {
     const blob = await verseCardBlob(lines, `${cite}، بیت ${faNum(cur + 1)}`)
     if (!blob) return
-    track('share', { method: 'image_card', content_type: 'bayt', book: `rumi-${bookKey}` })
+    track('share', { method: 'image_card', content_type: 'bayt', book: bookKey === 'khamseh' ? 'nezami-khamseh' : `rumi-${bookKey}` })
     if (await shareOrDownload(blob, `iiraan-${fileSlug}-bayt-${cur + 1}.png`, `${cite}\n${url}`) === 'downloaded') flash('card')
   }
 

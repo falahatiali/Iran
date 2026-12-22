@@ -266,6 +266,7 @@ import { Route as LibraryHafezQasaidRouteImport } from './routes/library/hafez/q
 import { Route as LibraryHafezQetaatRouteImport } from './routes/library/hafez/qetaat'
 import { Route as LibraryHafezRobaiyatRouteImport } from './routes/library/hafez/robaiyat'
 import { Route as LibraryHafezThemesRouteImport } from './routes/library/hafez/themes'
+import { Route as LibraryKhamsehIndexRouteImport } from './routes/library/khamseh/index'
 import { Route as LibraryKhayyamIndexRouteImport } from './routes/library/khayyam/index'
 import { Route as LibraryKhayyamAboutRouteImport } from './routes/library/khayyam/about'
 import { Route as LibraryKhayyamArabicRouteImport } from './routes/library/khayyam/arabic'
@@ -308,6 +309,7 @@ import { Route as CardCupWeekPubSizeRouteImport } from './routes/card/cup/$week/
 import { Route as CardWhereDayCodeSizeRouteImport } from './routes/card/where/$day/$code/$size'
 import { Route as GreetingCardOccasionVerseDesignRouteImport } from './routes/greeting/card/$occasion/$verse/$design'
 import { Route as CardGreetingOccasionVerseDesignSizeRouteImport } from './routes/card/greeting/$occasion/$verse/$design/$size'
+import { Route as LibraryKhamsehGanjGSectionNRouteImport } from './routes/library/khamseh/ganj/$g/section/$n'
 import { Route as LibraryMasnaviDaftarDSectionNRouteImport } from './routes/library/masnavi/daftar/$d/section/$n'
 
 const IndexRoute = IndexRouteImport.update({
@@ -1596,6 +1598,11 @@ const LibraryHafezThemesRoute = LibraryHafezThemesRouteImport.update({
   path: '/library/hafez/themes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibraryKhamsehIndexRoute = LibraryKhamsehIndexRouteImport.update({
+  id: '/library/khamseh/',
+  path: '/library/khamseh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryKhayyamIndexRoute = LibraryKhayyamIndexRouteImport.update({
   id: '/library/khayyam/',
   path: '/library/khayyam/',
@@ -1815,6 +1822,12 @@ const CardGreetingOccasionVerseDesignSizeRoute =
   CardGreetingOccasionVerseDesignSizeRouteImport.update({
     id: '/card/greeting/$occasion/$verse/$design/$size',
     path: '/card/greeting/$occasion/$verse/$design/$size',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LibraryKhamsehGanjGSectionNRoute =
+  LibraryKhamsehGanjGSectionNRouteImport.update({
+    id: '/library/khamseh/ganj/$g/section/$n',
+    path: '/library/khamseh/ganj/$g/section/$n',
     getParentRoute: () => rootRouteImport,
   } as any)
 const LibraryMasnaviDaftarDSectionNRoute =
@@ -2093,6 +2106,7 @@ export interface FileRoutesByFullPath {
   '/library/ghazaliyat/': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
+  '/library/khamseh/': typeof LibraryKhamsehIndexRoute
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
@@ -2124,6 +2138,7 @@ export interface FileRoutesByFullPath {
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
+  '/library/khamseh/ganj/$g/section/$n': typeof LibraryKhamsehGanjGSectionNRoute
   '/library/masnavi/daftar/$d/section/$n': typeof LibraryMasnaviDaftarDSectionNRoute
 }
 export interface FileRoutesByTo {
@@ -2393,6 +2408,7 @@ export interface FileRoutesByTo {
   '/library/ghazaliyat': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan': typeof LibraryGolestanIndexRoute
   '/library/hafez': typeof LibraryHafezIndexRoute
+  '/library/khamseh': typeof LibraryKhamsehIndexRoute
   '/library/khayyam': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi': typeof LibraryMasnaviIndexRoute
@@ -2424,6 +2440,7 @@ export interface FileRoutesByTo {
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
+  '/library/khamseh/ganj/$g/section/$n': typeof LibraryKhamsehGanjGSectionNRoute
   '/library/masnavi/daftar/$d/section/$n': typeof LibraryMasnaviDaftarDSectionNRoute
 }
 export interface FileRoutesById {
@@ -2696,6 +2713,7 @@ export interface FileRoutesById {
   '/library/ghazaliyat/': typeof LibraryGhazaliyatIndexRoute
   '/library/golestan/': typeof LibraryGolestanIndexRoute
   '/library/hafez/': typeof LibraryHafezIndexRoute
+  '/library/khamseh/': typeof LibraryKhamsehIndexRoute
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
@@ -2727,6 +2745,7 @@ export interface FileRoutesById {
   '/card/where/$day/$code/$size': typeof CardWhereDayCodeSizeRoute
   '/greeting/card/$occasion/$verse/$design': typeof GreetingCardOccasionVerseDesignRoute
   '/card/greeting/$occasion/$verse/$design/$size': typeof CardGreetingOccasionVerseDesignSizeRoute
+  '/library/khamseh/ganj/$g/section/$n': typeof LibraryKhamsehGanjGSectionNRoute
   '/library/masnavi/daftar/$d/section/$n': typeof LibraryMasnaviDaftarDSectionNRoute
 }
 export interface FileRouteTypes {
@@ -3000,6 +3019,7 @@ export interface FileRouteTypes {
     | '/library/ghazaliyat/'
     | '/library/golestan/'
     | '/library/hafez/'
+    | '/library/khamseh/'
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
@@ -3031,6 +3051,7 @@ export interface FileRouteTypes {
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
+    | '/library/khamseh/ganj/$g/section/$n'
     | '/library/masnavi/daftar/$d/section/$n'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -3300,6 +3321,7 @@ export interface FileRouteTypes {
     | '/library/ghazaliyat'
     | '/library/golestan'
     | '/library/hafez'
+    | '/library/khamseh'
     | '/library/khayyam'
     | '/library/mantiq-al-tayr'
     | '/library/masnavi'
@@ -3331,6 +3353,7 @@ export interface FileRouteTypes {
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
+    | '/library/khamseh/ganj/$g/section/$n'
     | '/library/masnavi/daftar/$d/section/$n'
   id:
     | '__root__'
@@ -3602,6 +3625,7 @@ export interface FileRouteTypes {
     | '/library/ghazaliyat/'
     | '/library/golestan/'
     | '/library/hafez/'
+    | '/library/khamseh/'
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
@@ -3633,6 +3657,7 @@ export interface FileRouteTypes {
     | '/card/where/$day/$code/$size'
     | '/greeting/card/$occasion/$verse/$design'
     | '/card/greeting/$occasion/$verse/$design/$size'
+    | '/library/khamseh/ganj/$g/section/$n'
     | '/library/masnavi/daftar/$d/section/$n'
   fileRoutesById: FileRoutesById
 }
@@ -3886,6 +3911,7 @@ export interface RootRouteChildren {
   LibraryGhazaliyatIndexRoute: typeof LibraryGhazaliyatIndexRoute
   LibraryGolestanIndexRoute: typeof LibraryGolestanIndexRoute
   LibraryHafezIndexRoute: typeof LibraryHafezIndexRoute
+  LibraryKhamsehIndexRoute: typeof LibraryKhamsehIndexRoute
   LibraryKhayyamIndexRoute: typeof LibraryKhayyamIndexRoute
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   LibraryMasnaviIndexRoute: typeof LibraryMasnaviIndexRoute
@@ -3917,6 +3943,7 @@ export interface RootRouteChildren {
   CardWhereDayCodeSizeRoute: typeof CardWhereDayCodeSizeRoute
   GreetingCardOccasionVerseDesignRoute: typeof GreetingCardOccasionVerseDesignRoute
   CardGreetingOccasionVerseDesignSizeRoute: typeof CardGreetingOccasionVerseDesignSizeRoute
+  LibraryKhamsehGanjGSectionNRoute: typeof LibraryKhamsehGanjGSectionNRoute
   LibraryMasnaviDaftarDSectionNRoute: typeof LibraryMasnaviDaftarDSectionNRoute
 }
 
@@ -5721,6 +5748,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryHafezThemesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library/khamseh/': {
+      id: '/library/khamseh/'
+      path: '/library/khamseh'
+      fullPath: '/library/khamseh/'
+      preLoaderRoute: typeof LibraryKhamsehIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/khayyam/': {
       id: '/library/khayyam/'
       path: '/library/khayyam'
@@ -6013,6 +6047,13 @@ declare module '@tanstack/react-router' {
       path: '/card/greeting/$occasion/$verse/$design/$size'
       fullPath: '/card/greeting/$occasion/$verse/$design/$size'
       preLoaderRoute: typeof CardGreetingOccasionVerseDesignSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/khamseh/ganj/$g/section/$n': {
+      id: '/library/khamseh/ganj/$g/section/$n'
+      path: '/library/khamseh/ganj/$g/section/$n'
+      fullPath: '/library/khamseh/ganj/$g/section/$n'
+      preLoaderRoute: typeof LibraryKhamsehGanjGSectionNRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library/masnavi/daftar/$d/section/$n': {
@@ -6332,6 +6373,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryGhazaliyatIndexRoute: LibraryGhazaliyatIndexRoute,
   LibraryGolestanIndexRoute: LibraryGolestanIndexRoute,
   LibraryHafezIndexRoute: LibraryHafezIndexRoute,
+  LibraryKhamsehIndexRoute: LibraryKhamsehIndexRoute,
   LibraryKhayyamIndexRoute: LibraryKhayyamIndexRoute,
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   LibraryMasnaviIndexRoute: LibraryMasnaviIndexRoute,
@@ -6364,6 +6406,7 @@ const rootRouteChildren: RootRouteChildren = {
   GreetingCardOccasionVerseDesignRoute: GreetingCardOccasionVerseDesignRoute,
   CardGreetingOccasionVerseDesignSizeRoute:
     CardGreetingOccasionVerseDesignSizeRoute,
+  LibraryKhamsehGanjGSectionNRoute: LibraryKhamsehGanjGSectionNRoute,
   LibraryMasnaviDaftarDSectionNRoute: LibraryMasnaviDaftarDSectionNRoute,
 }
 export const routeTree = rootRouteImport

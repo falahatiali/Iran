@@ -17,6 +17,7 @@ import { BOOKS as SD_BOOKS, SOURCES as SD_SOURCES, SAADI_BOOKS, about as saadiAb
 import { GHAZALIYAT_PATH, saadiGhazalPaths } from './ghazaliyat/paths'
 import { MASNAVI_PATH, masnaviSectionPaths } from './masnavi/paths'
 import { SHAMS_PATH, shamsGhazalPaths } from './shams/paths'
+import { KHAMSEH_PATH, khamsehSectionPaths } from './khamseh/paths'
 import type { BookIndex, Section } from './saadi/types'
 import {
   MANTIQ_GROUPS, MANTIQ_MEANINGS, MANTIQ_SECTIONS, MANTIQ_TOTAL_COUPLETS, hasNotes, legacySection, sectionOf, loadMantiqNotes, loadMantiqText, noteKey, sectionBySlug,
@@ -52,7 +53,7 @@ test('every ready book opens into a real route, with its cover and headpiece on 
     for (const ext of ['avif', 'webp']) assert.ok(publicFile(`${b.cover}.${ext}`), `${b.slug}: missing ${b.cover}.${ext}`)
     assert.ok(publicFile(b.headpiece.src), `${b.slug}: missing ${b.headpiece.src}`)
     for (const part of [...(b.headpiece.srcSet?.split(',') ?? []), ...(b.headpiece.avifSrcSet?.split(',') ?? [])]) assert.ok(publicFile(part.trim().split(' ')[0]), `${b.slug}: missing ${part}`)
-    const src = fs.readFileSync(routeFile(b.href)!, 'utf8') + fs.readFileSync(path.join(root, 'src/components', ({ shahnameh: 'shahnameh/LandingPage.tsx', khayyam: 'library/khayyam/KhayyamPage.tsx', hafez: 'library/hafez/HafezPage.tsx', bustan: 'library/saadi/BookPage.tsx', golestan: 'library/saadi/BookPage.tsx', ghazaliyat: 'library/ghazaliyat/GhazaliyatLandingPage.tsx', masnavi: 'library/masnavi/MasnaviLandingPage.tsx', shams: 'library/shams/ShamsLandingPage.tsx' } as Record<string, string>)[b.slug] ?? 'library/MantiqPage.tsx'), 'utf8')
+    const src = fs.readFileSync(routeFile(b.href)!, 'utf8') + fs.readFileSync(path.join(root, 'src/components', ({ shahnameh: 'shahnameh/LandingPage.tsx', khayyam: 'library/khayyam/KhayyamPage.tsx', hafez: 'library/hafez/HafezPage.tsx', bustan: 'library/saadi/BookPage.tsx', golestan: 'library/saadi/BookPage.tsx', ghazaliyat: 'library/ghazaliyat/GhazaliyatLandingPage.tsx', masnavi: 'library/masnavi/MasnaviLandingPage.tsx', shams: 'library/shams/ShamsLandingPage.tsx', khamseh: 'library/khamseh/KhamsehLandingPage.tsx' } as Record<string, string>)[b.slug] ?? 'library/MantiqPage.tsx'), 'utf8')
     assert.ok(src.includes(`data-book-arrival`), `${b.slug}: the page must mark its arrival element for the opening animation`)
   }
 })
@@ -66,7 +67,7 @@ test('the library hall, the Mantiq page and every Mantiq section are in the site
   assert.ok(paths.has(LIBRARY_PATH))
   assert.ok(paths.has(MANTIQ_PATH))
   assert.ok(paths.has('/shahnameh'))
-  assert.deepEqual(librarySitemapPaths(), [LIBRARY_PATH, MASNAVI_PATH, MANTIQ_PATH, SHAMS_PATH, HAFEZ_PATH, '/library/golestan', '/library/bustan', GHAZALIYAT_PATH, KHAYYAM_PATH, ...MANTIQ_SECTIONS.map((s) => `${MANTIQ_PATH}/${s.slug}`), ...KHAYYAM_PAGES.slice(1), ...HAFEZ_PAGES.slice(1), ...letterPaths(), ...ghazalPaths(), ...montasabPaths(), ...nowruzPaths(), ...saadiPaths(), ...saadiGhazalPaths(), ...masnaviSectionPaths(), ...shamsGhazalPaths()])
+  assert.deepEqual(librarySitemapPaths(), [LIBRARY_PATH, KHAMSEH_PATH, MASNAVI_PATH, MANTIQ_PATH, SHAMS_PATH, HAFEZ_PATH, '/library/golestan', '/library/bustan', GHAZALIYAT_PATH, KHAYYAM_PATH, ...MANTIQ_SECTIONS.map((s) => `${MANTIQ_PATH}/${s.slug}`), ...KHAYYAM_PAGES.slice(1), ...HAFEZ_PAGES.slice(1), ...letterPaths(), ...ghazalPaths(), ...montasabPaths(), ...nowruzPaths(), ...saadiPaths(), ...saadiGhazalPaths(), ...masnaviSectionPaths(), ...shamsGhazalPaths(), ...khamsehSectionPaths()])
   for (const p of [...KHAYYAM_PAGES, ...HAFEZ_PAGES, ghazalPath(1), ghazalPath(GHAZAL_COUNT)]) assert.ok(paths.has(p), p)
   assert.equal(readyBook('shahnameh').href, '/shahnameh')
   assert.ok(SITE_PAGES.some((p) => p.fa.path === LIBRARY_PATH))
