@@ -9,7 +9,7 @@ import { AuthForm } from '../comments/AuthForm'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { Board, TALL, WIDE, diceLeft } from './Board'
-import { Dice } from './Dice'
+import { Dice, OpeningDice } from './Dice'
 import { setSound, soundOn } from './sound'
 import { useTable } from './useTable'
 import './nard.css'
@@ -174,7 +174,12 @@ export function NardTable({ code }: { code: string }) {
   const iWon = over && st.result?.winner === view.seat
 
   const myName = view.seat === -1 ? '' : view.players[view.seat]?.name ?? ''
-  const status = waiting ? 'منتظر حریف' : closed ? 'بازی بسته شد' : over ? 'بازی تمام شد'
+  const op = t.opening
+  const opNames: [string, string] = [view.players[0]?.name ?? 'بازیکن اول', view.players[1]?.name ?? 'بازیکن دوم']
+  const opLine = !op ? '' : op.tie ? 'تاس‌ها برابر شد؛ دوباره می‌اندازند.'
+    : op.winner == null ? 'هر بازیکن یک تاس می‌اندازد…'
+      : `${opNames[op.winner]}${view.seat === op.winner ? ' (تو)' : ''} بیشتر آورد و بازی را شروع می‌کند.`
+  const status = op ? 'تعیین بازیکن اول' : waiting ? 'منتظر حریف' : closed ? 'بازی بسته شد' : over ? 'بازی تمام شد'
     : view.seat === -1 ? `نوبت ${view.players[st.turn]?.name ?? ''}`
       : myTurn ? `${myName} ← نوبت توئه`
         : t.showing ? 'حریف بازی می‌کند…' : `نوبت ${view.players[st.turn]?.name ?? 'حریف'}`
@@ -188,7 +193,7 @@ export function NardTable({ code }: { code: string }) {
     <div className="nd nd-table" dir="rtl">
       <div className="nd-top">
         <Link to="/games/nard" className="nd-back">← تخته‌نرد</Link>
-        <h1 className="nd-status" aria-live="polite">{status}{hint && <small>{hint}</small>}</h1>
+        <h1 className="nd-status" aria-live="polite">{status}{op ? <small>{opLine}</small> : hint && <small>{hint}</small>}</h1>
         <button type="button" className="nd-icon" aria-pressed={sound} aria-label={sound ? 'خاموش‌کردن صدا' : 'روشن‌کردن صدا'} onClick={() => { setSound(!sound); setSoundState(!sound) }}>{sound ? '🔊' : '🔈'}</button>
       </div>
 
@@ -199,14 +204,21 @@ export function NardTable({ code }: { code: string }) {
       {t.notice && <p className="nd-banner">{t.notice}</p>}
 
       <div className="nd-info">
-        <Strip view={view} seat={foe} turn={playing && st.turn === foe} />
-        <Strip view={view} seat={seat as Seat} turn={playing && st.turn === seat} />
+        <Strip view={view} seat={foe} turn={playing && !op && st.turn === foe} />
+        <Strip view={view} seat={seat as Seat} turn={playing && !op && st.turn === seat} />
       </div>
       <div className="nd-stage" dir="ltr">
         <Board viewer={seat as Seat} pieces={t.pieces} legal={legal} selected={sel} moving={t.moving} onSpot={pick} onOff={() => sel != null && play(sel, 'off')} tall={narrow} />
-        <div className="nd-dice-wrap" style={{ ['--dice-x' as string]: diceLeft(narrow ? TALL : WIDE) }}>
+        <div className="nd-dice-wrap" hidden={!!op} style={{ ['--dice-x' as string]: diceLeft(narrow ? TALL : WIDE) }}>
           <Dice show={t.dice} left={left} canRoll={canRoll} onClick={() => void t.send({ type: 'roll' })} />
         </div>
+        {op && (
+          <div className="nd-open" dir="rtl" role="status">
+            <h2>تعیین بازیکن اول</h2>
+            <OpeningDice dice={op.dice} throwKey={op.key} names={opNames} winner={op.winner} />
+            <p>{opLine}</p>
+          </div>
+        )}
         {waiting && (
           <div className="nd-veil" dir="rtl">
             <div className="nd-card">

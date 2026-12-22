@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { act, canEnd, legalNow, newGame, NardError, type NardState } from './game'
+import { act, canEnd, legalNow, newGame, openingFresh, NardError, type NardState } from './game'
 import {
-  CHECKERS, allHome, applyStep, cloneBoard, diceOf, legalSteps, maxPlay, other, outcome, pips, startBoard, stepsFor, validBoard,
+  CHECKERS, allHome, applyStep, cloneBoard, diceOf, legalSteps, maxPlay, other, outcome, own, pips, startBoard, stepsFor, validBoard,
   type Board, type Seat,
 } from './rules'
 
@@ -158,6 +158,36 @@ test('a new game: the higher opening die starts and plays both dice', () => {
   const tie = newGame(() => seq[i++])
   assert.equal(tie.events.length, 2)
   assert.equal(tie.turn, 1)
+})
+
+test('every new game starts from the standard layout, whoever wins the opening throw, and nothing is played before the page sees it', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const g = newGame(seededDie(seed))
+    const std = startBoard()
+    assert.deepEqual(g.board, std)
+    assert.ok(validBoard(g.board))
+    // 15 checkers each, on the standard points (seat 0 on 24, 13, 8, 6; seat 1 mirrored on 1, 12, 17, 19)
+    for (const seat of [0, 1] as const) {
+      let n = 0
+      for (let p = 1; p <= 24; p++) n += own(g.board, seat, p)
+      assert.equal(n, 15)
+    }
+    assert.deepEqual([24, 13, 8, 6].map((p) => own(g.board, 0, p)), [2, 5, 3, 5])
+    assert.deepEqual([1, 12, 17, 19].map((p) => own(g.board, 1, p)), [2, 5, 3, 5])
+    // no step has been taken, no turn counted, and the log begins at the opening throw
+    assert.equal(g.steps.length, 0)
+    assert.deepEqual(g.turns, [0, 0])
+    assert.ok(g.events.every((e) => e.kind === 'open'))
+    assert.equal(g.events[0].n, 1)
+    assert.ok(openingFresh(g))
+  }
+})
+
+test('the opening is no longer "fresh" once the log has moved on past the first turns', () => {
+  const g = newGame(seededDie(3))
+  assert.ok(openingFresh(g))
+  assert.ok(!openingFresh({ ...g, turns: [2, 1] }))
+  assert.ok(!openingFresh({ ...g, events: g.events.map((e) => ({ ...e, n: e.n + 5 })) }))
 })
 
 function playRandom(seed: number): NardState {

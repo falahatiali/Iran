@@ -67,3 +67,18 @@ export function Dice({ show, left, onClick, canRoll }: { show: DiceShow; left: n
     </button>
   )
 }
+
+/** The first throw of a table: one die for each player, each under the player's name. The higher die is marked. */
+export function OpeningDice({ dice, throwKey, names, winner }: { dice: [number, number]; throwKey: number; names: [string, string]; winner: 0 | 1 | null }) {
+  return (
+    <div className="nd-open-dice" data-testid="nard-opening-dice">
+      {([0, 1] as const).map((i) => (
+        <div key={i} className={`nd-open-one${winner === i ? ' is-win' : ''}${winner != null && winner !== i ? ' is-lose' : ''}`}>
+          <div className="nd-dice nd-dice-one"><Cube value={dice[i]} rolling={false} throwKey={throwKey} index={i} used={false} /></div>
+          <b><span className={`nd-swatch nd-swatch-${i}`} aria-hidden="true" /> {names[i]}</b>
+          <small>{fa(dice[i])}</small>
+        </div>
+      ))}
+    </div>
+  )
+}

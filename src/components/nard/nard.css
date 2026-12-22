@@ -179,3 +179,16 @@
 @media (prefers-reduced-motion: reduce) {
   .nd *, .nd { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* the opening throw: «تعیین بازیکن اول» */
+.nd-open { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: .7rem; text-align: center; background: rgba(15, 8, 20, .66); backdrop-filter: blur(2px); border-radius: 1.4rem; padding: 1rem; animation: nd-in .35s ease; }
+.nd-open h2 { font-size: 1.3rem; font-weight: 900; color: var(--gold-2); margin: 0; }
+.nd-open p { margin: 0; font-weight: 800; color: var(--color-ivory); min-block-size: 1.6em; }
+.nd-open-dice { display: flex; gap: clamp(1.4rem, 7vw, 3.4rem); justify-content: center; }
+.nd-open-one { display: grid; justify-items: center; gap: .35rem; transition: opacity .3s, transform .3s; color: var(--color-ivory); }
+.nd-open-one small { font-size: 1.05rem; font-weight: 900; }
+.nd-open-one.is-win { transform: scale(1.1); color: var(--gold-2); }
+.nd-open-one.is-lose { opacity: .55; }
+.nd-dice-one { --s: clamp(44px, 9vw, 66px); pointer-events: none; }
+@media (max-width: 640px) { .nd-open { border-radius: 1rem; } .nd-open h2 { font-size: 1.1rem; } .nd-dice-one { --s: 46px; } }
+.nd-open-one .nd-swatch { display: inline-block; inline-size: .9rem; block-size: .9rem; vertical-align: -.1rem; }

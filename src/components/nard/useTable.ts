@@ -4,8 +4,9 @@
  * line after every show, so a missed event or a dropped connection can cost a jump, never a wrong board. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ArenaView } from '../../lib/arena/types'
-import { boardOf, moveOne, piecesOf, sameBoard, type Piece } from '../../lib/nard/pieces'
-import type { Move } from '../../lib/nard/rules'
+import { openingFresh } from '../../lib/nard/game'
+import { boardOf, moveOne, piecesOf, sameBoard, undoOne, type Piece } from '../../lib/nard/pieces'
+import { startBoard, type Move } from '../../lib/nard/rules'
 import { actArenaTable, getArenaTable, openArenaTable, waitArenaTable } from '../../server/arenaApi'
 import { mutate } from '../comments/call'
 import type { DiceShow } from './Dice'
@@ -30,6 +31,9 @@ export const ERRORS: Record<string, string> = {
 }
 export const say = (code: string) => ERRORS[code] ?? 'کار پیش نرفت. دوباره بزن.'
 const FATAL = new Set(['not_found', 'unauthorized', 'blocked', 'forbidden'])
+/** the opening throw on show: one die for each player; `winner` is set once the higher one is known, `tie` when they match */
+export interface OpeningShow { dice: [number, number]; key: number; tie: boolean; winner: 0 | 1 | null }
+
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
 export function useTable(code: string, enabled: boolean) {
@@ -42,6 +46,7 @@ export function useTable(code: string, enabled: boolean) {
   const [offline, setOffline] = useState(false)
   const [busy, setBusy] = useState(false)
   const [showing, setShowing] = useState(false)
+  const [opening, setOpening] = useState<OpeningShow | null>(null)
 
   const latest = useRef<ArenaView | null>(null)
   const piecesRef = useRef<Piece[]>([])
@@ -52,6 +57,9 @@ export function useTable(code: string, enabled: boolean) {
   const throws = useRef(0)
   const skew = useRef(0)
   const gone = useRef(false)
+  const openingDone = useRef(false)
+  /** the steps shown since the turn's throw, newest last, so «غلط کردم» can put the last checker back where it stood */
+  const stepsShown = useRef<{ seat: 0 | 1; from: number | 'bar'; to: number | 'off'; hit: boolean }[]>([])
 
   const setP = (p: Piece[]) => { piecesRef.current = p; setPieces(p) }
   const lastThrow = (v: ArenaView): [number, number] | null => {
@@ -61,33 +69,63 @@ export function useTable(code: string, enabled: boolean) {
 
   const snap = (v: ArenaView) => {
     setP(piecesOf(v.state.board))
-    const d = lastThrow(v)
+    // a table still waiting for its second player has had no throw yet; the first throw is shown when play begins
+    const d = v.status === 'waiting' ? null : lastThrow(v)
     setDice({ values: d, key: 0, rolling: false })
-    seq.current = v.state.seq
+    // (-1 until the opening has been shown, so that it is not skipped when the table fills)
+    seq.current = v.status === 'waiting' && !openingDone.current ? -1 : v.state.seq
   }
 
   const play = async (v: ArenaView) => {
     const st = v.state
+    const fresh = !openingDone.current && v.status === 'playing' && openingFresh(v.state)
+    if (fresh) {
+      // a new table is shown from its very first position: the throw for the first move, then every move made since
+      openingDone.current = true
+      setP(piecesOf(startBoard())); seq.current = 0; selfMoves.current = 0
+      setDice({ values: null, key: 0, rolling: false })
+      setShown({ ...v, state: { ...v.state, board: startBoard(), turns: [0, 0], phase: 'move', dice: [], left: [], start: null, steps: [] }, legal: [] })
+    } else if (v.status !== 'waiting') openingDone.current = true
     const events = seq.current < 0 ? [] : st.events.filter((e) => e.n > seq.current)
     const gap = events.length > 0 && events[0].n > seq.current + 1
-    if (seq.current < 0 || gap || events.length > 40) { snap(v); selfMoves.current = 0 }
+    if (seq.current < 0 || gap || events.length > 40) { snap(v); selfMoves.current = 0; stepsShown.current = [] }
     else {
       for (const e of events) {
         if (gone.current) return
-        if (e.kind === 'open') { setDice({ values: e.dice, key: ++throws.current, rolling: false }); sounds.dice(); await sleep(1700) }
+        if (e.kind === 'open') {
+          // «تعیین بازیکن اول»: each player throws one die; the higher starts (a tie is thrown again), then the game begins
+          const [x, y] = e.dice
+          setDice({ values: null, key: 0, rolling: false })
+          setOpening({ dice: e.dice, key: ++throws.current, tie: x === y, winner: null }); sounds.dice(); await sleep(1900)
+          if (gone.current) return
+          setOpening({ dice: e.dice, key: throws.current, tie: x === y, winner: x === y ? null : x > y ? 0 : 1 }); await sleep(x === y ? 1500 : 2000)
+          setOpening(null)
+          if (x !== y) { setDice({ values: e.dice, key: ++throws.current, rolling: false }); sounds.dice(); await sleep(1100) }
+        }
         else if (e.kind === 'roll') {
+          stepsShown.current = []
           if (e.seat !== v.seat) await sleep(650)
           setDice({ values: e.dice, key: ++throws.current, rolling: false }); sounds.dice(); await sleep(1250)
         } else if (e.kind === 'move') {
+          stepsShown.current.push({ seat: e.seat, from: e.from, to: e.to, hit: e.hit })
           if (e.seat === v.seat && selfMoves.current > 0) { selfMoves.current--; continue }
           const r = moveOne(piecesRef.current, e.seat, e)
           if (!r) { snap(v); break }
           setP(r.pieces); setMoving(new Set(r.moved)); if (e.hit) sounds.hit(); else sounds.knock()
           await sleep(e.hit ? 520 : 420)
+        } else if (e.kind === 'undo') {
+          // the last step is taken back: that checker goes where it stood, and a checker it hit comes back from the bar
+          const last = stepsShown.current.pop()
+          const r = last ? undoOne(piecesRef.current, last.seat, last) : null
+          if (!r) { snap(v); stepsShown.current = []; break }
+          setP(r.pieces); setMoving(new Set(r.moved)); sounds.knock()
+          await sleep(380)
         } else if (e.kind === 'end') {
+          stepsShown.current = []
           // the other player has handed the turn over: a small chime says it is yours
           if (v.seat !== -1 && e.seat !== v.seat) sounds.turn()
         } else if (e.kind === 'pass') {
+          stepsShown.current = []
           setNotice(e.seat === v.seat ? 'حرکتی نداشتی؛ نوبت به حریف رسید.' : 'حریف حرکتی نداشت؛ نوبت توست.')
           await sleep(1500); setNotice(null)
         }
@@ -174,5 +212,5 @@ export function useTable(code: string, enabled: boolean) {
     }
   }, [busy, code, ingest])
 
-  return { view: shown, pieces, dice, moving, notice, error, offline, busy, showing, send, skew, clearError: () => setError(null) }
+  return { view: shown, pieces, dice, opening, moving, notice, error, offline, busy, showing, send, skew, clearError: () => setError(null) }
 }

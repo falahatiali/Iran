@@ -37,6 +37,54 @@ test('a table link asks a guest to sign in and says what it is', async ({ page }
   await expect(page.locator('.nd-board')).toHaveCount(0)
 })
 
+test('a new table first decides who starts: each player throws a die, the board is the standard layout, then the game begins', async ({ page }) => {
+  await asNewVisitor(page)
+  await registerAndVerify(page, unique('nardopen'), password, 'بازیکن آزمون')
+  await page.goto('/games/nard')
+  await hydrated(page)
+  await page.locator('.nd-modes .nd-card').nth(2).getByRole('button', { name: 'شروع' }).click()
+  await expect(page).toHaveURL(/\/games\/nard\/[a-z0-9]{6,12}$/)
+  // the heading and the two dice, one for each player
+  await expect(page.locator('.nd-open h2')).toHaveText('تعیین بازیکن اول')
+  await expect(page.locator('.nd-status')).toContainText('تعیین بازیکن اول')
+  await expect(page.locator('.nd-open-one')).toHaveCount(2)
+  // nothing has been played yet: both sides at 167 pips, 15 checkers each, no move to take
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  await expect(page.locator('.nd-strip-n b').filter({ hasText: '۱۶۷' })).toHaveCount(2)
+  await expect(page.locator('.nd-sr')).toHaveCount(0)
+  // then the opening is over and the game begins
+  await expect(page.locator('.nd-open')).toHaveCount(0, { timeout: 20_000 })
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+})
+
+test('«غلط کردم» puts the last checker back exactly where it stood', async ({ page }) => {
+  await asNewVisitor(page)
+  await registerAndVerify(page, unique('nardundo'), password, 'بازیکن آزمون')
+  await page.goto('/games/nard')
+  await hydrated(page)
+  await page.locator('.nd-modes .nd-card').nth(2).getByRole('button', { name: 'شروع' }).click()
+  await expect(page.locator('.nd-board')).toBeVisible()
+  const layout = () => page.locator('.nd-board .nd-chk').evaluateAll((els) => els.map((e) => (e as SVGElement).style.transform).sort().join('|'))
+  // wait for the opening, then for our turn
+  await expect(page.locator('.nd-open')).toHaveCount(0, { timeout: 25_000 })
+  for (let i = 0; i < 30 && !(await page.locator('.nd-undo').isEnabled().catch(() => false)); i++) {
+    if (!(await playOne(page))) await page.waitForTimeout(500)
+    await page.waitForTimeout(600)
+  }
+  await expect(page.locator('.nd-undo')).toBeEnabled()
+  const after = await layout()
+  await page.locator('.nd-undo').click()
+  await page.waitForTimeout(1200)
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  expect(await layout()).not.toBe(after)
+  // what the page shows after the step back is what a fresh look at the server's board shows: nothing scrambled
+  const settled = await layout()
+  await page.reload()
+  await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
+  // (a look in the table's first turns shows the opening again, so give its moves time to be played)
+  await expect.poll(layout, { timeout: 40_000 }).toBe(settled)
+})
+
 test('a reader plays the computer, moves from the keyboard list, and gives the game up', async ({ page }) => {
   await asNewVisitor(page)
   await registerAndVerify(page, unique('nard'), password, 'بازیکن آزمون')

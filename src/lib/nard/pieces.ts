@@ -50,3 +50,23 @@ export function moveOne(pieces: Piece[], seat: Seat, m: Pick<Move, 'from' | 'to'
   next[mover].at = m.to
   return { pieces: next, moved }
 }
+
+/** Take one step back: the checker that stands at `to` goes back to `from`, and if that step hit a checker, that one
+ * leaves the bar and stands at `to` again. Returns null when the picture does not hold what the step left behind. */
+export function undoOne(pieces: Piece[], seat: Seat, m: Pick<Move, 'from' | 'to'> & { hit: boolean }): { pieces: Piece[]; moved: string[] } | null {
+  let mover = -1
+  for (let i = pieces.length - 1; i >= 0; i--) if (pieces[i].seat === seat && pieces[i].at === m.to) { mover = i; break }
+  if (mover === -1) return null
+  const next = pieces.map((p) => ({ ...p }))
+  const moved = [next[mover].id]
+  if (m.hit && m.to !== 'off') {
+    const foe = other(seat)
+    let h = -1
+    for (let i = next.length - 1; i >= 0; i--) if (next[i].seat === foe && next[i].at === 'bar') { h = i; break }
+    if (h === -1) return null
+    next[h].at = m.to
+    moved.push(next[h].id)
+  }
+  next[mover].at = m.from
+  return { pieces: next, moved }
+}

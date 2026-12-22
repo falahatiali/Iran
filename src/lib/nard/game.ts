@@ -153,3 +153,9 @@ export function act(state: NardState, seat: Seat, a: NardAction, die: () => numb
 export function sound(s: NardState): boolean {
   return !!s && validBoard(s.board) && (s.turn === 0 || s.turn === 1)
 }
+
+/** Is this still the first turn or two of a table whose log begins at its very first event (the opening throw)? Then the
+ * page can show the whole opening: the throw for the first move and the moves made since, from the standard layout. */
+export function openingFresh(s: NardState): boolean {
+  return s.turns[0] + s.turns[1] <= 1 && s.events.length > 0 && s.events[0].n === 1 && s.events[0].kind === 'open'
+}

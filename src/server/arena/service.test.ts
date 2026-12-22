@@ -8,6 +8,8 @@ import { test } from 'node:test'
 import { AppError } from '../comments/errors'
 import { openStore } from '../comments/storage/sqlite/client'
 import { IDLE_MINUTES } from '../../lib/arena/types'
+import { openingFresh } from '../../lib/nard/game'
+import { applyStep, startBoard } from '../../lib/nard/rules'
 import { createArena, weekStart, type Player } from './service'
 import { arenaStore } from './store'
 
@@ -171,6 +173,22 @@ test('a game given up early earns nothing; a later one earns a plain win; the sa
     awards.push(res.players[1]?.award ?? -1)
   }
   assert.deepEqual(awards, [10, 10, 10, 0])
+})
+
+test('a new computer table keeps its whole opening in the log, from the standard layout, so the page can show it', async () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const s = await setup(seed)
+    const a = await s.user('a')
+    const t = await s.arena.create(a, { game: 'nard', mode: 'bot', level: 1 })
+    const ev = t.state.events
+    assert.equal(ev[0].n, 1)
+    assert.equal(ev[0].kind, 'open')
+    assert.ok(openingFresh(t.state))
+    // whoever won the throw, the log from event 1 replayed on the standard layout gives the table's board
+    let b = startBoard()
+    for (const e of ev) if (e.kind === 'move') b = applyStep(b, e.seat, { from: e.from, to: e.to, die: e.die })
+    assert.deepEqual(b, t.state.board)
+  }
 })
 
 test('a computer table: it answers at once, plays legal turns to the end, and pays by strength', async () => {
