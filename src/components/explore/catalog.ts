@@ -79,6 +79,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/event/jashn-2500', label: 'جشن‌های ۲۵۰۰ ساله' },
       { href: '/battle/carrhae', label: 'نبرد حران' },
       { href: '/battles', label: 'اطلس تاکتیکی نبردهای ایران', hint: 'نقشهٔ مرحله‌به‌مرحلهٔ ۹ نبرد بزرگ از حران تا کرنال' },
+      { href: '/decisions', label: 'جای شاه و وزیر', hint: 'شبیه‌ساز ۶ دوراهی واقعی تاریخ ایران' },
     ],
   },
   {
@@ -95,6 +96,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/archives', label: 'بایگانی تخت‌جمشید' },
       { href: '/inscriptions', label: 'سنگ‌نبشته‌ها', hint: 'بیستون، کعبهٔ زردشت و دیگر سندهای نوشته' },
       { href: '/letters', label: 'نامه‌ها و فرمان‌های تاریخ‌ساز', hint: 'از فرمان داریوش و سیاست‌نامه تا امیرکبیر و ستارخان' },
+      { href: '/scripts', label: 'کتیبه‌نگار خط ایرانی', hint: 'میخی، پهلوی، اوستایی، کوفی و نستعلیق' },
     ],
   },
   {
@@ -104,6 +106,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/heritage', label: 'گنج‌نامهٔ میراث', hint: 'سی اثر جهانی ایران' },
       { href: '/roads', label: 'راه‌ها', hint: 'راه شاهی، راه خراسان و راه ابریشم' },
       { href: '/trade-routes', label: 'شبیه‌ساز راه شاهی و ابریشم', hint: 'سفر با چاپار یا کاروان، ایستگاه به ایستگاه' },
+      { href: '/chapar', label: 'چاپارخانه', hint: 'مقایسهٔ سرعت پیک، کاروان و کالسکه در ۶ مسیر' },
       { href: '/engineering', label: 'مهندسی بومی ایران', hint: 'برش تعاملی قنات، بادگیر، یخچال، آسباد و شوشتر' },
       { href: '/astronomy', label: 'آزمایشگاه علم و نجوم ایرانی', hint: 'شعاع زمین بیرونی، اسطرلاب و تقویم جلالی خیام' },
       { href: '/provinces', label: 'ایران من', hint: '۳۱ استان' },

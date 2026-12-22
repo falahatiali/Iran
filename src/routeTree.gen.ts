@@ -17,6 +17,7 @@ import { Route as ArtsRouteImport } from './routes/arts'
 import { Route as AstronomyRouteImport } from './routes/astronomy'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as BattlesRouteImport } from './routes/battles'
+import { Route as ChaparRouteImport } from './routes/chapar'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as ClassroomRouteImport } from './routes/classroom'
 import { Route as CoinsRouteImport } from './routes/coins'
@@ -26,6 +27,7 @@ import { Route as CourseRouteImport } from './routes/course'
 import { Route as CuneiformRouteImport } from './routes/cuneiform'
 import { Route as CylinderRouteImport } from './routes/cylinder'
 import { Route as DariusRouteImport } from './routes/darius'
+import { Route as DecisionsRouteImport } from './routes/decisions'
 import { Route as EngineeringRouteImport } from './routes/engineering'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as FollowingRouteImport } from './routes/following'
@@ -48,6 +50,7 @@ import { Route as PurchasingPowerRouteImport } from './routes/purchasing-power'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RecordsRouteImport } from './routes/records'
 import { Route as RoadsRouteImport } from './routes/roads'
+import { Route as ScriptsRouteImport } from './routes/scripts'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SurpriseRouteImport } from './routes/surprise'
 import { Route as TgRouteRouteImport } from './routes/tg/route'
@@ -339,6 +342,11 @@ const BattlesRoute = BattlesRouteImport.update({
   path: '/battles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChaparRoute = ChaparRouteImport.update({
+  id: '/chapar',
+  path: '/chapar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChistanRoute = ChistanRouteImport.update({
   id: '/chistan',
   path: '/chistan',
@@ -382,6 +390,11 @@ const CylinderRoute = CylinderRouteImport.update({
 const DariusRoute = DariusRouteImport.update({
   id: '/darius',
   path: '/darius',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionsRoute = DecisionsRouteImport.update({
+  id: '/decisions',
+  path: '/decisions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EngineeringRoute = EngineeringRouteImport.update({
@@ -492,6 +505,11 @@ const RecordsRoute = RecordsRouteImport.update({
 const RoadsRoute = RoadsRouteImport.update({
   id: '/roads',
   path: '/roads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScriptsRoute = ScriptsRouteImport.update({
+  id: '/scripts',
+  path: '/scripts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StartRoute = StartRouteImport.update({
@@ -1768,6 +1786,7 @@ export interface FileRoutesByFullPath {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -1777,6 +1796,7 @@ export interface FileRoutesByFullPath {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
@@ -1799,6 +1819,7 @@ export interface FileRoutesByFullPath {
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
+  '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
@@ -2057,6 +2078,7 @@ export interface FileRoutesByTo {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -2066,6 +2088,7 @@ export interface FileRoutesByTo {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
@@ -2088,6 +2111,7 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
+  '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
@@ -2349,6 +2373,7 @@ export interface FileRoutesById {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
   '/coins': typeof CoinsRoute
@@ -2358,6 +2383,7 @@ export interface FileRoutesById {
   '/cuneiform': typeof CuneiformRoute
   '/cylinder': typeof CylinderRoute
   '/darius': typeof DariusRoute
+  '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
   '/following': typeof FollowingRoute
@@ -2380,6 +2406,7 @@ export interface FileRoutesById {
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
   '/roads': typeof RoadsRoute
+  '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
   '/surprise': typeof SurpriseRoute
   '/timeline': typeof TimelineRoute
@@ -2642,6 +2669,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/chapar'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -2651,6 +2679,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/decisions'
     | '/engineering'
     | '/explore'
     | '/following'
@@ -2673,6 +2702,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/records'
     | '/roads'
+    | '/scripts'
     | '/start'
     | '/surprise'
     | '/timeline'
@@ -2931,6 +2961,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/chapar'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -2940,6 +2971,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/decisions'
     | '/engineering'
     | '/explore'
     | '/following'
@@ -2962,6 +2994,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/records'
     | '/roads'
+    | '/scripts'
     | '/start'
     | '/surprise'
     | '/timeline'
@@ -3222,6 +3255,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/chapar'
     | '/chistan'
     | '/classroom'
     | '/coins'
@@ -3231,6 +3265,7 @@ export interface FileRouteTypes {
     | '/cuneiform'
     | '/cylinder'
     | '/darius'
+    | '/decisions'
     | '/engineering'
     | '/explore'
     | '/following'
@@ -3253,6 +3288,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/records'
     | '/roads'
+    | '/scripts'
     | '/start'
     | '/surprise'
     | '/timeline'
@@ -3514,6 +3550,7 @@ export interface RootRouteChildren {
   AstronomyRoute: typeof AstronomyRoute
   AtlasRoute: typeof AtlasRoute
   BattlesRoute: typeof BattlesRoute
+  ChaparRoute: typeof ChaparRoute
   ChistanRoute: typeof ChistanRoute
   ClassroomRoute: typeof ClassroomRoute
   CoinsRoute: typeof CoinsRoute
@@ -3523,6 +3560,7 @@ export interface RootRouteChildren {
   CuneiformRoute: typeof CuneiformRoute
   CylinderRoute: typeof CylinderRoute
   DariusRoute: typeof DariusRoute
+  DecisionsRoute: typeof DecisionsRoute
   EngineeringRoute: typeof EngineeringRoute
   ExploreRoute: typeof ExploreRoute
   FollowingRoute: typeof FollowingRoute
@@ -3545,6 +3583,7 @@ export interface RootRouteChildren {
   QuizRoute: typeof QuizRoute
   RecordsRoute: typeof RecordsRoute
   RoadsRoute: typeof RoadsRoute
+  ScriptsRoute: typeof ScriptsRoute
   StartRoute: typeof StartRoute
   SurpriseRoute: typeof SurpriseRoute
   TimelineRoute: typeof TimelineRoute
@@ -3835,6 +3874,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BattlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chapar': {
+      id: '/chapar'
+      path: '/chapar'
+      fullPath: '/chapar'
+      preLoaderRoute: typeof ChaparRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chistan': {
       id: '/chistan'
       path: '/chistan'
@@ -3896,6 +3942,13 @@ declare module '@tanstack/react-router' {
       path: '/darius'
       fullPath: '/darius'
       preLoaderRoute: typeof DariusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decisions': {
+      id: '/decisions'
+      path: '/decisions'
+      fullPath: '/decisions'
+      preLoaderRoute: typeof DecisionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/engineering': {
@@ -4050,6 +4103,13 @@ declare module '@tanstack/react-router' {
       path: '/roads'
       fullPath: '/roads'
       preLoaderRoute: typeof RoadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scripts': {
+      id: '/scripts'
+      path: '/scripts'
+      fullPath: '/scripts'
+      preLoaderRoute: typeof ScriptsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/start': {
@@ -5872,6 +5932,7 @@ const rootRouteChildren: RootRouteChildren = {
   AstronomyRoute: AstronomyRoute,
   AtlasRoute: AtlasRoute,
   BattlesRoute: BattlesRoute,
+  ChaparRoute: ChaparRoute,
   ChistanRoute: ChistanRoute,
   ClassroomRoute: ClassroomRoute,
   CoinsRoute: CoinsRoute,
@@ -5881,6 +5942,7 @@ const rootRouteChildren: RootRouteChildren = {
   CuneiformRoute: CuneiformRoute,
   CylinderRoute: CylinderRoute,
   DariusRoute: DariusRoute,
+  DecisionsRoute: DecisionsRoute,
   EngineeringRoute: EngineeringRoute,
   ExploreRoute: ExploreRoute,
   FollowingRoute: FollowingRoute,
@@ -5903,6 +5965,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizRoute: QuizRoute,
   RecordsRoute: RecordsRoute,
   RoadsRoute: RoadsRoute,
+  ScriptsRoute: ScriptsRoute,
   StartRoute: StartRoute,
   SurpriseRoute: SurpriseRoute,
   TimelineRoute: TimelineRoute,

@@ -47,6 +47,8 @@ const HISTORY: NavGroup = {
       page('/event/jashn-2500'),
       page('/battle/carrhae'),
       page('/battles', { isNew: true }),
+      page('/decisions', { isNew: true }),
+      page('/capitals', { isNew: true }),
     ] },
     { title: 'دوره‌ها و سال‌ها', items: [
       page('/era/ancient'),
@@ -74,6 +76,7 @@ const CULTURE: NavGroup = {
       page('/music', { isNew: true }),
       page('/arts', { isNew: true }),
       page('/letters', { isNew: true }),
+      page('/scripts', { isNew: true }),
     ] },
     { title: 'مردم، واژه‌ها و پول', items: [
       page('/women'),
@@ -82,6 +85,7 @@ const CULTURE: NavGroup = {
       page('/coins'),
       page('/purchasing-power', { isNew: true }),
       page('/trade-routes', { isNew: true }),
+      page('/chapar', { isNew: true }),
       page('/engineering', { isNew: true }),
       page('/astronomy', { isNew: true }),
       page('/monuments'),
