@@ -1,0 +1,107 @@
+/* «پروندهٔ شاهنامه» and «راه خون». Loaded only with those pages. */
+.par { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+.par-crumb { font-size: .85rem; color: rgb(247 238 216 / .6); }
+.par-crumb a:hover { color: var(--color-gold-bright, #f2d68b); }
+.par-head { margin-top: 1.5rem; padding: 2rem 1.25rem; border-radius: 1.5rem; text-align: center; background: linear-gradient(180deg, rgb(7 13 31 / .55), rgb(42 15 18 / .5)); }
+.par-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .2em; color: var(--shn-gold, #e4c36a); }
+.par-name { margin-top: .5rem; font-size: clamp(2.4rem, 9vw, 4rem); font-weight: 900; line-height: 1.3; color: var(--color-gold-bright, #f2d68b); }
+.par-role { margin-top: .4rem; color: rgb(247 238 216 / .85); }
+.par-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .4rem 1.3rem; border-radius: 999px;
+  border: 1px solid rgb(228 195 106 / .5); color: var(--color-gold-bright, #f2d68b); font-weight: 800; font-size: .92rem;
+}
+.par-btn:hover, .par-btn:focus-visible { background: rgb(228 195 106 / .14); }
+.par-btn.is-gold { background: linear-gradient(180deg, #f0d78a, #c9a227); color: #1a1406; border-color: transparent; }
+.par-btn[disabled] { opacity: .45; }
+.par-actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+.par-tiles { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+.par-tile { padding: 1rem; border-radius: 1rem; text-align: center; border: 1px solid rgb(228 195 106 / .28); background: rgb(7 13 31 / .5); }
+.par-tile dd { font-size: 1.7rem; font-weight: 900; color: var(--color-gold-bright, #f2d68b); }
+.par-tile dt { margin-top: .15rem; font-size: .8rem; color: rgb(247 238 216 / .7); }
+
+.par-sec { margin-top: 3rem; }
+.par-sec > h2 { font-size: clamp(1.4rem, 4.4vw, 1.9rem); font-weight: 900; color: var(--color-gold-bright, #f2d68b); }
+.par-layer { display: inline-block; margin-bottom: .35rem; padding: .1rem .7rem; border-radius: 999px; font-size: .7rem; font-weight: 800; border: 1px solid rgb(127 209 199 / .5); color: #9fe0d6; }
+.par-layer.is-kin { border-color: rgb(228 195 106 / .5); color: var(--shn-gold, #e4c36a); }
+.par-layer.is-view { border-color: rgb(196 42 50 / .65); color: #f0a0a4; }
+.par-p { margin-top: .7rem; line-height: 2; color: rgb(247 238 216 / .88); }
+.par-small { margin-top: .7rem; font-size: .8rem; line-height: 1.9; color: rgb(247 238 216 / .62); }
+
+.par-bars { margin-top: 1rem; display: grid; gap: .35rem; }
+.par-bar { display: grid; grid-template-columns: minmax(6.5rem, 11rem) 1fr; align-items: center; gap: .6rem; min-height: 2.75rem; font-size: .9rem; }
+.par-bar:hover span:first-child { color: var(--color-gold-bright, #f2d68b); }
+.par-bar i { display: block; min-inline-size: 2.2rem; padding: .1rem .5rem; border-radius: 999px; font-style: normal; font-size: .78rem; font-weight: 800; color: #1a1406; background: linear-gradient(90deg, #c9a227, #f0d78a); }
+
+/* the strip of forefathers: beads on one thread */
+.par-line { margin-top: 1rem; display: flex; gap: 0; overflow-x: auto; padding: .4rem .2rem 1rem; scrollbar-width: thin; }
+.par-line li { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; min-inline-size: 6.2rem; padding-inline: .3rem; text-align: center; }
+.par-line li + li::before { content: ""; position: absolute; top: 1.35rem; inset-inline-start: -50%; inline-size: 100%; block-size: 2px; background: linear-gradient(90deg, rgb(228 195 106 / .15), rgb(228 195 106 / .7)); z-index: 0; }
+.par-bead { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .3rem .9rem; border-radius: 999px; background: #2a0f12; border: 2px solid #c9a24b; font-weight: 800; color: #f7eed8; white-space: nowrap; }
+a.par-bead:hover, a.par-bead:focus-visible { background: #4a1a1f; }
+.par-bead.is-self { background: linear-gradient(180deg, #f0d78a, #c9a227); color: #1a1406; }
+.par-tie { margin-top: .35rem; font-size: .72rem; color: rgb(247 238 216 / .7); }
+.par-src { font-size: .7rem; color: #9fe0d6; text-decoration: underline; text-underline-offset: 3px; }
+.par-src.is-oral { color: rgb(247 238 216 / .5); text-decoration: none; }
+
+.par-chips { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.par-chip { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .3rem .95rem; border-radius: 999px; border: 1px solid rgb(228 195 106 / .35); font-size: .9rem; }
+.par-chip:hover, .par-chip:focus-visible { background: rgb(228 195 106 / .12); }
+.par-chip small { color: rgb(247 238 216 / .6); font-size: .74rem; }
+
+.par-dad { margin-top: 1.2rem; display: grid; gap: 1rem; counter-reset: dad; }
+.par-dad > li { counter-increment: dad; padding: 1.1rem 1.1rem 1.2rem; border-radius: 1.1rem; background: var(--shn-paper, #f4e6c4); color: var(--shn-ink, #2a1708); box-shadow: inset 0 0 0 1px #c9a24b, inset 0 0 0 5px var(--shn-paper, #f4e6c4), inset 0 0 0 6px rgb(201 162 75 / .5); }
+.par-dad h3 { font-size: 1.15rem; font-weight: 900; }
+.par-dad h3::before { content: counter(dad, persian) " · "; color: #9a2026; }
+.par-dad p { margin-top: .5rem; line-height: 2; }
+.par-quote { margin-top: .7rem; display: grid; gap: .3rem; }
+.par-quote a { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1.2rem; padding: .45rem .7rem; border-radius: .6rem; background: rgb(42 23 8 / .06); font-weight: 700; text-align: center; }
+.par-quote a:hover, .par-quote a:focus-visible { background: rgb(201 162 75 / .28); }
+@media (max-width: 30rem) { .par-quote a { grid-template-columns: 1fr; } }
+.par-view { margin-top: .8rem; padding: .6rem .8rem; border-inline-start: 3px solid #9a2026; background: rgb(154 32 38 / .07); font-size: .92rem; }
+.par-view b { display: block; font-size: .72rem; color: #9a2026; }
+
+/* the roster */
+.par-roster { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; }
+.par-card { display: block; min-height: 2.75rem; padding: .8rem .9rem; border-radius: 1rem; border: 1px solid rgb(228 195 106 / .28); background: rgb(7 13 31 / .5); }
+.par-card:hover, .par-card:focus-visible { border-color: rgb(228 195 106 / .7); }
+.par-card b { display: block; font-size: 1.05rem; color: var(--color-gold-bright, #f2d68b); }
+.par-card span { display: block; margin-top: .15rem; font-size: .76rem; color: rgb(247 238 216 / .65); }
+
+/* story mode: one fact at a time, full screen */
+.par-show { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4.5rem 1.25rem 6rem; text-align: center; color: #f7eed8;
+  background: radial-gradient(120% 80% at 50% 0%, #4a1a1f, #1a0b10 55%, #070d1f); }
+.par-show::before { content: ""; position: absolute; inset: .7rem; border: 1px solid rgb(228 195 106 / .45); border-radius: 1rem; box-shadow: inset 0 0 0 5px rgb(7 13 31 / .4), inset 0 0 0 6px rgb(228 195 106 / .22); pointer-events: none; }
+.par-show-body { max-width: 44rem; animation: par-rise .7s ease both; }
+@keyframes par-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .par-show-body { animation: none; } }
+.par-show-big { margin-top: .9rem; font-size: clamp(1.9rem, 7.5vw, 3.8rem); font-weight: 900; line-height: 1.5; color: var(--color-gold-bright, #f2d68b); }
+.par-show-small { margin-top: 1rem; font-size: clamp(1rem, 3.4vw, 1.35rem); line-height: 2.1; color: rgb(247 238 216 / .9); }
+.par-show-bayt { margin-top: 1.4rem; font-size: clamp(1rem, 3.6vw, 1.4rem); font-weight: 700; line-height: 2.2; color: #f4e6c4; }
+.par-show-bayt span { display: block; }
+.par-show-bar { position: absolute; inset-inline: 1.4rem; top: 1.5rem; display: flex; gap: 4px; direction: rtl; }
+.par-show-bar i { flex: 1; block-size: 3px; border-radius: 3px; background: rgb(247 238 216 / .22); }
+.par-show-bar i.is-done { background: var(--shn-gold, #e4c36a); }
+.par-show-ctl { position: absolute; bottom: 1.6rem; inset-inline: 0; display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
+.par-show-mark { position: absolute; top: 2.2rem; inset-inline-start: 1.6rem; font-size: .75rem; color: rgb(247 238 216 / .55); }
+
+/* «راه خون» */
+.rah-ends { margin-top: 1.4rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .6rem; text-align: center; }
+.rah-end { padding: 1rem .6rem; border-radius: 1.1rem; border: 1px solid rgb(228 195 106 / .4); background: rgb(7 13 31 / .55); }
+.rah-end small { display: block; font-size: .72rem; color: rgb(247 238 216 / .6); }
+.rah-end b { display: block; margin-top: .2rem; font-size: clamp(1.2rem, 5vw, 1.8rem); font-weight: 900; color: var(--color-gold-bright, #f2d68b); }
+.rah-end span { display: block; margin-top: .2rem; font-size: .74rem; color: rgb(247 238 216 / .65); }
+.rah-drop { inline-size: 1.1rem; block-size: 1.5rem; background: #c42a32; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; clip-path: polygon(50% 0, 100% 62%, 85% 92%, 50% 100%, 15% 92%, 0 62%); }
+.rah-path { margin-top: 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .2rem; }
+.rah-path li { display: inline-flex; align-items: center; gap: .2rem; }
+.rah-path li + li::before { content: "←"; color: #c42a32; font-weight: 900; padding-inline: .15rem; }
+.rah-path small { font-size: .68rem; color: rgb(247 238 216 / .6); }
+.rah-box { margin-top: 1.4rem; padding: 1.1rem; border-radius: 1.2rem; border: 1px solid rgb(228 195 106 / .3); background: rgb(7 13 31 / .5); }
+.rah-box h2 { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright, #f2d68b); }
+.rah-opts { margin-top: .8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .5rem; }
+.rah-opt { min-height: 3.2rem; padding: .45rem .8rem; border-radius: .9rem; border: 1px solid rgb(228 195 106 / .4); text-align: start; }
+.rah-opt:hover, .rah-opt:focus-visible { background: rgb(228 195 106 / .14); }
+.rah-opt small { display: block; font-size: .7rem; color: #9fe0d6; }
+.rah-opt b { display: block; font-weight: 800; }
+.rah-win { text-align: center; }
+.rah-score { font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 900; color: var(--color-gold-bright, #f2d68b); }

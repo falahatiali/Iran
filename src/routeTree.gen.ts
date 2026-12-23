@@ -204,6 +204,7 @@ import { Route as SchoolsSlugRouteImport } from './routes/schools/$slug'
 import { Route as SeenIndexRouteImport } from './routes/seen/index'
 import { Route as ShahnamehIndexRouteImport } from './routes/shahnameh/index'
 import { Route as ShahnamehSlugRouteImport } from './routes/shahnameh/$slug'
+import { Route as ShahnamehRahKhunRouteImport } from './routes/shahnameh/rah-khun'
 import { Route as TaxesIndexRouteImport } from './routes/taxes/index'
 import { Route as TaxesSlugRouteImport } from './routes/taxes/$slug'
 import { Route as TgIndexRouteImport } from './routes/tg/index'
@@ -276,6 +277,8 @@ import { Route as LibraryMasnaviIndexRouteImport } from './routes/library/masnav
 import { Route as LibraryShamsIndexRouteImport } from './routes/library/shams/index'
 import { Route as PassportSNRouteImport } from './routes/passport/s/$n'
 import { Route as SeenMapCodeRouteImport } from './routes/seen/map/$code'
+import { Route as ShahnamehCharacterIndexRouteImport } from './routes/shahnameh/character/index'
+import { Route as ShahnamehCharacterSlugRouteImport } from './routes/shahnameh/character/$slug'
 import { Route as VersusABRouteImport } from './routes/versus/$a/$b'
 import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as YearRCodeRouteImport } from './routes/year/r/$code'
@@ -283,6 +286,7 @@ import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$
 import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
 import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
 import { Route as CardMoshaerehCodeSizeRouteImport } from './routes/card/moshaereh/$code/$size'
+import { Route as CardRahKhunCodeSizeRouteImport } from './routes/card/rah-khun/$code/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
 import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CardYearCodeSizeRouteImport } from './routes/card/year/$code/$size'
@@ -1282,6 +1286,11 @@ const ShahnamehSlugRoute = ShahnamehSlugRouteImport.update({
   path: '/shahnameh/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShahnamehRahKhunRoute = ShahnamehRahKhunRouteImport.update({
+  id: '/shahnameh/rah-khun',
+  path: '/shahnameh/rah-khun',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TaxesIndexRoute = TaxesIndexRouteImport.update({
   id: '/taxes/',
   path: '/taxes/',
@@ -1644,6 +1653,16 @@ const SeenMapCodeRoute = SeenMapCodeRouteImport.update({
   path: '/seen/map/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShahnamehCharacterIndexRoute = ShahnamehCharacterIndexRouteImport.update({
+  id: '/shahnameh/character/',
+  path: '/shahnameh/character/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShahnamehCharacterSlugRoute = ShahnamehCharacterSlugRouteImport.update({
+  id: '/shahnameh/character/$slug',
+  path: '/shahnameh/character/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VersusABRoute = VersusABRouteImport.update({
   id: '/versus/$a/$b',
   path: '/versus/$a/$b',
@@ -1677,6 +1696,11 @@ const CardLifeYearSizeRoute = CardLifeYearSizeRouteImport.update({
 const CardMoshaerehCodeSizeRoute = CardMoshaerehCodeSizeRouteImport.update({
   id: '/card/moshaereh/$code/$size',
   path: '/card/moshaereh/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardRahKhunCodeSizeRoute = CardRahKhunCodeSizeRouteImport.update({
+  id: '/card/rah-khun/$code/$size',
+  path: '/card/rah-khun/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
@@ -1944,6 +1968,7 @@ export interface FileRoutesByFullPath {
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/shahnameh/rah-khun': typeof ShahnamehRahKhunRoute
   '/taxes/$slug': typeof TaxesSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -2053,6 +2078,7 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
+  '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
@@ -2071,10 +2097,12 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
+  '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
+  '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2240,6 +2268,7 @@ export interface FileRoutesByTo {
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/shahnameh/rah-khun': typeof ShahnamehRahKhunRoute
   '/taxes/$slug': typeof TaxesSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -2349,6 +2378,7 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
+  '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
@@ -2367,10 +2397,12 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi': typeof LibraryMasnaviIndexRoute
   '/library/shams': typeof LibraryShamsIndexRoute
+  '/shahnameh/character': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
+  '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2539,6 +2571,7 @@ export interface FileRoutesById {
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
   '/shahnameh/$slug': typeof ShahnamehSlugRoute
+  '/shahnameh/rah-khun': typeof ShahnamehRahKhunRoute
   '/taxes/$slug': typeof TaxesSlugRoute
   '/tg/birthday': typeof TgBirthdayRoute
   '/tg/chistan': typeof TgChistanRoute
@@ -2648,6 +2681,7 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
+  '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
   '/versus/$a/$b': typeof VersusABRoute
   '/whoami/r/$code': typeof WhoamiRCodeRoute
   '/year/r/$code': typeof YearRCodeRoute
@@ -2666,10 +2700,12 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
+  '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
+  '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2839,6 +2875,7 @@ export interface FileRouteTypes {
     | '/remind/stop'
     | '/schools/$slug'
     | '/shahnameh/$slug'
+    | '/shahnameh/rah-khun'
     | '/taxes/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -2948,6 +2985,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/seen/map/$code'
+    | '/shahnameh/character/$slug'
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
@@ -2966,10 +3004,12 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
     | '/library/shams/'
+    | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
+    | '/card/rah-khun/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3135,6 +3175,7 @@ export interface FileRouteTypes {
     | '/remind/stop'
     | '/schools/$slug'
     | '/shahnameh/$slug'
+    | '/shahnameh/rah-khun'
     | '/taxes/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -3244,6 +3285,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/seen/map/$code'
+    | '/shahnameh/character/$slug'
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
@@ -3262,10 +3304,12 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr'
     | '/library/masnavi'
     | '/library/shams'
+    | '/shahnameh/character'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
+    | '/card/rah-khun/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3433,6 +3477,7 @@ export interface FileRouteTypes {
     | '/remind/stop'
     | '/schools/$slug'
     | '/shahnameh/$slug'
+    | '/shahnameh/rah-khun'
     | '/taxes/$slug'
     | '/tg/birthday'
     | '/tg/chistan'
@@ -3542,6 +3587,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/$section'
     | '/passport/s/$n'
     | '/seen/map/$code'
+    | '/shahnameh/character/$slug'
     | '/versus/$a/$b'
     | '/whoami/r/$code'
     | '/year/r/$code'
@@ -3560,10 +3606,12 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
     | '/library/shams/'
+    | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
+    | '/card/rah-khun/$code/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3717,6 +3765,7 @@ export interface RootRouteChildren {
   RemindStopRoute: typeof RemindStopRoute
   SchoolsSlugRoute: typeof SchoolsSlugRoute
   ShahnamehSlugRoute: typeof ShahnamehSlugRoute
+  ShahnamehRahKhunRoute: typeof ShahnamehRahKhunRoute
   TaxesSlugRoute: typeof TaxesSlugRoute
   ThinkersSlugRoute: typeof ThinkersSlugRoute
   TodayDayRoute: typeof TodayDayRoute
@@ -3822,6 +3871,7 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrSectionRoute: typeof LibraryMantiqAlTayrSectionRoute
   PassportSNRoute: typeof PassportSNRoute
   SeenMapCodeRoute: typeof SeenMapCodeRoute
+  ShahnamehCharacterSlugRoute: typeof ShahnamehCharacterSlugRoute
   VersusABRoute: typeof VersusABRoute
   WhoamiRCodeRoute: typeof WhoamiRCodeRoute
   YearRCodeRoute: typeof YearRCodeRoute
@@ -3840,10 +3890,12 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   LibraryMasnaviIndexRoute: typeof LibraryMasnaviIndexRoute
   LibraryShamsIndexRoute: typeof LibraryShamsIndexRoute
+  ShahnamehCharacterIndexRoute: typeof ShahnamehCharacterIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
   CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
   CardMoshaerehCodeSizeRoute: typeof CardMoshaerehCodeSizeRoute
+  CardRahKhunCodeSizeRoute: typeof CardRahKhunCodeSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
   CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CardYearCodeSizeRoute: typeof CardYearCodeSizeRoute
@@ -5235,6 +5287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShahnamehSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shahnameh/rah-khun': {
+      id: '/shahnameh/rah-khun'
+      path: '/shahnameh/rah-khun'
+      fullPath: '/shahnameh/rah-khun'
+      preLoaderRoute: typeof ShahnamehRahKhunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/taxes/': {
       id: '/taxes/'
       path: '/taxes'
@@ -5739,6 +5798,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeenMapCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shahnameh/character/': {
+      id: '/shahnameh/character/'
+      path: '/shahnameh/character'
+      fullPath: '/shahnameh/character/'
+      preLoaderRoute: typeof ShahnamehCharacterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shahnameh/character/$slug': {
+      id: '/shahnameh/character/$slug'
+      path: '/shahnameh/character/$slug'
+      fullPath: '/shahnameh/character/$slug'
+      preLoaderRoute: typeof ShahnamehCharacterSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/versus/$a/$b': {
       id: '/versus/$a/$b'
       path: '/versus/$a/$b'
@@ -5786,6 +5859,13 @@ declare module '@tanstack/react-router' {
       path: '/card/moshaereh/$code/$size'
       fullPath: '/card/moshaereh/$code/$size'
       preLoaderRoute: typeof CardMoshaerehCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/card/rah-khun/$code/$size': {
+      id: '/card/rah-khun/$code/$size'
+      path: '/card/rah-khun/$code/$size'
+      fullPath: '/card/rah-khun/$code/$size'
+      preLoaderRoute: typeof CardRahKhunCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/card/seen/$code/$size': {
@@ -6131,6 +6211,7 @@ const rootRouteChildren: RootRouteChildren = {
   RemindStopRoute: RemindStopRoute,
   SchoolsSlugRoute: SchoolsSlugRoute,
   ShahnamehSlugRoute: ShahnamehSlugRoute,
+  ShahnamehRahKhunRoute: ShahnamehRahKhunRoute,
   TaxesSlugRoute: TaxesSlugRoute,
   ThinkersSlugRoute: ThinkersSlugRoute,
   TodayDayRoute: TodayDayRoute,
@@ -6236,6 +6317,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrSectionRoute: LibraryMantiqAlTayrSectionRoute,
   PassportSNRoute: PassportSNRoute,
   SeenMapCodeRoute: SeenMapCodeRoute,
+  ShahnamehCharacterSlugRoute: ShahnamehCharacterSlugRoute,
   VersusABRoute: VersusABRoute,
   WhoamiRCodeRoute: WhoamiRCodeRoute,
   YearRCodeRoute: YearRCodeRoute,
@@ -6254,10 +6336,12 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   LibraryMasnaviIndexRoute: LibraryMasnaviIndexRoute,
   LibraryShamsIndexRoute: LibraryShamsIndexRoute,
+  ShahnamehCharacterIndexRoute: ShahnamehCharacterIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
   CardLifeYearSizeRoute: CardLifeYearSizeRoute,
   CardMoshaerehCodeSizeRoute: CardMoshaerehCodeSizeRoute,
+  CardRahKhunCodeSizeRoute: CardRahKhunCodeSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
   CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CardYearCodeSizeRoute: CardYearCodeSizeRoute,

@@ -54,6 +54,8 @@
 - [تمدن‌های کهن ایران](https://iiraan.com/civilizations): دانشنامهٔ مصور، از گنج‌دره تا چغازنبیل
 - [جشن‌های ایرانی](https://iiraan.com/festivals): از نوروز و سده تا مهرگان و یلدا
 - [شاهنامه](https://iiraan.com/shahnameh): فردوسی · Shahnameh
+- [پروندهٔ شاهنامه](https://iiraan.com/shahnameh/character): چهره‌ها، شمار بیت‌ها و رشتهٔ تبار
+- [راه خون](https://iiraan.com/shahnameh/rah-khun): بازی خویشاوندی شاهنامه؛ هر روز یک معما
 - [استوانهٔ کوروش](https://iiraan.com/cylinder): BM 90920 · Cyrus Cylinder
 - [بایگانی بارو و خزانهٔ تخت‌جمشید](https://iiraan.com/archives): Persepolis Fortification · Treasury
 - [نبرد حران (۵۳ پ.م.)](https://iiraan.com/battle/carrhae): اشکانیان · ارد دوم · سورنا

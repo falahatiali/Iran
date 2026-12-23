@@ -74,6 +74,15 @@ export function LandingPage() {
           <StoryMap />
         </div>
 
+        <section aria-labelledby="dossier-h" className="mx-auto max-w-3xl px-4 mt-20 text-center">
+          <h2 id="dossier-h" className="text-3xl font-black text-gilded">پروندهٔ شاهنامه</h2>
+          <p className="read mx-auto mt-4 text-ivory/75 no-justify">نام رستم در چند بیت آمده؟ تبار کیخسرو به کجا می‌رسد؟ برای هر چهره یک پرونده هست، با شمارش از خود متن و بیت‌های سند.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link to="/shahnameh/character" className="inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-2 font-bold text-night">دیدن پرونده‌ها</Link>
+            <Link to="/shahnameh/rah-khun" className="inline-flex min-h-11 items-center rounded-full border border-gold/50 px-6 py-2 text-gold-bright hover:bg-gold/10">بازی راه خون</Link>
+          </div>
+        </section>
+
         <Reveal>
           <section aria-labelledby="cards-h" className="mx-auto max-w-6xl px-4 mt-24">
             <h2 id="cards-h" className="text-center text-3xl font-black text-gilded">دفتر داستان‌ها</h2>

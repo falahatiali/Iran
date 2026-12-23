@@ -19,6 +19,7 @@ import { rostamShaghad } from './stories/rostam-shaghad'
 import { bahramGur } from './stories/bahram-gur'
 import { anushirvan } from './stories/anushirvan'
 import { photoById } from './photos'
+import { allPeople } from './dossier/people'
 import { shahnamehSources } from './sources'
 export { getCommentary, commentaryIsComplete } from './commentary'
 export { loadStoryPoem, POEM_SLUGS, noteKey, verseAnchor } from './poems/load'
@@ -120,7 +121,10 @@ export function sourcesFor(ids: string[]) {
 }
 
 export function shahnamehSitemapPaths(): string[] {
-  return ['/shahnameh', '/en/shahnameh', ...readyStories.map((s) => `/shahnameh/${s.slug}`)]
+  return [
+    '/shahnameh', '/en/shahnameh', ...readyStories.map((s) => `/shahnameh/${s.slug}`),
+    '/shahnameh/character', '/shahnameh/rah-khun', ...allPeople.map((p) => `/shahnameh/character/${p.id}`),
+  ]
 }
 
 export const SHAHNAMEH_OPENING: [string, string] = ['به نام خداوندِ جان و خرد', 'کز این برتر، اندیشه، بر نگذرد']

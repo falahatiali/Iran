@@ -11,6 +11,8 @@ export const STYLE_CONFIG = {
     // verbatim Ganjoor text: the poets' spelling is not ours to correct (scripts/extract-ganjoor-*.py)
     /^src\/data\/library\/[^/]+\/text\//,
     /^src\/data\/shahnameh\/poems\//,
+    // the dossier's quoted bayts are copied from those poem files by scripts/shahnameh-dossier.ts
+    /^src\/data\/shahnameh\/dossier\/stats\.json$/,
     // «نام تو در تاریخ» quotes one Shahnameh couplet per name from Ganjoor, verbatim (scripts/names.ts)
     /^src\/data\/names\/text\//,
     // portrait credits are the Commons authors' own words (names, licences), verbatim

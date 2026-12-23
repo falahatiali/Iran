@@ -50,6 +50,16 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'شاهنامه فردوسی کیومرث هوشنگ تهمورث جمشید ضحاک فریدون کاوه ایرج منوچهر زال سیمرغ رستم سهراب سیاوش کیخسرو بیژن منیژه بهرام گور انوشیروان Ferdowsi Shahnameh',
   },
   {
+    key: 'shahnameh-dossier', searchable: true,
+    fa: { path: '/shahnameh/character', label: 'پروندهٔ شاهنامه', sub: 'چهره‌ها، شمار بیت‌ها و رشتهٔ تبار' },
+    keywords: 'پرونده شاهنامه شخصیت چهره تبار شجره نامه خاندان رستم چند بیت',
+  },
+  {
+    key: 'rah-khun', searchable: true,
+    fa: { path: '/shahnameh/rah-khun', label: 'راه خون', sub: 'بازی خویشاوندی شاهنامه؛ هر روز یک معما' },
+    keywords: 'راه خون بازی شاهنامه خویشاوندی شجره معما',
+  },
+  {
     key: 'cylinder', searchable: true,
     fa: { path: '/cylinder', label: 'استوانهٔ کوروش', sub: 'BM 90920 · Cyrus Cylinder' },
     en: { path: '/en/cylinder', label: 'The Cyrus Cylinder', sub: 'BM 90920 · Cyrus Cylinder' },

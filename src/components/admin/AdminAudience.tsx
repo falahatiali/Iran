@@ -115,7 +115,7 @@ export function AdminAudience({ search }: { search: Record<string, unknown> }) {
 
 const FEATURE_LABEL: Record<string, string> = {
   'yalda-card': 'کارت یلدا و نوروز', 'iran-seen': 'چند درصد ایران را دیده‌ای؟', whoami: 'تو کدام چهرهٔ تاریخی؟', duel: 'دوئل دوستان', 'where-iran': 'کجای ایران؟',
-  'life-line': 'زندگی من کنار تاریخ', 'friday-cup': 'جام جمعه', 'year-report': 'کارنامهٔ سال', 'my-class': 'کلاس من', 'one-minute': 'ایران در یک دقیقه',
+  'life-line': 'زندگی من کنار تاریخ', 'friday-cup': 'جام جمعه', 'year-report': 'کارنامهٔ سال', 'my-class': 'کلاس من', 'one-minute': 'ایران در یک دقیقه', 'shahnameh-dossier': 'پروندهٔ شاهنامه', 'rah-khun': 'راه خون',
 }
 
 function Funnel({ f, on, pickFeature }: { f: FeatureRow; on: boolean; pickFeature: (id: string | undefined) => void }) {

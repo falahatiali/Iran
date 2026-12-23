@@ -3,6 +3,26 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-23 — «پروندهٔ شاهنامه» and the kin game «راه خون» (branch `claude/project-thread-8q96xk`, not merged)
+
+**Done in this pass**
+
+- **A dossier for each person of the Shahnameh (`/shahnameh/character/<id>`, list at `/shahnameh/character`).** Counts are read from the poem text the site holds (19 stories, 13,462 bayts): bayts that name the person, stories, first and last mention, and who shares a bayt with them. A name counts only as a whole word with the old joined prefixes and endings (`src/lib/shahnameh/count.ts`), so «رخش» is never «رستم» and «توران» is never «تور». Ambiguous names are scoped to stories or left uncounted, and the page says so.
+- **Precomputed, small.** `npm run shahnameh:dossier` writes `src/data/shahnameh/dossier/stats.json` (about 22 KB, with the text of the 61 quoted bayts copied from the poem files). A unit test fails when the file is stale. Pages never load the poem files for this.
+- **Kin by hand (`src/data/shahnameh/dossier/people.ts`).** 73 people, father / mother / spouse / far-forefather links. A link with a bayt on the site carries it («بیت سند»); the rest are marked «روایت عمومی». The page shows the line of forefathers from the father's and the mother's side.
+- **«دفتر داد» for Rostam.** Nine lines, each tied to bayts read by hand (mostly his own account in Rostam and Esfandiar, parts 16 and 18, and his answer to Kavus in Sohrab, part 10). What the bayts say and the site's reading are separate, labeled fields. The bayt «سوی تخت شاهی نکردم نگاه» is not in the site's text (Ganjoor, Moscow edition) and is not quoted.
+- **Story mode.** A full-screen walk through the dossier's facts that moves on its own (pause, next, previous, Escape).
+- **Site search.** A query that names a person shows an answer card on top (bayts, stories, door to the dossier). Its index is a lazy chunk loaded when the dialog opens.
+- **«راه خون» (`/shahnameh/rah-khun`).** From one person to another, one tie of kin per step; breadth-first search gives the shortest road. A puzzle of the day by Tehran date, random puzzles with their own address, and a share card drawn on request (`/card/rah-khun/<from.to.steps>/<size>`), which is refused for a result shorter than the shortest road. Steps go to the admin step log as `rah-khun` and `shahnameh-dossier`.
+- **Tests:** `src/lib/shahnameh/dossier.test.ts` (10), `e2e/shahnameh-dossier.spec.ts` (3, mobile and desktop).
+
+**Open**
+
+- Counts cover names only, not epithets or pronouns («دستان», «خسرو», «پیلتن» are not counted), and only the 19 stories on the site.
+- Links marked «روایت عمومی» have no bayt on the site yet; they should get one as more stories arrive.
+- «دفتر داد» exists for Rostam only.
+
+
 ## 2026-12-23 — Shahnameh «رازها»: the Rostam and Sohrab model (branch `feature/shahnameh-saga`, not merged)
 
 **Done in this pass**

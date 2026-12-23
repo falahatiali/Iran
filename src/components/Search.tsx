@@ -10,6 +10,12 @@ import { epithetSearchText, nicknamesFor } from '../data/epithets'
 import { isFeaturedKing } from '../data/featured/slugs'
 import { SITE_PAGES } from '../lib/sitePages'
 import { trackSearch } from '../lib/engagement'
+import type { CharacterAnswer } from '../lib/shahnameh/searchCard'
+
+// the Shahnameh people index: a small chunk of its own, asked for when the dialog first opens
+let answerer: Promise<(q: string) => CharacterAnswer | null> | undefined
+const loadAnswerer = () => (answerer ??= import('../lib/shahnameh/searchCard').then((m) => m.characterAnswer).catch((e: unknown) => { answerer = undefined; throw e }))
+const faNum = (n: number) => n.toLocaleString('fa-IR')
 
 type Hit =
   | { kind: 'dynasty'; key: string; label: string; sub: string; slug: string }
@@ -40,6 +46,13 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const data = useOverview()
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
+  const [answerOf, setAnswerOf] = useState<((q: string) => CharacterAnswer | null) | null>(null)
+  useEffect(() => {
+    if (!open || answerOf) return
+    let live = true
+    loadAnswerer().then((fn) => { if (live) setAnswerOf(() => fn) }, () => { /* offline: search works without the card */ })
+    return () => { live = false }
+  }, [open, answerOf])
   const input = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   const locale = useRouterState({ select: (s) => localeFromPath(s.location.pathname) })
@@ -67,6 +80,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
   useEffect(() => { if (open) { setQ(''); setTimeout(() => input.current?.focus(), 30) } }, [open])
   useEffect(() => setSel(0), [q])
+
+  const answer = !en && answerOf ? answerOf(q) : null
+  const openDossier = (id: string) => { onClose(); void navigate({ to: '/shahnameh/character/$slug', params: { slug: id } }) }
 
   const go = (h: Hit) => {
     onClose()
@@ -102,6 +118,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(s + 1, hits.length - 1)) }
               if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)) }
               if (e.key === 'Enter' && hits[sel]) go(hits[sel])
+              else if (e.key === 'Enter' && answer) openDossier(answer.id)
               else if (e.key === 'Enter' && q.trim()) openTimeline()
             }}>
             <label className="flex items-center gap-3 px-5 border-b border-gold/20">
@@ -111,8 +128,20 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 className="w-full bg-transparent py-4 outline-none placeholder:text-ivory/40" role="combobox" aria-expanded={hits.length > 0} aria-controls="search-results" aria-activedescendant={hits[sel]?.key} />
               <kbd className="text-xs text-ivory/40 border border-ivory/20 rounded px-1.5">Esc</kbd>
             </label>
+            {answer && (
+              <button type="button" data-testid="shahnameh-answer" onClick={() => openDossier(answer.id)} className="block w-full text-start px-5 py-3 border-b border-gold/20 bg-gold/10 hover:bg-gold/20 min-h-11">
+                <span className="block text-[0.7rem] font-bold text-gold">پروندهٔ شاهنامه</span>
+                <span className="block mt-0.5 font-black text-lg">{answer.name}<span className="ms-2 text-xs font-normal text-ivory/65">{answer.role}</span></span>
+                <span className="block mt-0.5 text-sm text-ivory/85">
+                  {answer.bayts > 0
+                    ? `نام او در ${faNum(answer.bayts)} بیت و ${faNum(answer.stories)} داستان آمده است${answer.top ? `؛ بیشتر در «${answer.top}»` : ''}.`
+                    : 'رشتهٔ تبار و نزدیکان او را ببین.'}
+                </span>
+                <span className="block mt-0.5 text-xs text-ivory/55">شمارش در {faNum(answer.storyCount)} داستان موجود در سایت · باز کردن پرونده ←</span>
+              </button>
+            )}
             <ul id="search-results" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
-              {q && hits.length === 0 && (
+              {q && hits.length === 0 && !answer && (
                 <li className="p-4 text-ivory/65 text-center">
                   {en ? 'No results found.' : 'نتیجه‌ای یافت نشد.'}
                   <button type="button" onClick={openTimeline} className="block mx-auto mt-3 text-gold hover:underline min-h-11">{en ? 'Search the timeline' : 'جست‌وجو در گاه‌شمار'}</button>
