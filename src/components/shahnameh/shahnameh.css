@@ -409,3 +409,31 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
 .shn-map li > a:hover, .shn-map li > a:focus-visible { background: rgb(228 195 106 / .14); border-color: rgb(228 195 106 / .7); }
 .shn-map li > [aria-current] { background: linear-gradient(180deg, #f0d78a, #c9a227); color: #1a1406; font-weight: 800; border-color: transparent; }
 .shn-map li > .is-soon { opacity: .55; }
+
+/* the four doors under the landing hero: arched like the niches of a caravanserai wall */
+.shn-hero-new { border: 1px solid rgb(228 195 106 / .45); background: rgb(7 13 31 / .55); color: rgb(247 238 216 / .92); backdrop-filter: blur(4px); }
+.shn-hero-new:hover, .shn-hero-new:focus-visible { background: rgb(228 195 106 / .16); }
+.shn-hero-new b { padding: .05rem .6rem; border-radius: 999px; font-size: .72rem; background: var(--shn-vermilion); color: #fff4cf; }
+.shn-doors { margin-top: 4.5rem; scroll-margin-top: 5rem; }
+.shn-doors-row { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+@media (min-width: 900px) { .shn-doors-row { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } }
+.shn-door {
+  --door: var(--shn-gold);
+  position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 2.4rem .9rem 1.2rem; text-align: center;
+  border-radius: 50% 50% 1.2rem 1.2rem / 5.2rem 5.2rem 1.2rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--door) 55%, transparent);
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--door) 24%, transparent), transparent 70%), linear-gradient(180deg, #14224a, #070d1f 75%);
+  box-shadow: inset 0 0 0 5px rgb(7 13 31 / .55), inset 0 0 0 6px color-mix(in srgb, var(--door) 30%, transparent), 0 22px 44px -26px rgb(0 0 0 / .8);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.shn-door:hover, .shn-door:focus-visible { transform: translateY(-4px); border-color: var(--door); }
+@media (prefers-reduced-motion: reduce) { .shn-door { transition: none; } .shn-door:hover { transform: none; } }
+.shn-door-emblem { width: 3.2rem; height: 3.2rem; color: var(--door); }
+.shn-door b { max-inline-size: 100%; text-wrap: balance; margin-top: .7rem; font-size: 1.08rem; font-weight: 900; line-height: 1.6; color: var(--color-gold-bright, #f2d68b); }
+.shn-door span { margin-top: .4rem; margin-bottom: .9rem; font-size: .86rem; line-height: 1.9; color: rgb(247 238 216 / .8); text-wrap: pretty; }
+.shn-door em {
+  margin-top: auto; font-style: normal; font-weight: 800; font-size: .82rem; color: #10131f;
+  display: inline-flex; align-items: center; min-height: 2.2rem; padding: 0 1rem; border-radius: 999px; background: var(--door);
+}
+.shn-door em::after { content: "←"; margin-inline-start: .4rem; }
+@media (min-width: 900px) { .shn-door { padding: 3rem 1.2rem 1.5rem; } .shn-door b { font-size: 1.2rem; } .shn-door span { font-size: .92rem; } }

@@ -47,7 +47,8 @@ function Crumb({ name }: { name?: string }) {
 export function CharacterPage({ id }: { id: string }) {
   const d = dossierOf(id)
   const [show, setShow] = useState(false)
-  useEffect(() => { setShow(false) }, [id])
+  // «#revayat» in the address opens story mode at once (the door on the Shahnameh landing page)
+  useEffect(() => { setShow(typeof location !== 'undefined' && location.hash === '#revayat') }, [id])
   if (!d) return null
   const { person, stats: st } = d
   const first = st?.stories[0]

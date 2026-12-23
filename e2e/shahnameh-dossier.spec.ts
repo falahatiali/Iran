@@ -48,6 +48,22 @@ test.describe('Shahnameh dossier', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'زال' })).toBeVisible()
   })
 
+  test('the Shahnameh landing page shows the four new doors under the hero', async ({ page }) => {
+    await page.goto('/shahnameh')
+    await hydrated(page)
+    const doors = page.getByRole('region', { name: 'شاهنامه را فقط نخوان؛ در آن بگرد' })
+    await expect(doors.locator('.shn-door')).toHaveCount(4)
+    await expect(doors.getByRole('link', { name: /پروندهٔ چهره‌ها/ })).toHaveAttribute('href', '/shahnameh/character')
+    await expect(doors.getByRole('link', { name: /بازی راه خون/ })).toHaveAttribute('href', '/shahnameh/rah-khun')
+    await expect(doors.getByRole('link', { name: /رازهای رستم و سهراب/ })).toHaveAttribute('href', '/shahnameh/sohrab?view=secrets')
+    // the hero points down at them
+    await expect(page.locator('.shn-hero-new')).toHaveAttribute('href', '#doors')
+    // the story-mode door opens Rostam's dossier with the show already running
+    await doors.getByRole('link', { name: /حالت روایت/ }).click()
+    await expect(page).toHaveURL(/\/shahnameh\/character\/rostam#revayat$/)
+    await expect(page.getByRole('dialog', { name: 'حالت روایت: رستم' })).toBeVisible()
+  })
+
   test('the site search answers a name with the dossier card', async ({ page }) => {
     await page.goto('/shahnameh/character')
     await hydrated(page)

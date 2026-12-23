@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { SHAHNAMEH_OPENING, SHAHNAMEH_WISDOM, catalog, isStory, landing, photoById, readyStories, storyPhoto } from '../../data/shahnameh'
+import { allPeople } from '../../data/shahnameh/dossier/people'
 import { PageTransition, Reveal } from '../Reveal'
 import { Miniature, PhotoCredit } from './Miniature'
 import { ShahnamehShell } from './ShahnamehShell'
@@ -29,6 +30,69 @@ function HeroPainting({ photo }: { photo: (typeof photoById)[string] }) {
   )
 }
 
+const fa = (n: number) => n.toLocaleString('fa-IR')
+
+/* Small line emblems for the four doors; drawn here so the page loads no picture for them. */
+const EMBLEM = {
+  // a shamseh: the seal on a dossier
+  seal: <><rect x="13" y="13" width="22" height="22" /><rect x="13" y="13" width="22" height="22" transform="rotate(45 24 24)" /><circle cx="24" cy="24" r="4.5" fill="currentColor" stroke="none" /></>,
+  // beads on one thread: father, child, child
+  thread: <><path d="M24 6v36" /><circle cx="24" cy="11" r="4.5" fill="currentColor" stroke="none" /><circle cx="24" cy="24" r="4.5" /><circle cx="24" cy="37" r="4.5" fill="currentColor" stroke="none" /></>,
+  // a curtain rising on a stage
+  play: <><circle cx="24" cy="24" r="16" /><path d="M20 16.5v15l12-7.5z" fill="currentColor" stroke="none" /></>,
+  // a keyhole
+  key: <><circle cx="24" cy="24" r="16" /><circle cx="24" cy="20" r="4" fill="currentColor" stroke="none" /><path d="M24 22l-3.5 11h7z" fill="currentColor" stroke="none" /></>,
+}
+
+function Emblem({ kind }: { kind: keyof typeof EMBLEM }) {
+  return <svg className="shn-door-emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">{EMBLEM[kind]}</svg>
+}
+
+/** The four new ways into the book, right under the hero: dossiers, the kin game, story mode and the secrets tab. */
+function Doors() {
+  return (
+    <section id="doors" aria-labelledby="doors-h" className="shn-doors mx-auto max-w-6xl px-4">
+      <p className="shn-kicker text-center">تازه در شاهنامه</p>
+      <h2 id="doors-h" className="mt-2 text-center text-3xl md:text-4xl font-black text-gilded">شاهنامه را فقط نخوان؛ در آن بگرد</h2>
+      <p className="read mx-auto mt-4 text-center text-ivory/80 no-justify">چهار درِ تازه باز شده است. هر چه پشت این درهاست از خود بیت‌های فردوسی درآمده.</p>
+      <ul className="shn-doors-row">
+        <li>
+          <Link to="/shahnameh/character" className="shn-door" style={{ '--door': '#e4c36a' } as CSSProperties}>
+            <Emblem kind="seal" />
+            <b>پروندهٔ چهره‌ها</b>
+            <span>نام رستم در چند بیت آمده؟ {fa(allPeople.length)} چهره، با شمارش و رشتهٔ تبار.</span>
+            <em>پرونده‌ها را ببین</em>
+          </Link>
+        </li>
+        <li>
+          <Link to="/shahnameh/rah-khun" className="shn-door" style={{ '--door': '#e0535a' } as CSSProperties}>
+            <Emblem kind="thread" />
+            <b>بازی راه خون</b>
+            <span>از یک چهره به چهرهٔ دیگر برس: پدر، مادر، فرزند. هر روز یک معما.</span>
+            <em>بازی کن</em>
+          </Link>
+        </li>
+        <li>
+          <Link to="/shahnameh/character/$slug" params={{ slug: 'rostam' }} hash="revayat" className="shn-door" style={{ '--door': '#7fd1c7' } as CSSProperties}>
+            <Emblem kind="play" />
+            <b>حالت روایت</b>
+            <span>پروندهٔ رستم و دفتر داد او، پرده به پرده و تمام‌صفحه.</span>
+            <em>تماشا کن</em>
+          </Link>
+        </li>
+        <li>
+          <Link to="/shahnameh/$slug" params={{ slug: 'sohrab' }} search={{ view: 'secrets' }} className="shn-door" style={{ '--door': '#8fb0ff' } as CSSProperties}>
+            <Emblem kind="key" />
+            <b>رازهای رستم و سهراب</b>
+            <span>فرش بیت‌ها، هفت درِ بسته و درفش‌های لشکرگاه.</span>
+            <em>رازها را باز کن</em>
+          </Link>
+        </li>
+      </ul>
+    </section>
+  )
+}
+
 export function LandingPage() {
   const hero = photoById['gayumars-court']
   return (
@@ -54,8 +118,13 @@ export function LandingPage() {
                 از کیومرث آغاز کنید
               </Link>
             </div>
+            <a href="#doors" className="shn-hero-new mt-6 inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-sm">
+              <b>تازه</b> پروندهٔ چهره‌ها، بازی راه خون و رازها <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </section>
+
+        <Doors />
 
         <Reveal>
           <section className="mx-auto max-w-3xl px-4 mt-20">
@@ -73,15 +142,6 @@ export function LandingPage() {
         <div className="mt-24">
           <StoryMap />
         </div>
-
-        <section aria-labelledby="dossier-h" className="mx-auto max-w-3xl px-4 mt-20 text-center">
-          <h2 id="dossier-h" className="text-3xl font-black text-gilded">پروندهٔ شاهنامه</h2>
-          <p className="read mx-auto mt-4 text-ivory/75 no-justify">نام رستم در چند بیت آمده؟ تبار کیخسرو به کجا می‌رسد؟ برای هر چهره یک پرونده هست، با شمارش از خود متن و بیت‌های سند.</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link to="/shahnameh/character" className="inline-flex min-h-11 items-center rounded-full bg-gold px-6 py-2 font-bold text-night">دیدن پرونده‌ها</Link>
-            <Link to="/shahnameh/rah-khun" className="inline-flex min-h-11 items-center rounded-full border border-gold/50 px-6 py-2 text-gold-bright hover:bg-gold/10">بازی راه خون</Link>
-          </div>
-        </section>
 
         <Reveal>
           <section aria-labelledby="cards-h" className="mx-auto max-w-6xl px-4 mt-24">
