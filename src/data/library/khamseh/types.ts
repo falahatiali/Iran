@@ -1,4 +1,4 @@
-/** Types for Nezami Ganjavi's Khamseh (5 Ganj / 6 parts, 378 sections, 27,792 couplets). */
+/** Types for Nezami Ganjavi's Khamseh (5 Ganj / 6 parts, 378 sections, 27,741 couplets). */
 
 export interface MeaningText {
   text: string

@@ -110,7 +110,7 @@ export function KhamsehSectionPage({
           <p className="rm-kicker">خمسهٔ نظامی گنجوی · {bookTitle} · بخش {faNum(section.n)}</p>
           <h1>{section.title}</h1>
           <div className="rm-detail-meta">
-            <span className="rm-chip">{faNum(section.bayts.length)} بیت</span>
+            <span className="rm-chip">{faNum(section.bayts.filter((b) => b.l[1]).length)} بیت</span>
             {section.metre && <span className="rm-chip">وزن: {section.metre}</span>}
             <a className="rm-chip" href={section.url} target="_blank" rel="noopener noreferrer">منبع گنجور ↗</a>
           </div>
@@ -147,7 +147,7 @@ export function KhamsehSectionPage({
                   key={i}
                   id={`b-${i + 1}`}
                   n={i + 1}
-                  lines={[b.l[0], b.l[1]]}
+                  {...(b.l[1] ? { lines: [b.l[0], b.l[1]] as [string, string] } : { prose: b.l[0] })}
                   open={showAll}
                   note={
                     <VerseExplanation

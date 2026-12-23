@@ -75,6 +75,7 @@ def main():
     human_ps = 0
     ai_ps = 0
     empty_b = 0
+    total_headings = 0
 
     for b in raw["books"]:
         gnum = b["num"]
@@ -85,36 +86,66 @@ def main():
         chunk_buckets = OrderedDict()
 
         for sidx, p in enumerate(poems, start=1):
-            verses = p.get("verses") or []
-            couplets = OrderedDict()
+            verses = sorted(p.get("verses") or [], key=lambda v: v.get("vOrder", 0))
+            # Ganjoor's coupletIndex is not reliable: in "si lahn"-style sections a heading (versePosition 2)
+            # or an intertitle (versePosition 5) shares its index with a neighbouring hemistich, and two
+            # hemistichs of one couplet can carry different indexes. Pair by verse position instead:
+            # 0 = first hemistich, 1 = second hemistich, 2/5 = a heading line kept on its own (l[1] empty).
+            units = []  # (kind, [verses])
+            pending = None
             for v in verses:
-                ci = v.get("coupletIndex")
-                if ci is None:
-                    ci = (v.get("vOrder", 1) - 1) // 2
-                couplets.setdefault(ci, []).append(v)
+                pos = v.get("versePosition")
+                if pos in (2, 5):
+                    if pending is not None:
+                        raise RuntimeError(f"unpaired hemistich before a heading in book {gnum} section {sidx}")
+                    units.append(("heading", [v]))
+                elif pos == 0:
+                    if pending is not None:
+                        # two first hemistichs in a row: Ganjoor split one couplet across two indexes
+                        units.append(("couplet", [pending, v]))
+                        pending = None
+                    else:
+                        pending = v
+                elif pos == 1:
+                    if pending is None:
+                        raise RuntimeError(f"second hemistich without a first in book {gnum} section {sidx}")
+                    units.append(("couplet", [pending, v]))
+                    pending = None
+                else:
+                    raise RuntimeError(f"unknown versePosition {pos} in book {gnum} section {sidx}")
+            if pending is not None:
+                raise RuntimeError(f"unpaired hemistich at end of book {gnum} section {sidx}")
 
             bayts = []
-            for ci, vs in couplets.items():
+            section_couplets = 0
+            for kind, vs in units:
                 a = clean_text(vs[0].get("text", ""))
                 b_txt = clean_text(vs[1].get("text", "")) if len(vs) > 1 else ""
                 if not a and not b_txt:
                     continue
-                if not b_txt:
+                if kind == "heading":
                     empty_b += 1
-                raw_m = ""
+                    total_headings += 1
+                parts = []
+                flags = []
                 for v in vs:
                     if (v.get("coupletSummary") or "").strip():
-                        raw_m = v["coupletSummary"]
-                        break
-                m_text, m_ai = clean_summary(raw_m)
+                        t, is_ai = clean_summary(v["coupletSummary"])
+                        if t:
+                            parts.append(t)
+                            flags.append(is_ai)
+                m_text = " ".join(parts)
+                m_ai = any(flags)
                 if m_text:
                     if m_ai:
                         ai_bayts += 1
                     else:
                         human_bayts += 1
                 bayts.append({"l": [a, b_txt], "m": {"text": m_text, "ai": m_ai}})
-                total_bayts += 1
-                g_bayts += 1
+                if kind == "couplet":
+                    section_couplets += 1
+                    total_bayts += 1
+                    g_bayts += 1
 
             secs = p.get("sections") or []
             metre = clean_text((secs[0].get("ganjoorMetre") or {}).get("rhythm", "")) if secs else ""
@@ -153,7 +184,7 @@ def main():
                 "title": title,
                 "first": first_a,
                 "second": first_b,
-                "bayts": len(bayts),
+                "bayts": section_couplets,
             })
             total_sections += 1
 
@@ -184,6 +215,7 @@ def main():
         "books": len(books_meta),
         "sections": total_sections,
         "bayts": total_bayts,
+        "headings": total_headings,
         "coupletMeanings": human_bayts + ai_bayts,
         "humanCoupletMeanings": human_bayts,
         "aiCoupletMeanings": ai_bayts,

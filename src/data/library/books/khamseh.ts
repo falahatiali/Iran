@@ -1,6 +1,6 @@
 import type { ReadyBook } from '../types'
 
-/** Nezami Ganjavi's Khamseh (5 Ganj / 6 parts, 378 sections, 27,792 couplets) from Ganjoor, with Focus Book-Reader. */
+/** Nezami Ganjavi's Khamseh (5 Ganj / 6 parts, 378 sections, 27,741 couplets) from Ganjoor, with Focus Book-Reader. */
 export const khamseh: ReadyBook = {
   slug: 'khamseh',
   status: 'ready',
@@ -13,7 +13,7 @@ export const khamseh: ReadyBook = {
   genre: 'پنج گنج · مثنوی و داستان‌پردازی',
   authorFull: 'حکیم نظامی گنجوی',
   era: 'سدهٔ ششم هجری',
-  blurb: 'متن کامل پنج گنج نظامی (مخزن‌الاسرار، خسرو و شیرین، لیلی و مجنون، هفت‌پیکر و اسکندرنامه) در ۳۷۸ بخش و ۲۷٬۷۹۲ بیت با حالت کتاب‌خوان فوکوس و معنی هر بیت.',
+  blurb: 'متن کامل پنج گنج نظامی (مخزن‌الاسرار، خسرو و شیرین، لیلی و مجنون، هفت‌پیکر و اسکندرنامه) در ۳۷۸ بخش و ۲۷٬۷۴۱ بیت با حالت کتاب‌خوان فوکوس و معنی هر بیت.',
   cover: '/media/library/cover-khamseh',
   headpiece: {
     src: '/media/library/khamseh-ganjeh-960.webp',
