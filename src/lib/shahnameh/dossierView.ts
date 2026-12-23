@@ -69,3 +69,15 @@ export function roster(): { person: Person; bayts: number; stories: number }[] {
     .map((person) => ({ person, bayts: stats.people[person.id]?.bayts ?? 0, stories: stats.people[person.id]?.stories.length ?? 0 }))
     .sort((a, b) => b.bayts - a.bayts)
 }
+
+const TAILS = [' رشتهٔ تبار، نزدیکان و بیت‌های سند را ببینید.', ' شمارش از خود متن فردوسی است.', ' بازی «راه خون» هم از همین تبارنامه ساخته شده است.', ' از پروندهٔ شاهنامه در تاریخ ایران.']
+
+/** The meta description of a dossier: whole sentences, 120 to 155 characters. */
+export function dossierDescription(id: string): string {
+  const p = personById[id]
+  const st = stats.people[id]
+  let out = `پروندهٔ ${p.name} در شاهنامه: ${p.role}.`
+  if (st) out += ` نام او در ${fa(st.bayts)} بیت از ${fa(stats.storyCount)} داستان موجود در سایت آمده است.`
+  for (const t of TAILS) if (out.length < 120 && out.length + t.length <= 155) out += t
+  return out
+}

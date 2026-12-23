@@ -8,6 +8,8 @@ import type { Person } from '../../data/shahnameh/dossier/types'
 import { wordsOf } from '../shahnamehWeave'
 import { countPeople, matcherOf, names, quoteKey } from './count'
 import { distance, graphOf, lineOf, puzzlePairs, shortestPath } from './kin'
+import { dossierDescription } from './dossierView'
+import { metaDescriptionProblem } from '../persianStyle/meta'
 import { dailyPuzzle, decodeResult, encodeResult, PUZZLES } from './rahKhun'
 
 const rostam = matcherOf(personById.rostam)
@@ -86,6 +88,10 @@ test('people and kin hold together', () => {
   }
   for (const id of Object.keys(dad)) assert.ok(ids.has(id))
   for (const d of Object.values(dad)) for (const e of d.entries) assert.ok(e.bayts.length > 0)
+})
+
+test('every dossier has a meta description that fits a search result', () => {
+  for (const p of allPeople) assert.equal(metaDescriptionProblem(dossierDescription(p.id)), null, `${p.id}: ${dossierDescription(p.id)}`)
 })
 
 const g = graphOf(kin)
