@@ -3,6 +3,22 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-23 — Shahnameh «رازها»: the Rostam and Sohrab model (branch `feature/shahnameh-saga`, not merged)
+
+**Done in this pass**
+
+- **A third tab on a story page, «رازها» (`?view=secrets`, `src/components/shahnameh/secrets/`).** Only stories listed in `src/data/shahnameh/secrets/load.ts` get it (Sohrab for now). The tab is its own lazy chunk, so other story pages load nothing new.
+- **«تار و پود», the carpet (`src/lib/shahnamehWeave.ts`).** One knot for each of the 1,057 bayts of the story, in two colours by part. A word lights its knots: ready words, or the reader's own. It opens with «پدر» and «پسر» in one bayt: four bayts only (102, 140, 153, 910), with 756 bayts before the last. A knot shows its bayt and links to it in the full poem.
+- **«هفت درِ بسته».** Seven moments where the ending could have turned (Tahmineh, Zhende-Razm, Hojir, «رستم نیم», Human, the offer of peace, the cure), each with Ferdowsi's bayts and who knew what at that moment. Afrasiab's order comes first; Ferdowsi's own words on fate and the site's reading come after, each under its own label.
+- **«درفش‌های لشکرگاه ایران».** The six banners Sohrab asks Hojir about, with the colours and figures the bayts give, and the one name Hojir hides.
+- **No verse is typed in the data.** `src/data/shahnameh/secrets/sohrab.ts` holds only references (Ganjoor part id + bayt number) and the page prints the bayt from the poem text. Tests check that every reference exists and holds the words the page relies on.
+- **Two corrections in the Sohrab story text.** «نگاه ما» said the question «تو کیستی؟» was never asked in the field; Ferdowsi has Sohrab ask («من ایدون گمانم که تو رستمی») and Rostam deny («رستم نیم»). The summary now also tells the killing of Zhende-Razm.
+- **Tests:** `src/lib/shahnamehWeave.test.ts` (6), the story-view test, `e2e/shahnameh-secrets.spec.ts` (4, mobile and desktop).
+
+**Next**
+
+- The same model for the other great tragedies (Siyavash, Rostam and Esfandiar), the houses and their banners across stories, and a weekly «دادگاه» vote.
+
 ## 2026-12-18 — Public game player counts (/games) and rich admin games report (/admin/games)
 
 **Done in this pass**

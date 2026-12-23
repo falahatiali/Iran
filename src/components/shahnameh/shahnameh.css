@@ -301,6 +301,8 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
   font-weight: 800;
   color: rgb(247 238 216 / .88);
 }
+.shn-tabs.is-three { grid-template-columns: 1fr 1.45fr 1fr; }
+.shn-tabs.is-three button { padding-inline: .4rem; font-size: clamp(.86rem, 2.4vw, 1.2rem); }
 .shn-tabs button[aria-selected="true"] {
   background: linear-gradient(180deg, #f0d78a, #c9a227);
   color: #1a1406;

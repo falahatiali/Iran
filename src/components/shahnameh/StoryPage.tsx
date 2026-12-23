@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { motion } from 'motion/react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { catalog, eras, isStory, neighbors, photoById, sourcesFor, storyPhoto, type CatalogEntry, type Story } from '../../data/shahnameh'
 import { storyViewFromLocation, type StoryView } from '../../data/shahnameh/storyView'
 import { poemCtaLabel, poemTabLabel } from '../../data/shahnameh/poemLabel'
@@ -8,6 +8,8 @@ import { loadStoryPoem } from '../../data/shahnameh/poems/load'
 import { loadCommentary } from '../../data/shahnameh/commentary/load'
 import type { StoryPoemCommentary } from '../../data/shahnameh/commentary/types'
 import type { StoryPoemText } from '../../data/shahnameh/poems/types'
+import { hasSecrets, loadSecrets } from '../../data/shahnameh/secrets/load'
+import type { StorySecrets as StorySecretsData } from '../../data/shahnameh/secrets/types'
 import { Reveal } from '../Reveal'
 import { FolioLightbox } from './FolioLightbox'
 import { InteractiveChoice } from './InteractiveChoice'
@@ -16,6 +18,9 @@ import { PoemReader } from './PoemReader'
 import { ShahnamehShell } from './ShahnamehShell'
 import { TazhibFrame } from './ornament'
 import { Sarlowh, Shamseh } from './reader/ornaments'
+
+// the «رازها» tab (carpet, doors, banners) is its own chunk: a story page that never opens it pays nothing
+const StorySecrets = lazy(() => import('./secrets/StorySecrets'))
 
 /** Epic pages whose name matches a historical ruler page. The note keeps the poem and the evidence apart. */
 const STORY_HISTORY: Record<string, { id: string; name: string }> = {
@@ -151,19 +156,22 @@ export function StoryPage({ story }: { story: Story }) {
   const [open, setOpen] = useState(false)
   const search = useSearch({ from: '/shahnameh/$slug' })
   const navigate = useNavigate({ from: '/shahnameh/$slug' })
-  const [tab, setTab] = useState<StoryView>(search.view === 'poem' ? 'poem' : 'tale')
+  const secretsTab = hasSecrets(story.slug)
+  const [tab, setTab] = useState<StoryView>(search.view === 'poem' ? 'poem' : search.view === 'secrets' && secretsTab ? 'secrets' : 'tale')
+  const [secrets, setSecrets] = useState<StorySecretsData | null>(null)
   const [poem, setPoem] = useState<StoryPoemText | null>(null)
   const [scrollToPoem, setScrollToPoem] = useState(false)
 
   useEffect(() => {
     const next = storyViewFromLocation(window.location.search, window.location.hash)
-    setTab(next)
+    setTab(next === 'secrets' && !secretsTab ? 'tale' : next)
     if (window.location.hash === '#poem') setScrollToPoem(true)
-  }, [])
+  }, [secretsTab])
 
   useEffect(() => {
     if (search.view === 'poem') setTab('poem')
-  }, [search.view])
+    if (search.view === 'secrets' && secretsTab) setTab('secrets')
+  }, [search.view, secretsTab])
 
   useEffect(() => {
     if (tab !== 'poem' || !scrollToPoem) return
@@ -175,7 +183,7 @@ export function StoryPage({ story }: { story: Story }) {
     setTab(next)
     if (opts?.scroll && next === 'poem') setScrollToPoem(true)
     void navigate({
-      search: next === 'poem' ? { view: 'poem' } : {},
+      search: next === 'tale' ? {} : { view: next },
       replace: true,
       resetScroll: false,
     })
@@ -196,6 +204,13 @@ export function StoryPage({ story }: { story: Story }) {
     void loadCommentary(story.slug).then((data) => { if (!cancelled) setCommentary(data) })
     return () => { cancelled = true }
   }, [tab, story.slug, commentary?.slug])
+
+  useEffect(() => {
+    if (tab !== 'secrets' || secrets?.slug === story.slug) return
+    let cancelled = false
+    void loadSecrets(story.slug).then((data) => { if (!cancelled && data) setSecrets(data) })
+    return () => { cancelled = true }
+  }, [tab, story.slug, secrets?.slug])
 
   return (
     <ShahnamehShell>
@@ -251,11 +266,14 @@ export function StoryPage({ story }: { story: Story }) {
             </header>
             {photo ? <FolioLightbox photo={photo} open={open} onClose={() => setOpen(false)} /> : null}
 
-            <div id="poem" className="shn-tabs" role="tablist" aria-label="روایت یا شعر کامل">
+            <div id="poem" className={secretsTab ? 'shn-tabs is-three' : 'shn-tabs'} role="tablist" aria-label={secretsTab ? 'روایت، شعر کامل یا رازها' : 'روایت یا شعر کامل'}>
               <button type="button" role="tab" id="tab-tale" aria-controls="panel-tale" aria-selected={tab === 'tale'} onClick={() => selectTab('tale')}>روایت</button>
               <button type="button" role="tab" id="tab-poem" aria-controls="panel-poem" aria-selected={tab === 'poem'} onClick={() => selectTab('poem')}>
                 {poem ? poemTabLabel(poem.coupletCount) : 'شعر کامل'}
               </button>
+              {secretsTab && (
+                <button type="button" role="tab" id="tab-secrets" aria-controls="panel-secrets" aria-selected={tab === 'secrets'} onClick={() => selectTab('secrets')}>رازها</button>
+              )}
             </div>
 
             {tab === 'tale' ? (
@@ -317,6 +335,15 @@ export function StoryPage({ story }: { story: Story }) {
                   <InteractiveChoice item={story.interactive} />
                 </div>
 
+                {secretsTab && (
+                  <button type="button" onClick={() => { selectTab('secrets'); document.getElementById('poem')?.scrollIntoView({ block: 'start' }) }} className="shn-poem-cta mt-14">
+                    <p className="text-[0.7rem] font-bold tracking-[0.22em] text-gold">رازهای این داستان</p>
+                    <p className="mt-2 text-2xl md:text-3xl font-black text-gold-bright leading-snug">هفت بار می‌شد سهراب نمیرد</p>
+                    <p className="read mt-3 text-ivory/80 no-justify">فرش بیت‌های داستان، درهایی که بسته شد، و درفش‌هایی که سهراب از بلندی دید.</p>
+                    <span className="mt-5 inline-flex min-h-11 items-center rounded-full bg-gold px-5 py-2 font-bold text-night">دیدن رازها</span>
+                  </button>
+                )}
+
                 <Reveal>
                   <section aria-labelledby="view-h" className="mt-14 rounded-[2rem] border border-gold/25 bg-gradient-to-br from-gold/10 to-transparent p-6 md:p-8">
                     <p className="text-[0.7rem] font-bold tracking-[0.22em] text-gold">این برداشت ماست</p>
@@ -347,6 +374,16 @@ export function StoryPage({ story }: { story: Story }) {
                 </section>
 
                 <OpenPoemCard coupletCount={poem?.coupletCount} onOpen={() => selectTab('poem', { scroll: true })} />
+              </div>
+            ) : tab === 'secrets' ? (
+              <div id="panel-secrets" role="tabpanel" aria-labelledby="tab-secrets">
+                {poem && secrets?.slug === story.slug ? (
+                  <Suspense fallback={<p className="read mt-10 text-ivory/70">در حال گشودن رازها…</p>}>
+                    <StorySecrets slug={story.slug} title={story.title} poem={poem} secrets={secrets} />
+                  </Suspense>
+                ) : (
+                  <p className="read mt-10 text-ivory/70">در حال گشودن رازها…</p>
+                )}
               </div>
             ) : poem && commentary?.slug === story.slug ? (
               <div id="panel-poem" role="tabpanel" aria-labelledby="tab-poem" className="mt-10">
