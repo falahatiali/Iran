@@ -172,6 +172,9 @@ jobs:
           print(f'prerender ok ({len(htmls)} html files) origin={origin}')
           PY
 
+      - name: Check Persian meta descriptions
+        run: npm run check:meta
+
   # End-to-end tests: the production build in a real browser (mobile and desktop), split over four machines
   e2e:
     name: End-to-end (Playwright) ${{ matrix.shard }}/4
