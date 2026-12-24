@@ -109,6 +109,7 @@ export async function dismissConsent(page: Page) {
 /** register through the UI and open the verification link; leaves the reader signed in on the verify page */
 export async function registerAndVerify(page: Page, email: string, password: string, name: string) {
   await page.goto('/account/register')
+  await hydrated(page)
   await dismissConsent(page)
   await page.getByLabel('نام نمایشی').fill(name)
   await page.locator('input[type=email]').fill(email)
@@ -138,6 +139,7 @@ export async function signOutViaMenu(page: Page) {
 
 export async function loginWithPassword(page: Page, email: string, password: string) {
   await page.goto('/account/login')
+  await hydrated(page)
   await dismissConsent(page)
   await page.locator('input[type=email]').fill(email)
   await page.locator('input[autocomplete=current-password]').fill(password)

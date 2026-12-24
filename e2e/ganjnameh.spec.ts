@@ -8,6 +8,7 @@ const password = 'alvand-lantern-73-stone'
 test('the landing page invites, and the road asks a guest to sign in', async ({ page }) => {
   await asNewVisitor(page)
   await page.goto('/ganjnameh')
+  await hydrated(page)
   await dismissConsent(page)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('گنج‌نامه')
   await page.getByRole('link', { name: 'کوله را بردار' }).first().click()
@@ -19,6 +20,7 @@ test('the landing page invites, and the road asks a guest to sign in', async ({ 
 test('the home page shows the game in plain sight and leaves the caravan scene alone', async ({ page }) => {
   await asNewVisitor(page)
   await page.goto('/')
+  await hydrated(page)
   await dismissConsent(page)
   const card = page.getByTestId('ganj-teaser')
   await expect(card).toBeVisible()
