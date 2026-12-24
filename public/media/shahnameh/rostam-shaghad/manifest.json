@@ -1,0 +1,42 @@
+{
+  "01": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-01.jpg"
+  },
+  "02": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-02.jpg"
+  },
+  "03": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-03.jpg"
+  },
+  "04": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-04.jpg"
+  },
+  "05": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-05.jpg"
+  },
+  "06": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-06.jpg"
+  },
+  "07": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-07.jpg"
+  },
+  "08": {
+    "width": 1200,
+    "height": 675,
+    "source": "rostam-shaghad-08.jpg"
+  }
+}

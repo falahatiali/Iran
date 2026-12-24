@@ -11,7 +11,15 @@
  * public/media/shahnameh/<slug>/ under stable names.
  */
 import fereydunManifest from '../../../public/media/shahnameh/fereydun/manifest.json'
+import bizhanManizhehManifest from '../../../public/media/shahnameh/bizhan-manizheh/manifest.json'
+import rostamBirthManifest from '../../../public/media/shahnameh/rostam-birth/manifest.json'
+import rostamEsfandiarManifest from '../../../public/media/shahnameh/rostam-esfandiar/manifest.json'
+import rostamShaghadManifest from '../../../public/media/shahnameh/rostam-shaghad/manifest.json'
 import zahhakManifest from '../../../public/media/shahnameh/zahhak/manifest.json'
+import { bizhanManizhehVisual } from './visuals/bizhan-manizheh'
+import { rostamBirthVisual } from './visuals/rostam-birth'
+import { rostamEsfandiarVisual } from './visuals/rostam-esfandiar'
+import { rostamShaghadVisual } from './visuals/rostam-shaghad'
 import {
   haftKhanImageSize,
   haftKhanImageSrc,
@@ -64,6 +72,10 @@ type Manifest = Record<string, { width: number; height: number; source: string }
 const manifests: Record<string, Manifest> = {
   zahhak: zahhakManifest as Manifest,
   fereydun: fereydunManifest as Manifest,
+  'bizhan-manizheh': bizhanManizhehManifest as Manifest,
+  'rostam-esfandiar': rostamEsfandiarManifest as Manifest,
+  'rostam-birth': rostamBirthManifest as Manifest,
+  'rostam-shaghad': rostamShaghadManifest as Manifest,
 }
 
 export function storyImageSize(slug: string, id: string) {
@@ -377,6 +389,10 @@ export const storyVisuals: Record<string, StoryVisual> = {
     mapLabel: 'نقشهٔ داستان فریدون و کاوه',
     panels: fereydunPanels,
   },
+  'bizhan-manizheh': bizhanManizhehVisual,
+  'rostam-esfandiar': rostamEsfandiarVisual,
+  'rostam-birth': rostamBirthVisual,
+  'rostam-shaghad': rostamShaghadVisual,
 }
 
 export function storyVisualFor(slug: string): StoryVisual | undefined {
