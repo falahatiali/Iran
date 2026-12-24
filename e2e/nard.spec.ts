@@ -173,8 +173,9 @@ test('a turn is the player\'s until «اتمام حرکت»: «غلط کردم»
   await pb.goto(link)
   await expect(pb.locator('.nd-board')).toBeVisible()
 
-  // the information above the board: each name with its checkers, the hand, and whose turn it is
+  // wait for the opening die roll to settle before checking whose turn it is
   for (const p of [page, pb]) {
+    await expect(p.locator('.nd-open')).toHaveCount(0, { timeout: 25_000 })
     await expect(p.locator('.nd-strip[data-seat="0"]')).toContainText('علی')
     await expect(p.locator('.nd-strip[data-seat="0"]')).toContainText('مهرهٔ سفید')
     await expect(p.locator('.nd-strip[data-seat="1"]')).toContainText('سعید')

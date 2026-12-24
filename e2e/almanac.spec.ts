@@ -122,7 +122,8 @@ test('the home page: the almanac code is its own chunk, fetched once the page is
   expect(block.length, 'shell + everything after it').toBeGreaterThan(0)
   expect(html.slice(html.indexOf('data-testid="almanac"'), html.indexOf('data-testid="almanac"') + 1200)).not.toContain('al-jalali')
   await hydrated(page)
-  // the live part is its own chunk, fetched after the page is idle
+  // the live part is its own chunk, fetched via requestIdleCallback once the page is idle
+  await expect(page.getByTestId('almanac-live')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   expect(scripts.some((u) => /AlmanacLive/.test(u))).toBe(true)
 })
 
