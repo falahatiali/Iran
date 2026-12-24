@@ -487,3 +487,39 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
 }
 
 .hk-visual > .hk-visual-title { margin-top: 0; }
+
+/* Wide desktop: the illustrated section breaks out of the 54rem reading column into the empty side space */
+.hk-map { display: none; }
+.hk-verse-more { display: none; }
+@media (min-width: 1024px) {
+  .hk-visual {
+    --hk-wide: min(80rem, calc(100vw - 3rem));
+    width: var(--hk-wide);
+    margin-inline: calc((100% - var(--hk-wide)) / 2);
+  }
+  .hk-visual-title { font-size: 2.6rem; }
+  .hk-visual-sub { font-size: 1.05rem; }
+  .hk-map { display: block; margin: 0 0 2rem; }
+  .hk-map ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .6rem; }
+  .hk-map a {
+    display: flex; flex-direction: column; align-items: center; gap: .35rem; height: 100%;
+    padding: .4rem .4rem .55rem; border-radius: 1rem;
+    border: 1px solid rgb(228 195 106 / .28); background: rgb(17 27 56 / .72);
+    text-align: center; transition: border-color .2s ease, transform .2s ease;
+  }
+  .hk-map a:hover, .hk-map a:focus-visible { border-color: rgb(228 195 106 / .75); transform: translateY(-2px); }
+  .hk-map-thumb { display: block; width: 100%; overflow: hidden; border-radius: .7rem; border: 1px solid rgb(228 195 106 / .35); }
+  .hk-map-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hk-map-n { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-top: -.1rem; border-radius: 50%; background: rgb(228 195 106 / .18); color: var(--color-gold-bright, #f2d68b); font-size: .75rem; font-weight: 800; }
+  .hk-map-t { font-size: .82rem; font-weight: 700; color: var(--color-gold, #e4c36a); line-height: 1.5; }
+  .hk-row { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+  .hk-title { font-size: 2rem; }
+  .hk-summary { font-size: 1.08rem; }
+  .hk-meta li { font-size: .88rem; }
+  .hk-verse-more { display: block; }
+  .hk-verse p { font-size: 1.25rem; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .hk-map a { transition: none; }
+  .hk-map a:hover, .hk-map a:focus-visible { transform: none; }
+}
