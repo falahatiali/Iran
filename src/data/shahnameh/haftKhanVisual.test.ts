@@ -12,7 +12,7 @@ test('illustrated Haft Khan: every verse is the exact couplet in the poem JSON',
   let checked = 0
   for (const panel of haftKhanPanels) {
     assert.ok(panel.verses.length >= 1 && panel.verses.length <= 2, panel.id + ' has one or two verses')
-    for (const v of panel.verses) {
+    for (const v of [...panel.verses, ...(panel.moreVerses ?? [])]) {
       const section = poem.poems.find((p) => p.url.endsWith('/sh' + v.section))
       assert.ok(section, 'section sh' + v.section + ' exists')
       const couplet = section.couplets.find((c) => c.n === v.n)
@@ -22,7 +22,7 @@ test('illustrated Haft Khan: every verse is the exact couplet in the poem JSON',
       checked++
     }
   }
-  assert.equal(checked, 16)
+  assert.equal(checked, 25)
 })
 
 test('illustrated Haft Khan: images 01..16 each appear once, in order, with every responsive file present', () => {
