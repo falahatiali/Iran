@@ -437,3 +437,53 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
 }
 .shn-door em::after { content: "←"; margin-inline-start: .4rem; }
 @media (min-width: 900px) { .shn-door { padding: 3rem 1.2rem 1.5rem; } .shn-door b { font-size: 1.2rem; } .shn-door span { font-size: .92rem; } }
+
+/* Illustrated Haft Khan on /shahnameh/haft-khan: alternating two-column rows */
+.hk-visual { margin-top: 0; margin-bottom: 4rem; }
+.hk-visual-title { text-align: center; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; line-height: 1.4; }
+.hk-visual-sub { margin: .6rem auto 2rem; max-width: 38rem; text-align: center; font-size: .95rem; line-height: 1.9; color: rgb(217 220 230 / .72); }
+.hk-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+.hk-row {
+  display: grid; gap: 1.1rem; align-items: stretch;
+  background: rgb(17 27 56 / .72);
+  border: 1px solid rgb(228 195 106 / .28);
+  border-radius: 1.6rem; padding: .85rem;
+  box-shadow: 0 20px 50px -30px rgb(0 0 0 / .6);
+}
+.hk-media { display: grid; gap: .7rem; align-content: center; }
+.hk-pic { position: relative; margin: 0; overflow: hidden; border-radius: 1.1rem; border: 1px solid rgb(228 195 106 / .45); background: #070d1f; }
+.hk-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hk-pic-tag {
+  position: absolute; inset-inline-start: .7rem; bottom: .7rem;
+  background: rgb(7 13 31 / .8); color: var(--color-gold-bright, #f2d68b);
+  border: 1px solid rgb(228 195 106 / .5); border-radius: 999px;
+  padding: .15rem .8rem; font-size: .8rem; font-weight: 600;
+}
+.hk-text { display: flex; flex-direction: column; justify-content: center; padding: .25rem .35rem .5rem; min-width: 0; }
+.hk-kicker { color: var(--color-gold, #e4c36a); font-size: .85rem; font-weight: 700; letter-spacing: .04em; }
+.hk-title { scroll-margin-top: 6rem; margin-top: .2rem; color: var(--color-gold-bright, #f2d68b); font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 900; line-height: 1.5; }
+.hk-summary { margin-top: .7rem; font-size: 1rem; line-height: 2; color: rgb(211 215 227 / .95); }
+.hk-meta { list-style: none; margin: .9rem 0 .3rem; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.hk-meta li { font-size: .8rem; line-height: 1.7; color: #c9cfdd; border: 1px solid rgb(255 255 255 / .12); background: rgb(255 255 255 / .04); border-radius: 1rem; padding: .15rem .75rem; }
+.hk-meta b { color: var(--color-gold, #e4c36a); font-weight: 600; }
+.hk-verse {
+  margin: .7rem 0 0; padding: .7rem 1rem .6rem; text-align: center;
+  background: linear-gradient(180deg, #fbf3df, #f3e5c3); color: #3a2c12;
+  border: 1px solid #c9a24b; border-radius: 1.1rem;
+  box-shadow: inset 0 0 0 1px #d9b45a, inset 0 0 0 5px #f8efd8, inset 0 0 0 6px #d4b56a;
+}
+.hk-verse p { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 700; line-height: 1.9; }
+.hk-verse figcaption { margin-top: .3rem; font-size: .75rem; color: #8a6420; }
+.hk-verse a { text-decoration: underline; text-decoration-color: rgb(138 100 32 / .35); }
+.hk-verse a:hover { text-decoration-color: currentColor; }
+
+@media (min-width: 768px) {
+  .hk-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem; }
+  .hk-text { padding: .25rem .5rem; }
+  .hk-row.is-flip .hk-media { order: 2; }
+  /* three scenes in one khan: one wide picture on top, a pair below */
+  .hk-media[data-count='3'] { grid-template-columns: 1fr 1fr; }
+  .hk-media[data-count='3'] .hk-pic:first-child { grid-column: 1 / -1; }
+}
+
+.hk-visual > .hk-visual-title { margin-top: 0; }
