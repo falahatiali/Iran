@@ -67,16 +67,15 @@ test('«غلط کردم» puts the last checker back exactly where it stood', as
   const layout = () => page.locator('.nd-board .nd-chk').evaluateAll((els) => els.map((e) => (e as SVGElement).style.transform).sort().join('|'))
   // wait for the opening, then for our turn
   await expect(page.locator('.nd-open')).toHaveCount(0, { timeout: 25_000 })
-  for (let i = 0; i < 30 && !(await page.locator('.nd-undo').isEnabled().catch(() => false)); i++) {
-    if (!(await playOne(page))) await page.waitForTimeout(500)
-    await page.waitForTimeout(600)
-  }
-  await expect(page.locator('.nd-undo')).toBeEnabled()
+  await expect.poll(async () => {
+    if (await page.locator('.nd-undo').isEnabled().catch(() => false)) return true
+    await playOne(page)
+    return page.locator('.nd-undo').isEnabled().catch(() => false)
+  }, { timeout: 25_000, intervals: [200, 350, 500] }).toBe(true)
   const after = await layout()
   await page.locator('.nd-undo').click()
-  await page.waitForTimeout(1200)
+  await expect.poll(layout, { timeout: 10_000 }).not.toBe(after)
   await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
-  expect(await layout()).not.toBe(after)
   // what the page shows after the step back is what a fresh look at the server's board shows: nothing scrambled
   const settled = await layout()
   await page.reload()
@@ -98,15 +97,15 @@ test('a reader plays the computer, moves from the keyboard list, and gives the g
   await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
   // a few turns: the page throws, the reader moves, the computer answers
   let played = 0
-  for (let i = 0; i < 40 && played < 6; i++) {
+  await expect.poll(async () => {
     if (await playOne(page)) played++
-    await page.waitForTimeout(450)
-  }
-  expect(played).toBeGreaterThanOrEqual(4)
+    return played
+  }, { timeout: 25_000, intervals: [200, 350, 450] }).toBeGreaterThanOrEqual(4)
   await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
   // a second look at the same address is the same table
   const url = page.url()
   await page.reload()
+  await expect(page.locator('.nd-open')).toHaveCount(0, { timeout: 20_000 })
   await expect(page.locator('.nd-board .nd-chk')).toHaveCount(30)
   expect(page.url()).toBe(url)
   // giving up needs a second tap, and ends the game with a result
@@ -151,12 +150,12 @@ test('a link opens the same table for a friend; a third visitor only watches', a
 /** play dice from the keyboard list until every die that can be played is played (the turn is not handed over) */
 async function playDice(page: Page): Promise<void> {
   const end = page.getByRole('button', { name: /اتمام حرکت/ })
-  for (let i = 0; i < 14 && !(await end.isEnabled()); i++) {
+  await expect.poll(async () => {
+    if (await end.isEnabled()) return true
     const step = page.locator('.nd-sr button').first()
     if (await step.count()) { await step.focus(); await page.keyboard.press('Enter') }
-    await page.waitForTimeout(450)
-  }
-  await expect(end).toBeEnabled()
+    return end.isEnabled()
+  }, { timeout: 15_000, intervals: [200, 350, 450] }).toBe(true)
 }
 
 test('a turn is the player\'s until «اتمام حرکت»: «غلط کردم» takes a step back, and then the other is told it is their turn', async ({ page, browser }) => {
@@ -198,11 +197,12 @@ test('a turn is the player\'s until «اتمام حرکت»: «غلط کردم»
   await expect(oth.getByTestId('nard-turn')).toHaveText('نوبت حریفه')
   await expect(oth.getByRole('button', { name: 'تاس بریز' })).toHaveCount(0)
   // a step back: the die is in the hand again, so the turn cannot be ended, and nothing is played for them
+  const undone = cur.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/_serverFn/'))
   await undo.click()
+  await undone
   await expect(end).toBeDisabled()
   await expect(cur.locator('.nd-sr button').first()).toBeAttached()
-  await cur.waitForTimeout(1200)
-  await expect(end).toBeDisabled()
+  await expect(oth.getByTestId('nard-turn')).toHaveText('نوبت حریفه')
   // played again and ended: now the other is told
   await playDice(cur)
   await end.click()

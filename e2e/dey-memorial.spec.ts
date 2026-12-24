@@ -78,12 +78,13 @@ test.describe('«شمعی روشن کن»', () => {
 test.describe('suggestions are moderated', () => {
   test('a suggestion is stored as pending and never appears on the page', async ({ page, context }) => {
     await asVisitor(context)
+    await page.clock.install()
     await page.goto('/event/dey-1404#suggest')
     await page.waitForLoadState('networkidle')
     const form = page.locator('#suggest')
     const body = `روایت آزمایشی ${Date.now()} دربارهٔ آن شب، به نقل از گزارشی منتشرشده.`
     await form.locator('textarea').fill(body)
-    await page.waitForTimeout(3200) // the form refuses submissions faster than a person can type
+    await page.clock.fastForward(3200) // the form refuses submissions faster than a person can type
     await form.getByRole('button', { name: 'فرستادن برای بازبینی' }).click()
     await expect(form.getByRole('status')).toHaveText('سپاس. پیشنهاد شما برای بازبینی ثبت شد.')
 
@@ -101,13 +102,14 @@ test.describe('suggestions are moderated', () => {
   test('a bot filling the hidden field is refused, and a visitor is rate limited', async ({ page, context }) => {
     test.setTimeout(60_000)
     await asVisitor(context)
+    await page.clock.install()
     await page.goto('/event/dey-1404#suggest')
     await page.waitForLoadState('networkidle')
     const form = page.locator('#suggest')
     await expect(form.locator('.dey-hp')).not.toBeInViewport()
     await form.locator('.dey-hp input').fill('https://spam.example', { force: true })
     await form.locator('textarea').fill('متنی که یک ربات با پر کردن فیلد پنهان فرستاده است.')
-    await page.waitForTimeout(3200)
+    await page.clock.fastForward(3200)
     await form.getByRole('button', { name: 'فرستادن برای بازبینی' }).click()
     await expect(form.getByRole('alert')).toBeVisible()
     await expect(form.getByRole('status')).toHaveCount(0)
@@ -117,7 +119,7 @@ test.describe('suggestions are moderated', () => {
       await page.reload()
       await page.waitForLoadState('networkidle')
       await form.locator('textarea').fill(`پیشنهاد شمارهٔ ${i} برای آزمون محدودیت، با متنی به‌اندازهٔ کافی بلند.`)
-      await page.waitForTimeout(3200)
+      await page.clock.fastForward(3200)
       await form.getByRole('button', { name: 'فرستادن برای بازبینی' }).click()
       if (i < 3) await expect(form.getByRole('status')).toBeVisible()
       else await expect(form.getByRole('alert')).toContainText('پیشنهادهای زیادی')

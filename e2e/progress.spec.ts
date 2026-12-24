@@ -14,7 +14,7 @@ test.describe('«ادامه بده» continue reading', () => {
     await page.goto(GHAZAL)
     await hydrated(page)
     await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.6))
-    await page.waitForTimeout(500)
+    await page.waitForFunction(() => window.scrollY > 0)
     await page.mouse.wheel(0, 40)
     await expect.poll(async () => (await progress.get(page, 'reading'))?.recent?.[0]?.pct ?? 0, { timeout: 15_000 }).toBeGreaterThan(0.5)
     const saved = await progress.get(page, 'reading')

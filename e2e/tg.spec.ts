@@ -72,13 +72,14 @@ test.describe('Telegram Mini App', () => {
     await tgFire(page, 'backButtonClicked')
     await expect(page).toHaveURL(/\/tg$/)
     // coming home does not jump to the festival again
-    await page.waitForTimeout(500)
+    await hydrated(page)
+    await expect(page.locator('.tg-brand')).toBeVisible()
     await expect(page).toHaveURL(/\/tg$/)
   })
 
   test('an unknown or malformed start param stays home', async ({ page }) => {
     await openTg(page, '/tg', { initData: signedInitData({ startParam: 'festival-made-up' }), startParam: 'festival-made-up' })
-    await page.waitForTimeout(500)
+    await hydrated(page)
     await expect(page).toHaveURL(/\/tg$/)
     await expect(page.locator('.tg-brand')).toBeVisible()
   })

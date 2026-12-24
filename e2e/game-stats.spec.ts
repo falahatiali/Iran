@@ -21,11 +21,10 @@ test.describe('game stats & admin games report', () => {
     const cards = page.locator('.pl-cards button')
     await expect(cards).toHaveCount(5)
     for (let i = 0; i < 5; i++) await cards.nth(i).click()
+    const finish1 = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/_serverFn/'))
     await page.getByRole('button', { name: 'بررسی کن' }).click()
     await expect(page.locator('.pl-result')).toBeVisible()
-
-    // Wait briefly for fire-and-forget finish request, then check /games
-    await page.waitForTimeout(300)
+    await finish1
     await page.goto('/games')
     await hydrated(page)
     await expect(orderStat).toBeVisible()
@@ -38,8 +37,10 @@ test.describe('game stats & admin games report', () => {
     await hydrated(page)
     await page.getByRole('button', { name: 'بازی تازه' }).click()
     for (let i = 0; i < 5; i++) await cards.nth(i).click()
+    const finish2 = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().includes('/_serverFn/'))
     await page.getByRole('button', { name: 'بررسی کن' }).click()
-    await page.waitForTimeout(300)
+    await expect(page.locator('.pl-result')).toBeVisible()
+    await finish2
 
     await page.goto('/games')
     await hydrated(page)
