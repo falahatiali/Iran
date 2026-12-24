@@ -54,7 +54,8 @@ function Doors() {
     <section id="doors" aria-labelledby="doors-h" className="shn-doors mx-auto max-w-6xl px-4">
       <p className="shn-kicker text-center">تازه در شاهنامه</p>
       <h2 id="doors-h" className="mt-2 text-center text-3xl md:text-4xl font-black text-gilded">شاهنامه را فقط نخوان؛ در آن بگرد</h2>
-      <p className="read mx-auto mt-4 text-center text-ivory/80 no-justify">چهار درِ تازه باز شده است. هر چه پشت این درهاست از خود بیت‌های فردوسی درآمده.</p>
+      <p className="read shn-doors-intro mx-auto mt-4 text-ivory/80">در شاهنامه عشق هست و کینه، پیمان هست و خیانت، و سرنوشت‌هایی که چند نسل بعد گره‌شان باز می‌شود. فردوسی جهانی ساخته که گاهی کسی را فقط چند بیت می‌بینی، اما اثر کارش را نسل‌ها بعد می‌بینی.</p>
+      <p className="shn-doors-lead">از یک نام شروع کن و راهت را خودت انتخاب کن.</p>
       <ul className="shn-doors-row">
         <li>
           <Link to="/shahnameh/character" className="shn-door" style={{ '--door': '#e4c36a' } as CSSProperties}>
@@ -89,6 +90,7 @@ function Doors() {
           </Link>
         </li>
       </ul>
+      <p className="shn-doors-note">راستش را بگویم: شمارش‌ها از {fa(readyStories.length)} داستانِ همین سایت است، نه همهٔ کتاب، و بخشی از پیوندهای تبار هنوز «روایت عمومی» است. اگر خطایی دیدی بگو تا درستش کنیم. حالا یک نام انتخاب کن و برو.</p>
     </section>
   )
 }
