@@ -503,7 +503,11 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
   .hk-visual-title { font-size: 2.6rem; }
   .hk-visual-sub { font-size: 1.05rem; }
   .hk-map { display: block; margin: 0 0 2rem; }
-  .hk-map ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .6rem; }
+  .hk-map[data-cols='7'] { --hk-map-cols: 7; }
+  .hk-map[data-cols='6'] { --hk-map-cols: 6; }
+  .hk-map[data-cols='8'] { --hk-map-cols: 8; }
+  .hk-map[data-cols='9'] { --hk-map-cols: 9; }
+  .hk-map ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--hk-map-cols, 9), minmax(0, 1fr)); gap: .6rem; }
   .hk-map a {
     display: flex; flex-direction: column; align-items: center; gap: .35rem; height: 100%;
     padding: .4rem .4rem .55rem; border-radius: 1rem;
@@ -525,4 +529,21 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   .hk-map a { transition: none; }
   .hk-map a:hover, .hk-map a:focus-visible { transform: none; }
+}
+
+/* Phones: the stage map stays available as a horizontal strip of thumbnails. */
+@media (max-width: 1023px) {
+  .hk-map { display: block; margin: 0 0 1.4rem; overflow-x: auto; padding-bottom: .35rem; }
+  .hk-map ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .55rem; }
+  .hk-map li { flex: 0 0 6.4rem; }
+  .hk-map a {
+    display: flex; flex-direction: column; align-items: center; gap: .3rem; height: 100%;
+    padding: .35rem .3rem .45rem; border-radius: .9rem;
+    border: 1px solid rgb(228 195 106 / .28); background: rgb(17 27 56 / .72);
+    text-align: center;
+  }
+  .hk-map-thumb { display: block; width: 100%; overflow: hidden; border-radius: .6rem; border: 1px solid rgb(228 195 106 / .35); }
+  .hk-map-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hk-map-n { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: rgb(228 195 106 / .18); color: var(--color-gold-bright, #f2d68b); font-size: .7rem; font-weight: 800; }
+  .hk-map-t { font-size: .72rem; font-weight: 700; color: var(--color-gold, #e4c36a); line-height: 1.45; }
 }

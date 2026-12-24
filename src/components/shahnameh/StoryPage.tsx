@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { catalog, eras, isStory, neighbors, photoById, sourcesFor, storyPhoto, type CatalogEntry, type Story } from '../../data/shahnameh'
 import { storyViewFromLocation, type StoryView } from '../../data/shahnameh/storyView'
 import { poemCtaLabel, poemTabLabel } from '../../data/shahnameh/poemLabel'
-import { haftKhanPanels } from '../../data/shahnameh/haftKhanVisual'
+import { storyVisualFor } from '../../data/shahnameh/storyVisuals'
 import { loadStoryPoem } from '../../data/shahnameh/poems/load'
 import { loadCommentary } from '../../data/shahnameh/commentary/load'
 import type { StoryPoemCommentary } from '../../data/shahnameh/commentary/types'
@@ -13,7 +13,7 @@ import { hasSecrets, loadSecrets } from '../../data/shahnameh/secrets/load'
 import type { StorySecrets as StorySecretsData } from '../../data/shahnameh/secrets/types'
 import { Reveal } from '../Reveal'
 import { FolioLightbox } from './FolioLightbox'
-import { HaftKhanVisual } from './HaftKhanVisual'
+import { StoryVisual } from './StoryVisual'
 import { InteractiveChoice } from './InteractiveChoice'
 import { Miniature, PhotoCredit } from './Miniature'
 import { PoemReader } from './PoemReader'
@@ -251,9 +251,9 @@ export function StoryPage({ story }: { story: Story }) {
                   <nav className="shn-toc" aria-label="بخش‌های این داستان">
                     <span className="shn-toc-k">در این داستان</span>
                     <ol>
-                      {story.slug === 'haft-khan' ? (
+                      {storyVisualFor(story.slug) ? (
                         <>
-                          {haftKhanPanels.map((panel, i) => (
+                          {storyVisualFor(story.slug)!.panels.map((panel, i) => (
                             <li key={panel.id}><a href={`#${panel.id}`}><b>{(i + 1).toLocaleString('fa-IR')}</b>{panel.label}</a></li>
                           ))}
                           {story.sections.map((sec) => (
@@ -289,7 +289,7 @@ export function StoryPage({ story }: { story: Story }) {
 
             {tab === 'tale' ? (
               <div id="panel-tale" role="tabpanel" aria-labelledby="tab-tale" className="shn-codex mt-10">
-                {story.slug === 'haft-khan' && <HaftKhanVisual />}
+                {storyVisualFor(story.slug) && <StoryVisual story={storyVisualFor(story.slug)!} />}
                 {story.sections.map((section) => (
                   <Reveal key={section.id}>
                     <section aria-labelledby={section.id}>
