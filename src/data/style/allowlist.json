@@ -104,6 +104,12 @@
    "reason": "«تخت جمشید» این‌جا تخت پادشاهی جمشید در اسطوره است، نه نام تخت‌جمشید (پارسه)"
   },
   {
+   "file": "src/data/shahnameh/visuals/jamshid.ts",
+   "rule": "lexicon",
+   "text": "تخت جمشید در آسمان",
+   "reason": "«تخت جمشید» این‌جا تخت پادشاهی جمشید در اسطوره است، نه نام تخت‌جمشید (پارسه)"
+  },
+  {
    "file": "src/data/festivals/content/nowruz.ts",
    "rule": "lexicon",
    "text": "جهان گرد تخت جمشید انجمن شد",

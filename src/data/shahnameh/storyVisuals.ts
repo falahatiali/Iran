@@ -15,11 +15,27 @@ import bizhanManizhehManifest from '../../../public/media/shahnameh/bizhan-maniz
 import rostamBirthManifest from '../../../public/media/shahnameh/rostam-birth/manifest.json'
 import rostamEsfandiarManifest from '../../../public/media/shahnameh/rostam-esfandiar/manifest.json'
 import rostamShaghadManifest from '../../../public/media/shahnameh/rostam-shaghad/manifest.json'
+import keyumarsManifest from '../../../public/media/shahnameh/keyumars/manifest.json'
+import hushangManifest from '../../../public/media/shahnameh/hushang/manifest.json'
+import tahmurasManifest from '../../../public/media/shahnameh/tahmuras/manifest.json'
+import jamshidManifest from '../../../public/media/shahnameh/jamshid/manifest.json'
+import irajManifest from '../../../public/media/shahnameh/iraj/manifest.json'
+import manuchehrManifest from '../../../public/media/shahnameh/manuchehr/manifest.json'
+import bahramGurManifest from '../../../public/media/shahnameh/bahram-gur/manifest.json'
+import anushirvanManifest from '../../../public/media/shahnameh/anushirvan/manifest.json'
 import zahhakManifest from '../../../public/media/shahnameh/zahhak/manifest.json'
 import { bizhanManizhehVisual } from './visuals/bizhan-manizheh'
 import { rostamBirthVisual } from './visuals/rostam-birth'
 import { rostamEsfandiarVisual } from './visuals/rostam-esfandiar'
 import { rostamShaghadVisual } from './visuals/rostam-shaghad'
+import { keyumarsVisual } from './visuals/keyumars'
+import { hushangVisual } from './visuals/hushang'
+import { tahmurasVisual } from './visuals/tahmuras'
+import { jamshidVisual } from './visuals/jamshid'
+import { irajVisual } from './visuals/iraj'
+import { manuchehrVisual } from './visuals/manuchehr'
+import { bahramGurVisual } from './visuals/bahram-gur'
+import { anushirvanVisual } from './visuals/anushirvan'
 import {
   haftKhanImageSize,
   haftKhanImageSrc,
@@ -76,6 +92,14 @@ const manifests: Record<string, Manifest> = {
   'rostam-esfandiar': rostamEsfandiarManifest as Manifest,
   'rostam-birth': rostamBirthManifest as Manifest,
   'rostam-shaghad': rostamShaghadManifest as Manifest,
+  'keyumars': keyumarsManifest as Manifest,
+  'hushang': hushangManifest as Manifest,
+  'tahmuras': tahmurasManifest as Manifest,
+  'jamshid': jamshidManifest as Manifest,
+  'iraj': irajManifest as Manifest,
+  'manuchehr': manuchehrManifest as Manifest,
+  'bahram-gur': bahramGurManifest as Manifest,
+  'anushirvan': anushirvanManifest as Manifest,
 }
 
 export function storyImageSize(slug: string, id: string) {
@@ -393,6 +417,14 @@ export const storyVisuals: Record<string, StoryVisual> = {
   'rostam-esfandiar': rostamEsfandiarVisual,
   'rostam-birth': rostamBirthVisual,
   'rostam-shaghad': rostamShaghadVisual,
+  'keyumars': keyumarsVisual,
+  'hushang': hushangVisual,
+  'tahmuras': tahmurasVisual,
+  'jamshid': jamshidVisual,
+  'iraj': irajVisual,
+  'manuchehr': manuchehrVisual,
+  'bahram-gur': bahramGurVisual,
+  'anushirvan': anushirvanVisual,
 }
 
 export function storyVisualFor(slug: string): StoryVisual | undefined {

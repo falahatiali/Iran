@@ -1,0 +1,32 @@
+{
+  "01": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-01.jpg"
+  },
+  "02": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-02.jpg"
+  },
+  "03": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-03.jpg"
+  },
+  "04": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-04.jpg"
+  },
+  "05": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-05.jpg"
+  },
+  "06": {
+    "width": 1200,
+    "height": 675,
+    "source": "hushang-06.jpg"
+  }
+}
