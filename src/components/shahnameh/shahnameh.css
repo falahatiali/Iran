@@ -415,7 +415,10 @@ html[dir='rtl'] .shn-hero-mark { translate: 50% -50%; }
 .shn-hero-new:hover, .shn-hero-new:focus-visible { background: rgb(228 195 106 / .16); }
 .shn-hero-new b { padding: .05rem .6rem; border-radius: 999px; font-size: .72rem; background: var(--shn-vermilion); color: #fff4cf; }
 .shn-doors { margin-top: 4.5rem; scroll-margin-top: 5rem; }
-.shn-doors-row { list-style: none; margin: 2.2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.shn-doors p.shn-doors-intro { text-align: center; text-wrap: balance; }
+.shn-doors-lead { margin: 1.6rem 0 0; text-align: center; font-weight: 800; color: var(--shn-gold); }
+.shn-doors-note { max-width: 40rem; margin: 1.6rem auto 0; text-align: center; font-size: .85rem; line-height: 2; color: rgb(246 239 224 / .62); }
+.shn-doors-row { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 @media (min-width: 900px) { .shn-doors-row { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; } }
 .shn-door {
   --door: var(--shn-gold);

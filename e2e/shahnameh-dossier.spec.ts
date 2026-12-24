@@ -53,6 +53,8 @@ test.describe('Shahnameh dossier', () => {
     await hydrated(page)
     const doors = page.getByRole('region', { name: 'شاهنامه را فقط نخوان؛ در آن بگرد' })
     await expect(doors.locator('.shn-door')).toHaveCount(4)
+    await expect(doors.locator('.shn-doors-lead')).toHaveText('از یک نام شروع کن و راهت را خودت انتخاب کن.')
+    await expect(doors.locator('.shn-doors-note')).toContainText('شمارش‌ها از ۱۹ داستانِ همین سایت است')
     await expect(doors.getByRole('link', { name: /پروندهٔ چهره‌ها/ })).toHaveAttribute('href', '/shahnameh/character')
     await expect(doors.getByRole('link', { name: /بازی راه خون/ })).toHaveAttribute('href', '/shahnameh/rah-khun')
     await expect(doors.getByRole('link', { name: /رازهای رستم و سهراب/ })).toHaveAttribute('href', '/shahnameh/sohrab?view=secrets')
