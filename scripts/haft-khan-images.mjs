@@ -7,9 +7,10 @@
  *   node scripts/haft-khan-images.mjs 04 05      # rebuild only these scenes
  *
  * Sources, per scene NN (01..16):
- *   1. <new>/haft-khan-NN.jpg   the current artwork (new Rostam design), default folder below
- *   2. <old>/NN-*.jpg           placeholder artwork used while the new scene does not exist yet
- * Override the folders with HAFT_KHAN_ART_DIR and HAFT_KHAN_PLACEHOLDER_DIR.
+ *   1. <override>/haft-khan-NN.jpg  scene-specific approved redraws (the approved dragon redraw for 06, and the Achaemenid Kavus redraws for 13 and 16)
+ *   2. <new>/haft-khan-NN.jpg   the current artwork (new Rostam design), default folder below
+ *   3. <old>/NN-*.jpg           placeholder artwork used while the new scene does not exist yet
+ * Override the folders with HAFT_KHAN_OVERRIDE_DIR, HAFT_KHAN_ART_DIR and HAFT_KHAN_PLACEHOLDER_DIR.
  * Output names never change, so a scene can be swapped by rerunning this script.
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs'
@@ -18,6 +19,7 @@ import process from 'node:process'
 import sharp from 'sharp'
 
 const repo = path.resolve(import.meta.dirname, '..')
+const OVERRIDE_DIR = process.env.HAFT_KHAN_OVERRIDE_DIR ?? '/workspace/haft-khan-visual/kavus-redesign/scenes'
 const NEW_DIR = process.env.HAFT_KHAN_ART_DIR ?? '/workspace/haft-khan-visual/v3-rostam-a/art'
 const OLD_DIR = process.env.HAFT_KHAN_PLACEHOLDER_DIR ?? '/workspace/haft-khan-visual/final/art'
 const OUT_DIR = path.join(repo, 'public/media/shahnameh/haft-khan')
@@ -29,8 +31,10 @@ const WEBP = { quality: 74, effort: 6 }
 const only = new Set(process.argv.slice(2).map((s) => s.padStart(2, '0')))
 
 function sourceFor(nn) {
+  const redraw = path.join(OVERRIDE_DIR, `haft-khan-${nn}.jpg`)
+  if (existsSync(redraw)) return { file: redraw, kind: 'redraw' }
   const fresh = path.join(NEW_DIR, `haft-khan-${nn}.jpg`)
-  if (existsSync(fresh)) return { file: fresh, placeholder: false }
+  if (existsSync(fresh)) return { file: fresh, kind: 'new' }
   if (!existsSync(OLD_DIR)) return null
   // several versions of a scene may sit side by side (e.g. 02-hk02b, 02-hk02g): the newest file wins
   const old = readdirSync(OLD_DIR)
@@ -66,8 +70,8 @@ for (let i = 1; i <= 16; i++) {
       sizes.push(`${w}.${ext}=${Math.round(buf.length / 1024)}KB`)
     }
   }
-  manifest[nn] = { width: Math.min(1200, meta.width ?? 1200), height: Math.round((Math.min(1200, meta.width ?? 1200) * (meta.height ?? 900)) / (meta.width ?? 1600)), source: `${src.placeholder ? 'placeholder' : 'new'}:${path.basename(src.file)}` }
-  process.stdout.write(`${nn}  ${src.placeholder ? 'placeholder' : 'new        '}  ${path.basename(src.file)}  ${meta.width}x${meta.height}  ${sizes.join('  ')}` + '\n')
+  manifest[nn] = { width: Math.min(1200, meta.width ?? 1200), height: Math.round((Math.min(1200, meta.width ?? 1200) * (meta.height ?? 900)) / (meta.width ?? 1600)), source: `${src.kind}:${path.basename(src.file)}` }
+  process.stdout.write(`${nn}  ${src.kind.padEnd(11)}  ${path.basename(src.file)}  ${meta.width}x${meta.height}  ${sizes.join('  ')}` + '\n')
 }
 writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2) + '\n')
 process.stdout.write(`total ${(total / 1024 / 1024).toFixed(2)} MB in ${path.relative(repo, OUT_DIR)}` + '\n')
