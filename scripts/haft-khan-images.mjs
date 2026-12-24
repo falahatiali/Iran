@@ -67,7 +67,7 @@ for (let i = 1; i <= 16; i++) {
     }
   }
   manifest[nn] = { width: Math.min(1200, meta.width ?? 1200), height: Math.round((Math.min(1200, meta.width ?? 1200) * (meta.height ?? 900)) / (meta.width ?? 1600)), source: `${src.placeholder ? 'placeholder' : 'new'}:${path.basename(src.file)}` }
-  process.stdout.write(`${nn}  ${src.placeholder ? 'placeholder' : 'new        '}  ${path.basename(src.file)}  ${meta.width}x${meta.height}  ${sizes.join('  ')}`)
+  process.stdout.write(`${nn}  ${src.placeholder ? 'placeholder' : 'new        '}  ${path.basename(src.file)}  ${meta.width}x${meta.height}  ${sizes.join('  ')}` + '\n')
 }
 writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(Object.fromEntries(Object.entries(manifest).sort()), null, 2) + '\n')
-process.stdout.write(`total ${(total / 1024 / 1024).toFixed(2)} MB in ${path.relative(repo, OUT_DIR)}`)
+process.stdout.write(`total ${(total / 1024 / 1024).toFixed(2)} MB in ${path.relative(repo, OUT_DIR)}` + '\n')
