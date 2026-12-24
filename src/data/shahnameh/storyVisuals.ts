@@ -23,6 +23,10 @@ import irajManifest from '../../../public/media/shahnameh/iraj/manifest.json'
 import manuchehrManifest from '../../../public/media/shahnameh/manuchehr/manifest.json'
 import bahramGurManifest from '../../../public/media/shahnameh/bahram-gur/manifest.json'
 import anushirvanManifest from '../../../public/media/shahnameh/anushirvan/manifest.json'
+import zalManifest from '../../../public/media/shahnameh/zal/manifest.json'
+import sohrabManifest from '../../../public/media/shahnameh/sohrab/manifest.json'
+import siyavashManifest from '../../../public/media/shahnameh/siyavash/manifest.json'
+import kayKhosrowManifest from '../../../public/media/shahnameh/kay-khosrow/manifest.json'
 import zahhakManifest from '../../../public/media/shahnameh/zahhak/manifest.json'
 import { bizhanManizhehVisual } from './visuals/bizhan-manizheh'
 import { rostamBirthVisual } from './visuals/rostam-birth'
@@ -36,6 +40,10 @@ import { irajVisual } from './visuals/iraj'
 import { manuchehrVisual } from './visuals/manuchehr'
 import { bahramGurVisual } from './visuals/bahram-gur'
 import { anushirvanVisual } from './visuals/anushirvan'
+import { zalVisual } from './visuals/zal'
+import { sohrabVisual } from './visuals/sohrab'
+import { siyavashVisual } from './visuals/siyavash'
+import { kayKhosrowVisual } from './visuals/kay-khosrow'
 import {
   haftKhanImageSize,
   haftKhanImageSrc,
@@ -100,6 +108,10 @@ const manifests: Record<string, Manifest> = {
   'manuchehr': manuchehrManifest as Manifest,
   'bahram-gur': bahramGurManifest as Manifest,
   'anushirvan': anushirvanManifest as Manifest,
+  'zal': zalManifest as Manifest,
+  'sohrab': sohrabManifest as Manifest,
+  'siyavash': siyavashManifest as Manifest,
+  'kay-khosrow': kayKhosrowManifest as Manifest,
 }
 
 export function storyImageSize(slug: string, id: string) {
@@ -425,6 +437,10 @@ export const storyVisuals: Record<string, StoryVisual> = {
   'manuchehr': manuchehrVisual,
   'bahram-gur': bahramGurVisual,
   'anushirvan': anushirvanVisual,
+  'zal': zalVisual,
+  'sohrab': sohrabVisual,
+  'siyavash': siyavashVisual,
+  'kay-khosrow': kayKhosrowVisual,
 }
 
 export function storyVisualFor(slug: string): StoryVisual | undefined {
