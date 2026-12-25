@@ -3,7 +3,15 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
-## 2026-12-25 — Readers' data can live in PostgreSQL: one line switches the engine (branch `feature/postgres`, not merged)
+## 2026-12-25 — Production moved to PostgreSQL
+
+- Merged to `main` and deployed with the site still on SQLite. A first CI run failed: the `pg` driver had been pulled into the browser bundle and the duel, cup, nard, dooz and moshaereh pages broke. The driver is now loaded on demand inside `src/server/db/pg.ts`, with a test that guards it.
+- The move was rehearsed inside the published image, then run by the owner on the server. Rehearsal and real run gave the same result: readers' database 6,266 rows, memorial 86 rows, 30 accounts, 8 with a password, 29 open sessions, every table equal by count and digest, «moved and proven» for both. The site runs with `DB_CONNECTION=pgsql` since 2026-12-25 about 18:13 UTC. The owner signed in and opened comments and the admin panel.
+- By the owner's choice: the database host is `irandb`, the database services read the site's own env file (one file on the server), and server commands are written with `docker-compose`.
+- The SQLite files of that moment are kept on the server in `/home/deploy/iran-sqlite-before-pg`. Keep them at least a month.
+- Not verified here: the copy of the nightly dump to R2 (it needs the owner's token on the server).
+
+## 2026-12-25 — Readers' data can live in PostgreSQL: one line switches the engine
 
 **Done in this pass**
 
