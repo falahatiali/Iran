@@ -1,5 +1,6 @@
 /* «مخاطبان»: one row of facts per visit (the address it came from, the place the edge network gives for that address,
  * the machine, the device's clock) and the steps a visitor takes inside a feature. Rules live in server/journey. */
+import type { LogWindow } from './journeyTypes'
 
 export interface VisitFacts {
   visitId: string
@@ -60,5 +61,8 @@ export interface AudienceRepository {
   /** how heavy the log is: the database file in bytes (0 when it is not a file) and the rows of each log table */
   weight(): Promise<{ bytes: number; pageViews: number; visits: number; events: number }>
   clearReader(userId: number): Promise<void>
-  pruneBefore(time: number): Promise<number>
+  /** Forgets the facts of visits and the steps older than their window (guests' and signed-in readers' apart).
+   * Steps are first summed per day, feature and step, which `stepCounts` keeps reading; the facts of a visit are
+   * not summed. Returns how many visits went. */
+  prune(q: LogWindow): Promise<number>
 }

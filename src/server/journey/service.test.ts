@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import { test as plain } from 'node:test'
 import { eachDriver, registered, rejects, setup, type T } from '../accounts/testkit'
-import { journeyPath, streakOf, tehranDay } from './service'
+import { journeyPath, logKeepDays, logWindow, streakOf, tehranDay } from './service'
 import { nextStep, optedOut, skipPath, VISIT_IDLE } from '../../lib/journeyClient'
 
-const MIN = 60_000
+const MIN = 60_000, DAY = 24 * 3600_000
 const V1 = 'aaaaaaaaaaaaaaaaaaaaaaaa', V2 = 'bbbbbbbbbbbbbbbbbbbbbbbb', V3 = 'cccccccccccccccccccccccc'
 
 /** one visit: the pages in order, each read for `ms`, the last one left too */
@@ -157,14 +157,116 @@ test('the reader’s own road: totals, days, devotion, the next step, and the ad
   assert.equal((await t.s.adminOverview(admin, { days: 7 })).now.views, 4, 'the guests’ pages stay')
 })
 
-test('old rows are forgotten by housekeeping', async () => {
+test('housekeeping forgets a guest after 90 days and a member after 400, and the site-wide numbers stay the same', async () => {
   const t = await setup(driver)
   const admin = (await registered(t, 'admin@example.com', 'admin-long-pass')).me
-  await walk(t, null, V1, ['/'])
-  t.tick(401 * 24 * 3600_000)
-  await walk(t, null, V2, ['/king/cyrus-ii'])
+  const member = (await registered(t, 'reader@example.com', 'reader-long-pass')).me
+  await walk(t, null, V1, ['/', '/king/cyrus-ii'])
+  await walk(t, member, V2, ['/timeline'])
+  await t.s.logStep(null, { v: V1, f: 'duel', s: 'open', p: '/duel' }, t.req)
+  t.tick(95 * DAY)
+  await walk(t, null, V3, ['/king/cyrus-ii'])
+  const before = await t.s.adminOverview(admin, { days: 365 })
+  const pagesBefore = await t.s.adminPages(admin, { days: 365 })
+  const stepsBefore = await t.s.adminFeatures(admin, { days: 365 })
+
   await t.s.housekeeping()
+  // the guest of 95 days ago is gone visit by visit; the member of the same day and the guest of today are not
   assert.equal((await t.s.adminVisit(admin, { id: V1 })).visit, null)
   assert.ok((await t.s.adminVisit(admin, { id: V2 })).visit)
+  assert.ok((await t.s.adminVisit(admin, { id: V3 })).visit)
+  // and every number of the year is what it was
+  const after = await t.s.adminOverview(admin, { days: 365 })
+  assert.deepEqual(after.now, before.now)
+  assert.deepEqual(after.daily, before.daily)
+  assert.deepEqual((await t.s.adminPages(admin, { days: 365 })).items, pagesBefore.items)
+  const steps = (x: typeof stepsBefore) => x.features.map((f) => [f.feature, f.steps.map((p) => [p.step, p.events, p.visits])])
+  assert.deepEqual(steps(await t.s.adminFeatures(admin, { days: 365 })), steps(stepsBefore))
+  assert.ok(steps(stepsBefore).length > 0)
+  // a second pass finds nothing more to do and changes nothing
+  await t.s.housekeeping()
+  assert.deepEqual((await t.s.adminOverview(admin, { days: 365 })).now, before.now)
+
+  t.tick(310 * DAY)
+  await t.s.housekeeping()
+  assert.equal((await t.s.adminVisit(admin, { id: V2 })).visit, null, 'the member after 400 days')
+  assert.equal((await t.s.adminVisit(admin, { id: V3 })).visit, null)
+})
+
+test('the log store: what is pruned is summed first, so totals, days and every page list read the same before and after', async () => {
+  const t = await setup(driver)
+  const member = (await registered(t, 'reader@example.com', 'reader-long-pass')).me
+  const j = t.storage.journey, a = t.storage.audience
+  const T0 = Date.UTC(2026, 0, 10, 8)
+  const put = async (visitId: string, userId: number | null, at: number, pages: [path: string, ms: number, scroll: number][]) => {
+    for (const [n, [path]] of pages.entries()) await j.record({ visitId, seq: n, userId, path, prevPath: n ? pages[n - 1][0] : null, refHost: null, device: 'mobile', startedAt: at + n * MIN, day: tehranDay(at + n * MIN) })
+    for (const [n, [, ms, scroll]] of pages.entries()) await j.finish(visitId, n, { ms, scroll })
+  }
+  await j.setTitle('/king/cyrus-ii', 'کوروش بزرگ', T0)
+  await put('g1gggggggggggggggggggggg', null, T0, [['/', 5_000, 30], ['/king/cyrus-ii', 40_000, 90], ['/timeline', 0, 10]])
+  await put('g2gggggggggggggggggggggg', null, T0 + DAY, [['/king/cyrus-ii', 20_000, 50]])
+  await put('g3gggggggggggggggggggggg', null, T0 + DAY, [['/', 0, 0]])
+  await put('m1mmmmmmmmmmmmmmmmmmmmmm', member.id, T0, [['/', 9_000, 60], ['/king/cyrus-ii', 12_000, 70]])
+  await put('g4gggggggggggggggggggggg', null, T0 + 200 * DAY, [['/king/cyrus-ii', 8_000, 20], ['/duel', 1_000, 5]])
+  for (const [visitId, userId, at] of [['g1gggggggggggggggggggggg', null, T0], ['g2gggggggggggggggggggggg', null, T0 + DAY], ['m1mmmmmmmmmmmmmmmmmmmmmm', member.id, T0], ['g4gggggggggggggggggggggg', null, T0 + 200 * DAY]] as const) {
+    await a.addEvent({ visitId, userId, feature: 'duel', step: 'open', detail: null, path: '/duel', at, day: tehranDay(at) })
+  }
+  await a.addEvent({ visitId: 'g1gggggggggggggggggggggg', userId: null, feature: 'duel', step: 'done', detail: null, path: '/duel', at: T0 + MIN, day: tehranDay(T0 + MIN) })
+
+  const now = T0 + 201 * DAY
+  const q = { since: T0 - DAY, settled: now }
+  const read = async () => ({
+    totals: await j.totals(q), daily: await j.daily({ since: q.since }), king: await j.daily({ since: q.since, path: '/king/cyrus-ii' }),
+    count: await j.countPages({ since: q.since }), found: await j.countPages({ since: q.since, search: 'کوروش' }),
+    one: await j.pageStat('/king/cyrus-ii', q), none: await j.pageStat('/nowhere', q),
+    lists: await Promise.all((['views', 'time', 'exits', 'exitRate', 'entries'] as const).map((sort) => j.pages({ ...q, sort, limit: 10, offset: 0 }))),
+    search: await j.pages({ ...q, sort: 'views', limit: 10, offset: 0, search: 'cyrus' }),
+    steps: (await a.stepCounts({ since: q.since })).map((x) => ({ ...x, people: 0 })),
+  })
+  const before = await read()
+  assert.deepEqual(before.totals, { views: 9, visits: 5, readers: 1, ms: 95_000, pages: 4, bounces: 2 })
+  assert.equal(before.one?.views, 4)
+  assert.equal(before.one?.avgMs, 20_000)
+  assert.equal(before.found, 1)
+
+  // guests older than 100 days go; the member's rows of the same days stay
+  const window = { guestBefore: now - 100 * DAY, memberBefore: now - 400 * DAY }
+  assert.equal(await j.prune(window), 5)
+  assert.equal(await a.prune(window), 0, 'no visit facts were written in this test')
+  assert.deepEqual(await j.visit('g1gggggggggggggggggggggg'), [])
+  assert.equal((await j.visit('m1mmmmmmmmmmmmmmmmmmmmmm')).length, 2)
+  assert.equal((await j.visit('g4gggggggggggggggggggggg')).length, 2)
+  assert.equal((await a.events({ limit: 10 })).length, 2)
+  assert.deepEqual(await read(), before)
+
+  // nothing is summed twice
+  assert.equal(await j.prune(window), 0)
+  await a.prune(window)
+  assert.deepEqual(await read(), before)
+
+  // a shorter range reads only its own days
+  assert.deepEqual(await j.totals({ since: now - 30 * DAY, settled: now }), { views: 2, visits: 1, readers: 0, ms: 9_000, pages: 2, bounces: 0 })
+
+  // then the member's window passes too: the reader count of old days is not kept, every other number is
+  await j.prune({ guestBefore: now, memberBefore: now })
+  await a.prune({ guestBefore: now, memberBefore: now })
+  const end = await read()
+  assert.deepEqual({ ...end.totals, readers: 1 }, before.totals)
+  assert.deepEqual(end.lists.map((l) => l.map((p) => [p.path, p.views, p.visits, p.avgMs, p.avgScroll, p.entries, p.exits])), before.lists.map((l) => l.map((p) => [p.path, p.views, p.visits, p.avgMs, p.avgScroll, p.entries, p.exits])))
+  assert.deepEqual(end.steps, before.steps)
+  assert.deepEqual(await j.visit('m1mmmmmmmmmmmmmmmmmmmmmm'), [])
+})
+
+plain('the two log windows: defaults, the owner’s own numbers, and what is refused', () => {
+  assert.deepEqual(logKeepDays({}), { guest: 90, member: 400 })
+  assert.deepEqual(logKeepDays({ LOG_KEEP_GUEST_DAYS: '30', LOG_KEEP_MEMBER_DAYS: '200' }), { guest: 30, member: 200 })
+  assert.deepEqual(logKeepDays({ LOG_KEEP_GUEST_DAYS: '500', LOG_KEEP_MEMBER_DAYS: '200' }), { guest: 200, member: 200 }, 'a guest never outlives a member')
+  for (const bad of ['0', '3', '-5', 'x', '1.5', '', '99999']) assert.deepEqual(logKeepDays({ LOG_KEEP_GUEST_DAYS: bad, LOG_KEEP_MEMBER_DAYS: bad }), { guest: 90, member: 400 }, bad)
+  // both cuts fall on the start of a Tehran day (20:30 UTC), so a day leaves the log whole
+  const w = logWindow(Date.UTC(2026, 5, 15, 12), {})
+  assert.equal(new Date(w.guestBefore).toISOString(), '2026-03-16T20:30:00.000Z')
+  assert.equal(tehranDay(w.guestBefore), '2026-03-17')
+  assert.equal(tehranDay(w.guestBefore - 1), '2026-03-16')
+  assert.equal((w.guestBefore - w.memberBefore) / DAY, 310)
 })
 })

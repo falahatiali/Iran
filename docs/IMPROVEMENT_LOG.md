@@ -3,6 +3,14 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-25 — The visit log keeps guests 90 days and members 400, and its numbers stay
+
+- `housekeeping` now forgets a guest's raw log rows after 90 days and a signed-in reader's after 400 (before: everyone 400). The windows can be set on the server with `LOG_KEEP_GUEST_DAYS` and `LOG_KEEP_MEMBER_DAYS`.
+- Rows are summed per day and page (`page_daily`) and per day and step (`feature_daily`) in the same transaction that deletes them (migration `c0038_log_rollups`, both engines). The site totals, the day charts, the page list, a page's numbers and «قدم‌ها» read the raw rows and the sums together.
+- Tests on SQLite, memory and PostgreSQL: every one of those reports is read before and after pruning and must be equal; a second pass changes nothing; a member's rows of the same day stay; the windows from the environment and what is refused.
+- Limits, also written on the admin page: for guests older than 90 days there is no visit-by-visit view, no flow, hour, device or referrer chart and no audience breakdown. Partitions, batched writes and windows for the five small tables are not built (reasons in `docs/data-architecture.md`, section 4).
+- On the live site nothing is deleted yet: the log starts in December 2026, so the first guest rows reach 90 days in March 2027.
+
 ## 2026-12-25 — The site's container drops every capability
 
 - `docker-compose.prod.yml`: `cap_drop: ALL` and `no-new-privileges`. Checked on the published image with a fresh volume: it migrates, seeds and answers healthy with an empty capability set.

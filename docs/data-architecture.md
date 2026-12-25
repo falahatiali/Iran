@@ -116,6 +116,34 @@ raw log to about a quarter and puts a ceiling on every log table. The panel alre
 Each table states which tier it is in; housekeeping prunes by that, with the windows read from the environment
 (`LOG_KEEP_GUEST_DAYS`, `LOG_KEEP_MEMBER_DAYS`) so the owner can tighten them without a release.
 
+### What is built (2026-12-25)
+
+- **Two windows.** `housekeeping` forgets a guest's raw rows after 90 days and a signed-in reader's after 400
+  (`LOG_KEEP_GUEST_DAYS`, `LOG_KEEP_MEMBER_DAYS`; 7 to 3650, a guest never longer than a member). It covers
+  `page_views`, `visit_facts` and `feature_events`. Each cut falls on the start of a Tehran day, so a day leaves whole.
+- **Summed before forgotten, in one transaction.** The rows that go are first added to `page_daily (day, path, member,
+  views, visits, ms, timed, scroll, entries, exits, bounces)` and `feature_daily (day, feature, step, member, events,
+  visits, first_at, last_at)`. These two tables hold only rows that are no longer raw, so a report adds «raw rows of the
+  range» and «daily sums of the range» and never counts a row twice. Nothing is written to them until a row is 90 days
+  old; nothing needs a backfill.
+- **Reports that read both:** the totals and the day chart of `/admin`, the page list, a page's own numbers and day
+  chart, the count of pages, and the steps of `/admin/features`. A test on all three engines reads every one of them
+  before and after pruning and expects the same answer.
+- **What the sums cannot give back** for guests older than 90 days: the visit-by-visit screens, the flows between
+  pages, the hour, device and referrer charts, and all of `/admin/audience` (country, city, device, source). A distinct
+  count of readers is also not summable, so it stays right only while members' raw rows are kept (400 days, longer than
+  the longest report). The admin page says so.
+
+Not built, and why:
+
+- **Monthly partitions and batched writes.** They pay off above roughly a hundred thousand visits a day. The whole log
+  was 3,500 page rows at the move; turning a live table into a partitioned one is a migration of its own and is better
+  done on measured load than on a guess.
+- **The page dimension** (below): the same reason.
+- **Windows for `birthday_lookups`, `city_requests`, `game_plays`, `ganj_attempts`, `campaign_deliveries`:** their
+  public numbers are all-time counts read from the raw rows, so each needs its own sum first. They grow with readers'
+  actions, not with page views, and held tens of rows each at the move.
+
 ### A page dimension
 
 `pages (id, path UNIQUE, title, first_seen_at, updated_at)` replaces `page_titles`; `page_views` keeps `page_id`,

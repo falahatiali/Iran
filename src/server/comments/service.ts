@@ -1,7 +1,7 @@
 /* Accounts, one-time codes, sessions, and comments. Pure of HTTP: the server functions in
  * src/server/commentsApi.ts hand it the request facts (ip hash, user agent) and the cookies. */
 import { isPlaceholderEmail, placeholderEmail, realEmail } from '../../lib/accountEmail'
-import { JOURNEY, journeyService } from '../journey/service'
+import { journeyService, logWindow } from '../journey/service'
 import type { Comment, SocialProvider, Storage, User } from './storage/types'
 import type { GitHubProfile } from '../github/oauth'
 import type { TelegramLoginPayload } from '../telegram/auth'
@@ -591,8 +591,10 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
       await db.tokens.deleteExpiredBefore(t - DAY)
       await db.aiCache.pruneBefore(t)
       await db.retention.pruneSendsBefore(t - LIMITS.sendLogKeep)
-      await db.journey.pruneBefore(t - JOURNEY.keep)
-      await db.audience.pruneBefore(t - JOURNEY.keep)
+      // raw log rows older than their window: summed per day, then forgotten (guests sooner than members)
+      const window = logWindow(t)
+      await db.journey.prune(window)
+      await db.audience.prune(window)
       await db.maintain()
     },
   }

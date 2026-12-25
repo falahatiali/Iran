@@ -91,7 +91,7 @@ export interface AdminOverview {
   recent: VisitRow[]
   queue: { comments: number; contributions: number; reports: number }
   /** how heavy the log has grown: the database file and the rows of the log tables */
-  weight: { bytes: number; pageViews: number; visits: number; events: number; keepDays: number }
+  weight: { bytes: number; pageViews: number; visits: number; events: number; keepDays: number; guestDays: number }
 }
 
 export interface AdminPages { days: number; items: PageRow[]; total: number; limit: number; offset: number }
