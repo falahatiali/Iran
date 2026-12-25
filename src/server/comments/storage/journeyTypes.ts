@@ -68,6 +68,9 @@ export interface ReaderTotals { views: number; pages: number; visits: number; ms
 /** `settled`: a page counts as the end of its visit only once it began before this time (the visit may still go on) */
 export interface Span { since: number; settled: number }
 
+/** both are times at the start of a Tehran day */
+export interface LogWindow { guestBefore: number; memberBefore: number }
+
 export interface JourneyRepository {
   /** adds the page (once per visit and seq), names it as the next page of the one before, and gives the visit's
    * earlier pages to the account when the reader has signed in on the way */
@@ -106,6 +109,8 @@ export interface JourneyRepository {
   visitsByIds(ids: string[]): Promise<VisitSummary[]>
   /** signed-in readers seen since `since`, most pages first */
   activeReaders(q: { since: number; limit: number }): Promise<{ userId: number; views: number; ms: number; lastAt: number }[]>
-  /** forgets rows older than `time`; returns how many went */
-  pruneBefore(time: number): Promise<number>
+  /** Forgets raw rows older than their window: guests' before `guestBefore`, signed-in readers' before
+   * `memberBefore`. What goes is first summed into one row per day and page, which the site-wide reports keep
+   * reading, so their numbers do not change. Returns how many raw rows went. */
+  prune(q: LogWindow): Promise<number>
 }

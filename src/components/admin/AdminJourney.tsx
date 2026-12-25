@@ -291,7 +291,7 @@ export function AdminOverview() {
                 <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.visits)}</span><span className="ih-admin-stat-label">ردیف نشست</span></li>
                 <li className="ih-admin-stat"><span className="ih-admin-stat-value">{n(o.weight.events)}</span><span className="ih-admin-stat-label">ردیف قدم</span></li>
               </ul>
-              <p className="ih-c-small ih-c-muted">ردیف‌های لاگ پس از {n(o.weight.keepDays)} روز خودکار پاک می‌شوند تا پایگاه داده سنگین نشود. تا چند میلیون ردیف جای نگرانی نیست.</p>
+              <p className="ih-c-small ih-c-muted">ردیف‌های مهمان‌ها پس از {n(o.weight.guestDays)} روز و ردیف‌های اعضا پس از {n(o.weight.keepDays)} روز خودکار پاک می‌شوند تا پایگاه داده سنگین نشود. پیش از پاک شدن، جمع هر روز و هر صفحه نگه داشته می‌شود، پس عددهای کل سایت و صفحه‌ها عوض نمی‌شود. کشور، دستگاه و مسیر مهمان‌ها فقط برای همان {n(o.weight.guestDays)} روز آخر دیده می‌شود.</p>
             </section>
             <section className="ih-admin-panel ih-aj-wide"><h2 className="ih-admin-h2">تازه‌ترین بازدیدها</h2><VisitTable rows={o.recent} /><p className="ih-aj-more"><Link to="/admin/visits" className="ih-c-link">همهٔ بازدیدها ←</Link></p></section>
           </div>

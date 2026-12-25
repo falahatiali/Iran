@@ -1,7 +1,11 @@
 /* «مسیر خواننده» in memory: the same contract as the SQLite adapter, without persistence. */
 import type { JourneyRepository, PageSort, PageStat, PageView, VisitSummary } from '../journeyTypes'
+import { dayOf } from '../logDays'
 
 type Rec = PageView & { day: string }
+/** the daily sum of rows that have left the raw log (the SQL adapter's `page_daily`) */
+interface Sum { day: string; path: string; views: number; visits: number; ms: number; timed: number; scroll: number; entries: number; exits: number; bounces: number }
+type Agg = Omit<Sum, 'day' | 'path' | 'bounces'> & { readers: number }
 const TEHRAN_MS = 12_600_000
 const cmp = (a: string | null, b: string | null) => (a === b ? 0 : a == null ? -1 : b == null ? 1 : a < b ? -1 : 1)
 
@@ -18,18 +22,25 @@ export function memoryJourney() {
   const titles = new Map<string, string>()
   let seq = 0
   const view = (r: Rec): PageView => ({ id: r.id, visitId: r.visitId, seq: r.seq, userId: r.userId, path: r.path, prevPath: r.prevPath, nextPath: r.nextPath, refHost: r.refHost, device: r.device, startedAt: r.startedAt, ms: r.ms, scroll: r.scroll })
-  const matches = (r: Rec, search?: string) => {
+  const sums: Sum[] = []
+  const titleHas = (path: string, search?: string) => {
     const q = search?.trim().toLowerCase()
-    return !q || r.path.toLowerCase().includes(q) || (titles.get(r.path) ?? '').toLowerCase().includes(q)
+    return !q || path.toLowerCase().includes(q) || (titles.get(path) ?? '').toLowerCase().includes(q)
   }
-  const stat = (path: string, list: Rec[], settled: number): PageStat => {
-    const timed = list.filter((r) => r.ms > 0)
-    return {
-      path, views: list.length, visits: new Set(list.map((r) => r.visitId)).size, readers: new Set(list.filter((r) => r.userId != null).map((r) => r.userId)).size,
-      avgMs: timed.length ? Math.round(timed.reduce((a, r) => a + r.ms, 0) / timed.length) : 0,
-      avgScroll: Math.round(list.reduce((a, r) => a + r.scroll, 0) / list.length),
-      entries: list.filter((r) => r.prevPath == null).length, exits: list.filter((r) => r.nextPath == null && r.startedAt < settled).length,
+  const agg = (list: Rec[], settled: number): Agg => ({
+    views: list.length, visits: new Set(list.map((r) => r.visitId)).size, readers: new Set(list.filter((r) => r.userId != null).map((r) => r.userId)).size,
+    ms: list.reduce((a, r) => a + r.ms, 0), timed: list.filter((r) => r.ms > 0).length, scroll: list.reduce((a, r) => a + r.scroll, 0),
+    entries: list.filter((r) => r.prevPath == null).length, exits: list.filter((r) => r.nextPath == null && r.startedAt < settled).length,
+  })
+  /** every page's numbers: the raw rows of the window and the daily sums of the rows that have left it */
+  const stats = (q: { since: number; settled: number }, keep: (path: string) => boolean): PageStat[] => {
+    const m = new Map<string, Agg>()
+    for (const [path, list] of byPath(rows.filter((r) => r.startedAt >= q.since && keep(r.path)))) m.set(path, agg(list, q.settled))
+    for (const x of sums) if (x.day >= dayOf(q.since) && keep(x.path)) {
+      const a = m.get(x.path) ?? { views: 0, visits: 0, readers: 0, ms: 0, timed: 0, scroll: 0, entries: 0, exits: 0 }
+      m.set(x.path, { views: a.views + x.views, visits: a.visits + x.visits, readers: a.readers, ms: a.ms + x.ms, timed: a.timed + x.timed, scroll: a.scroll + x.scroll, entries: a.entries + x.entries, exits: a.exits + x.exits })
     }
+    return [...m].map(([path, a]) => ({ path, views: a.views, visits: a.visits, readers: a.readers, avgMs: a.timed ? Math.round(a.ms / a.timed) : 0, avgScroll: Math.round(a.scroll / a.views), entries: a.entries, exits: a.exits }))
   }
   const byPath = (list: Rec[]) => {
     const m = new Map<string, Rec[]>()
@@ -94,27 +105,32 @@ export function memoryJourney() {
 
     async totals(q) {
       const list = rows.filter((r) => r.startedAt >= q.since)
+      const old = sums.filter((x) => x.day >= dayOf(q.since))
+      const add = (k: 'views' | 'entries' | 'ms' | 'bounces') => old.reduce((a, x) => a + x[k], 0)
       return {
-        views: list.length, visits: new Set(list.map((r) => r.visitId)).size, readers: new Set(list.filter((r) => r.userId != null).map((r) => r.userId)).size,
-        ms: list.reduce((a, r) => a + r.ms, 0), pages: new Set(list.map((r) => r.path)).size,
-        bounces: list.filter((r) => r.seq === 0 && r.nextPath == null && r.startedAt < q.settled).length,
+        views: list.length + add('views'), visits: new Set(list.map((r) => r.visitId)).size + add('entries'), readers: new Set(list.filter((r) => r.userId != null).map((r) => r.userId)).size,
+        ms: list.reduce((a, r) => a + r.ms, 0) + add('ms'), pages: new Set([...list.map((r) => r.path), ...old.map((x) => x.path)]).size,
+        bounces: list.filter((r) => r.seq === 0 && r.nextPath == null && r.startedAt < q.settled).length + add('bounces'),
       }
     },
     async daily(q) {
       const m = new Map<string, Rec[]>()
       for (const r of rows) if (r.startedAt >= q.since && (q.path == null || r.path === q.path)) m.set(r.day, [...(m.get(r.day) ?? []), r])
-      return [...m].sort((a, b) => cmp(a[0], b[0])).map(([day, list]) => ({
+      const days = new Map([...m].map(([day, list]) => [day, {
         day, views: list.length, visits: new Set(list.map((r) => r.visitId)).size, readers: new Set(list.filter((r) => r.userId != null).map((r) => r.userId)).size,
-      }))
+      }]))
+      for (const x of sums) if (x.day >= dayOf(q.since) && (q.path == null || x.path === q.path)) {
+        const d = days.get(x.day) ?? { day: x.day, views: 0, visits: 0, readers: 0 }
+        days.set(x.day, { ...d, views: d.views + x.views, visits: d.visits + (q.path != null ? x.visits : x.entries) })
+      }
+      return [...days.values()].sort((a, b) => cmp(a.day, b.day))
     },
     async pages(q) {
-      const stats = [...byPath(rows.filter((r) => r.startedAt >= q.since && matches(r, q.search)))].map(([path, list]) => stat(path, list, q.settled))
-      return stats.sort(ORDER[q.sort] ?? ORDER.views).slice(q.offset, q.offset + q.limit)
+      return stats(q, (path) => titleHas(path, q.search)).sort(ORDER[q.sort] ?? ORDER.views).slice(q.offset, q.offset + q.limit)
     },
-    async countPages(q) { return new Set(rows.filter((r) => r.startedAt >= q.since && matches(r, q.search)).map((r) => r.path)).size },
+    async countPages(q) { return stats({ since: q.since, settled: 0 }, (path) => titleHas(path, q.search)).length },
     async pageStat(path, q) {
-      const list = rows.filter((r) => r.startedAt >= q.since && r.path === path)
-      return list.length ? stat(path, list, q.settled) : null
+      return stats(q, (p) => p === path)[0] ?? null
     },
     async neighbors(path, q) {
       const list = rows.filter((r) => r.path === path && r.startedAt >= q.since)
@@ -155,10 +171,16 @@ export function memoryJourney() {
       }
       return [...m].map(([userId, x]) => ({ userId, ...x })).sort((a, b) => b.views - a.views || b.lastAt - a.lastAt).slice(0, q.limit)
     },
-    async pruneBefore(time) {
-      let n = 0
-      for (let i = rows.length - 1; i >= 0; i--) if (rows[i].startedAt < time) { rows.splice(i, 1); n++ }
-      return n
+    async prune(q) {
+      const going = rows.filter((r) => r.startedAt < (r.userId == null ? q.guestBefore : q.memberBefore))
+      const groups = new Map<string, Rec[]>()
+      for (const r of going) { const k = `${r.day}\n${r.path}\n${r.userId == null ? 0 : 1}`; groups.set(k, [...(groups.get(k) ?? []), r]) }
+      for (const list of groups.values()) {
+        const a = agg(list, Infinity)
+        sums.push({ day: list[0].day, path: list[0].path, views: a.views, visits: a.visits, ms: a.ms, timed: a.timed, scroll: a.scroll, entries: a.entries, exits: a.exits, bounces: list.filter((r) => r.seq === 0 && r.nextPath == null).length })
+      }
+      for (let i = rows.length - 1; i >= 0; i--) if (going.includes(rows[i])) rows.splice(i, 1)
+      return going.length
     },
   }
   /** the account is gone: so is its path (as the database's cascade does) */

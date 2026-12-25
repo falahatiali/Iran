@@ -843,4 +843,36 @@ CREATE TABLE IF NOT EXISTS campaign_unsubscribes (
     ],
   },
   commonColumns(),
+  {
+    // What is left of log rows once they are older than their window (docs/data-architecture.md, section 4): one small
+    // row per day and page, and per day and step, kept for good. `member` is 1 for rows of signed-in readers. A row
+    // is written in the same transaction that deletes the raw rows it sums, so a number is never counted twice.
+    version: 'c0038_log_rollups',
+    up: `CREATE TABLE IF NOT EXISTS page_daily (
+  day TEXT NOT NULL,
+  path TEXT NOT NULL,
+  member INTEGER NOT NULL DEFAULT 0,
+  views INTEGER NOT NULL DEFAULT 0,
+  visits INTEGER NOT NULL DEFAULT 0,
+  ms INTEGER NOT NULL DEFAULT 0,
+  timed INTEGER NOT NULL DEFAULT 0,
+  scroll INTEGER NOT NULL DEFAULT 0,
+  entries INTEGER NOT NULL DEFAULT 0,
+  exits INTEGER NOT NULL DEFAULT 0,
+  bounces INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, path, member)
+);
+CREATE INDEX IF NOT EXISTS idx_page_daily_path ON page_daily (path, day);
+CREATE TABLE IF NOT EXISTS feature_daily (
+  day TEXT NOT NULL,
+  feature TEXT NOT NULL,
+  step TEXT NOT NULL,
+  member INTEGER NOT NULL DEFAULT 0,
+  events INTEGER NOT NULL DEFAULT 0,
+  visits INTEGER NOT NULL DEFAULT 0,
+  first_at INTEGER NOT NULL,
+  last_at INTEGER NOT NULL,
+  PRIMARY KEY (day, feature, step, member)
+)`,
+  },
 ]

@@ -42,8 +42,10 @@ export const JOURNEY = {
   maxMs: 30 * MIN,
   /** page opens per address per hour, kept in this process (a flood guard, not a quota) */
   perIpHour: 1200,
-  /** rows older than this are forgotten */
+  /** raw rows of signed-in readers older than this are summed per day and forgotten (LOG_KEEP_MEMBER_DAYS) */
   keep: 400 * DAY,
+  /** the same for guests, who are most of the log (LOG_KEEP_GUEST_DAYS) */
+  keepGuest: 90 * DAY,
   /** a page is the end of its visit only once the visit has been quiet this long */
   settle: 30 * MIN,
   titleMax: 120,
@@ -55,6 +57,21 @@ export const JOURNEY = {
 
 /** the Tehran day of a time, YYYY-MM-DD */
 export const tehranDay = (ms: number) => new Date(ms + TEHRAN_MS).toISOString().slice(0, 10)
+
+/** How long raw log rows stay, in days. The owner can tighten or widen both without a release; a guest's rows never
+ * stay longer than a member's, and neither window goes under a week (the reports of the last week read raw rows). */
+export function logKeepDays(env: Record<string, string | undefined> = process.env): { guest: number; member: number } {
+  const days = (v: string | undefined, fallback: number) => { const n = Number(v); return v != null && v.trim() !== '' && Number.isInteger(n) && n >= 7 && n <= 3650 ? n : fallback }
+  const member = days(env.LOG_KEEP_MEMBER_DAYS, JOURNEY.keep / DAY)
+  return { guest: Math.min(days(env.LOG_KEEP_GUEST_DAYS, JOURNEY.keepGuest / DAY), member), member }
+}
+/** The two cut-off times, each at the start of a Tehran day: a day leaves the raw log whole, so its daily sum is
+ * written once. */
+export function logWindow(now: number, env: Record<string, string | undefined> = process.env): { guestBefore: number; memberBefore: number } {
+  const startOfDay = (ms: number) => Math.floor((ms + TEHRAN_MS) / DAY) * DAY - TEHRAN_MS
+  const keep = logKeepDays(env)
+  return { guestBefore: startOfDay(now - keep.guest * DAY), memberBefore: startOfDay(now - keep.member * DAY) }
+}
 
 /** A path worth logging, or null: one of the site's own paths, never the admin or the account pages. */
 export function journeyPath(raw: unknown): string | null {
@@ -270,7 +287,7 @@ export function journeyService(ctx: Pick<AccountContext, 'db' | 'now' | 'ipKey' 
         active: active.flatMap((a) => { const u = people.get(a.userId); return u ? [{ id: u.id, name: u.displayName || u.username || 'خواننده', username: u.username, views: a.views, ms: a.ms, lastAt: a.lastAt }] : [] }),
         recent: await visitRows(recent),
         queue: { comments: comments.pending, contributions: contributions.length, reports: reports.length },
-        weight: { ...(await db.audience.weight()), keepDays: JOURNEY.keep / DAY },
+        weight: { ...(await db.audience.weight()), keepDays: logKeepDays().member, guestDays: logKeepDays().guest },
       }
     },
 
