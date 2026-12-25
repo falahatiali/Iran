@@ -67,7 +67,7 @@ The same opt-outs as the page log apply; «پاک کردن مسیر من» and d
 
 ### Steps inside a feature
 
-Table `feature_events`. A feature calls `logStep(feature, step, props?)` from `src/lib/featureSteps.ts` (fire and forget). The step joins the tab's visit, so the admin sees it beside that visit's pages, place and machine. Feature ids are lower-case with dashes; props are ids, counts and scores only (at most 160 characters), never typed text.
+Table `feature_events`. A feature calls `logStep(feature, step, props?)` from `src/lib/featureSteps.ts` (fire and forget). Each feature's road (its steps in order, first to goal, with Persian names) is in `src/lib/funnels.ts`; the report lays the counts on that road and shows, per step, the share that came through from the step before, the share from the first step, and the drop. Steps off the road are listed under it. The core funnels are `account` (`open`, `submit`, `signed-in`) and `comment` (`submit`, `posted`). The step joins the tab's visit, so the admin sees it beside that visit's pages, place and machine. Feature ids are lower-case with dashes; props are ids, counts and scores only (at most 160 characters), never typed text.
 
 ## What the admin sees
 
@@ -78,7 +78,7 @@ Table `feature_events`. A feature calls `logStep(feature, step, props?)` from `s
 | `/admin/pages?path=…` | One page: its numbers, day by day, where readers came from and where they went next. |
 | `/admin/visits` | Visits, newest first (all, members, guests), loading on scroll. `?id=` shows one visit step by step. |
 | `/admin/audience` | Where visitors are and on what machines: connection (Iran, likely Iran behind a VPN, likely VPN, abroad), cities, countries, device, system, browser, source, campaign, language. Pressing any row narrows the whole page to it (filters live in the address, so a view can be bookmarked); the matching visits are listed below with address, place and machine. |
-| `/admin/features` | Each feature's steps as a funnel (visits per step, share of the first step) and the latest steps with who, where, machine and address. |
+| `/admin/features` | Each feature's road as a funnel (visits per step, share of the step before and of the first step, drop, one conversion number) and the latest steps with who, where, machine and address. |
 | `/admin/reader?id=…` | One reader's file: rank and where the points came from, totals, calendar, **seen and not seen** (dynasties, rulers with a full dossier, landmark pages), most-seen pages, reading progress, visits, the whole road step by step. Reached from a name in `/admin/users`. |
 
 A page counts as the **end of a visit** only once the visit has been quiet for 30 minutes, so a reader still on the site is not counted as having left.

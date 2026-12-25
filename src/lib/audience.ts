@@ -77,7 +77,11 @@ export interface EventWire {
   reader: { id: number; name: string; username: string | null } | null
   facts: VisitFactsWire | null
 }
-export interface FeatureStep { step: string; events: number; visits: number; people: number; lastAt: number }
-export interface FeatureRow { feature: string; events: number; visits: number; people: number; lastAt: number; steps: FeatureStep[] }
+export type FeatureStep = import('./funnels').FunnelStep
+export interface FeatureRow {
+  feature: string; label: string; events: number; visits: number; people: number; lastAt: number; steps: FeatureStep[]
+  /** visits that reached the goal per hundred that took the first step of the road; null for a feature without a road */
+  conversion: number | null
+}
 export interface AdminFeatures { days: number; features: FeatureRow[] }
 export interface FeatureEvents { items: EventWire[]; next: number | null }

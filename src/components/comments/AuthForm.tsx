@@ -14,6 +14,7 @@ import { errorText, num, strings, type Locale } from './strings'
 import { fa as A } from '../account/strings'
 import { TelegramLoginWidget } from './TelegramLoginWidget'
 import '../account/account.css'
+import { logStep } from '../../lib/featureSteps'
 
 export type AuthMode = 'login' | 'register' | 'sent' | 'forgot' | 'forgotSent' | 'email' | 'code'
 
@@ -161,10 +162,13 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   }, [])
 
   useEffect(() => { if (mode === 'code') codeRef.current?.focus() }, [mode])
+  // the account funnel of the admin's «قدم‌ها»: the form was shown, a form was sent, the reader got in
+  useEffect(() => { logStep('account', 'open') }, [])
 
   async function sendCode(e?: React.FormEvent) {
     e?.preventDefault()
     setBusy(true); setError('')
+    logStep('account', 'submit', { how: 'code' })
     const r = await mutate(requestLoginCode, { email, website: honeypot.current?.value ?? '' })
     setBusy(false)
     if (!r.ok) { setError(errorText(t, locale, r)); return }
@@ -176,6 +180,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
     pendingAuth.set(null)
     setSession({ me })
     broadcastAuth()
+    if (me) logStep('account', 'signed-in')
     if (me) onSignedIn?.(me)
   }
 
@@ -196,6 +201,7 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   async function loginPw(e: React.FormEvent) {
     e.preventDefault()
     setBusy(true); setError('')
+    logStep('account', 'submit', { how: 'password' })
     const r = await mutate(loginWithPassword, { email, password })
     setBusy(false)
     setUnverified(!r.ok && r.error === 'unverified')
@@ -207,11 +213,13 @@ export function AuthForm({ locale, onSignedIn, title, compact, initial = 'login'
   async function register(e: React.FormEvent) {
     e.preventDefault()
     setBusy(true); setError('')
+    logStep('account', 'submit', { how: 'register' })
     const r = await mutate(registerAccount, { email, password, displayName: name, website: honeypot.current?.value ?? '' })
     setBusy(false)
     if (!r.ok) { setError(errorText(t, locale, r)); return }
     setPassword('')
     pendingRegistration.set({ email: r.email, at: Date.now() })
+    logStep('account', 'verify-sent')
     setEmail(r.email); setNow(Date.now()); go('sent')
   }
 

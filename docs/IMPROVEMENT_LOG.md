@@ -3,6 +3,24 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-25 — Audit of the logs and readers' data; «قدم‌ها» gets a fixed road per feature
+
+**Done in this pass**
+
+- **Audit and architecture (`docs/data-architecture.md`).** What is kept for a member and for a guest, where, and for how long; eleven findings with their weight; a calculation of how large the log can grow; the target design (raw rows for a short window, daily rollups kept for good, a page dimension, windows per table); the sources of «قدم بعدی»; the storage rules of the new schema.
+- **«قدم‌ها» (`/admin/features`).** Each feature has a road in `src/lib/funnels.ts`. The report shows the road in its fixed order (also steps nobody reached), the share from the step before and from the first step, the drop, and one conversion number; side steps are listed under the road. Before this the order depended on the period chosen and a share could pass 100%.
+- **Two core funnels.** `account` (form shown, form sent, signed in) and `comment` (sent, posted, needs sign-in, failed).
+- **The game play log honours the opt-outs.** A browser sending Do Not Track or Global Privacy Control leaves no place or device; a member who turned the log off leaves no account either. The play is still counted.
+- **Tests:** `src/lib/funnels.test.ts` (4), `src/server/journey/audience.test.ts` (road order on both adapters), `src/server/games/stats.test.ts` (the privacy rule), `e2e/journey-log.spec.ts` (the account funnel in the panel).
+
+**Not verified**
+
+- Production data was not read. Sizes in the document are calculated from the schema.
+- Shares are «visits that reached this step over visits that reached the step before», not a strict in-order funnel; the document says so and lists the strict version as the next step.
+
+**Open:** unpruned log tables, the page dimension and the rollups (document, section 4) come after the move to PostgreSQL.
+
+
 ## 2026-12-23 — «پروندهٔ شاهنامه» and the kin game «راه خون» (branch `claude/project-thread-8q96xk`, not merged)
 
 **Done in this pass**

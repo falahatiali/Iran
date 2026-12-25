@@ -303,3 +303,14 @@ test('game stats: c0033_game_plays upgrades an existing pre-c0033 SQLite databas
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('a play keeps no place, device or account for a visitor who asked not to be followed', async () => {
+  const { playPrivacy } = await import('./runtime')
+  const client = () => ({ city: 'Shiraz' })
+  const none = () => undefined
+  assert.deepEqual(playPrivacy(none, { id: 7 }, client), { userId: 7, client: { city: 'Shiraz' } })
+  assert.deepEqual(playPrivacy(none, null, client), { userId: null, client: { city: 'Shiraz' } })
+  assert.deepEqual(playPrivacy((h) => (h === 'dnt' ? '1' : undefined), { id: 7 }, client), { userId: 7, client: undefined })
+  assert.deepEqual(playPrivacy((h) => (h === 'sec-gpc' ? '1' : undefined), null, client), { userId: null, client: undefined })
+  assert.deepEqual(playPrivacy(none, { id: 7, journeyOff: true }, client), { userId: null, client: undefined })
+})

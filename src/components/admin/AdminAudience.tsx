@@ -2,6 +2,7 @@
  * take inside each feature. Every list narrows the page when a row is pressed. Read-only, behind the gate. */
 import { useNavigate } from '@tanstack/react-router'
 import { FILTER_KEYS, NET_LABEL, NET_WHY, type AdminAudience as Audience, type AdminFeatures as Features, type AudienceFilter, type EventWire, type FeatureRow, type Net, type Slice } from '../../lib/audience'
+import { featureLabel } from '../../lib/funnels'
 import type { VisitRow } from '../../lib/journeyTypes'
 import { adminAudience, adminFeatureEvents, adminFeatures, adminVisits } from '../../server/journeyApi'
 import { read } from '../agora/api'
@@ -113,23 +114,24 @@ export function AdminAudience({ search }: { search: Record<string, unknown> }) {
 
 /* ---------- /admin/features ---------- */
 
-const FEATURE_LABEL: Record<string, string> = {
-  'yalda-card': 'کارت یلدا و نوروز', 'iran-seen': 'چند درصد ایران را دیده‌ای؟', whoami: 'تو کدام چهرهٔ تاریخی؟', duel: 'دوئل دوستان', 'where-iran': 'کجای ایران؟',
-  'life-line': 'زندگی من کنار تاریخ', 'friday-cup': 'جام جمعه', 'year-report': 'کارنامهٔ سال', 'my-class': 'کلاس من', 'one-minute': 'ایران در یک دقیقه', 'shahnameh-dossier': 'پروندهٔ شاهنامه', 'rah-khun': 'راه خون',
-}
-
 function Funnel({ f, on, pickFeature }: { f: FeatureRow; on: boolean; pickFeature: (id: string | undefined) => void }) {
-  const first = f.steps[0]?.visits || 1
   const max = Math.max(1, ...f.steps.map((s) => s.visits))
+  const road = f.steps.some((s) => s.main)
   return (
     <section className="ih-admin-panel" data-on={on ? '' : undefined}>
-      <h2 className="ih-admin-h2">{FEATURE_LABEL[f.feature] ?? f.feature} <small dir="ltr">{f.feature}</small></h2>
-      <p className="ih-c-small ih-c-muted">{n(f.visits)} نشست · {n(f.people)} عضو · {n(f.events)} قدم · آخرین {timeAgo(f.lastAt, 'fa')}</p>
+      <h2 className="ih-admin-h2">{f.label} <small dir="ltr">{f.feature}</small></h2>
+      <p className="ih-c-small ih-c-muted">
+        {n(f.visits)} نشست · {n(f.people)} عضو · {n(f.events)} قدم · آخرین {timeAgo(f.lastAt, 'fa')}
+        {f.conversion != null ? <> · <strong data-testid="funnel-conversion">{n(f.conversion)}٪ تا پایان راه</strong></> : null}
+      </p>
       <ol className="ih-aj-funnel">
-        {f.steps.map((s) => (
-          <li key={s.step}>
-            <bdi dir="ltr" className="ih-aj-step">{s.step}</bdi>
-            <span className="ih-aj-share-num">{n(s.visits)} <small>نشست · {n(Math.round((s.visits / first) * 100))}٪ از قدم نخست · {n(s.events)} بار{s.people ? ` · ${n(s.people)} عضو` : ''}</small></span>
+        {f.steps.map((s, i) => (
+          <li key={s.step} data-side={s.main ? undefined : ''} data-first-side={!s.main && road && f.steps[i - 1]?.main ? '' : undefined}>
+            <span className="ih-aj-step">{s.label ? <>{s.label} <bdi dir="ltr">{s.step}</bdi></> : <bdi dir="ltr">{s.step}</bdi>}</span>
+            <span className="ih-aj-share-num">{n(s.visits)} <small>
+              نشست{s.fromPrev != null ? ` · ${n(s.fromPrev)}٪ از قدم پیش · ${n(s.fromFirst ?? 0)}٪ از آغاز` : ''} · {n(s.events)} بار{s.people ? ` · ${n(s.people)} عضو` : ''}
+              {s.fromPrev != null && s.fromPrev < 100 ? <em className="ih-aj-drop"> · ریزش {n(100 - s.fromPrev)}٪</em> : null}
+            </small></span>
             <span className="ih-aj-share-bar"><i style={{ inlineSize: `${(s.visits / max) * 100}%` }} /></span>
           </li>
         ))}
@@ -148,12 +150,12 @@ export function AdminFeatures({ feature, days: d0 }: { feature?: string; days?: 
   return (
     <div className="ih-aj" data-testid="admin-features">
       <div className="ih-aj-head"><h1 className="ih-admin-title">قدم‌ها در فیچرها</h1><Period days={days} onChange={(d) => nav(feature, d)} /></div>
-      <p className="ih-c-small ih-c-muted">هر فیچر قدم‌هایش را ثبت می‌کند: باز کردن، آغاز، پایان، ذخیره، هم‌رسانی. ترتیب قدم‌ها به ترتیب نخستین باری است که دیده شده‌اند، و درصد نسبت به قدم نخست است.</p>
+      <p className="ih-c-small ih-c-muted">هر فیچر راهی دارد که از پیش چیده شده است: قدم‌های راه به ترتیب می‌آیند، هر قدم می‌گوید از قدم پیش چند درصد به آن رسیده‌اند و چند درصد ریخته‌اند. قدم‌های بیرون از راه (درهای کناری، خطاها) زیر خط می‌آیند. شمارش بر پایهٔ نشست است، نه تعداد دفعات.</p>
       {r === undefined ? <Waiting /> : r === null ? <Failed /> : !r.features.length ? <p className="ih-c-muted">در این بازه قدمی ثبت نشده است.</p> : (
         <div className="ih-aj-grid2">{r.features.map((f) => <Funnel key={f.feature} f={f} on={feature === f.feature} pickFeature={(id) => nav(id)} />)}</div>
       )}
       <section className="ih-admin-panel">
-        <h2 className="ih-admin-h2">تازه‌ترین قدم‌ها{feature ? <> در <bdi>{FEATURE_LABEL[feature] ?? feature}</bdi></> : ''}</h2>
+        <h2 className="ih-admin-h2">تازه‌ترین قدم‌ها{feature ? <> در <bdi>{featureLabel(feature)}</bdi></> : ''}</h2>
         {events.state === 'loading' ? <Waiting /> : <><EventTable rows={events.items} withVisit /><More list={events} /></>}
       </section>
     </div>

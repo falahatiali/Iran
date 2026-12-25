@@ -112,7 +112,11 @@
 .ih-aj-net[data-net='iran'] { color: #7fe0d6; border-color: rgb(31 160 149 / .6); background: rgb(31 160 149 / .12); }
 .ih-aj-net[data-net='iran_vpn'] { color: #f2d68b; border-color: rgb(217 180 90 / .55); background: rgb(217 180 90 / .1); }
 .ih-aj-net[data-net='vpn'] { color: #f3a99a; border-color: rgb(229 115 95 / .55); background: rgb(229 115 95 / .1); }
-.ih-aj-step { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; color: #f6efe1; }
+.ih-aj-step { font-size: .88rem; color: #f6efe1; }
+.ih-aj-step bdi { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; color: rgb(246 239 225 / .6); }
+.ih-aj-funnel li[data-side] .ih-aj-share-bar i { background: rgb(246 239 225 / .35); }
+.ih-aj-funnel li[data-first-side] { margin-block-start: .5rem; padding-block-start: .6rem; border-block-start: 1px dashed rgb(246 239 225 / .2); }
+.ih-aj-drop { font-style: normal; color: #f3a99a; }
 .ih-aj-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .ih-aj-chips button { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.4rem; padding: .2rem .8rem; border-radius: 9999px; font-size: .85rem; color: #f6efe1; background: rgb(217 180 90 / .12); border: 1px solid rgb(217 180 90 / .5); cursor: pointer; }
 .ih-aj-chips button:hover { background: rgb(217 180 90 / .22); }

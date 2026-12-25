@@ -21,6 +21,7 @@ import {
   type AdminAudience, type AdminFeatures, type AudienceFilter, type EventWire, type FeatureEvents, type FeatureRow, type Net, type Slice, type VisitFactsWire,
 } from '../../lib/audience'
 import { needPermission } from '../accounts/staff'
+import { featureLabel, shapeFunnel } from '../../lib/funnels'
 
 const DAY = 86_400_000
 /** what the edge knows about the request, beyond the journey ping itself */
@@ -170,15 +171,14 @@ export function audienceService(ctx: Pick<AccountContext, 'db' | 'now'>, rules: 
       needAdmin(user)
       const days = daysOf((input as { days?: unknown } | null)?.days)
       const counts = await aud.stepCounts({ since: now() - days * DAY })
-      const by = new Map<string, FeatureRow>()
-      for (const c of counts) {
-        const f = by.get(c.feature) ?? { feature: c.feature, events: 0, visits: 0, people: 0, lastAt: 0, steps: [] }
-        f.steps.push({ step: c.step, events: c.events, visits: c.visits, people: c.people, lastAt: c.lastAt })
+      const by = new Map<string, typeof counts>()
+      for (const c of counts) by.set(c.feature, [...(by.get(c.feature) ?? []), c])
+      const features = [...by].map(([feature, list]): FeatureRow => ({
+        feature, label: featureLabel(feature), ...shapeFunnel(feature, list),
         // a feature's reach is its widest step (most often the first one): steps overlap, so they are not added up
-        f.events += c.events; f.visits = Math.max(f.visits, c.visits); f.people = Math.max(f.people, c.people); f.lastAt = Math.max(f.lastAt, c.lastAt)
-        by.set(c.feature, f)
-      }
-      return { days, features: [...by.values()].sort((a, b) => b.events - a.events || (a.feature < b.feature ? -1 : 1)) }
+        events: list.reduce((a, c) => a + c.events, 0), visits: Math.max(...list.map((c) => c.visits)), people: Math.max(...list.map((c) => c.people)), lastAt: Math.max(...list.map((c) => c.lastAt)),
+      }))
+      return { days, features: features.sort((a, b) => b.events - a.events || (a.feature < b.feature ? -1 : 1)) }
     },
 
     async adminFeatureEvents(user: SessionUser | null, input: unknown): Promise<FeatureEvents> {

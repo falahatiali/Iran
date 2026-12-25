@@ -163,6 +163,7 @@ export function Composer({ locale, path, target, autoFocus, onPosted, onCancel, 
     if (posting.current) return
     posting.current = true
     setBusy(true); setError('')
+    logStep('comment', 'submit', { reply: target.parentId != null })
     const r = await mutate(postComment, {
       path, anchor: target.anchor, quote: target.quote ?? undefined, blockText: target.blockText ?? undefined, parentId: target.parentId,
       body: text, locale, displayName: me && !me.displayName && name.trim() ? name : undefined, website: hp.current?.value ?? '',
@@ -170,9 +171,10 @@ export function Composer({ locale, path, target, autoFocus, onPosted, onCancel, 
     posting.current = false
     setBusy(false)
     if (!r.ok) {
-      if (r.error === 'unauthorized') { setNeedAuth(true); return }
-      setError(errorText(t, locale, r)); return
+      if (r.error === 'unauthorized') { logStep('comment', 'need-sign-in'); setNeedAuth(true); return }
+      logStep('comment', 'failed'); setError(errorText(t, locale, r)); return
     }
+    logStep('comment', 'posted', { status: r.status })
     drafts.set(null)
     setBody('')
     setNeedAuth(false)
@@ -261,3 +263,4 @@ export function AccountBar({ locale }: { locale: Locale }) {
 }
 
 import { can } from '../../lib/staff'
+import { logStep } from '../../lib/featureSteps'

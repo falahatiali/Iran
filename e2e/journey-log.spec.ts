@@ -131,4 +131,8 @@ test('the admin sees the overview, the pages, a visit and one reader’s file', 
   await expect(aud.getByRole('list', { name: 'فیلترهای فعال' })).toBeVisible()
   await adminNav(page, 'قدم‌ها')
   await expect(page.getByTestId('admin-features').getByRole('heading', { name: 'قدم‌ها در فیچرها' })).toBeVisible()
+  // the account funnel: the road of signing in, with its one conversion number
+  const account = page.getByTestId('admin-features').locator('section', { hasText: 'ورود و نام‌نویسی' }).first()
+  await expect(account.getByTestId('funnel-conversion')).toBeVisible()
+  await expect(account.locator('.ih-aj-funnel li').first()).toContainText('باز کردن')
 })

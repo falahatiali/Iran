@@ -3,7 +3,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { isAdminGamesRange, type AdminGamesRange, type AdminGamesReport, type PublicGameStats } from '../lib/games/catalog'
 import { needPermission } from './accounts/staff'
-import { allowGamePlayEvent, getGameStats, requestClientContext } from './games/runtime'
+import { allowGamePlayEvent, getGameStats, requestPlayPrivacy } from './games/runtime'
 import { current, facts, guard, obj } from './http'
 
 /** Public counts for /games: returns ONLY deduplicated unique player counts per game slug. */
@@ -28,15 +28,15 @@ export const recordGamePlay = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => {
     const f = facts()
     if (!allowGamePlayEvent(`gp:${f.ip}`)) return { recorded: false }
-    const u = await current(s)
+    const who = requestPlayPrivacy(await current(s))
     return (await getGameStats()).recordPlay({
       playKey: data.playKey,
       gameId: data.gameId,
       mode: data.mode,
       level: data.level,
-      userId: u ? u.id : null,
+      userId: who.userId,
       playerToken: data.playerToken,
-      client: requestClientContext(),
+      client: who.client,
       meta: data.meta,
     })
   }))
@@ -61,7 +61,7 @@ export const finishGamePlay = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => {
     const f = facts()
     if (!allowGamePlayEvent(`gp:${f.ip}`)) return { updated: false }
-    const u = await current(s)
+    const who = requestPlayPrivacy(await current(s))
     return (await getGameStats()).finishPlay({
       playKey: data.playKey,
       gameId: data.gameId,
@@ -72,9 +72,9 @@ export const finishGamePlay = createServerFn({ method: 'POST' })
       score: data.score,
       movesCount: data.movesCount,
       durationMs: data.durationMs,
-      userId: u ? u.id : null,
+      userId: who.userId,
       playerToken: data.playerToken,
-      client: requestClientContext(),
+      client: who.client,
       meta: data.meta,
     })
   }))

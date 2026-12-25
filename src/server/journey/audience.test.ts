@@ -115,8 +115,17 @@ test('steps inside a feature: counted per step, shown with the visit, the reader
   const r = await t.s.adminFeatures(admin, { days: 7 })
   assert.equal(r.features.length, 1)
   const y = r.features[0]
-  assert.deepEqual([y.feature, y.events, y.visits, y.people], ['yalda-card', 5, 2, 1])
-  assert.deepEqual(y.steps.map((s) => [s.step, s.events, s.visits, s.people]), [['open', 2, 2, 1], ['pick-verse', 1, 1, 1], ['save-image', 2, 1, 1]], 'in the order the steps were first seen')
+  assert.deepEqual([y.feature, y.label, y.events, y.visits, y.people], ['yalda-card', 'کارت یلدا و نوروز', 5, 2, 1])
+  assert.deepEqual(y.steps.map((s) => [s.step, s.events, s.visits, s.main, s.fromPrev, s.fromFirst]), [
+    ['open', 2, 2, true, null, null], ['pick-verse', 1, 1, true, 50, 50], ['pick-design', 0, 0, true, 0, 0], ['name-set', 0, 0, true, 0, 0], ['share', 0, 0, true, 0, 0],
+    ['save-image', 2, 1, false, null, null],
+  ], 'the road in its fixed order, also the steps nobody reached; a side step after it')
+  assert.equal(y.conversion, 0, 'nobody reached the goal')
+  // a feature without a road keeps the order its steps were first seen in
+  await t.s.logStep(null, { f: 'new-thing', s: 'zeta', v: V2 }, t.req); t.tick(1000)
+  await t.s.logStep(null, { f: 'new-thing', s: 'alpha', v: V2 }, t.req); t.tick(1000)
+  const other = (await t.s.adminFeatures(admin, { days: 7 })).features.find((f) => f.feature === 'new-thing')!
+  assert.deepEqual([other.label, other.conversion, other.steps.map((s) => s.step)], ['new-thing', null, ['zeta', 'alpha']])
 
   const ev = await t.s.adminFeatureEvents(admin, { feature: 'yalda-card' })
   assert.equal(ev.items.length, 5)
