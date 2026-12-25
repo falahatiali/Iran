@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { catalog, eras, isStory, neighbors, photoById, sourcesFor, storyPhoto, type CatalogEntry, type Story } from '../../data/shahnameh'
 import { storyViewFromLocation, type StoryView } from '../../data/shahnameh/storyView'
 import { poemCtaLabel, poemTabLabel } from '../../data/shahnameh/poemLabel'
-import { storyVisualFor } from '../../data/shahnameh/storyVisuals'
+import { storyThumbSrc, storyVisualFor } from '../../data/shahnameh/storyVisuals'
 import { loadStoryPoem } from '../../data/shahnameh/poems/load'
 import { loadCommentary } from '../../data/shahnameh/commentary/load'
 import type { StoryPoemCommentary } from '../../data/shahnameh/commentary/types'
@@ -19,7 +19,7 @@ import { Miniature, PhotoCredit } from './Miniature'
 import { PoemReader } from './PoemReader'
 import { ShahnamehShell } from './ShahnamehShell'
 import { TazhibFrame } from './ornament'
-import { Sarlowh, Shamseh } from './reader/ornaments'
+import { Shamseh } from './reader/ornaments'
 
 // the «رازها» tab (carpet, doors, banners) is its own chunk: a story page that never opens it pays nothing
 const StorySecrets = lazy(() => import('./secrets/StorySecrets'))
@@ -151,6 +151,7 @@ function StoryMap({ current }: { current: string }) {
 
 export function StoryPage({ story }: { story: Story }) {
   const photo = storyPhoto(story)
+  const visual = storyVisualFor(story.slug)
   const era = eras.find((e) => e.id === story.era)
   const { prev, next } = neighbors(story.slug)
   const sources = sourcesFor(story.sources)
@@ -217,63 +218,119 @@ export function StoryPage({ story }: { story: Story }) {
   return (
     <ShahnamehShell>
       <ShahnamehTransition>
-        <div className="shn-folio">
+        <div className="shn-folio shn-story-folio">
           <article className="shn-reading">
-            {crumb(story)}
             <header className={photo ? 'shn-story-hero shn-story-hero-has-art' : 'shn-story-hero'}>
-              <Shamseh className="shn-hero-mark" />
-              {photo ? (
-                <TazhibFrame className="shn-story-hero-art">
-                  <button type="button" onClick={() => setOpen(true)} className="block w-full text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold" aria-label={`بزرگ کردن نگارهٔ ${photo.titleFa}`}>
-                    <Miniature photo={photo} priority className="shn-story-hero-img" sizes="(max-width: 1023px) 92vw, (max-width: 1399px) 18rem, 280px" />
-                  </button>
-                  <button type="button" onClick={() => setOpen(true)} className="shn-folio-btn rounded-full bg-night/75 border border-gold/40 px-3 py-1.5 text-xs text-gold-bright min-h-11">نگاه نزدیک</button>
-                </TazhibFrame>
-              ) : (
-                <div className="shn-story-emblem" aria-hidden="true">
-                  <p className="shn-rail-kicker">{era?.title}</p>
-                  <p className="mt-3 text-3xl font-black text-gold-bright">{story.title}</p>
+              <div className="shn-hero-atmos" aria-hidden="true">
+                <Shamseh className="shn-hero-mark" />
+              </div>
+              <div className="shn-hero-crumb">{crumb(story)}</div>
+              <div className="shn-hero-grid">
+                <div className="shn-story-hero-copy">
+                  <p className="shn-hero-eyebrow">
+                    <span>{era?.kicker}</span>
+                    <span>{era?.title}</span>
+                    <span>حدود {story.readingMinutes.toLocaleString('fa-IR')} دقیقه مطالعه</span>
+                    {visual ? <span>{visual.panels.length.toLocaleString('fa-IR')} صحنهٔ تصویری</span> : null}
+                  </p>
+                  <h1 className="shn-hero-title font-black text-gilded">{story.title}</h1>
+                  <p className="shn-hero-epithet">
+                    <span className="shn-hero-epithet-rule" aria-hidden="true" />
+                    {story.epithet}
+                  </p>
+                  <p className="read read-lede shn-hero-lede text-ivory/90">{story.lede}</p>
                   {story.verses[0] ? (
-                    <blockquote className="mt-5 text-ivory/85">
-                      <p className="font-black leading-relaxed">{story.verses[0].lines[0]}</p>
-                      <p className="font-black leading-relaxed mt-1">{story.verses[0].lines[1]}</p>
-                    </blockquote>
+                    <figure className="shn-hero-couplet">
+                      <blockquote>
+                        <p>{story.verses[0].lines[0]}</p>
+                        <p>{story.verses[0].lines[1]}</p>
+                      </blockquote>
+                      <figcaption>فردوسی</figcaption>
+                    </figure>
                   ) : null}
-                </div>
-              )}
-              <div className="shn-story-hero-copy">
-                <Sarlowh className="shn-hero-band" />
-                <p className="text-[0.7rem] font-bold tracking-[0.2em] text-turquoise-soft">{era?.kicker} · {era?.title} · حدود {story.readingMinutes} دقیقه مطالعه</p>
-                <h1 className="shn-hero-title font-black text-gilded leading-tight">{story.title}</h1>
-                <p className="mt-2 text-lg text-gold">{story.epithet}</p>
-                <p className="read read-lede mt-6 text-ivory/90">{story.lede}</p>
+                  <div className="shn-hero-actions">
+                    {visual ? (
+                      <a href={`#${visual.headingId}`} className="shn-hero-cta">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v13H4zM4 9h16M4 15h16M8 5.5v13M16 5.5v13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+                        تماشای داستان تصویری
+                      </a>
+                    ) : null}
+                    <a href={`#${story.sections[0]?.id ?? 'panel-tale'}`} className={visual ? 'shn-hero-cta-ghost' : 'shn-hero-cta'}>خواندن متن شاهنامه</a>
+                  </div>
+                  {STORY_HISTORY[story.slug] && (
+                    <p className="mt-4 text-sm leading-7 text-ivory/70">
+                      این صفحه روایت شاهنامه است، جدا از شواهد تاریخی.
+                      {' '}
+                      <Link to="/king/$slug" params={{ slug: STORY_HISTORY[story.slug].id }} className="text-gold hover:underline">صفحهٔ تاریخی {STORY_HISTORY[story.slug].name}</Link>
+                    </p>
+                  )}
                 {tab === 'tale' && story.sections.length > 1 && (
-                  <nav className="shn-toc" aria-label="بخش‌های این داستان">
+                  <nav className="shn-toc shn-hero-index" aria-label="بخش‌های این داستان">
                     <span className="shn-toc-k">در این داستان</span>
                     <ol>
-                      {storyVisualFor(story.slug) ? (
-                        <>
-                          {storyVisualFor(story.slug)!.panels.map((panel, i) => (
-                            <li key={panel.id}><a href={`#${panel.id}`}><b>{(i + 1).toLocaleString('fa-IR')}</b>{panel.label}</a></li>
-                          ))}
-                          {story.sections.map((sec) => (
-                            <li key={sec.id}><a href={`#${sec.id}`}>{sec.title}</a></li>
-                          ))}
-                        </>
-                      ) : story.sections.map((sec, i) => (
+                      {story.sections.map((sec, i) => (
                         <li key={sec.id}><a href={`#${sec.id}`}><b>{(i + 1).toLocaleString('fa-IR')}</b>{sec.title}</a></li>
                       ))}
                     </ol>
                   </nav>
                 )}
-                {STORY_HISTORY[story.slug] && (
-                  <p className="mt-4 text-sm leading-7 text-ivory/70">
-                    این صفحه روایت شاهنامه است، جدا از شواهد تاریخی.
-                    {' '}
-                    <Link to="/king/$slug" params={{ slug: STORY_HISTORY[story.slug].id }} className="text-gold hover:underline">صفحهٔ تاریخی {STORY_HISTORY[story.slug].name}</Link>
-                  </p>
-                )}
+                </div>
+
+                <div className="shn-hero-showcase">
+                  {photo ? (
+                    <figure className="shn-plate">
+                      <div className="shn-plate-frame">
+                        <span className="shn-plate-corner is-tr" aria-hidden="true" />
+                        <span className="shn-plate-corner is-tl" aria-hidden="true" />
+                        <span className="shn-plate-corner is-br" aria-hidden="true" />
+                        <span className="shn-plate-corner is-bl" aria-hidden="true" />
+                        <button type="button" onClick={() => setOpen(true)} className="shn-plate-open" aria-label={`بزرگ کردن نگارهٔ ${photo.titleFa}`}>
+                          <Miniature photo={photo} priority className="shn-story-hero-img" sizes="(max-width: 959px) 88vw, (max-width: 1399px) 30vw, 420px" />
+                          <span className="shn-folio-btn" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+                          نگاه نزدیک
+                          </span>
+                        </button>
+                      </div>
+                      <figcaption className="shn-plate-caption">
+                        <span className="shn-plate-caption-k">نگارهٔ نسخه</span>
+                        <span className="shn-plate-caption-t">{photo.titleFa}</span>
+                        <span className="shn-plate-caption-m">{photo.manuscript}</span>
+                      </figcaption>
+                    </figure>
+                  ) : (
+                    <div className="shn-story-emblem" aria-hidden="true">
+                      <p className="shn-rail-kicker">{era?.title}</p>
+                      <p className="mt-3 text-3xl font-black text-gold-bright">{story.title}</p>
+                    </div>
+                  )}
+                  {visual ? (
+                    <nav className="shn-hero-scenes" aria-label="صحنه‌های تصویری این داستان">
+                      <p className="shn-hero-scenes-k">
+                        <span>داستان تصویری</span>
+                        <a href={`#${visual.headingId}`}>همهٔ {visual.panels.length.toLocaleString('fa-IR')} صحنه</a>
+                      </p>
+                      <ol>
+                        {visual.panels.slice(0, 4).map((panel, i) => (
+                          <li key={panel.id}>
+                            <a href={`#${panel.id}`}>
+                              <span className="shn-hero-scene-thumb" aria-hidden="true">
+                                <picture className="contents">
+                                  <source type="image/avif" srcSet={storyThumbSrc(visual.slug, panel.images[0].id, 'avif')} />
+                                  <img src={storyThumbSrc(visual.slug, panel.images[0].id, 'webp')} width={480} height={270} alt="" loading="lazy" decoding="async" />
+                                </picture>
+                              </span>
+                              <span className="shn-hero-scene-n">{(i + 1).toLocaleString('fa-IR')}</span>
+                              <span className="shn-hero-scene-t">{panel.label}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </nav>
+                  ) : null}
+                </div>
               </div>
+
             </header>
             {photo ? <FolioLightbox photo={photo} open={open} onClose={() => setOpen(false)} /> : null}
 
@@ -290,6 +347,37 @@ export function StoryPage({ story }: { story: Story }) {
             {tab === 'tale' ? (
               <div id="panel-tale" role="tabpanel" aria-labelledby="tab-tale" className="shn-codex mt-10">
                 {storyVisualFor(story.slug) && <StoryVisual story={storyVisualFor(story.slug)!} />}
+                <aside className="shn-read-rail" aria-label="راهنمای خواندن این داستان">
+                  <div className="shn-read-rail-card">
+                    <p className="shn-read-rail-k">بخش‌های روایت</p>
+                    <ol className="shn-read-rail-list">
+                      {story.sections.map((sec, i) => (
+                        <li key={sec.id}>
+                          <a href={`#${sec.id}`}><b>{(i + 1).toLocaleString('fa-IR')}</b><span>{sec.title}</span></a>
+                        </li>
+                      ))}
+                      <li><a href="#verses-h"><b aria-hidden="true">۞</b><span>از زبان فردوسی</span></a></li>
+                    </ol>
+                    {story.characters.length > 0 && (
+                      <>
+                        <p className="shn-read-rail-k shn-read-rail-k2">کسان داستان</p>
+                        <ul className="shn-read-rail-cast">
+                          {story.characters.map((c) => (
+                            <li key={c.id}>
+                              <a href="#cast-h" title={c.role}>
+                                <span className="shn-read-rail-seal" aria-hidden="true">{c.name.trim().charAt(0)}</span>
+                                <span className="shn-read-rail-name">{c.name}<small>{c.role}</small></span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    <button type="button" className="shn-read-rail-poem" onClick={() => selectTab('poem', { scroll: true })}>
+                      {poem ? poemTabLabel(poem.coupletCount) : 'شعر کامل فردوسی'}
+                    </button>
+                  </div>
+                </aside>
                 {story.sections.map((section) => (
                   <Reveal key={section.id}>
                     <section aria-labelledby={section.id}>
