@@ -15,7 +15,7 @@ services:
     shm_size: 256mb
     # POSTGRES_USER, POSTGRES_DB, POSTGRES_PASSWORD: a file on the server, apart from the site's own
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     environment:
       PGPORT: "5433"
       TZ: UTC
@@ -118,7 +118,7 @@ services:
       irandb:
         condition: service_healthy
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     environment:
       PGHOST: irandb
       PGPORT: "5433"
@@ -168,7 +168,7 @@ services:
     image: rclone/rclone:1
     restart: unless-stopped
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
