@@ -16,7 +16,7 @@ Where the readers' data lives, how to switch engines, and how to move from SQLit
 DB_CONNECTION=sqlite        # default: the files next to DATABASE_URL
 
 DB_CONNECTION=pgsql         # PostgreSQL
-DB_HOST=db
+DB_HOST=irandb
 DB_PORT=5433
 DB_DATABASE=iran
 DB_USERNAME=iran
@@ -61,12 +61,13 @@ The rows themselves carry nothing engine-specific: numbers, text, epoch millisec
 `docker-compose.db.yml` is a file of its own. A deploy of the site never restarts the database, and merging it changes nothing on the server until someone starts it.
 
 - Image `postgres:18-alpine`, data checksums on, UTF-8, byte-order collation (the order SQLite sorts text in).
-- **Port 5433**, not 5432. Published only on the server's own loopback (`127.0.0.1:5433`), never to the outside. The site reaches it as `db:5433` over the internal network it already has.
+- Its name on the network is **`irandb`**, not `db`, so it cannot be mistaken for another project's database on the same server.
+- **Port 5433**, not 5432. Published only on the server's own loopback (`127.0.0.1:5433`), never to the outside. The site reaches it as `irandb:5433` over the internal network it already has.
 - Sized for 1 GB next to the site: `shared_buffers` 256 MB, `effective_cache_size` 768 MB, 40 connections, WAL compression, slow queries (over 500 ms), lock waits and checkpoints logged, `pg_stat_statements` loaded.
 - No new privileges, all capabilities dropped but the five the entrypoint needs, logs capped, health check.
 - Its password is in a file of its own on the server (`POSTGRES_USER`, `POSTGRES_DB`, `POSTGRES_PASSWORD`), not in the site's file and not in the repository.
-- **Backups, on the server:** the `db-backup` service dumps the whole database every night at 01:00 Tehran time (`BACKUP_AT_UTC`, default `21:30`) into the `iran-history-pg-backups` volume, reads each dump back with `pg_restore -l` before it gets its final name, and keeps the newest 14.
-- **Backups, off the server:** the `db-offsite` service (rclone) looks once an hour and copies every dump the bucket does not have yet to a private Cloudflare R2 bucket, so the night's dump is there within the hour. Copies older than `R2_KEEP_DAYS` (30) leave the bucket, but never the last three. Without the R2 lines it does nothing and says so in its log.
+- **Backups, on the server:** the `irandb-backup` service dumps the whole database every night at 01:00 Tehran time (`BACKUP_AT_UTC`, default `21:30`) into the `iran-history-pg-backups` volume, reads each dump back with `pg_restore -l` before it gets its final name, and keeps the newest 14.
+- **Backups, off the server:** the `irandb-offsite` service (rclone) looks once an hour and copies every dump the bucket does not have yet to a private Cloudflare R2 bucket, so the night's dump is there within the hour. Copies older than `R2_KEEP_DAYS` (30) leave the bucket, but never the last three. Without the R2 lines it does nothing and says so in its log.
 
 The file `/home/deploy/envFiles/.env.iran-db` on the server holds all of it. Nothing of it is in the repository.
 
@@ -89,7 +90,7 @@ With `DB_CONNECTION=pgsql` the site stops making its own daily copies of the SQL
 Restore a dump (site stopped):
 
 ```
-docker compose -p iran-db -f docker-compose.db.yml exec db-backup sh -c \
+docker compose -p iran-db -f docker-compose.db.yml exec irandb-backup sh -c \
   'PGPASSWORD="$POSTGRES_PASSWORD" pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists /backups/<file>.dump'
 ```
 
@@ -110,7 +111,7 @@ Each step can be undone until step 6. Steps 3 to 6 are a pause of about a minute
 
 1. **Deploy this version with `DB_CONNECTION` unset.** The site stays on SQLite; the migration adds the shared fields. Nothing else changes.
 2. **Start PostgreSQL.** Put the three `POSTGRES_…` lines in `/home/deploy/envFiles/.env.iran-db`, copy `docker-compose.db.yml` to the server, `docker compose -p iran-db -f docker-compose.db.yml up -d`, wait for «healthy».
-3. **Rehearse, with the site still running.** Add the `DB_HOST=db`, `DB_PORT=5433`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` lines to the site's env file (not `DB_CONNECTION` yet), then:
+3. **Rehearse, with the site still running.** Add the `DB_HOST=irandb`, `DB_PORT=5433`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` lines to the site's env file (not `DB_CONNECTION` yet), then:
    `docker compose -f docker-compose.prod.yml run --rm --no-deps app npx tsx scripts/db-transfer.ts`
    Read the table it prints. Every line must say `ok`.
 4. **Stop the site** (`docker compose -f docker-compose.prod.yml stop app`) so no reader writes during the copy, and take one last SQLite backup (`npx tsx scripts/backup.ts now`, or copy `/data/comments.db*` and `/data/engage.db*`).
@@ -139,5 +140,5 @@ A local PostgreSQL like production's: `DB_PASSWORD=… docker compose --profile 
 
 - The move was rehearsed on test data and on the nearly empty local development database, not on the production files. Step 3 above is that rehearsal, and it changes nothing.
 - Speed of the audience reports on PostgreSQL with real traffic is untested (the same indexes exist on both engines).
-- The copy to R2 was not run: there is no bucket or token yet. The service was started without them and waits as designed; the first real night will show the upload in `docker compose … logs db-offsite`.
+- The copy to R2 was not run: there is no bucket or token yet. The service was started without them and waits as designed; the first real night will show the upload in `docker compose … logs irandb-offsite`.
 - The memory figures assume about 1 GB free for the database on the server; the server's real free memory was not looked at.

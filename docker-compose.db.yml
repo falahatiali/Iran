@@ -6,9 +6,9 @@
 #   docker compose -p iran-db -f docker-compose.db.yml up -d
 #
 # The database listens on 5433, not 5432, and is published on the server's own loopback only, so nothing outside
-# the machine can reach it. The site reaches it by name (db:5433) over the internal network it already has.
+# the machine can reach it. The site reaches it by name (irandb:5433) over the internal network it already has.
 services:
-  db:
+  irandb:
     image: postgres:18-alpine
     restart: unless-stopped
     stop_grace_period: 60s
@@ -91,7 +91,7 @@ services:
     networks:
       internal:
         aliases:
-          - db
+          - irandb
     ports:
       - "127.0.0.1:${DB_HOST_PORT:-5433}:5433"
     volumes:
@@ -111,16 +111,16 @@ services:
   # A dump of the whole database every night at 01:00 Tehran time (BACKUP_AT_UTC, 21:30 UTC), and one at the first
   # start. A dump gets its final name only after pg_restore could read it back; the newest DB_BACKUP_KEEP (14) stay.
   # Restore: docs/database.md.
-  db-backup:
+  irandb-backup:
     image: postgres:18-alpine
     restart: unless-stopped
     depends_on:
-      db:
+      irandb:
         condition: service_healthy
     env_file:
       - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
     environment:
-      PGHOST: db
+      PGHOST: irandb
       PGPORT: "5433"
     entrypoint: ["/bin/sh", "-c"]
     command:
@@ -164,7 +164,7 @@ services:
   # A copy of every dump outside the server, in a private Cloudflare R2 bucket. It looks once an hour and sends
   # what the bucket does not have yet, so a night's dump is there within the hour. Copies older than
   # R2_KEEP_DAYS (30) leave the bucket, but never the last three. Without the four R2_ lines it says so and waits.
-  db-offsite:
+  irandb-offsite:
     image: rclone/rclone:1
     restart: unless-stopped
     env_file:
