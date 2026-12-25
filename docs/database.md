@@ -121,6 +121,11 @@ Each step can be undone until step 6. Steps 3 to 6 are a pause of about a minute
 
 Keep the SQLite files and their backups for at least a month after the move.
 
+## Known limits
+
+- The site connects as the database's owner (`POSTGRES_USER`), which PostgreSQL makes a superuser of this one small instance. The instance holds nothing but this site's data and is reachable only from the internal network, so the gain of a second, limited role is small; it can be added later without moving data (`CREATE ROLE … LOGIN`, `GRANT` on the two schemas, then change `DB_USERNAME`).
+- Connections inside the Docker network are not encrypted (`DB_SSL` is off). Turn it on if the database ever moves to another machine.
+
 ## Tests
 
 | Command | What it covers |
