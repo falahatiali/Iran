@@ -3,6 +3,11 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-25 — The site's container drops every capability
+
+- `docker-compose.prod.yml`: `cap_drop: ALL` and `no-new-privileges`. Checked on the published image with a fresh volume: it migrates, seeds and answers healthy with an empty capability set.
+- Read of the file found no published port, a non-root user, secrets only on the server and limits on memory, CPU and log size. Still open: a read-only root file system (needs a test of what the start writes), and whether the server's port 443 accepts only Cloudflare (a server setting, not visible from here).
+
 ## 2026-12-25 — Production moved to PostgreSQL
 
 - Merged to `main` and deployed with the site still on SQLite. A first CI run failed: the `pg` driver had been pulled into the browser bundle and the duel, cup, nard, dooz and moshaereh pages broke. The driver is now loaded on demand inside `src/server/db/pg.ts`, with a test that guards it.
