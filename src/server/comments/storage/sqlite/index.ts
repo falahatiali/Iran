@@ -3,6 +3,8 @@ import { realEmail } from '../../../../lib/accountEmail'
 import type { CommentStatus } from '../../../../lib/commentTypes'
 import type { AdminUserRecord, AdminUserStatus, Contribution, ContributionStatus, BirthdayField, BirthdayFilter, BirthdayLookup, Comment, EmailToken, EmailTokenKind, GanjPlayer, GanjStage, LoginCode, ReadingEntry, Session, Storage, StorageFactory, Subscription, SubscriptionChannel, SubscriptionKind, User } from '../types'
 import { commentsDbUrl, openStore, type Store } from './client'
+import { dayOf, greater, lesser, likeOp, monthDay, type Dialect } from '../../../db/store'
+import { openPgReaders } from '../../../db/readers'
 import { postsRepo } from './posts'
 import { journeyRepo } from './journey'
 import { audienceRepo } from './audience'
@@ -20,13 +22,13 @@ const toAdminUser = (r: Row): AdminUserRecord => ({
   emailVerifiedAt: n(r.email_verified_at), lastSeenAt: n(r.last_seen_at), lastAuthMethod: s(r.last_auth_method),
 })
 /** the admin list's WHERE: the search (one group, so later conditions cannot slip into its ORs), the status, the date */
-const adminWhere = (q: { search?: string; status?: AdminUserStatus; createdSince?: number }) => {
+const adminWhere = (q: { search?: string; status?: AdminUserStatus; createdSince?: number }, LIKE = 'LIKE') => {
   const parts: string[] = []
   const args: unknown[] = []
   const text = q.search?.trim()
   if (text) {
     const like = `%${escapeLike(text)}%`
-    parts.push("(u.email LIKE ? ESCAPE '\\' OR IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR IFNULL(u.username, '') LIKE ? ESCAPE '\\')")
+    parts.push(`(u.email ${LIKE} ? ESCAPE '\\' OR COALESCE(u.display_name, '') ${LIKE} ? ESCAPE '\\' OR COALESCE(u.username, '') ${LIKE} ? ESCAPE '\\')`)
     args.push(like, like, like)
   }
   if (q.status === 'blocked') parts.push('u.blocked = 1')
@@ -79,11 +81,11 @@ const toBirthday = (r: Row): BirthdayLookup => {
 }
 /** Tehran has kept UTC+3:30 all year since 1401 (2022); the lookups table is newer than that. */
 const TEHRAN_SEC = 12_600
-const BDAY_GROUP: Record<BirthdayField, string> = {
-  birthday: "printf('%02d-%02d', jalali_month, jalali_day)", jalaliMonth: "CAST(jalali_month AS TEXT)", device: 'device', os: 'os',
+const bdayGroup = (d: Dialect): Record<BirthdayField, string> => ({
+  birthday: monthDay(d, 'jalali_month', 'jalali_day'), jalaliMonth: 'CAST(jalali_month AS TEXT)', device: 'device', os: 'os',
   browser: 'browser', source: 'source', country: 'country', calendar: 'calendar', referrerHost: 'referrer_host', utmSource: 'utm_source',
-  language: "lower(substr(language, 1, 2))", createdDay: `date(created_at / 1000 + ${TEHRAN_SEC}, 'unixepoch')`,
-}
+  language: 'lower(substr(language, 1, 2))', createdDay: dayOf(d, 'created_at', TEHRAN_SEC * 1000),
+})
 const bdayWhere = (f: BirthdayFilter = {}) => {
   const w: string[] = []
   const args: unknown[] = []
@@ -134,6 +136,7 @@ const toComment = (r: Row): Comment => ({
 })
 
 export function sqliteStorage(db: Store): Storage {
+  const LIKE = likeOp(db.dialect)
   return {
     driver: 'sqlite',
     users: {
@@ -175,11 +178,11 @@ export function sqliteStorage(db: Store): Storage {
       },
       async delete(id) { await db.run('DELETE FROM users WHERE id = ?', [id]) },
       async listForAdmin(q) {
-        const { sql, args } = adminWhere({ search: q.search, status: q.status })
+        const { sql, args } = adminWhere({ search: q.search, status: q.status }, LIKE)
         return (await db.all<Row>(`${adminUserSelect}${sql} ORDER BY u.created_at DESC, u.id DESC LIMIT ? OFFSET ?`, [...args, q.limit, q.offset])).map(toAdminUser)
       },
       async countForAdmin(q = {}) {
-        const { sql, args } = adminWhere(q)
+        const { sql, args } = adminWhere(q, LIKE)
         return Number((await db.get<{ c: number }>(`SELECT COUNT(*) AS c FROM users u${sql}`, args))?.c ?? 0)
       },
       async discover(q) {
@@ -189,7 +192,7 @@ export function sqliteStorage(db: Store): Storage {
         const text = q.search?.trim()
         if (text) {
           const like = `%${escapeLike(text)}%`
-          where.push("(IFNULL(u.display_name, '') LIKE ? ESCAPE '\\' OR u.username LIKE ? ESCAPE '\\')"); args.push(like, like)
+          where.push(`(COALESCE(u.display_name, '') ${LIKE} ? ESCAPE '\\' OR u.username ${LIKE} ? ESCAPE '\\')`); args.push(like, like)
         }
         const rows = await db.all<Row>(`SELECT u.*, (SELECT COUNT(*) FROM follows f WHERE f.followee_id = u.id) AS followers FROM users u
           WHERE ${where.join(' AND ')} ORDER BY followers DESC, u.created_at DESC, u.id DESC LIMIT ?`, [...args, q.limit])
@@ -281,7 +284,7 @@ export function sqliteStorage(db: Store): Storage {
       },
       async pages(limit) {
         return (await db.all<{ page_path: string; total: number; pending: number }>(
-          `SELECT page_path, COUNT(*) AS total, SUM(status = 'pending') AS pending FROM comments GROUP BY page_path ORDER BY pending DESC, total DESC, page_path ASC LIMIT ?`, [limit]))
+          `SELECT page_path, COUNT(*) AS total, SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending FROM comments GROUP BY page_path ORDER BY pending DESC, total DESC, page_path ASC LIMIT ?`, [limit]))
           .map((r) => ({ path: r.page_path, total: Number(r.total), pending: Number(r.pending) }))
       },
       async setStatus(id, status, at, by) { return (await db.run('UPDATE comments SET status = ?, moderated_at = ?, moderated_by = ? WHERE id = ?', [status, at, by, id])) > 0 },
@@ -329,15 +332,15 @@ export function sqliteStorage(db: Store): Storage {
                   path = CASE WHEN excluded.updated_at >= reading_progress.updated_at THEN excluded.path ELSE reading_progress.path END,
                   title = CASE WHEN excluded.updated_at >= reading_progress.updated_at THEN excluded.title ELSE reading_progress.title END,
                   kind = excluded.kind,
-                  percent = MAX(reading_progress.percent, excluded.percent),
-                  updated_at = MAX(reading_progress.updated_at, excluded.updated_at),
-                  completed_at = COALESCE(MIN(reading_progress.completed_at, excluded.completed_at), reading_progress.completed_at, excluded.completed_at)`,
+                  percent = ${greater('reading_progress.percent', 'excluded.percent')},
+                  updated_at = ${greater('reading_progress.updated_at', 'excluded.updated_at')},
+                  completed_at = CASE WHEN reading_progress.completed_at IS NULL THEN excluded.completed_at WHEN excluded.completed_at IS NULL THEN reading_progress.completed_at ELSE ${lesser('reading_progress.completed_at', 'excluded.completed_at')} END`,
           args: [userId, e.key, e.path, e.title, e.kind, e.percent, e.updatedAt, e.completedAt],
         })))
       },
       async list(userId, limit) { return (await db.all<Row>('SELECT * FROM reading_progress WHERE user_id = ? ORDER BY updated_at DESC LIMIT ?', [userId, limit])).map(toReading) },
       async count(userId) {
-        const r = await db.get<{ s: number; c: number }>('SELECT COUNT(*) AS s, SUM(completed_at IS NOT NULL) AS c FROM reading_progress WHERE user_id = ?', [userId])
+        const r = await db.get<{ s: number; c: number }>('SELECT COUNT(*) AS s, SUM(CASE WHEN completed_at IS NOT NULL THEN 1 ELSE 0 END) AS c FROM reading_progress WHERE user_id = ?', [userId])
         return { started: Number(r?.s ?? 0), completed: Number(r?.c ?? 0) }
       },
       async clear(userId) { await db.run('DELETE FROM reading_progress WHERE user_id = ?', [userId]) },
@@ -415,7 +418,7 @@ export function sqliteStorage(db: Store): Storage {
         return Number((await db.get<{ c: number }>(`SELECT COUNT(DISTINCT COALESCE(visitor_hash, ip_hash)) AS c FROM birthday_lookups${w.sql}`, w.args))?.c ?? 0)
       },
       async breakdown(field, q) {
-        const expr = BDAY_GROUP[field]
+        const expr = bdayGroup(db.dialect)[field]
         const w = bdayWhere({ since: q.since })
         const rows = await db.all<{ v: unknown; c: number }>(`SELECT ${expr} AS v, COUNT(*) AS c FROM birthday_lookups${w.sql} GROUP BY v ORDER BY c DESC, v LIMIT ?`, [...w.args, q.limit])
         return rows.map((r) => ({ value: s(r.v), count: Number(r.c) }))
@@ -470,7 +473,7 @@ export function sqliteStorage(db: Store): Storage {
         if (!stamps.length) return
         await db.tx(stamps.map((x) => ({
           sql: `INSERT INTO passport_stamps (user_id, stamp_id, earned_at) VALUES (?, ?, ?)
-                ON CONFLICT (user_id, stamp_id) DO UPDATE SET earned_at = MIN(passport_stamps.earned_at, excluded.earned_at)`,
+                ON CONFLICT (user_id, stamp_id) DO UPDATE SET earned_at = ${lesser('passport_stamps.earned_at', 'excluded.earned_at')}`,
           args: [userId, x.id, x.earnedAt],
         })))
       },
@@ -573,7 +576,7 @@ export function sqliteStorage(db: Store): Storage {
           .map((r) => ({ userId: Number(r.user_id), stage: Number(r.stage), at: Number(r.at), ok: Number(r.ok) === 1, ms: Number(r.ms), sig: Number(r.sig ?? 0) }))
       },
       async attemptsSince(since) {
-        const r = await db.get<Row>('SELECT IFNULL(SUM(ok), 0) AS ok, COUNT(*) AS n FROM ganj_attempts WHERE at >= ?', [since])
+        const r = await db.get<Row>('SELECT COALESCE(SUM(ok), 0) AS ok, COUNT(*) AS n FROM ganj_attempts WHERE at >= ?', [since])
         return { ok: Number(r?.ok ?? 0), wrong: Number(r?.n ?? 0) - Number(r?.ok ?? 0) }
       },
       async listSettings() { return (await db.all<Row>('SELECT stage, level, closed FROM ganj_settings ORDER BY stage')).map((r) => ({ stage: Number(r.stage), level: Number(r.level), closed: Number(r.closed) === 1 })) },
@@ -675,15 +678,12 @@ export function sqliteStorage(db: Store): Storage {
         return (await db.run('DELETE FROM social_accounts WHERE user_id = ? AND provider = ?', [userId, provider])) > 0
       },
     },
-    async maintain() {
-      // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the
-      // write-ahead log into the main file without ever waiting on a reader or a writer
-      await db.run('PRAGMA optimize').catch(() => undefined)
-      await db.all('PRAGMA wal_checkpoint(PASSIVE)').catch(() => undefined)
-    },
+    maintain: () => db.maintain(),
     close: () => db.close(),
   }
 }
 
 /** url: `file:/path/comments.db` (default: comments.db next to DATABASE_URL), `:memory:`, or `libsql://…` (Turso). */
 export const createSqliteStorage: StorageFactory = async ({ url, env }) => sqliteStorage(await openStore(url ?? commentsDbUrl(env)))
+
+export const createPgStorage: StorageFactory = async ({ env }) => sqliteStorage(await openPgReaders(env))

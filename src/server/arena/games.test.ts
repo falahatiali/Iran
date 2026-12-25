@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { createArena } from './service'
 import { arenaStore } from './store'
 import type { MorrisState } from '../../lib/morris/rules'
@@ -8,7 +8,7 @@ import type { MoshaerehState } from '../../lib/moshaereh/rules'
 import { getMoshaerehCorpus } from '../moshaereh/corpus'
 
 async function setup() {
-  const db = await openStore(':memory:')
+  const db = await openTestStore(':memory:')
   await db.run(`INSERT INTO users (id, email, display_name, created_at) VALUES (1, 'a@test.ir', 'آرش', 1), (2, 'b@test.ir', 'سارا', 1)`)
   let clock = 1_700_000_000_000
   const arena = createArena({ store: arenaStore(db), now: () => clock, chance: () => 0.2, unlimited: true })

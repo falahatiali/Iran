@@ -1,7 +1,7 @@
 /* Server-only runtime helpers for unified game statistics and arena match telemetry sync.
  * Kept separate from gameStatsApi.ts so client bundles only see createServerFn RPC stubs. */
 import { getRequestHeader } from '@tanstack/react-start/server'
-import { commentsDbUrl, openStore } from '../comments/storage/sqlite/client'
+import { openReaders } from '../db/readers'
 import { createGameStatsService, extractClientContext, type GameStatsService } from './stats'
 
 let statsPromise: Promise<GameStatsService> | null = null
@@ -9,7 +9,7 @@ let statsInstance: GameStatsService | null = null
 
 export function getGameStats(): Promise<GameStatsService> {
   statsPromise ??= (async () => {
-    statsInstance = createGameStatsService(await openStore(commentsDbUrl()))
+    statsInstance = createGameStatsService(await openReaders())
     return statsInstance
   })()
   statsPromise.catch(() => { statsPromise = null })

@@ -11,5 +11,28 @@ services:
       - iran-db:/data
     restart: unless-stopped
 
+  # Optional: PostgreSQL for the readers' data on this machine, the same engine and port as production.
+  #   DB_PASSWORD=… docker compose --profile postgres up -d db
+  # then run the site with DB_CONNECTION=pgsql DB_PORT=5433 DB_PASSWORD=… (docs/database.md)
+  db:
+    image: postgres:18-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: iran
+      POSTGRES_DB: iran
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
+      PGPORT: "5433"
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C --data-checksums"
+    ports:
+      - "127.0.0.1:5433:5433"
+    volumes:
+      - iran-pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -p 5433 -U iran -d iran"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
+  iran-pg:
   iran-db:

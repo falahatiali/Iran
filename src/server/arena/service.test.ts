@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 import { AppError } from '../comments/errors'
-import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { IDLE_MINUTES } from '../../lib/arena/types'
 import { openingFresh } from '../../lib/nard/game'
 import { applyStep, startBoard } from '../../lib/nard/rules'
@@ -21,7 +21,7 @@ function seeded(seed: number) {
 
 async function setup(seed = 1, unlimited = true) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-arena-'))
-  const db = await openStore(`file:${path.join(dir, 'c.db')}`)
+  const db = await openTestStore(`file:${path.join(dir, 'c.db')}`)
   let clock = Date.UTC(2026, 11, 13, 12)
   const r = seeded(seed)
   const store = arenaStore(db)

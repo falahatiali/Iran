@@ -2,7 +2,7 @@
  * live in ./arena/service.ts; the arena opens its own handle on the readers' database (the same file as the accounts). */
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
-import { commentsDbUrl, openStore } from './comments/storage/sqlite/client'
+import { openReaders } from './db/readers'
 import { checkCsrf, current, guard, signedIn, v } from './http'
 import { createLogger, describeError } from './log'
 import { createArena, type Arena, type Player } from './arena/service'
@@ -15,7 +15,7 @@ const log = createLogger('arena')
 let arenaPromise: Promise<Arena> | null = null
 export function getArena(): Promise<Arena> {
   arenaPromise ??= (async () => {
-    const a = createArena({ store: arenaStore(await openStore(commentsDbUrl())) })
+    const a = createArena({ store: arenaStore(await openReaders()) })
     const sweep = () => a.sweep().catch((e) => log.warn('arena sweep failed', describeError(e)))
     void sweep()
     setInterval(() => { void sweep() }, 3 * 60_000).unref?.()

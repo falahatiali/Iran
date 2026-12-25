@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { memoryMailer } from '../comments/mailer'
 import { createCampaignService, isCampaignDue } from './service'
 import { createUnsubscribeToken, verifyUnsubscribeToken } from './tokens'
@@ -11,7 +11,7 @@ const SITE = 'https://iiraan.com'
 const SECRET = 'test-campaign-secret-0123456789abcdef'
 
 async function setup(nowMs = Date.UTC(2026, 11, 20, 8, 0, 0)) {
-  const store = await openStore(':memory:')
+  const store = await openTestStore(':memory:')
   const mailer = memoryMailer()
   let currentMs = nowMs
   const svc = createCampaignService({

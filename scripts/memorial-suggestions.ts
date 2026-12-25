@@ -4,12 +4,12 @@
  *   npx tsx scripts/memorial-suggestions.ts reviewed <id>   (read and handled)
  *   npx tsx scripts/memorial-suggestions.ts reject <id>
  * Uses ENGAGE_DATABASE_URL, or engage.db next to DATABASE_URL. */
-import { engageDbUrl, sqliteRepo } from '../src/server/memorial/sqlite'
+import { openMemorialRepo } from '../src/server/memorial/sqlite'
 import type { SuggestionStatus } from '../src/server/memorial/types'
 
 async function main() {
   const [cmd = 'list', arg = 'pending'] = process.argv.slice(2)
-  const repo = await sqliteRepo(engageDbUrl())
+  const repo = await openMemorialRepo()
   if (cmd === 'list') {
     const rows = await repo.suggestions.list(arg === 'all' ? undefined : (arg as SuggestionStatus))
     for (const r of rows) {

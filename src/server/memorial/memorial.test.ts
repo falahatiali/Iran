@@ -5,7 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { createMemorial, LIMITS, MemorialError } from './service'
 import { memoryRepo } from './memory'
-import { sqliteRepo } from './sqlite'
+import { openMemorialRepo, sqliteRepo } from './sqlite'
+import { PG_URL, pgTestEnv } from '../accounts/testkit'
 import type { MemorialRepo } from './types'
 
 const PEOPLE = new Set(['a1-1', 'a1-2', 'x5'])
@@ -102,4 +103,22 @@ test('the SQLite repo behaves like the memory repo', async () => {
     const again = await sqliteRepo(`file:${path.join(dir, 'engage.db')}`)
     assert.equal(await again.candles.total(), 3)
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('the memorial keeps its candles in PostgreSQL too, in a schema of its own', { skip: !PG_URL }, async () => {
+  const env = pgTestEnv()
+  const repo = await openMemorialRepo(env)
+  assert.equal(await repo.candles.light('a1-1', 'm1', 1), true)
+  assert.equal(await repo.candles.light('a1-1', 'm1', 2), false)
+  assert.equal(await repo.candles.light('a1-1', 'm2', 3), true)
+  assert.deepEqual(await repo.candles.counts(['a1-1', 'x5']), { 'a1-1': 2, x5: 0 })
+  const id = await repo.suggestions.create({ kind: 'source', personId: null, page: '/event/dey-1404', body: 'b', sourceUrl: null, createdAt: 5 })
+  const next = await repo.suggestions.create({ kind: 'source', personId: 'a1-1', page: '/p', body: 'c', sourceUrl: null, createdAt: 6 })
+  assert.equal(next, id + 1)
+  assert.equal(await repo.suggestions.setStatus(id, 'reviewed', 7), true)
+  assert.deepEqual((await repo.suggestions.list('pending')).map((x) => x.id), [next])
+  await repo.rate.hit('b', 10)
+  await repo.prune(100)
+  assert.equal(await repo.rate.count('b', 0), 0)
+  assert.equal(await (await openMemorialRepo(env)).candles.total(), 2, 'opening again applies no migration twice')
 })

@@ -71,6 +71,9 @@ COPY --chown=iran:iran migrations ./migrations
 COPY --chown=iran:iran scripts ./scripts
 COPY --chown=iran:iran src/data ./src/data
 COPY --chown=iran:iran src/server/db ./src/server/db
+# the readers' schema, for scripts/db-transfer.ts (the move from SQLite to PostgreSQL)
+COPY --chown=iran:iran src/server/comments/storage/sqlite ./src/server/comments/storage/sqlite
+COPY --chown=iran:iran src/server/memorial ./src/server/memorial
 COPY --chown=iran:iran tsconfig.json ./
 
 # Create data directory with proper permissions

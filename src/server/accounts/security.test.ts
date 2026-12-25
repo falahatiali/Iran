@@ -4,22 +4,23 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test as nodeTest } from 'node:test'
-import { createStorage, type DriverName } from '../comments/storage'
+import { createStorage } from '../comments/storage'
 import { createService, LIMITS } from '../comments/service'
 import { memoryMailer } from '../comments/mailer'
 import { readConfig } from '../comments/config'
 import { AppError } from '../comments/errors'
 import { sha256 } from '../comments/crypto'
+import { DRIVERS, pgTestEnv } from './testkit'
 
 const MIN = 60_000
 const HOUR = 60 * MIN
 
-for (const driver of ['sqlite', 'memory'] as DriverName[]) {
+for (const driver of DRIVERS) {
 const test = (name: string, fn: () => void | Promise<void>) => nodeTest(`[${driver}] security: ${name}`, fn)
 
 async function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-sec-'))
-  const storage = await createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` })
+  const storage = await (driver === 'pgsql' ? createStorage({ driver, env: pgTestEnv() }) : createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` }))
   const mailer = memoryMailer()
   let clock = Date.UTC(2026, 11, 4, 12)
   const config = readConfig({ NODE_ENV: 'test', ADMIN_EMAILS: 'admin@example.com', VITE_SITE_URL: 'https://iiraan.test' })

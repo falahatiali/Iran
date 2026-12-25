@@ -6,13 +6,20 @@ import os from 'node:os'
 import path from 'node:path'
 import { test as nodeTest } from 'node:test'
 import { createStorage, type DriverName } from '../comments/storage'
+import { openStore } from '../comments/storage/sqlite/client'
+import { openPgReaders } from '../db/readers'
+import type { Store } from '../db/store'
 import { createService } from '../comments/service'
 import { memoryMailer } from '../comments/mailer'
 import { readConfig } from '../comments/config'
 import { AppError } from '../comments/errors'
 import { readRetentionConfig } from '../retention/config'
 
-export const DRIVERS: DriverName[] = ['sqlite', 'memory']
+/** PostgreSQL joins the run when TEST_PG_URL names a throwaway database (`npm run test:pg`); every test gets a schema of its own */
+export const PG_URL = process.env.TEST_PG_URL?.trim() || ''
+export const DRIVERS: DriverName[] = PG_URL ? ['sqlite', 'memory', 'pgsql'] : ['sqlite', 'memory']
+let schemaSeq = 0
+export const pgTestEnv = (): NodeJS.ProcessEnv => ({ DB_CONNECTION: 'pgsql', DB_URL: PG_URL, DB_SCHEMA: `t_${process.pid}_${Date.now().toString(36)}_${schemaSeq++}`, DB_POOL_MAX: '4' })
 
 /** `suite(test, driver)` runs for each adapter; test names get the adapter as a prefix */
 export function eachDriver(suite: (test: (name: string, fn: () => void | Promise<void>) => void, driver: DriverName) => void) {
@@ -20,9 +27,10 @@ export function eachDriver(suite: (test: (name: string, fn: () => void | Promise
 }
 
 /** `retentionEnv`: the reminder settings to run with (by default none, so reminders are off) */
-export async function setup(driver: DriverName, retentionEnv: Record<string, string> = {}) {
+/** `at`: a database the caller names (a SQLite url, or the environment of a PostgreSQL schema) instead of a fresh one */
+export async function setup(driver: DriverName, retentionEnv: Record<string, string> = {}, at: { url?: string; env?: NodeJS.ProcessEnv } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-accounts-'))
-  const storage = await createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` })
+  const storage = driver === 'pgsql' ? await createStorage({ driver, env: at.env ?? pgTestEnv() }) : await createStorage({ driver, url: at.url ?? `file:${path.join(dir, 'c.db')}` })
   const mailer = memoryMailer()
   let clock = Date.UTC(2026, 11, 4, 12)
   const config = readConfig({ NODE_ENV: 'test', ADMIN_EMAILS: 'admin@example.com', VITE_SITE_URL: 'https://iiraan.test' })
@@ -43,3 +51,8 @@ export async function registered(t: T, email = 'reader@example.com', password = 
   const r = await t.s.verifyEmailLink(t.lastLink(), t.req)
   return { token: r.token, me: (await t.s.sessionUser(r.token))! }
 }
+
+/** A fresh store for the suites that talk to `Store` directly (arena, cup, duel, games, campaigns): the SQLite file
+ * or memory database asked for, or, in the second pass of `npm run test:pg` (TEST_PG_STORES=1), a schema of its own
+ * in the test PostgreSQL. */
+export const openTestStore = (sqliteUrl: string): Promise<Store> => (PG_URL && process.env.TEST_PG_STORES === '1' ? openPgReaders(pgTestEnv()) : openStore(sqliteUrl))

@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
-import { commentsDbUrl, openStore } from './comments/storage/sqlite/client'
+import { openReaders } from './db/readers'
 import { checkCsrf, v, type Fail } from './http'
 import { createLogger, describeError } from './log'
 import { createCup, type Cup } from './cup/service'
@@ -23,7 +23,7 @@ function clock(): () => number {
 let cupPromise: Promise<Cup> | null = null
 export function cup(): Promise<Cup> {
   cupPromise ??= (async () => {
-    const c = createCup({ store: cupStore(await openStore(commentsDbUrl())), now: clock() })
+    const c = createCup({ store: cupStore(await openReaders()), now: clock() })
     const sweep = () => c.sweep().catch((e) => log.warn('cup sweep failed', describeError(e)))
     void sweep()
     setInterval(() => { void sweep() }, 24 * 3600_000).unref?.()

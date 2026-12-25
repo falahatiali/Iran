@@ -122,6 +122,8 @@ test('backup config: on in production, off elsewhere and when asked; the folder 
   assert.equal(prod.keep, 14)
   assert.deepEqual(prod.sources, [{ name: 'comments', file: '/data/comments.db' }, { name: 'engage', file: '/data/engage.db' }])
   assert.equal(backupConfig({ NODE_ENV: 'production', DATABASE_URL: 'file:/data/iran.db', DB_BACKUP: 'off' }).enabled, false)
+  // in PostgreSQL the readers' data has its own dump; a copy of the idle SQLite files would only mislead
+  assert.equal(backupConfig({ NODE_ENV: 'production', DATABASE_URL: 'file:/data/iran.db', DB_CONNECTION: 'pgsql', DB_PASSWORD: 'x' }).enabled, false)
   assert.equal(backupConfig({ NODE_ENV: 'development' }).enabled, false)
   assert.equal(backupConfig({ NODE_ENV: 'development', DB_BACKUP: 'on' }).enabled, true)
   const custom = backupConfig({ NODE_ENV: 'production', DATABASE_URL: 'file:/data/iran.db', DB_BACKUP_DIR: '/mnt/b', DB_BACKUP_KEEP: '30' })

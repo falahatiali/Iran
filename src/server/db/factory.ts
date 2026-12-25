@@ -1,9 +1,10 @@
 import path from 'node:path'
 import type { Repositories, SqlDriver } from './repositories'
 import { createSqliteDriver, createSqlRepositories } from './sqlite'
-import { createPostgresDriver } from './postgres'
 
-export type DbDriverName = 'sqlite' | 'postgres'
+/* The content database (iran.db) is rebuilt from the repository on every build and start, so it stays SQLite.
+ * The readers' data is what DB_CONNECTION moves between SQLite and PostgreSQL: see ./readers.ts and docs/database.md. */
+export type DbDriverName = 'sqlite'
 
 export function dbConfig() {
   const driver = (process.env.DB_DRIVER ?? 'sqlite') as DbDriverName
@@ -15,8 +16,7 @@ export function createDriver(): SqlDriver {
   const { driver, url } = dbConfig()
   switch (driver) {
     case 'sqlite': return createSqliteDriver(url)
-    case 'postgres': return createPostgresDriver(url)
-    default: throw new Error(`Unknown DB_DRIVER: ${String(driver)}`)
+    default: throw new Error(`DB_DRIVER=${String(driver)}: the content database is SQLite only; set DB_CONNECTION for the readers' data`)
   }
 }
 

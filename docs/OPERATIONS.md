@@ -10,6 +10,8 @@ How the running site reports on itself and protects its readers' data. Everythin
 | `comments.db` | Accounts, sessions, comments, passports, follows, reminders, statistics. | Yes |
 | `engage.db` | Memorial candles and suggestions. | Yes |
 
+With `DB_CONNECTION=pgsql` the last two live in PostgreSQL instead, and its own daily dump replaces the backups below: see [database.md](database.md).
+
 All three sit in the same folder (the `/data` volume in production). `comments.db` and `engage.db` are opened in WAL mode with a five-second busy timeout. Schema changes are additive only, so the old container of a blue/green switch keeps working on the new file (`src/server/comments/storage/sqlite/schema.ts`).
 
 **Housekeeping** runs at start and every six hours (`service.ts`, `housekeeping`). It deletes expired sign-in codes, sessions, e-mail tokens, rate-limit events, expired AI cache rows, and reminder send-log rows older than 90 days; then it runs `PRAGMA optimize` and a passive WAL checkpoint. `birthday_lookups` and `city_requests` are statistics and are never deleted.

@@ -3,6 +3,31 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-25 — Readers' data can live in PostgreSQL: one line switches the engine (branch `feature/postgres`, not merged)
+
+**Done in this pass**
+
+- `DB_CONNECTION=sqlite|pgsql` picks the engine for all readers' data, as in Laravel. One port (`Store`), one schema written once and rewritten for PostgreSQL on the fly, one SQL dialect. Accounts, comments, the reading log, the agora, games, the arena, duels, the cup, campaigns and the memorial all run on both. The content database stays SQLite.
+- Shared fields on the eight record tables: `uuid`, and `updated_at` kept by a database trigger (migration `c0037_common_columns`, additive, both engines).
+- `scripts/db-transfer.ts`: moves SQLite to PostgreSQL inside one transaction and commits only when every table has the same row count and the same SHA-256 digest on both sides, and the account, password and session counts agree. Rehearsal by default; `--commit` to keep; refuses a filled target unless `--replace`.
+- `docker-compose.db.yml`: PostgreSQL 18 on port 5433, loopback only, tuned for 1 GB, checksums, capabilities dropped, plus a checked dump every night at 01:00 Tehran time that keeps 14 copies, and a service that copies each dump to a private Cloudflare R2 bucket (waits until its four `R2_` lines are set). A separate file, so a deploy of the site never touches it and merging it starts nothing.
+- Tests: every server test runs on SQLite, memory and PostgreSQL (`npm run test:pg`, added to CI with a throwaway PostgreSQL). New: `src/server/db/connection.test.ts`, `src/server/db/transfer.test.ts` (readers made on SQLite, moved, then signed in with the old password and the old session on PostgreSQL), a PostgreSQL case for the memorial.
+- `docs/database.md`: the switch, the design, the container, the move step by step, the way back.
+
+**Decisions**
+
+- Logs get no `uuid` and unchanging rows no `updated_at`: the columns would cost space and say nothing.
+- PostgreSQL text collation is byte order (`C`), the order SQLite sorts in, so lists read the same on both engines.
+- The database is in its own compose file instead of the site's, so the site's automatic deploy cannot restart or break it.
+
+**Not verified**
+
+- Nothing was run on the server. The move was rehearsed on test data and the nearly empty local database, not on the production files; the rehearsal step in `docs/database.md` does that without changing anything.
+- Report speed on PostgreSQL under real traffic.
+- The upload to R2: no bucket or token exists yet.
+
+**Open for the owner:** approve the server steps in `docs/database.md` (start the container, rehearse, move, switch); decide whether deleting an account should become soft.
+
 ## 2026-12-25 — Audit of the logs and readers' data; «قدم‌ها» gets a fixed road per feature
 
 **Done in this pass**

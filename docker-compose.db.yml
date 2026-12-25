@@ -1,0 +1,218 @@
+# PostgreSQL for the readers' data (accounts, comments, games, the reading log). docs/database.md has the how-to.
+#
+# A file of its own, on purpose: a deploy of the site (docker-compose.prod.yml) never restarts the database, and this
+# file does nothing until someone starts it:
+#
+#   docker compose -p iran-db -f docker-compose.db.yml up -d
+#
+# The database listens on 5433, not 5432, and is published on the server's own loopback only, so nothing outside
+# the machine can reach it. The site reaches it by name (db:5433) over the internal network it already has.
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    stop_grace_period: 60s
+    shm_size: 256mb
+    # POSTGRES_USER, POSTGRES_DB, POSTGRES_PASSWORD: a file on the server, apart from the site's own
+    env_file:
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+    environment:
+      PGPORT: "5433"
+      TZ: UTC
+      # byte order for text, as SQLite sorts it, so lists read the same on both engines; checksums on every page
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C --data-checksums"
+    # Sized for a container of 1 GB next to the site on a small server. Raise shared_buffers (a quarter of the
+    # memory) and effective_cache_size (three quarters) together with the limit below.
+    command:
+      - postgres
+      - -c
+      - port=5433
+      - -c
+      - max_connections=40
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - effective_cache_size=768MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - wal_compression=on
+      - -c
+      - max_wal_size=1GB
+      - -c
+      - min_wal_size=128MB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - idle_in_transaction_session_timeout=60s
+      - -c
+      - log_min_duration_statement=500ms
+      - -c
+      - log_checkpoints=on
+      - -c
+      - log_lock_waits=on
+      - -c
+      - log_autovacuum_min_duration=1s
+      - -c
+      - autovacuum_vacuum_scale_factor=0.05
+      - -c
+      - autovacuum_analyze_scale_factor=0.02
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - track_io_timing=on
+      - -c
+      - timezone=UTC
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          memory: 256M
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    networks:
+      internal:
+        aliases:
+          - db
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5433"
+    volumes:
+      - iran-pg:/var/lib/postgresql
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -p 5433 -U \"$${POSTGRES_USER:-postgres}\" -d \"$${POSTGRES_DB:-postgres}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  # A dump of the whole database every night at 01:00 Tehran time (BACKUP_AT_UTC, 21:30 UTC), and one at the first
+  # start. A dump gets its final name only after pg_restore could read it back; the newest DB_BACKUP_KEEP (14) stay.
+  # Restore: docs/database.md.
+  db-backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+    environment:
+      PGHOST: db
+      PGPORT: "5433"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        umask 077
+        export PGPASSWORD="$$POSTGRES_PASSWORD" PGUSER="$$POSTGRES_USER" PGDATABASE="$$POSTGRES_DB"
+        dump() {
+          until pg_isready -q; do sleep 5; done
+          new="/backups/iran-$$(date -u +%Y%m%dT%H%M%SZ).dump"
+          if pg_dump -Fc -f "$$new.part" && pg_restore -l "$$new.part" > /dev/null; then
+            mv "$$new.part" "$$new" && echo "backup done: $$new"
+            ls -1t /backups/iran-*.dump | tail -n +$$(( $${DB_BACKUP_KEEP:-14} + 1 )) | while read -r old; do unlink "$$old"; done
+          else
+            echo "backup FAILED" >&2
+          fi
+        }
+        ls /backups/iran-*.dump > /dev/null 2>&1 || dump
+        at="$${BACKUP_AT_UTC:-21:30}"
+        target=$$(( 1$${at%:*} * 3600 + 1$${at#*:} * 60 - 366000 ))
+        while true; do
+          now=$$(( $$(date -u +%s) % 86400 ))
+          wait=$$(( (target - now + 86400) % 86400 ))
+          [ "$$wait" -lt 60 ] && wait=$$(( wait + 86400 ))
+          sleep "$$wait"
+          dump
+        done
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - internal
+    volumes:
+      - iran-pg-backups:/backups
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # A copy of every dump outside the server, in a private Cloudflare R2 bucket. It looks once an hour and sends
+  # what the bucket does not have yet, so a night's dump is there within the hour. Copies older than
+  # R2_KEEP_DAYS (30) leave the bucket, but never the last three. Without the four R2_ lines it says so and waits.
+  db-offsite:
+    image: rclone/rclone:1
+    restart: unless-stopped
+    env_file:
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -z "$$R2_ACCOUNT_ID" ] || [ -z "$$R2_ACCESS_KEY_ID" ] || [ -z "$$R2_SECRET_ACCESS_KEY" ] || [ -z "$$R2_BUCKET" ]; then
+          echo "off-site backup is off: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET are not all set"
+          exec sleep 2147483647
+        fi
+        export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare RCLONE_CONFIG_R2_REGION=auto
+        export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$$R2_ACCESS_KEY_ID" RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="$$R2_SECRET_ACCESS_KEY"
+        export RCLONE_CONFIG_R2_ENDPOINT="https://$$R2_ACCOUNT_ID.r2.cloudflarestorage.com" RCLONE_S3_NO_CHECK_BUCKET=true
+        to="r2:$$R2_BUCKET/$${R2_PREFIX:-postgres}"
+        days="$${R2_KEEP_DAYS:-30}d"
+        while true; do
+          if rclone copy /backups "$$to" --include "iran-*.dump" --immutable --stats-one-line -v; then
+            if [ "$$(rclone lsf "$$to" --include "iran-*.dump" --max-age "$$days" | wc -l)" -ge 3 ]; then
+              rclone delete "$$to" --include "iran-*.dump" --min-age "$$days"
+            fi
+          else
+            echo "off-site backup FAILED" >&2
+          fi
+          sleep 3600
+        done
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - internal
+    volumes:
+      - iran-pg-backups:/backups:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  iran-pg:
+    name: iran-history-pg
+  iran-pg-backups:
+    name: iran-history-pg-backups
+
+networks:
+  # the site's internal network (docker-compose.prod.yml makes it); the database never joins the public one
+  internal:
+    name: ${DB_NETWORK:-iran-internal}
+    external: true

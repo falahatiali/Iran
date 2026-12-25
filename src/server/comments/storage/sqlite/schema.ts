@@ -1,6 +1,44 @@
 /* Versioned schema for the comments database. Append new entries; never edit an applied one.
  * Kept in code (not .sql files) so the bundled server carries it without extra files in the image. */
-export const MIGRATIONS: { version: string; up: string }[] = [
+import type { Migration } from '../../../db/ddl'
+
+/* The fields every record shares. `id` and `created_at` were there from the start; this adds the other two:
+ *   uuid        a name for the row that no engine hands out, so it stays the same in any database it is moved to
+ *   updated_at  epoch milliseconds of the last change, kept by the database itself (a trigger), not by each query
+ * Only records get them. The logs (page_views, feature_events, game_plays…) stay as narrow as they are: a uuid on
+ * every line of a log is 36 bytes that nothing reads. A row that never changes after it is written (a post, a duel)
+ * has no updated_at either. `deleted_at` exists where deleting is soft (comments). */
+const WITH_UUID = ['users', 'comments', 'posts', 'contributions', 'email_campaigns', 'retention_subscriptions', 'arena_games', 'duels']
+const WITH_UPDATED: Record<string, string> = {
+  users: 'created_at', comments: 'COALESCE(edited_at, created_at)',
+  contributions: 'COALESCE(decided_at, created_at)', retention_subscriptions: 'created_at',
+}
+const SQLITE_UUID = "lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-' || substr('89ab', 1 + (abs(random()) % 4), 1) || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6)))"
+const SQLITE_NOW = "CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)"
+function commonColumns(): Migration {
+  const up: string[] = []
+  const pg: string[] = [
+    `CREATE OR REPLACE FUNCTION stamp_row() RETURNS trigger AS $$ BEGIN
+       IF TG_OP = 'INSERT' THEN IF NEW.updated_at = 0 THEN NEW.updated_at := NEW.created_at; END IF;
+       ELSIF NEW.updated_at = OLD.updated_at THEN NEW.updated_at := floor(extract(epoch FROM clock_timestamp()) * 1000); END IF;
+       RETURN NEW; END $$ LANGUAGE plpgsql`,
+  ]
+  for (const t of WITH_UUID) {
+    up.push(`ALTER TABLE ${t} ADD COLUMN uuid TEXT`, `UPDATE ${t} SET uuid = ${SQLITE_UUID}`, `CREATE UNIQUE INDEX ${t}_uuid ON ${t} (uuid)`,
+      `CREATE TRIGGER ${t}_uuid_new AFTER INSERT ON ${t} WHEN NEW.uuid IS NULL BEGIN UPDATE ${t} SET uuid = ${SQLITE_UUID} WHERE id = NEW.id; END`)
+    pg.push(`ALTER TABLE ${t} ADD COLUMN uuid UUID NOT NULL DEFAULT gen_random_uuid()`, `CREATE UNIQUE INDEX ${t}_uuid ON ${t} (uuid)`)
+  }
+  for (const [t, from] of Object.entries(WITH_UPDATED)) {
+    const add = [`ALTER TABLE ${t} ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0`, `UPDATE ${t} SET updated_at = ${from}`]
+    up.push(...add,
+      `CREATE TRIGGER ${t}_stamp_new AFTER INSERT ON ${t} WHEN NEW.updated_at = 0 BEGIN UPDATE ${t} SET updated_at = NEW.created_at WHERE id = NEW.id; END`,
+      `CREATE TRIGGER ${t}_stamp AFTER UPDATE ON ${t} WHEN NEW.updated_at = OLD.updated_at AND NEW.uuid IS OLD.uuid BEGIN UPDATE ${t} SET updated_at = ${SQLITE_NOW} WHERE id = NEW.id; END`)
+    pg.push(...add.map((x) => x.replace('INTEGER', 'BIGINT')), `CREATE TRIGGER ${t}_stamp BEFORE INSERT OR UPDATE ON ${t} FOR EACH ROW EXECUTE FUNCTION stamp_row()`)
+  }
+  return { version: 'c0037_common_columns', up: up.join(';\n'), pgOnly: true, pg }
+}
+
+export const MIGRATIONS: Migration[] = [
   {
     version: 'c0001_comments',
     up: `
@@ -664,6 +702,16 @@ CREATE TABLE IF NOT EXISTS admin_audit (
 );
 CREATE INDEX IF NOT EXISTS admin_audit_target ON admin_audit (target_id, id);
 CREATE INDEX IF NOT EXISTS admin_audit_at ON admin_audit (at)`,
+    pg: [
+      `CREATE OR REPLACE FUNCTION admin_roles_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF OLD.role = 'super_admin' AND (TG_OP = 'DELETE' OR NEW.role <> 'super_admin') THEN RAISE EXCEPTION 'super_admin_protected'; END IF;
+  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+  RETURN NEW;
+END $$`,
+      'DROP TRIGGER IF EXISTS admin_roles_keep_super ON admin_roles',
+      'CREATE TRIGGER admin_roles_keep_super BEFORE DELETE OR UPDATE OF role ON admin_roles FOR EACH ROW EXECUTE FUNCTION admin_roles_guard()',
+    ],
   },
   {
     // Unified, PostgreSQL-migration-ready game play & match telemetry log for /games and /admin/games.
@@ -783,4 +831,16 @@ CREATE TABLE IF NOT EXISTS campaign_unsubscribes (
   unsubscribed_at INTEGER NOT NULL
 )`,
   },
+  {
+    // PostgreSQL has no hidden row number. Two tables break a tie of equal times by «the row written last», so there
+    // they get a real column of the same name and meaning, and the queries read the same on both engines.
+    version: 'c0036_pg_rowid',
+    up: '',
+    pgOnly: true,
+    pg: [
+      'ALTER TABLE login_codes ADD COLUMN IF NOT EXISTS rowid BIGINT GENERATED ALWAYS AS IDENTITY',
+      'ALTER TABLE email_tokens ADD COLUMN IF NOT EXISTS rowid BIGINT GENERATED ALWAYS AS IDENTITY',
+    ],
+  },
+  commonColumns(),
 ]

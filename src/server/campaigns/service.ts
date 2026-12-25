@@ -23,7 +23,7 @@ import {
 import { AppError } from '../comments/errors'
 import type { Mailer } from '../comments/mailer'
 import { cleanLine, cleanText, normalizeEmail } from '../comments/sanitize'
-import type { Store } from '../comments/storage/sqlite/client'
+import type { Store } from '../db/store'
 import { renderCampaignEmail } from './render'
 import { unsubscribeUrl, verifyUnsubscribeToken } from './tokens'
 
@@ -300,11 +300,11 @@ export function createCampaignService(deps: CampaignServiceDeps): CampaignServic
     const now = clock().getTime()
     for (const seed of DEFAULT_CAMPAIGNS) {
       await store.run(
-        `INSERT OR IGNORE INTO email_campaigns (
+        `INSERT INTO email_campaigns (
           slug, title, template_id, format, enabled, subject, intro, footer_note, cta_label, cta_url,
           segment, schedule_kind, schedule_weekday, schedule_hour, schedule_timezone,
           min_days_between_sends, options_json, last_run_at, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?) ON CONFLICT DO NOTHING`,
         [
           seed.slug,
           seed.title,

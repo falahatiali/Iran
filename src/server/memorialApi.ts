@@ -5,7 +5,7 @@ import { getRequestHeader, getRequestIP } from '@tanstack/react-start/server'
 import names from '../data/dey1404/names.json'
 import { readConfig } from './comments/config'
 import { createMemorial, MemorialError, type Memorial } from './memorial/service'
-import { engageDbUrl, sqliteRepo } from './memorial/sqlite'
+import { openMemorialRepo } from './memorial/sqlite'
 import { createLogger, describeError } from './log'
 
 const log = createLogger('memorial')
@@ -18,7 +18,7 @@ function memorial(): Promise<Memorial> {
   memo ??= (async () => {
     // A restart with no configured secret only lets a visitor light again that day; nothing else depends on it.
     const secret = process.env.MEMORIAL_SECRET?.trim() || process.env.AUTH_SECRET?.trim() || randomBytes(32).toString('base64url')
-    const m = createMemorial({ repo: await sqliteRepo(engageDbUrl()), now: Date.now, secret, isPerson: (id) => ids.has(id) })
+    const m = createMemorial({ repo: await openMemorialRepo(), now: Date.now, secret, isPerson: (id) => ids.has(id) })
     const keepHouse = () => m.housekeeping().catch((e) => log.warn('housekeeping failed', describeError(e)))
     void keepHouse()
     setInterval(() => { void keepHouse() }, 6 * 3600_000).unref?.()

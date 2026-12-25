@@ -2,6 +2,7 @@
 import { cleanPermissions } from '../../../../lib/staff'
 import { SuperAdminProtected, type AuditEntry, type StaffRepository, type StaffRow, type StoredRole } from '../staffTypes'
 import type { Store } from './client'
+import { dayOf } from '../../../db/store'
 
 type Row = Record<string, unknown>
 const TEHRAN_MS = 12_600_000
@@ -49,7 +50,7 @@ export function staffRepo(db: Store): StaffRepository {
       await guarded(() => db.tx([
         { sql: "DELETE FROM admin_roles WHERE user_id = ? AND role <> 'super_admin'", args: [userId] },
         { sql: "UPDATE admin_roles SET user_id = ?, updated_at = ? WHERE role = 'super_admin' AND user_id <> ?", args: [userId, at, userId] },
-        { sql: "INSERT OR IGNORE INTO admin_roles (user_id, role, permissions, granted_by, granted_at, updated_at) SELECT ?, 'super_admin', '[]', NULL, ?, ? WHERE NOT EXISTS (SELECT 1 FROM admin_roles WHERE role = 'super_admin')", args: [userId, at, at] },
+        { sql: "INSERT INTO admin_roles (user_id, role, permissions, granted_by, granted_at, updated_at) SELECT ?, 'super_admin', '[]', NULL, ?, ? WHERE NOT EXISTS (SELECT 1 FROM admin_roles WHERE role = 'super_admin') ON CONFLICT DO NOTHING", args: [userId, at, at] },
       ]))
     },
 
@@ -67,17 +68,24 @@ export function staffRepo(db: Store): StaffRepository {
 
     async signupsByDay(since) {
       const rows = await db.all<Row>(
-        `SELECT date((created_at + ${TEHRAN_MS}) / 1000, 'unixepoch') AS day, COUNT(*) AS c, SUM(email_verified_at IS NOT NULL) AS v
+        `SELECT ${dayOf(db.dialect, 'created_at', TEHRAN_MS)} AS day, COUNT(*) AS c, SUM(CASE WHEN email_verified_at IS NOT NULL THEN 1 ELSE 0 END) AS v
          FROM users WHERE created_at >= ? GROUP BY day ORDER BY day`, [since])
       return rows.map((r) => ({ day: String(r.day), signups: Number(r.c), verified: Number(r.v ?? 0) }))
     },
     async tableWeights() {
-      const names = (await db.all<Row>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")).map((r) => String(r.name))
-      // dbstat is compiled into most builds; without it the weight is the row count alone
       const bytes = new Map<string, number>()
-      try {
-        for (const r of await db.all<Row>('SELECT name, SUM(pgsize) AS b FROM dbstat GROUP BY name')) bytes.set(String(r.name), Number(r.b))
-      } catch { /* no dbstat */ }
+      let names: string[]
+      if (db.dialect === 'pgsql') {
+        const rows = await db.all<Row>("SELECT c.relname AS name, pg_total_relation_size(c.oid) AS b FROM pg_class c JOIN pg_namespace s ON s.oid = c.relnamespace WHERE c.relkind = 'r' AND s.nspname = current_schema() ORDER BY c.relname")
+        names = rows.map((r) => String(r.name))
+        for (const r of rows) bytes.set(String(r.name), Number(r.b))
+      } else {
+        names = (await db.all<Row>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")).map((r) => String(r.name))
+        // dbstat is compiled into most builds; without it the weight is the row count alone
+        try {
+          for (const r of await db.all<Row>('SELECT name, SUM(pgsize) AS b FROM dbstat GROUP BY name')) bytes.set(String(r.name), Number(r.b))
+        } catch { /* no dbstat */ }
+      }
       const out = []
       for (const name of names) {
         // names come from sqlite_master, never from a request

@@ -11,6 +11,7 @@ import { GAME_SLUGS } from '../../lib/games/catalog'
 import { needPermission } from '../accounts/staff'
 import type { SessionUser } from '../comments/service'
 import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { MIGRATIONS } from '../comments/storage/sqlite/schema'
 import { createGameStatsService, extractClientContext, resolvePlayerKey } from './stats'
 
@@ -20,7 +21,7 @@ const NOW = Date.UTC(2026, 11, 18, 12, 0, 0) // 2026-12-18 15:30 Tehran
 async function tempDb() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-gamestats-'))
   const url = `file:${path.join(dir, 'comments.db')}`
-  const db = await openStore(url)
+  const db = await openTestStore(url)
   return {
     db,
     url,

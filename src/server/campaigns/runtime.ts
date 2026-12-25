@@ -3,7 +3,8 @@
 import { randomBytes } from 'node:crypto'
 import { readConfig } from '../comments/config'
 import { createMailer } from '../comments/mailer'
-import { commentsDbUrl, openStore, type Store } from '../comments/storage/sqlite/client'
+import type { Store } from '../db/store'
+import { openReaders } from '../db/readers'
 import { createCampaignService, type CampaignService } from './service'
 
 let campaignPromise: Promise<CampaignService> | null = null
@@ -13,7 +14,7 @@ async function campaignSigningSecret(store: Store, envSecret: string | null | un
   const row = await store.get<{ value: string }>('SELECT value FROM app_secrets WHERE name = ?', ['session_secret'])
   if (row?.value) return row.value
   const generated = randomBytes(32).toString('hex')
-  await store.run('INSERT OR IGNORE INTO app_secrets (name, value) VALUES (?, ?)', ['session_secret', generated])
+  await store.run('INSERT INTO app_secrets (name, value) VALUES (?, ?) ON CONFLICT DO NOTHING', ['session_secret', generated])
   const saved = await store.get<{ value: string }>('SELECT value FROM app_secrets WHERE name = ?', ['session_secret'])
   return saved?.value ?? generated
 }
@@ -21,7 +22,7 @@ async function campaignSigningSecret(store: Store, envSecret: string | null | un
 export function getCampaignService(env: NodeJS.ProcessEnv = process.env): Promise<CampaignService> {
   campaignPromise ??= (async () => {
     const cfg = readConfig(env)
-    const store = await openStore(commentsDbUrl(env))
+    const store = await openReaders(env)
     const secret = await campaignSigningSecret(store, cfg.authSecret)
     const mailer = createMailer(cfg.mail)
     const svc = createCampaignService({ store, mailer, siteUrl: cfg.siteUrl, secret })

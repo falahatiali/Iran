@@ -1,7 +1,7 @@
 /* The arena's SQL: the only file that knows the tables (migration c0016_arena in the comments database). Times are
  * epoch milliseconds. Writes to a table are optimistic: they name the version they were made from and change nothing
  * if someone else wrote first, so two phones and two containers never overwrite each other. */
-import type { Store } from '../comments/storage/sqlite/client'
+import type { Store } from '../db/store'
 import type { ArenaMode, ArenaStatus } from '../../lib/arena/types'
 
 type Row = Record<string, unknown>
@@ -77,8 +77,8 @@ export function arenaStore(db: Store) {
       }]
       for (const r of results) {
         stmts.push({
-          sql: `INSERT OR IGNORE INTO arena_results (game, game_id, user_id, opp_id, vs, level, won, mult, how, points, at)
-                SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM arena_games WHERE id = ? AND version = ? AND status = ?)`,
+          sql: `INSERT INTO arena_results (game, game_id, user_id, opp_id, vs, level, won, mult, how, points, at)
+                SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM arena_games WHERE id = ? AND version = ? AND status = ?) ON CONFLICT DO NOTHING`,
           args: [r.game, r.gameId, r.userId, r.oppId, r.vs, r.level, r.won ? 1 : 0, r.mult, r.how, r.points, r.at, g.id, g.version + 1, patch.status],
         })
       }
@@ -137,7 +137,7 @@ export function arenaStore(db: Store) {
                 SUM(CASE WHEN r.won = 1 AND r.mult > 1 THEN 1 ELSE 0 END) AS gammons
          FROM arena_results r JOIN users u ON u.id = r.user_id
          WHERE r.game = ? AND r.at >= ? AND u.blocked = 0
-         GROUP BY r.user_id HAVING pts > 0
+         GROUP BY r.user_id, u.display_name HAVING SUM(r.points) > 0
          ORDER BY pts DESC, wins DESC, games ASC, r.user_id ASC LIMIT ?`,
         [game, since, limit],
       )

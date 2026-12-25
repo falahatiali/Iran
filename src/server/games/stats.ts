@@ -3,7 +3,7 @@
  * (nard, morris->dooz, moshaereh), plus historical ganj_players and game_days rows, with strict
  * unique-player deduplication and zero double-counting. */
 import { createHash } from 'node:crypto'
-import type { Store } from '../comments/storage/sqlite/client'
+import type { Store } from '../db/store'
 import {
   GAMES_CATALOG,
   GAME_BY_ID,

@@ -35,8 +35,8 @@ export function audienceRepo(db: Store): AudienceRepository {
   return {
     async saveVisit(f) {
       const stmts: { sql: string; args?: unknown[] }[] = [{
-        sql: `INSERT OR IGNORE INTO visit_facts (visit_id, user_id, started_at, day, ip, country, region, city, ip_zone, device, os, os_version, browser, browser_version, zone, lang, screen, net, source, medium, campaign)
-          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+        sql: `INSERT INTO visit_facts (visit_id, user_id, started_at, day, ip, country, region, city, ip_zone, device, os, os_version, browser, browser_version, zone, lang, screen, net, source, medium, campaign)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`,
         args: [f.visitId, f.userId, f.startedAt, f.day, f.ip, f.country, f.region, f.city, f.ipZone, f.device, f.os, f.osVersion, f.browser, f.browserVersion, f.zone, f.lang, f.screen, f.net, f.source, f.medium, f.campaign],
       }]
       if (f.userId != null) stmts.push({ sql: 'UPDATE visit_facts SET user_id = ? WHERE visit_id = ? AND user_id IS NULL', args: [f.userId, f.visitId] })
@@ -95,8 +95,7 @@ export function audienceRepo(db: Store): AudienceRepository {
 
     async weight() {
       const n = async (sql: string) => Number(Object.values((await db.get<Row>(sql)) ?? { n: 0 })[0] ?? 0)
-      let bytes = 0
-      try { bytes = (await n('PRAGMA page_count')) * (await n('PRAGMA page_size')) } catch { /* not a file */ }
+      const bytes = await db.sizeBytes()
       return { bytes, pageViews: await n('SELECT COUNT(*) AS n FROM page_views'), visits: await n('SELECT COUNT(*) AS n FROM visit_facts'), events: await n('SELECT COUNT(*) AS n FROM feature_events') }
     },
     async clearReader(userId) {

@@ -6,14 +6,14 @@ import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 import { AppError } from '../comments/errors'
-import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { duelQuestions } from '../../lib/duel/questions'
 import { createDuels, KEEP_DAYS, MAKE_PER_DAY } from './service'
 import { duelStore } from './store'
 
 async function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-duel-'))
-  const db = await openStore(`file:${path.join(dir, 'c.db')}`)
+  const db = await openTestStore(`file:${path.join(dir, 'c.db')}`)
   let clock = Date.UTC(2026, 11, 17, 12)
   let x = 1
   const duels = createDuels({ store: duelStore(db), now: () => clock, chance: () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 } })

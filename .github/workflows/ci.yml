@@ -49,6 +49,17 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 15
+    # a throwaway PostgreSQL, so the readers' storage is tested on both engines (npm run test:pg)
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,6 +87,11 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - name: Tests on PostgreSQL
+        run: npm run test:pg
+        env:
+          TEST_PG_URL: postgres://postgres:ci-only@localhost:5432/postgres
 
       - name: Sitemap refuses a missing public origin
         env:

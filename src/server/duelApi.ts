@@ -2,7 +2,7 @@
  * ./duel/service.ts; the duel opens its own handle on the readers' database (the same file as the accounts). */
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
-import { commentsDbUrl, openStore } from './comments/storage/sqlite/client'
+import { openReaders } from './db/readers'
 import { checkCsrf, v, type Fail } from './http'
 import { createLogger, describeError } from './log'
 import { createDuels, type Duels } from './duel/service'
@@ -14,7 +14,7 @@ const log = createLogger('duel')
 let duelsPromise: Promise<Duels> | null = null
 export function duels(): Promise<Duels> {
   duelsPromise ??= (async () => {
-    const d = createDuels({ store: duelStore(await openStore(commentsDbUrl())) })
+    const d = createDuels({ store: duelStore(await openReaders()) })
     const sweep = () => d.sweep().catch((e) => log.warn('duel sweep failed', describeError(e)))
     void sweep()
     setInterval(() => { void sweep() }, 6 * 3600_000).unref?.()

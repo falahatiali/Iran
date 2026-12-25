@@ -6,7 +6,7 @@ like before and after the move to PostgreSQL. Production data was not read for t
 calculation from the schema and is marked as one.
 
 Related: [journey.md](journey.md) (the page log and the reports), [analytics.md](analytics.md) (GA4 and Clarity),
-[accounts.md](accounts.md), [OPERATIONS.md](OPERATIONS.md), `docs/database.md` (the driver switch and the move; arrives with the PostgreSQL branch).
+[accounts.md](accounts.md), [OPERATIONS.md](OPERATIONS.md), [database.md](database.md) (the driver switch and the move to PostgreSQL).
 
 ## 1. What is kept today
 
@@ -187,11 +187,12 @@ site knows about a guest, so it is left as a decision for the owner and is not b
 
 These hold for every table of the PostgreSQL schema and for every later migration, on any engine.
 
-- **Common columns.** Every table has `id` (64-bit identity, the primary key, used for joins), `uuid` (unique, the
-  only identifier that ever leaves the server), `created_at`, `updated_at`. Tables whose rows are taken back by a
-  person (accounts, comments, posts, contributions, campaigns) also have `deleted_at`; a soft-deleted row is hidden
-  by the repository, and purged for good after 30 days so an account deletion is still a deletion. Log and link
-  tables have no `deleted_at`: they are pruned or removed outright.
+- **Common columns.** A record has `id` (64-bit identity, the primary key, used for joins), `uuid` (unique, the
+  same in any database the row is moved to), `created_at`, and `updated_at` kept by the database itself. Built in
+  migration `c0037_common_columns` for the eight record tables; the list is in `docs/database.md`. Logs and link
+  tables stay narrow: no `uuid` (36 bytes a line that nothing reads) and no `deleted_at`; they are pruned or removed
+  outright. `deleted_at` exists where deleting is soft (comments). Soft deletion of accounts, with a purge after 30
+  days so a deletion is still a deletion, is a design choice left to the owner.
 - **Link tables** (`follows`, `favorites`, likes, stamps) keep their natural pair as a `UNIQUE` constraint beside the
   surrogate `id`, so the rule «once per pair» is still the database's.
 - **Types that exist everywhere.** Time is epoch milliseconds in a 64-bit integer (no engine-specific timestamp

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test as nodeTest } from 'node:test'
-import { createStorage, type DriverName } from './storage'
+import { createStorage } from './storage'
 import { createService, LIMITS } from './service'
 import { memoryMailer } from './mailer'
 import { readConfig } from './config'
@@ -12,14 +12,15 @@ import { cleanAnchor, cleanPath, cleanText, normalizeCode, normalizeEmail } from
 import { hashPassword, sha256, verifyPassword } from './crypto'
 import { codeEmail } from './emailTemplate'
 import { publicPaths } from '../../lib/publicPaths'
+import { DRIVERS, pgTestEnv } from '../accounts/testkit'
 
 // The whole behaviour suite runs once per storage adapter: the service must not care which one it gets.
-for (const driver of ['sqlite', 'memory'] as DriverName[]) {
+for (const driver of DRIVERS) {
 const test = (name: string, fn: () => void | Promise<void>) => nodeTest(`[${driver}] ${name}`, fn)
 
 async function setup(env: Record<string, string> = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-comments-'))
-  const storage = await createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` })
+  const storage = await (driver === 'pgsql' ? createStorage({ driver, env: pgTestEnv() }) : createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` }))
   const mailer = memoryMailer()
   let clock = Date.UTC(2026, 10, 12, 12)
   const config = readConfig({ NODE_ENV: 'test', ADMIN_EMAILS: 'Admin@Example.com', ...env })

@@ -23,6 +23,8 @@ const LISTABLE = `((p.state = 'visible' AND u.blocked = 0) OR p.reply_count > 0)
 const SELECT = `SELECT ${COLS} FROM posts p ${JOINS}`
 
 export function postsRepo(db: Store): PostRepository {
+  /** SQLite is told which index to walk; PostgreSQL's planner chooses for itself */
+  const hint = (index: string) => (db.dialect === 'sqlite' ? `INDEXED BY ${index}` : '')
   const one = async (id: number) => {
     const r = await db.get<Row>(`${SELECT} WHERE p.id = ?`, [id])
     return r ? toPost(r) : null
@@ -48,7 +50,7 @@ export function postsRepo(db: Store): PostRepository {
         stmts.push({ sql: 'UPDATE posts SET reply_count = reply_count + 1 WHERE id = ?', args: [p.parentId] })
         stmts.push({ sql: `UPDATE posts SET thread_count = thread_count + 1 WHERE id IN (${marks(ancestors.length)})`, args: ancestors })
       }
-      for (const tag of p.tags) stmts.push({ sql: 'INSERT OR IGNORE INTO post_tags (post_id, tag, created_at) VALUES (?,?,?)', args: [id, tag, p.createdAt] })
+      for (const tag of p.tags) stmts.push({ sql: 'INSERT INTO post_tags (post_id, tag, created_at) VALUES (?,?,?) ON CONFLICT DO NOTHING', args: [id, tag, p.createdAt] })
       await db.tx(stmts)
       return (await one(id))!
     },
@@ -84,7 +86,7 @@ export function postsRepo(db: Store): PostRepository {
           break
         case 'hot':
           // the time-ordered partial index of top-level posts: a look-back of seven days touches only those rows
-          from = `SELECT ${COLS} FROM posts p INDEXED BY idx_posts_hot ${JOINS}`
+          from = `SELECT ${COLS} FROM posts p ${hint('idx_posts_hot')} ${JOINS}`
           where.push('p.created_at >= ?'); args.push(q.since ?? 0); order = '(p.like_count + 2 * p.reply_count) DESC, p.id DESC'
           break
         default: break
@@ -111,11 +113,11 @@ export function postsRepo(db: Store): PostRepository {
       const exists = await db.get<Row>('SELECT 1 AS x FROM posts WHERE id = ?', [postId])
       if (!exists) return null
       if (on) {
-        if (await db.run('INSERT OR IGNORE INTO post_likes (post_id, user_id, created_at) VALUES (?,?,?)', [postId, userId, at])) {
+        if (await db.run('INSERT INTO post_likes (post_id, user_id, created_at) VALUES (?,?,?) ON CONFLICT DO NOTHING', [postId, userId, at])) {
           await db.run('UPDATE posts SET like_count = like_count + 1 WHERE id = ?', [postId])
         }
       } else if (await db.run('DELETE FROM post_likes WHERE post_id = ? AND user_id = ?', [postId, userId])) {
-        await db.run('UPDATE posts SET like_count = MAX(0, like_count - 1) WHERE id = ?', [postId])
+        await db.run('UPDATE posts SET like_count = CASE WHEN like_count > 0 THEN like_count - 1 ELSE 0 END WHERE id = ?', [postId])
       }
       return Number((await db.get<Row>('SELECT like_count FROM posts WHERE id = ?', [postId]))!.like_count)
     },
@@ -125,7 +127,7 @@ export function postsRepo(db: Store): PostRepository {
     },
     async setBookmark(postId, userId, on, at) {
       if (!(await db.get<Row>('SELECT 1 AS x FROM posts WHERE id = ?', [postId]))) return false
-      if (on) await db.run('INSERT OR IGNORE INTO post_bookmarks (post_id, user_id, created_at) VALUES (?,?,?)', [postId, userId, at])
+      if (on) await db.run('INSERT INTO post_bookmarks (post_id, user_id, created_at) VALUES (?,?,?) ON CONFLICT DO NOTHING', [postId, userId, at])
       else await db.run('DELETE FROM post_bookmarks WHERE post_id = ? AND user_id = ?', [postId, userId])
       return true
     },
@@ -140,7 +142,7 @@ export function postsRepo(db: Store): PostRepository {
       return changed > 0
     },
     async report(postId, userId, reason, at) {
-      await db.run('INSERT OR IGNORE INTO post_reports (post_id, user_id, reason, created_at) VALUES (?,?,?,?)', [postId, userId, reason, at])
+      await db.run('INSERT INTO post_reports (post_id, user_id, reason, created_at) VALUES (?,?,?,?) ON CONFLICT DO NOTHING', [postId, userId, reason, at])
       return Number((await db.get<Row>('SELECT COUNT(*) AS n FROM post_reports WHERE post_id = ? AND resolved_at IS NULL', [postId]))!.n)
     },
     async openReports(limit) {
@@ -165,7 +167,7 @@ export function postsRepo(db: Store): PostRepository {
       return Number(r!.n)
     },
     async topTags(since, limit) {
-      return (await db.all<Row>(`SELECT t.tag, COUNT(*) AS n FROM post_tags t INDEXED BY idx_post_tags_recent JOIN posts p ON p.id = t.post_id WHERE t.created_at >= ? AND p.state = 'visible'
+      return (await db.all<Row>(`SELECT t.tag, COUNT(*) AS n FROM post_tags t ${hint('idx_post_tags_recent')} JOIN posts p ON p.id = t.post_id WHERE t.created_at >= ? AND p.state = 'visible'
         GROUP BY t.tag ORDER BY n DESC, MAX(t.created_at) DESC LIMIT ?`, [since, limit])).map((r) => ({ tag: String(r.tag), count: Number(r.n) }))
     },
     async countByUser(userId) {

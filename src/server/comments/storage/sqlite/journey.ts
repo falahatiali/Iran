@@ -2,6 +2,7 @@
  * grouped pass over one table: no self-joins, and each query walks an index on the time, the path or the reader. */
 import type { JourneyRepository, PageSort, PageStat, PageView, VisitSummary } from '../journeyTypes'
 import type { Store } from './client'
+import { likeOp } from '../../../db/store'
 
 type Row = Record<string, unknown>
 const s = (v: unknown) => (v == null ? null : String(v))
@@ -31,18 +32,19 @@ const ORDER: Record<PageSort, string> = {
   exitRate: 'CAST(exits AS REAL) / (views + 5) DESC, views DESC, path',
   entries: 'entries DESC, views DESC, path',
 }
-const searchSql = (search?: string) => {
+const searchSql = (search: string | undefined, LIKE: string) => {
   const q = search?.trim()
   if (!q) return { sql: '', args: [] as unknown[] }
   const like = `%${escapeLike(q)}%`
-  return { sql: ` AND (v.path LIKE ? ESCAPE '\\' OR v.path IN (SELECT path FROM page_titles WHERE title LIKE ? ESCAPE '\\'))`, args: [like, like] }
+  return { sql: ` AND (v.path ${LIKE} ? ESCAPE '\\' OR v.path IN (SELECT path FROM page_titles WHERE title ${LIKE} ? ESCAPE '\\'))`, args: [like, like] }
 }
 
 export function journeyRepo(db: Store): JourneyRepository {
+  const LIKE = likeOp(db.dialect)
   return {
     async record(v) {
       const stmts: { sql: string; args?: unknown[] }[] = [{
-        sql: `INSERT OR IGNORE INTO page_views (visit_id, seq, user_id, path, prev_path, ref_host, device, started_at, day) VALUES (?,?,?,?,?,?,?,?,?)`,
+        sql: `INSERT INTO page_views (visit_id, seq, user_id, path, prev_path, ref_host, device, started_at, day) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`,
         args: [v.visitId, v.seq, v.userId, v.path, v.prevPath, v.refHost, v.device, v.startedAt, v.day],
       }]
       if (v.seq > 0) stmts.push({ sql: 'UPDATE page_views SET next_path = ? WHERE visit_id = ? AND seq = ? AND next_path IS NULL', args: [v.path, v.visitId, v.seq - 1] })
@@ -50,7 +52,7 @@ export function journeyRepo(db: Store): JourneyRepository {
       await db.tx(stmts)
     },
     async finish(visitId, seq, d) {
-      await db.run('UPDATE page_views SET ms = MAX(ms, ?), scroll = MAX(scroll, ?) WHERE visit_id = ? AND seq = ?', [d.ms, d.scroll, visitId, seq])
+      await db.run('UPDATE page_views SET ms = CASE WHEN ms > ? THEN ms ELSE ? END, scroll = CASE WHEN scroll > ? THEN scroll ELSE ? END WHERE visit_id = ? AND seq = ?', [d.ms, d.ms, d.scroll, d.scroll, visitId, seq])
     },
     async setTitle(path, title, at) {
       await db.run(`INSERT INTO page_titles (path, title, updated_at) VALUES (?,?,?)
@@ -103,12 +105,12 @@ export function journeyRepo(db: Store): JourneyRepository {
         .map((r) => ({ day: String(r.day), views: Number(r.views), visits: Number(r.visits), readers: Number(r.readers) }))
     },
     async pages(q) {
-      const f = searchSql(q.search)
-      return (await db.all<Row>(`SELECT ${STAT} FROM page_views v WHERE v.started_at >= ?${f.sql} GROUP BY v.path ORDER BY ${ORDER[q.sort] ?? ORDER.views} LIMIT ? OFFSET ?`,
+      const f = searchSql(q.search, LIKE)
+      return (await db.all<Row>(`SELECT * FROM (SELECT ${STAT} FROM page_views v WHERE v.started_at >= ?${f.sql} GROUP BY v.path) q ORDER BY ${ORDER[q.sort] ?? ORDER.views} LIMIT ? OFFSET ?`,
         [q.settled, q.since, ...f.args, q.limit, q.offset])).map(toStat)
     },
     async countPages(q) {
-      const f = searchSql(q.search)
+      const f = searchSql(q.search, LIKE)
       return Number((await db.get<Row>(`SELECT COUNT(DISTINCT v.path) AS n FROM page_views v WHERE v.started_at >= ?${f.sql}`, [q.since, ...f.args]))?.n ?? 0)
     },
     async pageStat(path, q) {

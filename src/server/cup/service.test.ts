@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 import { AppError } from '../comments/errors'
-import { openStore } from '../comments/storage/sqlite/client'
+import { openTestStore } from '../accounts/testkit'
 import { cupQuestions, cupStart, type CupQuestion } from '../../lib/cup/model'
 import { createCup } from './service'
 import { cupStore } from './store'
@@ -14,7 +14,7 @@ const WEEK = '2026-12-18'
 const OPEN = cupStart(WEEK)!
 async function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ih-cup-'))
-  const store = cupStore(await openStore(`file:${path.join(dir, 'c.db')}`))
+  const store = cupStore(await openTestStore(`file:${path.join(dir, 'c.db')}`))
   let clock = OPEN - 3600_000
   let x = 7
   const cup = createCup({ store, now: () => clock, chance: () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 2 ** 32 } })

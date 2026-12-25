@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createClient } from '@libsql/client'
 import { dbFilePath, readerDbUrl, type ReaderDb } from './paths'
+import { readConnection } from './connection'
 
 export interface BackupSource { name: string; file: string }
 export interface BackupFile { name: string; file: string; at: number; bytes: number }
@@ -137,10 +138,13 @@ export interface BackupConfig { enabled: boolean; dir: string; keep: number; sou
 
 const READER_DBS: ReaderDb[] = ['comments', 'engage']
 
+const onPostgres = (env: NodeJS.ProcessEnv) => { try { return readConnection(env).dialect === 'pgsql' } catch { return false } }
+
 /** Reads DB_BACKUP (on | off; on by default in production), DB_BACKUP_DIR (default: `backups` next to comments.db)
- * and DB_BACKUP_KEEP (default 14). Only databases that are local files are backed up. */
+ * and DB_BACKUP_KEEP (default 14). Only databases that are local files are backed up: with DB_CONNECTION=pgsql the
+ * readers' data is in PostgreSQL, whose own daily dump (docker-compose.db.yml) takes this place. */
 export function backupConfig(env: NodeJS.ProcessEnv = process.env): BackupConfig {
-  const sources = READER_DBS.flatMap((name) => { const file = dbFilePath(readerDbUrl(name, env)); return file ? [{ name, file }] : [] })
+  const sources = onPostgres(env) ? [] : READER_DBS.flatMap((name) => { const file = dbFilePath(readerDbUrl(name, env)); return file ? [{ name, file }] : [] })
   const flag = (env.DB_BACKUP ?? '').trim().toLowerCase()
   const enabled = sources.length > 0 && (flag === 'on' || (flag !== 'off' && env.NODE_ENV === 'production'))
   const keep = Number(env.DB_BACKUP_KEEP)

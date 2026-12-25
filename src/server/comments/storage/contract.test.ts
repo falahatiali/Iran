@@ -5,11 +5,12 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
-import { ADAPTERS, DEFAULT_DRIVER, createStorage, selectedDriver, type DriverName, type NewBirthdayLookup, type NewComment, type Storage } from './index'
+import { DEFAULT_DRIVER, createStorage, selectedDriver, type DriverName, type NewBirthdayLookup, type NewComment, type Storage } from './index'
+import { DRIVERS, pgTestEnv } from '../../accounts/testkit'
 
 async function fresh(driver: DriverName): Promise<Storage> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `ih-contract-${driver}-`))
-  return createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` })
+  return (driver === 'pgsql' ? createStorage({ driver, env: pgTestEnv() }) : createStorage({ driver, url: `file:${path.join(dir, 'c.db')}` }))
 }
 
 const comment = (over: Partial<NewComment> = {}): NewComment => ({
@@ -25,7 +26,7 @@ const lookup = (over: Partial<NewBirthdayLookup> = {}): NewBirthdayLookup => ({
   utmMedium: null, utmCampaign: null, birthTime: null, birthTz: null, country: 'IR', ipHash: 'ip1', visitorHash: 'v1', path: '/birthday', ...over,
 })
 
-for (const driver of Object.keys(ADAPTERS) as DriverName[]) {
+for (const driver of DRIVERS) {
   test(`[${driver}] users: ensure is idempotent; updates persist; lookups`, async () => {
     const db = await fresh(driver)
     const a = await db.users.ensure('a@example.com', 10)
