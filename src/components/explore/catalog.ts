@@ -60,6 +60,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/king/cyrus-ii', label: 'کوروش بزرگ' },
       { href: '/king/darius-i', label: 'داریوش بزرگ' },
       { href: '/civilizations', label: 'تمدن‌های کهن', hint: 'از گنج‌دره تا چغازنبیل' },
+      { href: '/houses', label: 'هفت خاندان بزرگ', hint: 'سورن، کارن، مهران و دیگران' },
       { href: '/versus', label: 'رویاروی', hint: 'دو فرمانروا را کنار هم بسنج' },
       { href: '/property', label: 'حقوق مالکیت' },
       { href: '/coins', label: 'موزهٔ سکه و مُهر', hint: '۱۲ سکهٔ تاریخی با نمای دوطرفه و محاسبه‌گر عیار' },

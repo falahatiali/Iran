@@ -3,6 +3,31 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-25 — «هفت خاندان بزرگ ایران»: a landing page and seven house pages (`/houses`, branch `claude/project-thread-frjr9t`, not merged)
+
+**Done in this pass**
+
+- `/houses`: the story from Darius's six companions to the mountains of Tabaristan, a map of the seats, seven cards with an evidence badge each, where a great house's power came from, four differing lists of the «seven», «نگاه ما», sources.
+- `/houses/<slug>` for Suren, Karen, Mihran, Ispahbudhan, Varaz, Spandiyadh and Zik: sections labelled «سند» or «افسانه و تبارنامه», people, dated lines, «آنچه نمی‌دانیم», «نگاه ما», «امروز», credited photos, numbered sources that say whether each text was read or is cited through another work.
+- 19 free photos (Commons, licence and author read from each file page), webp, 1.7 MB in all, listed in `public/media/houses/ATTRIBUTION.txt`.
+- Reachable from the «تاریخ» menu, search, `/explore`, the sitemap (own section `houses`) and the reading progress labels. Steps `houses` / `open`, `house`, `read-end` are logged for the admin.
+- Tests: `src/data/houses/houses.test.ts` (every claim has a known source, layers present, photos are local and credited) and `e2e/houses.spec.ts`.
+- `docs/houses.md`: rules, what was read and what was not, the gaps.
+
+**Decisions**
+
+- The research note this started from came from Wikipedia. It was rechecked against nine Encyclopaedia Iranica entries and five ancient authors; what could not be checked is marked on the page instead of removed or asserted.
+- Emblems are the site's own line drawings and are captioned as such everywhere they are shown large. No banner of these houses is attested.
+- Varaz has no dot on the map: no source for its seat was found.
+- Thin houses (Varaz, Spandiyadh, Zik) get short pages.
+
+**Not verified**
+
+- Pourshariati 2008, Gyselen 2008, Lukonin, Christensen, Ṭabari, Dinavari and Movses were not read; they are cited through Iranica or Wikipedia and shown as «از راه منبعی دیگر».
+- The Avesta passage behind the boar as a form of Verethragna was not opened.
+
+**Open for the owner:** look at the pages and say yes before they go to main.
+
 ## 2026-12-25 — Readers' data can live in PostgreSQL: one line switches the engine (branch `feature/postgres`, not merged)
 
 **Done in this pass**

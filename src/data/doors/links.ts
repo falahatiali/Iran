@@ -11,7 +11,7 @@ import { DOORS } from './index'
 export function knownPaths(): Set<string> {
   return new Set([
     '/archives', '/cylinder', '/everyday', '/festivals', '/library', '/shahnameh', '/provinces', '/roads', '/coins', '/words', '/women', '/heritage', '/inscriptions', '/atlas', '/timeline', '/explore',
-    '/calendar', '/today', '/event/mashruteh', '/event/28-mordad', '/event/jashn-2500', '/event/dey-1404', '/battle/carrhae', '/passport', '/nuqal', '/compass', '/versus', '/contemporaries', '/medals', '/cuneiform', '/civilizations',
+    '/calendar', '/today', '/event/mashruteh', '/event/28-mordad', '/event/jashn-2500', '/event/dey-1404', '/battle/carrhae', '/passport', '/nuqal', '/compass', '/versus', '/contemporaries', '/medals', '/cuneiform', '/civilizations', '/houses',
     ...dynasties.map((x) => `/dynasty/${x.slug}`),
     ...kingPaths(),
     ...Object.keys(places).map((s) => `/place/${s}`),

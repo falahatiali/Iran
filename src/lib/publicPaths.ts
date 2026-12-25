@@ -3,6 +3,8 @@
 import { civPath } from '../data/civilizations/catalog'
 import { civilizations } from '../data/civilizations/repository'
 import { festivals } from '../data/festivals/repository'
+import { housePath } from '../data/houses/paths'
+import { houses } from '../data/houses/repository'
 import { NAMED_PROVINCES } from '../data/dey1404'
 import { provinceHref } from '../data/dey1404/people'
 import { dynasties } from '../data/dynasties'
@@ -52,6 +54,7 @@ function allIndexablePaths(): string[] {
     ...NAMED_PROVINCES.map(provinceHref),
     ...civilizations.list().map((c) => civPath(c.slug)),
     ...festivals.list().map((f) => `/festivals/${f.slug}`),
+    ...houses.list().map((h) => housePath(h.slug)),
     // «کارت تبریک»: one studio per occasion (docs/greeting.md)
     '/greeting/yalda', '/greeting/nowruz',
     // «نام تو در تاریخ»: every name of the sourced dataset has its page

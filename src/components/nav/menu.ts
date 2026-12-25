@@ -36,6 +36,7 @@ const HISTORY: NavGroup = {
       page('/luminaries', { isNew: true }),
       page('/lineage', { isNew: true }),
       page('/civilizations'),
+      page('/houses', { isNew: true }),
       page('/king/cyrus-ii'),
       page('/king/darius-i'),
       page('/property'),

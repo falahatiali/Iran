@@ -1,0 +1,115 @@
+Photos of the «خاندان‌های بزرگ ایران» pages (/houses). Each file is a resized WebP of the Wikimedia Commons file named below; licence and author as read from the file page on 2026-12-25.
+
+suren-khwaja.webp
+Author: Ahmad.abbasi.m
+Source: https://commons.wikimedia.org/wiki/File:%DA%A9%D9%88%D9%87_%D8%AE%D9%88%D8%A7%D8%AC%D9%87_%D9%BE%D8%A7%D9%86%D9%88%D8%B1%D8%A7%D9%85%D8%A7.jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+suren-archer.webp
+Author: Jona Lendering
+Source: https://commons.wikimedia.org/wiki/File:Parthian_mounted_archer.jpg
+License: CC0
+Note: resized and re-encoded as WebP.
+
+suren-harran.webp
+Author: Buda2000
+Source: https://commons.wikimedia.org/wiki/File:Harran_(3).jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+suren-gondophares.webp
+Author: No machine-readable author provided. World Imaging assumed (based on copyright claims).
+Source: https://commons.wikimedia.org/wiki/File:GondopharesFineCoin.jpg
+License: CC BY-SA 3.0
+Note: resized and re-encoded as WebP.
+
+karen-sukhra.webp
+Author: Abu'l Qasim Firdausi, Artist: attributed to Bashdan Qara
+Source: https://commons.wikimedia.org/wiki/File:Sukhra_defeating_the_Hephthalites.jpg
+License: Public domain
+Note: resized and re-encoded as WebP.
+
+karen-kavad.webp
+Author: Classical Numismatic Group; [1]
+Source: https://commons.wikimedia.org/wiki/File:Coin_of_Kavad_I,_Susa_mint.jpg
+License: CC BY-SA 3.0
+Note: resized and re-encoded as WebP.
+
+mihran-battle.webp
+Author: unknown
+Source: https://commons.wikimedia.org/wiki/File:The_Battle_between_Bahram_Chubina_and_Sava_Shah_LACMA_M.2009.44.1_(3_of_9).jpg
+License: Public domain
+Note: resized and re-encoded as WebP.
+
+mihran-coin.webp
+Author: Classical Numismatic Group; [1]
+Source: https://commons.wikimedia.org/wiki/File:Coin_of_Bahram_Chobin,_Susa_mint.jpg
+License: CC BY-SA 3.0
+Note: resized and re-encoded as WebP.
+
+mihran-rey.webp
+Author: Amin Noubahar
+Source: https://commons.wikimedia.org/wiki/File:Rey_Castle_-_04.jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+kaba.webp
+Author: TruthBeethoven
+Source: https://commons.wikimedia.org/wiki/File:Kabe_Zartosht-6.JPG
+License: CC BY-SA 3.0
+Note: resized and re-encoded as WebP.
+
+ispahbudhan-taq.webp
+Author: Ali Heidari - علی حیدری
+Source: https://commons.wikimedia.org/wiki/File:%D8%AA%D8%A7%D9%82%E2%80%8C%D8%A8%D8%B3%D8%AA%D8%A7%D9%86.jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+ispahbudhan-vistahm.webp
+Author: Classical Numismatic Group; [1]
+Source: https://commons.wikimedia.org/wiki/File:Coin_of_Vistahm,_minted_at_Ray_in_595_or_596.jpg
+License: CC BY-SA 3.0
+Note: resized and re-encoded as WebP.
+
+ispahbudhan-rostam.webp
+Author: Darvîsh 'Abdî
+Source: https://commons.wikimedia.org/wiki/File:Rustam,_Yazdigird%27s_general,_slain_by_Sa%27d,_the_son_of_Vaqqas_the_Arab_-_The_New_York_Public_Library_Digital_Collections_(cropped).jpg
+License: Public domain
+Note: resized and re-encoded as WebP.
+
+varaz-hunt.webp
+Author: Ziegler175
+Source: https://commons.wikimedia.org/wiki/File:IranTaqIBustanEberjagdKhosrowsII.jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+spandiyadh-esfandiyar.webp
+Author: unknown
+Source: https://commons.wikimedia.org/wiki/File:Rostam_toetet_esfandyar.jpg
+License: Public domain
+Note: resized and re-encoded as WebP.
+
+spandiyadh-cheshmeh.webp
+Author: Alireza Javaheri
+Source: https://commons.wikimedia.org/wiki/File:Rey_-_Cheshmeh_Ali.jpg
+License: CC BY 3.0
+Note: resized and re-encoded as WebP.
+
+zik-takht.webp
+Author: Stefan Bschorer
+Source: https://commons.wikimedia.org/wiki/File:Takht-e_Soleym%C4%81n_overview.jpg
+License: CC BY-SA 4.0
+Note: resized and re-encoded as WebP.
+
+bisotun.webp
+Author: Patrick C, known as dynamomosquito on Flickr, and Pentocelo on this project
+Source: https://commons.wikimedia.org/wiki/File:Behistun_relief_Darius_and_Gaumata.jpg
+License: CC BY-SA 2.0
+Note: resized and re-encoded as WebP.
+
+karen-nahavand.webp
+Author: Eugène Flandin
+Source: https://commons.wikimedia.org/wiki/File:Castle_Nahavend_by_Eug%C3%A8ne_Flandin.jpg
+License: Public domain
+Note: resized and re-encoded as WebP.

@@ -34,6 +34,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'ادبیات کتابخانه گنجینه ادب پارسی شعر فارسی منطق الطیر منطق‌الطیر عطار سیمرغ هفت وادی شاهنامه حافظ سعدی مولوی نظامی خیام literature library Persian poetry Attar Conference of the Birds',
   },
   {
+    key: 'houses', searchable: true,
+    fa: { path: '/houses', label: 'هفت خاندان بزرگ ایران', sub: 'سورن، کارن، مهران و دیگران: پشت تاج چه کسانی بودند' },
+    keywords: 'هفت خاندان خاندان های بزرگ ایران خاندان‌های پارتی هفت خاندان ممتاز سورن سورنا کارن قارن مهران بهرام چوبین اسپهبدان بسطام بندوی وراز اسپندیاد اسفندیار زیک پهلو اشکانی ساسانی seven great houses of Iran Parthian clans Suren Karen Mihran Ispahbudhan Varaz Spandiyadh Zik',
+  },
+  {
     key: 'civilizations', searchable: true,
     fa: { path: '/civilizations', label: 'تمدن‌های کهن ایران', sub: 'دانشنامهٔ مصور، از گنج‌دره تا چغازنبیل' },
     keywords: 'تمدن های کهن ایران تمدن‌های باستانی پیش از تاریخ باستان‌شناسی جیرفت کنار صندل شهر سوخته شوش ایلام چغازنبیل زیگورات سیلک گنج دره گنج‌دره ancient civilizations Iran archaeology Jiroft Shahr-e Sukhteh Burnt City Susa Elam Chogha Zanbil Sialk Ganj Dareh',

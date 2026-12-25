@@ -264,3 +264,9 @@ Method unchanged: live pages and the ISAC PDF of Hallock 1969 (introduction + ta
 ### 13.7 Cylinder passage annotations added this pass
 
 Verified from Iranica *Cyrus iv* (already opened 2026-10-28) and Hallock/Iranica on the archives: Harmatta/Assurbanipal model on lines 4–8; Babylonian titulary on 20–22; wages/rations are **not** in the Cylinder (pointing to the archives) on 30–36; wall / Ashurbanipal on the Yale join 36–45. Still no Finkel running translation.
+
+---
+
+## The seven great houses (2026-12-25)
+
+The record for `/houses` (what was read directly, what is cited through another work, what could not be reached, and where the lists of «seven» disagree) is in [houses.md](./houses.md).

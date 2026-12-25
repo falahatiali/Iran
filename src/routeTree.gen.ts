@@ -154,6 +154,8 @@ import { Route as HeritageIndexRouteImport } from './routes/heritage/index'
 import { Route as HeritageSlugRouteImport } from './routes/heritage/$slug'
 import { Route as HistoriansIndexRouteImport } from './routes/historians/index'
 import { Route as HistoriansSlugRouteImport } from './routes/historians/$slug'
+import { Route as HousesIndexRouteImport } from './routes/houses/index'
+import { Route as HousesSlugRouteImport } from './routes/houses/$slug'
 import { Route as InscriptionsIndexRouteImport } from './routes/inscriptions/index'
 import { Route as InscriptionsSlugRouteImport } from './routes/inscriptions/$slug'
 import { Route as InventionsIndexRouteImport } from './routes/inventions/index'
@@ -1036,6 +1038,16 @@ const HistoriansIndexRoute = HistoriansIndexRouteImport.update({
 const HistoriansSlugRoute = HistoriansSlugRouteImport.update({
   id: '/historians/$slug',
   path: '/historians/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HousesIndexRoute = HousesIndexRouteImport.update({
+  id: '/houses/',
+  path: '/houses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HousesSlugRoute = HousesSlugRouteImport.update({
+  id: '/houses/$slug',
+  path: '/houses/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InscriptionsIndexRoute = InscriptionsIndexRouteImport.update({
@@ -1954,6 +1966,7 @@ export interface FileRoutesByFullPath {
   '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
+  '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
@@ -2025,6 +2038,7 @@ export interface FileRoutesByFullPath {
   '/greeting/': typeof GreetingIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
+  '/houses/': typeof HousesIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/inventions/': typeof InventionsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
@@ -2256,6 +2270,7 @@ export interface FileRoutesByTo {
   '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
+  '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
@@ -2327,6 +2342,7 @@ export interface FileRoutesByTo {
   '/greeting': typeof GreetingIndexRoute
   '/heritage': typeof HeritageIndexRoute
   '/historians': typeof HistoriansIndexRoute
+  '/houses': typeof HousesIndexRoute
   '/inscriptions': typeof InscriptionsIndexRoute
   '/inventions': typeof InventionsIndexRoute
   '/languages': typeof LanguagesIndexRoute
@@ -2561,6 +2577,7 @@ export interface FileRoutesById {
   '/greeting/$occasion': typeof GreetingOccasionRoute
   '/heritage/$slug': typeof HeritageSlugRoute
   '/historians/$slug': typeof HistoriansSlugRoute
+  '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
   '/king/$slug': typeof KingSlugRoute
@@ -2632,6 +2649,7 @@ export interface FileRoutesById {
   '/greeting/': typeof GreetingIndexRoute
   '/heritage/': typeof HeritageIndexRoute
   '/historians/': typeof HistoriansIndexRoute
+  '/houses/': typeof HousesIndexRoute
   '/inscriptions/': typeof InscriptionsIndexRoute
   '/inventions/': typeof InventionsIndexRoute
   '/languages/': typeof LanguagesIndexRoute
@@ -2867,6 +2885,7 @@ export interface FileRouteTypes {
     | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
+    | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
     | '/king/$slug'
@@ -2938,6 +2957,7 @@ export interface FileRouteTypes {
     | '/greeting/'
     | '/heritage/'
     | '/historians/'
+    | '/houses/'
     | '/inscriptions/'
     | '/inventions/'
     | '/languages/'
@@ -3169,6 +3189,7 @@ export interface FileRouteTypes {
     | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
+    | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
     | '/king/$slug'
@@ -3240,6 +3261,7 @@ export interface FileRouteTypes {
     | '/greeting'
     | '/heritage'
     | '/historians'
+    | '/houses'
     | '/inscriptions'
     | '/inventions'
     | '/languages'
@@ -3473,6 +3495,7 @@ export interface FileRouteTypes {
     | '/greeting/$occasion'
     | '/heritage/$slug'
     | '/historians/$slug'
+    | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
     | '/king/$slug'
@@ -3544,6 +3567,7 @@ export interface FileRouteTypes {
     | '/greeting/'
     | '/heritage/'
     | '/historians/'
+    | '/houses/'
     | '/inscriptions/'
     | '/inventions/'
     | '/languages/'
@@ -3763,6 +3787,7 @@ export interface RootRouteChildren {
   GreetingOccasionRoute: typeof GreetingOccasionRoute
   HeritageSlugRoute: typeof HeritageSlugRoute
   HistoriansSlugRoute: typeof HistoriansSlugRoute
+  HousesSlugRoute: typeof HousesSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
   InventionsSlugRoute: typeof InventionsSlugRoute
   KingSlugRoute: typeof KingSlugRoute
@@ -3831,6 +3856,7 @@ export interface RootRouteChildren {
   GreetingIndexRoute: typeof GreetingIndexRoute
   HeritageIndexRoute: typeof HeritageIndexRoute
   HistoriansIndexRoute: typeof HistoriansIndexRoute
+  HousesIndexRoute: typeof HousesIndexRoute
   InscriptionsIndexRoute: typeof InscriptionsIndexRoute
   InventionsIndexRoute: typeof InventionsIndexRoute
   LanguagesIndexRoute: typeof LanguagesIndexRoute
@@ -4962,6 +4988,20 @@ declare module '@tanstack/react-router' {
       path: '/historians/$slug'
       fullPath: '/historians/$slug'
       preLoaderRoute: typeof HistoriansSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/houses/': {
+      id: '/houses/'
+      path: '/houses'
+      fullPath: '/houses/'
+      preLoaderRoute: typeof HousesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/houses/$slug': {
+      id: '/houses/$slug'
+      path: '/houses/$slug'
+      fullPath: '/houses/$slug'
+      preLoaderRoute: typeof HousesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inscriptions/': {
@@ -6225,6 +6265,7 @@ const rootRouteChildren: RootRouteChildren = {
   GreetingOccasionRoute: GreetingOccasionRoute,
   HeritageSlugRoute: HeritageSlugRoute,
   HistoriansSlugRoute: HistoriansSlugRoute,
+  HousesSlugRoute: HousesSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
   InventionsSlugRoute: InventionsSlugRoute,
   KingSlugRoute: KingSlugRoute,
@@ -6293,6 +6334,7 @@ const rootRouteChildren: RootRouteChildren = {
   GreetingIndexRoute: GreetingIndexRoute,
   HeritageIndexRoute: HeritageIndexRoute,
   HistoriansIndexRoute: HistoriansIndexRoute,
+  HousesIndexRoute: HousesIndexRoute,
   InscriptionsIndexRoute: InscriptionsIndexRoute,
   InventionsIndexRoute: InventionsIndexRoute,
   LanguagesIndexRoute: LanguagesIndexRoute,

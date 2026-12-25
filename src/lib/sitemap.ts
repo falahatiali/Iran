@@ -2,13 +2,13 @@
  * last content change, from src/data/sitemap-lastmod.json (written by `npm run sitemap:dates` from git history;
  * the Docker build has no .git, so the dates are committed). */
 
-export const SECTIONS = ['pages', 'history', 'shahnameh', 'library-hafez', 'library-saadi', 'library-khayyam', 'library-mantiq', 'library-rumi', 'civilizations', 'festivals'] as const
+export const SECTIONS = ['pages', 'history', 'shahnameh', 'library-hafez', 'library-saadi', 'library-khayyam', 'library-mantiq', 'library-rumi', 'civilizations', 'festivals', 'houses'] as const
 export type Section = (typeof SECTIONS)[number]
 
 /** The git paths whose history dates each section. */
 export const SECTION_SOURCES: Record<Section, readonly string[]> = {
-  pages: ['src/routes', 'src/components', ':(exclude)src/routes/library', ':(exclude)src/components/library', ':(exclude)src/routes/civilizations', ':(exclude)src/components/civilizations', ':(exclude)src/routes/festivals', ':(exclude)src/components/festivals'],
-  history: ['src/data', 'src/routes/dynasty', 'src/routes/king', ':(exclude)src/data/library', ':(exclude)src/data/shahnameh', ':(exclude)src/data/sitemap-lastmod.json', ':(exclude)src/data/civilizations', ':(exclude)src/data/festivals'],
+  pages: ['src/routes', 'src/components', ':(exclude)src/routes/library', ':(exclude)src/components/library', ':(exclude)src/routes/civilizations', ':(exclude)src/components/civilizations', ':(exclude)src/routes/festivals', ':(exclude)src/components/festivals', ':(exclude)src/routes/houses', ':(exclude)src/components/houses'],
+  history: ['src/data', 'src/routes/dynasty', 'src/routes/king', ':(exclude)src/data/library', ':(exclude)src/data/shahnameh', ':(exclude)src/data/sitemap-lastmod.json', ':(exclude)src/data/civilizations', ':(exclude)src/data/festivals', ':(exclude)src/data/houses'],
   shahnameh: ['src/data/shahnameh', 'src/routes/shahnameh', 'src/components/shahnameh'],
   'library-hafez': ['src/data/library/hafez', 'src/routes/library/hafez', 'src/components/library/hafez'],
   'library-saadi': ['src/data/library/saadi', 'src/data/library/ghazaliyat', 'src/routes/library/bustan', 'src/routes/library/golestan', 'src/routes/library/ghazaliyat', 'src/routes/library/saadi.tsx', 'src/components/library/saadi', 'src/components/library/ghazaliyat'],
@@ -17,6 +17,7 @@ export const SECTION_SOURCES: Record<Section, readonly string[]> = {
   'library-rumi': ['src/data/library/rumi', 'src/data/library/masnavi', 'src/data/library/shams', 'src/routes/library/masnavi', 'src/routes/library/shams', 'src/components/library/rumi', 'src/components/library/masnavi', 'src/components/library/shams'],
   civilizations: ['src/data/civilizations', 'src/routes/civilizations', 'src/components/civilizations', 'public/media/civ'],
   festivals: ['src/data/festivals', 'src/routes/festivals', 'src/components/festivals', 'public/media/festivals'],
+  houses: ['src/data/houses', 'src/routes/houses', 'src/components/houses', 'public/media/houses'],
 }
 
 export function sectionOf(path: string): Section {
@@ -29,6 +30,7 @@ export function sectionOf(path: string): Section {
   if (p.startsWith('/shahnameh')) return 'shahnameh'
   if (p.startsWith('/civilizations')) return 'civilizations'
   if (p.startsWith('/festivals')) return 'festivals'
+  if (p.startsWith('/houses')) return 'houses'
   if (/^\/(dynasty|king|place|event|province|city|dey1404)(\/|$)/.test(p)) return 'history'
   return 'pages'
 }
