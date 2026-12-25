@@ -3,7 +3,7 @@
 # A file of its own, on purpose: a deploy of the site (docker-compose.prod.yml) never restarts the database, and this
 # file does nothing until someone starts it:
 #
-#   docker compose -p iran-db -f docker-compose.db.yml up -d
+#   docker-compose -p iran-db -f docker-compose.db.yml up -d
 #
 # The database listens on 5433, not 5432, and is published on the server's own loopback only, so nothing outside
 # the machine can reach it. The site reaches it by name (irandb:5433) over the internal network it already has.
@@ -15,7 +15,7 @@ services:
     shm_size: 256mb
     # POSTGRES_USER, POSTGRES_DB, POSTGRES_PASSWORD: a file on the server, apart from the site's own
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     environment:
       PGPORT: "5433"
       TZ: UTC
@@ -118,7 +118,7 @@ services:
       irandb:
         condition: service_healthy
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     environment:
       PGHOST: irandb
       PGPORT: "5433"
@@ -168,7 +168,7 @@ services:
     image: rclone/rclone:1
     restart: unless-stopped
     env_file:
-      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-db}
+      - ${DB_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |

@@ -3,6 +3,13 @@ services:
     image: ghcr.io/falahatiali/iran:${IMAGE_TAG:-latest}
     restart: unless-stopped
     stop_grace_period: 30s
+
+    # The site needs no Linux capability and never has to gain a privilege: it runs as a plain user on port 3000.
+    # So a break-in through the application cannot climb from there.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     
     # Resource limits (compose-spec v2 format)
     deploy:
