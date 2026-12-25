@@ -133,7 +133,8 @@ export function birthdayLookups(ctx: AccountContext) {
         source: raw?.source === 'telegram_miniapp' ? 'telegram_miniapp' : 'web',
         telegramUserId: typeof req.telegramUserId === 'number' && Number.isSafeInteger(req.telegramUserId) ? req.telegramUserId : null,
         device: ua.device, os: ua.os, osVersion: ua.osVersion, browser: ua.browser, browserVersion: ua.browserVersion,
-        userAgent: (req.userAgent ?? '').slice(0, 300) || null,
+        // the raw line is not kept: the five parsed fields above are all any report reads, and it was a third of the row
+        userAgent: null,
         language: str(req.acceptLanguage, 100), clientLanguage: client.clientLanguage,
         tzOffset: client.tzOffset, timeZone: client.timeZone, screenW: client.screenW, screenH: client.screenH,
         referrerHost: client.referrerHost, utmSource: client.utmSource, utmMedium: client.utmMedium, utmCampaign: client.utmCampaign,

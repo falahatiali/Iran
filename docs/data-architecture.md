@@ -67,7 +67,7 @@ visitor who answered «نه» on the banner, a member who turned the log off, cr
 | 8 | Guests cannot be recognised across visits, so there is no «returning visitor» number and no reading path to suggest from. | Product gap | Design in section 5; needs the owner's decision |
 | 9 | Three database wrappers do the same job: `SqlDriver` (content), `Store` (readers), and the memorial's own client. Five modules open the readers' file themselves instead of taking it from one place. | Medium (blocks the move) | The PostgreSQL branch: one port, section 6 |
 | 10 | The flood guard and the game rate limit count in the process's memory, so during a blue/green switch each container counts on its own. | Low | Accepted; noted |
-| 11 | `sessions.user_agent` and `birthday_lookups.user_agent` keep the raw line, while `visit_facts` deliberately keeps only the parsed family and version. | Low | Planned with 5 |
+| 11 | `sessions.user_agent` and `birthday_lookups.user_agent` keep the raw line, while `visit_facts` deliberately keeps only the parsed family and version. | Low | `birthday_lookups` no longer writes it (nothing read it); the session's line stays, since the account's list of sessions reads it back |
 
 Nothing in this list loses or corrupts data. Findings 1 to 4 are closed by this branch; the rest are scheduled below.
 
