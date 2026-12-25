@@ -2,13 +2,23 @@
  * of the process. The SQL it is handed uses `?` placeholders; they become $1…$n here, outside string literals.
  * 64-bit integers and numerics come back as JavaScript numbers (every number the site keeps fits in 53 bits: ids,
  * counts and epoch milliseconds). */
-import pg from 'pg'
+import type pg from 'pg'
 import type { PgConfig } from './connection'
 import type { Statement, Store } from './store'
 
-// int8 (20), numeric (1700): as numbers, not strings
-pg.types.setTypeParser(20, (v) => Number(v))
-pg.types.setTypeParser(1700, (v) => Number(v))
+/* The driver is loaded when the first PostgreSQL store is opened, never at import: the files that import this one
+ * are also read by the browser build, and a driver named at the top would be pulled into the reader's page. */
+let driver: Promise<typeof pg> | null = null
+function loadDriver(): Promise<typeof pg> {
+  driver ??= import('pg').then((m) => {
+    const d = (m as unknown as { default?: typeof pg }).default ?? (m as unknown as typeof pg)
+    // int8 (20), numeric (1700): as numbers, not strings
+    d.types.setTypeParser(20, (v: string) => Number(v))
+    d.types.setTypeParser(1700, (v: string) => Number(v))
+    return d
+  })
+  return driver
+}
 
 /** `?` to `$n`, leaving quoted text and quoted names alone */
 export function numbered(sql: string): string {
@@ -61,7 +71,7 @@ export function openPgStore(c: PgConfig, opts: { schema?: string; migrate?: (sto
   let p = pools.get(key)
   if (!p) {
     p = (async () => {
-      const pool = new pg.Pool(poolOptions(c, schema))
+      const pool = new (await loadDriver()).Pool(poolOptions(c, schema))
       // an idle connection dropped by the server must not crash the process
       pool.on('error', () => undefined)
       const store = wrap(pool, schema, () => { pools.delete(key) })

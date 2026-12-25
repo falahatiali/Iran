@@ -1,4 +1,5 @@
 import { test } from 'node:test'
+import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { describeConnection, readConnection } from './connection'
 import { statementsFor, toPostgres } from './ddl'
@@ -95,3 +96,12 @@ for (const engine of PG_URL ? ['sqlite', 'pgsql'] as const : ['sqlite'] as const
     assert.deepEqual(await db.get('SELECT updated_at, CAST(uuid AS TEXT) AS uuid FROM users WHERE id = 3'), { updated_at: 3500, uuid: '11111111-1111-4111-8111-111111111111' })
   })
 }
+
+test('the PostgreSQL driver is loaded on demand, so it never lands in the page a reader downloads', () => {
+  // the API files the browser build reads import the store modules; a top-level `import pg from 'pg'` in any of them
+  // put the driver in the reader's bundle once and broke every page that used it
+  for (const file of ['pg.ts', 'readers.ts', 'store.ts', 'connection.ts', 'ddl.ts', 'transfer.ts']) {
+    const src = fs.readFileSync(new URL(`./${file}`, import.meta.url), 'utf8')
+    assert.doesNotMatch(src, /^import\s+(?!type\b)[^\n]*from 'pg'/m, file)
+  }
+})
