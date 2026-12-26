@@ -1,17 +1,18 @@
 import { createClient, type Client, type InValue } from '@libsql/client'
 import type { Repositories, SqlDriver, DynastyRow, RulerRow, EventRow, RelationRow, Source } from './repositories'
 import { createResearchRepository } from './research'
+import { traced } from '../observability/db'
 
 export function createSqliteDriver(url: string): SqlDriver {
   const client: Client = createClient({ url })
   return {
-    async exec(sql) { await client.executeMultiple(sql) },
+    async exec(sql) { await traced('sqlite', sql, () => client.executeMultiple(sql)) },
     async query<T>(sql: string, args: unknown[] = []) {
-      const r = await client.execute({ sql, args: args as InValue[] })
+      const r = await traced('sqlite', sql, () => client.execute({ sql, args: args as InValue[] }))
       return r.rows.map((row) => ({ ...row }) as T)
     },
-    async run(sql, args = []) { await client.execute({ sql, args: args as InValue[] }) },
-    async batch(stmts) { await client.batch(stmts.map((s) => ({ sql: s.sql, args: (s.args ?? []) as InValue[] })), 'write') },
+    async run(sql, args = []) { await traced('sqlite', sql, () => client.execute({ sql, args: args as InValue[] })) },
+    async batch(stmts) { await traced('sqlite', stmts.length === 1 ? stmts[0]!.sql : `BEGIN /* ${stmts.length} statements */`, () => client.batch(stmts.map((s) => ({ sql: s.sql, args: (s.args ?? []) as InValue[] })), 'write')) },
     close() { client.close() },
   }
 }

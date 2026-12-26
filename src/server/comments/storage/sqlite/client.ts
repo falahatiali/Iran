@@ -8,6 +8,7 @@ import { MIGRATIONS } from './schema'
 import { readerDbUrl } from '../../../db/paths'
 import { statementsFor, type Migration } from '../../../db/ddl'
 import type { Store } from '../../../db/store'
+import { traced } from '../../../observability/db'
 
 export type { Store }
 
@@ -26,17 +27,17 @@ export async function openStore(url: string, migrations: Migration[] = MIGRATION
   const store: Store = {
     dialect: 'sqlite',
     async all<T>(sql: string, args: unknown[] = []) {
-      const r = await client.execute({ sql, args: args as InValue[] })
+      const r = await traced('sqlite', sql, () => client.execute({ sql, args: args as InValue[] }))
       return r.rows.map((row) => ({ ...row }) as T)
     },
     async get<T>(sql: string, args: unknown[] = []) {
       return (await store.all<T>(sql, args))[0] ?? null
     },
     async run(sql, args = []) {
-      return (await client.execute({ sql, args: args as InValue[] })).rowsAffected
+      return (await traced('sqlite', sql, () => client.execute({ sql, args: args as InValue[] }))).rowsAffected
     },
     async tx(stmts) {
-      await client.batch(stmts.map((s) => ({ sql: s.sql, args: (s.args ?? []) as InValue[] })), 'write')
+      await traced('sqlite', stmts.length === 1 ? stmts[0]!.sql : `BEGIN /* ${stmts.length} statements */`, () => client.batch(stmts.map((s) => ({ sql: s.sql, args: (s.args ?? []) as InValue[] })), 'write'))
     },
     async maintain() {
       // optimize refreshes the planner's statistics only where they have gone stale; a passive checkpoint moves the

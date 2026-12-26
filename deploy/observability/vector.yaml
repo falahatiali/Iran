@@ -1,0 +1,120 @@
+# Vector's job: what the server's own code cannot see. (The site itself sends its traces, metrics and log lines
+# straight to OpenObserve; see docs/observability.md.)
+#   host       CPU, memory, load, disk and network of the machine
+#   postgres   Postgres' own metrics (connections, locks, cache hits, size, deadlocks...)
+#   docker     the log lines of the site, Postgres and Traefik containers
+#   uptime     a check of https://<APP_DOMAIN>/healthz from outside every 30 s: a good answer is an event in the
+#              `uptime` stream, a failed one (no answer, or anything but 200) is an event in `uptime_failures`
+data_dir: /var/lib/vector
+
+sources:
+  host:
+    type: host_metrics
+    scrape_interval_secs: 30
+    collectors: [cpu, memory, load, disk, filesystem, network]
+    filesystem:
+      mountpoints:
+        includes: ["/", "/etc/hosts"]
+    network:
+      devices:
+        excludes: ["lo", "veth*", "br-*", "docker*"]
+
+  postgres:
+    type: postgresql_metrics
+    scrape_interval_secs: 30
+    endpoints:
+      - "host=irandb port=5433 user=${POSTGRES_USER} password=${POSTGRES_PASSWORD} dbname=${POSTGRES_DB}"
+
+  docker:
+    type: docker_logs
+    # name prefixes: the site (project iran-history), the database (project iran-db) and Traefik
+    include_containers: ["iran-history", "iran-db", "traefik"]
+
+  # Vector reports a failed check as one of its own log lines; only those of the uptime check are kept
+  vector_logs:
+    type: internal_logs
+
+  uptime:
+    type: http_client
+    endpoint: "https://${APP_DOMAIN}/healthz"
+    scrape_interval_secs: 30
+    scrape_timeout_secs: 10
+    decoding:
+      codec: json
+
+transforms:
+  uptime_failed:
+    type: filter
+    inputs: [vector_logs]
+    condition: '.vector.component_id == "uptime" && .metadata.level == "ERROR"'
+
+  host_tags:
+    type: remap
+    inputs: [host, postgres]
+    source: |
+      .tags.host = "iiraan"
+
+  docker_clean:
+    type: remap
+    inputs: [docker]
+    source: |
+      .container = del(.container_name)
+      .stream_name = .stream
+      del(.label)
+      del(.container_id)
+      del(.source_type)
+      del(.image)
+      # a JSON line of the site's own logger is opened up, so its fields are searchable
+      parsed, err = parse_json(.message)
+      if err == null && is_object(parsed) { . = merge!(., object!(parsed)) }
+
+  uptime_clean:
+    type: remap
+    inputs: [uptime]
+    source: |
+      .check = "healthz"
+      .url = "https://${APP_DOMAIN}/healthz"
+
+  uptime_failed_clean:
+    type: remap
+    inputs: [uptime_failed]
+    source: |
+      . = {"timestamp": .timestamp, "check": "healthz", "ok": false, "message": .message, "error": .error, "url": "https://${APP_DOMAIN}/healthz"}
+
+sinks:
+  o2_metrics:
+    type: prometheus_remote_write
+    inputs: [host_tags]
+    endpoint: http://openobserve:5080/api/default/prometheus/api/v1/write
+    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
+    healthcheck: { enabled: false }
+
+  o2_docker_logs:
+    type: http
+    inputs: [docker_clean]
+    uri: http://openobserve:5080/api/default/docker_logs/_json
+    method: post
+    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
+    compression: gzip
+    encoding: { codec: json, timestamp_format: rfc3339 }
+    healthcheck: { enabled: false }
+
+  o2_uptime:
+    type: http
+    inputs: [uptime_clean]
+    uri: http://openobserve:5080/api/default/uptime/_json
+    method: post
+    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
+    compression: gzip
+    encoding: { codec: json, timestamp_format: rfc3339 }
+    healthcheck: { enabled: false }
+
+  o2_uptime_failures:
+    type: http
+    inputs: [uptime_failed_clean]
+    uri: http://openobserve:5080/api/default/uptime_failures/_json
+    method: post
+    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
+    compression: gzip
+    encoding: { codec: json, timestamp_format: rfc3339 }
+    healthcheck: { enabled: false }

@@ -3,6 +3,23 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-26 — Monitoring and tracing: OpenObserve, Vector, traces, metrics, alerts (branch, not merged)
+
+**Done in this pass**
+
+- `src/server/observability/`: a small OTLP/JSON sender and the telemetry (a trace per request, a child span per SQL statement on SQLite and Postgres, request and query metrics, process gauges, the server's log lines with trace ids). Plugin `server/plugins/observability.ts`, registered in `vite.config.ts`; off unless `OTEL_ENABLED=on`.
+- `docker-compose.obs.yml` (OpenObserve pinned to v0.14.7 and Vector, memory-capped, 14 days of data) and `deploy/observability/vector.yaml` (host, Postgres and Docker logs, an outside check of `/healthz`).
+- `scripts/observability/setup-alerts.sh`: ten alert rules (site down, errors, 5xx, slow pages, slow queries, disk, memory, process memory, event loop, Postgres).
+- `docs/observability.md`: the how-to, the privacy statement and the server steps.
+- Tests: `src/server/observability/observability.test.ts` (17).
+
+**Verified**: the built server ran against a real OpenObserve and its traces (with database children), metrics and logs arrived; Vector's host metrics and uptime events arrived; an alert fired a webhook.
+
+**Not verified**: the Postgres and Docker-log sources of Vector on the real server; OpenObserve newer than v0.14.7; the cost in CPU under real traffic.
+
+**Open for the owner:** the server steps in `docs/observability.md` (env lines, `docker-compose -p iran-obs ... up -d`, where alerts should go).
+
+
 ## 2026-12-25 — «هفت خاندان بزرگ ایران»: a landing page and seven house pages (`/houses`)
 
 **Done in this pass**

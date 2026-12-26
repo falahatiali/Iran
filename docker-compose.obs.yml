@@ -1,0 +1,94 @@
+# Monitoring and tracing: OpenObserve (one Rust binary: logs, metrics, traces, dashboards, alerts) and Vector (a small
+# Rust agent that reads the server, Postgres and Docker and checks the site from outside). docs/observability.md
+# has the how-to.
+#
+# A file of its own, like the database's: a deploy of the site never restarts it, and this file does nothing until
+# someone starts it:
+#
+#   docker-compose -p iran-obs -f docker-compose.obs.yml up -d
+#
+# Everything is sized for the 4 GB / 2 core server: about 0.8 GB and one core in all, 14 days of data, and the web
+# interface only on the server's own loopback (reach it with an SSH tunnel: ssh -L 5080:127.0.0.1:5080 <server>).
+# The same one env file as the site and the database holds its few settings (ZO_ROOT_USER_EMAIL, ZO_ROOT_USER_PASSWORD).
+services:
+  openobserve:
+    image: ${OPENOBSERVE_IMAGE:-public.ecr.aws/zinclabs/openobserve:v0.14.7}
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - ${OBS_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
+    environment:
+      ZO_DATA_DIR: /data
+      # what the data costs: two weeks of everything, then it is deleted by itself
+      ZO_COMPACT_DATA_RETENTION_DAYS: "14"
+      # memory: the caches stay small (MB); the container's own limit below is the hard stop
+      ZO_MEMORY_CACHE_MAX_SIZE: "256"
+      ZO_MEM_TABLE_MAX_SIZE: "96"
+      ZO_TELEMETRY: "false"
+      ZO_WEB_URL: http://127.0.0.1:5080
+    ports:
+      - "127.0.0.1:5080:5080"
+    volumes:
+      - iran-obs-data:/data
+    deploy:
+      resources:
+        limits: { cpus: '1.0', memory: 900M }
+        reservations: { memory: 256M }
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/openobserve", "--version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    networks:
+      iran-internal:
+        aliases: [openobserve]
+
+  vector:
+    image: ${VECTOR_IMAGE:-timberio/vector:0.43.1-alpine}
+    restart: unless-stopped
+    depends_on: [openobserve]
+    command: ["--config", "/etc/vector/vector.yaml"]
+    env_file:
+      - ${OBS_ENV_FILE:-/home/deploy/envFiles/.env.iran-history}
+    environment:
+      VECTOR_LOG: warn
+      VECTOR_WATCH_CONFIG: "false"
+      PROCFS_ROOT: /host/proc
+      SYSFS_ROOT: /host/sys
+      APP_DOMAIN: ${APP_DOMAIN:-iiraan.com}
+    volumes:
+      - ./deploy/observability/vector.yaml:/etc/vector/vector.yaml:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      # Reading other containers' logs needs the Docker socket. Read-only here means the socket file cannot be
+      # replaced, not that the API is limited: whoever controls this container can control Docker. Vector is a
+      # pinned image that listens on no port. docs/observability.md says how to drop the socket (and the Docker
+      # logs with it) if you prefer.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - iran-obs-vector:/var/lib/vector
+    deploy:
+      resources:
+        limits: { cpus: '0.5', memory: 192M }
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+    networks:
+      - iran-internal
+
+volumes:
+  iran-obs-data:
+    name: iran-obs-data
+  iran-obs-vector:
+    name: iran-obs-vector
+
+networks:
+  # created by the site's own compose file (docker-compose.prod.yml); the database lives on it too
+  iran-internal:
+    external: true

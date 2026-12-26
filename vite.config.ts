@@ -35,7 +35,8 @@ export default defineConfig({
     }),
     // the reminder sender starts with the server (src/server/retention/scheduler.ts; off unless configured)
     // so do the daily backup of the readers' databases and the error alerts (server/plugins/ops.ts)
-    nitro({ plugins: ['./server/plugins/retention.ts', './server/plugins/ops.ts'] }),
+    // and the telemetry to the collector (server/plugins/observability.ts; off unless OTEL_ENABLED=on)
+    nitro({ plugins: ['./server/plugins/retention.ts', './server/plugins/ops.ts', './server/plugins/observability.ts'] }),
     viteReact(),
   ],
 })

@@ -5,6 +5,7 @@
 import type pg from 'pg'
 import type { PgConfig } from './connection'
 import type { Statement, Store } from './store'
+import { traced } from '../observability/db'
 
 /* The driver is loaded when the first PostgreSQL store is opened, never at import: the files that import this one
  * are also read by the browser build, and a driver named at the top would be pulled into the reader's page. */
@@ -91,19 +92,21 @@ function wrap(pool: pg.Pool, schema: string, onClose: () => void): PgStore {
   let closed = false
   const store: PgStore = {
     dialect: 'pgsql', pool, schema,
-    async all<T>(sql: string, args?: unknown[]) { return (await pool.query(numbered(sql), params(args))).rows as T[] },
-    async get<T>(sql: string, args?: unknown[]) { return ((await pool.query(numbered(sql), params(args))).rows[0] as T | undefined) ?? null },
-    async run(sql, args) { return (await pool.query(numbered(sql), params(args))).rowCount ?? 0 },
-    async tx(stmts: Statement[]) {
-      const client = await pool.connect()
-      try {
-        await client.query('BEGIN')
-        for (const s of stmts) await client.query(numbered(s.sql), params(s.args))
-        await client.query('COMMIT')
-      } catch (e) {
-        await client.query('ROLLBACK').catch(() => undefined)
-        throw e
-      } finally { client.release() }
+    async all<T>(sql: string, args?: unknown[]) { return (await traced('postgresql', sql, () => pool.query(numbered(sql), params(args)))).rows as T[] },
+    async get<T>(sql: string, args?: unknown[]) { return ((await traced('postgresql', sql, () => pool.query(numbered(sql), params(args)))).rows[0] as T | undefined) ?? null },
+    async run(sql, args) { return (await traced('postgresql', sql, () => pool.query(numbered(sql), params(args)))).rowCount ?? 0 },
+    tx(stmts: Statement[]) {
+      return traced('postgresql', stmts.length === 1 ? stmts[0]!.sql : `BEGIN /* ${stmts.length} statements */`, async () => {
+        const client = await pool.connect()
+        try {
+          await client.query('BEGIN')
+          for (const s of stmts) await client.query(numbered(s.sql), params(s.args))
+          await client.query('COMMIT')
+        } catch (e) {
+          await client.query('ROLLBACK').catch(() => undefined)
+          throw e
+        } finally { client.release() }
+      })
     },
     // autovacuum and the checkpointer do this work on their own
     async maintain() { /* nothing to do */ },
