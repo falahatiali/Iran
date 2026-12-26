@@ -38,6 +38,13 @@ export const GATES = {
     where: '/year',
     defaultOn: false,
   },
+  'weekly-early': {
+    label: 'پروندهٔ هفته، یک هفته زودتر',
+    pitch: 'پروندهٔ این هفته تا هفت روز فقط برای اعضاست.',
+    perks: ['هر پرونده را یک هفته زودتر از دیگران بخوان', 'پرونده‌های پیشین برای همه باز است'],
+    where: '/weekly',
+    defaultOn: true,
+  },
 } as const satisfies Record<string, GateDef>
 
 export type GateId = keyof typeof GATES

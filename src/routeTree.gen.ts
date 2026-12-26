@@ -228,6 +228,8 @@ import { Route as UnsubscribeCampaignRouteImport } from './routes/unsubscribe/ca
 import { Route as VersusIndexRouteImport } from './routes/versus/index'
 import { Route as WaterIndexRouteImport } from './routes/water/index'
 import { Route as WaterSlugRouteImport } from './routes/water/$slug'
+import { Route as WeeklyIndexRouteImport } from './routes/weekly/index'
+import { Route as WeeklySlugRouteImport } from './routes/weekly/$slug'
 import { Route as WhereIndexRouteImport } from './routes/where/index'
 import { Route as WhereDayRouteImport } from './routes/where/$day'
 import { Route as WhoamiIndexRouteImport } from './routes/whoami/index'
@@ -1412,6 +1414,16 @@ const WaterSlugRoute = WaterSlugRouteImport.update({
   path: '/water/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeeklyIndexRoute = WeeklyIndexRouteImport.update({
+  id: '/weekly/',
+  path: '/weekly/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeeklySlugRoute = WeeklySlugRouteImport.update({
+  id: '/weekly/$slug',
+  path: '/weekly/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhereIndexRoute = WhereIndexRouteImport.update({
   id: '/where/',
   path: '/where/',
@@ -2020,6 +2032,7 @@ export interface FileRoutesByFullPath {
   '/u/$username': typeof UUsernameRoute
   '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/weekly/$slug': typeof WeeklySlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
@@ -2084,6 +2097,7 @@ export interface FileRoutesByFullPath {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/weekly/': typeof WeeklyIndexRoute
   '/where/': typeof WhereIndexRoute
   '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
@@ -2326,6 +2340,7 @@ export interface FileRoutesByTo {
   '/u/$username': typeof UUsernameRoute
   '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/weekly/$slug': typeof WeeklySlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
@@ -2390,6 +2405,7 @@ export interface FileRoutesByTo {
   '/treaties': typeof TreatiesIndexRoute
   '/versus': typeof VersusIndexRoute
   '/water': typeof WaterIndexRoute
+  '/weekly': typeof WeeklyIndexRoute
   '/where': typeof WhereIndexRoute
   '/whoami': typeof WhoamiIndexRoute
   '/women': typeof WomenIndexRoute
@@ -2635,6 +2651,7 @@ export interface FileRoutesById {
   '/u/$username': typeof UUsernameRoute
   '/unsubscribe/campaign': typeof UnsubscribeCampaignRoute
   '/water/$slug': typeof WaterSlugRoute
+  '/weekly/$slug': typeof WeeklySlugRoute
   '/where/$day': typeof WhereDayRoute
   '/women/$slug': typeof WomenSlugRoute
   '/words/$slug': typeof WordsSlugRoute
@@ -2699,6 +2716,7 @@ export interface FileRoutesById {
   '/treaties/': typeof TreatiesIndexRoute
   '/versus/': typeof VersusIndexRoute
   '/water/': typeof WaterIndexRoute
+  '/weekly/': typeof WeeklyIndexRoute
   '/where/': typeof WhereIndexRoute
   '/whoami/': typeof WhoamiIndexRoute
   '/women/': typeof WomenIndexRoute
@@ -2945,6 +2963,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/unsubscribe/campaign'
     | '/water/$slug'
+    | '/weekly/$slug'
     | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
@@ -3009,6 +3028,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/weekly/'
     | '/where/'
     | '/whoami/'
     | '/women/'
@@ -3251,6 +3271,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/unsubscribe/campaign'
     | '/water/$slug'
+    | '/weekly/$slug'
     | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
@@ -3315,6 +3336,7 @@ export interface FileRouteTypes {
     | '/treaties'
     | '/versus'
     | '/water'
+    | '/weekly'
     | '/where'
     | '/whoami'
     | '/women'
@@ -3559,6 +3581,7 @@ export interface FileRouteTypes {
     | '/u/$username'
     | '/unsubscribe/campaign'
     | '/water/$slug'
+    | '/weekly/$slug'
     | '/where/$day'
     | '/women/$slug'
     | '/words/$slug'
@@ -3623,6 +3646,7 @@ export interface FileRouteTypes {
     | '/treaties/'
     | '/versus/'
     | '/water/'
+    | '/weekly/'
     | '/where/'
     | '/whoami/'
     | '/women/'
@@ -3849,6 +3873,7 @@ export interface RootRouteChildren {
   UUsernameRoute: typeof UUsernameRoute
   UnsubscribeCampaignRoute: typeof UnsubscribeCampaignRoute
   WaterSlugRoute: typeof WaterSlugRoute
+  WeeklySlugRoute: typeof WeeklySlugRoute
   WhereDayRoute: typeof WhereDayRoute
   WomenSlugRoute: typeof WomenSlugRoute
   WordsSlugRoute: typeof WordsSlugRoute
@@ -3911,6 +3936,7 @@ export interface RootRouteChildren {
   TreatiesIndexRoute: typeof TreatiesIndexRoute
   VersusIndexRoute: typeof VersusIndexRoute
   WaterIndexRoute: typeof WaterIndexRoute
+  WeeklyIndexRoute: typeof WeeklyIndexRoute
   WhereIndexRoute: typeof WhereIndexRoute
   WhoamiIndexRoute: typeof WhoamiIndexRoute
   WomenIndexRoute: typeof WomenIndexRoute
@@ -5532,6 +5558,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WaterSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weekly/': {
+      id: '/weekly/'
+      path: '/weekly'
+      fullPath: '/weekly/'
+      preLoaderRoute: typeof WeeklyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weekly/$slug': {
+      id: '/weekly/$slug'
+      path: '/weekly/$slug'
+      fullPath: '/weekly/$slug'
+      preLoaderRoute: typeof WeeklySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/where/': {
       id: '/where/'
       path: '/where'
@@ -6345,6 +6385,7 @@ const rootRouteChildren: RootRouteChildren = {
   UUsernameRoute: UUsernameRoute,
   UnsubscribeCampaignRoute: UnsubscribeCampaignRoute,
   WaterSlugRoute: WaterSlugRoute,
+  WeeklySlugRoute: WeeklySlugRoute,
   WhereDayRoute: WhereDayRoute,
   WomenSlugRoute: WomenSlugRoute,
   WordsSlugRoute: WordsSlugRoute,
@@ -6407,6 +6448,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreatiesIndexRoute: TreatiesIndexRoute,
   VersusIndexRoute: VersusIndexRoute,
   WaterIndexRoute: WaterIndexRoute,
+  WeeklyIndexRoute: WeeklyIndexRoute,
   WhereIndexRoute: WhereIndexRoute,
   WhoamiIndexRoute: WhoamiIndexRoute,
   WomenIndexRoute: WomenIndexRoute,

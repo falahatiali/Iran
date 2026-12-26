@@ -7,6 +7,8 @@ import type { AccountContext } from '../accounts/context'
 import { needPermission } from '../accounts/staff'
 import { FAL, GATES, GATE_IDS, isGateId, resolveGates, type FalDraw, type GateId, type GateState } from '../../lib/gates'
 import { GHAZAL_COUNT } from '../../data/library/hafez/paths'
+import { publicAt, readingMinutes, weeklyState, WEEKLY_SLUG, type WeeklyBody, type WeeklyCard, type WeeklyPiece } from '../../lib/weekly'
+import { testPieces, WEEKLY_PIECES } from '../weekly/pieces'
 import type { Note } from '../../lib/notebook/notebook'
 import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
@@ -15,8 +17,12 @@ const DAY = 86_400_000
 
 export interface AdminGate { id: GateId; label: string; where: string; pitch: string; enabled: boolean; defaultOn: boolean; updatedAt: number | null }
 
-export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>>) {
+const weeklyCard = (p: WeeklyPiece, state: WeeklyCard['state']): WeeklyCard => ({ slug: p.slug, kicker: p.kicker, title: p.title, lead: p.lead, release: p.release, state, publicAt: publicAt(p.release), minutes: readingMinutes(p) })
+const weeklyBody = (p: WeeklyPiece): WeeklyBody => ({ sections: p.sections, sources: p.sources, more: p.more })
+
+export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>> & { weekly?: readonly WeeklyPiece[] }) {
   const { db, now, rl } = ctx
+  const pieces = ctx.weekly ?? (process.env.WEEKLY_TEST_PIECES === '1' ? testPieces(now()) : WEEKLY_PIECES)
   let cached: { at: number; state: GateState } | null = null
   async function gateStates(): Promise<GateState> {
     const t = now()
@@ -51,6 +57,23 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
       await db.fal.add(user.id, rawGhazal, t)
       await db.fal.trim(user.id, FAL.keep)
       return { saved: true }
+    },
+
+    /** «پروندهٔ هفته»: the released pieces, newest first. The same for every visitor. */
+    async weeklyList(): Promise<{ pieces: WeeklyCard[] }> {
+      const t = now()
+      const early = (await gateStates())['weekly-early']
+      return { pieces: pieces.flatMap((p) => { const s = weeklyState(p.release, t, early); return s === 'scheduled' ? [] : [weeklyCard(p, s)] }).sort((a, b) => (a.release < b.release ? 1 : -1)) }
+    },
+
+    /** One piece. Its words are sent only when this reader may read them: everyone once it is public, a member
+     * from its release. `user` undefined = the shared, cacheable answer that never looks at the session. */
+    async weeklyPiece(rawSlug: unknown, user?: SessionUser | null): Promise<{ piece: WeeklyCard; body: WeeklyBody | null }> {
+      const p = typeof rawSlug === 'string' && WEEKLY_SLUG.test(rawSlug) ? pieces.find((x) => x.slug === rawSlug) : undefined
+      const state = p ? weeklyState(p.release, now(), (await gateStates())['weekly-early']) : 'scheduled'
+      if (!p || state === 'scheduled') throw new AppError('not_found')
+      if (user === null) throw new AppError('unauthorized')
+      return { piece: weeklyCard(p, state), body: state === 'public' || user ? weeklyBody(p) : null }
     },
 
     /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account

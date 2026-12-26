@@ -10,7 +10,8 @@ import { membershipService } from './service'
 async function setup() {
   const db = memoryStorage()
   let t = Date.UTC(2026, 11, 26)
-  const svc = membershipService({ db, now: () => t })
+  const piece = (slug: string, release: string) => ({ slug, release, kicker: 'پروندهٔ هفته', title: slug, lead: 'پیش‌درآمد', sections: [{ title: 'بخش', paras: ['متن پرونده'] }], sources: [{ label: 'منبع' }], more: [] })
+  const svc = membershipService({ db, now: () => t, weekly: [piece('old', '2026-12-01'), piece('fresh', '2026-12-25'), piece('next', '2026-12-30')] })
   const u = await db.users.ensure('a@e2e.test', t)
   const reader = { id: u.id, staff: null } as unknown as SessionUser
   const admin = { id: u.id, staff: { role: 'admin', permissions: ['content.manage'], source: 'env' } } as unknown as SessionUser
@@ -20,10 +21,10 @@ const code = async (p: Promise<unknown>) => { try { await p; return 'ok' } catch
 
 test('doors follow their defaults until the admin switches one; the change is seen at once', async () => {
   const { svc, admin } = await setup()
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false, 'weekly-early': true })
   await svc.adminSetGate(admin, 'notebook', true)
   await svc.adminSetGate(admin, 'fal-diary', false)
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false, 'weekly-early': true })
   const list = (await svc.adminGates(admin)).gates
   assert.equal(list.find((g) => g.id === 'notebook')?.enabled, true)
   assert.ok(list.find((g) => g.id === 'notebook')?.updatedAt)
@@ -72,4 +73,21 @@ test('the notebook joins the account: union, the later review wins, a removal tr
   assert.deepEqual((await svc.syncNotebook(reader, { notes: [b], gone: {} })).notes.map((n) => n.id), [a.id])
   // an empty call only reads
   assert.equal((await svc.syncNotebook(reader, {})).notes.length, 1)
+})
+
+test('the weekly piece: members read it in its first week, everyone after; a piece not yet released does not exist', async () => {
+  const { svc, reader, admin } = await setup()
+  assert.deepEqual((await svc.weeklyList()).pieces.map((p) => [p.slug, p.state]), [['fresh', 'early'], ['old', 'public']])
+  // the shared answer: words only once public
+  assert.equal((await svc.weeklyPiece('old')).body?.sections[0].paras[0], 'متن پرونده')
+  assert.equal((await svc.weeklyPiece('fresh')).body, null)
+  assert.equal((await svc.weeklyPiece('fresh')).piece.state, 'early')
+  // early reading needs an account
+  assert.equal(await code(svc.weeklyPiece('fresh', null)), 'unauthorized')
+  assert.ok((await svc.weeklyPiece('fresh', reader)).body)
+  for (const bad of ['next', 'nope', '../x', 7]) assert.equal(await code(svc.weeklyPiece(bad, reader)), 'not_found')
+  // the admin opens the door: the first week is no longer members-only
+  await svc.adminSetGate(admin, 'weekly-early', false)
+  assert.ok((await svc.weeklyPiece('fresh')).body)
+  assert.equal((await svc.weeklyList()).pieces[0].state, 'public')
 })

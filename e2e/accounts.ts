@@ -44,6 +44,8 @@ async function startSite(index: number): Promise<{ site: Site; child: ChildProce
       // email reminders (retention-email.spec.ts); the sender itself stays off in tests
       RETENTION_NOTIFICATIONS: 'on',
       RETENTION_SCHEDULER: 'off',
+      // «پروندهٔ هفته»: two pieces whose dates follow the clock (server/weekly/pieces.ts)
+      WEEKLY_TEST_PIECES: '1',
       DATABASE_URL: 'file:data/iran.db',
       COMMENTS_DATABASE_URL: `file:${path.join(dir, 'comments.db')}`,
       ENGAGE_DATABASE_URL: `file:${path.join(dir, 'engage.db')}`,

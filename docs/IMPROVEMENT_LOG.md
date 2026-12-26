@@ -3,6 +3,21 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-27 — Membership, step 2: «پروندهٔ هفته» (branch, not merged)
+
+**Done in this pass**
+
+- `/weekly` and `/weekly/<slug>`: one piece a week. A member reads it from its day of release; seven days later it opens to everyone. Rules in `src/lib/weekly.ts`; the pieces in `src/server/weekly/pieces.ts` (server only, so the words of a piece in its members' week are not in the page or its script).
+- The pages are answered at request time (not prerendered), the same for every visitor: the lead always, the words only once the piece is public; until then the page is `noindex`. A member's browser asks for the words with a POST (`readWeeklyEarly`).
+- A new door `weekly-early` in `/admin/gates` (on by default): switched off, every released piece is open to all at once.
+- First piece: «کوروش چگونه مرد؟ چهار روایت و یک سال», release 2026-12-28. Every sentence restates the sourced «مرگ» section of `/king/cyrus-ii`; it adds no fact of its own.
+- Links: the header's panel, the phone's list, `/explore`. Steps `weekly` / `open`, `read`.
+- Tests: `src/lib/weekly.test.ts`, the service test, `e2e/weekly.spec.ts` (test pieces with moving dates: `WEEKLY_TEST_PIECES=1`, set only by `e2e/accounts.ts`).
+
+**Open for the owner**: who writes the piece each week, and its topics; the pages are not in the sitemap yet.
+
+**Not built yet from the step-2 list**: «از راوی بپرس».
+
 ## 2026-12-26 — Membership, step 2: «دفتر من» on the account (branch, not merged)
 
 **Done in this pass**

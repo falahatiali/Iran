@@ -148,7 +148,9 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/anjoman', '/anjoman/notices', '/anjoman/mod',
   // each traveller's own road in «گنج‌نامه» and the admin's view of it (docs/ganjnameh.md)
   '/ganjnameh/rah', '/admin/ganjnameh', '/admin/gates',
+  // «پروندهٔ هفته»: answered at request time, because a piece opens to everyone by the calendar (lib/weekly.ts)
+  '/weekly',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/u/', '/passport/s/', '/birthday/card/', '/greeting/card/', '/seen/map/', '/whoami/r/', '/duel/', '/where/', '/life/', '/cup/', '/year/r/', '/medals/', '/anjoman/p/', '/games/nard/', '/games/dooz/', '/games/moshaereh/']
+export const PRIVATE_PREFIXES: readonly string[] = ['/weekly/', '/u/', '/passport/s/', '/birthday/card/', '/greeting/card/', '/seen/map/', '/whoami/r/', '/duel/', '/where/', '/life/', '/cup/', '/year/r/', '/medals/', '/anjoman/p/', '/games/nard/', '/games/dooz/', '/games/moshaereh/']

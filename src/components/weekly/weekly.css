@@ -1,0 +1,24 @@
+/* «پروندهٔ هفته»: a quiet reading column in the site's night colours. No light-scheme variant: the page is always dark. */
+.wk-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.wk-h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 900; line-height: 1.6; text-wrap: balance; margin-block: .35rem .75rem; }
+.wk-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; color: rgb(246 239 225 / .7); margin-block-end: 1.25rem; }
+.wk-tag { padding: .2rem .7rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .5); color: var(--color-gold-bright); font-weight: 800; }
+.wk-tag-open { border-color: rgb(246 239 225 / .25); color: rgb(246 239 225 / .8); }
+.wk-lead { font-size: 1.1rem; line-height: 2.15; color: rgb(246 239 225 / .92); max-inline-size: 42rem; }
+.wk-h2 { font-size: 1.25rem; font-weight: 900; color: var(--color-gold); margin-block: 2.25rem .6rem; }
+.wk-p { line-height: 2.15; color: rgb(246 239 225 / .88); max-inline-size: 42rem; margin-block-end: .9rem; }
+.wk-src { margin-block-start: 2.5rem; padding-block-start: 1.25rem; border-top: 1px solid rgb(246 239 225 / .14); font-size: .85rem; color: rgb(246 239 225 / .7); }
+.wk-src ul { margin: .5rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; }
+.wk-src li { direction: ltr; text-align: start; unicode-bidi: plaintext; }
+.wk-src a, .wk-more a, .wk-back { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+.wk-more { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
+.wk-more a { display: inline-block; padding-block: .4rem; }
+.wk-wait { margin-block: 1.75rem; }
+.wk-note { font-size: .9rem; color: rgb(246 239 225 / .75); margin-block-start: .9rem; }
+.wk-skeleton { min-block-size: 12rem; }
+.wk-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+.wk-card { display: block; padding: 1.25rem 1.4rem; border-radius: 1.1rem; border: 1px solid rgb(246 239 225 / .14); color: inherit; text-decoration: none; }
+.wk-card:hover, .wk-card:focus-visible { border-color: var(--color-gold-bright); }
+.wk-card h2 { font-size: 1.2rem; font-weight: 900; line-height: 1.9; margin-block: .5rem .25rem; }
+.wk-card p { line-height: 2; color: rgb(246 239 225 / .8); font-size: .95rem; }
+.wk-empty { line-height: 2.05; color: rgb(246 239 225 / .8); margin-block-start: 1.5rem; }

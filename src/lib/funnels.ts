@@ -14,6 +14,7 @@ export const FUNNELS: Record<string, Funnel> = {
   account: { label: 'ورود و نام‌نویسی', path: ['open', 'submit', 'signed-in'] },
   join: { label: '«مُهرت را نگه دار» تا عضویت', path: ['shown', 'click', 'signed-in'] },
   fal: { label: 'فال حافظ', path: [] },
+  weekly: { label: 'پروندهٔ هفته', path: ['open', 'read'] },
   'member-card': { label: 'کارت عضویت', path: [] },
   comment: { label: 'دیدگاه نوشتن', path: ['submit', 'posted'] },
   'yalda-card': { label: 'کارت یلدا و نوروز', path: ['open', 'pick-verse', 'pick-design', 'name-set', 'share'] },
