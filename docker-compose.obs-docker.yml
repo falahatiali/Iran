@@ -1,0 +1,12 @@
+# OPT-IN: lets Vector read the Docker container logs (docker-logs.yaml). It mounts the Docker socket, which is why it is
+# a separate file: only use it if you accept that (docs/observability.md, "Limits"). Start with both files:
+#
+#   docker-compose -p iran-obs -f docker-compose.obs.yml -f docker-compose.obs-docker.yml up -d
+#
+# and the same two -f options for every later command on this project. Without it nothing else changes.
+services:
+  vector:
+    command: ["--config", "/etc/vector/vector.yaml", "--config", "/etc/vector/docker-logs.yaml"]
+    volumes:
+      - ./deploy/observability/docker-logs.yaml:/etc/vector/docker-logs.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro

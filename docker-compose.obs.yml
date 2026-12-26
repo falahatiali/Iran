@@ -1,5 +1,5 @@
 # Monitoring and tracing: OpenObserve (one Rust binary: logs, metrics, traces, dashboards, alerts) and Vector (a small
-# Rust agent that reads the server, Postgres and Docker and checks the site from outside). docs/observability.md
+# Rust agent that reads the machine and Postgres and checks the site from outside). docs/observability.md
 # has the how-to.
 #
 # A file of its own, like the database's: a deploy of the site never restarts it, and this file does nothing until
@@ -65,11 +65,6 @@ services:
       - ./deploy/observability/vector.yaml:/etc/vector/vector.yaml:ro
       - /proc:/host/proc:ro
       - /sys:/host/sys:ro
-      # Reading other containers' logs needs the Docker socket. Read-only here means the socket file cannot be
-      # replaced, not that the API is limited: whoever controls this container can control Docker. Vector is a
-      # pinned image that listens on no port. docs/observability.md says how to drop the socket (and the Docker
-      # logs with it) if you prefer.
-      - /var/run/docker.sock:/var/run/docker.sock:ro
       - iran-obs-vector:/var/lib/vector
     deploy:
       resources:

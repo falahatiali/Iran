@@ -1,0 +1,35 @@
+# OPT-IN extra: the log lines of the site, Postgres and Traefik containers, in the `docker_logs` stream.
+# It needs Vector to read the Docker socket (see docker-compose.obs-docker.yml), which is why it is not on by default:
+# a read-only mount only protects the socket file; whoever controls that container controls Docker. The site's own
+# log lines reach OpenObserve without it (the site sends them itself).
+sources:
+  docker:
+    type: docker_logs
+    # name prefixes: the site (project iran-history), the database (project iran-db) and Traefik
+    include_containers: ["iran-history", "iran-db", "traefik"]
+
+transforms:
+  docker_clean:
+    type: remap
+    inputs: [docker]
+    source: |
+      .container = del(.container_name)
+      .stream_name = .stream
+      del(.label)
+      del(.container_id)
+      del(.source_type)
+      del(.image)
+      # a JSON line of the site's own logger is opened up, so its fields are searchable
+      parsed, err = parse_json(.message)
+      if err == null && is_object(parsed) { . = merge!(., object!(parsed)) }
+
+sinks:
+  o2_docker_logs:
+    type: http
+    inputs: [docker_clean]
+    uri: http://openobserve:5080/api/default/docker_logs/_json
+    method: post
+    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
+    compression: gzip
+    encoding: { codec: json, timestamp_format: rfc3339 }
+    healthcheck: { enabled: false }

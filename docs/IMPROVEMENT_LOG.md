@@ -8,7 +8,7 @@ A running record of substantial product and research work. Older infrastructure 
 **Done in this pass**
 
 - `src/server/observability/`: a small OTLP/JSON sender and the telemetry (a trace per request, a child span per SQL statement on SQLite and Postgres, request and query metrics, process gauges, the server's log lines with trace ids). Plugin `server/plugins/observability.ts`, registered in `vite.config.ts`; off unless `OTEL_ENABLED=on`.
-- `docker-compose.obs.yml` (OpenObserve pinned to v0.14.7 and Vector, memory-capped, 14 days of data) and `deploy/observability/vector.yaml` (host, Postgres and Docker logs, an outside check of `/healthz`).
+- `docker-compose.obs.yml` (OpenObserve pinned to v0.14.7 and Vector, memory-capped, 14 days of data) and `deploy/observability/vector.yaml` (host, Postgres, an outside check of `/healthz`); Docker container logs are an opt-in extra (`docker-compose.obs-docker.yml`, `docker-logs.yaml`) because they need the Docker socket.
 - `scripts/observability/setup-alerts.sh`: ten alert rules (site down, errors, 5xx, slow pages, slow queries, disk, memory, process memory, event loop, Postgres).
 - `docs/observability.md`: the how-to, the privacy statement and the server steps.
 - Tests: `src/server/observability/observability.test.ts` (17).

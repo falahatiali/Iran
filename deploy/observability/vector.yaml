@@ -1,8 +1,8 @@
-# Vector's job: what the server's own code cannot see. (The site itself sends its traces, metrics and log lines
+# Vector's job: what the server's own code cannot see. (The Docker container logs are an opt-in extra: see
+# docker-logs.yaml next to this file, because they need the Docker socket.) (The site itself sends its traces, metrics and log lines
 # straight to OpenObserve; see docs/observability.md.)
 #   host       CPU, memory, load, disk and network of the machine
 #   postgres   Postgres' own metrics (connections, locks, cache hits, size, deadlocks...)
-#   docker     the log lines of the site, Postgres and Traefik containers
 #   uptime     a check of https://<APP_DOMAIN>/healthz from outside every 30 s: a good answer is an event in the
 #              `uptime` stream, a failed one (no answer, or anything but 200) is an event in `uptime_failures`
 data_dir: /var/lib/vector
@@ -24,11 +24,6 @@ sources:
     scrape_interval_secs: 30
     endpoints:
       - "host=irandb port=5433 user=${POSTGRES_USER} password=${POSTGRES_PASSWORD} dbname=${POSTGRES_DB}"
-
-  docker:
-    type: docker_logs
-    # name prefixes: the site (project iran-history), the database (project iran-db) and Traefik
-    include_containers: ["iran-history", "iran-db", "traefik"]
 
   # Vector reports a failed check as one of its own log lines; only those of the uptime check are kept
   vector_logs:
@@ -54,20 +49,6 @@ transforms:
     source: |
       .tags.host = "iiraan"
 
-  docker_clean:
-    type: remap
-    inputs: [docker]
-    source: |
-      .container = del(.container_name)
-      .stream_name = .stream
-      del(.label)
-      del(.container_id)
-      del(.source_type)
-      del(.image)
-      # a JSON line of the site's own logger is opened up, so its fields are searchable
-      parsed, err = parse_json(.message)
-      if err == null && is_object(parsed) { . = merge!(., object!(parsed)) }
-
   uptime_clean:
     type: remap
     inputs: [uptime]
@@ -87,16 +68,6 @@ sinks:
     inputs: [host_tags]
     endpoint: http://openobserve:5080/api/default/prometheus/api/v1/write
     auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
-    healthcheck: { enabled: false }
-
-  o2_docker_logs:
-    type: http
-    inputs: [docker_clean]
-    uri: http://openobserve:5080/api/default/docker_logs/_json
-    method: post
-    auth: { strategy: basic, user: "${ZO_ROOT_USER_EMAIL}", password: "${ZO_ROOT_USER_PASSWORD}" }
-    compression: gzip
-    encoding: { codec: json, timestamp_format: rfc3339 }
     healthcheck: { enabled: false }
 
   o2_uptime:
