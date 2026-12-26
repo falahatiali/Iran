@@ -6,18 +6,21 @@ import type { Page } from '@playwright/test'
 import { expect, hydrated, progress, test } from './fixtures'
 
 const KEY = 'iiraan-caravan'
-const day = (offset = 0) => { const d = new Date(Date.now() + offset * 86_400_000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+// the reader's own calendar day (the browser's zone, which is not the test runner's), `offset` days from today
+const dayIn = (page: Page, offset = 0) => page.evaluate((o) => { const d = new Date(Date.now() + o * 86_400_000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }, offset)
 const journey = (o: object) => ({ v: 1, path: null, pathAt: 0, startedOn: null, firstStop: null, fire: { v: 1, days: [] }, lastVisit: null, opened: [], camp: 0, sealed: [], ...o })
 const local = (page: Page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? 'null'), KEY)
 
 async function asTraveller(page: Page, path: 'kings' | 'roots') {
   await page.goto('/about')
-  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(journey({ path, pathAt: 1, startedOn: day(-1), firstStop: { answeredOn: day(-1), correct: true, path }, fire: { v: 1, days: [day(-1)] }, camp: 1 }))] as const)
+  const [today, yesterday] = [await dayIn(page), await dayIn(page, -1)]
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, JSON.stringify(journey({ path, pathAt: 1, startedOn: yesterday, firstStop: { answeredOn: yesterday, correct: true, path }, fire: { v: 1, days: [yesterday] }, camp: 1 }))] as const)
+  return { today, yesterday }
 }
 
 test('on a stop of the path: scrolling to the end earns nothing; reading does, and it is an arrival with the next stop and its reason', async ({ page }) => {
   test.setTimeout(150_000)
-  await asTraveller(page, 'roots')
+  const { today, yesterday } = await asTraveller(page, 'roots')
   await page.goto('/province/isfahan')
   await hydrated(page)
   const strip = page.getByTestId('caravan-strip')
@@ -33,7 +36,7 @@ test('on a stop of the path: scrolling to the end earns nothing; reading does, a
   await expect(strip).not.toHaveAttribute('data-sealed', 'true')
   expect((await local(page)).sealed).toEqual([])
   // the fire is lit by being here to read: yesterday and today
-  await expect.poll(async () => (await local(page)).fire.days).toEqual([day(-1), day()])
+  await expect.poll(async () => (await local(page)).fire.days).toEqual([yesterday, today])
   // staying with the page for the time its length asks: the seal, and an arrival
   await expect(end).toHaveAttribute('data-arrived', 'true', { timeout: 90_000 })
   await expect(strip).toHaveAttribute('data-sealed', 'true')
@@ -91,5 +94,5 @@ test('a stop left half-read comes first, with the place it was left; a reader wi
   await expect(invite.getByTestId('caravan-why')).toContainText('سپاه سورنا')
   const c = await local(page)
   expect(c.path).toBe('kings')
-  expect(c.fire.days).toEqual([day()])
+  expect(c.fire.days).toEqual([await dayIn(page)])
 })
