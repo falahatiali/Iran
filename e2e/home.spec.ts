@@ -83,7 +83,7 @@ test('first visit: hero, three ways in, a first stop told and answered, the firs
 
   const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), CARAVAN)
   const today = await localIso(page)
-  expect(saved.firstStop).toEqual({ answeredOn: today, correct: false, path: 'kings' })
+  expect(saved.firstStop).toEqual({ answeredOn: today, correct: false, path: 'kings', byReading: true })
   expect(saved.fire.days).toEqual([today])
   // a real passport stamp, announced at the bottom, one toast at a time
   await expect.poll(async () => Object.keys((await progress.get(page, 'passport'))?.stamps ?? {})).toContain('caravan')

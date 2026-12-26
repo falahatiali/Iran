@@ -15,7 +15,8 @@ export interface CaravanState {
   /** the local day the path was chosen */
   startedOn: string | null
   /** the first stop's question: answered (and how) */
-  firstStop: { answeredOn: string; correct: boolean; /** the path it was told on (not known for older journeys) */ path?: PathId } | null
+  firstStop: { answeredOn: string; correct: boolean; /** the path it was told on (not known for older journeys) */ path?: PathId;
+    /** the seal of the path's first page is earned by reading that page, like every other stop (journeys begun since seals are earned by reading; an older journey keeps the seal its answer gave) */ byReading?: true } | null
   fire: FireState
   /** the local day of the visit before this one (for «تازه از آخرین بازدید تو») */
   lastVisit: string | null
@@ -37,7 +38,7 @@ export function parseCaravan(raw: unknown): CaravanState {
   const o = raw && typeof raw === 'object' ? (raw as Partial<CaravanState>) : null
   if (!o) return EMPTY_CARAVAN
   const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null)
-  const fs = o.firstStop && typeof o.firstStop === 'object' && day(o.firstStop.answeredOn) ? { answeredOn: o.firstStop.answeredOn, correct: !!o.firstStop.correct, ...(isPathId(o.firstStop.path) ? { path: o.firstStop.path } : {}) } : null
+  const fs = o.firstStop && typeof o.firstStop === 'object' && day(o.firstStop.answeredOn) ? { answeredOn: o.firstStop.answeredOn, correct: !!o.firstStop.correct, ...(isPathId(o.firstStop.path) ? { path: o.firstStop.path } : {}), ...(o.firstStop.byReading === true ? { byReading: true as const } : {}) } : null
   const count = (v: unknown) => (typeof v === 'number' && v > 0 && Number.isFinite(v) ? Math.floor(v) : 0)
   return { v: 1, path: isPathId(o.path) ? o.path : null, pathAt: isPathId(o.path) ? count(o.pathAt) : 0, startedOn: day(o.startedOn), firstStop: fs, fire: parseFire(o.fire), lastVisit: day(o.lastVisit),
     opened: Array.isArray(o.opened) ? o.opened.filter((h): h is string => typeof h === 'string' && h.startsWith('/')).slice(0, 100) : [],
@@ -55,7 +56,7 @@ export const choosePath = (c: CaravanState, path: PathId, today: string, at: num
 /** the first stop finished: the question answered, and the fire lit for today */
 export function finishFirstStop(c: CaravanState, correct: boolean, today: string): { state: CaravanState; fire: FireView } {
   const v = visit(c.fire, today)
-  return { state: { ...c, firstStop: c.firstStop ?? { answeredOn: today, correct, ...(c.path ? { path: c.path } : {}) }, fire: v.state }, fire: v.view }
+  return { state: { ...c, firstStop: c.firstStop ?? { answeredOn: today, correct, ...(c.path ? { path: c.path } : {}), byReading: true }, fire: v.state }, fire: v.view }
 }
 
 /** A returning visit to the home page: lights today (if not yet) and remembers the previous visit day. */
@@ -72,12 +73,13 @@ export const openStop = (c: CaravanState, href: string): CaravanState => (c.open
 /** a seal earned by reading the page */
 export const seal = (c: CaravanState, href: string): CaravanState => (c.sealed.includes(href) ? c : { ...c, sealed: [...c.sealed, href].slice(-300) })
 
-/** Has the reader read this stop? The first stop of the path the reader began on is told on the home page. A page the
+/** Has the reader read this stop? The story of the first stop is told on the home page, but its page is a stop like
+ * the others (only a journey begun before seals were earned by reading keeps the seal its answer gave). A page the
  * reading log follows counts once its seal was earned by reading it (`sealed`); scrolling down it is not reading. A
  * page read before seals were kept (SEAL_SINCE) counts as it did then: half-way down (READ_PCT). A page the log does
  * not follow (a list, a map) counts once it was opened. */
 export function stopSeen(c: CaravanState, seenPaths: Record<string, unknown>, href: string, index: number): boolean {
-  if (index === 0 && c.firstStop && (!c.firstStop.path || c.firstStop.path === c.path)) return true
+  if (index === 0 && c.firstStop && !c.firstStop.byReading && (!c.firstStop.path || c.firstStop.path === c.path)) return true
   if (c.sealed.includes(href)) return true
   const logged = seenPaths[href]
   if (logged && typeof logged === 'object') {

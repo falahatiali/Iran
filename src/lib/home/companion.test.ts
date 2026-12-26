@@ -24,7 +24,7 @@ test('on a stop of the own path: where it is, whether its seal is earned, and th
   if (before.kind !== 'stop') return
   assert.equal(before.index, 1)
   assert.equal(before.reached, false)
-  assert.equal(before.done, 1)
+  assert.equal(before.done, 0, 'the first page too is sealed by reading it, not by the answer on the home page')
   assert.equal(before.next?.href, '/battle/carrhae', 'the next stop is after this one, not this one')
   // scrolling to the end since seals are kept is not reading: the seal comes only when it is earned
   const now = SEAL_SINCE + 1000
@@ -32,7 +32,7 @@ test('on a stop of the own path: where it is, whether its seal is earned, and th
   assert.equal(scrolled.kind === 'stop' && scrolled.reached, false)
   const after = companionOf(seal(c, '/king/darius-i'), { '/king/darius-i': { at: now, pct: 1 } }, '/king/darius-i')
   assert.equal(after.kind === 'stop' && after.reached, true)
-  assert.equal(after.kind === 'stop' && after.done, 2)
+  assert.equal(after.kind === 'stop' && after.done, 1)
   // a page read half-way down before seals were kept still counts
   const old = companionOf(c, read('/king/darius-i'), '/king/darius-i')
   assert.equal(old.kind === 'stop' && old.reached, true)
@@ -41,9 +41,9 @@ test('on a stop of the own path: where it is, whether its seal is earned, and th
 test('a stop read out of order points on, then back to what was skipped; the last stop of a finished road has no next', () => {
   const c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'roots', '2026-12-20'), true, '2026-12-20').state
   const last = companionOf(c, read('/province/tehran'), '/province/tehran')
-  assert.equal(last.kind === 'stop' && last.next?.href, '/province/fars', 'nothing after the last stop: the first one skipped')
+  assert.equal(last.kind === 'stop' && last.next?.href, '/archives', 'nothing after the last stop: the first one skipped')
   const all = { ...read('/province/fars', '/place/bisotun', '/province/isfahan', '/province/tehran'), }
-  const full = { ...c, opened: ['/civilizations', '/provinces'] }
+  const full = { ...seal(c, '/archives'), opened: ['/civilizations', '/provinces'] }
   const end = companionOf(full, all, '/province/tehran')
   assert.equal(end.kind === 'stop' && end.next, null)
   assert.equal(end.kind === 'stop' && end.done, 7)
@@ -53,7 +53,7 @@ test('another reading page points back to the road; a page that is not for readi
   const c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-20'), true, '2026-12-20').state
   const a = companionOf(c, {}, '/king/xerxes-i')
   assert.equal(a.kind, 'aside')
-  if (a.kind === 'aside') { assert.equal(a.next.href, '/king/darius-i'); assert.equal(a.next.index, 1) }
+  if (a.kind === 'aside') { assert.equal(a.next.href, '/king/cyrus-ii', 'the story on the home page was the invitation; its page comes first'); assert.equal(a.next.index, 0) }
   assert.equal(companionOf(c, {}, '/games').kind, 'none')
   assert.equal(companionOf(c, {}, '/').kind, 'none')
 })
@@ -91,7 +91,7 @@ test('a stop begun and left comes before a new one, the latest first, with how f
   const b = companionOf(c, log, '/king/abbas-i')
   assert.equal(b.kind === 'stop' && b.next?.href, '/king/shapur-i')
   const d = companionOf(c, {}, '/king/xerxes-i')
-  assert.equal(d.kind === 'aside' && d.next.href, '/king/darius-i')
+  assert.equal(d.kind === 'aside' && d.next.href, '/king/cyrus-ii')
   assert.equal(d.kind === 'aside' && d.next.resume, undefined)
 })
 

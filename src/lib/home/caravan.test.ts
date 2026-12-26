@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { arrive, CARAVAN_KEY, choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney, mergeCaravan, openStop, parseCaravan, readCaravan, settle, stopSeen, writeCaravan } from './caravan'
+import { arrive, CARAVAN_KEY, choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney, mergeCaravan, openStop, parseCaravan, readCaravan, seal, settle, stopSeen, writeCaravan, type CaravanState } from './caravan'
 import { runEnding } from './fire'
 import type { KeyValue } from '../safeStorage'
+
+/** the same journey as one begun before seals were earned by reading (its first seal came with the answer) */
+const older = (c: CaravanState): CaravanState => ({ ...c, firstStop: c.firstStop && { answeredOn: c.firstStop.answeredOn, correct: c.firstStop.correct, ...(c.firstStop.path ? { path: c.firstStop.path } : {}) } })
 
 const memory = (): KeyValue & { data: Map<string, string> } => {
   const data = new Map<string, string>()
@@ -15,7 +18,7 @@ test('choosing a path, then finishing the first stop, makes a returning travelle
   const r = finishFirstStop(c, false, '2026-12-10')
   c = r.state
   assert.equal(hasJourney(c), true)
-  assert.deepEqual(c.firstStop, { answeredOn: '2026-12-10', correct: false, path: 'kings' })
+  assert.deepEqual(c.firstStop, { answeredOn: '2026-12-10', correct: false, path: 'kings', byReading: true })
   assert.equal(r.fire.change, 'first')
   assert.equal(c.startedOn, '2026-12-10')
   // choosing another path later keeps the start day
@@ -33,8 +36,14 @@ test('arriving remembers the previous visit day, once per day', () => {
 })
 
 test('stops: the first counts once answered; the rest from the reading log or a click from home', () => {
-  let c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'roots', '2026-12-10'), true, '2026-12-10').state
+  // a journey begun before seals were earned by reading: its answer on the home page gave the first seal, and keeps it
+  let c = older(finishFirstStop(choosePath(EMPTY_CARAVAN, 'roots', '2026-12-10'), true, '2026-12-10').state)
   assert.equal(stopSeen(c, {}, '/archives', 0), true)
+  // a journey begun since: the first page is a stop like the others, sealed by reading it
+  const fresh = finishFirstStop(choosePath(EMPTY_CARAVAN, 'roots', '2026-12-10'), true, '2026-12-10').state
+  assert.equal(stopSeen(fresh, {}, '/archives', 0), false)
+  assert.equal(stopSeen(seal(fresh, '/archives'), {}, '/archives', 0), true)
+  assert.equal(parseCaravan(JSON.parse(JSON.stringify(fresh))).firstStop?.byReading, true)
   assert.equal(stopSeen(c, {}, '/province/fars', 1), false)
   // a page the reading log follows earns its seal half-way down, not on a stray tap, even if it was opened from here
   assert.equal(stopSeen(c, { '/province/fars': { pct: 0.2 } }, '/province/fars', 1), false)
@@ -108,7 +117,7 @@ test('between two devices the path chosen later stands, with its own camp', () =
 })
 
 test('a second path: its first stop is not counted as read just because the first path\'s was told', () => {
-  let c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-10'), true, '2026-12-10').state
+  let c = older(finishFirstStop(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-10'), true, '2026-12-10').state)
   assert.equal(stopSeen(c, {}, '/king/cyrus-ii', 0), true)
   c = choosePath(c, 'shahnameh', '2026-12-20')
   assert.equal(stopSeen(c, {}, '/shahnameh', 0), false)
