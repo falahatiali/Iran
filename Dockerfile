@@ -74,6 +74,8 @@ COPY --chown=iran:iran src/server/db ./src/server/db
 # the readers' schema, for scripts/db-transfer.ts (the move from SQLite to PostgreSQL)
 COPY --chown=iran:iran src/server/comments/storage/sqlite ./src/server/comments/storage/sqlite
 COPY --chown=iran:iran src/server/memorial ./src/server/memorial
+# imported by src/server/db (the query timing seam, ./src/server/observability/db.ts); src/server/db cannot start without it
+COPY --chown=iran:iran src/server/observability ./src/server/observability
 COPY --chown=iran:iran tsconfig.json ./
 
 # Create data directory with proper permissions
