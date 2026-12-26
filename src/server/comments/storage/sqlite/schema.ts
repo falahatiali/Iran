@@ -893,4 +893,24 @@ CREATE TABLE IF NOT EXISTS fal_draws (
 );
 CREATE INDEX IF NOT EXISTS idx_fal_draws_user ON fal_draws (user_id, at)`,
   },
+  {
+    // «سلامت سامانه»: one row per minute of the site's own health (requests, errors, answer times, memory, disk, database),
+    // kept for 8 days so the admin's charts show an hour, a day and a week. No path, address or user in it.
+    // Additive (blue/green safe).
+    version: 'c0042_health_samples',
+    up: `
+CREATE TABLE IF NOT EXISTS health_samples (
+  t INTEGER PRIMARY KEY,
+  requests INTEGER NOT NULL DEFAULT 0,
+  errors INTEGER NOT NULL DEFAULT 0,
+  slow INTEGER NOT NULL DEFAULT 0,
+  ms_sum INTEGER NOT NULL DEFAULT 0,
+  hist TEXT NOT NULL DEFAULT '',
+  rss INTEGER,
+  disk_free INTEGER,
+  pg_conn INTEGER,
+  pg_max INTEGER,
+  pg_size INTEGER
+)`,
+  },
 ]

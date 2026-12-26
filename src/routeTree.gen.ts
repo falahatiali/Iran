@@ -78,6 +78,7 @@ import { Route as AdminFeaturesRouteImport } from './routes/admin/features'
 import { Route as AdminGamesRouteImport } from './routes/admin/games'
 import { Route as AdminGanjnamehRouteImport } from './routes/admin/ganjnameh'
 import { Route as AdminGatesRouteImport } from './routes/admin/gates'
+import { Route as AdminHealthRouteImport } from './routes/admin/health'
 import { Route as AdminPagesRouteImport } from './routes/admin/pages'
 import { Route as AdminReaderRouteImport } from './routes/admin/reader'
 import { Route as AdminRetentionRouteImport } from './routes/admin/retention'
@@ -658,6 +659,11 @@ const AdminGanjnamehRoute = AdminGanjnamehRouteImport.update({
 const AdminGatesRoute = AdminGatesRouteImport.update({
   id: '/gates',
   path: '/gates',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminHealthRoute = AdminHealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminPagesRoute = AdminPagesRouteImport.update({
@@ -1924,6 +1930,7 @@ export interface FileRoutesByFullPath {
   '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/gates': typeof AdminGatesRoute
+  '/admin/health': typeof AdminHealthRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
@@ -2229,6 +2236,7 @@ export interface FileRoutesByTo {
   '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/gates': typeof AdminGatesRoute
+  '/admin/health': typeof AdminHealthRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
@@ -2537,6 +2545,7 @@ export interface FileRoutesById {
   '/admin/games': typeof AdminGamesRoute
   '/admin/ganjnameh': typeof AdminGanjnamehRoute
   '/admin/gates': typeof AdminGatesRoute
+  '/admin/health': typeof AdminHealthRoute
   '/admin/pages': typeof AdminPagesRoute
   '/admin/reader': typeof AdminReaderRoute
   '/admin/retention': typeof AdminRetentionRoute
@@ -2846,6 +2855,7 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/gates'
+    | '/admin/health'
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
@@ -3151,6 +3161,7 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/gates'
+    | '/admin/health'
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
@@ -3458,6 +3469,7 @@ export interface FileRouteTypes {
     | '/admin/games'
     | '/admin/ganjnameh'
     | '/admin/gates'
+    | '/admin/health'
     | '/admin/pages'
     | '/admin/reader'
     | '/admin/retention'
@@ -4468,6 +4480,13 @@ declare module '@tanstack/react-router' {
       path: '/gates'
       fullPath: '/admin/gates'
       preLoaderRoute: typeof AdminGatesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/health': {
+      id: '/admin/health'
+      path: '/health'
+      fullPath: '/admin/health'
+      preLoaderRoute: typeof AdminHealthRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/pages': {
@@ -6136,6 +6155,7 @@ interface AdminRouteRouteChildren {
   AdminGamesRoute: typeof AdminGamesRoute
   AdminGanjnamehRoute: typeof AdminGanjnamehRoute
   AdminGatesRoute: typeof AdminGatesRoute
+  AdminHealthRoute: typeof AdminHealthRoute
   AdminPagesRoute: typeof AdminPagesRoute
   AdminReaderRoute: typeof AdminReaderRoute
   AdminRetentionRoute: typeof AdminRetentionRoute
@@ -6156,6 +6176,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminGamesRoute: AdminGamesRoute,
   AdminGanjnamehRoute: AdminGanjnamehRoute,
   AdminGatesRoute: AdminGatesRoute,
+  AdminHealthRoute: AdminHealthRoute,
   AdminPagesRoute: AdminPagesRoute,
   AdminReaderRoute: AdminReaderRoute,
   AdminRetentionRoute: AdminRetentionRoute,

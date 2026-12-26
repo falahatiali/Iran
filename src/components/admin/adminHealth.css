@@ -1,0 +1,52 @@
+/* «سلامت سامانه»: status cards. Colour is never the only signal: every card also says «خوب / نیاز به توجه / مشکل» in words and a symbol. */
+.adm .adm-health { display: grid; gap: 1.1rem; --h-ok: #2fb380; --h-warn: #f0b429; --h-bad: #ef6a6a; --h-info: #8aa0b8; }
+.adm .adm-h-refresh { border: 1px solid var(--adm-line); background: var(--adm-card); color: var(--adm-text); border-radius: .6rem; padding: .5rem .9rem; font: inherit; cursor: pointer; }
+.adm .adm-h-refresh:disabled { opacity: .6; cursor: progress; }
+.adm .adm-h-banner { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: var(--adm-radius); border: 1px solid var(--adm-line); border-inline-start-width: .45rem; background: var(--adm-card); }
+.adm .adm-h-banner i { flex: none; display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; border-radius: 50%; font-style: normal; font-weight: 800; font-size: 1.4rem; color: #10151b; }
+.adm .adm-h-banner b { display: block; font-size: 1.35rem; }
+.adm .adm-h-banner small { color: var(--adm-muted); }
+.adm .adm-h-banner[data-s='ok'] { border-inline-start-color: var(--h-ok); } .adm .adm-h-banner[data-s='ok'] i { background: var(--h-ok); }
+.adm .adm-h-banner[data-s='warn'] { border-inline-start-color: var(--h-warn); } .adm .adm-h-banner[data-s='warn'] i { background: var(--h-warn); }
+.adm .adm-h-banner[data-s='bad'] { border-inline-start-color: var(--h-bad); } .adm .adm-h-banner[data-s='bad'] i { background: var(--h-bad); }
+.adm .adm-h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.adm .adm-h-card { display: grid; align-content: start; gap: .45rem; padding: 1rem 1.1rem 1.1rem; border-radius: var(--adm-radius); background: var(--adm-card); border: 1px solid var(--adm-line); border-block-start: .3rem solid var(--h-info); }
+.adm .adm-h-card[data-s='ok'] { border-block-start-color: var(--h-ok); }
+.adm .adm-h-card[data-s='warn'] { border-block-start-color: var(--h-warn); }
+.adm .adm-h-card[data-s='bad'] { border-block-start-color: var(--h-bad); }
+.adm .adm-h-card header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.adm .adm-h-card h2 { margin: 0; font-size: 1rem; font-weight: 700; }
+.adm .adm-h-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: rgb(138 160 184 / .16); color: var(--h-info); }
+.adm .adm-h-pill i { font-style: normal; font-weight: 800; }
+.adm .adm-h-pill[data-s='ok'] { background: rgb(47 179 128 / .16); color: var(--h-ok); }
+.adm .adm-h-pill[data-s='warn'] { background: rgb(240 180 41 / .16); color: var(--h-warn); }
+.adm .adm-h-pill[data-s='bad'] { background: rgb(239 106 106 / .18); color: var(--h-bad); }
+.adm .adm-h-value { margin: 0; font-size: 1.12rem; font-weight: 700; overflow-wrap: anywhere; }
+.adm .adm-h-meaning { margin: 0; color: var(--adm-text); opacity: .86; line-height: 1.8; }
+.adm .adm-h-action { margin: .2rem 0 0; padding: .5rem .7rem; border-radius: .5rem; background: rgb(255 255 255 / .04); font-size: .88rem; line-height: 1.8; color: var(--adm-muted); overflow-wrap: anywhere; }
+.adm .adm-h-action b { color: var(--adm-text); }
+.adm .adm-h-bars { inline-size: 100%; block-size: 8rem; direction: ltr; }
+.adm .adm-h-bars rect { fill: var(--adm-blue); } .adm .adm-h-bars rect[data-bad] { fill: var(--h-bad); }
+.adm .adm-h-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font-size: .88rem; }
+.adm .adm-h-lines li { display: grid; grid-template-columns: auto auto 1fr; gap: .6rem; align-items: baseline; }
+.adm .adm-h-lines span { color: var(--adm-muted); } .adm .adm-h-lines b { color: var(--h-warn); } .adm .adm-h-lines li[data-level='error'] b { color: var(--h-bad); }
+.adm .adm-h-lines bdi { overflow-wrap: anywhere; min-inline-size: 0; }
+.adm .adm-h-foot { margin: 0; }
+.adm .adm-h-charts-head { margin-block-start: .4rem; }
+.adm .adm-h-note { margin: 0; padding: .6rem .9rem; border-radius: .6rem; background: rgb(76 141 255 / .1); color: var(--adm-text); font-size: .9rem; line-height: 1.8; }
+.adm .adm-h-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+.adm .adm-tc { margin: 0; padding: 1rem 1.1rem 1rem; border-radius: var(--adm-radius); background: var(--adm-card); border: 1px solid var(--adm-line); display: grid; gap: .6rem; min-inline-size: 0; }
+.adm .adm-tc figcaption { display: grid; gap: .15rem; } .adm .adm-tc figcaption b { font-size: 1rem; } .adm .adm-tc figcaption small { color: var(--adm-muted); line-height: 1.7; }
+.adm .adm-tc-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 11rem auto; column-gap: .5rem; direction: ltr; }
+.adm .adm-tc-y { grid-row: 1; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: .72rem; color: var(--adm-muted); text-align: end; direction: rtl; white-space: nowrap; }
+.adm .adm-tc-area { grid-row: 1; position: relative; border-radius: .4rem; outline-offset: 2px; touch-action: pan-y; }
+.adm .adm-tc-area svg { inline-size: 100%; block-size: 100%; display: block; overflow: visible; }
+.adm .adm-tc-grid { stroke: var(--adm-line); stroke-width: 1; }
+.adm .adm-tc-limit { stroke: #ef6a6a; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.adm .adm-tc-cursor { stroke: var(--adm-muted); stroke-width: 1; stroke-dasharray: 2 3; }
+.adm .adm-tc-x { grid-column: 2; display: flex; justify-content: space-between; font-size: .72rem; color: var(--adm-muted); padding-block-start: .3rem; direction: ltr; }
+.adm .adm-tc-tip { position: absolute; inset-block-start: .3rem; z-index: 2; display: grid; gap: .15rem; padding: .45rem .6rem; border-radius: .5rem; background: #12161b; border: 1px solid var(--adm-line); box-shadow: 0 8px 24px -10px #000; font-size: .8rem; direction: rtl; pointer-events: none; white-space: nowrap; }
+.adm .adm-tc-tip i, .adm .adm-tc-legend i { display: inline-block; inline-size: .6rem; block-size: .6rem; border-radius: 50%; margin-inline-end: .35rem; }
+.adm .adm-tc-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .82rem; color: var(--adm-muted); }
+.adm .adm-tc-legend i.adm-tc-limit-key { border-radius: 0; inline-size: 1rem; block-size: 0; border-block-start: 2px dashed #ef6a6a; background: none; }
+.adm .adm-tc-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }

@@ -30,6 +30,7 @@ const PATHS = {
   out: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   menu: 'M4 6h16M4 12h16M4 18h16',
   exit: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',
+  pulse: 'M3 12h4l2.5-7 4 14 2.5-7h5',
   key: 'M14.5 10a4.5 4.5 0 1 0-4 4.47V21h3v-2h2v-2h2v-3.5M8.5 9.5v.01',
 } as const
 type IconName = keyof typeof PATHS
@@ -62,6 +63,7 @@ export const ADMIN_NAV: { title: string; items: Item[] }[] = [
     { to: '/admin/ganjnameh', label: 'گنج‌نامه', icon: 'gem', perm: 'content.manage' },
     { to: '/admin/gates', label: 'ویژهٔ اعضا', icon: 'key', perm: 'content.manage' },
   ] },
+  { title: 'سامانه', items: [{ to: '/admin/health', label: 'سلامت سامانه', icon: 'pulse', perm: 'system.view' }] },
 ]
 const ALL = ADMIN_NAV.flatMap((g) => g.items.map((i) => ({ ...i, group: g.title })))
 const KEY = 'ih.admin.side'

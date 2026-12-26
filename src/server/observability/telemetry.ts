@@ -14,6 +14,7 @@ import type { ObsConfig } from './config'
 import { describeSql, setDbHook, type DbHook } from './db'
 import { createBatcher, createSender, encodeLogs, encodeMetrics, encodeSpans, type Attrs, type LogData, type MetricPoint, type Resource, type SpanData } from './otlp'
 import { createLogger, onLog, type LogEntry } from '../log'
+import { setCollector } from './live'
 import { redactText } from '../log/redact'
 
 const SKIP_SPANS = new Set(['/healthz'])
@@ -98,7 +99,7 @@ export function createTelemetry(cfg: ObsConfig, deps: TelemetryDeps = {}) {
   const metrics = createMetricStore(startMs)
   const sender = createSender({
     endpoint: cfg.endpoint, headers: cfg.headers, fetchImpl: deps.fetchImpl, now,
-    onState: (up, detail) => { if (up) log.info('collector answers again'); else log.warn('collector is not answering; telemetry is paused and dropped for now', { detail: redactText(detail ?? '') }) },
+    onState: (up, detail) => { setCollector({ up, detail: up ? undefined : redactText(detail ?? '').slice(0, 160) }); if (up) log.info('collector answers again'); else log.warn('collector is not answering; telemetry is paused and dropped for now', { detail: redactText(detail ?? '') }) },
   })
   const timers = deps.timers !== false
   const spanQueue = createBatcher<SpanData>((items) => sender.send('traces', encodeSpans(resource, items)), { schedule: timers })

@@ -3,7 +3,9 @@
  * does nothing, and with it on a failure here or a collector that is down never touches a request. */
 import { definePlugin } from 'nitro'
 import { readObsConfig } from '../../src/server/observability/config'
-import { createLogger } from '../../src/server/log'
+import { createLogger, onLog } from '../../src/server/log'
+import { recordLine, recordRequest, setCollector } from '../../src/server/observability/live'
+import { routeOf } from '../../src/server/observability/telemetry'
 import type { MetricPoint } from '../../src/server/observability/otlp'
 import type { PgQuerier } from '../../src/server/observability/pgStats'
 
@@ -24,9 +26,43 @@ async function postgresNumbers(): Promise<(() => Promise<MetricPoint[]>) | undef
   }
 }
 
+/** the minute-by-minute history for the admin's health charts (see health/samples.ts); on in production, HEALTH_SAMPLES=off stops it */
+function startSampler() {
+  const flag = (process.env.HEALTH_SAMPLES ?? '').trim().toLowerCase()
+  if (flag === 'off' || (flag !== 'on' && process.env.NODE_ENV !== 'production')) return
+  const log = createLogger('health')
+  // a little after boot, so the first requests are not slowed by opening the database
+  setTimeout(() => {
+    void (async () => {
+      try {
+        const { openReaders } = await import('../../src/server/db/readers')
+        const { createSampler } = await import('../../src/server/health/samples')
+        const { gauges } = await import('../../src/server/health/collect')
+        const sampler = createSampler(await openReaders(), gauges)
+        const timer = setInterval(() => { void sampler.tick().catch((e) => log.warn('health sample not written', { error: e instanceof Error ? e.message : String(e) })) }, 60_000)
+        timer.unref()
+      } catch (e) { log.warn('health history is off', { error: e instanceof Error ? e.message : String(e) }) }
+    })()
+  }, 20_000).unref()
+}
+
 export default definePlugin((nitroApp) => {
+  startSampler()
+  // The numbers behind the admin's health page: always on, kept in memory, sent nowhere (see observability/live.ts)
+  const started = new WeakMap<Request, number>()
+  const quietly = (f: () => void) => { try { f() } catch { /* counting must not fail a request */ } }
+  nitroApp.hooks.hook('request', (event) => quietly(() => {
+    if (new URL(event.req.url).pathname !== '/healthz') started.set(event.req, performance.now())
+  }))
+  nitroApp.hooks.hook('response', (res, event) => quietly(() => {
+    const t0 = started.get(event.req)
+    if (t0 !== undefined) { started.delete(event.req); recordRequest(res.status, performance.now() - t0, Date.now(), routeOf(new URL(event.req.url).pathname)) }
+  }))
+  onLog((e) => quietly(() => { if (e.level === 'warn' || e.level === 'error') recordLine(e.level, e.scope, e.msg) }))
+
   const cfg = readObsConfig()
   if (!cfg.enabled) return
+  setCollector({ on: true })
   const log = createLogger('observability')
   import('../../src/server/observability/telemetry').then(async ({ createTelemetry }) => {
     const t = createTelemetry(cfg, { extraMetrics: await postgresNumbers() })
