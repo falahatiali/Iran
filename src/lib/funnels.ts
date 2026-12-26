@@ -12,6 +12,8 @@ export interface Funnel {
 
 export const FUNNELS: Record<string, Funnel> = {
   account: { label: 'ورود و نام‌نویسی', path: ['open', 'submit', 'signed-in'] },
+  join: { label: '«مُهرت را نگه دار» تا عضویت', path: ['shown', 'click', 'signed-in'] },
+  'member-card': { label: 'کارت عضویت', path: [] },
   comment: { label: 'دیدگاه نوشتن', path: ['submit', 'posted'] },
   'yalda-card': { label: 'کارت یلدا و نوروز', path: ['open', 'pick-verse', 'pick-design', 'name-set', 'share'] },
   'iran-seen': { label: 'چند درصد ایران را دیده‌ای؟', path: ['open', 'first-mark', 'result', 'share'] },
@@ -37,6 +39,7 @@ const STEP_LABEL: Record<string, string> = {
   'pick-verse': 'گزیدن بیت', 'pick-design': 'گزیدن طرح', 'name-set': 'نوشتن نام', 'first-mark': 'نخستین نشان', 'pick-year': 'گزیدن سال', next: 'برگ بعد',
   'event-open': 'باز کردن رویداد', 'need-sign-in': 'نیاز به ورود', 'verify-sent': 'نامهٔ تأیید فرستاده شد', failed: 'ناموفق', 'solo-start': 'بازی تک‌نفره',
   join: 'همراه شدن با کاروان', arrive: 'رسیدن به منزل', 'road-end': 'پایان راه', resume: 'ادامهٔ نیمه‌خوانده',
+  shown: 'پیشنهاد دیده شد', click: 'روی ورود زد', close: 'پیشنهاد را بست',
   house: 'باز کردن یک خاندان', 'read-end': 'خواندن تا پایان',
 }
 

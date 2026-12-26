@@ -9,6 +9,8 @@ export interface Me {
   email: string | null; displayName: string | null; hasPassword: boolean; isAdmin: boolean; username: string | null; avatar: AvatarKey
   /** the reader's panel role and rights, or null (lib/staff.ts) */
   staff: Staff | null
+  /** the account's number in the order of joining («عضو شمارهٔ …») */
+  memberNo: number
 }
 
 export interface PublicComment {

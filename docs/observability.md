@@ -9,7 +9,7 @@ It is built for the 4 GB / 2 core server: about 0.8 GB of memory and one core in
 ```
  the site (Node)  --OTLP/HTTP-->  OpenObserve  <--Prometheus write / HTTP--  Vector
  traces, metrics, logs            (one Rust binary:                         host CPU/memory/disk/network,
- DB timing per query               store, search, dashboards, alerts)       Postgres metrics,
+ DB timing per query               store, search, dashboards, alerts)       Postgres numbers (from the site),
                                                                             "is https://iiraan.com up?" every 30 s
 ```
 
@@ -64,7 +64,7 @@ in the journey log of the admin panel; this is the server's health view and is s
    ```
    leave that window open and open http://127.0.0.1:5080 in the browser; sign in with `ZO_ROOT_USER_EMAIL` / `ZO_ROOT_USER_PASSWORD`.
    Streams: logs `default` (the site's lines), `uptime`, `uptime_failures`; traces `default`; metrics `http_server_*`,
-   `db_client_*`, `process_*`, `nodejs_*`, `host_*`, `postgresql_*`. Menus: *Logs* and *Traces* to search, *Metrics* for
+   `db_client_*`, `process_*`, `nodejs_*`, `host_*`, `postgresql_*` (the last once the site telemetry is on, step 5). Menus: *Logs* and *Traces* to search, *Metrics* for
    the charts, *Dashboards* to pin what you want on one screen.
 6. Alerts (optional; without them nothing is sent anywhere and you only see problems by looking). An alert needs a place to
    go. With a webhook (a Telegram bot works: `https://api.telegram.org/bot<token>/sendMessage?chat_id=<id>`):
@@ -88,7 +88,7 @@ Off again: remove `OTEL_ENABLED` and recreate the site; `docker-compose -p iran-
 | memory-low | the machine has under 300 MB available |
 | app-memory-high | the site's process holds over 800 MB (its limit is 1 GB) |
 | app-event-loop-slow | the event loop stalled over 0.5 s, repeatedly |
-| postgres-down | Vector cannot reach Postgres |
+| postgres-down | the site's own Postgres queries failed (`postgresql_up` = 0) |
 
 The site's existing error mail (`src/server/alerts.ts`) stays as it is. Not covered: that last night's backup reached R2 (a
 backup failure is an error log line, so `server-errors` catches a failing one, but not one that never ran).
@@ -110,7 +110,10 @@ backup failure is an error log line, so `server-errors` catches a failing one, b
   `docker-compose -p iran-obs -f docker-compose.obs.yml -f docker-compose.obs-docker.yml up -d` (copy `docker-compose.obs-docker.yml`
   and `deploy/observability/docker-logs.yaml` too). The `docker_logs` stream then holds the site, Postgres and Traefik lines.
   The site's own log lines reach OpenObserve without this.
-- The `postgresql_metrics` source was checked for syntax but not run against the real server.
+- Postgres' own numbers (connections by state, locks waiting, longest query, commits/rollbacks, cache hits, deadlocks, temp files,
+  checkpoints, size, `postgresql_up`) are read by the site itself every 30 s from its own pool (`src/server/observability/pgStats.ts`),
+  not by Vector: Vector's `postgresql_metrics` source (0.43 to 0.64 tried) fails on Postgres 17/18 ("invalid column checkpoints_timed").
+  Tested against Postgres 18.7. They appear only while `OTEL_ENABLED=on` and the readers' database is Postgres.
 - Disk figures are those of the filesystem the containers live on, which is the server's disk.
 - Telemetry costs a little CPU on every request; sampling and the 14-day retention keep it light. If the server feels tight,
   lower `OTEL_TRACES_SAMPLER_ARG` (for example `0.02`).

@@ -17,7 +17,24 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Verified**: unit tests (`src/lib/home/companion.test.ts`, 10) and the whole unit suite (1849); in the browser on phone and desktop `e2e/caravan-companion.spec.ts` together with `e2e/home.spec.ts` and `e2e/caravan-account.spec.ts` (38 passed); lint, typecheck, Persian check.
 
-**Not verified**: the full e2e suite; the strip on every kind of page (seen on ruler pages).
+- The first page of a path is a stop like the others: the story and question on the home page no longer seal it; a journey begun before this keeps that seal (`firstStop.byReading`).
+
+**Verified also**: the full e2e suite once on the branch before main was merged in: 557 passed, 5 skipped; 18 failed only on pages that load outside resources the test sandbox blocks (wave pages, luminaries, monuments), none of them touched here.
+
+**Not verified**: the strip on every kind of page (seen on ruler and province pages); the full e2e suite after merging main.
+
+
+## 2026-12-26 — Membership, step 1: «مُهرت را نگه دار», member number, founder seal (branch, not merged)
+
+**Done in this pass**
+
+- `src/components/join/` and `src/lib/join.ts`: a guest who has just earned a stamp, solved the day's riddle or reached three quiz days in a row is offered, once, to keep it on an account. One tap goes to Google (when it is switched on) and returns to the same page; the other way is the sign-up page. A closed offer rests a week, a passed one a day; the account pages, the panel, the admin and the Mini App are never interrupted. No reading page asks for sign-in.
+- Member number («عضو شمارهٔ …») on `/me` and on the public profile as «کارت عضویت», with the founder's seal and the badge «بنیان‌گذار» for the first thousand accounts. The number is the account's own number, so it never changes.
+- Admin «قدم‌ها»: the road `join` (`shown`, `click`, `signed-in`, and `close` beside it) with the reason and the way (Google or email) as props; `member-card` / `share`.
+- Docs: `docs/accounts.md` (section «Asking a guest to join»).
+- Tests: `src/lib/join.test.ts` (7), `e2e/join.spec.ts`, `e2e/member-card.spec.ts`.
+
+**Not verified**: the Google button of the offer against real Google (the test server has no Google keys; the link and the return path are the ones the sign-in page already uses).
 
 
 ## 2026-12-26 — Monitoring and tracing: OpenObserve, Vector, traces, metrics, alerts (branch, not merged)
@@ -32,7 +49,9 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Verified**: the built server ran against a real OpenObserve and its traces (with database children), metrics and logs arrived; Vector's host metrics and uptime events arrived; an alert fired a webhook.
 
-**Not verified**: the Postgres and Docker-log sources of Vector on the real server; OpenObserve newer than v0.14.7; the cost in CPU under real traffic.
+**Postgres numbers** come from the site (`pgStats.ts`, tested on Postgres 18.7), because Vector's `postgresql_metrics` fails on Postgres 17/18.
+
+**Not verified**: Docker logs (opt-in); OpenObserve newer than v0.14.7; the cost in CPU under real traffic.
 
 **Open for the owner:** the server steps in `docs/observability.md` (env lines, `docker-compose -p iran-obs ... up -d`, where alerts should go).
 

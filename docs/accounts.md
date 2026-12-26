@@ -61,6 +61,24 @@ favoriteShelf.has('cyrus-ii'); favoriteShelf.set('cyrus-ii', true)
 
 Server side: at most 100 entries per call, 1000 kept per reader; keys must match `^[a-z0-9][a-z0-9/_-]{0,159}$`; a page at 90% or more counts as read. Favorites must be real figures from `src/data/dynasties`.
 
+## Asking a guest to join («مُهرت را نگه دار»)
+
+Reading never needs an account. What a guest collects (stamps, progress, hearts, game days) lives in the browser and joins the account on sign-in, so the site asks at the moment something was earned, and only then:
+
+| Moment | Where it is raised |
+| --- | --- |
+| a new passport stamp | `src/components/passport/announce.ts` |
+| the day's riddle solved | `src/components/chistan/ChistanPage.tsx` |
+| three quiz days in a row | `src/components/retention/DailyQuiz.tsx` |
+
+Any feature can raise it with `offerJoin(reason, title?)` from `src/components/join/offer.ts`. `JoinPrompt` (drawn beside the passport's notices) shows the card a few seconds later, under the rules in `src/lib/join.ts`: guests only; never on `/account`, `/me`, `/admin`, `/tg`; once per page; not again for a day, and not for a week once closed (`localStorage` key `ih.join.v1`). «ادامه با گوگل» goes to `/account/google?next=<this page>` and is drawn only when Google sign-in is configured; the other button goes to `/account/register?next=<this page>`.
+
+The admin sees it in «قدم‌ها» as the feature `join`: `shown`, `click`, `signed-in` (a sign-in within an hour of the click), with `close` beside the road. Props: `why` (`stamp`, `riddle`, `streak`) and `how` (`google`, `email`).
+
+### Member number and founders
+
+Every account has a member number: its own id, in the order of joining, so it never changes (a deleted account leaves its number unused). `Me.memberNo` and `PublicProfile.memberNo` carry it; a private profile does not show it to someone outside. «کارت عضویت» (`src/components/account/MemberCard.tsx`) is on `/me` and on `/u/<username>`. The first thousand (`FOUNDERS` in `src/lib/join.ts`) carry the seal and the badge «بنیان‌گذار».
+
 ## Security
 
 | Concern | Measure |

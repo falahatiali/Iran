@@ -1,8 +1,8 @@
-# Vector's job: what the server's own code cannot see. (The Docker container logs are an opt-in extra: see
+# Vector's job: what the server's own code cannot see. (Postgres' own numbers come from the site itself, src/server/observability/pgStats.ts:
+# Vector's postgresql_metrics source fails on Postgres 17 and 18, which moved the checkpoint columns it reads.) (The Docker container logs are an opt-in extra: see
 # docker-logs.yaml next to this file, because they need the Docker socket.) (The site itself sends its traces, metrics and log lines
 # straight to OpenObserve; see docs/observability.md.)
 #   host       CPU, memory, load, disk and network of the machine
-#   postgres   Postgres' own metrics (connections, locks, cache hits, size, deadlocks...)
 #   uptime     a check of https://<APP_DOMAIN>/healthz from outside every 30 s: a good answer is an event in the
 #              `uptime` stream, a failed one (no answer, or anything but 200) is an event in `uptime_failures`
 data_dir: /var/lib/vector
@@ -18,12 +18,6 @@ sources:
     network:
       devices:
         excludes: ["lo", "veth*", "br-*", "docker*"]
-
-  postgres:
-    type: postgresql_metrics
-    scrape_interval_secs: 30
-    endpoints:
-      - "host=irandb port=5433 user=${POSTGRES_USER} password=${POSTGRES_PASSWORD} dbname=${POSTGRES_DB}"
 
   # Vector reports a failed check as one of its own log lines; only those of the uptime check are kept
   vector_logs:
@@ -45,7 +39,7 @@ transforms:
 
   host_tags:
     type: remap
-    inputs: [host, postgres]
+    inputs: [host]
     source: |
       .tags.host = "iiraan"
 
