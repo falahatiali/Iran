@@ -9,11 +9,13 @@ import { validUsername } from './usernames'
 import { favoriteFiguresOf, FIGURE, READING } from './library'
 import { standingFor } from './standing'
 import { NOT_A_PLACE } from '../../lib/journeyTypes'
+import { isFounder } from '../../lib/join'
 
 const DAY = 86_400_000
 
-export function badgesFor(s: { read: number; completed: number; comments: number; favorites: number; followers: number; joinedAt: number; kinds: Set<string>; devoted?: number; posts?: number }): Badge[] {
+export function badgesFor(s: { read: number; completed: number; comments: number; favorites: number; followers: number; joinedAt: number; kinds: Set<string>; devoted?: number; posts?: number; memberNo?: number | null }): Badge[] {
   const b: Badge[] = []
+  if (isFounder(s.memberNo)) b.push({ id: 'founder', icon: '🏺', title: 'بنیان‌گذار', hint: 'از هزار عضو نخست تاریخ ایران' })
   if (s.read >= 1) b.push({ id: 'first-page', icon: '📜', title: 'نخستین برگ', hint: 'نخستین صفحه را خواند' })
   if (s.completed >= 10) b.push({ id: 'reader-10', icon: '📚', title: 'کتاب‌خوان', hint: 'ده صفحه را تا پایان خواند' })
   if (s.completed >= 50) b.push({ id: 'reader-50', icon: '🏛️', title: 'تاریخ‌دان', hint: 'پنجاه صفحه را تا پایان خواند' })
@@ -86,7 +88,7 @@ export function socialService(ctx: AccountContext) {
       if (!u.profilePublic && !isMe && !following) {
         return {
           profile: {
-            ...base, bio: null, isPrivate: true, stats: { read: 0, completed: 0, comments: 0, favorites: 0, posts: 0, likes: 0, ...follows }, standing: null,
+            ...base, memberNo: null, bio: null, isPrivate: true, stats: { read: 0, completed: 0, comments: 0, favorites: 0, posts: 0, likes: 0, ...follows }, standing: null,
             favorites: [], recentReading: [], comments: [], badges: [], devoted: [], shows: { reading: false, favorites: false, likes: false },
           },
         }
@@ -105,11 +107,11 @@ export function socialService(ctx: AccountContext) {
       const st: ProfileStanding = { points: standing.points, level: standing.rank.level, title: standing.rank.title, progress: standing.progress, nextTitle: standing.next?.title ?? null, toNext: standing.toNext }
       return {
         profile: {
-          ...base, bio: u.bio, isPrivate: false, stats, standing: st,
+          ...base, memberNo: u.id, bio: u.bio, isPrivate: false, stats, standing: st,
           favorites: showFavorites ? favorites : [],
           recentReading: showReading ? reading.filter((r) => r.percent >= 25).slice(0, 8).map(toItem) : [],
           comments: comments.map((c) => ({ id: c.id, path: c.pagePath, body: c.body.slice(0, 400), createdAt: c.createdAt, quote: c.quote })),
-          badges: badgesFor({ ...stats, joinedAt: u.createdAt, kinds: new Set(reading.map((r) => r.kind)), devoted: loved.length, posts: posts.posts }),
+          badges: badgesFor({ ...stats, joinedAt: u.createdAt, kinds: new Set(reading.map((r) => r.kind)), devoted: loved.length, posts: posts.posts, memberNo: u.id }),
           devoted: showReading ? loved.slice(0, 4).map((p) => ({ path: p.path, title: titles.get(p.path) ?? titleForPath(p.path), days: p.days, views: p.views })) : [],
           shows: { reading: u.showReading, favorites: u.showFavorites, likes: u.showLikes },
         },

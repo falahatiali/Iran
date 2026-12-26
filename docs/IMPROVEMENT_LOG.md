@@ -3,6 +3,19 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-26 — Membership, step 1: «مُهرت را نگه دار», member number, founder seal (branch, not merged)
+
+**Done in this pass**
+
+- `src/components/join/` and `src/lib/join.ts`: a guest who has just earned a stamp, solved the day's riddle or reached three quiz days in a row is offered, once, to keep it on an account. One tap goes to Google (when it is switched on) and returns to the same page; the other way is the sign-up page. A closed offer rests a week, a passed one a day; the account pages, the panel, the admin and the Mini App are never interrupted. No reading page asks for sign-in.
+- Member number («عضو شمارهٔ …») on `/me` and on the public profile as «کارت عضویت», with the founder's seal and the badge «بنیان‌گذار» for the first thousand accounts. The number is the account's own number, so it never changes.
+- Admin «قدم‌ها»: the road `join` (`shown`, `click`, `signed-in`, and `close` beside it) with the reason and the way (Google or email) as props; `member-card` / `share`.
+- Docs: `docs/accounts.md` (section «Asking a guest to join»).
+- Tests: `src/lib/join.test.ts` (7), `e2e/join.spec.ts`, `e2e/member-card.spec.ts`.
+
+**Not verified**: the Google button of the offer against real Google (the test server has no Google keys; the link and the return path are the ones the sign-in page already uses).
+
+
 ## 2026-12-26 — Monitoring and tracing: OpenObserve, Vector, traces, metrics, alerts (branch, not merged)
 
 **Done in this pass**

@@ -69,6 +69,8 @@ export interface PublicProfile {
   avatar: AvatarKey
   bio: string | null
   joinedAt: number
+  /** the account's number in the order of joining; null where the viewer may not see inside */
+  memberNo: number | null
   isMe: boolean
   /** true when the viewer may not see inside: a private profile they do not follow */
   isPrivate: boolean

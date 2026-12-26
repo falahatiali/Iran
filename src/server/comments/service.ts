@@ -157,7 +157,7 @@ export async function createService(deps: { storage: Storage; mailer: Mailer; co
   }
 
   function toMe(u: SessionUser | null): Me | null {
-    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email ?? String(u.id)), staff: u.staff }
+    return u && { email: u.email, displayName: u.displayName, hasPassword: u.hasPassword, isAdmin: u.isAdmin, username: u.username, avatar: avatarFor(u.avatar, u.email ?? String(u.id)), staff: u.staff, memberNo: u.id }
   }
 
   const service = {

@@ -16,6 +16,7 @@ import { EMPTY_QUIZ, QUIZ_STORE_KEY, parseQuizState } from '../../lib/retention/
 import { isoDate, tehranToday } from '../../lib/daily/calendar'
 import { installPassportSync } from './sync'
 import { PassportToasts } from './PassportToasts'
+import { JoinPrompt } from '../join/JoinPrompt'
 import './passport.css'
 
 const TICK = 1000
@@ -57,5 +58,5 @@ export function PassportTracker() {
     window.addEventListener('scroll', seen, { passive: true })
     return () => { window.clearInterval(timer); window.removeEventListener('scroll', seen) }
   }, [pathname])
-  return <PassportToasts />
+  return <><PassportToasts /><JoinPrompt /></>
 }

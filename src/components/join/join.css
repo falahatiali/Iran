@@ -1,0 +1,22 @@
+/* «مُهرت را نگه دار»: sits where the passport's notices sit, above the phone's bar, never over the text's top */
+.jn-dock { position: fixed; z-index: 46; inset-block-end: calc(var(--bottom-nav-h, 0px) + .75rem); inset-inline: .75rem; margin-inline: auto; max-inline-size: 27rem; pointer-events: none; }
+.jn-card {
+  pointer-events: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem .75rem; padding: .8rem .8rem .85rem .95rem;
+  border-radius: 1.25rem; background: linear-gradient(160deg, #1b3170, #0f1f4b 60%, #0a1638); border: 1px solid rgb(242 214 139 / .6);
+  box-shadow: 0 22px 48px -18px rgb(0 0 0 / .9), inset 0 1px 0 rgb(255 255 255 / .06); color: var(--color-ivory); animation: jn-in .4s var(--ease-silk) both;
+}
+.jn-seal { color: var(--color-gold-bright); display: grid; place-items: center; }
+.jn-text { display: grid; gap: .1rem; line-height: 1.7; min-inline-size: 0; }
+.jn-text b { font-weight: 900; color: var(--color-gold-bright); font-size: .98rem; }
+.jn-text span { font-size: .84rem; color: rgb(246 239 225 / .82); }
+.jn-x { align-self: start; inline-size: 2.75rem; block-size: 2.75rem; margin: -.5rem -.45rem 0 0; display: grid; place-items: center; font-size: 1.3rem; color: rgb(246 239 225 / .7); border-radius: 9999px; cursor: pointer; }
+.jn-x:hover { color: var(--color-ivory); background: rgb(255 255 255 / .06); }
+.jn-actions { grid-column: 1 / -1; display: flex; gap: .5rem; }
+.jn-btn { flex: 1; min-block-size: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .45rem .9rem; border-radius: 9999px; font-weight: 800; font-size: .9rem; text-decoration: none; color: var(--color-ivory); border: 1px solid rgb(217 180 90 / .5); background: rgb(255 255 255 / .05); transition: background .15s; }
+.jn-btn:hover { background: rgb(217 180 90 / .14); }
+.jn-google { flex: 2; background: #fff; color: #1f1f1f; border-color: #fff; }
+.jn-google:hover { background: #f1f3f4; }
+.jn-main { background: linear-gradient(145deg, #f2d68b, #c99a3c); color: #070d1f; border: 0; }
+.jn-main:hover { background: linear-gradient(145deg, #fff0bf, #d9b45a); }
+@keyframes jn-in { from { opacity: 0; transform: translateY(.75rem); } }
+@media (prefers-reduced-motion: reduce) { .jn-card { animation: none; } }
