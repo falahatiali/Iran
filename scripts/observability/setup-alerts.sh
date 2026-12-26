@@ -64,6 +64,6 @@ rule memory-low metrics host_memory_available_bytes "select value from host_memo
 rule app-memory-high metrics process_memory_rss "select value from process_memory_rss where value > 800000000" 10 2 60 "the site's process holds more than 800 MB"
 rule app-event-loop-slow metrics nodejs_eventloop_delay_p99 "select value from nodejs_eventloop_delay_p99 where value > 500" 10 3 60 "the site stopped answering for more than half a second, repeatedly"
 # the database
-rule postgres-down metrics postgresql_up "select value from postgresql_up where value = 0" 5 1 15 "Vector cannot reach Postgres"
+rule postgres-down metrics postgresql_up "select value from postgresql_up where value = 0" 5 1 15 "the site cannot read Postgres (postgresql.up is 0)"
 rule slow-queries logs default "select body from \\\"default\\\" where log_scope = 'db' and body = 'slow database statement'" 10 10 60 "ten statements slower than half a second in ten minutes"
 echo "done: $(date -u +%FT%TZ)"

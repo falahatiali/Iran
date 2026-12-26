@@ -82,6 +82,8 @@ export interface TelemetryDeps {
   random?: () => number
   /** tests turn the timers off and call flush() themselves */
   timers?: boolean
+  /** more metrics to send with each export (Postgres' own numbers); it must never throw */
+  extraMetrics?: () => Promise<MetricPoint[]>
 }
 
 const hex = (bytes: number) => randomBytes(bytes).toString('hex')
@@ -206,7 +208,9 @@ export function createTelemetry(cfg: ObsConfig, deps: TelemetryDeps = {}) {
   }
 
   async function flushMetrics() {
-    await sender.send('metrics', encodeMetrics(resource, [...processPoints(), ...metrics.points()], now()))
+    let extra: MetricPoint[] = []
+    try { extra = (await deps.extraMetrics?.()) ?? [] } catch { /* the extra numbers are optional */ }
+    await sender.send('metrics', encodeMetrics(resource, [...processPoints(), ...metrics.points(), ...extra], now()))
   }
 
   let metricsTimer: NodeJS.Timeout | null = null

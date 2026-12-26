@@ -15,7 +15,9 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Verified**: the built server ran against a real OpenObserve and its traces (with database children), metrics and logs arrived; Vector's host metrics and uptime events arrived; an alert fired a webhook.
 
-**Not verified**: the Postgres and Docker-log sources of Vector on the real server; OpenObserve newer than v0.14.7; the cost in CPU under real traffic.
+**Postgres numbers** come from the site (`pgStats.ts`, tested on Postgres 18.7), because Vector's `postgresql_metrics` fails on Postgres 17/18.
+
+**Not verified**: Docker logs (opt-in); OpenObserve newer than v0.14.7; the cost in CPU under real traffic.
 
 **Open for the owner:** the server steps in `docs/observability.md` (env lines, `docker-compose -p iran-obs ... up -d`, where alerts should go).
 
