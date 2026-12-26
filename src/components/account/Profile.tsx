@@ -9,6 +9,7 @@ import { useSession } from '../comments/session'
 import { num, timeAgo } from '../comments/strings'
 import { PostList } from '../agora/PostList'
 import { Avatar } from './Avatar'
+import { MemberCard } from './MemberCard'
 import { FollowButton, PeopleList } from './People'
 import './account.css'
 import './panel.css'
@@ -102,6 +103,7 @@ function About({ p, isMe }: { p: PublicProfile; isMe: boolean }) {
   const s = p.standing
   return (
     <div className="ih-p-grid">
+      {p.memberNo != null && <MemberCard name={p.displayName} memberNo={p.memberNo} rank={s?.title} joinedAt={p.joinedAt} username={p.username} own={isMe} />}
       {s && (
         <section className="ih-p-card ih-p-span ih-j-rankcard" aria-labelledby="ih-rank">
           <div className="ih-j-rankcard-head">

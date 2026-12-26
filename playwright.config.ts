@@ -38,6 +38,7 @@ const DESKTOP_ONLY_SPECS = [
   'life.spec.ts',
   'medals-account.spec.ts',
   'medals.spec.ts',
+  'member-card.spec.ts',
   'morris.spec.ts',
   'moshaereh.spec.ts',
   'nard.spec.ts',

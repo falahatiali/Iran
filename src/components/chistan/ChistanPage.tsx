@@ -4,6 +4,7 @@ import { dualLabel, isoDate, parseIso } from '../../lib/daily/calendar'
 import { applyGuess, archiveDates, candlesLeft, dayBefore, EMPTY_STATE, MAX_GUESSES, potentialScore, puzzleNumber, runOn, shareText, streakMultiplier, visibleClues, type ChistanState, type Puzzle, type Reveal } from '../../lib/chistan/game'
 import { play, setSoundOn, soundOn } from '../../lib/chistan/sound'
 import { fa } from '../../lib/format'
+import { offerJoin } from '../join/offer'
 import { trackEvent } from '../../lib/metrics'
 import { SITE_URL } from '../../lib/seo'
 import { track } from '../../lib/engagement'
@@ -146,7 +147,7 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
         playHandle.current = null
         track('game_finish', { game: 'chistan', puzzle: puzzleNumber(date), won: next.won ? 1 : 0, guesses: next.guesses.length })
       }
-      if (next.done && next.won) trackEvent('chistan_solved', { guesses: next.guesses.length, where: 'game' })
+      if (next.done && next.won) { trackEvent('chistan_solved', { guesses: next.guesses.length, where: 'game' }); offerJoin('riddle') }
     } finally { setBusy(false) }
   }
   const list = data?.guessable ?? []

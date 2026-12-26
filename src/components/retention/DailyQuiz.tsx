@@ -1,5 +1,6 @@
 /* «آزمونک روز»: one question a day about a sourced event. Pick a year; the answer and its source come back from the
  * server only after the pick. The streak lives on the reader's device (localStorage), never on the server. */
+import { offerJoin } from '../join/offer'
 import { useEffect, useState } from 'react'
 import { isoDate } from '../../lib/daily/calendar'
 import { fa } from '../../lib/format'
@@ -64,6 +65,7 @@ export function DailyQuiz() {
       const next = recordAnswer(state, date, choice, v.correct)
       save(next); setState(next); setVerdict(v)
       earnQuizStamps(quizStats(next, date))
+      if (quizStats(next, date).streak === 3) offerJoin('streak')
       const h = startGamePlay({ gameId: 'quiz', mode: 'quiz' })
       h.finish({ outcome: v.correct ? 'win' : 'loss', score: v.correct ? 1 : 0 })
       track('quiz_answer', { correct: v.correct })

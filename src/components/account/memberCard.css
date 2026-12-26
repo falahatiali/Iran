@@ -1,0 +1,26 @@
+/* «کارت عضویت» */
+.mb-card {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem 1.5rem; padding: 1.4rem 1.5rem;
+  border-radius: 1.4rem; color: var(--color-ivory); border: 1px solid rgb(217 180 90 / .45);
+  background: radial-gradient(120% 140% at 0% 0%, rgb(46 196 182 / .14), transparent 55%), linear-gradient(150deg, #1a3478, #0f1f4b 55%, #070d1f);
+  box-shadow: 0 24px 50px -28px rgb(0 0 0 / .9), inset 0 0 0 4px rgb(7 13 31 / .35), inset 0 0 0 5px rgb(217 180 90 / .22);
+}
+.mb-card[data-founder] { border-color: #f2d68b; box-shadow: 0 24px 50px -24px rgb(217 180 90 / .45), inset 0 0 0 4px rgb(7 13 31 / .35), inset 0 0 0 5px rgb(242 214 139 / .5); }
+.mb-sun { position: absolute; inset-block-start: -3.5rem; inset-inline-end: 28%; inline-size: 13rem; block-size: 13rem; opacity: .09; pointer-events: none; }
+.mb-main { position: relative; display: grid; gap: .3rem; min-inline-size: 0; }
+.mb-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--color-turquoise-soft); }
+.mb-name { font-size: clamp(1.35rem, 4.5vw, 1.9rem); font-weight: 900; line-height: 1.5; color: var(--color-gold-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb-line { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .88rem; color: rgb(246 239 225 / .8); }
+.mb-line span + span::before { content: '·'; margin-inline-end: .9rem; color: rgb(217 180 90 / .7); }
+.mb-founder { justify-self: start; display: inline-flex; align-items: center; gap: .55rem; margin-block-start: .35rem; padding: .2rem .85rem; border-radius: 9999px; background: linear-gradient(120deg, #f2d68b, #d9b45a); color: #070d1f; font-size: .82rem; }
+.mb-founder b { font-weight: 900; }
+.mb-no { position: relative; display: grid; justify-items: center; gap: .1rem; padding-inline-start: 1.5rem; border-inline-start: 1px dashed rgb(217 180 90 / .4); text-align: center; }
+.mb-no span { font-size: .8rem; color: rgb(246 239 225 / .75); }
+.mb-no b { font-size: clamp(2rem, 8vw, 3rem); font-weight: 900; line-height: 1.25; color: var(--color-gold-bright); font-variant-numeric: tabular-nums; }
+.mb-share { margin-block-start: .35rem; min-block-size: 2.75rem; padding: .3rem .95rem; border-radius: 9999px; border: 1px solid rgb(217 180 90 / .55); background: rgb(255 255 255 / .05); color: var(--color-ivory); font-size: .82rem; font-weight: 800; cursor: pointer; }
+.mb-share:hover { background: rgb(217 180 90 / .14); }
+@media (max-width: 30rem) {
+  .mb-card { grid-template-columns: 1fr; padding: 1.2rem; }
+  .mb-no { padding-inline-start: 0; border-inline-start: 0; padding-block-start: .8rem; border-block-start: 1px dashed rgb(217 180 90 / .4); grid-auto-flow: column; justify-content: space-between; align-items: center; justify-items: start; gap: .6rem; }
+  .mb-share { margin-block-start: 0; }
+}

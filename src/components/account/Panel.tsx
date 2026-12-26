@@ -13,6 +13,8 @@ import { setSession, useSession } from '../comments/session'
 import { errorText, num, strings, timeAgo } from '../comments/strings'
 import { AuthForm } from '../comments/AuthForm'
 import { Avatar } from './Avatar'
+import { MemberCard } from './MemberCard'
+import { shownName } from './AccountButton'
 import { signOut, toggleFavorite } from './sync'
 import './account.css'
 import './panel.css'
@@ -130,6 +132,7 @@ function useSuggestions() {
 }
 
 function Overview({ go, journey }: { go: (t: PanelTab) => void; journey: MyJourney | null | undefined }) {
+  const { me } = useSession()
   const reading = useReading()
   const inProgress = reading.filter((r) => r.percent < DONE_AT && r.completedAt == null).slice(0, 3)
   const suggestions = useSuggestions()
@@ -137,6 +140,7 @@ function Overview({ go, journey }: { go: (t: PanelTab) => void; journey: MyJourn
   useEffect(() => { void getFavorites().then((r) => setFavs(r.ok ? r.figures : [])) }, [])
   return (
     <div className="ih-p-grid">
+      {me && <MemberCard name={shownName(me)} memberNo={me.memberNo} rank={journey?.standing.rank.title} username={me.username} own />}
       <StandingCard j={journey} onOpen={() => go('journey')} />
       {journey && <NextSteps j={journey} />}
       <section className="ih-p-card ih-p-span">
