@@ -20,3 +20,31 @@
 .jn-main:hover { background: linear-gradient(145deg, #fff0bf, #d9b45a); }
 @keyframes jn-in { from { opacity: 0; transform: translateY(.75rem); } }
 @media (prefers-reduced-motion: reduce) { .jn-card { animation: none; } }
+
+/* «ویژهٔ اعضا»: the wall over a faded preview */
+.mg { position: relative; isolation: isolate; min-block-size: 26rem; }
+.mg-preview { max-block-size: 34rem; overflow: hidden; filter: blur(5px) saturate(.7); opacity: .5; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(#000 35%, transparent 96%); mask-image: linear-gradient(#000 35%, transparent 96%); }
+.mg > .mg-wall { position: absolute; inset-block-start: 3.5rem; inset-inline: 1rem; margin-inline: auto; }
+.mg-wall {
+  max-inline-size: 27rem; display: grid; gap: .7rem; padding: 1.5rem 1.4rem 1.3rem; text-align: center; border-radius: 1.5rem; color: var(--color-ivory);
+  background: radial-gradient(120% 120% at 100% 0%, rgb(46 196 182 / .13), transparent 55%), linear-gradient(160deg, #1b3170, #0f1f4b 60%, #0a1638);
+  border: 1px solid rgb(242 214 139 / .6); box-shadow: 0 30px 60px -24px rgb(0 0 0 / .9), inset 0 0 0 4px rgb(7 13 31 / .3), inset 0 0 0 5px rgb(217 180 90 / .22);
+}
+.mg-kicker { justify-self: center; display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .8rem; border-radius: 9999px; font-size: .78rem; font-weight: 900; color: #070d1f; background: linear-gradient(120deg, #f2d68b, #d9b45a); }
+.mg-title { font-size: 1.45rem; font-weight: 900; line-height: 1.6; color: var(--color-gold-bright); }
+.mg-pitch { font-size: .95rem; line-height: 1.9; color: rgb(246 239 225 / .9); }
+.mg-perks { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; justify-items: start; text-align: start; font-size: .88rem; line-height: 1.8; color: rgb(246 239 225 / .82); }
+.mg-perks li { display: flex; gap: .5rem; }
+.mg-perks li::before { content: '✦'; color: var(--color-gold); flex: none; }
+.mg-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .3rem; }
+.mg-actions .jn-btn { flex: 1 1 11rem; }
+.mg-have { font-size: .84rem; color: rgb(246 239 225 / .7); }
+.mg-have a { color: var(--color-turquoise-soft); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; padding: .5rem .25rem; }
+/* the wall keeps its own colours on the light reading pages (the library) too */
+.mg-wall .mg-title { color: #f2d68b !important; -webkit-text-fill-color: currentColor; }
+.mg-wall .mg-pitch, .mg-wall .mg-perks { color: rgb(246 239 225 / .9) !important; }
+.mg-wall .jn-btn, .jn-card .jn-btn { color: #f6efe1 !important; }
+.mg-wall .jn-google, .jn-card .jn-google, .mg-wall .jn-google span, .jn-card .jn-google span { color: #1f1f1f !important; }
+.mg-wall .jn-main, .jn-card .jn-main { color: #070d1f !important; }
+.mg-wall .mg-have { color: rgb(246 239 225 / .75) !important; }
+.mg-wall .mg-have a { color: #9be7df !important; }

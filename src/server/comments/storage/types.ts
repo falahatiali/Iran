@@ -422,6 +422,8 @@ export interface Storage {
   contributions: ContributionRepository
   medals: MedalRepository
   games: GamesRepository
+  gates: GateRepository
+  fal: FalRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -580,6 +582,22 @@ export interface GameDay {
   /** the day's play, as JSON */
   data: string
   updatedAt: number
+}
+
+/* «ویژهٔ اعضا»: the admin's switch for each door (lib/gates.ts); a door with no row follows its default. */
+export interface GateRow { id: string; enabled: boolean; updatedAt: number; updatedBy: number | null }
+export interface GateRepository {
+  all(): Promise<GateRow[]>
+  set(row: GateRow): Promise<void>
+}
+
+/* «دفتر فال»: the ghazals a member drew, newest first. */
+export interface FalRepository {
+  add(userId: number, ghazal: number, at: number): Promise<void>
+  list(userId: number, limit: number): Promise<{ ghazal: number; at: number }[]>
+  countSince(userId: number, since: number): Promise<number>
+  /** keeps the newest `keep` draws of a reader */
+  trim(userId: number, keep: number): Promise<void>
 }
 
 export interface GamesRepository {

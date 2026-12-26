@@ -1,5 +1,6 @@
 /* HTTP edge of the comments system: cookies, CSRF, client IP, and error shaping.
  * All rules live in ./comments/service.ts. */
+import type { GateState } from '../lib/gates'
 import { createServerFn } from '@tanstack/react-start'
 import { AppError } from './comments/errors'
 import { checkCsrf, clearSession, config, current, ensureCsrf, facts, guard, obj, sessionToken, setSession, signedIn, v } from './http'
@@ -9,12 +10,12 @@ import { readTelegramLoginConfig } from './telegram/auth'
 import type { AdminComment, Me, PublicComment } from '../lib/commentTypes'
 
 export const getMe = createServerFn({ method: 'POST' }).handler(async () =>
-  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean; google: boolean; github: boolean; telegramBot: string | null }> => {
+  guard(async (s): Promise<{ me: Me | null; csrf: string; canSignIn: boolean; google: boolean; github: boolean; telegramBot: string | null; gates: GateState }> => {
     const csrf = ensureCsrf()
     const google = readGoogleConfig(process.env, config.siteUrl)
     const github = readGitHubConfig(process.env, config.siteUrl)
     const telegram = readTelegramLoginConfig(process.env)
-    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled', google: !!google, github: !!github, telegramBot: telegram?.botUsername ?? null }
+    return { me: s.toMe(await current(s)), csrf, canSignIn: config.mail.transport !== 'disabled', google: !!google, github: !!github, telegramBot: telegram?.botUsername ?? null, gates: await s.gateStates() }
   }))
 
 export const requestLoginCode = createServerFn({ method: 'POST' })

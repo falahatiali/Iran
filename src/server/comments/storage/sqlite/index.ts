@@ -552,6 +552,29 @@ export function sqliteStorage(db: Store): Storage {
       },
       async clear(userId) { await db.run('DELETE FROM game_days WHERE user_id = ?', [userId]) },
     },
+    gates: {
+      async all() {
+        return (await db.all<Row>('SELECT id, enabled, updated_at, updated_by FROM member_gates ORDER BY id'))
+          .map((r) => ({ id: String(r.id), enabled: Number(r.enabled) === 1, updatedAt: Number(r.updated_at), updatedBy: r.updated_by == null ? null : Number(r.updated_by) }))
+      },
+      async set(g) {
+        await db.run(`INSERT INTO member_gates (id, enabled, updated_at, updated_by) VALUES (?, ?, ?, ?)
+                      ON CONFLICT (id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at, updated_by = excluded.updated_by`, [g.id, g.enabled ? 1 : 0, g.updatedAt, g.updatedBy])
+      },
+    },
+    fal: {
+      async add(userId, ghazal, at) { await db.run('INSERT INTO fal_draws (user_id, ghazal, at) VALUES (?, ?, ?)', [userId, ghazal, at]) },
+      async list(userId, limit) {
+        return (await db.all<Row>('SELECT ghazal, at FROM fal_draws WHERE user_id = ? ORDER BY at DESC, id DESC LIMIT ?', [userId, limit])).map((r) => ({ ghazal: Number(r.ghazal), at: Number(r.at) }))
+      },
+      async countSince(userId, since) {
+        const r = await db.get<Row>('SELECT COUNT(*) AS n FROM fal_draws WHERE user_id = ? AND at >= ?', [userId, since])
+        return Number(r?.n ?? 0)
+      },
+      async trim(userId, keep) {
+        await db.run('DELETE FROM fal_draws WHERE user_id = ? AND id NOT IN (SELECT id FROM fal_draws WHERE user_id = ? ORDER BY at DESC, id DESC LIMIT ?)', [userId, userId, keep])
+      },
+    },
     ganj: {
       async getPlayer(userId) {
         const r = await db.get<Row>('SELECT * FROM ganj_players WHERE user_id = ?', [userId])

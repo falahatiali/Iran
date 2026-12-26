@@ -41,7 +41,8 @@ test('a sign-in counts for the offer only within the hour', () => {
   assert.deepEqual(parseJoinPending(p(NOW - 60_000), NOW), { why: 'stamp', how: 'google', at: NOW - 60_000 })
   assert.equal(parseJoinPending(p(NOW - 2 * 3600_000), NOW), null)
   assert.equal(parseJoinPending(p(NOW + 5000), NOW), null)
-  assert.equal(parseJoinPending(p(NOW, { why: 'other' }), NOW), null)
+  assert.equal(parseJoinPending(p(NOW, { why: 'Not Ok' }), NOW), null)
+  assert.equal(parseJoinPending(p(NOW, { why: 'wall-notebook' }), NOW)?.why, 'wall-notebook')
   assert.equal(parseJoinPending('nope', NOW), null)
 })
 

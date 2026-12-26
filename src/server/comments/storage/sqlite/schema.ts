@@ -875,4 +875,22 @@ CREATE TABLE IF NOT EXISTS feature_daily (
   PRIMARY KEY (day, feature, step, member)
 )`,
   },
+  {
+    // «ویژهٔ اعضا»: the admin's switch for each members-only door, and the ghazals a member drew («دفتر فال»).
+    // Additive (blue/green safe).
+    version: 'c0041_member_gates',
+    up: `CREATE TABLE IF NOT EXISTS member_gates (
+  id TEXT PRIMARY KEY,
+  enabled INTEGER NOT NULL DEFAULT 1,
+  updated_at INTEGER NOT NULL,
+  updated_by INTEGER REFERENCES users (id) ON DELETE SET NULL
+);
+CREATE TABLE IF NOT EXISTS fal_draws (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  ghazal INTEGER NOT NULL,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_fal_draws_user ON fal_draws (user_id, at)`,
+  },
 ]

@@ -26,6 +26,8 @@ export function memoryStorage(): Storage {
   const follows: { a: number; b: number; at: number }[] = []
   const passport = new Map<number, Map<string, number>>()
   const games = new Map<number, Map<string, GameDay>>()
+  const gateRows = new Map<string, import('../types').GateRow>()
+  const falDraws = new Map<number, { ghazal: number; at: number }[]>()
   const ganjPlayers = new Map<number, GanjPlayer>()
   const ganjStages = new Map<number, Map<number, GanjStage>>()
   const ganjAttempts: GanjAttempt[] = []
@@ -144,6 +146,8 @@ export function memoryStorage(): Storage {
         medals.delete(id)
         for (let i = contributions.length - 1; i >= 0; i--) if (contributions[i].userId === id) contributions.splice(i, 1)
         games.delete(id)
+        falDraws.delete(id)
+        for (const g of gateRows.values()) if (g.updatedBy === id) g.updatedBy = null
         ganjPlayers.delete(id)
         ganjStages.delete(id)
         for (let i = ganjAttempts.length - 1; i >= 0; i--) if (ganjAttempts[i].userId === id) ganjAttempts.splice(i, 1)
@@ -452,6 +456,16 @@ export function memoryStorage(): Storage {
           .sort((a, b) => (a.game < b.game ? -1 : a.game > b.game ? 1 : a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
       },
       async clear(userId) { games.delete(userId) },
+    },
+    gates: {
+      async all() { return [...gateRows.values()].map((g) => ({ ...g })).sort((a, b) => (a.id < b.id ? -1 : 1)) },
+      async set(g) { gateRows.set(g.id, { ...g }) },
+    },
+    fal: {
+      async add(userId, ghazal, at) { if (users.has(userId)) falDraws.set(userId, [...(falDraws.get(userId) ?? []), { ghazal, at }]) },
+      async list(userId, limit) { return [...(falDraws.get(userId) ?? [])].reverse().sort((a, b) => b.at - a.at).slice(0, limit).map((d) => ({ ...d })) },
+      async countSince(userId, since) { return (falDraws.get(userId) ?? []).filter((d) => d.at >= since).length },
+      async trim(userId, keep) { const l = falDraws.get(userId); if (l && l.length > keep) falDraws.set(userId, [...l].sort((a, b) => a.at - b.at).slice(-keep)) },
     },
     ganj: {
       async getPlayer(userId) { const p = ganjPlayers.get(userId); return p ? { ...p } : null },

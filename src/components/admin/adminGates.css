@@ -1,0 +1,16 @@
+/* «ویژهٔ اعضا» in the panel */
+.adm-gates { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.adm-gates li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1rem; border-radius: .75rem; border: 1px solid rgb(148 163 184 / .25); }
+.adm-gates li[data-on] { border-color: rgb(34 197 94 / .5); background: rgb(34 197 94 / .06); }
+.adm-gate-text { display: grid; gap: .15rem; min-inline-size: 0; line-height: 1.8; }
+.adm-gate-text small { opacity: .7; }
+.adm-switch { flex: none; display: inline-flex; align-items: center; gap: .6rem; min-block-size: 2.75rem; padding: .3rem .8rem; border-radius: 9999px; border: 1px solid rgb(148 163 184 / .4); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.adm-switch i { position: relative; inline-size: 2.4rem; block-size: 1.35rem; border-radius: 9999px; background: rgb(148 163 184 / .45); transition: background .15s; }
+.adm-switch i::after { content: ''; position: absolute; inset-block-start: .15rem; inset-inline-start: .15rem; inline-size: 1.05rem; block-size: 1.05rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.adm-switch[aria-checked='true'] i { background: #22c55e; }
+.adm-switch[aria-checked='true'] i::after { transform: translateX(-1.05rem); }
+.adm-switch:disabled { opacity: .5; cursor: wait; }
+.adm-link { font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .adm-switch i, .adm-switch i::after { transition: none; } }
+.adm-gates-lede { margin-block-start: .4rem; line-height: 1.9; opacity: .8; max-inline-size: 48rem; }
+.adm-gates-error { color: #f87171; font-weight: 700; }

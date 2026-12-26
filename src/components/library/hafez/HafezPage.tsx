@@ -3,6 +3,7 @@ import { hafez } from '../../../data/library/hafez'
 import type { Bayt, LetterEntry } from '../../../data/library/hafez/types'
 import { Picture } from '../Picture'
 import { FalButton } from './Fal'
+import { FalDiary } from './FalDiary'
 import { BaytLines, Crumb, Paras, Sources, TEXT_CREDIT, fa } from './parts'
 import { Petals } from './Petals'
 import '../naskh.css'
@@ -89,6 +90,8 @@ export function HafezPage({ summary }: { summary: ReturnType<typeof summarise> }
           <p><Link className="hf-btn" to="/library/hafez/about">زندگی و روزگار حافظ</Link></p>
         </div>
       </section>
+
+      <FalDiary />
 
       <section className="hf-view" aria-labelledby="hf-view-h">
         <h2 id="hf-view-h">نگاه ما</h2>

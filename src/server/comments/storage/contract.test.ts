@@ -538,6 +538,24 @@ for (const driver of DRIVERS) {
     db.close()
   })
 
+  test(`[${driver}] member gates: a switch is kept and overwritten; the fal diary is newest first, counted, trimmed and goes with the account`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('fal@example.com', 10)
+    assert.deepEqual(await db.gates.all(), [])
+    await db.gates.set({ id: 'notebook', enabled: true, updatedAt: 100, updatedBy: u.id })
+    await db.gates.set({ id: 'fal-diary', enabled: false, updatedAt: 110, updatedBy: null })
+    await db.gates.set({ id: 'notebook', enabled: false, updatedAt: 120, updatedBy: u.id })
+    assert.deepEqual(await db.gates.all(), [{ id: 'fal-diary', enabled: false, updatedAt: 110, updatedBy: null }, { id: 'notebook', enabled: false, updatedAt: 120, updatedBy: u.id }])
+    for (const [g, at] of [[12, 1000], [300, 2000], [44, 3000], [7, 4000]] as const) await db.fal.add(u.id, g, at)
+    assert.deepEqual(await db.fal.list(u.id, 3), [{ ghazal: 7, at: 4000 }, { ghazal: 44, at: 3000 }, { ghazal: 300, at: 2000 }])
+    assert.equal(await db.fal.countSince(u.id, 2000), 3)
+    await db.fal.trim(u.id, 2)
+    assert.deepEqual((await db.fal.list(u.id, 10)).map((d) => d.ghazal), [7, 44])
+    await db.users.delete(u.id)
+    assert.deepEqual(await db.fal.list(u.id, 10), [])
+    assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
+  })
+
   test(`[${driver}] secrets: first writer wins`, async () => {
     const db = await fresh(driver)
     assert.equal(await db.secrets.getOrCreate('auth', 'one'), 'one')

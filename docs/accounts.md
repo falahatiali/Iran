@@ -79,6 +79,21 @@ The admin sees it in «قدم‌ها» as the feature `join`: `shown`, `click`, 
 
 Every account has a member number: its own id, in the order of joining, so it never changes (a deleted account leaves its number unused). `Me.memberNo` and `PublicProfile.memberNo` carry it; a private profile does not show it to someone outside. «کارت عضویت» (`src/components/account/MemberCard.tsx`) is on `/me` and on `/u/<username>`. The first thousand (`FOUNDERS` in `src/lib/join.ts`) carry the seal and the badge «بنیان‌گذار».
 
+## Members-only parts («ویژهٔ اعضا»)
+
+The doors are listed in `src/lib/gates.ts`. A door that is switched on stops a guest with the wall; off, the part is open to everyone. A reading page (ruler, dynasty, event, city, the library's texts) is never a door.
+
+| Door | Where | Default |
+| --- | --- | --- |
+| `fal-diary` | `/library/hafez`: «دفتر فال» and a guest's second fal of the day | on |
+| `notebook` | `/notebook`: the review and the list | off |
+| `year-report` | `/year` | off |
+
+- **Wall**: `<MemberGate id="…">children</MemberGate>` or, inside a dialog, `<MemberWall id="…" />` (`src/components/join/MemberGate.tsx`). `useWalled(id)` is true only for a guest whose session is known, so a member never sees the wall flash. The wall is drawn in the browser: the public HTML stays the same for everyone (see Caching below).
+- **Switches**: `/admin/gates`, right `content.manage` (`adminGates`, `adminSetGate` in `src/server/membershipApi.ts`; rules in `src/server/membership/service.ts`). Table `member_gates` (`c0041_member_gates`); a door without a row follows its default. The state is cached 15 seconds per process and travels with `getMe`.
+- **Adding a door**: one entry in `GATES`, then wrap the part. Nothing else.
+- **«دفتر فال»**: `logFal` after a member's draw, `getFalDiary` for the list (table `fal_draws`, removed with the account). A guest's one-a-day count is in `localStorage['ih.fal.guest']` only.
+
 ## Security
 
 | Concern | Measure |

@@ -49,13 +49,14 @@ export function joinText(reason: JoinReason, title?: string): { head: string; bo
   return { head: what ? `مُهر «${what}» مال توست.` : 'نخستین مُهرت را گرفتی.', body: 'الان فقط در همین مرورگر است. با حساب، برای همیشه می‌ماند.' }
 }
 
-export interface JoinPending { why: JoinReason; how: 'google' | 'email'; at: number }
+/** `why` is an earned moment, or `wall-<door>` when the reader came from a members-only wall (lib/gates.ts) */
+export interface JoinPending { why: string; how: 'google' | 'email'; at: number }
 
 export function parseJoinPending(raw: string | null, now: number): JoinPending | null {
   try {
     const v = raw ? (JSON.parse(raw) as Partial<JoinPending>) : null
     if (!v || typeof v.at !== 'number' || now - v.at > JOIN_RULES.pendingFor || now < v.at) return null
-    if (v.why !== 'stamp' && v.why !== 'riddle' && v.why !== 'streak') return null
+    if (typeof v.why !== 'string' || !/^[a-z][a-z0-9-]{1,39}$/.test(v.why)) return null
     return { why: v.why, how: v.how === 'google' ? 'google' : 'email', at: v.at }
   } catch { return null }
 }

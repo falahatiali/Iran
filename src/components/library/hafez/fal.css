@@ -53,3 +53,16 @@
 .falt-v span { display: block; }
 .falt-t { margin-top: 6px; padding-top: 8px; border-top: 1px dashed rgb(184 134 47 / .45); font-size: 15.5px; line-height: 2.1; color: #3a3020; }
 .falt-note { margin-top: 12px; font-size: 12.5px; line-height: 2; color: #7a5a2a; }
+
+/* «دفتر فال» */
+.fd { max-inline-size: 46rem; margin: 2.5rem auto 0; padding-inline: 1rem; display: grid; gap: 1rem; }
+.fd h2 { font-size: 1.5rem; font-weight: 900; color: var(--color-gold-bright); text-align: center; }
+.fd-empty { text-align: center; color: rgb(246 239 225 / .7); line-height: 2; }
+.fd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.fd-row { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: .4rem 1rem; padding: .8rem 1rem; border-radius: 1rem; background: rgb(15 31 75 / .5); border: 1px solid rgb(217 180 90 / .18); text-decoration: none; color: var(--color-ivory); transition: border-color .2s; }
+a.fd-row:hover { border-color: rgb(217 180 90 / .6); }
+.fd-n { font-weight: 900; color: var(--color-gold); white-space: nowrap; }
+.fd-first { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-when { font-size: .8rem; color: rgb(246 239 225 / .6); white-space: nowrap; }
+.fal-card .mg-wall { margin-inline: auto; }
+@media (max-width: 30rem) { .fd-row { grid-template-columns: 1fr auto; } .fd-first { grid-column: 1 / -1; order: 3; } }

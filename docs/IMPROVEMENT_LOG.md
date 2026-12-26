@@ -3,6 +3,20 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-26 — Membership, step 2: «ویژهٔ اعضا» wall, admin switches, «دفتر فال» (branch, not merged)
+
+**Done in this pass**
+
+- `src/lib/gates.ts`: the list of members-only doors (`fal-diary`, `notebook`, `year-report`), each with its label, pitch, perks and default. `MemberGate` / `MemberWall` (`src/components/join/MemberGate.tsx`) is the one wall of the site: a faded preview, what an account gives, Google in one tap (when configured), sign-up and sign-in, all returning to the same page.
+- `/admin/gates` («ویژهٔ اعضا», right `content.manage`): a switch per door. Table `member_gates` keeps the choice; the doors' state travels with `getMe`, so no page makes an extra request. Defaults: the fal diary closed to guests, «دفتر من» and «کارنامهٔ سال» open.
+- «دفتر فال» on `/library/hafez`: a member's draws are kept on the account (table `fal_draws`, newest 200, 40 a day) and listed with the date and the ghazal's first line. While the door is closed a guest has one fal a day; the second one shows the wall.
+- Migration `c0041_member_gates` (additive; SQLite and PostgreSQL).
+- Steps: `join` / `shown`, `click`, `signed-in` with `why=wall-<door>`; `fal` / `draw`.
+- Tests: `src/lib/gates.test.ts`, `src/server/membership/service.test.ts`, the storage contract (three adapters), `e2e/member-gates.spec.ts`.
+
+**Not built yet from the step-2 list**: highlights saved to the account, weekly league (needs scores the server can verify), the weekly special piece, «از راوی بپرس».
+
+**Open for the owner**: which further parts should become members-only.
 ## 2026-12-26 — The caravan on every page: the strip, the arrival, the fire lit by reading (branch, not merged)
 
 **Done in this pass**

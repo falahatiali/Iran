@@ -60,6 +60,7 @@ export const ADMIN_NAV: { title: string; items: Item[] }[] = [
     { to: '/admin/contributions', label: 'پیشنهادهای اصلاح', icon: 'pen', perm: 'content.manage' },
     { to: '/admin/cities', label: 'درخواست‌های شهرها', icon: 'city', perm: 'analytics.view' },
     { to: '/admin/ganjnameh', label: 'گنج‌نامه', icon: 'gem', perm: 'content.manage' },
+    { to: '/admin/gates', label: 'ویژهٔ اعضا', icon: 'key', perm: 'content.manage' },
   ] },
 ]
 const ALL = ADMIN_NAV.flatMap((g) => g.items.map((i) => ({ ...i, group: g.title })))

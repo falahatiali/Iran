@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { NOTEBOOK_KEY, cloze, isDue, parseNotebook, removeNote, review, type NotebookState } from '../../lib/notebook/notebook'
 import { fa } from '../../lib/format'
+import { MemberGate } from '../join/MemberGate'
 import './notebook.css'
 
 export function NotebookPage() {
@@ -34,6 +35,7 @@ export function NotebookPage() {
 
       {ready && state.notes.length === 0 && <p className="nb-empty">هنوز خطی نکشیده‌ای. یک صفحه بخوان و جمله‌ای را که می‌خواهی نگه داری انتخاب کن.</p>}
 
+      <MemberGate id="notebook" preview={<NotebookSample />}>
       {card && hidden && (
         <section aria-labelledby="nb-review" className="nb-review">
           <h2 id="nb-review" className="nb-h2">یادت هست؟ ({fa(due.length)} جمله منتظر مرور)</h2>
@@ -70,6 +72,26 @@ export function NotebookPage() {
           </ul>
         </section>
       )}
+      </MemberGate>
     </div>
+  )
+}
+
+/** what a guest sees faded behind the wall: the shape of the review, with no reader's lines in it */
+function NotebookSample() {
+  return (
+    <>
+      <section className="nb-review">
+        <h2 className="nb-h2">یادت هست؟ ({fa(3)} جمله منتظر مرور)</h2>
+        <p className="nb-q">جمله‌ای که نگه داشته‌ای اینجا می‌آید، با یک واژهٔ ____ .</p>
+        <button type="button" className="nb-btn nb-primary" tabIndex={-1}>نشان بده</button>
+      </section>
+      <section>
+        <h2 className="nb-h2">همهٔ خط‌ها ({fa(3)})</h2>
+        <ul className="nb-list">
+          {[1, 2, 3].map((i) => <li key={i} className="nb-item"><blockquote>جمله‌ای که از یک صفحه نگه داشته‌ای.</blockquote><span className="nb-src">از: صفحه‌ای که خوانده‌ای</span></li>)}
+        </ul>
+      </section>
+    </>
   )
 }

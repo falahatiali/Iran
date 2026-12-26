@@ -4,12 +4,30 @@ import { createPortal } from 'react-dom'
 import { GHAZAL_COUNT } from '../../../data/library/hafez/paths'
 import { divan } from '../../../data/library/hafez/repository'
 import { fa } from './num'
+import { FAL, FAL_GUEST_KEY } from '../../../lib/gates'
+import { isoDate, tehranToday } from '../../../lib/daily/calendar'
+import { logStep } from '../../../lib/featureSteps'
+import { logFal } from '../../../server/membershipApi'
+import { mutate } from '../../comments/call'
+import { useSession } from '../../comments/session'
+import { MemberWall, useWalled } from '../../join/MemberGate'
 import './fal.css'
 
 /** The tradition's own words, said before the book is opened. */
 const PRAYER = ['ای حافظ شیرازی،', 'تو محرم هر رازی،', 'تو را به خدا و به خاک پاکت سوگند،', 'هر آنچه صلاح من است، برایم بیاور.']
 
 type Stage = 'prayer' | 'spin' | 'reveal'
+
+/** a guest's draws of today, kept in the browser only: { day, n } */
+function guestDrawsToday(): number {
+  try {
+    const v = JSON.parse(localStorage.getItem(FAL_GUEST_KEY) ?? 'null') as { day?: string; n?: number } | null
+    return v && v.day === isoDate(tehranToday()) && typeof v.n === 'number' ? v.n : 0
+  } catch { return 0 }
+}
+function countGuestDraw() {
+  try { localStorage.setItem(FAL_GUEST_KEY, JSON.stringify({ day: isoDate(tehranToday()), n: guestDrawsToday() + 1 })) } catch { /* private mode */ }
+}
 
 function pickGhazal() {
   const a = new Uint32Array(1)
@@ -46,6 +64,10 @@ function FalRitual({ onClose }: { onClose: () => void }) {
   const [pick, setPick] = useState<{ n: number; first: readonly [string, string] } | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const timers = useRef<number[]>([])
+  const { me } = useSession()
+  // «دفتر فال» closed to guests (lib/gates.ts): a guest has one fal a day; the next one is for members
+  const walled = useWalled('fal-diary')
+  const [spent] = useState(() => guestDrawsToday() >= FAL.guestPerDay)
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -64,6 +86,9 @@ function FalRitual({ onClose }: { onClose: () => void }) {
   const draw = async () => {
     setStage('spin')
     const n = pickGhazal()
+    if (me) void mutate(logFal, { ghazal: n })
+    else countGuestDraw()
+    logStep('fal', 'draw', { member: !!me })
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let firsts: readonly (readonly [string, string])[] = []
     let chosen: readonly [string, string] = ['', '']
@@ -113,7 +138,13 @@ function FalRitual({ onClose }: { onClose: () => void }) {
       <button ref={closeRef} type="button" className="fal-close" onClick={onClose} aria-label="بستن">×</button>
       <div className="fal-stars" aria-hidden="true" />
       <div className="fal-card">
-        {stage === 'prayer' && (
+        {stage === 'prayer' && walled && spent && (
+          <>
+            <p className="fal-k">فال امروزت را گرفته‌ای</p>
+            <MemberWall id="fal-diary" />
+          </>
+        )}
+        {stage === 'prayer' && !(walled && spent) && (
           <>
             <p className="fal-k">پیش از فال</p>
             <div className="fal-prayer">

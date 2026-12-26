@@ -1,0 +1,16 @@
+/* HTTP edge of «ویژهٔ اعضا»: the admin's switches and a member's «دفتر فال». Every call depends on the session, so
+ * every call is a POST (cacheSafety.test.ts). The doors' state itself travels with `getMe`. Rules: ./membership/service.ts. */
+import { createServerFn } from '@tanstack/react-start'
+import { checkCsrf, current, guard, signedIn, v } from './http'
+
+export const adminGates = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.adminGates(await current(s))))
+
+export const adminSetGate = createServerFn({ method: 'POST' })
+  .validator(v<{ id: string; enabled: boolean }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.adminSetGate(await current(s), data.id, data.enabled) }))
+
+export const logFal = createServerFn({ method: 'POST' })
+  .validator(v<{ ghazal: number }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.logFal(await signedIn(s), data.ghazal) }))
+
+export const getFalDiary = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.falDiary(await signedIn(s))))
