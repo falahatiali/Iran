@@ -12,6 +12,8 @@ import { CLARITY_ID, clarityEnabled } from '../lib/clarity'
 import { installEngagement } from '../lib/engagement'
 import { ConsentBanner } from '../components/ConsentBanner'
 import { ReadingTracker } from '../components/progress/ReadingTracker'
+import { LIST_STOPS } from '../lib/home/pathIds'
+import { readableKind } from '../lib/progress/reading'
 import { JourneyTracker } from '../components/journey/JourneyTracker'
 import { PassportTracker } from '../components/passport/PassportTracker'
 import { MedalCeremony } from '../components/medals/MedalCeremony'
@@ -29,6 +31,8 @@ installReducedMotion()
 // Comments load after the page is interactive and never block first paint.
 const CommentsRoot = lazy(() => import('../components/comments/CommentsRoot'))
 // The reading settings button is not needed for the first paint (the boot script already applied the settings).
+// The caravan's strip and arrival card: only on pages that can be a stop, and only once the page is idle.
+const CaravanCompanion = lazy(() => import('../components/caravan/CaravanCompanion'))
 const ReadingTool = lazy(() => import('../components/ReadingTool').then((m) => ({ default: m.ReadingTool })))
 
 export const Route = createRootRoute({
@@ -151,7 +155,7 @@ function RootLayout() {
     <>
       <TelegramBridge />
       <Header />
-      <main id="main"><Outlet /><ClientComments /></main>
+      <main id="main"><Outlet /><IdleCaravan /><ClientComments /></main>
       <Footer />
       <BackToTop />
       <IdleReadingTool locale={isEn ? 'en' : 'fa'} />
@@ -211,6 +215,12 @@ function ClientComments() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const ready = useIdle()
   return ready && !NO_COMMENTS.has(pathname) && !NO_COMMENTS_UNDER.some((p) => pathname.startsWith(p)) ? <Suspense fallback={null}><CommentsRoot /></Suspense> : null
+}
+
+function IdleCaravan() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname.replace(/\/+$/, '') || '/' })
+  const ready = useIdle()
+  return ready && (readableKind(pathname) || LIST_STOPS.includes(pathname)) ? <Suspense fallback={null}><CaravanCompanion /></Suspense> : null
 }
 
 function IdleReadingTool({ locale }: { locale: 'fa' | 'en' }) {

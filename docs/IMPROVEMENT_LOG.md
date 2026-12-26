@@ -3,6 +3,20 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-26 — The caravan on every page: the strip, the arrival, the fire lit by reading (branch, not merged)
+
+**Done in this pass**
+
+- `src/components/caravan/CaravanCompanion.tsx` (loaded when the page is idle, only on reading pages and list stops): a slim strip hung under the header on a stop of the reader's path («منزل ۲ از ۹», filling as the page is read, sealed half-way down, the next stop one tap away, can be put away for the sitting), and a card at the end of the page: the arrival with its seal, the road in dots, the next stop and the days of the fire. Another reading page points back to the road; a reader with no path is invited on a page that is a stop and can set out there.
+- `src/lib/home/companion.ts`: the rules, pure. Today's fire is now lit by reading any page (before, only by opening the home page); a list stop counts once the reader stayed on it. A passer-by with no caravan is never turned into a traveller.
+- Steps `caravan` / `join`, `arrive`, `next`, `road-end` are logged for the admin (`src/lib/funnels.ts`).
+- The night camp on the home page is untouched.
+
+**Verified**: unit tests (`src/lib/home/companion.test.ts`, 6) and the whole unit suite; in the browser on phone and desktop `e2e/caravan-companion.spec.ts` together with `e2e/home.spec.ts` and `e2e/caravan-account.spec.ts` (38 passed); lint, typecheck, Persian check.
+
+**Not verified**: the full e2e suite; the strip on every kind of page (seen on ruler pages).
+
+
 ## 2026-12-26 — Monitoring and tracing: OpenObserve, Vector, traces, metrics, alerts (branch, not merged)
 
 **Done in this pass**

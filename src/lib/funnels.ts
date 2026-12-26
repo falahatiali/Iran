@@ -27,6 +27,7 @@ export const FUNNELS: Record<string, Funnel> = {
   'rah-khun': { label: 'راه خون', path: ['start', 'reveal', 'win'] },
   moshaereh: { label: 'مشاعرهٔ زنده', path: [] },
   morris: { label: 'دوز دوازده‌سنگه', path: [] },
+  caravan: { label: 'کاروان در صفحه‌ها', path: ['join', 'arrive', 'next', 'road-end'] },
   houses: { label: 'هفت خاندان بزرگ', path: ['open', 'house', 'read-end'] },
 }
 
@@ -35,6 +36,7 @@ const STEP_LABEL: Record<string, string> = {
   guess: 'حدس زدن', win: 'برد', reveal: 'گشودن', posted: 'ثبت شد', 'signed-in': 'وارد شد', 'save-image': 'ذخیرهٔ تصویر', 'copy-link': 'رونوشت پیوند',
   'pick-verse': 'گزیدن بیت', 'pick-design': 'گزیدن طرح', 'name-set': 'نوشتن نام', 'first-mark': 'نخستین نشان', 'pick-year': 'گزیدن سال', next: 'برگ بعد',
   'event-open': 'باز کردن رویداد', 'need-sign-in': 'نیاز به ورود', 'verify-sent': 'نامهٔ تأیید فرستاده شد', failed: 'ناموفق', 'solo-start': 'بازی تک‌نفره',
+  join: 'همراه شدن با کاروان', arrive: 'رسیدن به منزل', 'road-end': 'پایان راه',
   house: 'باز کردن یک خاندان', 'read-end': 'خواندن تا پایان',
 }
 
