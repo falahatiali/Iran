@@ -4,6 +4,7 @@ import { memoryStorage } from '../comments/storage/memory'
 import type { SessionUser } from '../comments/service'
 import { AppError } from '../comments/errors'
 import { FAL } from '../../lib/gates'
+import { noteId } from '../../lib/notebook/notebook'
 import { membershipService } from './service'
 
 async function setup() {
@@ -48,4 +49,27 @@ test('a member\'s fal goes into the diary, newest first; a guest has none; the d
   for (let i = 0; i < FAL.perDay; i++) { tick(10); await svc.logFal(reader, 1 + i) }
   assert.equal((await svc.logFal(reader, 5)).saved, false)
   assert.equal((await svc.falDiary(reader)).draws.length, FAL.perDay)
+})
+
+test('the notebook joins the account: union, the later review wins, a removal travels, a guest has none', async () => {
+  const { svc, reader, tick } = await setup()
+  const T = Date.UTC(2026, 11, 26)
+  const mk = (path: string, text: string, at: number, step = 0) => ({ id: noteId(path, text), path, title: 'صفحه', text, at, step, last: at })
+  const a = mk('/king/cyrus-ii', 'جمله‌ای که از صفحهٔ نخست نگه داشته شد.', T - 5000)
+  const b = mk('/dynasty/medes', 'جمله‌ای که از صفحهٔ دوم نگه داشته شد.', T - 4000)
+  assert.equal(await code(svc.syncNotebook(null, { notes: [a], gone: {} })), 'unauthorized')
+  assert.deepEqual((await svc.syncNotebook(reader, { notes: [a], gone: {} })).notes.map((n) => n.path), ['/king/cyrus-ii'])
+  // a second browser brings its own note and gets both
+  assert.deepEqual((await svc.syncNotebook(reader, { notes: [b], gone: {} })).notes.map((n) => n.path), ['/dynasty/medes', '/king/cyrus-ii'])
+  // a forged note (id does not match its words) and a foreign path are dropped
+  assert.equal((await svc.syncNotebook(reader, { notes: [{ ...a, id: 'forged' }, { ...b, path: '//evil.example' }], gone: {} })).notes.length, 2)
+  // reviewed in one browser: the step travels
+  tick(1000)
+  assert.equal((await svc.syncNotebook(reader, { notes: [{ ...a, step: 1, last: T + 500 }], gone: {} })).notes.find((n) => n.id === a.id)?.step, 1)
+  // removed in one browser: gone for the other, even if it still sends its old copy
+  tick(1000)
+  assert.deepEqual((await svc.syncNotebook(reader, { notes: [], gone: { [b.id]: T + 1500 } })).notes.map((n) => n.id), [a.id])
+  assert.deepEqual((await svc.syncNotebook(reader, { notes: [b], gone: {} })).notes.map((n) => n.id), [a.id])
+  // an empty call only reads
+  assert.equal((await svc.syncNotebook(reader, {})).notes.length, 1)
 })

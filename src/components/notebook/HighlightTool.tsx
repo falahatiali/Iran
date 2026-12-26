@@ -3,7 +3,7 @@ import { MAX_LEN, MIN_LEN, NOTEBOOK_KEY, addNote, parseNotebook } from '../../li
 import './notebook.css'
 
 /** A small bar that appears while a reader has words selected inside the page's article: «خط بکش» keeps them in
- * «دفتر من». Nothing is sent anywhere. Mount it once on a page that has an `<article>`. */
+ * «دفتر من». For a guest nothing is sent anywhere; a member's notes join the account (./sync). Mount it once on a page that has an `<article>`. */
 export function HighlightTool({ title }: { title: string }) {
   const [text, setText] = useState('')
   const [done, setDone] = useState(false)
@@ -25,6 +25,7 @@ export function HighlightTool({ title }: { title: string }) {
   const keep = () => {
     const next = addNote(parseNotebook(localStorage.getItem(NOTEBOOK_KEY)), window.location.pathname, title, text, Date.now())
     localStorage.setItem(NOTEBOOK_KEY, JSON.stringify(next))
+    void import('./sync').then((m) => m.notebookChanged()).catch(() => {})
     setDone(true)
   }
   return (

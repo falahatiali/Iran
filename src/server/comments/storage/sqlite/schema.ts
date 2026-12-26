@@ -913,4 +913,20 @@ CREATE TABLE IF NOT EXISTS health_samples (
   pg_size INTEGER
 )`,
   },
+  {
+    // «دفتر من» on the account: underlined sentences, and the marks of removed ones. Additive (blue/green safe).
+    version: 'c0046_notebook',
+    up: `CREATE TABLE IF NOT EXISTS notebook_notes (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  note_id TEXT NOT NULL,
+  path TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  step INTEGER NOT NULL DEFAULT 0,
+  last INTEGER NOT NULL,
+  gone INTEGER,
+  PRIMARY KEY (user_id, note_id)
+)`,
+  },
 ]

@@ -28,6 +28,7 @@ export function memoryStorage(): Storage {
   const games = new Map<number, Map<string, GameDay>>()
   const gateRows = new Map<string, import('../types').GateRow>()
   const falDraws = new Map<number, { ghazal: number; at: number }[]>()
+  const notebooks = new Map<number, Map<string, import('../types').NotebookRow>>()
   const ganjPlayers = new Map<number, GanjPlayer>()
   const ganjStages = new Map<number, Map<number, GanjStage>>()
   const ganjAttempts: GanjAttempt[] = []
@@ -147,6 +148,7 @@ export function memoryStorage(): Storage {
         for (let i = contributions.length - 1; i >= 0; i--) if (contributions[i].userId === id) contributions.splice(i, 1)
         games.delete(id)
         falDraws.delete(id)
+        notebooks.delete(id)
         for (const g of gateRows.values()) if (g.updatedBy === id) g.updatedBy = null
         ganjPlayers.delete(id)
         ganjStages.delete(id)
@@ -460,6 +462,16 @@ export function memoryStorage(): Storage {
     gates: {
       async all() { return [...gateRows.values()].map((g) => ({ ...g })).sort((a, b) => (a.id < b.id ? -1 : 1)) },
       async set(g) { gateRows.set(g.id, { ...g }) },
+    },
+    notebook: {
+      async list(userId) { return [...(notebooks.get(userId)?.values() ?? [])].map((n) => ({ ...n })).sort((a, b) => b.at - a.at || (a.id < b.id ? -1 : 1)) },
+      async put(userId, rows) {
+        if (!users.has(userId)) return
+        const m = notebooks.get(userId) ?? new Map<string, import('../types').NotebookRow>()
+        for (const n of rows) m.set(n.id, { ...n })
+        notebooks.set(userId, m)
+      },
+      async prune(userId, before) { const m = notebooks.get(userId); if (m) for (const [k, n] of m) if (n.gone != null && n.gone < before) m.delete(k) },
     },
     fal: {
       async add(userId, ghazal, at) { if (users.has(userId)) falDraws.set(userId, [...(falDraws.get(userId) ?? []), { ghazal, at }]) },

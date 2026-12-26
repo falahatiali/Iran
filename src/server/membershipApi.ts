@@ -14,3 +14,8 @@ export const logFal = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.logFal(await signedIn(s), data.ghazal) }))
 
 export const getFalDiary = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.falDiary(await signedIn(s))))
+
+/** «دفتر من»: this browser's notes and removal marks joined with the account's. */
+export const syncNotebook = createServerFn({ method: 'POST' })
+  .validator(v<{ notes: unknown[]; gone: Record<string, number> }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.syncNotebook(await signedIn(s), data) }))

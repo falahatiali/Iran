@@ -237,3 +237,7 @@ The tables `admin_roles` and `admin_audit` are created by `c0032_admin_roles` in
 | End to end (Playwright, Pixel 7 and desktop, the shared `playwright.config.ts` and `e2e/fixtures.ts`; `e2e/accounts.ts` starts one extra server per worker with the console mail transport): register → verify (mail read from the console transport) → login → forgot/reset → change password → panel → favorites → comment create/edit/delete → profile | `e2e/journey.spec.ts` | `npm run e2e` (after `npm run build`) |
 
 There is no PostgreSQL adapter for comments and accounts (the store is SQLite/libSQL), so the API tests run on SQLite and the in-memory adapter.
+
+## «دفتر من» on the account
+
+A guest's notebook lives in the browser (`iiraan-notebook`). For a member it is joined with the account on sign-in and after each change (`src/components/notebook/sync.ts` → `syncNotebook`), and cleared from the browser on sign-out. The joining rules are in `src/lib/notebook/sync.ts`; the rows are in `notebook_notes` and go with the account when it is deleted.

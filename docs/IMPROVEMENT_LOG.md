@@ -3,6 +3,18 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-26 — Membership, step 2: «دفتر من» on the account (branch, not merged)
+
+**Done in this pass**
+
+- A member's underlined sentences now live on the account (table `notebook_notes`, migration `c0046_notebook`, additive; SQLite and PostgreSQL). On sign-in the browser's notes join the account's and the account's come back; a change is sent a few seconds later; on sign-out the browser's copy is cleared. A guest's notebook stays in the browser as before and nothing is sent.
+- The rules are pure (`src/lib/notebook/sync.ts`): the later review wins, a removal leaves a mark so the line does not come back from another browser (marks are forgotten after 180 days), newest 300 lines are kept. A note whose id does not match its path and words is dropped.
+- Server: `syncNotebook` in `src/server/membership/service.ts` (POST, CSRF, signed-in only, 120 writes an hour). Browser: `src/components/notebook/sync.ts`, started beside the games' sync.
+- The page says where the notebook is kept: in this browser for a guest, on the account for a member.
+- Tests: `src/lib/notebook/sync.test.ts`, the service test, the storage contract (three adapters), `e2e/notebook-account.spec.ts` (two browsers).
+
+**Not built yet from the step-2 list**: the weekly special piece, «از راوی بپرس».
+
 ## 2026-12-26 — Membership, step 2: «ویژهٔ اعضا» wall, admin switches, «دفتر فال» (branch, not merged)
 
 **Done in this pass**

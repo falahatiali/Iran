@@ -556,6 +556,19 @@ for (const driver of DRIVERS) {
     assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
   })
 
+  test(`[${driver}] notebook: rows are written over by id, removal marks are pruned, and all go with the account`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('nb@example.com', 10)
+    const row = (id: string, at: number, gone: number | null = null) => ({ id, path: '/king/cyrus-ii', title: 'کوروش', text: 'جمله‌ای که نگه داشته شد.', at, step: 0, last: at, gone })
+    await db.notebook.put(u.id, [row('a', 100), row('b', 200), row('c', 50, 60)])
+    await db.notebook.put(u.id, [{ ...row('a', 100), step: 2, last: 300 }])
+    assert.deepEqual((await db.notebook.list(u.id)).map((n) => [n.id, n.step, n.gone]), [['b', 0, null], ['a', 2, null], ['c', 0, 60]])
+    await db.notebook.prune(u.id, 61)
+    assert.deepEqual((await db.notebook.list(u.id)).map((n) => n.id), ['b', 'a'])
+    await db.users.delete(u.id)
+    assert.deepEqual(await db.notebook.list(u.id), [])
+  })
+
   test(`[${driver}] secrets: first writer wins`, async () => {
     const db = await fresh(driver)
     assert.equal(await db.secrets.getOrCreate('auth', 'one'), 'one')

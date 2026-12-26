@@ -424,6 +424,7 @@ export interface Storage {
   games: GamesRepository
   gates: GateRepository
   fal: FalRepository
+  notebook: NotebookRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -598,6 +599,16 @@ export interface FalRepository {
   countSince(userId: number, since: number): Promise<number>
   /** keeps the newest `keep` draws of a reader */
   trim(userId: number, keep: number): Promise<void>
+}
+
+/* «دفتر من» on the account: the reader's underlined sentences and the marks of removed ones (lib/notebook/sync.ts). */
+export interface NotebookRow { id: string; path: string; title: string; text: string; at: number; step: number; last: number; gone: number | null }
+export interface NotebookRepository {
+  list(userId: number): Promise<NotebookRow[]>
+  /** writes each row over the one with the same id */
+  put(userId: number, rows: NotebookRow[]): Promise<void>
+  /** forgets removal marks older than `before` */
+  prune(userId: number, before: number): Promise<void>
 }
 
 export interface GamesRepository {

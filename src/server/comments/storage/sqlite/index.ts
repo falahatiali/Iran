@@ -562,6 +562,21 @@ export function sqliteStorage(db: Store): Storage {
                       ON CONFLICT (id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at, updated_by = excluded.updated_by`, [g.id, g.enabled ? 1 : 0, g.updatedAt, g.updatedBy])
       },
     },
+    notebook: {
+      async list(userId) {
+        return (await db.all<Row>('SELECT note_id, path, title, body, at, step, last, gone FROM notebook_notes WHERE user_id = ? ORDER BY at DESC, note_id', [userId]))
+          .map((r) => ({ id: String(r.note_id), path: String(r.path), title: String(r.title), text: String(r.body), at: Number(r.at), step: Number(r.step), last: Number(r.last), gone: r.gone == null ? null : Number(r.gone) }))
+      },
+      async put(userId, rows) {
+        if (!rows.length) return
+        await db.tx(rows.map((n) => ({
+          sql: `INSERT INTO notebook_notes (user_id, note_id, path, title, body, at, step, last, gone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT (user_id, note_id) DO UPDATE SET path = excluded.path, title = excluded.title, body = excluded.body, at = excluded.at, step = excluded.step, last = excluded.last, gone = excluded.gone`,
+          args: [userId, n.id, n.path, n.title, n.text, n.at, n.step, n.last, n.gone],
+        })))
+      },
+      async prune(userId, before) { await db.run('DELETE FROM notebook_notes WHERE user_id = ? AND gone IS NOT NULL AND gone < ?', [userId, before]) },
+    },
     fal: {
       async add(userId, ghazal, at) { await db.run('INSERT INTO fal_draws (user_id, ghazal, at) VALUES (?, ?, ?)', [userId, ghazal, at]) },
       async list(userId, limit) {

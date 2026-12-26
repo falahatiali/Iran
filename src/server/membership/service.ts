@@ -7,14 +7,16 @@ import type { AccountContext } from '../accounts/context'
 import { needPermission } from '../accounts/staff'
 import { FAL, GATES, GATE_IDS, isGateId, resolveGates, type FalDraw, type GateId, type GateState } from '../../lib/gates'
 import { GHAZAL_COUNT } from '../../data/library/hafez/paths'
+import type { Note } from '../../lib/notebook/notebook'
+import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
 const CACHE_MS = 15_000
 const DAY = 86_400_000
 
 export interface AdminGate { id: GateId; label: string; where: string; pitch: string; enabled: boolean; defaultOn: boolean; updatedAt: number | null }
 
-export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'>) {
-  const { db, now } = ctx
+export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>>) {
+  const { db, now, rl } = ctx
   let cached: { at: number; state: GateState } | null = null
   async function gateStates(): Promise<GateState> {
     const t = now()
@@ -49,6 +51,31 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'>) {
       await db.fal.add(user.id, rawGhazal, t)
       await db.fal.trim(user.id, FAL.keep)
       return { saved: true }
+    },
+
+    /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account
+     * holds now. Idempotent. Untrusted input is cleaned first (lib/notebook/sync.ts). */
+    async syncNotebook(user: SessionUser | null, raw: unknown): Promise<{ notes: Note[] }> {
+      if (!user) throw new AppError('unauthorized')
+      const r = (raw && typeof raw === 'object' ? raw : {}) as { notes?: unknown; gone?: unknown }
+      const t = now()
+      const notes = (Array.isArray(r.notes) ? r.notes.slice(0, NOTEBOOK_SYNC.keep) : []).flatMap((n) => { const c = cleanNote(n, t); return c ? [c] : [] })
+      const gone = cleanGone(r.gone, t)
+      const held = await db.notebook.list(user.id)
+      if (!notes.length && !Object.keys(gone).length) return { notes: liveNotes(held) }
+      if (rl) {
+        const bucket = `notebook:user:${user.id}`
+        if (await rl.exceeded(bucket, NOTEBOOK_SYNC.rate, 3_600_000)) throw new AppError('too_many_requests', { retryAfter: 600 })
+        await rl.hit(bucket)
+      }
+      const merged = mergeNotebook(held, notes, gone)
+      const before = new Map(held.map((n) => [n.id, JSON.stringify(n)]))
+      // only the newest notes are kept; the rest are marked removed, so the cap holds on every browser
+      const keep = new Set(liveNotes(merged).map((n) => n.id))
+      const final = merged.map((n) => (n.gone == null && !keep.has(n.id) ? { ...n, gone: t } : n))
+      await db.notebook.put(user.id, final.filter((n) => before.get(n.id) !== JSON.stringify(n)))
+      await db.notebook.prune(user.id, t - NOTEBOOK_SYNC.goneDays * DAY)
+      return { notes: liveNotes(final) }
     },
 
     async falDiary(user: SessionUser | null): Promise<{ draws: FalDraw[] }> {
