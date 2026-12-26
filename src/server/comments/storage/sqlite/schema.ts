@@ -929,4 +929,18 @@ CREATE TABLE IF NOT EXISTS health_samples (
   PRIMARY KEY (user_id, note_id)
 )`,
   },
+  {
+    // «از راوی بپرس»: members' questions (the day's cap, and what readers look for). Additive (blue/green safe).
+    version: 'c0047_narrator',
+    up: `CREATE TABLE IF NOT EXISTS narrator_questions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  question TEXT NOT NULL,
+  hits INTEGER NOT NULL,
+  top TEXT,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_narrator_questions_user ON narrator_questions (user_id, at);
+CREATE INDEX IF NOT EXISTS idx_narrator_questions_at ON narrator_questions (at)`,
+  },
 ]

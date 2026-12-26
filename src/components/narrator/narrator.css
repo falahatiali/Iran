@@ -1,0 +1,20 @@
+/* «از راوی بپرس»: a question box and the passages the narrator reads, in the site's night colours. */
+.nr-kicker { font-size: .85rem; font-weight: 800; letter-spacing: .04em; color: var(--color-gold); }
+.nr-h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 900; line-height: 1.6; text-wrap: balance; margin-block: .35rem .75rem; }
+.nr-lead { line-height: 2.1; color: rgb(246 239 225 / .88); max-inline-size: 42rem; }
+.nr-form { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.5rem .75rem; }
+.nr-input { flex: 1 1 14rem; min-block-size: 3rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .5); background: rgb(246 239 225 / .06); color: #f6efe1; font: inherit; }
+.nr-input::placeholder { color: rgb(246 239 225 / .5); }
+.nr-input:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
+.nr-btn { min-block-size: 3rem; padding-inline: 1.4rem; border-radius: 999px; border: 1px solid var(--color-gold); background: var(--color-gold); color: var(--color-night); font: inherit; font-weight: 800; cursor: pointer; }
+.nr-btn:disabled { opacity: .6; cursor: default; }
+.nr-tries { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.nr-try { min-block-size: 2.75rem; padding-inline: .9rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .22); background: transparent; color: rgb(246 239 225 / .85); font: inherit; font-size: .9rem; cursor: pointer; }
+.nr-try:hover, .nr-try:focus-visible { border-color: var(--color-gold-bright); color: var(--color-gold-bright); }
+.nr-note { font-size: .88rem; line-height: 1.9; color: rgb(246 239 225 / .7); }
+.nr-answers { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; }
+.nr-answer { padding: 1.1rem 1.3rem; border-radius: 1.1rem; border: 1px solid rgb(246 239 225 / .14); display: grid; gap: .6rem; }
+.nr-answer blockquote { margin: 0; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(217 180 90 / .6); line-height: 2.1; color: rgb(246 239 225 / .92); }
+.nr-from { font-size: .88rem; color: rgb(246 239 225 / .7); }
+.nr-from a { color: var(--color-gold-bright); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; padding-block: .4rem; display: inline-block; }
+.nr-status { min-block-size: 1.6rem; margin-block-start: 1rem; line-height: 2; color: rgb(246 239 225 / .85); }

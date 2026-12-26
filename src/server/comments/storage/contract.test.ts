@@ -556,6 +556,21 @@ for (const driver of DRIVERS) {
     assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
   })
 
+  test(`[${driver}] narrator: questions are counted per reader, listed newest first without names, trimmed, and go with the account`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('ask@example.com', 10)
+    const v = await db.users.ensure('ask2@example.com', 10)
+    await db.narrator.add(u.id, { question: 'کوروش چگونه مرد؟', hits: 3, top: '/king/cyrus-ii#death', at: 100 })
+    await db.narrator.add(u.id, { question: 'پرسشی بی‌پاسخ', hits: 0, top: null, at: 200 })
+    await db.narrator.add(v.id, { question: 'پایتخت مادها', hits: 1, top: '/dynasty/medes', at: 300 })
+    assert.equal(await db.narrator.countSince(u.id, 150), 1)
+    assert.deepEqual((await db.narrator.recent(10)).map((q) => [q.question, q.hits, q.top]), [['پایتخت مادها', 1, '/dynasty/medes'], ['پرسشی بی‌پاسخ', 0, null], ['کوروش چگونه مرد؟', 3, '/king/cyrus-ii#death']])
+    await db.narrator.trim(2)
+    assert.equal((await db.narrator.recent(10)).length, 2)
+    await db.users.delete(v.id)
+    assert.deepEqual((await db.narrator.recent(10)).map((q) => q.question), ['پرسشی بی‌پاسخ'])
+  })
+
   test(`[${driver}] notebook: rows are written over by id, removal marks are pruned, and all go with the account`, async () => {
     const db = await fresh(driver)
     const u = await db.users.ensure('nb@example.com', 10)

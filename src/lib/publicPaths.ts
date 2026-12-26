@@ -150,6 +150,8 @@ export const PRIVATE_PATHS: readonly string[] = [
   '/ganjnameh/rah', '/admin/ganjnameh', '/admin/gates',
   // «پروندهٔ هفته»: answered at request time, because a piece opens to everyone by the calendar (lib/weekly.ts)
   '/weekly',
+  // «از راوی بپرس»: a member's own questions (lib/narrator.ts)
+  '/ask',
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */

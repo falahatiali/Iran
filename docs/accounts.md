@@ -245,3 +245,7 @@ A guest's notebook lives in the browser (`iiraan-notebook`). For a member it is 
 ## «پروندهٔ هفته»
 
 `/weekly`: a piece is members-only for its first seven days (door `weekly-early`), then public. To add one, put it at the top of `WEEKLY_PIECES` in `src/server/weekly/pieces.ts` with its `release` day (Tehran). A piece dated in the future does not exist for anyone until that day. Never import that file from a component.
+
+## «از راوی بپرس»
+
+`/ask` (door `narrator`): answers are passages of the site's own pages, never composed text (`src/lib/narrator.ts`, corpus in `src/server/narrator/corpus.ts`). Members' questions are kept in `narrator_questions` for the day's cap and the admin's list on `/admin/gates`; they go with the account when it is deleted.

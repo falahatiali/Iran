@@ -33,6 +33,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/following', label: 'دنبال‌شده‌ها', hint: 'سالگردها در تقویم شما' },
       { href: '/journeys', label: 'سفرها', hint: 'مسیرهای خواندن' },
       { href: '/weekly', label: 'پروندهٔ هفته', hint: 'هر هفته یک پرونده؛ اعضا یک هفته زودتر' },
+      { href: '/ask', label: 'از راوی بپرس', hint: 'پاسخ پرسشت از متن‌های خود سایت' },
       { href: '/notebook', label: 'دفتر من', hint: 'جمله‌های خط‌کشیده و مرور' },
       { href: '/dilemma', label: 'دوراهی تاریخ', hint: 'جای فرمانروا بنشین' },
       { href: '/atlas', label: 'اطلس زمان', hint: 'ایران در هر سال، و شهر تو' },

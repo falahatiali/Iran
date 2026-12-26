@@ -562,6 +562,18 @@ export function sqliteStorage(db: Store): Storage {
                       ON CONFLICT (id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at, updated_by = excluded.updated_by`, [g.id, g.enabled ? 1 : 0, g.updatedAt, g.updatedBy])
       },
     },
+    narrator: {
+      async add(userId, a) { await db.run('INSERT INTO narrator_questions (user_id, question, hits, top, at) VALUES (?, ?, ?, ?, ?)', [userId, a.question, a.hits, a.top, a.at]) },
+      async countSince(userId, since) {
+        const r = await db.get<Row>('SELECT COUNT(*) AS n FROM narrator_questions WHERE user_id = ? AND at >= ?', [userId, since])
+        return Number(r?.n ?? 0)
+      },
+      async recent(limit) {
+        return (await db.all<Row>('SELECT question, hits, top, at FROM narrator_questions ORDER BY at DESC, id DESC LIMIT ?', [limit]))
+          .map((r) => ({ question: String(r.question), hits: Number(r.hits), top: r.top == null ? null : String(r.top), at: Number(r.at) }))
+      },
+      async trim(keep) { await db.run('DELETE FROM narrator_questions WHERE id NOT IN (SELECT id FROM narrator_questions ORDER BY at DESC, id DESC LIMIT ?)', [keep]) },
+    },
     notebook: {
       async list(userId) {
         return (await db.all<Row>('SELECT note_id, path, title, body, at, step, last, gone FROM notebook_notes WHERE user_id = ? ORDER BY at DESC, note_id', [userId]))

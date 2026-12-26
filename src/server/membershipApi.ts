@@ -19,3 +19,10 @@ export const getFalDiary = createServerFn({ method: 'POST' }).handler(async () =
 export const syncNotebook = createServerFn({ method: 'POST' })
   .validator(v<{ notes: unknown[]; gone: Record<string, number> }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.syncNotebook(await signedIn(s), data) }))
+
+/** «از راوی بپرس»: passages of the site's own texts that fit the question. */
+export const askNarrator = createServerFn({ method: 'POST' })
+  .validator(v<{ question: string }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.askNarrator(await current(s), data.question) }))
+
+export const adminNarrator = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.adminNarrator(await current(s))))

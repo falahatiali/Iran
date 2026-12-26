@@ -14,3 +14,9 @@
 @media (prefers-reduced-motion: reduce) { .adm-switch i, .adm-switch i::after { transition: none; } }
 .adm-gates-lede { margin-block-start: .4rem; line-height: 1.9; opacity: .8; max-inline-size: 48rem; }
 .adm-gates-error { color: #f87171; font-weight: 700; }
+
+/* what members asked the narrator; a question that found nothing stands out, since it names a missing page */
+.adm-asks { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.adm-asks li { display: grid; gap: .15rem; padding: .6rem .8rem; border-radius: .6rem; border: 1px solid rgb(127 127 127 / .25); }
+.adm-asks li[data-empty] { border-color: #c98a1a; }
+.adm-asks small { opacity: .75; }

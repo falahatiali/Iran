@@ -116,6 +116,7 @@ const ME: NavGroup = {
       page('/following'),
       page('/journeys'),
       page('/weekly'),
+      page('/ask'),
       page('/notebook'),
       page('/pocket'),
       page('/medals'),

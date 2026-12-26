@@ -28,6 +28,7 @@ export function memoryStorage(): Storage {
   const games = new Map<number, Map<string, GameDay>>()
   const gateRows = new Map<string, import('../types').GateRow>()
   const falDraws = new Map<number, { ghazal: number; at: number }[]>()
+  let narratorAsks: (import('../types').NarratorAsk & { userId: number })[] = []
   const notebooks = new Map<number, Map<string, import('../types').NotebookRow>>()
   const ganjPlayers = new Map<number, GanjPlayer>()
   const ganjStages = new Map<number, Map<number, GanjStage>>()
@@ -149,6 +150,7 @@ export function memoryStorage(): Storage {
         games.delete(id)
         falDraws.delete(id)
         notebooks.delete(id)
+        narratorAsks = narratorAsks.filter((a) => a.userId !== id)
         for (const g of gateRows.values()) if (g.updatedBy === id) g.updatedBy = null
         ganjPlayers.delete(id)
         ganjStages.delete(id)
@@ -462,6 +464,12 @@ export function memoryStorage(): Storage {
     gates: {
       async all() { return [...gateRows.values()].map((g) => ({ ...g })).sort((a, b) => (a.id < b.id ? -1 : 1)) },
       async set(g) { gateRows.set(g.id, { ...g }) },
+    },
+    narrator: {
+      async add(userId, a) { if (users.has(userId)) narratorAsks.push({ ...a, userId }) },
+      async countSince(userId, since) { return narratorAsks.filter((a) => a.userId === userId && a.at >= since).length },
+      async recent(limit) { return narratorAsks.map((a, i) => ({ a, i })).sort((x, y) => y.a.at - x.a.at || y.i - x.i).slice(0, limit).map(({ a }) => ({ question: a.question, hits: a.hits, top: a.top, at: a.at })) },
+      async trim(keep) { narratorAsks = narratorAsks.map((a, i) => ({ a, i })).sort((x, y) => x.a.at - y.a.at || x.i - y.i).slice(-keep).map(({ a }) => a) },
     },
     notebook: {
       async list(userId) { return [...(notebooks.get(userId)?.values() ?? [])].map((n) => ({ ...n })).sort((a, b) => b.at - a.at || (a.id < b.id ? -1 : 1)) },

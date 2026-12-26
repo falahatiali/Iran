@@ -425,6 +425,7 @@ export interface Storage {
   gates: GateRepository
   fal: FalRepository
   notebook: NotebookRepository
+  narrator: NarratorRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -609,6 +610,17 @@ export interface NotebookRepository {
   put(userId: number, rows: NotebookRow[]): Promise<void>
   /** forgets removal marks older than `before` */
   prune(userId: number, before: number): Promise<void>
+}
+
+/* «از راوی بپرس»: what members asked, for the day's cap and for the admin to see what readers look for. */
+export interface NarratorAsk { question: string; hits: number; top: string | null; at: number }
+export interface NarratorRepository {
+  add(userId: number, ask: NarratorAsk): Promise<void>
+  countSince(userId: number, since: number): Promise<number>
+  /** the newest questions of all members, without who asked */
+  recent(limit: number): Promise<NarratorAsk[]>
+  /** keeps the newest `keep` questions of the whole site */
+  trim(keep: number): Promise<void>
 }
 
 export interface GamesRepository {

@@ -3,6 +3,17 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-27 — Membership, step 2: «از راوی بپرس» (branch, not merged)
+
+**Done in this pass**
+
+- `/ask`: a member writes a question and is shown the passages of the site's own sourced pages that fit it, word for word, each with a link to its page and section. Nothing is composed and no AI is called: the site's rule is that no machine states a fact (`docs/ai.md`). A question the texts do not answer gets a plain "nothing found".
+- Rules, pure: `src/lib/narrator.ts` (Persian-aware words, a few same-meaning groups, ranking, at most three passages and two per page). Corpus: `src/server/narrator/corpus.ts`, the evidence layer of the featured ruler pages and the short lives of rulers and dynasties (879 passages today); not the site's own reading.
+- Door `narrator` in `/admin/gates` (closed to guests by default). A member has 30 questions a day; questions are kept without the asker's name in the admin's list (table `narrator_questions`, migration `c0047_narrator`, additive), newest 2000. The admin's page lists them and marks the ones that found nothing: they name the pages readers miss.
+- Tests: `src/lib/narrator.test.ts` (with the real corpus), the service test, the storage contract (three adapters), `e2e/narrator.spec.ts`.
+
+**Open for the owner**: widening the corpus (events, cities, the library); whether an AI may later pick among passages (never write).
+
 ## 2026-12-27 — Membership, step 2: «پروندهٔ هفته» (branch, not merged)
 
 **Done in this pass**
@@ -15,8 +26,6 @@ A running record of substantial product and research work. Older infrastructure 
 - Tests: `src/lib/weekly.test.ts`, the service test, `e2e/weekly.spec.ts` (test pieces with moving dates: `WEEKLY_TEST_PIECES=1`, set only by `e2e/accounts.ts`).
 
 **Open for the owner**: who writes the piece each week, and its topics; the pages are not in the sitemap yet.
-
-**Not built yet from the step-2 list**: «از راوی بپرس».
 
 ## 2026-12-26 — Membership, step 2: «دفتر من» on the account (branch, not merged)
 

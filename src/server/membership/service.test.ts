@@ -5,13 +5,14 @@ import type { SessionUser } from '../comments/service'
 import { AppError } from '../comments/errors'
 import { FAL } from '../../lib/gates'
 import { noteId } from '../../lib/notebook/notebook'
+import { buildIndex, NARRATOR } from '../../lib/narrator'
 import { membershipService } from './service'
 
 async function setup() {
   const db = memoryStorage()
   let t = Date.UTC(2026, 11, 26)
   const piece = (slug: string, release: string) => ({ slug, release, kicker: 'پروندهٔ هفته', title: slug, lead: 'پیش‌درآمد', sections: [{ title: 'بخش', paras: ['متن پرونده'] }], sources: [{ label: 'منبع' }], more: [] })
-  const svc = membershipService({ db, now: () => t, weekly: [piece('old', '2026-12-01'), piece('fresh', '2026-12-25'), piece('next', '2026-12-30')] })
+  const svc = membershipService({ db, now: () => t, narrator: buildIndex([{ href: '/king/cyrus-ii#death', page: 'کوروش بزرگ', heading: 'مرگ', text: 'کوروش در ۵۳۰ پ.م. در جنگ با مردمی در شمال‌شرق درگذشت.' }, { href: '/dynasty/medes', page: 'ماد', text: 'هگمتانه پایتخت مادها بود و دیوارهای هفت‌رنگ داشت.' }]), weekly: [piece('old', '2026-12-01'), piece('fresh', '2026-12-25'), piece('next', '2026-12-30')] })
   const u = await db.users.ensure('a@e2e.test', t)
   const reader = { id: u.id, staff: null } as unknown as SessionUser
   const admin = { id: u.id, staff: { role: 'admin', permissions: ['content.manage'], source: 'env' } } as unknown as SessionUser
@@ -21,10 +22,10 @@ const code = async (p: Promise<unknown>) => { try { await p; return 'ok' } catch
 
 test('doors follow their defaults until the admin switches one; the change is seen at once', async () => {
   const { svc, admin } = await setup()
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false, 'weekly-early': true })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false, narrator: true, 'weekly-early': true })
   await svc.adminSetGate(admin, 'notebook', true)
   await svc.adminSetGate(admin, 'fal-diary', false)
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false, 'weekly-early': true })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false, narrator: true, 'weekly-early': true })
   const list = (await svc.adminGates(admin)).gates
   assert.equal(list.find((g) => g.id === 'notebook')?.enabled, true)
   assert.ok(list.find((g) => g.id === 'notebook')?.updatedAt)
@@ -90,4 +91,24 @@ test('the weekly piece: members read it in its first week, everyone after; a pie
   await svc.adminSetGate(admin, 'weekly-early', false)
   assert.ok((await svc.weeklyPiece('fresh')).body)
   assert.equal((await svc.weeklyList()).pieces[0].state, 'public')
+})
+
+test('the narrator reads the fitting passages to a member, keeps the question for the admin, and stops at the day\'s cap', async () => {
+  const { svc, reader, admin, tick } = await setup()
+  assert.equal(await code(svc.askNarrator(null, 'کوروش چگونه مرد؟')), 'unauthorized')
+  for (const bad of ['', 'آه', 'x'.repeat(201), 5, null]) assert.equal(await code(svc.askNarrator(reader, bad)), 'invalid_input')
+  const r = await svc.askNarrator(reader, 'کوروش چگونه مرد؟')
+  assert.deepEqual(r.answers.map((a) => a.href), ['/king/cyrus-ii#death'])
+  assert.equal(r.left, NARRATOR.perDay - 1)
+  tick(1000)
+  assert.deepEqual((await svc.askNarrator(reader, 'قیمت طلا امروز چند است')).answers, [])
+  assert.equal(await code(svc.adminNarrator(reader)), 'forbidden')
+  assert.deepEqual((await svc.adminNarrator(admin)).asks.map((a) => [a.question, a.hits, a.top]), [['قیمت طلا امروز چند است', 0, null], ['کوروش چگونه مرد؟', 1, '/king/cyrus-ii#death']])
+  for (let i = 2; i < NARRATOR.perDay; i++) await svc.askNarrator(reader, 'پایتخت مادها کجا بود')
+  assert.equal(await code(svc.askNarrator(reader, 'پایتخت مادها کجا بود')), 'too_many_requests')
+  // the admin opens the door: a guest may ask, and nothing of theirs is kept
+  await svc.adminSetGate(admin, 'narrator', false)
+  const before = (await svc.adminNarrator(admin)).asks.length
+  assert.equal((await svc.askNarrator(null, 'پایتخت مادها کجا بود')).answers[0].href, '/dynasty/medes')
+  assert.equal((await svc.adminNarrator(admin)).asks.length, before)
 })

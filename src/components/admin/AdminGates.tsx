@@ -1,7 +1,8 @@
 /* «ویژهٔ اعضا» in the panel: every members-only door (lib/gates.ts) with its switch. On: a guest sees the wall there.
  * Off: the part is open to everyone. The change is live for new page loads within a few seconds. */
 import { useEffect, useState } from 'react'
-import { adminGates, adminSetGate } from '../../server/membershipApi'
+import { adminGates, adminNarrator, adminSetGate } from '../../server/membershipApi'
+import type { NarratorAsk } from '../../server/comments/storage/types'
 import type { AdminGate } from '../../server/membership/service'
 import { mutate } from '../comments/call'
 import { refreshSession } from '../comments/session'
@@ -12,6 +13,8 @@ export function AdminGates() {
   const [gates, setGates] = useState<AdminGate[] | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
+  const [asks, setAsks] = useState<NarratorAsk[] | null>(null)
+  useEffect(() => { void adminNarrator().then((r) => { if (r.ok) setAsks(r.asks) }).catch(() => {}) }, [])
   const load = () => adminGates().then((r) => { if (r.ok) setGates(r.gates); else setError('این فهرست باز نشد.') }).catch(() => setError('این فهرست باز نشد.'))
   useEffect(() => { void load() }, [])
   async function flip(g: AdminGate) {
@@ -43,6 +46,18 @@ export function AdminGates() {
                 <button type="button" role="switch" aria-checked={g.enabled} aria-label={`ویژهٔ اعضا بودن ${g.label}`} className="adm-switch" disabled={busy === g.id} onClick={() => flip(g)}>
                   <i aria-hidden="true" /><span>{g.enabled ? 'فقط اعضا' : 'باز برای همه'}</span>
                 </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+      <Card title="آخرین پرسش‌ها از راوی" wide>
+        {!asks ? <p aria-busy="true">…</p> : asks.length === 0 ? <p>هنوز کسی از راوی نپرسیده است.</p> : (
+          <ul className="adm-asks" data-testid="narrator-asks">
+            {asks.map((a, i) => (
+              <li key={`${a.at}-${i}`} data-empty={a.hits === 0 ? '' : undefined}>
+                <b>{a.question}</b>
+                <small>{faDate(a.at)} · {a.hits === 0 ? 'پاسخی نیافت' : <>پاسخ از <a className="adm-link" href={a.top ?? '#'} dir="ltr">{a.top}</a></>}</small>
               </li>
             ))}
           </ul>

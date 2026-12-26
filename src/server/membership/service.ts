@@ -9,6 +9,9 @@ import { FAL, GATES, GATE_IDS, isGateId, resolveGates, type FalDraw, type GateId
 import { GHAZAL_COUNT } from '../../data/library/hafez/paths'
 import { publicAt, readingMinutes, weeklyState, WEEKLY_SLUG, type WeeklyBody, type WeeklyCard, type WeeklyPiece } from '../../lib/weekly'
 import { testPieces, WEEKLY_PIECES } from '../weekly/pieces'
+import { ask, cleanQuestion, NARRATOR, type Index, type NarratorAnswer } from '../../lib/narrator'
+import { narratorIndex } from '../narrator/corpus'
+import type { NarratorAsk } from '../comments/storage/types'
 import type { Note } from '../../lib/notebook/notebook'
 import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
@@ -20,7 +23,7 @@ export interface AdminGate { id: GateId; label: string; where: string; pitch: st
 const weeklyCard = (p: WeeklyPiece, state: WeeklyCard['state']): WeeklyCard => ({ slug: p.slug, kicker: p.kicker, title: p.title, lead: p.lead, release: p.release, state, publicAt: publicAt(p.release), minutes: readingMinutes(p) })
 const weeklyBody = (p: WeeklyPiece): WeeklyBody => ({ sections: p.sections, sources: p.sources, more: p.more })
 
-export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>> & { weekly?: readonly WeeklyPiece[] }) {
+export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>> & { weekly?: readonly WeeklyPiece[]; narrator?: Index }) {
   const { db, now, rl } = ctx
   const pieces = ctx.weekly ?? (process.env.WEEKLY_TEST_PIECES === '1' ? testPieces(now()) : WEEKLY_PIECES)
   let cached: { at: number; state: GateState } | null = null
@@ -74,6 +77,32 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
       if (!p || state === 'scheduled') throw new AppError('not_found')
       if (user === null) throw new AppError('unauthorized')
       return { piece: weeklyCard(p, state), body: state === 'public' || user ? weeklyBody(p) : null }
+    },
+
+    /** «از راوی بپرس»: the passages of the site's own texts that fit the question, word for word. A member's
+     * question is kept (the day's cap, and so the admin sees what readers look for); a guest may ask only while
+     * the admin keeps the door open, and nothing of theirs is kept. */
+    async askNarrator(user: SessionUser | null, rawQuestion: unknown): Promise<{ answers: NarratorAnswer[]; left: number | null }> {
+      if (!user && (await gateStates()).narrator) throw new AppError('unauthorized')
+      const question = cleanQuestion(rawQuestion)
+      if (!question) throw new AppError('invalid_input')
+      const t = now()
+      if (!user) {
+        if (rl) { if (await rl.exceeded('narrator:guests', 600, 3_600_000)) throw new AppError('too_many_requests', { retryAfter: 600 }); await rl.hit('narrator:guests') }
+        return { answers: ask(ctx.narrator ?? narratorIndex(), question), left: null }
+      }
+      const used = await db.narrator.countSince(user.id, t - DAY)
+      if (used >= NARRATOR.perDay) throw new AppError('too_many_requests', { retryAfter: 3600 })
+      const answers = ask(ctx.narrator ?? narratorIndex(), question)
+      await db.narrator.add(user.id, { question, hits: answers.length, top: answers[0]?.href ?? null, at: t })
+      if (used % 50 === 0) await db.narrator.trim(NARRATOR.keep)
+      return { answers, left: NARRATOR.perDay - used - 1 }
+    },
+
+    /** what members asked lately, without who asked: the admin sees what readers look for and what found nothing */
+    async adminNarrator(viewer: SessionUser | null): Promise<{ asks: NarratorAsk[] }> {
+      needPermission(viewer, 'content.manage')
+      return { asks: await db.narrator.recent(100) }
     },
 
     /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account
