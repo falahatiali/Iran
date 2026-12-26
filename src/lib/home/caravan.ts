@@ -23,9 +23,15 @@ export interface CaravanState {
   opened: string[]
   /** how many stops of the path the reader had reached when they last stood at the camp (to notice a new arrival) */
   camp: number
+  /** reading pages whose seal was earned by reading them: the end of the text reached, after a fair time on the page */
+  sealed: string[]
 }
 
-export const EMPTY_CARAVAN: CaravanState = { v: 1, path: null, pathAt: 0, startedOn: null, firstStop: null, fire: EMPTY_FIRE, lastVisit: null, opened: [], camp: 0 }
+/** Seals are earned by reading since this day. A page the reading log saw before it keeps the older rule (half-way
+ * down the page), so no seal already earned is taken away. */
+export const SEAL_SINCE = Date.UTC(2026, 11, 26, 19)
+
+export const EMPTY_CARAVAN: CaravanState = { v: 1, path: null, pathAt: 0, startedOn: null, firstStop: null, fire: EMPTY_FIRE, lastVisit: null, opened: [], camp: 0, sealed: [] }
 
 export function parseCaravan(raw: unknown): CaravanState {
   const o = raw && typeof raw === 'object' ? (raw as Partial<CaravanState>) : null
@@ -35,7 +41,8 @@ export function parseCaravan(raw: unknown): CaravanState {
   const count = (v: unknown) => (typeof v === 'number' && v > 0 && Number.isFinite(v) ? Math.floor(v) : 0)
   return { v: 1, path: isPathId(o.path) ? o.path : null, pathAt: isPathId(o.path) ? count(o.pathAt) : 0, startedOn: day(o.startedOn), firstStop: fs, fire: parseFire(o.fire), lastVisit: day(o.lastVisit),
     opened: Array.isArray(o.opened) ? o.opened.filter((h): h is string => typeof h === 'string' && h.startsWith('/')).slice(0, 100) : [],
-    camp: count(o.camp) }
+    camp: count(o.camp),
+    sealed: Array.isArray(o.sealed) ? [...new Set(o.sealed.filter((h): h is string => typeof h === 'string' && h.startsWith('/')))].slice(-300) : [] }
 }
 
 export const readCaravan = (s: KeyValue | null) => parseCaravan(readJson(s, CARAVAN_KEY))
@@ -62,13 +69,21 @@ export function arrive(c: CaravanState, today: string): { state: CaravanState; f
 /** a stop followed from the home page */
 export const openStop = (c: CaravanState, href: string): CaravanState => (c.opened.includes(href) ? c : { ...c, opened: [...c.opened, href].slice(-100) })
 
-/** Has the reader read this stop? The first stop of the path the reader began on is told on the home page. A page the reading log follows counts
- * once the reader got half-way down it (READ_PCT), so a stray tap earns no seal; a page the log does not follow
- * (a list, a map) counts once it was opened from the home page. */
+/** a seal earned by reading the page */
+export const seal = (c: CaravanState, href: string): CaravanState => (c.sealed.includes(href) ? c : { ...c, sealed: [...c.sealed, href].slice(-300) })
+
+/** Has the reader read this stop? The first stop of the path the reader began on is told on the home page. A page the
+ * reading log follows counts once its seal was earned by reading it (`sealed`); scrolling down it is not reading. A
+ * page read before seals were kept (SEAL_SINCE) counts as it did then: half-way down (READ_PCT). A page the log does
+ * not follow (a list, a map) counts once it was opened. */
 export function stopSeen(c: CaravanState, seenPaths: Record<string, unknown>, href: string, index: number): boolean {
   if (index === 0 && c.firstStop && (!c.firstStop.path || c.firstStop.path === c.path)) return true
+  if (c.sealed.includes(href)) return true
   const logged = seenPaths[href]
-  if (logged && typeof logged === 'object') return ((logged as { pct?: unknown }).pct as number) >= READ_PCT
+  if (logged && typeof logged === 'object') {
+    const { pct, at } = logged as { pct?: unknown; at?: unknown }
+    return (pct as number) >= READ_PCT && !((at as number) >= SEAL_SINCE)
+  }
   return c.opened.includes(href)
 }
 
@@ -96,6 +111,7 @@ export function mergeCaravan(mine: CaravanState, theirs: CaravanState): CaravanS
     lastVisit: first(mine.lastVisit, theirs.lastVisit, (mine.lastVisit ?? '') >= (theirs.lastVisit ?? '')),
     opened: [...new Set([...other.opened, ...lead.opened])].slice(-100),
     camp: other.path === lead.path ? Math.max(lead.camp, other.camp) : lead.camp,
+    sealed: [...new Set([...other.sealed, ...lead.sealed])].slice(-300),
   }
 }
 

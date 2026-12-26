@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney } from './caravan'
+import { choosePath, EMPTY_CARAVAN, finishFirstStop, hasJourney, seal, SEAL_SINCE, stopSeen } from './caravan'
 import { PATH_IDS, PATHS } from './caravanPaths'
-import { companionOf, readHere, travelling } from './companion'
+import { adoptSeals, companionOf, readHere, sealTime, travelling } from './companion'
 import { LIST_STOPS } from './pathIds'
 import { readableKind } from '../progress/reading'
 
@@ -23,12 +23,19 @@ test('on a stop of the own path: where it is, whether its seal is earned, and th
   assert.equal(before.kind, 'stop')
   if (before.kind !== 'stop') return
   assert.equal(before.index, 1)
-  assert.equal(before.reached, false, 'a seal needs half the page')
+  assert.equal(before.reached, false)
   assert.equal(before.done, 1)
   assert.equal(before.next?.href, '/battle/carrhae', 'the next stop is after this one, not this one')
-  const after = companionOf(c, read('/king/darius-i'), '/king/darius-i')
+  // scrolling to the end since seals are kept is not reading: the seal comes only when it is earned
+  const now = SEAL_SINCE + 1000
+  const scrolled = companionOf(c, { '/king/darius-i': { at: now, pct: 1 } }, '/king/darius-i')
+  assert.equal(scrolled.kind === 'stop' && scrolled.reached, false)
+  const after = companionOf(seal(c, '/king/darius-i'), { '/king/darius-i': { at: now, pct: 1 } }, '/king/darius-i')
   assert.equal(after.kind === 'stop' && after.reached, true)
   assert.equal(after.kind === 'stop' && after.done, 2)
+  // a page read half-way down before seals were kept still counts
+  const old = companionOf(c, read('/king/darius-i'), '/king/darius-i')
+  assert.equal(old.kind === 'stop' && old.reached, true)
 })
 
 test('a stop read out of order points on, then back to what was skipped; the last stop of a finished road has no next', () => {
@@ -70,4 +77,45 @@ test('reading lights the fire for a traveller on any page, and never makes a tra
 test('the list of stops the reading log does not follow matches the paths', () => {
   const lists = PATH_IDS.flatMap((id) => PATHS[id].stops.map((s) => s.href)).filter((h) => !readableKind(h))
   assert.deepEqual([...new Set(lists)].sort(), [...LIST_STOPS].sort())
+})
+
+test('a stop begun and left comes before a new one, the latest first, with how far it was read', () => {
+  const c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-20'), true, '2026-12-20').state
+  const now = SEAL_SINCE + 1000
+  const log = { '/king/shapur-i': { at: now, pct: 0.25 }, '/king/abbas-i': { at: now + 5, pct: 0.6 }, '/king/nader': { at: now + 9, pct: 0.02 } }
+  const a = companionOf(c, log, '/king/xerxes-i')
+  assert.equal(a.kind === 'aside' && a.next.href, '/king/abbas-i')
+  assert.equal(a.kind === 'aside' && a.next.resume, 0.6)
+  assert.match(a.kind === 'aside' ? a.next.why : '', /شاه عباس/)
+  // on the half-read page itself, the other one left behind is next; with none left, the road goes on in order
+  const b = companionOf(c, log, '/king/abbas-i')
+  assert.equal(b.kind === 'stop' && b.next?.href, '/king/shapur-i')
+  const d = companionOf(c, {}, '/king/xerxes-i')
+  assert.equal(d.kind === 'aside' && d.next.href, '/king/darius-i')
+  assert.equal(d.kind === 'aside' && d.next.resume, undefined)
+})
+
+test('seals of the older rule are written down once, and a later visit does not take them away', () => {
+  const c = finishFirstStop(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-20'), true, '2026-12-20').state
+  const adopted = adoptSeals(c, { '/king/darius-i': { at: 5, pct: 0.7 }, '/king/nader': { at: 5, pct: 0.3 }, '/shahnameh/zal': { at: 5, pct: 0.9 }, '/king/xerxes-i': { at: 5, pct: 1 } })
+  assert.deepEqual(adopted.sealed, ['/king/darius-i', '/shahnameh/zal'], 'stops of every path, read half-way; nothing else')
+  assert.equal(adoptSeals(adopted, {}), adopted)
+  assert.equal(stopSeen(adopted, { '/king/darius-i': { at: SEAL_SINCE + 1, pct: 0.1 } }, '/king/darius-i', 1), true)
+  assert.equal(adoptSeals(c, { '/king/darius-i': { at: SEAL_SINCE + 1, pct: 1 } }), c, 'a page only scrolled since then earns nothing')
+})
+
+test('the time a seal asks for follows the length of the page, within bounds', () => {
+  assert.equal(sealTime(0), 20_000)
+  assert.equal(sealTime(880), 60_000)
+  assert.equal(sealTime(20_000), 120_000)
+})
+
+test('earned seals survive storage and are joined when two copies of the journey meet', async () => {
+  const { mergeCaravan, parseCaravan } = await import('./caravan')
+  const a = seal(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-20'), '/king/darius-i')
+  const b = seal(choosePath(EMPTY_CARAVAN, 'kings', '2026-12-20'), '/king/nader')
+  assert.deepEqual(parseCaravan(JSON.parse(JSON.stringify(a))).sealed, ['/king/darius-i'])
+  assert.deepEqual(parseCaravan({ ...a, sealed: ['x', 5, '/ok'] }).sealed, ['/ok'])
+  assert.deepEqual([...mergeCaravan(a, b).sealed].sort(), ['/king/darius-i', '/king/nader'])
+  assert.deepEqual(parseCaravan({ v: 1 }).sealed, [], 'a journey kept before seals were written has none yet')
 })

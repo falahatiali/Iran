@@ -36,7 +36,7 @@ const STEP_LABEL: Record<string, string> = {
   guess: 'حدس زدن', win: 'برد', reveal: 'گشودن', posted: 'ثبت شد', 'signed-in': 'وارد شد', 'save-image': 'ذخیرهٔ تصویر', 'copy-link': 'رونوشت پیوند',
   'pick-verse': 'گزیدن بیت', 'pick-design': 'گزیدن طرح', 'name-set': 'نوشتن نام', 'first-mark': 'نخستین نشان', 'pick-year': 'گزیدن سال', next: 'برگ بعد',
   'event-open': 'باز کردن رویداد', 'need-sign-in': 'نیاز به ورود', 'verify-sent': 'نامهٔ تأیید فرستاده شد', failed: 'ناموفق', 'solo-start': 'بازی تک‌نفره',
-  join: 'همراه شدن با کاروان', arrive: 'رسیدن به منزل', 'road-end': 'پایان راه',
+  join: 'همراه شدن با کاروان', arrive: 'رسیدن به منزل', 'road-end': 'پایان راه', resume: 'ادامهٔ نیمه‌خوانده',
   house: 'باز کردن یک خاندان', 'read-end': 'خواندن تا پایان',
 }
 

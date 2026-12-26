@@ -13,7 +13,7 @@ import { isPathId, PATH_IDS, type PathId } from './pathIds'
 
 export { isPathId, PATH_IDS, type PathId }
 
-export interface Stop { href: string; title: string }
+export interface Stop { href: string; title: string; /** one sentence: why this stop comes here on the road */ why: string }
 export interface StorySource { title: string; url?: string }
 export interface StopQuestion {
   prompt: string
@@ -52,15 +52,15 @@ export const PATHS: Record<PathId, CaravanPath> = {
     tagline: 'از کوروش تا نادر',
     icon: 'crown',
     stops: [
-      { href: '/king/cyrus-ii', title: 'کوروش بزرگ' },
-      { href: '/king/darius-i', title: 'داریوش بزرگ' },
-      { href: '/battle/carrhae', title: 'نبرد حران' },
-      { href: '/king/shapur-i', title: 'شاپور یکم' },
-      { href: '/king/khosrow-i', title: 'خسرو انوشیروان' },
-      { href: '/king/yaqub-laith', title: 'یعقوب لیث' },
-      { href: '/king/ismail-i', title: 'شاه اسماعیل یکم' },
-      { href: '/king/abbas-i', title: 'شاه عباس بزرگ' },
-      { href: '/king/nader', title: 'نادرشاه' },
+      { href: '/king/cyrus-ii', title: 'کوروش بزرگ', why: 'راه از بنیان‌گذار شاهنشاهی هخامنشی آغاز می‌شود.' },
+      { href: '/king/darius-i', title: 'داریوش بزرگ', why: 'کوروش شاهنشاهی را بنیاد گذاشت؛ داریوش به آن سامان داد: راه شاهی، سکه و ساتراپی.' },
+      { href: '/battle/carrhae', title: 'نبرد حران', why: 'پس از هخامنشیان نوبت اشکانیان است؛ در حران سپاه سورنا لشکر کراسوسِ رومی را شکست داد.' },
+      { href: '/king/shapur-i', title: 'شاپور یکم', why: 'ساسانیان جای اشکانیان را گرفتند؛ شاپور یکم والرین، امپراتور روم، را اسیر کرد.' },
+      { href: '/king/khosrow-i', title: 'خسرو انوشیروان', why: 'اوج ساسانیان: خسرو انوشیروان را با اصلاح مالیات و سپاه می‌شناسند.' },
+      { href: '/king/yaqub-laith', title: 'یعقوب لیث', why: 'یعقوب لیث از سیستان برخاست و از نخستین فرمانروایان ایرانیِ مستقل پس از اسلام بود.' },
+      { href: '/king/ismail-i', title: 'شاه اسماعیل یکم', why: 'شاه اسماعیل دولت صفوی را بنیاد گذاشت و ایران را دوباره زیر یک فرمان آورد.' },
+      { href: '/king/abbas-i', title: 'شاه عباس بزرگ', why: 'صفویان با شاه عباس به اوج رسیدند و اصفهان پایتخت شد.' },
+      { href: '/king/nader', title: 'نادرشاه', why: 'پس از افتادن اصفهان، نادر کشور را دوباره یکپارچه کرد.' },
     ],
     first: {
       title: 'دروازه‌های بابل',
@@ -90,15 +90,15 @@ export const PATHS: Record<PathId, CaravanPath> = {
     tagline: 'از فردوسی تا حافظ',
     icon: 'quill',
     stops: [
-      { href: '/shahnameh', title: 'شاهنامهٔ فردوسی' },
-      { href: '/shahnameh/keyumars', title: 'کیومرث' },
-      { href: '/shahnameh/jamshid', title: 'جمشید' },
-      { href: '/shahnameh/zal', title: 'زال' },
-      { href: '/shahnameh/sohrab', title: 'رستم و سهراب' },
-      { href: '/shahnameh/siyavash', title: 'سیاوش' },
-      { href: '/library/khayyam', title: 'خیام' },
-      { href: '/library/saadi', title: 'سعدی' },
-      { href: '/library/hafez', title: 'حافظ' },
+      { href: '/shahnameh', title: 'شاهنامهٔ فردوسی', why: 'راه از خودِ کتاب آغاز می‌شود.' },
+      { href: '/shahnameh/keyumars', title: 'کیومرث', why: 'شاهنامه با کیومرث، نخستین شاه، آغاز می‌شود.' },
+      { href: '/shahnameh/jamshid', title: 'جمشید', why: 'جمشید شاهی پرشکوه بود که غرور او را به زیر کشید.' },
+      { href: '/shahnameh/zal', title: 'زال', why: 'زالِ سپیدموی را سیمرغ پرورد؛ او پدر رستم است.' },
+      { href: '/shahnameh/sohrab', title: 'رستم و سهراب', why: 'پرآوازه‌ترین تراژدی شاهنامه: پدر و پسری که یکدیگر را نمی‌شناسند.' },
+      { href: '/shahnameh/siyavash', title: 'سیاوش', why: 'سیاوش شاهزاده‌ای بی‌گناه بود که از آتش گذشت.' },
+      { href: '/library/khayyam', title: 'خیام', why: 'از حماسه به رباعی می‌رسیم: خیام.' },
+      { href: '/library/saadi', title: 'سعدی', why: 'پس از خیام، سعدی با گلستان و بوستان.' },
+      { href: '/library/hafez', title: 'حافظ', why: 'راه شعر با غزل حافظ به پایان می‌رسد.' },
     ],
     first: {
       title: 'کتابی به بلندای یک تاریخ',
@@ -128,13 +128,13 @@ export const PATHS: Record<PathId, CaravanPath> = {
     tagline: 'تاریخ زادگاهت را ببین',
     icon: 'pin',
     stops: [
-      { href: '/archives', title: 'تخت‌جمشید' },
-      { href: '/province/fars', title: 'فارس' },
-      { href: '/place/bisotun', title: 'بیستون' },
-      { href: '/civilizations', title: 'تمدن‌های کهن' },
-      { href: '/provinces', title: 'ایران من: ۳۱ استان' },
-      { href: '/province/isfahan', title: 'اصفهان' },
-      { href: '/province/tehran', title: 'تهران' },
+      { href: '/archives', title: 'تخت‌جمشید', why: 'راه از تخت‌جمشید و الواح آن آغاز می‌شود.' },
+      { href: '/province/fars', title: 'فارس', why: 'تخت‌جمشید در فارس است؛ حالا خودِ استان را ببین.' },
+      { href: '/place/bisotun', title: 'بیستون', why: 'داریوش کارنامه‌اش را بر کوه بیستون نوشت.' },
+      { href: '/civilizations', title: 'تمدن‌های کهن', why: 'پیش از هخامنشیان هم این سرزمین تمدن‌های کهن داشت.' },
+      { href: '/provinces', title: 'ایران من: ۳۱ استان', why: 'همهٔ ۳۱ استان را روی یک نقشه ببین.' },
+      { href: '/province/isfahan', title: 'اصفهان', why: 'اصفهان پایتخت صفویان بود.' },
+      { href: '/province/tehran', title: 'تهران', why: 'راه به تهران، پایتخت امروز، می‌رسد.' },
     ],
     first: {
       title: 'نخستین سنگ‌های تخت‌جمشید',
