@@ -1,7 +1,7 @@
 /* The pieces of «پروندهٔ هفته», newest first. Server only: never import this from a component, or the words of a
  * piece still in its members' week would travel in the page's script.
  * Every sentence of a piece restates what a sourced page of the site already says, and names that page. */
-import type { WeeklyPiece } from '../../lib/weekly'
+import type { WeeklyPiece, WeeklyPoll } from '../../lib/weekly'
 
 export const WEEKLY_PIECES: readonly WeeklyPiece[] = [
   {
@@ -71,4 +71,18 @@ export function testPieces(now: number): WeeklyPiece[] {
   const day = (ago: number) => new Date(now - ago * 86_400_000 + 3.5 * 3_600_000).toISOString().slice(0, 10)
   const base = WEEKLY_PIECES[WEEKLY_PIECES.length - 1]
   return [{ ...base, slug: 'e2e-early', release: day(1) }, { ...base, slug: 'e2e-public', release: day(30) }]
+}
+
+/* «رأی اعضا»: the poll now open (or the last one), and what it offers. Each option is a question a sourced page of
+ * the site can already answer, so the piece that wins can be written from the site's own material. */
+export const WEEKLY_POLL: WeeklyPoll | null = {
+  id: 'next-2027-01',
+  question: 'پروندهٔ بعدی دربارهٔ چه باشد؟',
+  until: '2027-01-10',
+  options: [
+    { id: 'valerian', label: 'شاپور و والرین', hint: 'امپراتور روم چگونه اسیر شد و منابع دربارهٔ سرانجامش چه می‌گویند؟' },
+    { id: 'nader-india', label: 'نادر در هند', hint: 'چرا نادر به دهلی رفت و با خود چه آورد؟' },
+    { id: 'amir-kabir', label: 'امیرکبیر', hint: 'سه سال صدارت: چه ساخت و چرا برکنار شد؟' },
+    { id: 'persepolis', label: 'سازندگان تخت‌جمشید', hint: 'لوح‌های تخت‌جمشید دربارهٔ کارگران و مزدشان چه می‌گویند؟' },
+  ],
 }

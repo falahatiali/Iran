@@ -45,3 +45,28 @@ test('a guest meets the wall on this week\'s piece and reads an older one; a mem
 test('a piece that does not exist is a 404', async ({ request }) => {
   expect((await request.get('/weekly/no-such-piece')).status()).toBe(404)
 })
+
+test('the poll: a guest sees the count and is asked for an account; a member votes and changes the vote', async ({ page }) => {
+  await page.goto('/weekly')
+  await hydrated(page)
+  const poll = page.getByTestId('weekly-poll')
+  await expect(poll).toContainText('پروندهٔ بعدی دربارهٔ چه باشد؟')
+  await expect(poll.getByTestId('poll-valerian')).toBeDisabled()
+  await expect(poll.getByTestId('poll-register')).toHaveAttribute('href', '/account/register?next=%2Fweekly')
+
+  await registerAndVerify(page, unique('voter'), 'pasargadae-cypress-58', 'رأی‌دهنده')
+  await page.goto('/weekly')
+  await hydrated(page)
+  const before = await poll.getByTestId('poll-count-valerian').textContent()
+  await poll.getByTestId('poll-valerian').click()
+  await expect(poll.getByTestId('poll-note')).toContainText('رأی تو ثبت شد')
+  await expect(poll.getByTestId('poll-valerian')).toHaveAttribute('aria-pressed', 'true')
+  await expect(poll.getByTestId('poll-count-valerian')).not.toHaveText(before!)
+  // changing the vote moves it; it is still there after a reload
+  await poll.getByTestId('poll-amir-kabir').click()
+  await expect(poll.getByTestId('poll-amir-kabir')).toHaveAttribute('aria-pressed', 'true')
+  await expect(poll.getByTestId('poll-count-valerian')).toHaveText(before!)
+  await page.reload()
+  await hydrated(page)
+  await expect(poll.getByTestId('poll-amir-kabir')).toHaveAttribute('aria-pressed', 'true')
+})

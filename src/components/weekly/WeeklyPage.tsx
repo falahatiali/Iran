@@ -8,6 +8,8 @@ import { readWeeklyEarly } from '../../server/weeklyApi'
 import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
 import { MemberWall, useMounted } from '../join/MemberGate'
+import { WeeklyPoll } from './WeeklyPoll'
+import type { WeeklyPollView } from '../../lib/weekly'
 import './weekly.css'
 
 const fa = (n: number) => n.toLocaleString('fa-IR')
@@ -80,7 +82,7 @@ export function WeeklyPage({ data }: { data: WeeklyPageData }) {
   )
 }
 
-export function WeeklyList({ pieces }: { pieces: WeeklyCard[] }) {
+export function WeeklyList({ pieces, poll }: { pieces: WeeklyCard[]; poll?: WeeklyPollView | null }) {
   useEffect(() => { logStep('weekly', 'open', { piece: 'list' }) }, [])
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -100,6 +102,7 @@ export function WeeklyList({ pieces }: { pieces: WeeklyCard[] }) {
           ))}
         </ul>
       )}
+      {poll && <WeeklyPoll poll={poll} />}
     </div>
   )
 }

@@ -556,6 +556,22 @@ for (const driver of DRIVERS) {
     assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
   })
 
+  test(`[${driver}] polls: one vote per member per poll, a second vote changes it, votes go with the account`, async () => {
+    const db = await fresh(driver)
+    const a = await db.users.ensure('p1@example.com', 10)
+    const b = await db.users.ensure('p2@example.com', 10)
+    await db.polls.vote('p', a.id, 'x', 1)
+    await db.polls.vote('p', b.id, 'x', 2)
+    await db.polls.vote('p', a.id, 'y', 3)
+    await db.polls.vote('q', a.id, 'x', 4)
+    assert.deepEqual(await db.polls.counts('p'), { x: 1, y: 1 })
+    assert.equal(await db.polls.choice('p', a.id), 'y')
+    assert.equal(await db.polls.choice('p', 99999), null)
+    await db.users.delete(a.id)
+    assert.deepEqual(await db.polls.counts('p'), { x: 1 })
+    assert.deepEqual(await db.polls.counts('q'), {})
+  })
+
   test(`[${driver}] course: the first finishing day stands, and goes with the account`, async () => {
     const db = await fresh(driver)
     const u = await db.users.ensure('course@example.com', 10)

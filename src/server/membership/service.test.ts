@@ -12,7 +12,7 @@ async function setup() {
   const db = memoryStorage()
   let t = Date.UTC(2026, 11, 26)
   const piece = (slug: string, release: string) => ({ slug, release, kicker: 'پروندهٔ هفته', title: slug, lead: 'پیش‌درآمد', sections: [{ title: 'بخش', paras: ['متن پرونده'] }], sources: [{ label: 'منبع' }], more: [] })
-  const svc = membershipService({ db, now: () => t, narrator: buildIndex([{ href: '/king/cyrus-ii#death', page: 'کوروش بزرگ', heading: 'مرگ', text: 'کوروش در ۵۳۰ پ.م. در جنگ با مردمی در شمال‌شرق درگذشت.' }, { href: '/dynasty/medes', page: 'ماد', text: 'هگمتانه پایتخت مادها بود و دیوارهای هفت‌رنگ داشت.' }]), weekly: [piece('old', '2026-12-01'), piece('fresh', '2026-12-25'), piece('next', '2026-12-30')] })
+  const svc = membershipService({ db, now: () => t, narrator: buildIndex([{ href: '/king/cyrus-ii#death', page: 'کوروش بزرگ', heading: 'مرگ', text: 'کوروش در ۵۳۰ پ.م. در جنگ با مردمی در شمال‌شرق درگذشت.' }, { href: '/dynasty/medes', page: 'ماد', text: 'هگمتانه پایتخت مادها بود و دیوارهای هفت‌رنگ داشت.' }]), poll: { id: 'next-test', question: 'پروندهٔ بعدی؟', until: '2026-12-30', options: [{ id: 'a', label: 'الف', hint: '' }, { id: 'b', label: 'ب', hint: '' }] }, weekly: [piece('old', '2026-12-01'), piece('fresh', '2026-12-25'), piece('next', '2026-12-30')] })
   const u = await db.users.ensure('a@e2e.test', t)
   const reader = { id: u.id, staff: null } as unknown as SessionUser
   const admin = { id: u.id, staff: { role: 'admin', permissions: ['content.manage'], source: 'env' } } as unknown as SessionUser
@@ -150,4 +150,22 @@ test('the course certificate: all seven days first, and its date never moves', a
   assert.equal(first.memberNo, reader.id)
   tick(5 * 86_400_000)
   assert.equal((await svc.finishCourse(reader, [])).at, first.at)
+})
+
+test('the poll: a member votes once and may change it, everyone sees the count, and it closes on its day', async () => {
+  const { db, svc, reader, tick } = await setup()
+  const other = { id: (await db.users.ensure('v2@e2e.test', 1)).id, staff: null } as unknown as SessionUser
+  assert.equal(await code(svc.votePoll(null, 'next-test', 'a')), 'unauthorized')
+  for (const [p, o] of [['nope', 'a'], ['next-test', 'z'], ['next-test', 5]] as const) assert.equal(await code(svc.votePoll(reader, p, o)), 'invalid_input')
+  assert.equal((await svc.myPollChoice(reader)).choice, null)
+  await svc.votePoll(reader, 'next-test', 'a')
+  await svc.votePoll(other, 'next-test', 'a')
+  const r = await svc.votePoll(reader, 'next-test', 'b')
+  assert.deepEqual(r.poll.options.map((o) => [o.id, o.votes]), [['a', 1], ['b', 1]])
+  assert.equal(r.poll.total, 2)
+  assert.equal((await svc.myPollChoice(reader)).choice, 'b')
+  assert.equal((await svc.weeklyPoll()).poll?.open, true)
+  tick(6 * 86_400_000)
+  assert.equal((await svc.weeklyPoll()).poll?.open, false)
+  assert.equal(await code(svc.votePoll(reader, 'next-test', 'a')), 'forbidden')
 })

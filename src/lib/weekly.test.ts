@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { daysUntilPublic, publicAt, readingMinutes, releaseAt, weeklyState, WEEKLY_SLUG } from './weekly'
-import { WEEKLY_PIECES, testPieces } from '../server/weekly/pieces'
+import { WEEKLY_PIECES, WEEKLY_POLL, testPieces } from '../server/weekly/pieces'
+import { POLL_ID, pollClosesAt, pollOpen, pollShare } from './weekly'
 
 test('a piece is scheduled, then members-only for seven days, then public; Tehran midnight is the edge', () => {
   const r = '2026-12-28'
@@ -38,4 +39,16 @@ test('the test pieces follow the clock: one in its first week, one long public',
   const [early, old] = testPieces(now)
   assert.equal(weeklyState(early.release, now, true), 'early')
   assert.equal(weeklyState(old.release, now, true), 'public')
+})
+
+test('the poll is well formed and closes at the end of its last day in Tehran', () => {
+  assert.equal(pollShare(1, 3), 33); assert.equal(pollShare(0, 0), 0)
+  assert.equal(pollOpen('2027-01-10', pollClosesAt('2027-01-10') - 1), true)
+  assert.equal(pollOpen('2027-01-10', pollClosesAt('2027-01-10')), false)
+  if (!WEEKLY_POLL) return
+  assert.match(WEEKLY_POLL.id, POLL_ID)
+  assert.ok(Number.isFinite(pollClosesAt(WEEKLY_POLL.until)))
+  assert.ok(WEEKLY_POLL.options.length >= 2 && WEEKLY_POLL.options.length <= 6)
+  assert.equal(new Set(WEEKLY_POLL.options.map((o) => o.id)).size, WEEKLY_POLL.options.length)
+  for (const o of WEEKLY_POLL.options) assert.ok(/^[a-z0-9-]+$/.test(o.id) && o.label && o.hint)
 })

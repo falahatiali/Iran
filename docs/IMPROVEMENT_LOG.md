@@ -3,6 +3,16 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-27 — Membership, step 3: «رأی اعضا» on the next weekly piece (branch, not merged)
+
+**Done in this pass**
+
+- `/weekly` ends with a poll: «پروندهٔ بعدی دربارهٔ چه باشد؟». Everyone sees the options and the count; a member taps one to vote and may change it until the poll's last day (Tehran); a guest is pointed to sign-up. The poll and its options are in `src/server/weekly/pieces.ts` (`WEEKLY_POLL`; `null` hides it); each option is a question a sourced page of the site already answers.
+- Table `poll_votes` (migration `c0050_poll_votes`, additive): one vote per member per poll. Step `weekly` / `vote`.
+- Tests: `src/lib/weekly.test.ts`, the service test, the storage contract (three adapters), `e2e/weekly.spec.ts`.
+
+**Not built from step 3**: the weekly personal letter by email (needs a mail provider and the owner's decision on consent).
+
 ## 2026-12-27 — Membership, step 3: the certificate of «هفت روز با ایران» (branch, not merged)
 
 **Done in this pass**

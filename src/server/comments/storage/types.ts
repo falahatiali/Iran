@@ -428,6 +428,7 @@ export interface Storage {
   narrator: NarratorRepository
   invites: InviteRepository
   course: CourseRepository
+  polls: PollRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -638,6 +639,14 @@ export interface CourseRepository {
   /** keeps the first day; returns the day that stands */
   finish(userId: number, at: number): Promise<number>
   finishedAt(userId: number): Promise<number | null>
+}
+
+/* «رأی اعضا» (lib/weekly.ts): one vote per member per poll; voting again changes it. */
+export interface PollRepository {
+  vote(pollId: string, userId: number, option: string, at: number): Promise<void>
+  /** votes per option */
+  counts(pollId: string): Promise<Record<string, number>>
+  choice(pollId: string, userId: number): Promise<string | null>
 }
 
 export interface GamesRepository {

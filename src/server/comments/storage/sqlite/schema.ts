@@ -971,4 +971,15 @@ CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites (inviter_id)`,
   at INTEGER NOT NULL
 )`,
   },
+  {
+    // «رأی اعضا»: one vote per member per poll. Additive (blue/green safe).
+    version: 'c0050_poll_votes',
+    up: `CREATE TABLE IF NOT EXISTS poll_votes (
+  poll_id TEXT NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  choice TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (poll_id, user_id)
+)`,
+  },
 ]

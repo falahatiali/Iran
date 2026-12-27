@@ -562,6 +562,16 @@ export function sqliteStorage(db: Store): Storage {
                       ON CONFLICT (id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at, updated_by = excluded.updated_by`, [g.id, g.enabled ? 1 : 0, g.updatedAt, g.updatedBy])
       },
     },
+    polls: {
+      async vote(pollId, userId, option, at) {
+        await db.run('INSERT INTO poll_votes (poll_id, user_id, choice, at) VALUES (?, ?, ?, ?) ON CONFLICT (poll_id, user_id) DO UPDATE SET choice = excluded.choice, at = excluded.at', [pollId, userId, option, at])
+      },
+      async counts(pollId) {
+        const rows = await db.all<Row>('SELECT choice, COUNT(*) AS n FROM poll_votes WHERE poll_id = ? GROUP BY choice', [pollId])
+        return Object.fromEntries(rows.map((r) => [String(r.choice), Number(r.n)]))
+      },
+      async choice(pollId, userId) { const r = await db.get<Row>('SELECT choice FROM poll_votes WHERE poll_id = ? AND user_id = ?', [pollId, userId]); return r ? String(r.choice) : null },
+    },
     course: {
       async finish(userId, at) {
         await db.run('INSERT INTO course_done (user_id, at) VALUES (?, ?) ON CONFLICT DO NOTHING', [userId, at])

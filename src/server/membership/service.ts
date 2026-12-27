@@ -7,8 +7,8 @@ import type { AccountContext } from '../accounts/context'
 import { needPermission } from '../accounts/staff'
 import { FAL, GATES, GATE_IDS, isGateId, resolveGates, type FalDraw, type GateId, type GateState } from '../../lib/gates'
 import { GHAZAL_COUNT } from '../../data/library/hafez/paths'
-import { publicAt, readingMinutes, weeklyState, WEEKLY_SLUG, type WeeklyBody, type WeeklyCard, type WeeklyPiece } from '../../lib/weekly'
-import { testPieces, WEEKLY_PIECES } from '../weekly/pieces'
+import { pollClosesAt, pollOpen, publicAt, readingMinutes, weeklyState, WEEKLY_SLUG, type WeeklyBody, type WeeklyCard, type WeeklyPiece, type WeeklyPoll, type WeeklyPollView } from '../../lib/weekly'
+import { testPieces, WEEKLY_PIECES, WEEKLY_POLL } from '../weekly/pieces'
 import { ask, cleanQuestion, NARRATOR, type Index, type NarratorAnswer } from '../../lib/narrator'
 import { narratorIndex } from '../narrator/corpus'
 import type { NarratorAsk } from '../comments/storage/types'
@@ -25,8 +25,15 @@ export interface AdminGate { id: GateId; label: string; where: string; pitch: st
 const weeklyCard = (p: WeeklyPiece, state: WeeklyCard['state']): WeeklyCard => ({ slug: p.slug, kicker: p.kicker, title: p.title, lead: p.lead, release: p.release, state, publicAt: publicAt(p.release), minutes: readingMinutes(p) })
 const weeklyBody = (p: WeeklyPiece): WeeklyBody => ({ sections: p.sections, sources: p.sources, more: p.more })
 
-export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>> & { weekly?: readonly WeeklyPiece[]; narrator?: Index }) {
+export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Partial<Pick<AccountContext, 'rl'>> & { weekly?: readonly WeeklyPiece[]; narrator?: Index; poll?: WeeklyPoll | null }) {
   const { db, now, rl } = ctx
+  const poll = ctx.poll === undefined ? WEEKLY_POLL : ctx.poll
+  async function pollView(): Promise<WeeklyPollView | null> {
+    if (!poll) return null
+    const counts = await db.polls.counts(poll.id)
+    const options = poll.options.map((o) => ({ ...o, votes: counts[o.id] ?? 0 }))
+    return { id: poll.id, question: poll.question, open: pollOpen(poll.until, now()), closesAt: pollClosesAt(poll.until), options, total: options.reduce((s, o) => s + o.votes, 0) }
+  }
   const pieces = ctx.weekly ?? (process.env.WEEKLY_TEST_PIECES === '1' ? testPieces(now()) : WEEKLY_PIECES)
   let cached: { at: number; state: GateState } | null = null
   async function gateStates(): Promise<GateState> {
@@ -143,6 +150,30 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
       const already = await db.course.finishedAt(user.id)
       if (already == null && !COURSE.every((c) => days.has(c.day))) throw new AppError('invalid_input')
       return { at: already ?? await db.course.finish(user.id, now()), memberNo: user.id, name: user.displayName }
+    },
+
+    /** «رأی اعضا»: the poll and its count, the same for every visitor. */
+    async weeklyPoll(): Promise<{ poll: WeeklyPollView | null }> { return { poll: await pollView() } },
+
+    /** a member's own choice in the open poll */
+    async myPollChoice(user: SessionUser | null): Promise<{ choice: string | null }> {
+      if (!user) throw new AppError('unauthorized')
+      return { choice: poll ? await db.polls.choice(poll.id, user.id) : null }
+    },
+
+    /** A member votes, or changes their vote, while the poll is open. The answer is the new count. */
+    async votePoll(user: SessionUser | null, rawPoll: unknown, rawOption: unknown): Promise<{ poll: WeeklyPollView; choice: string }> {
+      if (!user) throw new AppError('unauthorized')
+      if (user.blocked) throw new AppError('blocked')
+      if (!poll || rawPoll !== poll.id || typeof rawOption !== 'string' || !poll.options.some((o) => o.id === rawOption)) throw new AppError('invalid_input')
+      if (!pollOpen(poll.until, now())) throw new AppError('forbidden')
+      if (rl) {
+        const bucket = `poll:user:${user.id}`
+        if (await rl.exceeded(bucket, 20, 3_600_000)) throw new AppError('too_many_requests', { retryAfter: 600 })
+        await rl.hit(bucket)
+      }
+      await db.polls.vote(poll.id, user.id, rawOption, now())
+      return { poll: (await pollView())!, choice: rawOption }
     },
 
     /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account

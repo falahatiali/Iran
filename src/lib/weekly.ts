@@ -44,3 +44,15 @@ export const daysUntilPublic = (at: number, now: number): number => Math.max(1, 
 export const readingMinutes = (p: Pick<WeeklyPiece, 'sections'>): number => Math.max(1, Math.round(p.sections.flatMap((s) => s.paras).join(' ').split(/\s+/).length / 180))
 
 export const weeklyPath = (slug: string) => `/weekly/${slug}`
+
+/* «رأی اعضا»: members choose what the next piece is about. One open poll at a time (server/weekly/pieces.ts);
+ * everyone sees the count, only a member votes, and a vote can be changed while the poll is open. */
+export interface WeeklyPollOption { id: string; label: string; hint: string }
+export interface WeeklyPoll { id: string; question: string; /** the last day to vote, YYYY-MM-DD in Tehran */ until: string; options: readonly WeeklyPollOption[] }
+export interface WeeklyPollView { id: string; question: string; open: boolean; closesAt: number; options: (WeeklyPollOption & { votes: number })[]; total: number }
+export const POLL_ID = /^[a-z0-9]+(?:-[a-z0-9]+){0,5}$/
+/** the end of the last voting day in Tehran */
+export const pollClosesAt = (until: string): number => releaseAt(until) + DAY
+export const pollOpen = (until: string, now: number): boolean => now < pollClosesAt(until)
+/** the share of an option, as a whole percent */
+export const pollShare = (votes: number, total: number): number => (total > 0 ? Math.round((votes / total) * 100) : 0)

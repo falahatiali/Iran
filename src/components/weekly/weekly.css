@@ -22,3 +22,16 @@
 .wk-card h2 { font-size: 1.2rem; font-weight: 900; line-height: 1.9; margin-block: .5rem .25rem; }
 .wk-card p { line-height: 2; color: rgb(246 239 225 / .8); font-size: .95rem; }
 .wk-empty { line-height: 2.05; color: rgb(246 239 225 / .8); margin-block-start: 1.5rem; }
+/* «رأی اعضا» */
+.wk-poll { margin-block-start: 3rem; padding-block-start: 1.5rem; border-top: 1px solid rgb(246 239 225 / .14); }
+.wk-poll-q { margin-block: .35rem 1rem; }
+.wk-poll-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.wk-poll-opt { position: relative; overflow: hidden; inline-size: 100%; min-block-size: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; border-radius: .9rem; border: 1px solid rgb(246 239 225 / .18); background: transparent; color: #f6efe1; font: inherit; text-align: start; cursor: pointer; }
+.wk-poll-opt:disabled { cursor: default; opacity: 1; }
+.wk-poll-opt:not(:disabled):hover, .wk-poll-opt:focus-visible { border-color: var(--color-gold-bright); }
+.wk-poll-opt[data-mine] { border-color: var(--color-gold); box-shadow: inset 0 0 0 1px var(--color-gold); }
+.wk-poll-opt i { position: absolute; inset-block: 0; inset-inline-start: 0; background: rgb(217 180 90 / .16); transition: inline-size .4s ease; }
+.wk-poll-text { position: relative; display: grid; gap: .15rem; }
+.wk-poll-text small { color: rgb(246 239 225 / .7); line-height: 1.8; }
+.wk-poll-n { position: relative; white-space: nowrap; font-size: .85rem; color: var(--color-gold-bright); }
+@media (prefers-reduced-motion: reduce) { .wk-poll-opt i { transition: none; } }
