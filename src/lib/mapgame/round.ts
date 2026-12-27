@@ -3,8 +3,8 @@
 import { shuffle } from '../play/rng'
 
 export const ROUNDS = 10
-export type RoundKind = 'mix' | 'province' | 'city' | 'county' | 'town'
-export interface Question { type: 'province' | 'city' | 'county' | 'town'; slug: string }
+export type RoundKind = 'mix' | 'province' | 'city' | 'county' | 'town' | 'village'
+export interface Question { type: 'province' | 'city' | 'county' | 'town' | 'village'; slug: string }
 
 /** `n` cities, easy first: from the 20 largest, from the next 30, then from the rest */
 function pickCities(cities: readonly string[], n: number, random: () => number): string[] {
@@ -16,10 +16,10 @@ function pickCities(cities: readonly string[], n: number, random: () => number):
   ]
 }
 
-/** `cities` are the big cities, largest first (for a county or town round: the places that may be asked);
+/** `cities` are the big cities, largest first (for a county, town or village round: the places that may be asked);
  * a mixed round alternates, province first */
 export function makeRound(kind: RoundKind, provinces: readonly string[], cities: readonly string[], random: () => number = Math.random): Question[] {
-  if (kind === 'county' || kind === 'town') return shuffle(cities, random).slice(0, ROUNDS).map((slug) => ({ type: kind, slug }))
+  if (kind === 'county' || kind === 'town' || kind === 'village') return shuffle(cities, random).slice(0, ROUNDS).map((slug) => ({ type: kind, slug }))
   const nCity = kind === 'city' ? ROUNDS : kind === 'mix' ? ROUNDS / 2 : 0
   const p: Question[] = shuffle(provinces, random).slice(0, ROUNDS - nCity).map((slug) => ({ type: 'province', slug }))
   const c: Question[] = pickCities(cities, nCity, random).map((slug) => ({ type: 'city', slug }))

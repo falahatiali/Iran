@@ -1210,3 +1210,10 @@ These passes were committed without a log entry. Each one is listed here with it
 - Data: `scripts/mapgame-places.ts` (Wikidata CC0 and the site's city index), two chunks fetched only when needed (about 10 and 14 KB gzip).
 - Left out, no coordinates that could be checked: ابوموسی (its island is not on the outline), بشاگرد، درگزین، خانمیرزا، فلارد، ابوالعباس. «برخوار و میمه» is dropped as outdated. Against the county counts in `src/data/provinces`: East Azerbaijan 22/23, Chaharmahal 10/12, Kerman 24/25, Hormozgan 11/13, Hamadan 9/10, Isfahan 29/28.
 - مروست is its own county in Wikidata (not part of خاتم). Villages are not included.
+
+## 2026-12-27 — «نقشه‌بازی»: villages, behind their own button
+
+- «روستاها (چالش بیشتر)»: off until pressed. 833 villages (Wikidata CC0, population 1500 or more; the figures may be old, so this is a selection of better-known villages). The question names the دهستان and the province, and the map opens on the province. Villages that are now cities in the site's index, or within 2 km of one, are left out (36), as are 42 that could not be told apart from a neighbour.
+- The list is its own chunk (about 14 KB gzip), fetched only when the button is pressed. Villages are not on the free map.
+- Scoring is the same as the other rounds: ten questions, one point each, same daily cap. Admin steps carry `kind=village`.
+- Built by `scripts/mapgame-places.ts` with the county and town lists.

@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { MAP_CITIES } from '../../data/mapgame/cities'
 import { MAP_COUNTIES } from '../../data/mapgame/counties'
 import { MAP_TOWNS } from '../../data/mapgame/towns'
+import { MAP_VILLAGES } from '../../data/mapgame/villages'
 import { PROVINCE_MAP, PROVINCE_SHAPES } from '../../data/provinces/map'
 import { distanceOutside } from './geo'
-import { MIN_CHOICES, allPlaces, askable, bigPlaces, countyPlaces, townPlaces } from './places'
+import { MIN_CHOICES, allPlaces, askable, bigPlaces, countyPlaces, townPlaces, villagePlaces } from './places'
 import { provinces } from '../../data/provinces'
 import { mulberry32 } from '../play/rng'
 import { ROUNDS, makeRound } from './round'
@@ -81,4 +82,17 @@ test('counties and towns: unique, inside their province, each dot tappable, and 
     const v = viewBox(fitBox(PROVINCE_SHAPES[p.slug].box, PROVINCE_MAP), PROVINCE_MAP)
     assert.ok(v.w <= PROVINCE_MAP.width && v.x >= -1e-9)
   }
+})
+
+test('villages: Persian names, inside their province, apart from each other and from the cities', () => {
+  const list = villagePlaces(MAP_VILLAGES), towns = [...countyPlaces(MAP_COUNTIES), ...townPlaces(MAP_TOWNS), ...bigPlaces(MAP_CITIES)]
+  assert.ok(list.length >= 500)
+  assert.equal(new Set(list.map((p) => p.id)).size, list.length)
+  assert.equal(new Set(list.map((p) => `${p.province}:${p.name}:${p.rural}`)).size, list.length)
+  for (const p of list) {
+    assert.match(p.name, /^[\u0600-\u06ff\u200c ]+$/)
+    assert.ok(distanceOutside(p.x, p.y, PROVINCE_SHAPES[p.province].d) <= 3, `${p.name} is outside ${p.province}`)
+    assert.ok(towns.every((t) => Math.hypot(t.x - p.x, t.y - p.y) >= 0.7), `${p.name} sits on a city`)
+  }
+  assert.equal(makeRound('village', [], askable(list), mulberry32(9)).length, ROUNDS)
 })

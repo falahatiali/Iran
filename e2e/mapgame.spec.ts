@@ -52,7 +52,7 @@ test('a province question shows no city dots and takes a tap', async ({ page }) 
   await expect(page.locator('.mg-say')).not.toBeEmpty()
 })
 
-for (const [tab, word] of [['شهرستان‌ها', 'شهرستان'], ['شهرهای کوچک', 'شهر']] as const) {
+for (const [tab, word] of [['شهرستان‌ها', 'شهرستان'], ['شهرهای کوچک', 'شهر'], ['روستاها (چالش بیشتر)', 'روستای']] as const) {
   test(`${tab}: the question names its province and only that province's dots are drawn`, async ({ page }) => {
     await open(page)
     await page.getByRole('button', { name: tab }).click()
@@ -78,4 +78,16 @@ test('the free map brings in county centres and towns as it is zoomed', async ({
   await expect(page.locator('.mg-dot[data-city^="c:"]').first()).toBeAttached()
   const radii = await page.locator('.mg-dot').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('r')))])
   expect(radii).toHaveLength(1)
+})
+
+test('the village list is fetched only when its button is pressed', async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (r) => { if (/\/assets\/villages-/.test(r.url())) asked.push(r.url()) })
+  await open(page)
+  await page.getByRole('button', { name: 'شهرهای کوچک' }).click()
+  await expect(page.locator('.mg-dot').first()).toBeAttached()
+  expect(asked).toHaveLength(0)
+  await page.getByRole('button', { name: 'روستاها (چالش بیشتر)' }).click()
+  await expect(page.locator('.pl-target')).toContainText('روستای')
+  expect(asked).toHaveLength(1)
 })

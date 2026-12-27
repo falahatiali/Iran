@@ -2,6 +2,7 @@
 import type { MapCity } from '../../data/mapgame/cities'
 import type { MAP_COUNTIES } from '../../data/mapgame/counties'
 import type { MAP_TOWNS } from '../../data/mapgame/towns'
+import type { MAP_VILLAGES } from '../../data/mapgame/villages'
 import { minZoomFor } from './labels'
 
 export interface Place {
@@ -19,6 +20,8 @@ export interface Place {
   /** a county dot: the county and its centre town */
   county?: string
   centre?: string
+  /** a village's دهستان */
+  rural?: string
 }
 
 export const bigPlaces = (cities: readonly MapCity[]): Place[] =>
@@ -30,6 +33,10 @@ export const countyPlaces = (data: typeof MAP_COUNTIES): Place[] =>
 
 export const townPlaces = (data: typeof MAP_TOWNS): Place[] =>
   Object.entries(data).flatMap(([province, list]) => list.map(([slug, name, x, y]) => ({ id: slug, slug, name, province, x, y, from: 5.5, label: 8 })))
+
+export const villagePlaces = (data: typeof MAP_VILLAGES): Place[] =>
+  Object.entries(data).flatMap(([province, list]) => list.map(([name, rural, x, y]) =>
+    ({ id: `v:${province}:${x},${y}`, name, rural: rural || undefined, province, x, y, from: 1, label: 1 })))
 
 /** The free map: the big cities, then the other county centres, then the towns; a big city that is a county's centre
  * says so and is drawn once. */

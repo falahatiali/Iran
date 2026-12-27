@@ -5,10 +5,11 @@ import { PROVINCE_SHAPES } from '../../../data/provinces/map'
 import type { MapCity } from '../../../data/mapgame/cities'
 import type { MAP_COUNTIES } from '../../../data/mapgame/counties'
 import type { MAP_TOWNS } from '../../../data/mapgame/towns'
+import type { MAP_VILLAGES } from '../../../data/mapgame/villages'
 import { fa } from '../../../lib/format'
 import { logStep } from '../../../lib/featureSteps'
 import { startGamePlay, type GamePlayHandle } from '../../../lib/games/track'
-import { allPlaces, askable, bigPlaces, countyPlaces, townPlaces, type Place } from '../../../lib/mapgame/places'
+import { allPlaces, askable, bigPlaces, countyPlaces, townPlaces, villagePlaces, type Place } from '../../../lib/mapgame/places'
 import { ROUNDS, makeRound, type Question, type RoundKind } from '../../../lib/mapgame/round'
 import { GameLeaderboard } from '../../games/GameLeaderboard'
 import { IranMap, type Mark } from './IranMap'
@@ -16,7 +17,7 @@ import '../play.css'
 import './mapgame.css'
 
 type Tab = RoundKind | 'explore'
-const TABS: [Tab, string][] = [['mix', 'آمیخته'], ['province', 'استان‌ها'], ['city', 'شهرهای بزرگ'], ['county', 'شهرستان‌ها'], ['town', 'شهرهای کوچک'], ['explore', 'گشت روی نقشه']]
+const TABS: [Tab, string][] = [['mix', 'آمیخته'], ['province', 'استان‌ها'], ['city', 'شهرهای بزرگ'], ['county', 'شهرستان‌ها'], ['town', 'شهرهای کوچک'], ['village', 'روستاها (چالش بیشتر)'], ['explore', 'گشت روی نقشه']]
 const NO_CITIES: readonly MapCity[] = []
 const NO_PLACES: Place[] = []
 const LOAD_FAILED = 'فهرست شهرها بار نشد. صفحه را دوباره باز کن.'
@@ -39,6 +40,7 @@ export function MapGamePage() {
 
   const [countyData, setCountyData] = useState<typeof MAP_COUNTIES>()
   const [townData, setTownData] = useState<typeof MAP_TOWNS>()
+  const [villageData, setVillageData] = useState<typeof MAP_VILLAGES>()
   const [zoom, setZoom] = useState(1)
 
   // each list is its own small chunk, fetched when a game or the zoom first needs it
@@ -49,6 +51,10 @@ export function MapGamePage() {
   useEffect(() => { void import('../../../data/mapgame/cities').then((m) => setCities(m.MAP_CITIES)).catch(failed) }, [])
   useEffect(() => { if (wantCounties) void import('../../../data/mapgame/counties').then((m) => setCountyData(m.MAP_COUNTIES)).catch(failed) }, [wantCounties])
   useEffect(() => { if (wantTowns) void import('../../../data/mapgame/towns').then((m) => setTownData(m.MAP_TOWNS)).catch(failed) }, [wantTowns])
+  // only for the reader who asks for the villages
+  const wantVillages = tab === 'village'
+  useEffect(() => { if (wantVillages) void import('../../../data/mapgame/villages').then((m) => setVillageData(m.MAP_VILLAGES)).catch(failed) }, [wantVillages])
+  const villages = useMemo(() => (villageData ? villagePlaces(villageData) : NO_PLACES), [villageData])
   const big = useMemo(() => bigPlaces(cities), [cities])
   const counties = useMemo(() => (countyData ? countyPlaces(countyData) : NO_PLACES), [countyData])
   const towns = useMemo(() => (townData ? townPlaces(townData) : NO_PLACES), [townData])
@@ -70,18 +76,18 @@ export function MapGamePage() {
   const slugs = useMemo(() => provinces.map((p) => p.slug).filter((s) => PROVINCE_SHAPES[s]), [])
   useEffect(() => {
     if (tab === 'explore') return
-    const pool = tab === 'county' ? askable(counties) : tab === 'town' ? askable(towns) : cities.map((c) => c[0])
+    const pool = tab === 'county' ? askable(counties) : tab === 'town' ? askable(towns) : tab === 'village' ? askable(villages) : cities.map((c) => c[0])
     if (pool.length) setRound(makeRound(tab, slugs, pool))
-  }, [tab, roundNo, cities, counties, towns, slugs])
+  }, [tab, roundNo, cities, counties, towns, villages, slugs])
 
   const target = round[at]
   const finished = round.length > 0 && at >= round.length
   const shownQ = target ?? round[round.length - 1]
   const kind = shownQ?.type ?? 'province'
-  const list = kind === 'county' ? counties : kind === 'town' ? towns : big
+  const list = kind === 'county' ? counties : kind === 'town' ? towns : kind === 'village' ? villages : big
   const find = (id?: string) => list.find((p) => p.id === id)
-  /** a county or town question is asked inside one province, and only its dots are drawn */
-  const focus = kind === 'county' || kind === 'town' ? find(shownQ?.slug)?.province : undefined
+  /** a county, town or village question is asked inside one province, and only its dots are drawn */
+  const focus = kind === 'county' || kind === 'town' || kind === 'village' ? find(shownQ?.slug)?.province : undefined
   const dots = useMemo(() => (focus ? list.filter((p) => p.province === focus) : list), [list, focus])
   const nameOf = (q: Question) => (q.type === 'province' ? provinceName(q.slug) : find(q.slug)?.name ?? q.slug)
 
@@ -147,7 +153,7 @@ export function MapGamePage() {
           <div className="pl-result" role="status"><b>{fa(score)} از {fa(ROUNDS)}.</b> <button type="button" className="pl-btn" onClick={() => begin(tab)}>دوباره</button></div>
         ) : (
           <>
-            <p className="pl-target" role="status" aria-live="polite">{target ? <>{target.type === 'province' ? 'استان' : target.type === 'county' ? 'شهرستان' : 'شهر'} «<b>{nameOf(target)}</b>»{asked?.county && <> (مرکز: {asked.centre})</>}{(target.type === 'county' || target.type === 'town') && asked && <> در استان {provinceName(asked.province)}</>} کجاست؟</> : '…'}</p>
+            <p className="pl-target" role="status" aria-live="polite">{target ? <>{target.type === 'province' ? 'استان' : target.type === 'county' ? 'شهرستان' : target.type === 'village' ? 'روستای' : 'شهر'} «<b>{nameOf(target)}</b>»{asked?.county && <> (مرکز: {asked.centre})</>}{asked?.rural && <> (دهستان {asked.rural})</>}{(target.type === 'county' || target.type === 'town' || target.type === 'village') && asked && <> در استان {provinceName(asked.province)}</>} کجاست؟</> : '…'}</p>
             {target && <p className="mg-count">پرسش {fa(at + 1)} از {fa(ROUNDS)} · امتیاز {fa(score)}</p>}
           </>
         )}
@@ -164,7 +170,7 @@ export function MapGamePage() {
         onProvince={answer} onPlace={exploring ? setChosen : answer} onZoom={setZoom}
         onCrowded={() => setSay('چند جا نزدیک هم‌اند. حالا دوباره بزن.')} />
       </div>
-      <p className="pl-note">مرز استان‌ها: geoBoundaries (OpenStreetMap، ODbL). نام و جای شهرها و شهرستان‌ها: ویکی‌داده (CC0). شهرستان با نقطهٔ شهرِ مرکزش نشان داده می‌شود.</p>
+      <p className="pl-note">مرز استان‌ها: geoBoundaries (OpenStreetMap، ODbL). نام و جای شهرها و شهرستان‌ها: ویکی‌داده (CC0). شهرستان با نقطهٔ شهرِ مرکزش نشان داده می‌شود. روستاها: روستاهای شناخته‌شده با جمعیت بیش از ۱۵۰۰ نفر، از ویکی‌داده.</p>
       <GameLeaderboard game="mapgame" />
     </div>
   )
