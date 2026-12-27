@@ -14,7 +14,7 @@ for (const door of DOOR_METAS) {
 }
 
 test('the play pages open', async ({ page }) => {
-  for (const [path, h1] of [['/records', /کدام بزرگ‌ترین/], ['/order', /کدام زودتر/], ['/whoami', /کدام چهرهٔ تاریخ/], ['/surprise', /یک چیز تازه/], ['/mapgame', /استان را پیدا کن/], ['/course', /هفت روز|از هیچ/], ['/classroom', /برگه‌های چاپی/]] as const) {
+  for (const [path, h1] of [['/records', /کدام بزرگ‌ترین/], ['/order', /کدام زودتر/], ['/whoami', /کدام چهرهٔ تاریخ/], ['/surprise', /یک چیز تازه/], ['/mapgame', /استان و شهر را پیدا کن/], ['/course', /هفت روز|از هیچ/], ['/classroom', /برگه‌های چاپی/]] as const) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
   }
@@ -29,7 +29,7 @@ test('the order game checks an answer and the map game takes a click', async ({ 
   await expect(page.locator('.pl-result')).toContainText('ترتیب درست')
   await page.goto('/mapgame')
   await expect(page.locator('.pl-target')).toContainText('کجاست')
-  await page.locator('.pl-map path').first().click()
+  await page.locator('.mg-land').first().click()
 })
 
 test('the name tool writes in Old Persian signs and a hard word shows its meaning', async ({ page }) => {

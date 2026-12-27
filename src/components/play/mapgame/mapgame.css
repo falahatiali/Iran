@@ -1,0 +1,45 @@
+/* «نقشه‌بازی»: the tabs, the question bar and the map */
+.mg-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1.4rem .8rem; }
+.mg-tabs button { min-block-size: 2.75rem; padding: .3rem 1rem; border-radius: 999px; border: 1px solid rgb(246 239 225 / .2); background: transparent; color: inherit; font: inherit; font-weight: 800; cursor: pointer; }
+.mg-tabs button[aria-pressed='true'] { border-color: var(--color-gold-bright); background: rgb(217 180 90 / .16); color: var(--color-gold-bright); }
+.mg-bar { min-block-size: 7rem; }
+.mg-bar .pl-result { margin-block: .5rem; }
+.mg-bar b { color: var(--color-ivory, #f6efe1); }
+.mg-bar .pl-target { line-height: 1.9; font-size: clamp(1.15rem, 3.5vw, 1.4rem); }
+.mg-count, .mg-say { margin: 0; font-size: .9rem; line-height: 1.8; color: rgb(246 239 225 / .65); }
+.mg-say { min-block-size: 1.8em; }
+/* wide screens: the question beside the map, so the map takes the height of the screen; it stays in view */
+.mg-side { min-inline-size: 0; }
+@media (min-width: 64rem) {
+  .mg-stage { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .mg-side .mg-tabs { margin-block-start: 0; }
+}
+.mg-frame { position: relative; inline-size: min(100%, max(20rem, calc((100svh - 7rem) * 860 / 780))); margin-inline: auto; border-radius: 1.25rem; overflow: hidden; border: 1px solid rgb(217 180 90 / .3);
+  background: radial-gradient(120% 100% at 50% 0%, rgb(31 160 149 / .14), rgb(246 239 225 / .03) 70%); scroll-margin-block-start: 5rem; }
+.mg-map { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 860 / 780; direction: ltr; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.mg-map[data-zoomed='true'] { touch-action: none; cursor: grab; }
+.mg-land { fill: rgb(246 239 225 / .1); stroke: rgb(246 239 225 / .4); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill .15s; }
+.mg-map[data-mode='province'] .mg-land { cursor: pointer; }
+@media (hover: hover) { .mg-map[data-mode='province'] .mg-land:hover { fill: rgb(217 180 90 / .3); } }
+.mg-land:focus-visible { fill: rgb(217 180 90 / .3); outline: none; }
+.mg-land[data-state='right'] { fill: rgb(123 216 143 / .55); }
+.mg-land[data-state='wrong'] { fill: rgb(255 138 128 / .55); }
+.mg-dot { fill: var(--color-gold-bright); stroke: rgb(10 10 14 / .7); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; }
+@media (hover: hover) { .mg-dot:hover { fill: #fff; } }
+.mg-dot:focus { outline: none; }
+.mg-dot:focus-visible { fill: #fff; stroke: var(--color-gold-bright); stroke-width: 4; }
+.mg-dot[data-chosen] { fill: #fff; }
+.mg-dot[data-state='right'] { fill: #7bd88f; }
+.mg-dot[data-state='wrong'] { fill: #ff8a80; }
+.mg-name { fill: #f6efe1; stroke: rgb(12 12 18 / .85); paint-order: stroke; stroke-linejoin: round; text-anchor: middle; direction: rtl; font-weight: 700; pointer-events: none; }
+.mg-name[data-state='right'] { fill: #a8ecb6; }
+.mg-name[data-state='wrong'] { fill: #ffb4ad; }
+.mg-zoom { position: absolute; inset-block-end: .6rem; inset-inline-end: .6rem; display: flex; flex-direction: column; gap: .35rem; }
+.mg-zoom button { inline-size: 2.75rem; block-size: 2.75rem; border-radius: .8rem; border: 1px solid rgb(246 239 225 / .3); background: rgb(12 12 18 / .75); color: #f6efe1; font-size: 1.25rem; cursor: pointer; }
+.mg-zoom button[disabled] { opacity: .35; cursor: default; }
+.mg-scale { position: absolute; inset-block-end: .6rem; inset-inline-start: .8rem; font-size: .8rem; color: rgb(246 239 225 / .55); pointer-events: none; }
+.mg-card { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin-block: .8rem 0; padding: .7rem 1rem; border-radius: .9rem; border: 1px solid rgb(217 180 90 / .45); }
+.mg-card b { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); }
+.mg-card a { margin-inline-start: auto; display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 40rem) { .mg-frame { margin-inline: -.5rem; inline-size: auto; } }
+@media (prefers-reduced-motion: reduce) { .mg-land { transition: none; } }

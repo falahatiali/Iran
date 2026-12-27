@@ -19,7 +19,7 @@ out. A deleted account takes its results with it.
 | چیستان `chistan` | `game_days`, **judged again on the server** | 1 guess 10, 2: 8, 3: 6, 4: 5, 5: 4, 6: 3 | a lost day −1; an unfinished day nothing |
 | آزمونک `quiz` | `game_days`, judged again on the server | right +3 | wrong −1 |
 | ردیف‌کن `order` | `game_plays` of signed-in readers (the browser reports the score) | right cards − 2 (−2 … +3) | included in the same number; 3 rounds a day count |
-| نقشه‌بازی `mapgame` | `game_plays` (browser-reported) | right provinces − 4 (−4 … +6) | included; 2 rounds a day count |
+| نقشه‌بازی `mapgame` | `game_plays` (browser-reported) | right answers (provinces or cities) − 4 (−4 … +6) | included; 2 rounds a day count |
 | گنج‌نامه | its own hall (`ganjHall`): the stage reached and the points of the game | | the hall now shows only a first name too |
 
 One bad day cannot be ruinous: arena losses stop at −12 a day per game, the daily games lose at most 1 a day, and the

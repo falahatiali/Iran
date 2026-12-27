@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { MapGamePage } from '../components/play/PlayPages'
+import { MapGamePage } from '../components/play/mapgame/MapGame'
 import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/mapgame')({
-  head: () => seo({ title: 'نقشه‌بازی: استان‌های ایران را روی نقشه پیدا کن', description: 'ده پرسش: نام یک استان را می‌بینی و باید آن را روی نقشهٔ ایران بزنی. با نقشهٔ استان‌های سایت، با امتیاز در پایان؛ نقشه همان نقشهٔ صفحهٔ «ایران من» است.', path: '/mapgame' }),
+  head: () => seo({ title: 'نقشه‌بازی: استان‌ها و شهرهای ایران را روی نقشه پیدا کن', description: 'ده پرسش: نام یک استان یا شهر را می‌بینی و باید آن را روی نقشهٔ ایران بزنی، با امتیاز در پایان. یا روی نقشه بگرد و شهرهای بزرگ ایران را ببین.', path: '/mapgame' }),
   component: MapGamePage,
 })

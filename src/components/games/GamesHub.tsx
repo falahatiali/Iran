@@ -18,7 +18,7 @@ export const HUB_GAMES: readonly Game[] = [
   { id: 'chistan', to: '/chistan', name: 'چیستان تاریخ', tag: 'هر روز · شش سرنخ', text: 'فرمانروایی پنهان است. با هر سرنخ یک شمع روشن می‌شود؛ چند شمع لازم داری تا او را بشناسی؟', hue: 'turq' },
   { id: 'quiz', to: '/quiz', name: 'آزمونک روز', tag: 'هر روز · یک پرسش', text: 'سالِ رویداد را حدس بزن و ببین چقدر به تاریخ نزدیکی.', hue: 'lapis' },
   { id: 'order', to: '/order', name: 'ردیف‌کن', tag: 'هر روز · پنج رویداد', text: 'پنج رویداد را به ترتیبِ زمان بچین؛ هر روز یک بازی تازه.', hue: 'garnet' },
-  { id: 'mapgame', to: '/mapgame', name: 'نقشه‌بازی', tag: 'جغرافیا', text: 'استان‌ها را روی نقشهٔ ایران پیدا کن.', hue: 'olive' },
+  { id: 'mapgame', to: '/mapgame', name: 'نقشه‌بازی', tag: 'جغرافیا', text: 'استان‌ها و شهرها را روی نقشهٔ ایران پیدا کن.', hue: 'olive' },
 ]
 
 function PlayersStat({ id, counts }: { id: GameSlug; counts: PublicGameStats | null }) {

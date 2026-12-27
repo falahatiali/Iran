@@ -1,0 +1,26 @@
+/* One round of the map game: ten questions, one point for each found at the first tap. The score (0..10) and the
+ * number of questions are what the public table expects (src/lib/leaderboard/rules.ts), whatever the kind. */
+import { shuffle } from '../play/rng'
+
+export const ROUNDS = 10
+export type RoundKind = 'mix' | 'province' | 'city'
+export interface Question { type: 'province' | 'city'; slug: string }
+
+/** `n` cities, easy first: from the 20 largest, from the next 30, then from the rest */
+function pickCities(cities: readonly string[], n: number, random: () => number): string[] {
+  const big = Math.ceil(n * 0.4), mid = Math.ceil(n * 0.4)
+  return [
+    ...shuffle(cities.slice(0, 20), random).slice(0, big),
+    ...shuffle(cities.slice(20, 50), random).slice(0, mid),
+    ...shuffle(cities.slice(50), random).slice(0, n - big - mid),
+  ]
+}
+
+/** `cities` must be ordered largest first; a mixed round alternates, province first */
+export function makeRound(kind: RoundKind, provinces: readonly string[], cities: readonly string[], random: () => number = Math.random): Question[] {
+  const nCity = kind === 'city' ? ROUNDS : kind === 'mix' ? ROUNDS / 2 : 0
+  const p: Question[] = shuffle(provinces, random).slice(0, ROUNDS - nCity).map((slug) => ({ type: 'province', slug }))
+  const c: Question[] = pickCities(cities, nCity, random).map((slug) => ({ type: 'city', slug }))
+  if (kind !== 'mix') return kind === 'city' ? c : p
+  return p.flatMap((q, i) => [q, c[i]])
+}

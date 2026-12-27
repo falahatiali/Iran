@@ -33,10 +33,12 @@ export const FUNNELS: Record<string, Funnel> = {
   moshaereh: { label: 'مشاعرهٔ زنده', path: [] },
   morris: { label: 'دوز دوازده‌سنگه', path: [] },
   caravan: { label: 'کاروان در صفحه‌ها', path: ['join', 'arrive', 'next', 'road-end'] },
+  mapgame: { label: 'نقشه‌بازی', path: ['open', 'start', 'finish'] },
   houses: { label: 'هفت خاندان بزرگ', path: ['open', 'house', 'read-end'] },
 }
 
 const STEP_LABEL: Record<string, string> = {
+  explore: 'گشت روی نقشه', 'city-open': 'باز کردن صفحهٔ شهر',
   open: 'باز کردن', start: 'آغاز', submit: 'فرستادن', answer: 'پاسخ دادن', finish: 'پایان', result: 'دیدن نتیجه', share: 'هم‌رسانی', enter: 'ورود به مسابقه',
   guess: 'حدس زدن', win: 'برد', reveal: 'گشودن', posted: 'ثبت شد', 'signed-in': 'وارد شد', 'save-image': 'ذخیرهٔ تصویر', 'copy-link': 'رونوشت پیوند',
   'pick-verse': 'گزیدن بیت', 'pick-design': 'گزیدن طرح', 'name-set': 'نوشتن نام', 'first-mark': 'نخستین نشان', 'pick-year': 'گزیدن سال', next: 'برگ بعد',

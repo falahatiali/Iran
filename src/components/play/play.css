@@ -30,12 +30,7 @@
 .pl-q legend { font-weight: 900; margin-block-end: .5rem; }
 .pl-q label { display: flex; gap: .7rem; align-items: center; min-block-size: 2.75rem; padding: .3rem .6rem; border-radius: .7rem; cursor: pointer; }
 .pl-q label:hover { background: rgb(246 239 225 / .06); }
-/* map game */
-.pl-map { inline-size: 100%; max-inline-size: 38rem; margin-inline: auto; display: block; direction: ltr; }
-.pl-map path { fill: rgb(246 239 225 / .12); stroke: rgb(246 239 225 / .45); stroke-width: .8; cursor: pointer; transition: fill .15s; }
-.pl-map path:hover, .pl-map path:focus-visible { fill: rgb(217 180 90 / .3); outline: none; }
-.pl-map path[data-state='right'] { fill: rgb(123 216 143 / .55); }
-.pl-map path[data-state='wrong'] { fill: rgb(255 138 128 / .55); }
+/* the question of a game */
 .pl-target { font-size: 1.5rem; font-weight: 900; color: var(--color-gold-bright); margin: .5rem 0; }
 /* course */
 .pl-days { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1rem; }

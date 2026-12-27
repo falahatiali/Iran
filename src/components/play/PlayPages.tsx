@@ -4,8 +4,6 @@ import { dynasties } from '../../data/dynasties'
 import { DOORS } from '../../data/doors'
 import { INSCRIPTIONS } from '../../data/inscriptions'
 import { WOMEN } from '../../data/women'
-import { PROVINCE_MAP, PROVINCE_SHAPES } from '../../data/provinces/map'
-import { provinces } from '../../data/provinces'
 import { COURSE } from '../../data/play/course'
 import { ORDER_POOL, pickCards, type OrderCard } from '../../data/play/order'
 import { RECORD_COUNTS, busiestCenturies, longestDynasties, longestReigns, mostRulers, type RecordRow } from '../../data/play/records'
@@ -138,60 +136,6 @@ export function SurprisePage() {
         <p><Link to={p.href as never}>بخوان</Link></p>
       </div>
       <div className="pl-row"><button type="button" className="pl-btn" onClick={() => setI((k) => (k + 1 + Math.floor(Math.random() * (PICKS.length - 1))) % PICKS.length)}>یکی دیگر</button></div>
-    </div>
-  )
-}
-
-/* ---------- نقشه‌بازی ---------- */
-const ROUNDS = 10
-export function MapGamePage() {
-  const slugs = useMemo(() => provinces.map((p) => p.slug).filter((s) => PROVINCE_SHAPES[s]), [])
-  const [order, setOrder] = useState<string[]>([])
-  const [at, setAt] = useState(0)
-  const [score, setScore] = useState(0)
-  const [state, setState] = useState<Record<string, 'right' | 'wrong'>>({})
-  const [tries, setTries] = useState(0)
-  const playHandle = useRef<GamePlayHandle | null>(null)
-  useEffect(() => { setOrder(shuffle(slugs, Math.random).slice(0, ROUNDS)) }, [slugs])
-  useEffect(() => {
-    if (order.length > 0 && at >= order.length && playHandle.current) {
-      playHandle.current.finish({ outcome: 'completed', score, movesCount: order.length })
-      playHandle.current = null
-    }
-  }, [at, order.length, score])
-  const target = order[at]
-  const name = (s: string) => provinces.find((p) => p.slug === s)?.name ?? s
-  const finished = order.length > 0 && at >= order.length
-  const click = (s: string) => {
-    if (!target || finished) return
-    if (!playHandle.current) playHandle.current = startGamePlay({ gameId: 'mapgame', mode: 'solo' })
-    if (s === target) {
-      setScore((x) => x + (tries === 0 ? 1 : 0))
-      setState((m) => ({ ...m, [s]: 'right' }))
-      setTimeout(() => { setState({}); setAt((a) => a + 1); setTries(0) }, 600)
-    } else {
-      setTries((t) => t + 1)
-      setState((m) => ({ ...m, [s]: 'wrong' }))
-      if (tries >= 1) { setState({ [target]: 'right' }); setTimeout(() => { setState({}); setAt((a) => a + 1); setTries(0) }, 900) }
-    }
-  }
-  const restart = () => { playHandle.current = null; setOrder(shuffle(slugs, Math.random).slice(0, ROUNDS)); setAt(0); setScore(0); setState({}); setTries(0) }
-  return (
-    <div className="pl mx-auto max-w-4xl px-4 py-12">
-      <Head kicker="نقشه‌بازی" h1="استان را پیدا کن" lede={`${fa(ROUNDS)} پرسش: نام یک استان را می‌بینی و باید آن را روی نقشه بزنی. دو بار اشتباه، پاسخ را نشان می‌دهیم.`} />
-      {finished ? (
-        <div className="pl-result" role="status"><b>{fa(score)} از {fa(ROUNDS)}.</b> <button type="button" className="pl-btn" onClick={restart}>دوباره</button></div>
-      ) : (
-        <p className="pl-target" role="status" aria-live="polite">{target ? `«${name(target)}» کجاست؟ (${fa(at + 1)} از ${fa(ROUNDS)})` : '…'}</p>
-      )}
-      <svg className="pl-map" viewBox={`0 0 ${PROVINCE_MAP.width} ${PROVINCE_MAP.height}`} role="group" aria-label="نقشهٔ استان‌های ایران">
-        {slugs.map((s) => (
-          <path key={s} d={PROVINCE_SHAPES[s].d} data-state={state[s]} role="button" tabIndex={0} aria-label={name(s)}
-            onClick={() => click(s)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(s) } }} />
-        ))}
-      </svg>
-      <p className="pl-note">نقشه از مرزهای استان‌های geoBoundaries ساخته شده است (OpenStreetMap، ODbL). همان نقشهٔ صفحهٔ «ایران من».</p>
-      <GameLeaderboard game="mapgame" />
     </div>
   )
 }

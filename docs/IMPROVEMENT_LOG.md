@@ -1164,3 +1164,13 @@ These passes were committed without a log entry. Each one is listed here with it
 
 **Open for the owner:** the `/about` privacy text must change before this is merged (the site now stores IP addresses); cities need «Add visitor location headers» switched on in Cloudflare.
 
+## 2026-12-27 — «نقشه‌بازی»: cities on the map, zoom, city questions (branch `feature/mapgame-cities`, not merged)
+
+- The map of `/mapgame` is larger (beside the question on wide screens), with zoom by buttons, pinch, drag and ctrl+wheel.
+- 90 cities (every provincial capital, then the most populous, at least 25 km apart), from the site's Wikidata index: `scripts/mapgame-cities.ts` writes `src/data/mapgame/cities.ts`, a chunk of about 2 KB gzip loaded on the page only. A test keeps every city inside its own province's outline. گلستان (a city of Tehran province) is left out because a province has the same name.
+- Rounds: «آمیخته» (5 provinces, 5 cities; the default), «استان‌ها», «شهرها». Still ten questions and one point each, so the public table and its daily cap are unchanged. «گشت روی نقشه» names more cities with zoom and links to each city's page.
+- City dots are not drawn during a province question (a capital would give its province away). A tap between two dots zooms in instead of counting.
+- A second quick tap on a right answer can no longer score twice.
+- The game left `PlayPages.tsx` for `src/components/play/mapgame/`, so the other play pages no longer load the province outlines through it.
+- Steps for the admin: `mapgame` open, start, finish, explore, city-open.
+- Not tried on a real phone (pinch and drag were not exercised by the tests).
