@@ -562,6 +562,17 @@ export function sqliteStorage(db: Store): Storage {
                       ON CONFLICT (id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at, updated_by = excluded.updated_by`, [g.id, g.enabled ? 1 : 0, g.updatedAt, g.updatedBy])
       },
     },
+    invites: {
+      async add(inviteeId, inviterId, at) {
+        if (await db.get('SELECT 1 AS x FROM invites WHERE invitee_id = ?', [inviteeId])) return false
+        await db.run('INSERT INTO invites (invitee_id, inviter_id, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', [inviteeId, inviterId, at])
+        return true
+      },
+      async countFor(inviterId) {
+        const r = await db.get<Row>('SELECT COUNT(*) AS n FROM invites i JOIN users u ON u.id = i.invitee_id WHERE i.inviter_id = ? AND u.email_verified_at IS NOT NULL AND u.blocked = 0', [inviterId])
+        return Number(r?.n ?? 0)
+      },
+    },
     narrator: {
       async add(userId, a) { await db.run('INSERT INTO narrator_questions (user_id, question, hits, top, at) VALUES (?, ?, ?, ?, ?)', [userId, a.question, a.hits, a.top, a.at]) },
       async countSince(userId, since) {

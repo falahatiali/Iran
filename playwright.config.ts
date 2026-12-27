@@ -47,6 +47,7 @@ const DESKTOP_ONLY_SPECS = [
   'notebook-account.spec.ts',
   'weekly.spec.ts',
   'narrator.spec.ts',
+  'invite.spec.ts',
   'notebook.spec.ts',
   'nuqal.spec.ts',
   'og.spec.ts',

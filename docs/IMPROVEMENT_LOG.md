@@ -3,6 +3,16 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-27 — Membership, step 3: «دعوت دوستان» (branch, not merged)
+
+**Done in this pass**
+
+- Every member has an invitation link, `/invite/<member number>`, on a card in the panel («دوستانت را بیاور») with a share button, the count of friends and the way to the badge.
+- The invitation page says who invited (the name only when that member's profile is public), what an account gives, and remembers the invitation in the browser for 30 days. After the friend signs in, the browser tells the server once (`claimInvite`); the server counts it only for an account younger than 7 days, never for oneself, never for a host who joined later, once per guest. Only guests with a proven address and not blocked are counted.
+- Three friends earn the badge «میزبان» on the profile. Rules: `src/lib/invite.ts`; table `invites` (migration `c0048_invites`, additive).
+- Steps: `invite` / `open`, `click`, `joined`, `share`.
+- Tests: `src/lib/invite.test.ts`, the service test, the storage contract (three adapters), `e2e/invite.spec.ts` (two browsers).
+
 ## 2026-12-27 — Membership, step 2: «از راوی بپرس» (branch, not merged)
 
 **Done in this pass**

@@ -556,6 +556,26 @@ for (const driver of DRIVERS) {
     assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
   })
 
+  test(`[${driver}] invites: one host per guest, only proven and unblocked guests are counted, rows go with either account`, async () => {
+    const db = await fresh(driver)
+    const host = await db.users.ensure('host@example.com', 10)
+    const a = await db.users.ensure('guest-a@example.com', 20)
+    const b = await db.users.ensure('guest-b@example.com', 20)
+    const other = await db.users.ensure('other@example.com', 10)
+    assert.equal(await db.invites.add(a.id, host.id, 30), true)
+    assert.equal(await db.invites.add(a.id, other.id, 31), false)
+    assert.equal(await db.invites.add(b.id, host.id, 32), true)
+    assert.equal(await db.invites.countFor(host.id), 0)
+    await db.users.markVerified(a.id, 40)
+    await db.users.markVerified(b.id, 40)
+    assert.equal(await db.invites.countFor(host.id), 2)
+    assert.equal(await db.invites.countFor(other.id), 0)
+    await db.users.setBlocked(b.id, true)
+    assert.equal(await db.invites.countFor(host.id), 1)
+    await db.users.delete(a.id)
+    assert.equal(await db.invites.countFor(host.id), 0)
+  })
+
   test(`[${driver}] narrator: questions are counted per reader, listed newest first without names, trimmed, and go with the account`, async () => {
     const db = await fresh(driver)
     const u = await db.users.ensure('ask@example.com', 10)

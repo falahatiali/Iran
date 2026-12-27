@@ -4,6 +4,7 @@
  *  - Once per page load, stamps already earned before the passport existed (reading progress, the quiz record)
  *    are added quietly.
  *  - It joins the passport with the account while signed in (./sync). */
+import { InviteClaim } from '../invite/InviteClaim'
 import { useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { isEngaged, stampForPath } from '../../lib/passport/stamps'
@@ -58,5 +59,5 @@ export function PassportTracker() {
     window.addEventListener('scroll', seen, { passive: true })
     return () => { window.clearInterval(timer); window.removeEventListener('scroll', seen) }
   }, [pathname])
-  return <><PassportToasts /><JoinPrompt /></>
+  return <><PassportToasts /><JoinPrompt /><InviteClaim /></>
 }

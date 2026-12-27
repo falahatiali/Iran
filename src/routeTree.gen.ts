@@ -163,6 +163,7 @@ import { Route as InscriptionsIndexRouteImport } from './routes/inscriptions/ind
 import { Route as InscriptionsSlugRouteImport } from './routes/inscriptions/$slug'
 import { Route as InventionsIndexRouteImport } from './routes/inventions/index'
 import { Route as InventionsSlugRouteImport } from './routes/inventions/$slug'
+import { Route as InviteNoRouteImport } from './routes/invite/$no'
 import { Route as KingSlugRouteImport } from './routes/king/$slug'
 import { Route as LanguagesIndexRouteImport } from './routes/languages/index'
 import { Route as LanguagesSlugRouteImport } from './routes/languages/$slug'
@@ -1090,6 +1091,11 @@ const InventionsSlugRoute = InventionsSlugRouteImport.update({
   path: '/inventions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InviteNoRoute = InviteNoRouteImport.update({
+  id: '/invite/$no',
+  path: '/invite/$no',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KingSlugRoute = KingSlugRouteImport.update({
   id: '/king/$slug',
   path: '/king/$slug',
@@ -2002,6 +2008,7 @@ export interface FileRoutesByFullPath {
   '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
+  '/invite/$no': typeof InviteNoRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
@@ -2311,6 +2318,7 @@ export interface FileRoutesByTo {
   '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
+  '/invite/$no': typeof InviteNoRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
@@ -2623,6 +2631,7 @@ export interface FileRoutesById {
   '/houses/$slug': typeof HousesSlugRoute
   '/inscriptions/$slug': typeof InscriptionsSlugRoute
   '/inventions/$slug': typeof InventionsSlugRoute
+  '/invite/$no': typeof InviteNoRoute
   '/king/$slug': typeof KingSlugRoute
   '/languages/$slug': typeof LanguagesSlugRoute
   '/law/$slug': typeof LawSlugRoute
@@ -2936,6 +2945,7 @@ export interface FileRouteTypes {
     | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
+    | '/invite/$no'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
@@ -3245,6 +3255,7 @@ export interface FileRouteTypes {
     | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
+    | '/invite/$no'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
@@ -3556,6 +3567,7 @@ export interface FileRouteTypes {
     | '/houses/$slug'
     | '/inscriptions/$slug'
     | '/inventions/$slug'
+    | '/invite/$no'
     | '/king/$slug'
     | '/languages/$slug'
     | '/law/$slug'
@@ -3851,6 +3863,7 @@ export interface RootRouteChildren {
   HousesSlugRoute: typeof HousesSlugRoute
   InscriptionsSlugRoute: typeof InscriptionsSlugRoute
   InventionsSlugRoute: typeof InventionsSlugRoute
+  InviteNoRoute: typeof InviteNoRoute
   KingSlugRoute: typeof KingSlugRoute
   LanguagesSlugRoute: typeof LanguagesSlugRoute
   LawSlugRoute: typeof LawSlugRoute
@@ -5116,6 +5129,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InventionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite/$no': {
+      id: '/invite/$no'
+      path: '/invite/$no'
+      fullPath: '/invite/$no'
+      preLoaderRoute: typeof InviteNoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/king/$slug': {
       id: '/king/$slug'
       path: '/king/$slug'
@@ -6371,6 +6391,7 @@ const rootRouteChildren: RootRouteChildren = {
   HousesSlugRoute: HousesSlugRoute,
   InscriptionsSlugRoute: InscriptionsSlugRoute,
   InventionsSlugRoute: InventionsSlugRoute,
+  InviteNoRoute: InviteNoRoute,
   KingSlugRoute: KingSlugRoute,
   LanguagesSlugRoute: LanguagesSlugRoute,
   LawSlugRoute: LawSlugRoute,

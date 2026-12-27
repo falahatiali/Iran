@@ -14,6 +14,7 @@ import { errorText, num, strings, timeAgo } from '../comments/strings'
 import { AuthForm } from '../comments/AuthForm'
 import { Avatar } from './Avatar'
 import { MemberCard } from './MemberCard'
+import { InviteCard } from '../invite/InviteCard'
 import { shownName } from './AccountButton'
 import { signOut, toggleFavorite } from './sync'
 import './account.css'
@@ -143,6 +144,7 @@ function Overview({ go, journey }: { go: (t: PanelTab) => void; journey: MyJourn
       {me && <MemberCard name={shownName(me)} memberNo={me.memberNo} rank={journey?.standing.rank.title} username={me.username} own />}
       <StandingCard j={journey} onOpen={() => go('journey')} />
       {journey && <NextSteps j={journey} />}
+      {me && <InviteCard memberNo={me.memberNo} />}
       <section className="ih-p-card ih-p-span">
         <div className="ih-p-card-head"><h2>ادامهٔ خواندن</h2>{reading.length > 0 && <button type="button" className="ih-c-link" onClick={() => go('reading')}>همه ←</button>}</div>
         {inProgress.length ? <ul className="ih-p-reads">{inProgress.map((r) => <ReadingCard key={r.key} r={r} />)}</ul>

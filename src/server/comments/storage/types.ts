@@ -426,6 +426,7 @@ export interface Storage {
   fal: FalRepository
   notebook: NotebookRepository
   narrator: NarratorRepository
+  invites: InviteRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -621,6 +622,14 @@ export interface NarratorRepository {
   recent(limit: number): Promise<NarratorAsk[]>
   /** keeps the newest `keep` questions of the whole site */
   trim(keep: number): Promise<void>
+}
+
+/* «دعوت دوستان» (lib/invite.ts): who came by whose link. One row per invited account. */
+export interface InviteRepository {
+  /** false when this account already has a host */
+  add(inviteeId: number, inviterId: number, at: number): Promise<boolean>
+  /** friends of this member whose address is proven and who are not blocked */
+  countFor(inviterId: number): Promise<number>
 }
 
 export interface GamesRepository {

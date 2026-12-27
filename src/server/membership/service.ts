@@ -12,6 +12,7 @@ import { testPieces, WEEKLY_PIECES } from '../weekly/pieces'
 import { ask, cleanQuestion, NARRATOR, type Index, type NarratorAnswer } from '../../lib/narrator'
 import { narratorIndex } from '../narrator/corpus'
 import type { NarratorAsk } from '../comments/storage/types'
+import { INVITE, mayClaim, memberNoOf } from '../../lib/invite'
 import type { Note } from '../../lib/notebook/notebook'
 import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
@@ -103,6 +104,34 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
     async adminNarrator(viewer: SessionUser | null): Promise<{ asks: NarratorAsk[] }> {
       needPermission(viewer, 'content.manage')
       return { asks: await db.narrator.recent(100) }
+    },
+
+    /** «دعوت دوستان»: who stands behind an invitation link. The name is shown only when that member's profile is
+     * public; the same answer for every visitor. */
+    async inviteInfo(rawNo: unknown): Promise<{ memberNo: number; name: string | null }> {
+      const no = memberNoOf(rawNo)
+      const host = no ? await db.users.findById(no) : null
+      if (!host || host.blocked) throw new AppError('not_found')
+      return { memberNo: host.id, name: host.profilePublic ? host.displayName : null }
+    },
+
+    /** A new member says whose link brought them. Counted once, only for a young account, never for oneself.
+     * Quiet when it cannot be counted: the friend's sign-up never fails because of it. */
+    async claimInvite(user: SessionUser | null, rawNo: unknown): Promise<{ counted: boolean }> {
+      if (!user) throw new AppError('unauthorized')
+      const no = memberNoOf(rawNo)
+      if (!no || no === user.id) return { counted: false }
+      const [me, host] = await Promise.all([db.users.findById(user.id), db.users.findById(no)])
+      if (!me || !host || host.blocked || !mayClaim(me.createdAt, now())) return { counted: false }
+      // the host must have been here first
+      if (host.createdAt >= me.createdAt) return { counted: false }
+      return { counted: await db.invites.add(me.id, host.id, now()) }
+    },
+
+    /** how many friends came by this member's link (proven addresses only) */
+    async myInvites(user: SessionUser | null): Promise<{ friends: number; hostAt: number }> {
+      if (!user) throw new AppError('unauthorized')
+      return { friends: await db.invites.countFor(user.id), hostAt: INVITE.hostAt }
     },
 
     /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account

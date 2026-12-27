@@ -953,4 +953,14 @@ WHERE won = 0 AND points = 0 AND how <> 'draw' AND at < 1798502400000`,
 CREATE INDEX IF NOT EXISTS idx_narrator_questions_user ON narrator_questions (user_id, at);
 CREATE INDEX IF NOT EXISTS idx_narrator_questions_at ON narrator_questions (at)`,
   },
+  {
+    // «دعوت دوستان»: who came by whose link. Additive (blue/green safe).
+    version: 'c0048_invites',
+    up: `CREATE TABLE IF NOT EXISTS invites (
+  invitee_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  inviter_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites (inviter_id)`,
+  },
 ]

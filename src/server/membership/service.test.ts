@@ -112,3 +112,31 @@ test('the narrator reads the fitting passages to a member, keeps the question fo
   assert.equal((await svc.askNarrator(null, 'پایتخت مادها کجا بود')).answers[0].href, '/dynasty/medes')
   assert.equal((await svc.adminNarrator(admin)).asks.length, before)
 })
+
+test('an invitation counts once, for a young account with a proven address, never for oneself or an older guest', async () => {
+  const { db, svc, reader, tick } = await setup()
+  const DAY = 86_400_000
+  tick(DAY)
+  const t1 = Date.UTC(2026, 11, 27)
+  const friend = await db.users.ensure('friend@e2e.test', t1)
+  const asUser = (id: number) => ({ id, staff: null }) as unknown as SessionUser
+  assert.equal(await code(svc.claimInvite(null, reader.id)), 'unauthorized')
+  assert.equal((await svc.inviteInfo(String(reader.id))).memberNo, reader.id)
+  assert.equal(await code(svc.inviteInfo('99999')), 'not_found')
+  assert.equal(await code(svc.inviteInfo('abc')), 'not_found')
+  // oneself, a missing host, and a host who joined later do not count
+  assert.deepEqual(await svc.claimInvite(reader, reader.id), { counted: false })
+  assert.deepEqual(await svc.claimInvite(asUser(friend.id), 99999), { counted: false })
+  assert.deepEqual(await svc.claimInvite(reader, friend.id), { counted: false })
+  // the friend counts once
+  assert.deepEqual(await svc.claimInvite(asUser(friend.id), reader.id), { counted: true })
+  assert.deepEqual(await svc.claimInvite(asUser(friend.id), reader.id), { counted: false })
+  // ...but only shows once the address is proven
+  assert.equal((await svc.myInvites(reader)).friends, 0)
+  await db.users.markVerified(friend.id, t1)
+  assert.deepEqual(await svc.myInvites(reader), { friends: 1, hostAt: 3 })
+  // an account older than a week can no longer be claimed
+  const late = await db.users.ensure('late@e2e.test', t1)
+  tick(8 * DAY)
+  assert.deepEqual(await svc.claimInvite(asUser(late.id), reader.id), { counted: false })
+})

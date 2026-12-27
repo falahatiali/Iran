@@ -26,3 +26,14 @@ export const askNarrator = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.askNarrator(await current(s), data.question) }))
 
 export const adminNarrator = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.adminNarrator(await current(s))))
+
+/** «دعوت دوستان»: who stands behind a link (the same for every visitor, so a GET). */
+export const getInviteInfo = createServerFn({ method: 'GET' })
+  .validator(v<{ no: string }>())
+  .handler(async ({ data }) => guard(async (s) => s.inviteInfo(data.no)))
+
+export const claimInvite = createServerFn({ method: 'POST' })
+  .validator(v<{ no: number }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.claimInvite(await signedIn(s), data.no) }))
+
+export const getMyInvites = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.myInvites(await signedIn(s))))

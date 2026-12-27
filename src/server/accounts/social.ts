@@ -10,10 +10,11 @@ import { favoriteFiguresOf, FIGURE, READING } from './library'
 import { standingFor } from './standing'
 import { NOT_A_PLACE } from '../../lib/journeyTypes'
 import { isFounder } from '../../lib/join'
+import { isHost } from '../../lib/invite'
 
 const DAY = 86_400_000
 
-export function badgesFor(s: { read: number; completed: number; comments: number; favorites: number; followers: number; joinedAt: number; kinds: Set<string>; devoted?: number; posts?: number; memberNo?: number | null }): Badge[] {
+export function badgesFor(s: { read: number; completed: number; comments: number; favorites: number; followers: number; joinedAt: number; kinds: Set<string>; devoted?: number; posts?: number; memberNo?: number | null; friends?: number }): Badge[] {
   const b: Badge[] = []
   if (isFounder(s.memberNo)) b.push({ id: 'founder', icon: '🏺', title: 'بنیان‌گذار', hint: 'از هزار عضو نخست تاریخ ایران' })
   if (s.read >= 1) b.push({ id: 'first-page', icon: '📜', title: 'نخستین برگ', hint: 'نخستین صفحه را خواند' })
@@ -26,6 +27,7 @@ export function badgesFor(s: { read: number; completed: number; comments: number
   if (s.followers >= 5) b.push({ id: 'followed', icon: '✨', title: 'چهرهٔ آشنا', hint: 'پنج نفر دنبالش می‌کنند' })
   if (s.joinedAt < Date.UTC(2027, 0, 1)) b.push({ id: 'pioneer', icon: '🌅', title: 'پیشگام', hint: 'از نخستین خوانندگان تاریخ ایران' })
   if ((s.devoted ?? 0) >= 1) b.push({ id: 'devoted', icon: '🔥', title: 'دلداده', hint: 'به یک صفحه در پنج روز جدا بازگشت' })
+  if (isHost(s.friends)) b.push({ id: 'host', icon: '🫖', title: 'میزبان', hint: 'سه دوست را به تاریخ ایران آورد' })
   if ((s.posts ?? 0) >= 10) b.push({ id: 'speaker', icon: '🗣️', title: 'سخنور انجمن', hint: 'ده نوشته در انجمن' })
   return b
 }
@@ -95,10 +97,11 @@ export function socialService(ctx: AccountContext) {
       }
       const showReading = u.showReading || isMe
       const showFavorites = u.showFavorites || isMe
-      const [reading, favorites, comments, commentCount, posts, standing, pages] = await Promise.all([
+      const [reading, favorites, comments, commentCount, posts, standing, pages, friends] = await Promise.all([
         db.reading.list(u.id, READING.keep), favoriteFigures(u.id), db.comments.listByUser(u.id, { status: 'approved', limit: 12, offset: 0 }),
         db.comments.countByUser(u.id, 'approved'), db.posts.standing(u.id), standingFor(db, u.id),
         u.journeyOff ? Promise.resolve([]) : db.journey.readerPages(u.id, { sort: 'views', limit: 30 }),
+        db.invites.countFor(u.id),
       ])
       const completed = reading.filter((r) => r.completedAt != null).length
       const stats = { read: reading.length, completed, comments: commentCount, favorites: favorites.length, posts: posts.posts, likes: posts.likes, ...follows }
@@ -111,7 +114,7 @@ export function socialService(ctx: AccountContext) {
           favorites: showFavorites ? favorites : [],
           recentReading: showReading ? reading.filter((r) => r.percent >= 25).slice(0, 8).map(toItem) : [],
           comments: comments.map((c) => ({ id: c.id, path: c.pagePath, body: c.body.slice(0, 400), createdAt: c.createdAt, quote: c.quote })),
-          badges: badgesFor({ ...stats, joinedAt: u.createdAt, kinds: new Set(reading.map((r) => r.kind)), devoted: loved.length, posts: posts.posts, memberNo: u.id }),
+          badges: badgesFor({ ...stats, joinedAt: u.createdAt, kinds: new Set(reading.map((r) => r.kind)), devoted: loved.length, posts: posts.posts, memberNo: u.id, friends }),
           devoted: showReading ? loved.slice(0, 4).map((p) => ({ path: p.path, title: titles.get(p.path) ?? titleForPath(p.path), days: p.days, views: p.views })) : [],
           shows: { reading: u.showReading, favorites: u.showFavorites, likes: u.showLikes },
         },

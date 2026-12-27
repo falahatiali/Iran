@@ -249,3 +249,7 @@ A guest's notebook lives in the browser (`iiraan-notebook`). For a member it is 
 ## «از راوی بپرس»
 
 `/ask` (door `narrator`): answers are passages of the site's own pages, never composed text (`src/lib/narrator.ts`, corpus in `src/server/narrator/corpus.ts`). Members' questions are kept in `narrator_questions` for the day's cap and the admin's list on `/admin/gates`; they go with the account when it is deleted.
+
+## «دعوت دوستان»
+
+`/invite/<member number>` (rules in `src/lib/invite.ts`): the page stores the invitation in the browser, `InviteClaim` (mounted beside the join prompt) reports it once after sign-in, and `invites` keeps one host per guest. The member's card is in the panel's overview; the badge «میزبان» comes at three counted friends.
