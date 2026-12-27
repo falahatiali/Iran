@@ -2,31 +2,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PROVINCE_MAP, PROVINCE_SHAPES } from '../../../data/provinces/map'
 import { provinces } from '../../../data/provinces'
-import type { MapCity } from '../../../data/mapgame/cities'
+import type { Place } from '../../../lib/mapgame/places'
 import { fa } from '../../../lib/format'
 import { pickSpot, placeLabels } from '../../../lib/mapgame/labels'
-import { MAX_ZOOM, clampView, viewBox, wholeMap, zoomAt, type View } from '../../../lib/mapgame/view'
+import { MAX_ZOOM, clampView, fitBox, viewBox, wholeMap, zoomAt, type View } from '../../../lib/mapgame/view'
 
 export type Mark = 'right' | 'wrong'
 
 interface Props {
-  /** empty until loaded, or while provinces are asked (a capital's dot would give its province away) */
-  cities: readonly MapCity[]
-  /** 'province': a province is tapped; 'city': a dot is tapped; 'explore': dots carry names */
-  mode: 'province' | 'city' | 'explore'
+  /** the dots that may be drawn, most important first; none while provinces are asked */
+  places: readonly Place[]
+  /** 'province': a province is tapped; 'quiz': a dot is tapped; 'explore': dots appear and are named with zoom */
+  mode: 'province' | 'quiz' | 'explore'
   marks: Record<string, Mark>
   chosen?: string
-  /** a new value returns the map to the whole country */
+  /** the province a county or town question is about: the map opens on it */
+  focus?: string
+  /** a new value returns the map to its opening view */
   resetKey: number
   onProvince: (slug: string) => void
-  onCity: (slug: string) => void
+  onPlace: (id: string) => void
   onCrowded: () => void
+  onZoom: (k: number) => void
 }
 
 const { width: W } = PROVINCE_MAP
 const SHAPES = provinces.filter((p) => PROVINCE_SHAPES[p.slug])
 
-export function IranMap({ cities, mode, marks, chosen, resetKey, onProvince, onCity, onCrowded }: Props) {
+export function IranMap({ places, mode, marks, chosen, focus, resetKey, onProvince, onPlace, onCrowded, onZoom }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const [view, setView] = useState<View>(() => wholeMap(PROVINCE_MAP))
   const [px, setPx] = useState(600)
@@ -37,7 +40,9 @@ export function IranMap({ cities, mode, marks, chosen, resetKey, onProvince, onC
   /** map units in one screen pixel */
   const unit = box.w / px
 
-  useEffect(() => { setView(wholeMap(PROVINCE_MAP)) }, [resetKey])
+  const home = useCallback(() => (focus ? fitBox(PROVINCE_SHAPES[focus].box, PROVINCE_MAP) : wholeMap(PROVINCE_MAP)), [focus])
+  useEffect(() => { setView(home()) }, [resetKey, home])
+  useEffect(() => { onZoom(view.k) }, [view.k, onZoom])
   useEffect(() => {
     const el = svg.current
     if (!el) return
@@ -93,10 +98,14 @@ export function IranMap({ cities, mode, marks, chosen, resetKey, onProvince, onC
   }
   const up = (e: React.PointerEvent) => { pointers.current.delete(e.pointerId) }
 
-  const spots = useMemo(() => cities.map((c) => ({ x: c[3], y: c[4] })), [cities])
-  const names = useMemo(() => cities.map((c) => c[1]), [cities])
-  // names are placed again when the zoom or the width changes, never on a drag
-  const named = useMemo(() => new Set(mode === 'explore' ? placeLabels(spots, names, view.k, W / view.k / px) : []), [mode, spots, names, view.k, px])
+  // on the free map only what this zoom shows, and only inside the window (with a margin for names)
+  const shown = mode === 'explore'
+    ? places.filter((p) => p.from <= view.k && p.x > box.x - 30 && p.x < box.x + box.w + 30 && p.y > box.y - 30 && p.y < box.y + box.h + 30)
+    : places
+  const shownIds = shown.map((p) => p.id).join()
+  // names are placed again when the zoom, the width or the dots change
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const named = useMemo(() => new Set(mode === 'explore' ? placeLabels(shown, shown.map((p) => p.name), view.k, W / view.k / px).map((i) => shown[i].id) : []), [mode, shownIds, view.k, px])
 
   const click = (e: React.MouseEvent) => {
     if (moved.current >= 8) return
@@ -106,10 +115,10 @@ export function IranMap({ cities, mode, marks, chosen, resetKey, onProvince, onC
       return
     }
     const p = toMap(e.clientX, e.clientY, view)
-    const hit = pickSpot(spots, p.x, p.y, (touch.current ? 24 : 14) * unit, (touch.current ? 9 : 4) * unit)
+    const hit = pickSpot(shown, p.x, p.y, (touch.current ? 24 : 14) * unit, (touch.current ? 9 : 4) * unit)
     if (!hit) return
     if (hit.crowded && view.k < MAX_ZOOM) { setView(zoomAt(view, 2.2, p.x, p.y, PROVINCE_MAP)); onCrowded(); return }
-    onCity(cities[hit.index][0])
+    onPlace(shown[hit.index].id)
   }
   const key = (e: React.KeyboardEvent, run: () => void) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run() }
@@ -121,16 +130,16 @@ export function IranMap({ cities, mode, marks, chosen, resetKey, onProvince, onC
       <svg ref={svg} className="mg-map" data-mode={mode} data-zoomed={view.k > 1} viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} role="group" aria-label="نقشهٔ ایران"
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={click}>
         {SHAPES.map((p) => (
-          <path key={p.slug} className="mg-land" d={PROVINCE_SHAPES[p.slug].d} data-province={p.slug} data-state={mode === 'province' ? marks[p.slug] : undefined}
+          <path key={p.slug} className="mg-land" d={PROVINCE_SHAPES[p.slug].d} data-province={p.slug} data-focus={focus === p.slug || undefined} data-state={mode === 'province' ? marks[p.slug] : undefined}
             {...(mode === 'province' ? { role: 'button', tabIndex: 0, 'aria-label': p.name, onKeyDown: (e: React.KeyboardEvent) => key(e, () => onProvince(p.slug)) } : {})} />
         ))}
-        {mode !== 'province' && cities.map(([slug, name, , x, y], i) => (
-          <circle key={slug} className="mg-dot" data-city={slug} data-state={marks[slug]} data-chosen={chosen === slug || undefined} cx={x} cy={y} r={(marks[slug] || chosen === slug ? 7 : i < 14 ? 4.5 : 3.5) * unit}
-            role="button" tabIndex={0} aria-label={name} onKeyDown={(e) => key(e, () => onCity(slug))} />
+        {shown.map((p) => (
+          <circle key={p.id} className="mg-dot" data-city={p.id} data-state={marks[p.id]} data-chosen={chosen === p.id || undefined} cx={p.x} cy={p.y} r={(marks[p.id] || chosen === p.id ? 7 : 3.5) * unit}
+            role="button" tabIndex={0} aria-label={p.name} onKeyDown={(e) => key(e, () => onPlace(p.id))} />
         ))}
         {/* names are a layer of their own, above every dot */}
-        {mode !== 'province' && cities.map(([slug, name, , x, y], i) => (named.has(i) || marks[slug] || chosen === slug) && (
-          <text key={slug} className="mg-name" data-state={marks[slug]} x={x} y={y - 9 * unit} fontSize={(marks[slug] || chosen === slug ? 14 : 12) * unit} strokeWidth={3 * unit}>{name}</text>
+        {shown.map((p) => (named.has(p.id) || marks[p.id] || chosen === p.id) && (
+          <text key={p.id} className="mg-name" data-state={marks[p.id]} x={p.x} y={p.y - 9 * unit} fontSize={(marks[p.id] || chosen === p.id ? 14 : 12) * unit} strokeWidth={3 * unit}>{p.name}</text>
         ))}
         {mode === 'province' && SHAPES.filter((p) => marks[p.slug]).map((p) => (
           <text key={p.slug} className="mg-name" data-state={marks[p.slug]} x={PROVINCE_SHAPES[p.slug].at[0]} y={PROVINCE_SHAPES[p.slug].at[1]} fontSize={14 * unit} strokeWidth={3 * unit}>{p.name}</text>

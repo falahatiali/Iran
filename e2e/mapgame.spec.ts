@@ -14,7 +14,7 @@ async function open(page: Page) {
 
 test('a round of cities can be played to its end', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'شهرها', exact: true }).click()
+  await page.getByRole('button', { name: 'شهرهای بزرگ' }).click()
   await expect(page.locator('.mg-dot')).toHaveCount(MAP_CITIES.length)
   await expect(page.locator('.mg-name')).toHaveCount(0)
   for (let i = 1; i <= 10; i++) {
@@ -45,9 +45,37 @@ test('the free map zooms, names more cities and opens a city', async ({ page }) 
 
 test('a province question shows no city dots and takes a tap', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'استان‌ها' }).click()
+  await page.getByRole('button', { name: 'استان‌ها', exact: true }).click()
   await expect(page.locator('.pl-target')).toContainText('استان')
   await expect(page.locator('.mg-dot')).toHaveCount(0)
   await page.locator('.mg-land[data-province="kerman"]').click()
   await expect(page.locator('.mg-say')).not.toBeEmpty()
+})
+
+for (const [tab, word] of [['شهرستان‌ها', 'شهرستان'], ['شهرهای کوچک', 'شهر']] as const) {
+  test(`${tab}: the question names its province and only that province's dots are drawn`, async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: tab }).click()
+    await expect(page.locator('.pl-target')).toContainText('در استان')
+    await expect(page.locator('.pl-target')).toContainText(word)
+    const province = await page.locator('.mg-land[data-focus]').getAttribute('data-province')
+    const name = await page.locator('.pl-target b').innerText()
+    const ids = await page.locator('.mg-dot').evaluateAll((els) => els.map((e) => e.getAttribute('data-city')!))
+    expect(ids.length).toBeGreaterThanOrEqual(4)
+    expect(ids.length).toBeLessThan(150)
+    if (tab === 'شهرستان‌ها') expect(ids.every((id) => id.startsWith(`c:${province}:`))).toBe(true)
+    await page.locator(`.mg-dot[aria-label="${name}"]`).press('Enter')
+    await expect(page.locator('.mg-say')).toHaveText('درست بود!')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+  })
+}
+
+test('the free map brings in county centres and towns as it is zoomed', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'گشت روی نقشه' }).click()
+  await expect(page.locator('.mg-dot')).toHaveCount(MAP_CITIES.length)
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'بزرگ‌تر' }).click()
+  await expect(page.locator('.mg-dot[data-city^="c:"]').first()).toBeAttached()
+  const radii = await page.locator('.mg-dot').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('r')))])
+  expect(radii).toHaveLength(1)
 })

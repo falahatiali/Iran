@@ -3,7 +3,7 @@
 /** how far in the reader must be before a city of this rank (0 = largest) may be named */
 export const minZoomFor = (rank: number) => (rank < 14 ? 1 : rank < 40 ? 1.6 : 2.4)
 
-export interface Spot { x: number; y: number }
+export interface Spot { x: number; y: number; label?: number }
 
 /** Greedy, largest city first: a name is written above its dot when it overlaps no name written before it and no
  * dot of a larger city. `unit` is map units per screen pixel; sizes are in pixels. Returns the indexes named. */
@@ -11,7 +11,7 @@ export function placeLabels(spots: readonly Spot[], names: readonly string[], zo
   const boxes: [number, number, number, number][] = []
   const out: number[] = []
   spots.forEach((s, i) => {
-    if (zoom < minZoomFor(i)) return
+    if (zoom < (s.label ?? 1)) return
     const w = (names[i].length * fontPx * 0.55 + 4) * unit, h = fontPx * 1.3 * unit
     const box: [number, number, number, number] = [s.x - w / 2, s.y - 5 * unit - h, s.x + w / 2, s.y - 5 * unit]
     if (boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return

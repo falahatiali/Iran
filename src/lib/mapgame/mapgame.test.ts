@@ -1,33 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { MAP_CITIES } from '../../data/mapgame/cities'
+import { MAP_COUNTIES } from '../../data/mapgame/counties'
+import { MAP_TOWNS } from '../../data/mapgame/towns'
 import { PROVINCE_MAP, PROVINCE_SHAPES } from '../../data/provinces/map'
+import { distanceOutside } from './geo'
+import { MIN_CHOICES, allPlaces, askable, bigPlaces, countyPlaces, townPlaces } from './places'
 import { provinces } from '../../data/provinces'
 import { mulberry32 } from '../play/rng'
 import { ROUNDS, makeRound } from './round'
-import { MAX_ZOOM, clampView, viewBox, wholeMap, zoomAt } from './view'
+import { MAX_ZOOM, clampView, fitBox, viewBox, wholeMap, zoomAt } from './view'
 import { pickSpot, placeLabels } from './labels'
-
-/** the outlines are written as M x,y then relative pairs after l, closed by z (scripts/province-map.ts) */
-const rings = (d: string) => d.split('z').filter(Boolean).map((part) => {
-  const n = part.match(/-?(\d+(\.\d+)?|\.\d+)/g)!.map(Number)
-  let x = n[0], y = n[1]
-  const out: [number, number][] = [[x, y]]
-  for (let i = 2; i < n.length; i += 2) out.push([(x += n[i]), (y += n[i + 1])])
-  return out
-})
-function distanceOutside(x: number, y: number, d: string): number {
-  let inside = false, edge = Infinity
-  for (const r of rings(d)) {
-    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-      const [ax, ay] = r[j], [bx, by] = r[i]
-      if (by > y !== ay > y && x < ((ax - bx) * (y - by)) / (ay - by) + bx) inside = !inside
-      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)))
-      edge = Math.min(edge, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)))
-    }
-  }
-  return inside ? 0 : edge
-}
 
 test('the cities of the map: unique, every capital, each inside its own province', () => {
   assert.ok(MAP_CITIES.length >= 60 && MAP_CITIES.length <= 100)
@@ -65,7 +48,7 @@ test('the window stays inside the map and zoom keeps the tapped point in place',
 })
 
 test('names never overlap, more appear with zoom, and a tap between two dots is called crowded', () => {
-  const spots = MAP_CITIES.map((c) => ({ x: c[3], y: c[4] })), names = MAP_CITIES.map((c) => c[1])
+  const spots = bigPlaces(MAP_CITIES), names = MAP_CITIES.map((c) => c[1])
   const phone = placeLabels(spots, names, 1, PROVINCE_MAP.width / 360)
   const near = placeLabels(spots, names, 4, PROVINCE_MAP.width / 360 / 4)
   assert.ok(phone.length >= 5 && phone.length < 20 && near.length > 40)
@@ -73,4 +56,29 @@ test('names never overlap, more appear with zoom, and a tap between two dots is 
   assert.deepEqual(pickSpot(two, 1, 0, 8, 3), { index: 0, crowded: false })
   assert.deepEqual(pickSpot(two, 5, 0, 8, 3), { index: 0, crowded: true })
   assert.equal(pickSpot(two, 30, 30, 8, 3), null)
+})
+
+test('counties and towns: unique, inside their province, each dot tappable, and askable', () => {
+  const counties = countyPlaces(MAP_COUNTIES), towns = townPlaces(MAP_TOWNS)
+  assert.ok(counties.length >= 470 && towns.length >= 600)
+  for (const list of [counties, towns]) {
+    assert.equal(new Set(list.map((p) => p.id)).size, list.length)
+    for (const p of list) assert.ok(distanceOutside(p.x, p.y, PROVINCE_SHAPES[p.province].d) <= 3, `${p.id} is outside ${p.province}`)
+    // two dots at one point could never be told apart
+    for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 0.9, `${a.id} and ${b.id} share a point`)
+    const ids = new Set(askable(list))
+    for (const p of list) assert.equal(ids.has(p.id), list.filter((o) => o.province === p.province).length >= MIN_CHOICES)
+  }
+  assert.ok(counties.some((c) => c.county === 'خاتم' && c.centre === 'هرات'))
+  assert.ok(counties.some((c) => c.county === 'کازرون'))
+  const free = allPlaces(bigPlaces(MAP_CITIES), counties, towns)
+  assert.equal(new Set(free.map((p) => p.id)).size, free.length)
+  for (const kind of ['county', 'town'] as const) {
+    const round = makeRound(kind, [], askable(kind === 'county' ? counties : towns), mulberry32(5))
+    assert.equal(new Set(round.map((q) => q.slug)).size, ROUNDS)
+  }
+  for (const p of provinces) {
+    const v = viewBox(fitBox(PROVINCE_SHAPES[p.slug].box, PROVINCE_MAP), PROVINCE_MAP)
+    assert.ok(v.w <= PROVINCE_MAP.width && v.x >= -1e-9)
+  }
 })

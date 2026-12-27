@@ -1202,3 +1202,11 @@ These passes were committed without a log entry. Each one is listed here with it
 - The game left `PlayPages.tsx` for `src/components/play/mapgame/`, so the other play pages no longer load the province outlines through it.
 - Steps for the admin: `mapgame` open, start, finish, explore, city-open.
 - Not tried on a real phone (pinch and drag were not exercised by the tests).
+
+## 2026-12-27 — «نقشه‌بازی»: every county and the smaller towns
+
+- Two new rounds: «شهرستان‌ها» (478 counties, each shown at its centre town; the question names the centre and the province) and «شهرهای کوچک» (751 towns under 100,000 that are neither on the big list nor a county centre, at least 4 km apart). The map opens on the province of the question and draws only its dots; a province with fewer than four is not asked. All dots are now one size.
+- On the free map county centres appear from zoom ×3 and towns from ×5.5.
+- Data: `scripts/mapgame-places.ts` (Wikidata CC0 and the site's city index), two chunks fetched only when needed (about 10 and 14 KB gzip).
+- Left out, no coordinates that could be checked: ابوموسی (its island is not on the outline), بشاگرد، درگزین، خانمیرزا، فلارد، ابوالعباس. «برخوار و میمه» is dropped as outdated. Against the county counts in `src/data/provinces`: East Azerbaijan 22/23, Chaharmahal 10/12, Kerman 24/25, Hormozgan 11/13, Hamadan 9/10, Isfahan 29/28.
+- مروست is its own county in Wikidata (not part of خاتم). Villages are not included.
