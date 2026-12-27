@@ -556,6 +556,17 @@ for (const driver of DRIVERS) {
     assert.equal((await db.gates.all()).find((g) => g.id === 'notebook')?.updatedBy, null)
   })
 
+  test(`[${driver}] course: the first finishing day stands, and goes with the account`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('course@example.com', 10)
+    assert.equal(await db.course.finishedAt(u.id), null)
+    assert.equal(await db.course.finish(u.id, 100), 100)
+    assert.equal(await db.course.finish(u.id, 200), 100)
+    assert.equal(await db.course.finishedAt(u.id), 100)
+    await db.users.delete(u.id)
+    assert.equal(await db.course.finishedAt(u.id), null)
+  })
+
   test(`[${driver}] invites: one host per guest, only proven and unblocked guests are counted, rows go with either account`, async () => {
     const db = await fresh(driver)
     const host = await db.users.ensure('host@example.com', 10)

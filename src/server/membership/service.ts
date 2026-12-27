@@ -13,6 +13,7 @@ import { ask, cleanQuestion, NARRATOR, type Index, type NarratorAnswer } from '.
 import { narratorIndex } from '../narrator/corpus'
 import type { NarratorAsk } from '../comments/storage/types'
 import { INVITE, mayClaim, memberNoOf } from '../../lib/invite'
+import { COURSE } from '../../data/play/course'
 import type { Note } from '../../lib/notebook/notebook'
 import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
@@ -132,6 +133,16 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
     async myInvites(user: SessionUser | null): Promise<{ friends: number; hostAt: number }> {
       if (!user) throw new AppError('unauthorized')
       return { friends: await db.invites.countFor(user.id), hostAt: INVITE.hostAt }
+    },
+
+    /** «هفت روز با ایران»: a member who marked every day gets the certificate; the first day it was asked for
+     * is its date and never moves. The days are the reader's own word, as on the course page itself. */
+    async finishCourse(user: SessionUser | null, rawDays: unknown): Promise<{ at: number; memberNo: number; name: string | null }> {
+      if (!user) throw new AppError('unauthorized')
+      const days = new Set(Array.isArray(rawDays) ? rawDays.filter((d): d is number => typeof d === 'number') : [])
+      const already = await db.course.finishedAt(user.id)
+      if (already == null && !COURSE.every((c) => days.has(c.day))) throw new AppError('invalid_input')
+      return { at: already ?? await db.course.finish(user.id, now()), memberNo: user.id, name: user.displayName }
     },
 
     /** «دفتر من»: join this browser's notes and removal marks with the account's; the answer is what the account

@@ -963,4 +963,12 @@ CREATE INDEX IF NOT EXISTS idx_narrator_questions_at ON narrator_questions (at)`
 );
 CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites (inviter_id)`,
   },
+  {
+    // «هفت روز با ایران»: the day a member finished the course. Additive (blue/green safe).
+    version: 'c0049_course',
+    up: `CREATE TABLE IF NOT EXISTS course_done (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  at INTEGER NOT NULL
+)`,
+  },
 ]

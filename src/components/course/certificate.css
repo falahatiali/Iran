@@ -1,0 +1,19 @@
+/* The certificate of «هفت روز با ایران»: a framed sheet in gold on night; on paper, only the sheet prints. */
+.cf-wrap { margin-block-start: 2.5rem; }
+.cf-h2 { font-size: 1.3rem; font-weight: 900; color: var(--color-gold); margin-block-end: .75rem; }
+.cf { position: relative; padding: 2rem 1.5rem; border-radius: 1.25rem; text-align: center; background: linear-gradient(160deg, #101a3a, #070d1f); border: 2px solid rgb(217 180 90 / .7); outline: 1px solid rgb(217 180 90 / .35); outline-offset: -.6rem; color: #f6efe1; }
+.cf-kicker { font-size: .85rem; letter-spacing: .08em; color: #d9b45a; font-weight: 800; }
+.cf-title { font-size: clamp(1.4rem, 4.5vw, 2rem); font-weight: 900; color: #f2d68b; margin-block: .5rem 1rem; }
+.cf-name { font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 900; margin-block: .5rem; }
+.cf-text { line-height: 2.1; max-inline-size: 30rem; margin-inline: auto; color: rgb(246 239 225 / .9); }
+.cf-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; margin-block-start: 1.25rem; font-size: .9rem; color: rgb(246 239 225 / .75); }
+.cf-site { margin-block-start: 1rem; font-size: .85rem; color: #d9b45a; direction: ltr; }
+.cf-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-block-start: 1rem; }
+.cf-btn { min-block-size: 2.75rem; padding-inline: 1.2rem; border-radius: 999px; border: 1px solid rgb(217 180 90 / .6); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cf-btn-main { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); font-weight: 800; }
+.cf-note { line-height: 2; color: rgb(246 239 225 / .8); }
+@media print {
+  body * { visibility: hidden !important; }
+  .cf, .cf * { visibility: visible !important; }
+  .cf { position: fixed; inset: 8mm; margin: auto; block-size: fit-content; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -5,6 +5,7 @@ import { DOORS } from '../../data/doors'
 import { INSCRIPTIONS } from '../../data/inscriptions'
 import { WOMEN } from '../../data/women'
 import { COURSE } from '../../data/play/course'
+import { Certificate } from '../course/Certificate'
 import { ORDER_POOL, pickCards, type OrderCard } from '../../data/play/order'
 import { RECORD_COUNTS, busiestCenturies, longestDynasties, longestReigns, mostRulers, type RecordRow } from '../../data/play/records'
 import { fa, range, year } from '../../lib/format'
@@ -167,6 +168,7 @@ export function CoursePage() {
           </li>
         ))}
       </ol>
+      <Certificate days={done.filter((d) => COURSE.some((c) => c.day === d))} total={COURSE.length} />
     </div>
   )
 }

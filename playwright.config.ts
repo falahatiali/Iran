@@ -48,6 +48,7 @@ const DESKTOP_ONLY_SPECS = [
   'weekly.spec.ts',
   'narrator.spec.ts',
   'invite.spec.ts',
+  'course-certificate.spec.ts',
   'notebook.spec.ts',
   'nuqal.spec.ts',
   'og.spec.ts',

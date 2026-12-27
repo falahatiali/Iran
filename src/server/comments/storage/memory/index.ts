@@ -28,6 +28,7 @@ export function memoryStorage(): Storage {
   const games = new Map<number, Map<string, GameDay>>()
   const gateRows = new Map<string, import('../types').GateRow>()
   const falDraws = new Map<number, { ghazal: number; at: number }[]>()
+  const courseDone = new Map<number, number>()
   const invites = new Map<number, { inviterId: number; at: number }>()
   let narratorAsks: (import('../types').NarratorAsk & { userId: number })[] = []
   const notebooks = new Map<number, Map<string, import('../types').NotebookRow>>()
@@ -152,6 +153,7 @@ export function memoryStorage(): Storage {
         falDraws.delete(id)
         notebooks.delete(id)
         invites.delete(id)
+        courseDone.delete(id)
         for (const [k, v] of invites) if (v.inviterId === id) invites.delete(k)
         narratorAsks = narratorAsks.filter((a) => a.userId !== id)
         for (const g of gateRows.values()) if (g.updatedBy === id) g.updatedBy = null
@@ -467,6 +469,10 @@ export function memoryStorage(): Storage {
     gates: {
       async all() { return [...gateRows.values()].map((g) => ({ ...g })).sort((a, b) => (a.id < b.id ? -1 : 1)) },
       async set(g) { gateRows.set(g.id, { ...g }) },
+    },
+    course: {
+      async finish(userId, at) { if (users.has(userId) && !courseDone.has(userId)) courseDone.set(userId, at); return courseDone.get(userId) ?? at },
+      async finishedAt(userId) { return courseDone.get(userId) ?? null },
     },
     invites: {
       async add(inviteeId, inviterId, at) { if (invites.has(inviteeId) || !users.has(inviteeId) || !users.has(inviterId)) return false; invites.set(inviteeId, { inviterId, at }); return true },

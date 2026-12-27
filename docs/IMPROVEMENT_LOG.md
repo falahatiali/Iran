@@ -3,6 +3,14 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-27 — Membership, step 3: the certificate of «هفت روز با ایران» (branch, not merged)
+
+**Done in this pass**
+
+- `/course`: once all seven days are marked, a member gets a certificate with their name, the day they finished (kept on the account and never moved; table `course_done`, migration `c0049_course`, additive) and their member number, to print (only the sheet prints) or send. A guest sees a sample behind the wall (door `course-certificate`, switchable in `/admin/gates`).
+- Badge «دانش‌آموخته» on the profile. The days are the reader's own word, as on the course page itself.
+- Tests: the service test, the storage contract (three adapters), `e2e/course-certificate.spec.ts`.
+
 ## 2026-12-27 — Membership, step 3: «دعوت دوستان» (branch, not merged)
 
 **Done in this pass**

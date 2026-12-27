@@ -22,10 +22,10 @@ const code = async (p: Promise<unknown>) => { try { await p; return 'ok' } catch
 
 test('doors follow their defaults until the admin switches one; the change is seen at once', async () => {
   const { svc, admin } = await setup()
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false, narrator: true, 'weekly-early': true })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': true, notebook: false, 'year-report': false, narrator: true, 'course-certificate': true, 'weekly-early': true })
   await svc.adminSetGate(admin, 'notebook', true)
   await svc.adminSetGate(admin, 'fal-diary', false)
-  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false, narrator: true, 'weekly-early': true })
+  assert.deepEqual(await svc.gateStates(), { 'fal-diary': false, notebook: true, 'year-report': false, narrator: true, 'course-certificate': true, 'weekly-early': true })
   const list = (await svc.adminGates(admin)).gates
   assert.equal(list.find((g) => g.id === 'notebook')?.enabled, true)
   assert.ok(list.find((g) => g.id === 'notebook')?.updatedAt)
@@ -139,4 +139,15 @@ test('an invitation counts once, for a young account with a proven address, neve
   const late = await db.users.ensure('late@e2e.test', t1)
   tick(8 * DAY)
   assert.deepEqual(await svc.claimInvite(asUser(late.id), reader.id), { counted: false })
+})
+
+test('the course certificate: all seven days first, and its date never moves', async () => {
+  const { svc, reader, tick } = await setup()
+  assert.equal(await code(svc.finishCourse(null, [1, 2, 3, 4, 5, 6, 7])), 'unauthorized')
+  assert.equal(await code(svc.finishCourse(reader, [1, 2, 3])), 'invalid_input')
+  assert.equal(await code(svc.finishCourse(reader, 'all')), 'invalid_input')
+  const first = await svc.finishCourse(reader, [7, 6, 5, 4, 3, 2, 1])
+  assert.equal(first.memberNo, reader.id)
+  tick(5 * 86_400_000)
+  assert.equal((await svc.finishCourse(reader, [])).at, first.at)
 })

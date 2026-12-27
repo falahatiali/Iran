@@ -427,6 +427,7 @@ export interface Storage {
   notebook: NotebookRepository
   narrator: NarratorRepository
   invites: InviteRepository
+  course: CourseRepository
   ganj: GanjRepository
   caravan: CaravanRepository
   cityRequests: CityRequestRepository
@@ -630,6 +631,13 @@ export interface InviteRepository {
   add(inviteeId: number, inviterId: number, at: number): Promise<boolean>
   /** friends of this member whose address is proven and who are not blocked */
   countFor(inviterId: number): Promise<number>
+}
+
+/* «هفت روز با ایران»: the day a member finished the course (the certificate's date). */
+export interface CourseRepository {
+  /** keeps the first day; returns the day that stands */
+  finish(userId: number, at: number): Promise<number>
+  finishedAt(userId: number): Promise<number | null>
 }
 
 export interface GamesRepository {

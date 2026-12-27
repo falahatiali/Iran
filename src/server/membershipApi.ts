@@ -37,3 +37,8 @@ export const claimInvite = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.claimInvite(await signedIn(s), data.no) }))
 
 export const getMyInvites = createServerFn({ method: 'POST' }).handler(async () => guard(async (s) => s.myInvites(await signedIn(s))))
+
+/** «هفت روز با ایران»: the member's certificate, once every day is marked. */
+export const finishCourse = createServerFn({ method: 'POST' })
+  .validator(v<{ days: number[] }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.finishCourse(await signedIn(s), data.days) }))
