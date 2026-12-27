@@ -7,6 +7,7 @@ import { randomToken } from '../comments/crypto'
 import type { SessionUser } from '../comments/service'
 import type { GanjPlayer, GanjSetting, GanjStage } from '../comments/storage/types'
 import type { AccountContext } from '../accounts/context'
+import { firstName } from '../../lib/leaderboard/rules'
 import { GEAR, HINTS_PER_KHAN, KHANS, MODES, SIG, STAGE_COUNT, STOPS, effectiveLevel, khanOf, titleOf, type AdminGanjAttempt, type AdminGanjOverview, type AdminGanjPlayer, type GanjHallRow, type GanjPrize, type GanjPublic, type GanjState, type PuzzleKind, type PuzzleView } from '../../lib/ganj/types'
 import { makePuzzle, type Made } from './puzzles'
 import { seeded } from './rng'
@@ -290,7 +291,7 @@ export function ganjService(ctx: Pick<AccountContext, 'db' | 'now' | 'rl'>) {
       const top = players.map((p) => ({ p, score: scoreOf(p, rows.filter((r) => r.userId === p.userId)) }))
         .sort((a, b) => b.score - a.score || a.p.lastAt - b.p.lastAt || a.p.userId - b.p.userId).slice(0, 20)
       const users = new Map((await db.users.findByIds(top.map((x) => x.p.userId))).map((x) => [x.id, x]))
-      hallCache = { at: t, value: top.map(({ p, score }) => { const x = users.get(p.userId); return { name: x?.displayName ?? x?.username ?? 'مسافر', khan: khanOf(p.stage), score, mode: p.mode, title: titleOf(p.stage), finderNo: numbers.get(p.userId) ?? null } }) }
+      hallCache = { at: t, value: top.map(({ p, score }) => { const x = users.get(p.userId); return { name: firstName(x?.displayName), khan: khanOf(p.stage), score, mode: p.mode, title: titleOf(p.stage), finderNo: numbers.get(p.userId) ?? null } }) }
       return { hall: hallCache.value }
     },
 

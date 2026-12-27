@@ -132,7 +132,7 @@ test('whoever owes a move and is gone for fifteen minutes forfeits; if both are 
   assert.equal(closed.status, 'closed')
 })
 
-test('a game played from both seats ends with points for the winner, a gammon counts double, the loser gets none', async () => {
+test('a game played from both seats ends with points for the winner, a gammon counts double, the loser pays four', async () => {
   const s = await setup(5)
   const [a, b] = [await s.user('a'), await s.user('b')]
   let t = await s.arena.create(a, { game: 'nard', mode: 'friend' })
@@ -143,7 +143,7 @@ test('a game played from both seats ends with points for the winner, a gammon co
   const w = end.state.result!.winner
   const mult = end.state.result!.mult
   assert.equal(end.players[w]?.award, 10 * mult)
-  assert.equal(end.players[w === 0 ? 1 : 0]?.award, 0)
+  assert.equal(end.players[w === 0 ? 1 : 0]?.award, -4)
   const board = await s.arena.standings(a, 'nard')
   assert.equal(board.all.length, 1)
   assert.equal(board.all[0].points, 10 * mult)
@@ -164,15 +164,19 @@ test('a game given up early earns nothing; a later one earns a plain win; the sa
   assert.equal((await s.arena.standings(a, 'nard')).all.length, 0)
   // three games each given up after two turns apiece: the first three give the winner ten, the fourth none
   const awards: number[] = []
-  for (let g = 0; g < 4; g++) {
+  const lost: number[] = []
+  for (let g = 0; g < 5; g++) {
     let x = await s.arena.create(a, { game: 'nard', mode: 'friend' })
     x = await s.arena.join(b, x.code)
     for (let i = 0; i < 60; i++) { const v = await s.arena.view(a, x.code); if (v.state.turns[0] >= 2 && v.state.turns[1] >= 2) break; await step(s, x.code, [a, b]) }
     // `a` gives up, so `b` is the winner every time
     const res = await s.arena.act(a, x.code, { type: 'resign' })
-    awards.push(res.players[1]?.award ?? -1)
+    awards.push(res.players[1]?.award ?? -99)
+    lost.push(res.players[0]?.award ?? -99)
   }
-  assert.deepEqual(awards, [10, 10, 10, 0])
+  assert.deepEqual(awards, [10, 10, 10, 0, 0])
+  // each loss takes four, and no more than twelve in a day in one game: the fourth and fifth take nothing
+  assert.deepEqual(lost, [-4, -4, -4, 0, 0])
 })
 
 test('a new computer table keeps its whole opening in the log, from the standard layout, so the page can show it', async () => {
@@ -206,7 +210,7 @@ test('a computer table: it answers at once, plays legal turns to the end, and pa
   }
   assert.equal(v.status, 'over')
   const won = v.state.result!.winner === 0
-  assert.equal(v.players[0]?.award, won ? 4 * v.state.result!.mult : 0)
+  assert.equal(v.players[0]?.award, won ? 4 * v.state.result!.mult : -1)
 })
 
 test('a random opponent: the second caller is seated against the first, once, and both are told', async () => {

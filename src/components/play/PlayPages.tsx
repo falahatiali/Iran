@@ -12,6 +12,7 @@ import { RECORD_COUNTS, busiestCenturies, longestDynasties, longestReigns, mostR
 import { fa, range, year } from '../../lib/format'
 import { mulberry32, shuffle, tehranDaySeed } from '../../lib/play/rng'
 import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
+import { GameLeaderboard } from '../games/GameLeaderboard'
 import './play.css'
 
 function Head({ kicker, h1, lede }: { kicker: string; h1: string; lede: string }) {
@@ -112,6 +113,7 @@ export function OrderPage() {
         </>
       )}
       <p className="pl-note">بازی روزانه برای همه یکی است و هر روز عوض می‌شود. سال‌ها همان است که در صفحهٔ هر دودمان آمده.</p>
+      <GameLeaderboard game="order" />
     </div>
   )
 }
@@ -189,6 +191,7 @@ export function MapGamePage() {
         ))}
       </svg>
       <p className="pl-note">نقشه از مرزهای استان‌های geoBoundaries ساخته شده است (OpenStreetMap، ODbL). همان نقشهٔ صفحهٔ «ایران من».</p>
+      <GameLeaderboard game="mapgame" />
     </div>
   )
 }

@@ -13,6 +13,7 @@ import { randomBytes, randomInt } from 'node:crypto'
 import { EventEmitter } from 'node:events'
 import { AppError } from '../comments/errors'
 import { IDLE_MINUTES, ONLINE_SECONDS, POINTS, titleFor } from '../../lib/arena/types'
+import { LOSS } from '../../lib/leaderboard/rules'
 import type { ArenaEndReason, ArenaMode, ArenaPlayer, ArenaStatus, ArenaView, Board3, GameId, MyGame, Standing } from '../../lib/arena/types'
 import type { NardState } from '../../lib/nard/game'
 import type { Seat } from '../../lib/nard/rules'
@@ -108,6 +109,11 @@ export function createArena(deps: ArenaDeps) {
       } else if (won && oppId != null) {
         const same = await store.pairWinsSince(uid, oppId, g.game, at - DAY)
         if (same < POINTS.pairPerDay) points = POINTS.human * m
+      } else if (!won && winner !== null) {
+        // a loss takes a few points, but never more than LOSS.perDay in a day in one game
+        const lost = g.mode === 'bot' ? LOSS.bot[g.level] ?? 0 : LOSS.human
+        const room = Math.max(0, LOSS.perDay - (await store.lossSince(uid, g.game, at - DAY)))
+        points = -Math.min(lost, room) || 0
       }
       rows.push({ game: g.game, gameId: g.id, userId: uid, oppId: g.mode === 'bot' ? null : oppId, vs: g.mode === 'bot' ? 'bot' : 'human', level: g.level, won, mult: m, how, points, at })
     }

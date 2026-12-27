@@ -126,6 +126,11 @@ export function arenaStore(db: Store) {
       const r = await db.get<Row>(`SELECT COUNT(*) AS c FROM arena_results WHERE user_id = ? AND game = ? AND vs = 'bot' AND points > 0 AND at >= ?`, [userId, game, since])
       return Number(r?.c ?? 0)
     },
+    /** points taken from a player in one game since `since` (as a positive number) */
+    async lossSince(userId: number, game: string, since: number): Promise<number> {
+      const r = await db.get<Row>(`SELECT COALESCE(SUM(-points), 0) AS c FROM arena_results WHERE user_id = ? AND game = ? AND points < 0 AND at >= ?`, [userId, game, since])
+      return Number(r?.c ?? 0)
+    },
     async pairWinsSince(userId: number, oppId: number, game: string, since: number): Promise<number> {
       const r = await db.get<Row>(`SELECT COUNT(*) AS c FROM arena_results WHERE user_id = ? AND opp_id = ? AND game = ? AND points > 0 AND at >= ?`, [userId, oppId, game, since])
       return Number(r?.c ?? 0)

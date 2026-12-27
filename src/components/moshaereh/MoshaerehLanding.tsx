@@ -2,7 +2,7 @@
  * and online arena lobby (friend link, random opponent, ranked bot, standings). */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { type Board3, type MyGame, type Standing } from '../../lib/arena/types'
+import { type MyGame } from '../../lib/arena/types'
 import { fa } from '../../lib/format'
 import { logStep } from '../../lib/featureSteps'
 import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
@@ -12,6 +12,7 @@ import { createArenaTable, getArenaLobby, queueArena, queueArenaLeave, queueAren
 import { guestMoshaerehStart, guestMoshaerehTurn } from '../../server/moshaerehApi'
 import { AuthForm } from '../comments/AuthForm'
 import { mutate } from '../comments/call'
+import { GameLeaderboard } from '../games/GameLeaderboard'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { arenaErrorFa } from '../arena/useArenaTable'
@@ -24,36 +25,11 @@ const LEVELS = [
   { level: 3, name: 'استاد', text: 'بیت‌هایی با حروف پایانیِ سخت‌تر انتخاب می‌کند.' },
 ] as const
 
-function StandingsTable({ rows }: { rows: Standing[] }) {
-  if (!rows.length) return <p className="ms-fine">هنوز کسی امتیاز نگرفته است. نخستین نفر باش.</p>
-  return (
-    <div className="ms-tablewrap">
-      <table className="ms-standings">
-        <thead><tr><th>#</th><th>بازیکن</th><th>عنوان</th><th>امتیاز</th><th>برد</th><th>بازی</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.rank} className={r.me ? 'is-me' : undefined}>
-              <td>{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : fa(r.rank)}</td>
-              <td>{r.name}{r.me && <i> (تو)</i>}</td>
-              <td>{r.title}</td>
-              <td><b>{fa(r.points)}</b></td>
-              <td>{fa(r.wins)}</td>
-              <td>{fa(r.games)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 export function MoshaerehLanding() {
   const { me, loaded } = useSession()
   const go = useNavigate()
-  const [board, setBoard] = useState<Board3 | null>(null)
   const [active, setActive] = useState<MyGame[]>([])
   const [counts, setCounts] = useState<{ playing: number; waiting: number } | null>(null)
-  const [tab, setTab] = useState<'week' | 'all'>('week')
   const [level, setLevel] = useState<1 | 2 | 3>(2)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -70,7 +46,7 @@ export function MoshaerehLanding() {
   const refresh = useCallback(() => {
     void getArenaLobby({ data: { game: 'moshaereh' } }).then((r) => {
       if (!r.ok) return
-      setBoard(r.board); setActive(r.active); setCounts(r.counts)
+      setActive(r.active); setCounts(r.counts)
     }).catch(() => {})
   }, [])
   useEffect(() => { if (loaded) refresh() }, [loaded, me, refresh])
@@ -145,7 +121,6 @@ export function MoshaerehLanding() {
   }
   const cancelLine = async () => { stopLine(); await mutate(queueArenaLeave, undefined) }
 
-  const rows = board ? (tab === 'week' ? board.week : board.all) : []
 
   return (
     <div className="ms ms-landing" dir="rtl">
@@ -273,15 +248,7 @@ export function MoshaerehLanding() {
         </div>
       </section>
 
-      {/* Standings */}
-      <section className="ms-band" aria-labelledby="ms-stand-h">
-        <h2 id="ms-stand-h">جدول امتیاز مشاعره</h2>
-        <div className="ms-actions" style={{ marginBlockEnd: '1rem' }}>
-          <button type="button" className={`ms-chip${tab === 'week' ? ' is-on' : ''}`} onClick={() => setTab('week')}>این هفته</button>
-          <button type="button" className={`ms-chip${tab === 'all' ? ' is-on' : ''}`} onClick={() => setTab('all')}>همهٔ وقت‌ها</button>
-        </div>
-        <StandingsTable rows={rows} />
-      </section>
+      <GameLeaderboard game="moshaereh" />
     </div>
   )
 }

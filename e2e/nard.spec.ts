@@ -24,7 +24,7 @@ test('the landing page tells the story, shows the standings, and asks a guest to
   await expect(page.getByRole('heading', { name: 'بازیِ بزرگمهر' })).toBeVisible()
   await expect(page.getByText('خوانش این سایت')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Antonio Panaino، دانشنامهٔ ایرانیکا' }).first()).toBeVisible()
-  await expect(page.getByText('هنوز کسی امتیاز نگرفته است')).toBeVisible()
+  await expect(page.getByText('هنوز کسی بازی نکرده. نخستین باش.').first()).toBeVisible()
   await expect(page.locator('.nd-modes')).toHaveCount(0)
   await expect(page.locator('.nd-door input[type=email]')).toBeVisible()
 })

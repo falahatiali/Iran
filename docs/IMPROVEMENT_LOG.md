@@ -39,6 +39,22 @@ A running record of substantial product and research work. Older infrastructure 
 
 **Not built yet from the step-2 list**: the weekly special piece, «از راوی بپرس».
 
+## 2026-12-26 — A table for every game: wins give, losses take (branch, not merged)
+
+**Done in this pass**
+
+- One table per game (`nard`, `dooz`, `moshaereh`, `chistan`, `quiz`, `order`, `mapgame`) on its own page, with «این هفته» and «همیشه», first names only (a three-digit tag when two names collide), the reader's own row marked, and a hall of all games on `/games`. Rules and sources in `docs/leaderboards.md`.
+- Arena losses now take points (−4 against a person, −2/−1/0 against the computer, at most −12 a day per game); migration `c0043_arena_loss_points` gives old losses the same value.
+- Riddle and quiz points are judged again on the server; browser-only games are capped per day.
+- The Ganjnameh hall shows only a first name now (it used to fall back to the account's whole display name or username).
+
+**Not verified**
+
+- Never seen on the live site or with real data; screenshots use test data. The migration was run on SQLite only, not on the live Postgres.
+
+**Open for the owner:** a privacy line for the tables in `/about`; whether readers may hide from them.
+
+
 ## 2026-12-26 — Membership, step 2: «ویژهٔ اعضا» wall, admin switches, «دفتر فال» (branch, not merged)
 
 **Done in this pass**

@@ -24,6 +24,7 @@ import { FlameIcon, SoundOffIcon, SoundOnIcon, StarIcon } from './icons'
 import { Picker, type Guessable } from './Picker'
 import { Rail } from './Rail'
 import { Hall } from './Hall'
+import { GameLeaderboard } from '../games/GameLeaderboard'
 import { StatsPanel } from './StatsPanel'
 import { TimeStrip } from './TimeStrip'
 import { Veil } from './Veil'
@@ -249,6 +250,7 @@ export function ChistanPage({ requested, host = WEB_HOST }: { requested?: string
 
       <StatsPanel state={state} today={today!} signedIn={signedIn} />
       <Hall state={state} pool={data?.pool ?? null} />
+      <GameLeaderboard game="chistan" />
 
       <section className="ch-archive" aria-labelledby="ch-arch-h">
         <h2 id="ch-arch-h">بایگانی چیستان‌ها</h2>

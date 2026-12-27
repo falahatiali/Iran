@@ -2,10 +2,11 @@
  * the tables the reader has open, the rules, and the standings. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { IDLE_MINUTES, POINTS, TITLES, type Board3, type MyGame, type Standing } from '../../lib/arena/types'
+import { IDLE_MINUTES, POINTS, TITLES, type Board3, type MyGame } from '../../lib/arena/types'
 import { fa } from '../../lib/format'
 import { LAYERS, POINT_NOTES, RULES, SOURCES } from '../../data/nard/story'
 import { createArenaTable, getArenaLobby, queueArena, queueArenaLeave, queueArenaStatus } from '../../server/arenaApi'
+import { GameLeaderboard } from '../games/GameLeaderboard'
 import { AuthForm } from '../comments/AuthForm'
 import { mutate } from '../comments/call'
 import { useSession } from '../comments/session'
@@ -37,34 +38,12 @@ function Art() {
   )
 }
 
-function Table({ rows }: { rows: Standing[] }) {
-  if (!rows.length) return <p className="nd-fine">هنوز کسی امتیاز نگرفته است. نخستین باش.</p>
-  return (
-    <div className="nd-tablewrap">
-      <table className="nd-standings">
-        <thead><tr><th>#</th><th>بازیکن</th><th>عنوان</th><th>امتیاز</th><th>برد</th><th>بازی</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.rank} className={r.me ? 'is-me' : undefined}>
-              <td className="nd-rank">{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : fa(r.rank)}</td>
-              <td className="nd-name">{r.name}{r.me && <i> (تو)</i>}</td>
-              <td className="nd-title">{r.title}</td>
-              <td><b>{fa(r.points)}</b></td><td>{fa(r.wins)}</td><td>{fa(r.games)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 export function NardLanding() {
   const { me, loaded } = useSession()
   const go = useNavigate()
   const [board, setBoard] = useState<Board3 | null>(null)
   const [active, setActive] = useState<MyGame[]>([])
   const [counts, setCounts] = useState<{ playing: number; waiting: number } | null>(null)
-  const [tab, setTab] = useState<'week' | 'all'>('week')
   const [level, setLevel] = useState<1 | 2 | 3>(2)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -106,7 +85,6 @@ export function NardLanding() {
   }
   const cancel = async () => { stopLine(); await mutate(queueArenaLeave, undefined) }
 
-  const rows = board ? (tab === 'week' ? board.week : board.all) : []
   return (
     <div className="nd nd-landing" dir="rtl">
       <section className="nd-hero">
@@ -199,13 +177,8 @@ export function NardLanding() {
       </section>
 
       <section id="jadval" className="nd-band">
-        <h2>جدول امتیاز</h2>
-        <div className="nd-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'week'} className={tab === 'week' ? 'is-on' : undefined} onClick={() => setTab('week')}>این هفته</button>
-          <button type="button" role="tab" aria-selected={tab === 'all'} className={tab === 'all' ? 'is-on' : undefined} onClick={() => setTab('all')}>همیشه</button>
-        </div>
-        <Table rows={rows} />
-        <p className="nd-fine">هفته از شنبه شروع می‌شود. عنوان‌ها از روی امتیاز همیشه است: {TITLES.map((t) => `${t.title} (${fa(t.at)})`).join('، ')}.</p>
+        <GameLeaderboard game="nard" />
+        <p className="nd-fine">عنوان‌ها از روی امتیاز همیشه است: {TITLES.map((t) => `${t.title} (${fa(t.at)})`).join('، ')}.</p>
       </section>
 
       <section className="nd-band">

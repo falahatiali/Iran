@@ -35,6 +35,7 @@ const DESKTOP_ONLY_SPECS = [
   'hafez-fal.spec.ts',
   'heritage.spec.ts',
   'inscriptions.spec.ts',
+  'leaderboards.spec.ts',
   'life.spec.ts',
   'medals-account.spec.ts',
   'medals.spec.ts',

@@ -914,6 +914,16 @@ CREATE TABLE IF NOT EXISTS health_samples (
 )`,
   },
   {
+    // Games now take points for a loss (docs/leaderboards.md). Earlier losses were stored as 0: give them the same
+    // penalty (against a person -4; against the computer -2 / -1 / 0 by strength). Draws and early stops stay 0.
+    // Only rows older than the cutoff (2026-12-29 00:00 UTC, after this ships) are touched, so a loss written by the
+    // new code and capped at 0 is never rewritten, and running it twice changes nothing more.
+    // Undo: UPDATE arena_results SET points = 0 WHERE won = 0 AND points < 0 AND at < 1798502400000
+    version: 'c0043_arena_loss_points',
+    up: `UPDATE arena_results SET points = CASE WHEN vs = 'bot' THEN CASE level WHEN 1 THEN -2 WHEN 2 THEN -1 ELSE 0 END ELSE -4 END
+WHERE won = 0 AND points = 0 AND how <> 'draw' AND at < 1798502400000`,
+  },
+  {
     // «دفتر من» on the account: underlined sentences, and the marks of removed ones. Additive (blue/green safe).
     version: 'c0046_notebook',
     up: `CREATE TABLE IF NOT EXISTS notebook_notes (

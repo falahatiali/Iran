@@ -2,7 +2,7 @@
  * and online arena lobby (friend link, random opponent, ranked bot, standings). */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { type Board3, type MyGame, type Standing } from '../../lib/arena/types'
+import { type MyGame } from '../../lib/arena/types'
 import { fa } from '../../lib/format'
 import { logStep } from '../../lib/featureSteps'
 import { startGamePlay, type GamePlayHandle } from '../../lib/games/track'
@@ -14,6 +14,7 @@ import { MORRIS_RULES, MORRIS_STORY } from '../../data/morris/story'
 import { createArenaTable, getArenaLobby, queueArena, queueArenaLeave, queueArenaStatus } from '../../server/arenaApi'
 import { AuthForm } from '../comments/AuthForm'
 import { mutate } from '../comments/call'
+import { GameLeaderboard } from '../games/GameLeaderboard'
 import { useSession } from '../comments/session'
 import '../comments/comments.css'
 import { arenaErrorFa } from '../arena/useArenaTable'
@@ -41,36 +42,11 @@ function modeLabel(m: 'place' | 'move' | 'fly'): string {
   return 'لغزاندن'
 }
 
-function StandingsTable({ rows }: { rows: Standing[] }) {
-  if (!rows.length) return <p className="mr-fine">هنوز کسی امتیاز نگرفته است. نخستین نفر باش.</p>
-  return (
-    <div className="mr-tablewrap">
-      <table className="mr-standings">
-        <thead><tr><th>#</th><th>بازیکن</th><th>عنوان</th><th>امتیاز</th><th>برد</th><th>بازی</th></tr></thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.rank} className={r.me ? 'is-me' : undefined}>
-              <td>{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : fa(r.rank)}</td>
-              <td>{r.name}{r.me && <i> (تو)</i>}</td>
-              <td>{r.title}</td>
-              <td><b>{fa(r.points)}</b></td>
-              <td>{fa(r.wins)}</td>
-              <td>{fa(r.games)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 export function MorrisLanding() {
   const { me, loaded } = useSession()
   const go = useNavigate()
-  const [board, setBoard] = useState<Board3 | null>(null)
   const [active, setActive] = useState<MyGame[]>([])
   const [counts, setCounts] = useState<{ playing: number; waiting: number } | null>(null)
-  const [tab, setTab] = useState<'week' | 'all'>('week')
   const [level, setLevel] = useState<1 | 2 | 3>(2)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -88,7 +64,7 @@ export function MorrisLanding() {
   const refresh = useCallback(() => {
     void getArenaLobby({ data: { game: 'morris' } }).then((r) => {
       if (!r.ok) return
-      setBoard(r.board); setActive(r.active); setCounts(r.counts)
+      setActive(r.active); setCounts(r.counts)
     }).catch(() => {})
   }, [])
   useEffect(() => { if (loaded) refresh() }, [loaded, me, refresh])
@@ -196,7 +172,6 @@ export function MorrisLanding() {
   }
   const cancelLine = async () => { stopLine(); await mutate(queueArenaLeave, undefined) }
 
-  const rows = board ? (tab === 'week' ? board.week : board.all) : []
   const myStones = countStones(solo.board, 0)
   const botStones = countStones(solo.board, 1)
 
@@ -365,15 +340,7 @@ export function MorrisLanding() {
         </div>
       </section>
 
-      {/* Standings */}
-      <section className="mr-band" aria-labelledby="mr-stand-h">
-        <h2 id="mr-stand-h">جدول امتیاز دوز</h2>
-        <div className="mr-actions" style={{ marginBlockEnd: '1rem' }}>
-          <button type="button" className={`mr-chip${tab === 'week' ? ' is-on' : ''}`} onClick={() => setTab('week')}>این هفته</button>
-          <button type="button" className={`mr-chip${tab === 'all' ? ' is-on' : ''}`} onClick={() => setTab('all')}>همهٔ وقت‌ها</button>
-        </div>
-        <StandingsTable rows={rows} />
-      </section>
+      <GameLeaderboard game="dooz" />
     </div>
   )
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { fa } from '../../lib/format'
 import type { GameSlug, PublicGameStats } from '../../lib/games/catalog'
+import { OverallLeaderboard } from './GameLeaderboard'
 import { getPublicGameStats } from '../../server/gameStatsApi'
 import './gamesTeaser.css'
 import './gamesHub.css'
@@ -84,6 +85,7 @@ export function GamesHub() {
           </li>
         ))}
       </ul>
+      <OverallLeaderboard />
       <p className="gmh-foot">بازی‌ها رایگان‌اند. برای بازی‌هایی که امتیاز و جدول دارند، یک حساب لازم است و ساختنش یک دقیقه هم نمی‌کشد.</p>
     </main>
   )
