@@ -1217,3 +1217,10 @@ These passes were committed without a log entry. Each one is listed here with it
 - The list is its own chunk (about 14 KB gzip), fetched only when the button is pressed. Villages are not on the free map.
 - Scoring is the same as the other rounds: ten questions, one point each, same daily cap. Admin steps carry `kind=village`.
 - Built by `scripts/mapgame-places.ts` with the county and town lists.
+
+## 2026-12-27 — «نقشه‌بازی»: county borders (branch `feature/mapgame-borders`, not merged)
+
+- A county round now draws every county of the province, and tapping a county's area answers it; the dot of its centre stays. Right and wrong counties are filled green and red.
+- Town and village rounds, and the free map from zoom ×3, show the county borders as a background. There are no open village borders, so villages (and towns) stay dots; nothing is invented. After an answer the county that holds it is lit.
+- Borders: OpenStreetMap admin_level 5 (ODbL), `scripts/mapgame-borders.ts`, one JSON per province (about 59 KB gzip in all, under 5 KB fetched for a question). geoBoundaries ADM2 was not used: it is from 2017 with 432 units against 478.
+- 473 of 478 counties have a border. Dot only: فرخشهر، ترکمانچای، میمه و وزوان، پلدختر، مانه و سملقان (their centres lie in another county's polygon).

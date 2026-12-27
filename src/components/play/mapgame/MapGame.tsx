@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { provinces } from '../../../data/provinces'
 import { PROVINCE_SHAPES } from '../../../data/provinces/map'
@@ -12,7 +12,7 @@ import { startGamePlay, type GamePlayHandle } from '../../../lib/games/track'
 import { allPlaces, askable, bigPlaces, countyPlaces, townPlaces, villagePlaces, type Place } from '../../../lib/mapgame/places'
 import { ROUNDS, makeRound, type Question, type RoundKind } from '../../../lib/mapgame/round'
 import { GameLeaderboard } from '../../games/GameLeaderboard'
-import { IranMap, type Mark } from './IranMap'
+import { IranMap, type Borders, type Mark } from './IranMap'
 import '../play.css'
 import './mapgame.css'
 
@@ -20,6 +20,8 @@ type Tab = RoundKind | 'explore'
 const TABS: [Tab, string][] = [['mix', 'آمیخته'], ['province', 'استان‌ها'], ['city', 'شهرهای بزرگ'], ['county', 'شهرستان‌ها'], ['town', 'شهرهای کوچک'], ['village', 'روستاها (چالش بیشتر)'], ['explore', 'گشت روی نقشه']]
 const NO_CITIES: readonly MapCity[] = []
 const NO_PLACES: Place[] = []
+/** one small file of county borders for each province, fetched when the province is first shown */
+const BORDERS = import.meta.glob<Record<string, string>>('../../../data/mapgame/borders/*.json', { import: 'default' })
 const LOAD_FAILED = 'فهرست شهرها بار نشد. صفحه را دوباره باز کن.'
 const provinceName = (slug: string) => provinces.find((p) => p.slug === slug)?.name ?? slug
 
@@ -42,6 +44,9 @@ export function MapGamePage() {
   const [townData, setTownData] = useState<typeof MAP_TOWNS>()
   const [villageData, setVillageData] = useState<typeof MAP_VILLAGES>()
   const [zoom, setZoom] = useState(1)
+  const [inView, setInView] = useState('')
+  const [borders, setBorders] = useState<Borders>({})
+  const onView = useCallback((k: number, list: string) => { setZoom(k); setInView(list) }, [])
 
   // each list is its own small chunk, fetched when a game or the zoom first needs it
   const exploringNow = tab === 'explore'
@@ -89,7 +94,16 @@ export function MapGamePage() {
   /** a county, town or village question is asked inside one province, and only its dots are drawn */
   const focus = kind === 'county' || kind === 'town' || kind === 'village' ? find(shownQ?.slug)?.province : undefined
   const dots = useMemo(() => (focus ? list.filter((p) => p.province === focus) : list), [list, focus])
-  const nameOf = (q: Question) => (q.type === 'province' ? provinceName(q.slug) : find(q.slug)?.name ?? q.slug)
+  // a county tapped on the map may be one with no dot of its own: its id ends with its name
+  const nameOf = (q: Question) => (q.type === 'province' ? provinceName(q.slug) : find(q.slug)?.name ?? q.slug.split(':').pop()!)
+  const wantBorders = focus ?? (tab === 'explore' && zoom >= 3 ? inView : '')
+  useEffect(() => {
+    for (const province of wantBorders ? wantBorders.split(',') : []) {
+      const load = BORDERS[`../../../data/mapgame/borders/${province}.json`]
+      // a border that fails to load leaves the dots, which answer on their own
+      if (load) void load().then((shapes) => setBorders((all) => (all[province] ? all : { ...all, [province]: shapes }))).catch(() => {})
+    }
+  }, [wantBorders])
 
   const next = (points: number) => {
     const total = score + points
@@ -166,11 +180,11 @@ export function MapGamePage() {
         </p>
       )}
       </div>
-      <IranMap places={exploring ? free : mode === 'province' ? NO_PLACES : dots} mode={mode} marks={marks} chosen={picked?.id} focus={focus} resetKey={roundNo * 100 + at}
-        onProvince={answer} onPlace={exploring ? setChosen : answer} onZoom={setZoom}
+      <IranMap places={exploring ? free : mode === 'province' ? NO_PLACES : dots} mode={mode} marks={marks} chosen={picked?.id} focus={focus} borders={borders} areas={kind === 'county' && !exploring} resetKey={roundNo * 100 + at}
+        onProvince={answer} onPlace={exploring ? setChosen : answer} onView={onView}
         onCrowded={() => setSay('چند جا نزدیک هم‌اند. حالا دوباره بزن.')} />
       </div>
-      <p className="pl-note">مرز استان‌ها: geoBoundaries (OpenStreetMap، ODbL). نام و جای شهرها و شهرستان‌ها: ویکی‌داده (CC0). شهرستان با نقطهٔ شهرِ مرکزش نشان داده می‌شود. روستاها: روستاهای شناخته‌شده با جمعیت بیش از ۱۵۰۰ نفر، از ویکی‌داده.</p>
+      <p className="pl-note">مرز استان‌ها: geoBoundaries (OpenStreetMap، ODbL). نام و جای شهرها و شهرستان‌ها: ویکی‌داده (CC0). مرز شهرستان‌ها: © مشارکت‌کنندگان OpenStreetMap (ODbL). چند شهرستان تازه که مرزشان هنوز آنجا نیست، فقط با نقطه نشان داده می‌شوند. شهرها و روستاها با نقطه‌اند. روستاها: روستاهای شناخته‌شده با جمعیت بیش از ۱۵۰۰ نفر، از ویکی‌داده.</p>
       <GameLeaderboard game="mapgame" />
     </div>
   )

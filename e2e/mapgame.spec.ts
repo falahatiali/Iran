@@ -91,3 +91,26 @@ test('the village list is fetched only when its button is pressed', async ({ pag
   await expect(page.locator('.pl-target')).toContainText('روستای')
   expect(asked).toHaveLength(1)
 })
+
+test('a county round draws the borders of its province, and the county area answers', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'شهرستان‌ها' }).click()
+  await expect(page.locator('.mg-county').first()).toBeAttached()
+  const province = await page.locator('.mg-land[data-focus]').getAttribute('data-province')
+  expect(await page.locator('.mg-county[data-county]').count()).toBe(await page.locator('.mg-county').count())
+  const name = await page.locator('.pl-target b').innerText()
+  const own = page.locator(`.mg-county[data-county="c:${province}:${name}"]`)
+  // the few counties without a border are answered by their dot
+  if (await own.count()) await own.dispatchEvent('click')
+  else await page.locator(`.mg-dot[aria-label="${name}"]`).press('Enter')
+  await expect(page.locator('.mg-say')).toHaveText('درست بود!')
+})
+
+test('town and village rounds show county borders as a background only', async ({ page }) => {
+  await open(page)
+  for (const tab of ['شهرهای کوچک', 'روستاها (چالش بیشتر)']) {
+    await page.getByRole('button', { name: tab }).click()
+    await expect(page.locator('.mg-county').first()).toBeAttached()
+    await expect(page.locator('.mg-county[data-county]')).toHaveCount(0)
+  }
+})

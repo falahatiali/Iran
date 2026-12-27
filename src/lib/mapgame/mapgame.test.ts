@@ -1,4 +1,6 @@
 import { test } from 'node:test'
+import { readFileSync, readdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { MAP_CITIES } from '../../data/mapgame/cities'
 import { MAP_COUNTIES } from '../../data/mapgame/counties'
@@ -95,4 +97,19 @@ test('villages: Persian names, inside their province, apart from each other and 
     assert.ok(towns.every((t) => Math.hypot(t.x - p.x, t.y - p.y) >= 0.7), `${p.name} sits on a city`)
   }
   assert.equal(makeRound('village', [], askable(list), mulberry32(9)).length, ROUNDS)
+})
+
+test('county borders: all but a few new counties have one, each holds its centre, and they stay light', () => {
+  const dir = new URL('../../data/mapgame/borders/', import.meta.url)
+  const borders = Object.fromEntries(readdirSync(dir).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as Record<string, string>]))
+  const without: string[] = []
+  for (const p of countyPlaces(MAP_COUNTIES)) {
+    const d = borders[p.province]?.[p.county!]
+    if (!d) without.push(p.county!)
+    else assert.ok(distanceOutside(p.x, p.y, d) <= 4, `the centre of ${p.county} is outside its border`)
+  }
+  // newer than the borders in OpenStreetMap, or split since: dot only (scripts/mapgame-borders.ts)
+  assert.equal(without.length, 5, without.join(' '))
+  const sizes = readdirSync(dir).map((f) => gzipSync(readFileSync(new URL(f, dir))).length)
+  assert.ok(sizes.reduce((a, b) => a + b, 0) < 62_000 && Math.max(...sizes) < 7_000)
 })

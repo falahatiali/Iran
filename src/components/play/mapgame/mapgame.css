@@ -23,6 +23,17 @@
 @media (hover: hover) { .mg-map[data-mode='province'] .mg-land:hover { fill: rgb(217 180 90 / .3); } }
 .mg-land:focus-visible { fill: rgb(217 180 90 / .3); outline: none; }
 .mg-land[data-focus] { fill: rgb(31 160 149 / .28); stroke: var(--color-gold-bright); }
+/* county borders: a background in town and village rounds, the answer itself in a county round */
+.mg-county { fill: transparent; stroke: rgb(246 239 225 / .5); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; transition: fill .15s; }
+.mg-map[data-mode='explore'] .mg-county { stroke: rgb(246 239 225 / .25); }
+.mg-county[data-county] { pointer-events: all; cursor: pointer; }
+@media (hover: hover) { .mg-county[data-county]:hover { fill: rgb(217 180 90 / .28); } }
+.mg-county:focus { outline: none; }
+.mg-county:focus-visible { fill: rgb(217 180 90 / .28); }
+.mg-county[data-home] { fill: rgb(123 216 143 / .25); }
+.mg-county[data-state='right'] { fill: rgb(123 216 143 / .55); }
+.mg-county[data-state='wrong'] { fill: rgb(255 138 128 / .55); }
+.mg-edge { fill: none; stroke: var(--color-gold-bright); stroke-width: 1.6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mg-land[data-state='right'] { fill: rgb(123 216 143 / .55); }
 .mg-land[data-state='wrong'] { fill: rgb(255 138 128 / .55); }
 .mg-dot { fill: var(--color-gold-bright); stroke: rgb(10 10 14 / .7); stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: pointer; }
@@ -43,4 +54,4 @@
 .mg-card b { font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); }
 .mg-card a { margin-inline-start: auto; display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width: 40rem) { .mg-frame { margin-inline: -.5rem; inline-size: auto; } }
-@media (prefers-reduced-motion: reduce) { .mg-land { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mg-land, .mg-county { transition: none; } }
