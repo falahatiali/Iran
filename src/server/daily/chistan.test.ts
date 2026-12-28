@@ -38,7 +38,8 @@ test('the three event clues are three different events, earliest last, and every
     const p = buildPuzzle(dateOfNumber(n))
     const events = p.clues.filter((c) => c.kind === 'event')
     assert.equal(new Set(events.map((c) => c.text)).size, 3, `puzzle ${n} repeats an event`)
-    for (const [i, c] of p.clues.entries()) assert.equal(c.lead, leadFor(i, n))
+    // the first clue takes the neutral lead when its text holds no hidden name
+    for (const [i, c] of p.clues.entries()) assert.ok(c.lead === leadFor(i, n) || (i === 0 && c.lead === LEADS[0][2]))
   }
   for (const variants of LEADS) for (const l of variants) assert.ok(l.length > 10 && !/[a-z]/i.test(l))
 })
@@ -109,5 +110,15 @@ test('the reveal opens the doors onward: the dossier, the dynasty page and the s
     assert.equal(r.href, `/king/${f.ruler.id}`)
     assert.equal(r.dynastyHref, `/dynasty/${f.dynasty.slug}`)
     assert.equal(r.about, f.ruler.description || undefined)
+  }
+})
+
+test('a clue is about the answer, and its lead says a name was hidden only when one was', () => {
+  const azarmidokht = Array.from({ length: FIGURES.length }, (_, i) => i + 1).find((n) => figureFor(n).king.slug === 'azarmidokht')!
+  const p = buildPuzzle(dateOfNumber(azarmidokht))
+  for (const c of p.clues) assert.ok(!/کسرا|جشنس|فرخ‌زاد خسرو|سکه‌زن/.test(c.text), `a clue about another claimant: ${c.text}`)
+  for (let n = 1; n <= FIGURES.length; n++) {
+    const first = buildPuzzle(dateOfNumber(n)).clues[0]
+    if (/زدوده|جای نامم خالی/.test(first.lead ?? '')) assert.ok(first.text.includes(HIDDEN), `puzzle ${n}: the lead speaks of a hidden name, the text has none`)
   }
 })

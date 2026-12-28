@@ -24,13 +24,14 @@ function rng(seed: string) {
   }
 }
 
-/** three wrong years near the right one: a few years off for modern events, more for ancient ones */
-export function distractors(year: number, rand: () => number): number[] {
+/** three wrong years near the right one: a few years off for modern events, more for ancient ones; none after `max`
+ * (the year the question is asked in), so no option is a year that has not come yet */
+export function distractors(year: number, rand: () => number, max = Infinity): number[] {
   const spread = year >= 1800 ? 12 : year >= 1000 ? 40 : year >= 0 ? 120 : 250
   const out = new Set<number>()
   while (out.size < 3) {
     const off = Math.max(1, Math.round(rand() * spread)) * (rand() < 0.5 ? -1 : 1)
-    const y = year + off
+    const y = year + off > max ? year - Math.abs(off) : year + off
     if (y !== year && y !== 0) out.add(y)
   }
   return [...out]
@@ -46,7 +47,7 @@ function pick(date: YMD): DayEntry | null {
 export function dailyQuiz(date: YMD): DailyQuiz | null {
   const e = pick(date)
   if (!e) return null
-  const options = [e.y, ...distractors(e.y, rng(`years:${isoDate(date)}`))].sort((a, b) => a - b)
+  const options = [e.y, ...distractors(e.y, rng(`years:${isoDate(date)}`), date.y)].sort((a, b) => a - b)
   return { date: isoDate(date), prompt: e.title, page: DIGITS.test(e.page) ? null : e.page, options, onThisDay: e.m === date.m && e.d === date.d }
 }
 

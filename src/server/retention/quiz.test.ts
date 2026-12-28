@@ -63,3 +63,15 @@ test('the stored state: malformed input reads as empty; bad rows are dropped', (
   assert.deepEqual(parseQuizState('{"days":{"2027-01-01":{"choice":1953,"correct":true},"x":{"choice":1,"correct":true},"2027-01-02":{"choice":"a"}}}'),
     { days: { '2027-01-01': { choice: 1953, correct: true } } })
 })
+
+test('no option is a year after the day the question is asked', () => {
+  let i = 0
+  const rand = () => ((i = (i * 9301 + 49297) % 233280) / 233280)
+  for (let k = 0; k < 50; k++) {
+    const w = distractors(2025, rand, 2026)
+    assert.equal(new Set(w).size, 3)
+    for (const x of w) assert.ok(x <= 2026 && x !== 2025)
+  }
+  const q = dailyQuiz({ y: 2026, m: 12, d: 28 })!
+  assert.ok(q.options.every((y) => y <= 2026), q.options.join(','))
+})

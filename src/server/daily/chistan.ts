@@ -18,6 +18,10 @@ for (const d of dynasties) for (const r of d.rulers) rulerIndex.set(r.id, { rule
 
 const eventsOf = (k: FeaturedKing) => [...k.events, ...(k.campaign?.events ?? [])]
 
+/** Events a dossier keeps on its map that are about someone else (the claimants grouped on Azarmidokht's page):
+ * they count for the pool, but as a clue they would point at the wrong person. `slug:event id`. */
+const NOT_ABOUT = new Set(['azarmidokht:kisra', 'azarmidokht:fayruz', 'azarmidokht:farrukhzadh', 'azarmidokht:hormizd'])
+
 /** The pool of answers, in a fixed order. */
 export const FIGURES: Figure[] = Object.values(featuredKings)
   .filter((k) => eventsOf(k).filter((e) => e.sources.length).length >= 4 && rulerIndex.has(k.slug))
@@ -88,6 +92,9 @@ export const LEADS: readonly (readonly string[])[] = [
   ],
 ]
 export const leadFor = (clue: number, puzzle: number) => LEADS[clue][((puzzle - 1) % LEADS[clue].length + LEADS[clue].length) % LEADS[clue].length]
+/** The first clue's two leads that say a name was taken out of the text; true only when one was. */
+const SAYS_HIDDEN = new Set(LEADS[0].slice(0, 2))
+const NEUTRAL_LEAD = LEADS[0][2]
 
 /** Three different events: two from the heart of the reign (hard), and the earliest (easier), in that order. */
 export function pickEvents<T>(evs: T[]): [T, T, T] {
@@ -102,7 +109,7 @@ export function buildPuzzle(date: string): Puzzle {
   const f = figureFor(number)
   const hide = hider(f)
   const bySrc = new Map<string, FeaturedSource>(f.king.sources.map((s) => [s.id, s]))
-  const evs = eventsOf(f.king).filter((e) => e.sources.length).sort((a, b) => a.year - b.year)
+  const evs = eventsOf(f.king).filter((e) => e.sources.length && !NOT_ABOUT.has(`${f.king.slug}:${e.id}`)).sort((a, b) => a.year - b.year)
   const picks = pickEvents(evs)
   const eventClue = (e: (typeof evs)[number]): Omit<Clue, 'lead'> => ({
     kind: 'event',
@@ -119,7 +126,10 @@ export function buildPuzzle(date: string): Puzzle {
     { kind: 'dynasty', label: 'تبار', text: `من از فرمانروایان ${f.dynasty.name} بودم.`, sources: [{ title: `صفحهٔ ${f.dynasty.name} در همین سایت`, url: `/dynasty/${f.dynasty.slug}` }] },
     { kind: 'reign', label: 'واپسین راز', text: `سال‌های فرمانروایی‌ام: ${range(f.ruler.start, f.ruler.end)}؛ و نامم با «${first}» آغاز می‌شود.`, sources: SITE_DATA },
   ]
-  return { date, number, clues: clues.map((c, i) => ({ ...c, lead: leadFor(i, number) })) }
+  return { date, number, clues: clues.map((c, i) => {
+    const lead = leadFor(i, number)
+    return { ...c, lead: SAYS_HIDDEN.has(lead) && !c.text.includes(HIDDEN) ? NEUTRAL_LEAD : lead }
+  }) }
 }
 
 export function judge(date: string, guessId: string): Feedback | null {
