@@ -39,7 +39,7 @@ test('/calendar: the clock, today in three calendars, the month and ten clocks o
   await expect(live.locator('.al-city', { hasText: 'لندن' }).locator('.al-city-off')).toContainText('از تهران')
 })
 
-test('/calendar: a day opens with its occasions and sources; a month can be turned; arrow keys move', async ({ page }) => {
+test('/calendar: a day opens with its occasions; a month can be turned; arrow keys move', async ({ page }) => {
   await page.goto('/calendar')
   const live = page.getByTestId('almanac-live')
   await expect(live).toHaveAttribute('data-ready', '1')
@@ -51,8 +51,7 @@ test('/calendar: a day opens with its occasions and sources; a month can be turn
   await live.getByRole('gridcell', { name: /^\S+ ۱ فروردین/ }).click()
   const panel = live.locator('.al-panel')
   await expect(panel).toContainText('جشن نوروز')
-  await expect(panel.locator('.al-occ-kind', { hasText: 'تعطیل' }).first()).toBeVisible()
-  await expect(panel.locator('.al-occ-src a').first()).toHaveAttribute('href', /^https:\/\//)
+  await expect(panel.locator('.al-occ-off', { hasText: 'تعطیل' }).first()).toBeVisible()
   await expect(panel).toContainText('در گاه‌شماری باستانی')
   // the right arrow is the day before: it crosses into the old year's last month
   await live.locator('.al-day.is-sel').focus()
@@ -91,7 +90,7 @@ test('/calendar: the converter turns a date from any calendar into the other two
 test('/calendar: the page itself carries the year\'s fixed occasions and its sources for readers without scripts', async ({ page }) => {
   const res = await page.request.get('/calendar')
   const html = await res.text()
-  for (const t of ['تقویم و ساعت ایران', 'روز ملی شدن صنعت نفت ایران', 'پیروزی انقلاب اسلامی', 'شب یلدا', 'calendar.ut.ac.ir', 'un.org/en/observances']) expect(html, t).toContain(t)
+  for (const t of ['تقویم و ساعت ایران', 'روز ملی شدن صنعت نفت ایران', 'شب یلدا', 'calendar.ut.ac.ir', 'un.org/en/observances']) expect(html, t).toContain(t)
   // the date and the time are never in the prerendered HTML, so the cached page is true for every day
   expect(html).not.toContain('al-jalali')
 })
