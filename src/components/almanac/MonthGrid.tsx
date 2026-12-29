@@ -82,6 +82,19 @@ export function MonthGrid({ view, onView, selected, onSelect, today }: { view: V
           })}
         </div>
       </div>
+      <ul className="al-list" aria-label={`مناسبت‌های ${JALALI_MONTHS[view.m - 1]}`}>
+        {days.filter((x) => x.occasions.length).map(({ day, occasions }) => (
+          <li key={day.n} className="al-list-day">
+            <button type="button" className="al-list-d" onClick={() => onSelect(day)} aria-label={`${fa(day.j.d)} ${JALALI_MONTHS[view.m - 1]}`}>{fa(day.j.d)} {JALALI_MONTHS[view.m - 1]}</button>
+            <ul>
+              {occasions.map((o) => (
+                <li key={o.id} className={o.holiday ? 'is-off' : undefined}>{o.title}</li>
+              ))}
+            </ul>
+            <span className="al-list-alt">[{fa(day.h.d)} {HIJRI_MONTHS[day.h.m - 1]} · {fa(day.g.d)} {GREGORIAN_MONTHS_FA[day.g.m - 1]}]</span>
+          </li>
+        ))}
+      </ul>
       <button type="button" className="al-today-btn" disabled={!today} onClick={() => { if (today) { onSelect(today); onView({ y: today.j.y, m: today.j.m }) } }}>برو به امروز</button>
     </section>
   )

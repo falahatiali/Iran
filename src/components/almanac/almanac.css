@@ -65,6 +65,14 @@
 .al-today-btn:hover:not(:disabled), .al-link-btn:hover { background: rgb(201 150 44 / .2); }
 .al-today-btn:disabled { opacity: .4; cursor: default; }
 
+/* the month's occasions, a plain list as on a wall calendar: the day in bold, one line, the other dates in light brackets */
+.al-list { list-style: none; margin: .2rem 0 0; padding: .6rem 0 0; border-block-start: 1px solid var(--al-line); display: grid; gap: .1rem; max-block-size: 22rem; overflow-y: auto; scrollbar-width: thin; }
+.al-list-day { display: grid; grid-template-columns: 5.2rem 1fr; align-items: baseline; gap: 0 .6rem; padding: .35rem .2rem; border-block-end: 1px dashed rgb(227 184 80 / .14); }
+.al-list-d { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-weight: 900; font-size: .88rem; color: var(--al-gold-hi); cursor: pointer; text-align: start; }
+.al-list ul { list-style: none; margin: 0; padding: 0; font-size: .86rem; line-height: 1.9; }
+.al-list li.is-off { color: var(--al-verm); }
+.al-list-alt { grid-column: 2; font-size: .68rem; color: rgb(246 239 225 / .45); }
+
 /* the day opened */
 .al-panel { display: grid; gap: .9rem; align-content: start; }
 .al-panel h3 { font-size: 1.3rem; font-weight: 900; line-height: 1.6; }
@@ -73,12 +81,11 @@
 .al-ancient { margin-block-start: .5rem !important; font-size: .82rem; line-height: 1.9; color: var(--al-muted); padding: .5rem .7rem; border-inline-start: 2px solid var(--al-gold); background: rgb(201 150 44 / .08); border-radius: .3rem; }
 .al-ancient b { color: var(--al-gold-hi); }
 .al-occs, .al-hist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
-.al-occ { display: grid; grid-template-columns: auto 1fr; gap: .1rem .6rem; padding: .6rem .7rem; border-radius: .7rem; background: rgb(10 16 36 / .45); border: 1px solid rgb(227 184 80 / .16); }
-.al-occ-kind { grid-row: span 2; align-self: start; font-size: .66rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px; background: rgb(201 150 44 / .2); color: var(--al-gold-hi); white-space: nowrap; margin-block-start: .2rem; }
-.al-occ.k-holiday .al-occ-kind { background: rgb(239 122 102 / .2); color: var(--al-verm); }
-.al-occ.k-world .al-occ-kind { background: rgb(46 196 182 / .16); color: #8be6dc; }
-.al-occ-title { font-weight: 700; line-height: 1.8; } .al-occ-title a { text-decoration: none; border-block-end: 1px solid rgb(242 214 139 / .5); }
-.al-occ-sub, .al-occ-src { grid-column: 2; font-size: .72rem; color: var(--al-muted); line-height: 1.7; } .al-occ-src a { color: inherit; }
+.al-occ { display: flex; align-items: baseline; gap: .5rem; padding: .35rem .2rem; border-block-end: 1px dashed rgb(227 184 80 / .16); }
+.al-occ:last-child { border-block-end: 0; }
+.al-occ-title { flex: 1; font-size: .92rem; line-height: 1.9; } .al-occ-title a { text-decoration: none; border-block-end: 1px solid rgb(242 214 139 / .5); }
+.al-occ.is-off .al-occ-title { color: var(--al-verm); }
+.al-occ-off { font-style: normal; font-size: .68rem; font-weight: 800; color: var(--al-verm); white-space: nowrap; }
 .al-none { font-size: .88rem; color: var(--al-muted); line-height: 1.9; }
 .al-hist { display: grid; gap: .55rem; padding-block-start: .8rem; border-block-start: 1px solid var(--al-line); }
 .al-hist li { display: grid; gap: .1rem; font-size: .9rem; line-height: 1.8; }

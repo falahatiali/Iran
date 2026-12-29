@@ -10,7 +10,7 @@ import { dayOf, monthLength, type Day } from './convert'
 import { hijriMonthLength } from './hijri'
 
 export type OccasionKind = 'holiday' | 'religious' | 'national' | 'culture' | 'ancient' | 'world'
-export type SourceId = 'ut' | 'un' | 'unesco' | 'site'
+export type SourceId = 'ut' | 'un' | 'unesco' | 'site' | 'unsc'
 
 export const KIND_LABEL: Record<OccasionKind, string> = {
   holiday: 'تعطیل رسمی', religious: 'مناسبت مذهبی', national: 'مناسبت ملی و تاریخی', culture: 'فرهنگی و بزرگداشت', ancient: 'جشن ایرانی', world: 'روز جهانی',
@@ -22,6 +22,7 @@ export const OCCASION_SOURCES: Record<SourceId, OccasionSource> = {
   un: { id: 'un', label: 'فهرست روزها و هفته‌های سازمان ملل متحد', url: 'https://www.un.org/en/observances/list-days-weeks' },
   unesco: { id: 'unesco', label: 'روزهای جهانی یونسکو', url: 'https://www.unesco.org/en/days' },
   site: { id: 'site', label: 'صفحهٔ جشن در همین سایت' },
+  unsc: { id: 'unsc', label: 'قطعنامهٔ ۲۲۳۱ شورای امنیت سازمان ملل، پیوست برجام', url: 'https://main.un.org/securitycouncil/content/2231/background' },
 }
 
 export interface Occasion {
@@ -33,38 +34,45 @@ export interface Occasion {
   src: SourceId
   /** a page of this site about it */
   href?: string
+  /** the order of a day's list: Iranian first (0), then national, then religious, then the world's days (5) */
+  rank: number
   /** a short line under the title */
   sub?: string
 }
 
-type Solar = readonly [m: number, d: number, title: string, kind: OccasionKind, holiday?: boolean, href?: string]
+/** an Iranian festival or remembrance first, then the national days and holidays, the religious days, the world's days */
+const RANK: Record<OccasionKind, number> = { ancient: 0, culture: 1, national: 2, holiday: 3, religious: 4, world: 5 }
+
+type Solar = readonly [m: number, d: number, title: string, kind: OccasionKind, holiday?: boolean, href?: string, src?: SourceId]
 /** the official calendar's fixed solar days */
 const SOLAR: readonly Solar[] = [
   [1, 1, 'جشن نوروز، آغاز سال نو', 'holiday', true, '/festivals/nowruz'],
   [1, 2, 'جشن نوروز', 'holiday', true, '/festivals/nowruz'],
   [1, 3, 'جشن نوروز', 'holiday', true, '/festivals/nowruz'],
   [1, 4, 'جشن نوروز', 'holiday', true, '/festivals/nowruz'],
-  [1, 12, 'روز جمهوری اسلامی ایران', 'holiday', true],
+  [1, 12, 'تعطیل رسمی', 'holiday', true],
   [1, 13, 'روز طبیعت و سیزده‌به‌در', 'holiday', true, '/festivals/sizdah-bedar'],
   [1, 25, 'بزرگداشت عطار نیشابوری', 'culture'],
-  [1, 29, 'روز ارتش جمهوری اسلامی ایران', 'national'],
   [2, 1, 'بزرگداشت سعدی', 'culture'],
   [2, 12, 'روز معلم', 'national'],
-  [2, 25, 'بزرگداشت فردوسی', 'culture'],
+  [2, 10, 'روز ملی خلیج فارس', 'national'],
+  [2, 25, 'بزرگداشت فردوسی و روز پاسداشت زبان فارسی', 'culture'],
   [2, 26, 'بزرگداشت شیخ شهاب‌الدین سهروردی', 'culture'],
   [2, 28, 'بزرگداشت حکیم عمر خیام', 'culture'],
   [3, 3, 'سالروز آزادسازی خرمشهر', 'national'],
-  [3, 14, 'رحلت امام خمینی', 'holiday', true],
-  [3, 15, 'قیام ۱۵ خرداد', 'holiday', true],
+  [3, 14, 'تعطیل رسمی', 'holiday', true],
+  [3, 15, 'تعطیل رسمی', 'holiday', true],
+  [4, 23, 'توافق هسته‌ای برجام در وین میان ایران و شش قدرت جهانی (۱۳۹۴)', 'national', false, undefined, 'unsc'],
   [5, 14, 'روز مشروطیت', 'national', false, '/event/mashruteh'],
   [5, 28, 'سالروز کودتای ۲۸ مرداد ۱۳۳۲', 'national', false, '/event/28-mordad'],
   [6, 1, 'بزرگداشت ابوعلی سینا و روز پزشک', 'culture'],
   [6, 5, 'بزرگداشت محمد زکریای رازی و روز داروساز', 'culture'],
+  [6, 27, 'بزرگداشت شهریار و روز شعر و ادب فارسی', 'culture'],
   [7, 8, 'بزرگداشت مولانا', 'culture'],
   [7, 20, 'بزرگداشت حافظ', 'culture'],
   [8, 13, 'روز دانش‌آموز', 'national'],
   [9, 16, 'روز دانشجو', 'national'],
-  [11, 22, 'پیروزی انقلاب اسلامی', 'holiday', true],
+  [11, 22, 'تعطیل رسمی', 'holiday', true],
   [12, 29, 'روز ملی شدن صنعت نفت ایران', 'holiday', true],
 ]
 
@@ -72,30 +80,30 @@ type Lunar = readonly [m: number, d: number, title: string, holiday?: boolean]
 /** the official calendar's lunar days: Hijri month, day. The 30th of Safar falls on the 29th when the month has 29 days. */
 const LUNAR: readonly Lunar[] = [
   [1, 9, 'تاسوعای حسینی', true],
-  [1, 10, 'عاشورای حسینی', true],
+  [1, 10, 'عاشورا، شهادت امام سوم شیعیان، امام حسین (ع)', true],
   [2, 20, 'اربعین حسینی', true],
-  [2, 28, 'رحلت رسول اکرم (ص) و شهادت امام حسن مجتبی (ع)', true],
-  [2, 30, 'شهادت امام رضا (ع)', true],
-  [3, 17, 'میلاد رسول اکرم (ص) و امام جعفر صادق (ع)', true],
-  [4, 8, 'ولادت امام حسن عسکری (ع)'],
+  [2, 28, 'رحلت پیامبر اسلام و شهادت امام دوم شیعیان، امام حسن مجتبی (ع)', true],
+  [2, 30, 'شهادت امام هشتم شیعیان، امام رضا (ع)', true],
+  [3, 17, 'میلاد پیامبر اسلام و امام ششم شیعیان، امام جعفر صادق (ع)', true],
+  [4, 8, 'ولادت امام یازدهم شیعیان، امام حسن عسکری (ع)'],
   [6, 3, 'شهادت حضرت فاطمه زهرا (س)', true],
   [6, 20, 'ولادت حضرت فاطمه زهرا (س) و روز مادر'],
-  [7, 1, 'ولادت امام محمد باقر (ع)'],
-  [7, 3, 'شهادت امام علی النقی (ع)'],
-  [7, 10, 'ولادت امام محمد تقی (ع)'],
-  [7, 13, 'ولادت امام علی (ع) و روز پدر', true],
-  [7, 27, 'مبعث رسول اکرم (ص)', true],
-  [8, 3, 'ولادت امام حسین (ع) و روز پاسدار'],
-  [8, 4, 'ولادت حضرت ابوالفضل (ع) و روز جانباز'],
-  [8, 5, 'ولادت امام سجاد (ع)'],
-  [8, 15, 'جشن نیمهٔ شعبان، ولادت حضرت قائم (عج)', true],
-  [9, 15, 'ولادت امام حسن مجتبی (ع)'],
-  [9, 19, 'ضربت خوردن امام علی (ع)'],
-  [9, 21, 'شهادت امام علی (ع)', true],
+  [7, 1, 'ولادت امام پنجم شیعیان، امام محمد باقر (ع)'],
+  [7, 3, 'شهادت امام دهم شیعیان، امام علی النقی (ع)'],
+  [7, 10, 'ولادت امام نهم شیعیان، امام محمد تقی (ع)'],
+  [7, 13, 'ولادت امام اول شیعیان، امام علی (ع) و روز پدر', true],
+  [7, 27, 'مبعث پیامبر اسلام', true],
+  [8, 3, 'ولادت امام سوم شیعیان، امام حسین (ع)'],
+  [8, 4, 'ولادت حضرت ابوالفضل العباس (ع)'],
+  [8, 5, 'ولادت امام چهارم شیعیان، امام سجاد (ع)'],
+  [8, 15, 'ولادت امام دوازدهم شیعیان، حضرت مهدی (عج)', true],
+  [9, 15, 'ولادت امام دوم شیعیان، امام حسن مجتبی (ع)'],
+  [9, 19, 'ضربت خوردن امام اول شیعیان، امام علی (ع)'],
+  [9, 21, 'شهادت امام اول شیعیان، امام علی (ع)', true],
   [10, 1, 'عید سعید فطر', true],
   [10, 2, 'تعطیل به مناسبت عید فطر', true],
-  [10, 25, 'شهادت امام جعفر صادق (ع)', true],
-  [11, 11, 'ولادت امام رضا (ع)'],
+  [10, 25, 'شهادت امام ششم شیعیان، امام جعفر صادق (ع)', true],
+  [11, 11, 'ولادت امام هشتم شیعیان، امام رضا (ع)'],
   [12, 10, 'عید سعید قربان', true],
   [12, 18, 'عید سعید غدیر خم', true],
 ]
@@ -129,25 +137,24 @@ const FESTIVALS = CATALOG.filter((f) => !COVERED.has(f.slug) && ['day', 'night-b
 /** every occasion of one day, holidays first */
 export function occasionsOn(day: Day): Occasion[] {
   const out: Occasion[] = []
-  for (const [m, d, title, kind, holiday = false, href] of SOLAR) {
-    if (m === day.j.m && d === day.j.d) out.push({ id: `s${m}-${d}`, title, kind, holiday, src: 'ut', href })
+  for (const [m, d, title, kind, holiday = false, href, src = 'ut'] of SOLAR) {
+    if (m === day.j.m && d === day.j.d) out.push({ id: `s${m}-${d}`, title, kind, holiday, src, href, rank: RANK[kind] })
   }
   const shortMonth = hijriMonthLength(day.h.y, day.h.m) === 29
   for (const [m, d, title, holiday = false] of LUNAR) {
     if (m !== day.h.m) continue
     if (d === day.h.d || (d === 30 && shortMonth && day.h.d === 29)) {
-      out.push({ id: `l${m}-${d}`, title, kind: holiday ? 'holiday' : 'religious', holiday, src: 'ut', sub: day.hExact ? undefined : 'تاریخ قمری این سال تخمینی است' })
+      out.push({ id: `l${m}-${d}`, title, kind: holiday ? 'holiday' : 'religious', holiday, src: 'ut', rank: 4, sub: day.hExact ? undefined : 'تاریخ قمری این سال تخمینی است' })
     }
   }
   for (const f of FESTIVALS) {
     const s = startIn(f.date, day.j.y)
-    if (s && s.m === day.j.m && s.d === day.j.d) out.push({ id: `f-${f.slug}`, title: f.name, kind: 'ancient', holiday: false, src: 'site', href: `/festivals/${f.slug}`, sub: f.dateLabel })
+    if (s && s.m === day.j.m && s.d === day.j.d) out.push({ id: `f-${f.slug}`, title: f.name, kind: 'ancient', holiday: false, src: 'site', rank: 0, href: `/festivals/${f.slug}`, sub: f.dateLabel })
   }
   for (const [m, d, title, src] of WORLD) {
-    if (m === day.g.m && d === day.g.d) out.push({ id: `w${m}-${d}-${src}`, title, kind: 'world', holiday: false, src })
+    if (m === day.g.m && d === day.g.d) out.push({ id: `w${m}-${d}-${src}`, title, kind: 'world', holiday: false, src, rank: 5 })
   }
-  const order: Record<OccasionKind, number> = { holiday: 0, religious: 1, national: 2, ancient: 3, culture: 4, world: 5 }
-  return out.sort((a, b) => order[a.kind] - order[b.kind])
+  return out.sort((a, b) => a.rank - b.rank)
 }
 
 /** a day off: Friday, or a holiday of the official calendar */

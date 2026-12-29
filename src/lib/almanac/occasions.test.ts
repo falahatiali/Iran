@@ -68,13 +68,13 @@ test('every converted day comes back the same through each calendar', () => {
 })
 
 test('lunar holidays: Safar 30 moves to the 29th when the month is short; Ashura 1448 is a holiday', () => {
-  const ashura = occasionsOn(day(2026, 6, 25)).find((o) => o.title === 'عاشورای حسینی')
+  const ashura = occasionsOn(day(2026, 6, 25)).find((o) => o.title.startsWith('عاشورا'))
   assert.ok(ashura && ashura.holiday, 'Muharram 10, 1448 is 25 June 2026')
-  // Safar 1448 began on 16 July 2026 and has 29 days, so «شهادت امام رضا (ع)» (30 Safar) is marked on its 29th: 13 August
+  // Safar 1448 began on 16 July 2026 and has 29 days, so «شهادت امام هشتم شیعیان» (30 Safar) is marked on its 29th: 13 August
   const l = day(2026, 8, 13)
   assert.deepEqual(l.h, { y: 1448, m: 2, d: 29 })
-  assert.ok(occasionsOn(l).some((o) => o.title === 'شهادت امام رضا (ع)' && o.holiday))
-  assert.ok(!occasionsOn(day(2026, 8, 12)).some((o) => o.title === 'شهادت امام رضا (ع)'))
+  assert.ok(occasionsOn(l).some((o) => o.title.startsWith('شهادت امام هشتم') && o.holiday))
+  assert.ok(!occasionsOn(day(2026, 8, 12)).some((o) => o.title.startsWith('شهادت امام هشتم')))
 })
 
 test('the official holidays of the solar year are all marked', () => {
@@ -103,4 +103,19 @@ test('a month of the grid has the right length, starts on the right weekday and 
   const ids = titles(2026, 12, 1)
   assert.ok(ids.includes('روز جهانی ایدز'))
   assert.equal(isHoliday(day(2026, 12, 12)), false)
+})
+
+test('no person or body of the Islamic Republic is named, official holidays stay marked, Iranian days come first', () => {
+  const banned = /خمینی|پاسدار|جانباز|ارتش|جمهوری اسلامی|انقلاب اسلامی|قیام ۱۵/
+  for (let m = 1; m <= 12; m++) {
+    for (let d = 1; d <= monthLength('jalali', 1405, m); d++) {
+      const r = convert('jalali', 1405, m, d)
+      assert.ok(r.ok)
+      const o = occasionsOn(r.day)
+      for (const x of o) assert.ok(!banned.test(x.title), x.title)
+      assert.deepEqual(o.map((x) => x.rank), [...o.map((x) => x.rank)].sort((a, b) => a - b))
+    }
+  }
+  const brj = convert('jalali', 1405, 4, 23)
+  assert.ok(brj.ok && occasionsOn(brj.day).some((o) => o.title.includes('برجام')))
 })

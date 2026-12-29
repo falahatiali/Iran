@@ -1,9 +1,9 @@
-/* One day opened: its three dates, its name in the ancient Iranian calendar, its occasions with where each comes from,
+/* One day opened: its three dates, its name in the ancient Iranian calendar, its occasions, one line each,
  * and what the site's sourced dossiers say happened on this day of the year. */
 import { useEffect, useState } from 'react'
 import { gregorianText, hijriText, jalaliText, weekdayName, type Day } from '../../lib/almanac/convert'
 import { ancientDay } from '../../lib/birthday/ancientDay'
-import { KIND_LABEL, OCCASION_SOURCES, occasionsOn, type Occasion } from '../../lib/almanac/occasions'
+import { occasionsOn, type Occasion } from '../../lib/almanac/occasions'
 import type { DayEntry } from '../../lib/daily/types'
 import { getOnThisDay } from '../../server/dailyApi'
 import { trackEvent } from '../../lib/metrics'
@@ -17,13 +17,10 @@ function historyOf(m: number, d: number): Promise<DayEntry[]> {
 }
 
 function Row({ o }: { o: Occasion }) {
-  const src = OCCASION_SOURCES[o.src]
   return (
-    <li className={`al-occ k-${o.kind}`}>
-      <span className="al-occ-kind">{o.holiday ? 'تعطیل' : KIND_LABEL[o.kind]}</span>
+    <li className={`al-occ k-${o.kind}${o.holiday ? ' is-off' : ''}`} title={o.sub}>
       <span className="al-occ-title">{o.href ? <a href={o.href} onClick={() => trackEvent('home_section_click', { section: 'almanac', to: o.href! })}>{o.title}</a> : o.title}</span>
-      {o.sub && <span className="al-occ-sub">{o.sub}</span>}
-      <span className="al-occ-src">{src.url ? <a href={src.url} target="_blank" rel="noopener">{src.label}</a> : src.label}</span>
+      {o.holiday && <em className="al-occ-off">تعطیل</em>}
     </li>
   )
 }
@@ -47,7 +44,7 @@ export function DayPanel({ day, isToday }: { day: Day; isToday: boolean }) {
         <p className="al-panel-dates">{gregorianText(day.g)} · {hijriText(day.h)}</p>
         {old.named && <p className="al-ancient" title={old.meaning}>در گاه‌شماری باستانی: <b>{old.rooz}</b>{old.feast ? ' (جشن ماهانه)' : ''}، {old.meaning}</p>}
       </header>
-      {occ.length ? <ul className="al-occs">{occ.map((o) => <Row key={o.id} o={o} />)}</ul> : <p className="al-none">برای این روز مناسبت رسمی ثبت نشده است.</p>}
+      {occ.length ? <ul className="al-occs">{occ.map((o) => <Row key={o.id} o={o} />)}</ul> : <p className="al-none">برای این روز مناسبتی ثبت نشده است.</p>}
       <div className="al-hist">
         <p className="al-kicker">در چنین روزی در تاریخ ایران</p>
         {entries === null ? <div className="al-skel al-skel-s" /> : entries.length ? (
@@ -56,7 +53,6 @@ export function DayPanel({ day, isToday }: { day: Day; isToday: boolean }) {
               <li key={e.id}>
                 <span className="al-h-when">{e.when}</span>
                 <a href={e.href} onClick={() => trackEvent('home_section_click', { section: 'almanac', to: e.href })}>{e.title}</a>
-                {e.sources[0] && <span className="al-occ-src">منبع: {e.sources[0].title}</span>}
               </li>
             ))}
           </ul>
