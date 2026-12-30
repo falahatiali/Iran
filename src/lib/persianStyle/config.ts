@@ -15,6 +15,7 @@ export const STYLE_CONFIG = {
     /^src\/data\/shahnameh\/dossier\/stats\.json$/,
     // «نام تو در تاریخ» quotes one Shahnameh couplet per name from Ganjoor, verbatim (scripts/names.ts)
     /^src\/data\/names\/text\//,
+    /^src\/data\/replay\/text\//,
     // portrait credits are the Commons authors' own words (names, licences), verbatim
     /^src\/data\/portraits\//,
     // the «زادگاه من» city dataset is Wikidata's labels and aliases, verbatim (scripts/cities-dataset.py)
