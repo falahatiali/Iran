@@ -55,6 +55,7 @@ import { Route as ProvincesRouteImport } from './routes/provinces'
 import { Route as PurchasingPowerRouteImport } from './routes/purchasing-power'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RecordsRouteImport } from './routes/records'
+import { Route as RightsLedgerRouteImport } from './routes/rights-ledger'
 import { Route as RoadsRouteImport } from './routes/roads'
 import { Route as ScriptsRouteImport } from './routes/scripts'
 import { Route as StartRouteImport } from './routes/start'
@@ -565,6 +566,11 @@ const QuizRoute = QuizRouteImport.update({
 const RecordsRoute = RecordsRouteImport.update({
   id: '/records',
   path: '/records',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RightsLedgerRoute = RightsLedgerRouteImport.update({
+  id: '/rights-ledger',
+  path: '/rights-ledger',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoadsRoute = RoadsRouteImport.update({
@@ -2035,6 +2041,7 @@ export interface FileRoutesByFullPath {
   '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
+  '/rights-ledger': typeof RightsLedgerRoute
   '/roads': typeof RoadsRoute
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
@@ -2362,6 +2369,7 @@ export interface FileRoutesByTo {
   '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
+  '/rights-ledger': typeof RightsLedgerRoute
   '/roads': typeof RoadsRoute
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
@@ -2692,6 +2700,7 @@ export interface FileRoutesById {
   '/purchasing-power': typeof PurchasingPowerRoute
   '/quiz': typeof QuizRoute
   '/records': typeof RecordsRoute
+  '/rights-ledger': typeof RightsLedgerRoute
   '/roads': typeof RoadsRoute
   '/scripts': typeof ScriptsRoute
   '/start': typeof StartRoute
@@ -3023,6 +3032,7 @@ export interface FileRouteTypes {
     | '/purchasing-power'
     | '/quiz'
     | '/records'
+    | '/rights-ledger'
     | '/roads'
     | '/scripts'
     | '/start'
@@ -3350,6 +3360,7 @@ export interface FileRouteTypes {
     | '/purchasing-power'
     | '/quiz'
     | '/records'
+    | '/rights-ledger'
     | '/roads'
     | '/scripts'
     | '/start'
@@ -3679,6 +3690,7 @@ export interface FileRouteTypes {
     | '/purchasing-power'
     | '/quiz'
     | '/records'
+    | '/rights-ledger'
     | '/roads'
     | '/scripts'
     | '/start'
@@ -4009,6 +4021,7 @@ export interface RootRouteChildren {
   PurchasingPowerRoute: typeof PurchasingPowerRoute
   QuizRoute: typeof QuizRoute
   RecordsRoute: typeof RecordsRoute
+  RightsLedgerRoute: typeof RightsLedgerRoute
   RoadsRoute: typeof RoadsRoute
   ScriptsRoute: typeof ScriptsRoute
   StartRoute: typeof StartRoute
@@ -4592,6 +4605,13 @@ declare module '@tanstack/react-router' {
       path: '/records'
       fullPath: '/records'
       preLoaderRoute: typeof RecordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rights-ledger': {
+      id: '/rights-ledger'
+      path: '/rights-ledger'
+      fullPath: '/rights-ledger'
+      preLoaderRoute: typeof RightsLedgerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roads': {
@@ -6673,6 +6693,7 @@ const rootRouteChildren: RootRouteChildren = {
   PurchasingPowerRoute: PurchasingPowerRoute,
   QuizRoute: QuizRoute,
   RecordsRoute: RecordsRoute,
+  RightsLedgerRoute: RightsLedgerRoute,
   RoadsRoute: RoadsRoute,
   ScriptsRoute: ScriptsRoute,
   StartRoute: StartRoute,

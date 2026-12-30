@@ -61,6 +61,7 @@ const HISTORY: NavGroup = {
       page('/sync', { isNew: true }),
       page('/myths', { isNew: true }),
       page('/everyday'),
+      page('/rights-ledger', { isNew: true }),
     ] },
   ],
 }

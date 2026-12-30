@@ -1266,3 +1266,10 @@ These passes were committed without a log entry. Each one is listed here with it
 - Correction card in four sizes, drawn on request for curated ids only.
 - Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `rasti` funnel, sitemap paths, no comments thread.
 - Tests: unit for matching, entries and the card; Playwright `e2e/rasti.spec.ts`.
+
+## 2026-12-31 — «دفتر حق» (branch `feature/rights-ledger`)
+
+- New `/rights-ledger`: 32 rows read from the liberty, law, ownership, taxes and concessions doors (date, sentence, citations, link are the entry's own), the site's reading (direction, themes, one-line reason) kept in a separate box, filters by theme and direction, century jumps and a running balance per century in SVG.
+- No new historical claim; what was left out and the tags for a second look are in `docs/rights-ledger.md`.
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `rights-ledger` funnel, no comments thread.
+- Tests: unit for rows, century grouping, filters and balance; Playwright `e2e/rights-ledger.spec.ts`.

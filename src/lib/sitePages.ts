@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'rights-ledger', searchable: true,
+    fa: { path: '/rights-ledger', label: 'دفتر حق', sub: 'کِی حق مالک و آدمی گشوده‌تر شد، کِی تنگ‌تر؟' },
+    keywords: 'دفتر حق حقوق مالکیت ملک مالیات دادرسی آزادی فرد خط زمان گشوده تنگ مصادره قانون اساسی ثبت املاک وقف اقطاع امتیاز ledger property rights timeline liberty',
+  },
+  {
     key: 'rasti', searchable: true,
     fa: { path: '/rasti', label: 'راستش را بگو', sub: 'این جملهٔ مشهور واقعاً از کیست؟' },
     keywords: 'راستش را بگو جمله مشهور انتساب نادرست جعلی منبع سند کوروش داریوش فردوسی سعدی مولوی حافظ خیام شعر ساختگی fact check misattributed quote verify Cyrus Darius Ferdowsi Saadi Rumi',
