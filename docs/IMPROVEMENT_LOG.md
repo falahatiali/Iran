@@ -1251,3 +1251,10 @@ These passes were committed without a log entry. Each one is listed here with it
 - Tests: unit for the bank, ranking, cleaning, file round-trip and the book; Playwright `e2e/ask-elders.spec.ts`.
 - Known limit: events have no coordinates, so place ranking is a name match in the title only.
 
+## 2026-12-31 — «خط‌خوان» (branch `feature/khat-khan`)
+
+- New `/khat-khan`: a real manuscript line a day from one public-domain Hafez leaf (Columbia, MS Or 404), 15 lines, each checked word by word; the answer is read from the site's own Divan. See `docs/khat-khan.md` for what was left out and why.
+- Tolerant check (letters, marks, ZWNJ), word-by-word reveal, modern text toggle, archive of earlier days.
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `khat-khan` funnel, no comments thread.
+- Tests: unit for the check, the day and the archive; data test that every line has a verse in the corpus and an image under 40 KB; Playwright `e2e/khat-khan.spec.ts`.
+

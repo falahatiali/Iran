@@ -38,6 +38,7 @@ import { Route as FollowingRouteImport } from './routes/following'
 import { Route as GeometryRouteImport } from './routes/geometry'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as JourneysRouteImport } from './routes/journeys'
+import { Route as KhatKhanRouteImport } from './routes/khat-khan'
 import { Route as KingsRouteImport } from './routes/kings'
 import { Route as LettersRouteImport } from './routes/letters'
 import { Route as LineageRouteImport } from './routes/lineage'
@@ -476,6 +477,11 @@ const HealthzRoute = HealthzRouteImport.update({
 const JourneysRoute = JourneysRouteImport.update({
   id: '/journeys',
   path: '/journeys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KhatKhanRoute = KhatKhanRouteImport.update({
+  id: '/khat-khan',
+  path: '/khat-khan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KingsRoute = KingsRouteImport.update({
@@ -1994,6 +2000,7 @@ export interface FileRoutesByFullPath {
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
+  '/khat-khan': typeof KhatKhanRoute
   '/kings': typeof KingsRoute
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
@@ -2317,6 +2324,7 @@ export interface FileRoutesByTo {
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
+  '/khat-khan': typeof KhatKhanRoute
   '/kings': typeof KingsRoute
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
@@ -2643,6 +2651,7 @@ export interface FileRoutesById {
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
   '/journeys': typeof JourneysRoute
+  '/khat-khan': typeof KhatKhanRoute
   '/kings': typeof KingsRoute
   '/letters': typeof LettersRoute
   '/lineage': typeof LineageRoute
@@ -2970,6 +2979,7 @@ export interface FileRouteTypes {
     | '/geometry'
     | '/healthz'
     | '/journeys'
+    | '/khat-khan'
     | '/kings'
     | '/letters'
     | '/lineage'
@@ -3293,6 +3303,7 @@ export interface FileRouteTypes {
     | '/geometry'
     | '/healthz'
     | '/journeys'
+    | '/khat-khan'
     | '/kings'
     | '/letters'
     | '/lineage'
@@ -3618,6 +3629,7 @@ export interface FileRouteTypes {
     | '/geometry'
     | '/healthz'
     | '/journeys'
+    | '/khat-khan'
     | '/kings'
     | '/letters'
     | '/lineage'
@@ -3944,6 +3956,7 @@ export interface RootRouteChildren {
   GeometryRoute: typeof GeometryRoute
   HealthzRoute: typeof HealthzRoute
   JourneysRoute: typeof JourneysRoute
+  KhatKhanRoute: typeof KhatKhanRoute
   KingsRoute: typeof KingsRoute
   LettersRoute: typeof LettersRoute
   LineageRoute: typeof LineageRoute
@@ -4421,6 +4434,13 @@ declare module '@tanstack/react-router' {
       path: '/journeys'
       fullPath: '/journeys'
       preLoaderRoute: typeof JourneysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/khat-khan': {
+      id: '/khat-khan'
+      path: '/khat-khan'
+      fullPath: '/khat-khan'
+      preLoaderRoute: typeof KhatKhanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kings': {
@@ -6576,6 +6596,7 @@ const rootRouteChildren: RootRouteChildren = {
   GeometryRoute: GeometryRoute,
   HealthzRoute: HealthzRoute,
   JourneysRoute: JourneysRoute,
+  KhatKhanRoute: KhatKhanRoute,
   KingsRoute: KingsRoute,
   LettersRoute: LettersRoute,
   LineageRoute: LineageRoute,
