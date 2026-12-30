@@ -1,0 +1,41 @@
+/* «از خودش بپرس»: a form, a sheet of questions, and a printed book with a cover. Phone first. */
+.ea-root { max-width: 46rem; margin-inline: auto; padding: 0 1rem 5rem; }
+.ea-hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.ea-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.ea-hero h1 { margin-top: .5rem; font-size: clamp(1.5rem, 5vw, 2.3rem); font-weight: 900; line-height: 1.6; color: var(--color-gold-bright); }
+.ea-hero > p:not(.ea-kicker) { margin: .8rem auto 0; max-width: 38rem; color: rgb(246 239 225 / .78); line-height: 2.05; }
+.ea-root a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.ea-form { display: grid; gap: .9rem; padding: 1.2rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .25); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.ea-form label { display: grid; gap: .35rem; font-weight: 700; font-size: .92rem; color: var(--color-gold-bright); }
+.ea-form input, .ea-ans { inline-size: 100%; min-height: 3rem; padding: .6rem .9rem; font: inherit; font-size: 1rem; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .3); border-radius: .9rem; }
+.ea-ans { resize: vertical; line-height: 2; }
+.ea-form input:focus-visible, .ea-ans:focus-visible, .ea-btn:focus-visible, .ea-link:focus-within, .ea-link:focus-visible, .ea-cal button:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.ea-cal { display: flex; gap: .5rem; }
+.ea-cal button { min-height: 2.75rem; padding: 0 1rem; font: inherit; font-weight: 700; color: var(--color-ivory); background: none; border: 1px solid rgb(217 180 90 / .35); border-radius: 999px; cursor: pointer; }
+.ea-cal button.is-on { color: var(--color-night); background: var(--color-gold-bright); }
+.ea-err { min-height: 1.4rem; font-size: .88rem; color: #ffb4a8; }
+.ea-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; font: inherit; font-weight: 800; color: var(--color-night); background: var(--color-gold-bright); border: 0; border-radius: 999px; cursor: pointer; }
+.ea-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; font: inherit; font-size: .88rem; font-weight: 700; color: var(--color-turquoise-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ea-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: .6rem; }
+.ea-fine { margin-top: .5rem; font-size: .84rem; line-height: 1.9; color: rgb(246 239 225 / .64); }
+.ea-import { text-align: center; }
+.ea-theme { margin-top: 2rem; }
+.ea-theme h2, .ea-sources h2 { font-size: 1.2rem; font-weight: 800; color: var(--color-gold-bright); border-bottom: 1px solid rgb(217 180 90 / .3); padding-bottom: .3rem; }
+.ea-q { margin-top: 1.2rem; display: grid; gap: .4rem; break-inside: avoid; }
+.ea-qtext { font-weight: 700; line-height: 2; color: var(--color-ivory); }
+.ea-why { font-size: .82rem; line-height: 1.9; color: rgb(246 239 225 / .62); }
+.ea-sources { margin-top: 2.5rem; font-size: .9rem; line-height: 2; }
+.ea-sources ul { padding-inline-start: 1.2rem; }
+.ea-cover, .ea-print-ans { display: none; }
+@media print {
+  .ea-screen, .ea-ans, .ea-link, .ea-bar { display: none !important; }
+  .ea-root { max-width: none; padding: 0; color: #000; }
+  .ea-cover { display: grid; place-content: center; text-align: center; min-height: 90vh; gap: 1.5rem; break-after: page; border: 6px double #8a6d1f; padding: 2rem; }
+  .ea-cover h1 { font-size: 2.4rem; font-weight: 900; color: #000; }
+  .ea-theme h2, .ea-sources h2 { color: #000; border-color: #000; }
+  .ea-theme { break-before: auto; }
+  .ea-qtext { color: #000; }
+  .ea-why, .ea-fine { color: #333; }
+  .ea-print-ans { display: block; min-height: 4.5rem; padding: .4rem 0; border-bottom: 1px dotted #666; white-space: pre-wrap; line-height: 2.2; }
+  .ea-root a { color: #000; text-decoration: none; }
+}

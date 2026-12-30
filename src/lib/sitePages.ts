@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'ask-elders', searchable: true,
+    fa: { path: '/ask-elders', label: 'از خودش بپرس', sub: 'برگهٔ پرسش برای گفت‌وگو با بزرگان خانواده' },
+    keywords: 'از خودش بپرس مصاحبه پدربزرگ مادربزرگ بزرگان خانواده خاطره کتاب زندگی پرسش خاطرات تاریخ شفاهی oral history interview grandparents memoir questions',
+  },
+  {
     key: 'replay', searchable: true,
     fa: { path: '/replay', label: 'نامه می‌رسد', sub: 'سفرنامه‌ای که به فاصله‌های خودش می‌رسد' },
     keywords: 'نامه می رسد سفرنامه ناصرخسرو بخش به بخش روز به روز تاریخ هجری سریال متن تاریخی serial letters arrive Nasir Khusraw travelogue instalments',

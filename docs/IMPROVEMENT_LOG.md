@@ -1243,3 +1243,11 @@ These passes were committed without a log entry. Each one is listed here with it
 - Tests: unit for engine, journeys and data (dating words are in each text); storage contract; service; Playwright `e2e/replay.spec.ts`.
 - Known limit: unopened texts are in the page's JavaScript, so the gating is a reading rule, not a lock. Reminders not built.
 
+## 2026-12-30 — «از خودش بپرس» (branch `feature/ask-elders`)
+
+- New `/ask-elders`: an interview sheet for an elder of the family (fixed bank in six themes plus questions from the site's own entries for the years of their life, each with a «چرا می‌پرسیم» line and its source) and a printable book. See `docs/elders.md`.
+- Everything stays in the browser (localStorage, one saved file, wipe button); only anonymous steps are logged. No server code, no new dependencies.
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `ask-elders` funnel, no comments thread.
+- Tests: unit for the bank, ranking, cleaning, file round-trip and the book; Playwright `e2e/ask-elders.spec.ts`.
+- Known limit: events have no coordinates, so place ranking is a name match in the title only.
+

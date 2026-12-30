@@ -16,6 +16,7 @@ import { Route as AncientGamesRouteImport } from './routes/ancient-games'
 import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as ArtsRouteImport } from './routes/arts'
 import { Route as AskRouteImport } from './routes/ask'
+import { Route as AskEldersRouteImport } from './routes/ask-elders'
 import { Route as AstronomyRouteImport } from './routes/astronomy'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as BattlesRouteImport } from './routes/battles'
@@ -365,6 +366,11 @@ const ArtsRoute = ArtsRouteImport.update({
 const AskRoute = AskRouteImport.update({
   id: '/ask',
   path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AskEldersRoute = AskEldersRouteImport.update({
+  id: '/ask-elders',
+  path: '/ask-elders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AstronomyRoute = AstronomyRouteImport.update({
@@ -1966,6 +1972,7 @@ export interface FileRoutesByFullPath {
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/ask': typeof AskRoute
+  '/ask-elders': typeof AskEldersRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
@@ -2288,6 +2295,7 @@ export interface FileRoutesByTo {
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/ask': typeof AskRoute
+  '/ask-elders': typeof AskEldersRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
@@ -2613,6 +2621,7 @@ export interface FileRoutesById {
   '/archives': typeof ArchivesRoute
   '/arts': typeof ArtsRoute
   '/ask': typeof AskRoute
+  '/ask-elders': typeof AskEldersRoute
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
@@ -2939,6 +2948,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/arts'
     | '/ask'
+    | '/ask-elders'
     | '/astronomy'
     | '/atlas'
     | '/battles'
@@ -3261,6 +3271,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/arts'
     | '/ask'
+    | '/ask-elders'
     | '/astronomy'
     | '/atlas'
     | '/battles'
@@ -3585,6 +3596,7 @@ export interface FileRouteTypes {
     | '/archives'
     | '/arts'
     | '/ask'
+    | '/ask-elders'
     | '/astronomy'
     | '/atlas'
     | '/battles'
@@ -3910,6 +3922,7 @@ export interface RootRouteChildren {
   ArchivesRoute: typeof ArchivesRoute
   ArtsRoute: typeof ArtsRoute
   AskRoute: typeof AskRoute
+  AskEldersRoute: typeof AskEldersRoute
   AstronomyRoute: typeof AstronomyRoute
   AtlasRoute: typeof AtlasRoute
   BattlesRoute: typeof BattlesRoute
@@ -4254,6 +4267,13 @@ declare module '@tanstack/react-router' {
       path: '/ask'
       fullPath: '/ask'
       preLoaderRoute: typeof AskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask-elders': {
+      id: '/ask-elders'
+      path: '/ask-elders'
+      fullPath: '/ask-elders'
+      preLoaderRoute: typeof AskEldersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/astronomy': {
@@ -6534,6 +6554,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArchivesRoute: ArchivesRoute,
   ArtsRoute: ArtsRoute,
   AskRoute: AskRoute,
+  AskEldersRoute: AskEldersRoute,
   AstronomyRoute: AstronomyRoute,
   AtlasRoute: AtlasRoute,
   BattlesRoute: BattlesRoute,
