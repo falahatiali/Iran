@@ -173,6 +173,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چند درصد ایران را دیده ای نقشه سفر استان هایی که رفته ام ایرانگردی نقشه رنگی ایران سفرهای من میراث جهانی یونسکو travel map Iran provinces visited',
   },
   {
+    key: 'corners', searchable: true,
+    fa: { path: '/corners', label: 'چهار گوشهٔ من', sub: 'زادگاه چهار پدربزرگ و مادربزرگت روی نقشه' },
+    keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
+  },
+  {
     key: 'birthday', searchable: true,
     fa: { path: '/birthday', label: 'تولد تو در تاریخ ایران', sub: 'در روز تولدت در تاریخ ایران چه گذشته؟' },
     keywords: 'تولد تو در تاریخ ایران زادروز روز تولد تاریخ تولد امروز در تاریخ در چنین روزی ماه تولد معنی ماه تولد جشن روز تولد سال تولد birthday on this day Iranian history birth date',

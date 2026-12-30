@@ -1224,3 +1224,13 @@ These passes were committed without a log entry. Each one is listed here with it
 - Town and village rounds, and the free map from zoom ×3, show the county borders as a background. There are no open village borders, so villages (and towns) stay dots; nothing is invented. After an answer the county that holds it is lit.
 - Borders: OpenStreetMap admin_level 5 (ODbL), `scripts/mapgame-borders.ts`, one JSON per province (about 59 KB gzip in all, under 5 KB fetched for a question). geoBoundaries ADM2 was not used: it is from 2017 with 432 units against 478.
 - 473 of 478 counties have a border. Dot only: فرخشهر، ترکمانچای، میمه و وزوان، پلدختر، مانه و سملقان (their centres lie in another county's polygon).
+
+## 2026-12-30 — «چهار گوشهٔ من» (branch `feature/four-corners`, not merged)
+
+- New share feature `/corners`: the home towns of four grandparents on the province map, four threads into one knot, a card per town, and a picture in four sizes. Modelled on `/seen`; see `docs/corners.md`.
+- Facts only from data: population, oldest recorded layer and first timeline event of each town (the `/city` dig), provinces covered, great-circle distance of the farthest pair, and the town with the oldest layer when one alone holds it. A thin town shows less. The page and the card say it is a picture of places, not proof of ancestry.
+- The code is the towns' Wikidata numbers (`a_<4 slots>`), strictly validated; nothing is stored on the server.
+- Shared instead of duplicated: card sizes (`lib/share/cardSizes.ts`, now used by `/seen` too) and the city-index fetch (`lib/city/indexClient.ts`, now used by `CitySearch` too).
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `corners` funnel for the admin steps page, no comments thread, out of prerender.
+- Tests: unit for code, facts, summary and geometry; Playwright `e2e/corners.spec.ts`.
+- Not tried on a real phone; screenshots come from the built site with an emulated Pixel 7.

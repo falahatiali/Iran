@@ -22,6 +22,7 @@ export const FUNNELS: Record<string, Funnel> = {
   comment: { label: 'دیدگاه نوشتن', path: ['submit', 'posted'] },
   'yalda-card': { label: 'کارت یلدا و نوروز', path: ['open', 'pick-verse', 'pick-design', 'name-set', 'share'] },
   'iran-seen': { label: 'چند درصد ایران را دیده‌ای؟', path: ['open', 'first-mark', 'result', 'share'] },
+  corners: { label: 'چهار گوشهٔ من', path: ['open', 'first-town', 'made', 'share'] },
   whoami: { label: 'تو کدام چهرهٔ تاریخی؟', path: ['open', 'start', 'answer', 'result', 'share'] },
   duel: { label: 'دوئل دوستان', path: ['open', 'start', 'answer', 'finish', 'share'] },
   'where-iran': { label: 'کجای ایران؟', path: ['open', 'guess', 'finish', 'share'] },
