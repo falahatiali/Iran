@@ -9,13 +9,13 @@ import { PROVINCE_ORDER, SEEN_SIZES, statsOf, type Seen, type SeenSize } from '.
 const fa = (n: number) => n.toLocaleString('fa-IR', { useGrouping: false })
 const f = (n: number) => n.toFixed(1)
 
-const NIGHT = '#0b1424'
-const LAND = '#24385c'
-const EDGE = '#0b1424'
+export const NIGHT = '#0b1424'
+export const LAND = '#24385c'
+export const EDGE = '#0b1424'
 export const SEEN_COLORS = { 0: LAND, 1: '#2fa898', 2: GOLD } as const
 const CREDIT = 'Province borders: geoBoundaries, © OpenStreetMap contributors (ODbL)'
 /** the credit is English, so it is written left to right */
-const credit = (x: number, y: number, size: number, anchor: 'middle' | 'end') =>
+export const credit = (x: number, y: number, size: number, anchor: 'middle' | 'end') =>
   `<text x="${x}" y="${y}" font-family="Vazirmatn" font-weight="400" font-size="${size}" fill="${IVORY}" fill-opacity="0.45" text-anchor="${anchor}" direction="ltr">${CREDIT.replace('©', '&#169;')}</text>`
 
 /** the map, fitted into a box and centred in it */

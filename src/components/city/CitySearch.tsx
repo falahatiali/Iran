@@ -1,20 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { loadCityIndex } from '../../lib/city/indexClient'
 import { searchCities, type CityHit, type CityIndexRow } from '../../lib/city/search'
 import { cityPath } from '../../data/cities'
 import { getProvince } from '../../data/provinces'
 import { fa } from '../../lib/format'
 import { mutate } from '../comments/call'
 import { logCityRequest } from '../../server/cityRequestsApi'
-
-let indexPromise: Promise<CityIndexRow[]> | null = null
-/** the slim index is fetched once, the first time the reader uses the search */
-function loadIndex(): Promise<CityIndexRow[]> {
-  indexPromise ??= fetch('/data/cities-index.json').then((r) => {
-    if (!r.ok) throw new Error(`cities index ${r.status}`)
-    return r.json() as Promise<{ cities: CityIndexRow[] }>
-  }).then((d) => d.cities)
-  return indexPromise
-}
 
 export function CitySearch() {
   const id = useId()
@@ -25,7 +16,7 @@ export function CitySearch() {
 
   useEffect(() => {
     if (!q || rows) return
-    loadIndex().then(setRows, () => setFailed(true))
+    loadCityIndex().then(setRows, () => setFailed(true))
   }, [q, rows])
 
   const hits: CityHit[] = rows && q.trim() ? searchCities(rows, q) : []
@@ -46,7 +37,7 @@ export function CitySearch() {
   return (
     <div className="dig-search" role="search" data-testid="city-search">
       <label htmlFor={id} className="dig-search-label">نام شهرت را بنویس</label>
-      <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { if (!rows) loadIndex().then(setRows, () => setFailed(true)) }}
+      <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { if (!rows) loadCityIndex().then(setRows, () => setFailed(true)) }}
         placeholder="مثلاً: یزد، نیشابور، آب‌پخش" autoComplete="off" enterKeyHint="search" aria-controls={`${id}-results`} />
       <div id={`${id}-results`} aria-live="polite">
         {failed && <p className="dig-search-note">فهرست شهرها بارگیری نشد؛ صفحه را دوباره باز کن.</p>}

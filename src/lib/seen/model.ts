@@ -4,6 +4,7 @@
  * account and nothing is stored on the server. Pure; the province facts (area, population) are the site's own. */
 import { provinces } from '../../data/provinces'
 import { cleanName } from '../birthday/cardName'
+import { CARD_SIZES, isCardSize, type CardSizeKey } from '../share/cardSizes'
 
 /** The order of the provinces inside a code. Fixed for ever: a code made today must read the same next year.
  * (model.test.ts checks that it is exactly the site's 31 provinces.) */
@@ -127,14 +128,9 @@ export function statsOf(seen: Seen): SeenStats {
 export const unseen = (seen: Seen) => provinces.filter((p) => !seen.provinces[p.slug]).sort((a, b) => b.area - a.area)
 
 /* ---------- links ---------- */
-export const SEEN_SIZES = {
-  story: { w: 1080, h: 1920, label: 'استوری' },
-  post: { w: 1080, h: 1350, label: 'پست' },
-  square: { w: 1080, h: 1080, label: 'چهارگوش' },
-  wide: { w: 1200, h: 630, label: 'افقی' },
-} as const
-export type SeenSize = keyof typeof SEEN_SIZES
-export const isSeenSize = (s: unknown): s is SeenSize => typeof s === 'string' && Object.hasOwn(SEEN_SIZES, s)
+export const SEEN_SIZES = CARD_SIZES
+export type SeenSize = CardSizeKey
+export const isSeenSize = isCardSize
 
 export const parseName = (s: Record<string, unknown>): { n?: string } => { const n = cleanName(s.n); return n ? { n } : {} }
 const q = (name: string | null) => (name ? `?n=${encodeURIComponent(name)}` : '')
