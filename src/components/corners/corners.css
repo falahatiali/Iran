@@ -1,0 +1,79 @@
+/* «چهار گوشهٔ من»: a form of four slots, then a page that looks like a small carpet: a woven border, the map in the
+ * field, four threads meeting in a knot. Phone first; the map and the cards sit side by side only on a wide screen. */
+.cn-root { max-width: 62rem; margin-inline: auto; padding: 0 1rem 5rem; }
+.cn-hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.cn-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.cn-hero h1 { margin-top: .5rem; font-size: clamp(1.6rem, 5.5vw, 2.7rem); font-weight: 900; line-height: 1.5; background: linear-gradient(180deg, #fff6d8, var(--color-gold-bright) 45%, var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cn-hero > p:not(.cn-kicker) { margin: .8rem auto 0; max-width: 40rem; color: rgb(246 239 225 / .76); line-height: 2.05; }
+.cn-root a:not(.cn-cta):not(.sc-btn) { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* the four slots */
+.cn-form { display: grid; gap: .9rem; max-width: 40rem; margin-inline: auto; }
+@media (min-width: 720px) { .cn-form { grid-template-columns: 1fr 1fr; max-width: 46rem; } .cn-make, .cn-form > .cn-note { grid-column: 1 / -1; } }
+.cn-slot { position: relative; display: grid; align-content: start; gap: .5rem; padding: 1rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .22); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.cn-slot[data-filled="1"] { border-color: rgb(46 196 182 / .6); }
+.cn-slot-label { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: .95rem; color: var(--color-gold-bright); }
+.cn-slot-label b { display: inline-grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; border-radius: 999px; font-size: .85rem; color: var(--color-night); background: var(--color-ivory); }
+.cn-field { position: relative; display: grid; gap: .4rem; }
+.cn-field input { inline-size: 100%; min-height: 3rem; padding: 0 .95rem; border-radius: .9rem; font: inherit; font-size: 1rem; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .3); }
+.cn-field input::placeholder { font-size: .85rem; color: rgb(246 239 225 / .45); }
+.cn-field input:focus-visible, .cn-link:focus-visible, .cn-cta:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.cn-field ul { position: absolute; inset-inline: 0; top: 3.2rem; z-index: 5; margin: 0; padding: .3rem; list-style: none; border-radius: .9rem; border: 1px solid rgb(217 180 90 / .4); background: #0b1424; box-shadow: 0 18px 40px -12px rgb(0 0 0 / .85); }
+.cn-field ul[hidden] { display: none; }
+.cn-field li { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; min-height: 2.75rem; padding: .5rem .75rem; border-radius: .6rem; cursor: pointer; }
+.cn-field li[aria-selected="true"] { background: rgb(46 196 182 / .18); }
+.cn-field li small, .cn-picked small { font-size: .78rem; color: rgb(246 239 225 / .6); }
+.cn-picked { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3rem; padding: 0 .3rem; }
+.cn-picked span { display: grid; }
+.cn-picked strong { font-size: 1.1rem; color: var(--color-ivory); }
+.cn-link { min-height: 2.75rem; padding: 0 .7rem; font: inherit; font-size: .85rem; font-weight: 700; color: var(--color-turquoise-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cn-note, .cn-hint, .cn-credit, .cn-fine { font-size: .82rem; line-height: 1.9; color: rgb(246 239 225 / .6); }
+.cn-make { display: grid; justify-items: center; gap: .6rem; margin-top: .4rem; text-align: center; }
+.cn-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.6rem; border: 0; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; color: var(--color-night); background: linear-gradient(180deg, #fff1c2, var(--color-gold-bright) 35%, var(--color-gold)); box-shadow: 0 14px 30px -16px rgb(242 214 139 / .9); }
+.cn-cta:disabled { cursor: not-allowed; opacity: .45; box-shadow: none; }
+
+/* the carpet: a border of woven stripes round a field with the map */
+.cn-carpet { position: relative; display: grid; gap: .8rem; padding: 1.7rem 1rem 1rem; border-radius: 1.2rem; background: linear-gradient(165deg, #10224a, #070d1f); box-shadow: 0 0 0 1px rgb(217 180 90 / .55), 0 0 0 .5rem #0b1424, 0 0 0 calc(.5rem + 1px) rgb(217 180 90 / .35), 0 30px 60px -30px rgb(0 0 0 / .9); margin-inline: .6rem; }
+.cn-carpet::before { content: ''; position: absolute; inset: .5rem .5rem auto; block-size: .6rem; border-radius: 999px; opacity: .85; background: repeating-linear-gradient(90deg, #e8c873 0 .7rem, transparent .7rem 1rem, #2fa898 1rem 1.7rem, transparent 1.7rem 2rem); }
+.cn-map { display: block; inline-size: 100%; block-size: auto; max-block-size: 70vh; margin-inline: auto; }
+.cn-land path { fill: #24385c; stroke: #0b1424; stroke-width: 1.4; stroke-linejoin: round; }
+.cn-land path[data-lit="1"] { fill: #2fa898; }
+.cn-threads path { fill: none; stroke: #e8c873; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 9 5; }
+.cn-knot polygon { fill: #e8c873; stroke: #0b1424; stroke-width: 2.5; stroke-linejoin: round; }
+.cn-knot circle { fill: #0b1424; }
+.cn-spot { fill: #0b1424; stroke: #e8c873; stroke-width: 1.6; }
+.cn-pin { fill: #f3ead8; stroke: #0b1424; stroke-width: 3; }
+.cn-pins text { font-size: 19px; font-weight: 900; fill: #0b1424; }
+.cn-pins text.is-two { font-size: 14px; }
+.cn-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; text-align: center; }
+.cn-lines li { font-size: .95rem; font-weight: 700; line-height: 1.9; color: rgb(246 239 225 / .9); }
+.cn-credit { text-align: center; font-size: .72rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cn-threads path { animation: cn-fade .7s ease-out both; }
+  .cn-pins g { animation: cn-fade .5s ease-out both; }
+  .cn-knot { animation: cn-pop .6s .35s cubic-bezier(.2, 1.4, .4, 1) both; }
+}
+@keyframes cn-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cn-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+
+/* one card per town */
+.cn-cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: .9rem; }
+@media (min-width: 720px) { .cn-cards { grid-template-columns: 1fr 1fr; } }
+.cn-card { display: grid; align-content: start; gap: .4rem; padding: 1.1rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .22); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.cn-card-role { display: flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.cn-card-role b { display: inline-grid; place-items: center; min-inline-size: 1.7rem; block-size: 1.7rem; padding-inline: .3rem; border-radius: 999px; font-size: .8rem; color: var(--color-night); background: var(--color-ivory); }
+.cn-card h2 { font-size: 1.4rem; font-weight: 900; color: var(--color-gold-bright); }
+.cn-card-province { font-size: .85rem; color: rgb(246 239 225 / .65); }
+.cn-card dl { display: grid; gap: .55rem; margin: .4rem 0; }
+.cn-card dt { font-size: .75rem; font-weight: 800; color: rgb(246 239 225 / .55); }
+.cn-card dd { margin: 0; line-height: 1.8; color: rgb(246 239 225 / .9); }
+.cn-card a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .88rem; font-weight: 700; }
+.cn-fine { max-width: 44rem; margin: 1.2rem auto 0; text-align: center; }
+
+.cn-box { display: grid; gap: .8rem; margin-top: 1.4rem; padding: 1.1rem; border-radius: 1.5rem; border: 1px solid rgb(217 180 90 / .2); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); }
+.cn-box h2, .cn-about h2 { font-weight: 900; font-size: 1.1rem; color: var(--color-gold-bright); }
+.cn-send { justify-items: center; text-align: center; }
+.cn-actions { display: grid; justify-items: center; gap: .4rem; }
+.cn-about { max-width: 46rem; margin: 2rem auto 0; }
+.cn-about p { margin-top: .6rem; line-height: 2.1; color: rgb(246 239 225 / .72); }

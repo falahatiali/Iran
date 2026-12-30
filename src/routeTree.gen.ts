@@ -116,6 +116,7 @@ import { Route as ConcessionsIndexRouteImport } from './routes/concessions/index
 import { Route as ConcessionsSlugRouteImport } from './routes/concessions/$slug'
 import { Route as ContemporariesIndexRouteImport } from './routes/contemporaries/index'
 import { Route as ContemporariesYearRouteImport } from './routes/contemporaries/$year'
+import { Route as CornersIndexRouteImport } from './routes/corners/index'
 import { Route as CraftsIndexRouteImport } from './routes/crafts/index'
 import { Route as CraftsSlugRouteImport } from './routes/crafts/$slug'
 import { Route as CupIndexRouteImport } from './routes/cup/index'
@@ -253,6 +254,7 @@ import { Route as AnjomanPIdRouteImport } from './routes/anjoman/p/$id'
 import { Route as BirthdayCardMdRouteImport } from './routes/birthday/card/$md'
 import { Route as BirthdayTwinMdRouteImport } from './routes/birthday/twin/$md'
 import { Route as CitySlugIndexRouteImport } from './routes/city/$slug/index'
+import { Route as CornersRCodeRouteImport } from './routes/corners/r/$code'
 import { Route as EnBattleCarrhaeRouteImport } from './routes/en/battle/carrhae'
 import { Route as EnEvent28MordadRouteImport } from './routes/en/event/28-mordad'
 import { Route as EnEventJashn2500RouteImport } from './routes/en/event/jashn-2500'
@@ -297,6 +299,7 @@ import { Route as WhoamiRCodeRouteImport } from './routes/whoami/r/$code'
 import { Route as YearRCodeRouteImport } from './routes/year/r/$code'
 import { Route as CardBirthdayMdSizeRouteImport } from './routes/card/birthday/$md/$size'
 import { Route as CardClassCodeSizeRouteImport } from './routes/card/class/$code/$size'
+import { Route as CardCornersCodeSizeRouteImport } from './routes/card/corners/$code/$size'
 import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$size'
 import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
 import { Route as CardMoshaerehCodeSizeRouteImport } from './routes/card/moshaereh/$code/$size'
@@ -860,6 +863,11 @@ const ContemporariesIndexRoute = ContemporariesIndexRouteImport.update({
 const ContemporariesYearRoute = ContemporariesYearRouteImport.update({
   id: '/contemporaries/$year',
   path: '/contemporaries/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CornersIndexRoute = CornersIndexRouteImport.update({
+  id: '/corners/',
+  path: '/corners/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CraftsIndexRoute = CraftsIndexRouteImport.update({
@@ -1547,6 +1555,11 @@ const CitySlugIndexRoute = CitySlugIndexRouteImport.update({
   path: '/city/$slug/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CornersRCodeRoute = CornersRCodeRouteImport.update({
+  id: '/corners/r/$code',
+  path: '/corners/r/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnBattleCarrhaeRoute = EnBattleCarrhaeRouteImport.update({
   id: '/en/battle/carrhae',
   path: '/en/battle/carrhae',
@@ -1767,6 +1780,11 @@ const CardBirthdayMdSizeRoute = CardBirthdayMdSizeRouteImport.update({
 const CardClassCodeSizeRoute = CardClassCodeSizeRouteImport.update({
   id: '/card/class/$code/$size',
   path: '/card/class/$code/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardCornersCodeSizeRoute = CardCornersCodeSizeRouteImport.update({
+  id: '/card/corners/$code/$size',
+  path: '/card/corners/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardDuelCodeSizeRoute = CardDuelCodeSizeRouteImport.update({
@@ -2102,6 +2120,7 @@ export interface FileRoutesByFullPath {
   '/class/': typeof ClassIndexRoute
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
+  '/corners/': typeof CornersIndexRoute
   '/crafts/': typeof CraftsIndexRoute
   '/cup/': typeof CupIndexRoute
   '/debates/': typeof DebatesIndexRoute
@@ -2163,6 +2182,7 @@ export interface FileRoutesByFullPath {
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
+  '/corners/r/$code': typeof CornersRCodeRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -2210,6 +2230,7 @@ export interface FileRoutesByFullPath {
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
+  '/card/corners/$code/$size': typeof CardCornersCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -2418,6 +2439,7 @@ export interface FileRoutesByTo {
   '/class': typeof ClassIndexRoute
   '/concessions': typeof ConcessionsIndexRoute
   '/contemporaries': typeof ContemporariesIndexRoute
+  '/corners': typeof CornersIndexRoute
   '/crafts': typeof CraftsIndexRoute
   '/cup': typeof CupIndexRoute
   '/debates': typeof DebatesIndexRoute
@@ -2479,6 +2501,7 @@ export interface FileRoutesByTo {
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
+  '/corners/r/$code': typeof CornersRCodeRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -2526,6 +2549,7 @@ export interface FileRoutesByTo {
   '/shahnameh/character': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
+  '/card/corners/$code/$size': typeof CardCornersCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -2737,6 +2761,7 @@ export interface FileRoutesById {
   '/class/': typeof ClassIndexRoute
   '/concessions/': typeof ConcessionsIndexRoute
   '/contemporaries/': typeof ContemporariesIndexRoute
+  '/corners/': typeof CornersIndexRoute
   '/crafts/': typeof CraftsIndexRoute
   '/cup/': typeof CupIndexRoute
   '/debates/': typeof DebatesIndexRoute
@@ -2798,6 +2823,7 @@ export interface FileRoutesById {
   '/anjoman/p/$id': typeof AnjomanPIdRoute
   '/birthday/card/$md': typeof BirthdayCardMdRoute
   '/birthday/twin/$md': typeof BirthdayTwinMdRoute
+  '/corners/r/$code': typeof CornersRCodeRoute
   '/en/battle/carrhae': typeof EnBattleCarrhaeRoute
   '/en/event/28-mordad': typeof EnEvent28MordadRoute
   '/en/event/jashn-2500': typeof EnEventJashn2500Route
@@ -2845,6 +2871,7 @@ export interface FileRoutesById {
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
+  '/card/corners/$code/$size': typeof CardCornersCodeSizeRoute
   '/card/duel/$code/$size': typeof CardDuelCodeSizeRoute
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
@@ -3057,6 +3084,7 @@ export interface FileRouteTypes {
     | '/class/'
     | '/concessions/'
     | '/contemporaries/'
+    | '/corners/'
     | '/crafts/'
     | '/cup/'
     | '/debates/'
@@ -3118,6 +3146,7 @@ export interface FileRouteTypes {
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
+    | '/corners/r/$code'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -3165,6 +3194,7 @@ export interface FileRouteTypes {
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
+    | '/card/corners/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3373,6 +3403,7 @@ export interface FileRouteTypes {
     | '/class'
     | '/concessions'
     | '/contemporaries'
+    | '/corners'
     | '/crafts'
     | '/cup'
     | '/debates'
@@ -3434,6 +3465,7 @@ export interface FileRouteTypes {
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
+    | '/corners/r/$code'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -3481,6 +3513,7 @@ export interface FileRouteTypes {
     | '/shahnameh/character'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
+    | '/card/corners/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3691,6 +3724,7 @@ export interface FileRouteTypes {
     | '/class/'
     | '/concessions/'
     | '/contemporaries/'
+    | '/corners/'
     | '/crafts/'
     | '/cup/'
     | '/debates/'
@@ -3752,6 +3786,7 @@ export interface FileRouteTypes {
     | '/anjoman/p/$id'
     | '/birthday/card/$md'
     | '/birthday/twin/$md'
+    | '/corners/r/$code'
     | '/en/battle/carrhae'
     | '/en/event/28-mordad'
     | '/en/event/jashn-2500'
@@ -3799,6 +3834,7 @@ export interface FileRouteTypes {
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
+    | '/card/corners/$code/$size'
     | '/card/duel/$code/$size'
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
@@ -3990,6 +4026,7 @@ export interface RootRouteChildren {
   ClassIndexRoute: typeof ClassIndexRoute
   ConcessionsIndexRoute: typeof ConcessionsIndexRoute
   ContemporariesIndexRoute: typeof ContemporariesIndexRoute
+  CornersIndexRoute: typeof CornersIndexRoute
   CraftsIndexRoute: typeof CraftsIndexRoute
   CupIndexRoute: typeof CupIndexRoute
   DebatesIndexRoute: typeof DebatesIndexRoute
@@ -4050,6 +4087,7 @@ export interface RootRouteChildren {
   AnjomanPIdRoute: typeof AnjomanPIdRoute
   BirthdayCardMdRoute: typeof BirthdayCardMdRoute
   BirthdayTwinMdRoute: typeof BirthdayTwinMdRoute
+  CornersRCodeRoute: typeof CornersRCodeRoute
   EnBattleCarrhaeRoute: typeof EnBattleCarrhaeRoute
   EnEvent28MordadRoute: typeof EnEvent28MordadRoute
   EnEventJashn2500Route: typeof EnEventJashn2500Route
@@ -4097,6 +4135,7 @@ export interface RootRouteChildren {
   ShahnamehCharacterIndexRoute: typeof ShahnamehCharacterIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardClassCodeSizeRoute: typeof CardClassCodeSizeRoute
+  CardCornersCodeSizeRoute: typeof CardCornersCodeSizeRoute
   CardDuelCodeSizeRoute: typeof CardDuelCodeSizeRoute
   CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
   CardMoshaerehCodeSizeRoute: typeof CardMoshaerehCodeSizeRoute
@@ -4876,6 +4915,13 @@ declare module '@tanstack/react-router' {
       path: '/contemporaries/$year'
       fullPath: '/contemporaries/$year'
       preLoaderRoute: typeof ContemporariesYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corners/': {
+      id: '/corners/'
+      path: '/corners'
+      fullPath: '/corners/'
+      preLoaderRoute: typeof CornersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crafts/': {
@@ -5837,6 +5883,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CitySlugIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corners/r/$code': {
+      id: '/corners/r/$code'
+      path: '/corners/r/$code'
+      fullPath: '/corners/r/$code'
+      preLoaderRoute: typeof CornersRCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/battle/carrhae': {
       id: '/en/battle/carrhae'
       path: '/en/battle/carrhae'
@@ -6143,6 +6196,13 @@ declare module '@tanstack/react-router' {
       path: '/card/class/$code/$size'
       fullPath: '/card/class/$code/$size'
       preLoaderRoute: typeof CardClassCodeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/card/corners/$code/$size': {
+      id: '/card/corners/$code/$size'
+      path: '/card/corners/$code/$size'
+      fullPath: '/card/corners/$code/$size'
+      preLoaderRoute: typeof CardCornersCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/card/duel/$code/$size': {
@@ -6566,6 +6626,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClassIndexRoute: ClassIndexRoute,
   ConcessionsIndexRoute: ConcessionsIndexRoute,
   ContemporariesIndexRoute: ContemporariesIndexRoute,
+  CornersIndexRoute: CornersIndexRoute,
   CraftsIndexRoute: CraftsIndexRoute,
   CupIndexRoute: CupIndexRoute,
   DebatesIndexRoute: DebatesIndexRoute,
@@ -6626,6 +6687,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnjomanPIdRoute: AnjomanPIdRoute,
   BirthdayCardMdRoute: BirthdayCardMdRoute,
   BirthdayTwinMdRoute: BirthdayTwinMdRoute,
+  CornersRCodeRoute: CornersRCodeRoute,
   EnBattleCarrhaeRoute: EnBattleCarrhaeRoute,
   EnEvent28MordadRoute: EnEvent28MordadRoute,
   EnEventJashn2500Route: EnEventJashn2500Route,
@@ -6673,6 +6735,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShahnamehCharacterIndexRoute: ShahnamehCharacterIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardClassCodeSizeRoute: CardClassCodeSizeRoute,
+  CardCornersCodeSizeRoute: CardCornersCodeSizeRoute,
   CardDuelCodeSizeRoute: CardDuelCodeSizeRoute,
   CardLifeYearSizeRoute: CardLifeYearSizeRoute,
   CardMoshaerehCodeSizeRoute: CardMoshaerehCodeSizeRoute,
