@@ -76,6 +76,20 @@ test('the notebook joins the account: union, the later review wins, a removal tr
   assert.equal((await svc.syncNotebook(reader, {})).notes.length, 1)
 })
 
+test('journeys join the account: the copy set last wins, forged input is dropped, a guest has none', async () => {
+  const { svc, reader } = await setup()
+  const T = Date.UTC(2026, 11, 26)
+  assert.equal(await code(svc.syncReplay(null, { journeys: {} })), 'unauthorized')
+  assert.deepEqual((await svc.syncReplay(reader, { journeys: { safarnameh: { start: '2026-12-01', at: T - 5000 } } })).journeys, { safarnameh: { start: '2026-12-01', at: T - 5000 } })
+  // an older copy from a second browser does not win; a newer one does
+  assert.equal((await svc.syncReplay(reader, { journeys: { safarnameh: { start: '2026-11-01', at: T - 9000 } } })).journeys.safarnameh.start, '2026-12-01')
+  assert.equal((await svc.syncReplay(reader, { journeys: { safarnameh: { start: '2026-12-09', at: T - 100 } } })).journeys.safarnameh.start, '2026-12-09')
+  // a bad series id and an impossible day are dropped
+  const r = await svc.syncReplay(reader, { journeys: { 'BAD id': { start: '2026-12-01', at: T - 1 }, x: { start: '2026-02-31', at: T - 1 } } })
+  assert.deepEqual(Object.keys(r.journeys), ['safarnameh'])
+  assert.deepEqual(Object.keys((await svc.syncReplay(reader, {})).journeys), ['safarnameh'])
+})
+
 test('the weekly piece: members read it in its first week, everyone after; a piece not yet released does not exist', async () => {
   const { svc, reader, admin } = await setup()
   assert.deepEqual((await svc.weeklyList()).pieces.map((p) => [p.slug, p.state]), [['fresh', 'early'], ['old', 'public']])

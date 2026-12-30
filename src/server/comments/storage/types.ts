@@ -425,6 +425,7 @@ export interface Storage {
   gates: GateRepository
   fal: FalRepository
   notebook: NotebookRepository
+  replay: ReplayRepository
   narrator: NarratorRepository
   invites: InviteRepository
   course: CourseRepository
@@ -613,6 +614,14 @@ export interface NotebookRepository {
   put(userId: number, rows: NotebookRow[]): Promise<void>
   /** forgets removal marks older than `before` */
   prune(userId: number, before: number): Promise<void>
+}
+
+/* «نامه می‌رسد» on the account: the day a member began each series (lib/replay/journeys.ts). */
+export interface ReplayRow { series: string; start: string; at: number }
+export interface ReplayRepository {
+  list(userId: number): Promise<ReplayRow[]>
+  /** writes each row over the one of the same series */
+  put(userId: number, rows: ReplayRow[]): Promise<void>
 }
 
 /* «از راوی بپرس»: what members asked, for the day's cap and for the admin to see what readers look for. */

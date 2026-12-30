@@ -33,6 +33,7 @@ export function memoryStorage(): Storage {
   const invites = new Map<number, { inviterId: number; at: number }>()
   let narratorAsks: (import('../types').NarratorAsk & { userId: number })[] = []
   const notebooks = new Map<number, Map<string, import('../types').NotebookRow>>()
+  const replays = new Map<number, Map<string, import('../types').ReplayRow>>()
   const ganjPlayers = new Map<number, GanjPlayer>()
   const ganjStages = new Map<number, Map<number, GanjStage>>()
   const ganjAttempts: GanjAttempt[] = []
@@ -153,6 +154,7 @@ export function memoryStorage(): Storage {
         games.delete(id)
         falDraws.delete(id)
         notebooks.delete(id)
+        replays.delete(id)
         invites.delete(id)
         courseDone.delete(id)
         for (const m of pollVotes.values()) m.delete(id)
@@ -500,6 +502,15 @@ export function memoryStorage(): Storage {
         notebooks.set(userId, m)
       },
       async prune(userId, before) { const m = notebooks.get(userId); if (m) for (const [k, n] of m) if (n.gone != null && n.gone < before) m.delete(k) },
+    },
+    replay: {
+      async list(userId) { return [...(replays.get(userId)?.values() ?? [])].map((r) => ({ ...r })).sort((a, b) => (a.series < b.series ? -1 : 1)) },
+      async put(userId, rows) {
+        if (!users.has(userId)) return
+        const m = replays.get(userId) ?? new Map<string, import('../types').ReplayRow>()
+        for (const r of rows) m.set(r.series, { ...r })
+        replays.set(userId, m)
+      },
     },
     fal: {
       async add(userId, ghazal, at) { if (users.has(userId)) falDraws.set(userId, [...(falDraws.get(userId) ?? []), { ghazal, at }]) },

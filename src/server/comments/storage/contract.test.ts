@@ -631,6 +631,16 @@ for (const driver of DRIVERS) {
     assert.deepEqual(await db.notebook.list(u.id), [])
   })
 
+  test(`[${driver}] replay: a journey is written over by series and goes with the account`, async () => {
+    const db = await fresh(driver)
+    const u = await db.users.ensure('rp@example.com', 10)
+    await db.replay.put(u.id, [{ series: 'safarnameh', start: '2026-12-01', at: 100 }, { series: 'other', start: '2026-12-02', at: 100 }])
+    await db.replay.put(u.id, [{ series: 'safarnameh', start: '2026-12-05', at: 200 }])
+    assert.deepEqual((await db.replay.list(u.id)).map((r) => [r.series, r.start, r.at]).sort(), [['other', '2026-12-02', 100], ['safarnameh', '2026-12-05', 200]])
+    await db.users.delete(u.id)
+    assert.deepEqual(await db.replay.list(u.id), [])
+  })
+
   test(`[${driver}] secrets: first writer wins`, async () => {
     const db = await fresh(driver)
     assert.equal(await db.secrets.getOrCreate('auth', 'one'), 'one')

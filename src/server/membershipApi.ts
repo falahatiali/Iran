@@ -20,6 +20,11 @@ export const syncNotebook = createServerFn({ method: 'POST' })
   .validator(v<{ notes: unknown[]; gone: Record<string, number> }>())
   .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.syncNotebook(await signedIn(s), data) }))
 
+/** «نامه می‌رسد»: this browser's journeys (series → the day it began) joined with the account's. */
+export const syncReplay = createServerFn({ method: 'POST' })
+  .validator(v<{ journeys: unknown }>())
+  .handler(async ({ data }) => guard(async (s) => { checkCsrf(); return s.syncReplay(await signedIn(s), data) }))
+
 /** «از راوی بپرس»: passages of the site's own texts that fit the question. */
 export const askNarrator = createServerFn({ method: 'POST' })
   .validator(v<{ question: string }>())

@@ -1025,4 +1025,15 @@ CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites (inviter_id)`,
   PRIMARY KEY (poll_id, user_id)
 )`,
   },
+  {
+    // «نامه می‌رسد»: the day a member began each series. Additive (blue/green safe).
+    version: 'c0051_replay',
+    up: `CREATE TABLE IF NOT EXISTS replay_journeys (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  series TEXT NOT NULL,
+  start TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, series)
+)`,
+  },
 ]

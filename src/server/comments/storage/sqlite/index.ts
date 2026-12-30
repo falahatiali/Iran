@@ -618,6 +618,19 @@ export function sqliteStorage(db: Store): Storage {
       },
       async prune(userId, before) { await db.run('DELETE FROM notebook_notes WHERE user_id = ? AND gone IS NOT NULL AND gone < ?', [userId, before]) },
     },
+    replay: {
+      async list(userId) {
+        return (await db.all<Row>('SELECT series, start, at FROM replay_journeys WHERE user_id = ? ORDER BY series', [userId])).map((r) => ({ series: String(r.series), start: String(r.start), at: Number(r.at) }))
+      },
+      async put(userId, rows) {
+        if (!rows.length) return
+        await db.tx(rows.map((r) => ({
+          sql: `INSERT INTO replay_journeys (user_id, series, start, at) VALUES (?, ?, ?, ?)
+                ON CONFLICT (user_id, series) DO UPDATE SET start = excluded.start, at = excluded.at`,
+          args: [userId, r.series, r.start, r.at],
+        })))
+      },
+    },
     fal: {
       async add(userId, ghazal, at) { await db.run('INSERT INTO fal_draws (user_id, ghazal, at) VALUES (?, ?, ?)', [userId, ghazal, at]) },
       async list(userId, limit) {

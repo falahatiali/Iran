@@ -7,6 +7,7 @@ export function GameSync() {
     void import('./sync').then((m) => m.installGameSync()).catch(() => {})
     // «دفتر من» joins the account the same way (notebook/sync.ts)
     void import('../notebook/sync').then((m) => m.installNotebookSync()).catch(() => {})
+    void import('../replay/sync').then((m) => m.installReplaySync()).catch(() => {})
   }, [])
   return null
 }

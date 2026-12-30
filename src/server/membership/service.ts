@@ -15,6 +15,7 @@ import type { NarratorAsk } from '../comments/storage/types'
 import { INVITE, mayClaim, memberNoOf } from '../../lib/invite'
 import { COURSE } from '../../data/play/course'
 import type { Note } from '../../lib/notebook/notebook'
+import { cleanJourneys, JOURNEY_SYNC, mergeJourneys, type Journeys } from '../../lib/replay/journeys'
 import { cleanGone, cleanNote, liveNotes, mergeNotebook, NOTEBOOK_SYNC } from '../../lib/notebook/sync'
 
 const CACHE_MS = 15_000
@@ -199,6 +200,24 @@ export function membershipService(ctx: Pick<AccountContext, 'db' | 'now'> & Part
       await db.notebook.put(user.id, final.filter((n) => before.get(n.id) !== JSON.stringify(n)))
       await db.notebook.prune(user.id, t - NOTEBOOK_SYNC.goneDays * DAY)
       return { notes: liveNotes(final) }
+    },
+
+    /** «نامه می‌رسد»: join this browser's journeys (series → start day) with the account's; the copy set last stands. */
+    async syncReplay(user: SessionUser | null, raw: unknown): Promise<{ journeys: Journeys }> {
+      if (!user) throw new AppError('unauthorized')
+      const t = now()
+      const sent = cleanJourneys((raw as { journeys?: unknown } | null)?.journeys, t)
+      const held: Journeys = Object.fromEntries((await db.replay.list(user.id)).map((r) => [r.series, { start: r.start, at: r.at }]))
+      if (!Object.keys(sent).length) return { journeys: held }
+      if (rl) {
+        const bucket = `replay:user:${user.id}`
+        if (await rl.exceeded(bucket, JOURNEY_SYNC.rate, 3_600_000)) throw new AppError('too_many_requests', { retryAfter: 600 })
+        await rl.hit(bucket)
+      }
+      const merged = mergeJourneys(held, sent)
+      const changed = Object.entries(merged).filter(([id, j]) => held[id]?.start !== j.start || held[id]?.at !== j.at)
+      if (changed.length) await db.replay.put(user.id, changed.map(([series, j]) => ({ series, start: j.start, at: j.at })))
+      return { journeys: merged }
     },
 
     async falDiary(user: SessionUser | null): Promise<{ draws: FalDraw[] }> {
