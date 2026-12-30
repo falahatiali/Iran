@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.4
 
-# Build stage
+# Build stage (compiles the app)
 FROM node:26-bookworm-slim AS build
 
 WORKDIR /app
