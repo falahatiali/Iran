@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'replay', searchable: true,
+    fa: { path: '/replay', label: 'نامه می‌رسد', sub: 'سفرنامه‌ای که به فاصله‌های خودش می‌رسد' },
+    keywords: 'نامه می رسد سفرنامه ناصرخسرو بخش به بخش روز به روز تاریخ هجری سریال متن تاریخی serial letters arrive Nasir Khusraw travelogue instalments',
+  },
+  {
     key: 'birthday', searchable: true,
     fa: { path: '/birthday', label: 'تولد تو در تاریخ ایران', sub: 'در روز تولدت در تاریخ ایران چه گذشته؟' },
     keywords: 'تولد تو در تاریخ ایران زادروز روز تولد تاریخ تولد امروز در تاریخ در چنین روزی ماه تولد معنی ماه تولد جشن روز تولد سال تولد birthday on this day Iranian history birth date',

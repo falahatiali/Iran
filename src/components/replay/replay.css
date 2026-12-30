@@ -1,0 +1,28 @@
+/* «نامه می‌رسد»: a quiet reading page, a column of letters on a dark field with a gold hairline. Phone first. */
+.rp-root { max-width: 44rem; margin-inline: auto; padding: 0 1rem 5rem; }
+.rp-hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.rp-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.rp-hero h1 { margin-top: .5rem; font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 900; line-height: 1.6; color: var(--color-gold-bright); }
+.rp-hero > p:not(.rp-kicker) { margin: .8rem auto 0; max-width: 38rem; color: rgb(246 239 225 / .78); line-height: 2.05; }
+.rp-hero .rp-scale { font-size: .9rem; padding: .7rem 1rem; border-radius: .9rem; border: 1px dashed rgb(217 180 90 / .4); }
+.rp-root a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.rp-shelf { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.rp-card, .rp-start, .rp-status, .rp-source { padding: 1.1rem 1.2rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .22); background: linear-gradient(165deg, rgb(15 31 75 / .5), rgb(7 13 31 / .8)); line-height: 2; }
+.rp-card h2, .rp-start h2, .rp-source h2 { font-size: 1.1rem; font-weight: 800; color: var(--color-gold-bright); }
+.rp-status { margin-bottom: 1.2rem; text-align: center; }
+.rp-day { font-weight: 800; color: var(--color-ivory); }
+.rp-start { text-align: center; }
+.rp-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; margin-top: .6rem; padding: 0 1.4rem; font: inherit; font-weight: 800; color: var(--color-night) !important; text-decoration: none !important; background: var(--color-gold-bright); border: 0; border-radius: 999px; cursor: pointer; }
+.rp-cta:focus-visible, .rp-link:focus-visible, .rp-root a:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.rp-list { display: grid; gap: 1.4rem; }
+.rp-item { padding: 1.1rem 1.2rem; border-radius: 1.2rem; border: 1px solid rgb(217 180 90 / .3); background: rgb(246 239 225 / .05); }
+.rp-date { font-size: .85rem; font-weight: 800; color: var(--color-turquoise-soft); }
+.rp-item-title { margin-top: .2rem; font-size: 1.15rem; font-weight: 800; color: var(--color-gold-bright); }
+.rp-text { margin: .8rem 0 0; padding: 0 .9rem 0 0; border-inline-start: 3px solid rgb(217 180 90 / .5); line-height: 2.2; color: var(--color-ivory); }
+.rp-text p + p { margin-top: .6rem; }
+.rp-note { margin-top: .8rem; padding: .6rem .9rem; border-radius: .8rem; font-size: .9rem; line-height: 1.9; background: rgb(46 196 182 / .12); }
+.rp-cite, .rp-fine { margin-top: .6rem; font-size: .82rem; line-height: 1.9; color: rgb(246 239 225 / .62); }
+.rp-link { min-height: 2.75rem; padding: 0 .4rem; font: inherit; font-size: .88rem; font-weight: 700; color: var(--color-turquoise-soft); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rp-foot { margin-top: 1.4rem; text-align: center; }
+.rp-source { margin-top: 2rem; }
+@media print { .rp-link, .rp-cta { display: none; } .rp-item, .rp-card { border-color: #999; background: none; } .rp-text, .rp-hero h1 { color: #000; } }

@@ -128,6 +128,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/seen', label: 'چند درصد ایران را دیده‌ای؟', hint: 'نقشهٔ استان‌هایی که رفته‌ای' },
       { href: '/corners', label: 'چهار گوشهٔ من', hint: 'زادگاه چهار پدربزرگ و مادربزرگت روی نقشه' },
+      { href: '/replay', label: 'نامه می‌رسد', hint: 'سفرنامه‌ای که به فاصله‌های خودش می‌رسد' },
       { href: '/year', label: 'کارنامهٔ سال', hint: 'یک سال تو با تاریخ ایران' },
       { href: '/class', label: 'کلاس من', hint: 'درس و آزمون برای کلاس، با جدول نمره' },
       { href: '/minute', label: 'ایران در یک دقیقه', hint: 'استوری هر روز، با عکس و ویدیو' },

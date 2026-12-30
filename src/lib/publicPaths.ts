@@ -34,6 +34,8 @@ import { INSCRIPTIONS } from '../data/inscriptions'
 import { DOORS } from '../data/doors'
 import { WOMEN } from '../data/women'
 import { LUMINARIES } from '../data/luminaries'
+import { SERIES } from '../data/replay'
+import { replayPath } from './replay/links'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -89,6 +91,8 @@ function allIndexablePaths(): string[] {
     ...PERIODS.map((p) => `/everyday/${p.slug}`),
     // «رویاروی»: the chosen pairs (other pairs are noindex)
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
+    // «نامه می‌رسد»: one page per series
+    ...SERIES.map((s) => replayPath(s.id)),
     // «زادگاه من»: one dig per city (its poster links are noindex)
     ...cities.map((c) => cityPath(c.slug)),
   ])]
@@ -155,4 +159,4 @@ export const PRIVATE_PATHS: readonly string[] = [
 ]
 /** dynamic routes that are reachable only from inside the site, never from the sitemap (reader profiles, shared
  * passports and shared birthday cards are noindex) */
-export const PRIVATE_PREFIXES: readonly string[] = ['/weekly/', '/invite/', '/u/', '/passport/s/', '/birthday/card/', '/greeting/card/', '/seen/map/', '/corners/r/', '/whoami/r/', '/duel/', '/where/', '/life/', '/cup/', '/minute/', '/class/', '/year/r/', '/medals/', '/anjoman/p/', '/games/nard/', '/games/dooz/', '/games/moshaereh/']
+export const PRIVATE_PREFIXES: readonly string[] = ['/weekly/', '/invite/', '/u/', '/passport/s/', '/birthday/card/', '/greeting/card/', '/seen/map/', '/corners/r/', '/replay/n/', '/whoami/r/', '/duel/', '/where/', '/life/', '/cup/', '/minute/', '/class/', '/year/r/', '/medals/', '/anjoman/p/', '/games/nard/', '/games/dooz/', '/games/moshaereh/']

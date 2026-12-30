@@ -1234,3 +1234,12 @@ These passes were committed without a log entry. Each one is listed here with it
 - Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `corners` funnel for the admin steps page, no comments thread, out of prerender.
 - Tests: unit for code, facts, summary and geometry; Playwright `e2e/corners.spec.ts`.
 - Not tried on a real phone; screenshots come from the built site with an emulated Pixel 7.
+
+## 2026-12-30 — «نامه می‌رسد» (branch `feature/replay`)
+
+- New feature `/replay`: a dated source served in instalments at the gaps between its own dates. First series: 17 dated sections of Nasir Khusraw's Safarnameh from Ganjoor, scale 7 (a week of the journey per reader day). See `docs/replay.md`.
+- Engine is pure (`src/lib/replay/engine.ts`, `journeys.ts`); data per series (`src/data/replay`). A start day lives in the browser and joins the account for a member (`syncReplay`, table `replay_journeys`, migration `c0051_replay`).
+- Wiring: explore door, site pages and search, sitemap (one path per series), `llms.txt`, «تازه‌ها», `replay` funnel, no comments thread, shared-instalment pages noindex and out of prerender.
+- Tests: unit for engine, journeys and data (dating words are in each text); storage contract; service; Playwright `e2e/replay.spec.ts`.
+- Known limit: unopened texts are in the page's JavaScript, so the gating is a reading rule, not a lock. Reminders not built.
+

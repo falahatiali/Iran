@@ -210,6 +210,7 @@ import { Route as PrimarySlugRouteImport } from './routes/primary/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
 import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
 import { Route as RemindStopRouteImport } from './routes/remind/stop'
+import { Route as ReplayIndexRouteImport } from './routes/replay/index'
 import { Route as SchoolsIndexRouteImport } from './routes/schools/index'
 import { Route as SchoolsSlugRouteImport } from './routes/schools/$slug'
 import { Route as SeenIndexRouteImport } from './routes/seen/index'
@@ -291,6 +292,7 @@ import { Route as LibraryMantiqAlTayrSectionRouteImport } from './routes/library
 import { Route as LibraryMasnaviIndexRouteImport } from './routes/library/masnavi/index'
 import { Route as LibraryShamsIndexRouteImport } from './routes/library/shams/index'
 import { Route as PassportSNRouteImport } from './routes/passport/s/$n'
+import { Route as ReplaySeriesIndexRouteImport } from './routes/replay/$series/index'
 import { Route as SeenMapCodeRouteImport } from './routes/seen/map/$code'
 import { Route as ShahnamehCharacterIndexRouteImport } from './routes/shahnameh/character/index'
 import { Route as ShahnamehCharacterSlugRouteImport } from './routes/shahnameh/character/$slug'
@@ -321,6 +323,7 @@ import { Route as LibraryHafezMontasabNRouteImport } from './routes/library/hafe
 import { Route as LibraryKhayyamNowruznameIndexRouteImport } from './routes/library/khayyam/nowruzname/index'
 import { Route as LibraryKhayyamNowruznameNRouteImport } from './routes/library/khayyam/nowruzname/$n'
 import { Route as LibraryShamsGhazalNRouteImport } from './routes/library/shams/ghazal/$n'
+import { Route as ReplayNSeriesNRouteImport } from './routes/replay/n/$series/$n'
 import { Route as CardCupWeekPubSizeRouteImport } from './routes/card/cup/$week/$pub/$size'
 import { Route as CardMinuteKeyFrameSizeRouteImport } from './routes/card/minute/$key/$frame/$size'
 import { Route as CardWhereDayCodeSizeRouteImport } from './routes/card/where/$day/$code/$size'
@@ -1335,6 +1338,11 @@ const RemindStopRoute = RemindStopRouteImport.update({
   path: '/remind/stop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReplayIndexRoute = ReplayIndexRouteImport.update({
+  id: '/replay/',
+  path: '/replay/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SchoolsIndexRoute = SchoolsIndexRouteImport.update({
   id: '/schools/',
   path: '/schools/',
@@ -1742,6 +1750,11 @@ const PassportSNRoute = PassportSNRouteImport.update({
   path: '/passport/s/$n',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReplaySeriesIndexRoute = ReplaySeriesIndexRouteImport.update({
+  id: '/replay/$series/',
+  path: '/replay/$series/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SeenMapCodeRoute = SeenMapCodeRouteImport.update({
   id: '/seen/map/$code',
   path: '/seen/map/$code',
@@ -1897,6 +1910,11 @@ const LibraryKhayyamNowruznameNRoute =
 const LibraryShamsGhazalNRoute = LibraryShamsGhazalNRouteImport.update({
   id: '/library/shams/ghazal/$n',
   path: '/library/shams/ghazal/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReplayNSeriesNRoute = ReplayNSeriesNRouteImport.update({
+  id: '/replay/n/$series/$n',
+  path: '/replay/n/$series/$n',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardCupWeekPubSizeRoute = CardCupWeekPubSizeRouteImport.update({
@@ -2159,6 +2177,7 @@ export interface FileRoutesByFullPath {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
   '/seen/': typeof SeenIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -2227,6 +2246,7 @@ export interface FileRoutesByFullPath {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
+  '/replay/$series/': typeof ReplaySeriesIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
@@ -2247,6 +2267,7 @@ export interface FileRoutesByFullPath {
   '/library/hafez/montasab/$n': typeof LibraryHafezMontasabNRoute
   '/library/khayyam/nowruzname/$n': typeof LibraryKhayyamNowruznameNRoute
   '/library/shams/ghazal/$n': typeof LibraryShamsGhazalNRoute
+  '/replay/n/$series/$n': typeof ReplayNSeriesNRoute
   '/library/bustan/$chapter/': typeof LibraryBustanChapterIndexRoute
   '/library/golestan/$chapter/': typeof LibraryGolestanChapterIndexRoute
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
@@ -2478,6 +2499,7 @@ export interface FileRoutesByTo {
   '/placenames': typeof PlacenamesIndexRoute
   '/poets': typeof PoetsIndexRoute
   '/primary': typeof PrimaryIndexRoute
+  '/replay': typeof ReplayIndexRoute
   '/schools': typeof SchoolsIndexRoute
   '/seen': typeof SeenIndexRoute
   '/shahnameh': typeof ShahnamehIndexRoute
@@ -2546,6 +2568,7 @@ export interface FileRoutesByTo {
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi': typeof LibraryMasnaviIndexRoute
   '/library/shams': typeof LibraryShamsIndexRoute
+  '/replay/$series': typeof ReplaySeriesIndexRoute
   '/shahnameh/character': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
@@ -2566,6 +2589,7 @@ export interface FileRoutesByTo {
   '/library/hafez/montasab/$n': typeof LibraryHafezMontasabNRoute
   '/library/khayyam/nowruzname/$n': typeof LibraryKhayyamNowruznameNRoute
   '/library/shams/ghazal/$n': typeof LibraryShamsGhazalNRoute
+  '/replay/n/$series/$n': typeof ReplayNSeriesNRoute
   '/library/bustan/$chapter': typeof LibraryBustanChapterIndexRoute
   '/library/golestan/$chapter': typeof LibraryGolestanChapterIndexRoute
   '/library/hafez/ghazals': typeof LibraryHafezGhazalsIndexRoute
@@ -2800,6 +2824,7 @@ export interface FileRoutesById {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
   '/seen/': typeof SeenIndexRoute
   '/shahnameh/': typeof ShahnamehIndexRoute
@@ -2868,6 +2893,7 @@ export interface FileRoutesById {
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
+  '/replay/$series/': typeof ReplaySeriesIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
   '/card/birthday/$md/$size': typeof CardBirthdayMdSizeRoute
   '/card/class/$code/$size': typeof CardClassCodeSizeRoute
@@ -2888,6 +2914,7 @@ export interface FileRoutesById {
   '/library/hafez/montasab/$n': typeof LibraryHafezMontasabNRoute
   '/library/khayyam/nowruzname/$n': typeof LibraryKhayyamNowruznameNRoute
   '/library/shams/ghazal/$n': typeof LibraryShamsGhazalNRoute
+  '/replay/n/$series/$n': typeof ReplayNSeriesNRoute
   '/library/bustan/$chapter/': typeof LibraryBustanChapterIndexRoute
   '/library/golestan/$chapter/': typeof LibraryGolestanChapterIndexRoute
   '/library/hafez/ghazals/': typeof LibraryHafezGhazalsIndexRoute
@@ -3123,6 +3150,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/replay/'
     | '/schools/'
     | '/seen/'
     | '/shahnameh/'
@@ -3191,6 +3219,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
     | '/library/shams/'
+    | '/replay/$series/'
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
@@ -3211,6 +3240,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab/$n'
     | '/library/khayyam/nowruzname/$n'
     | '/library/shams/ghazal/$n'
+    | '/replay/n/$series/$n'
     | '/library/bustan/$chapter/'
     | '/library/golestan/$chapter/'
     | '/library/hafez/ghazals/'
@@ -3442,6 +3472,7 @@ export interface FileRouteTypes {
     | '/placenames'
     | '/poets'
     | '/primary'
+    | '/replay'
     | '/schools'
     | '/seen'
     | '/shahnameh'
@@ -3510,6 +3541,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr'
     | '/library/masnavi'
     | '/library/shams'
+    | '/replay/$series'
     | '/shahnameh/character'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
@@ -3530,6 +3562,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab/$n'
     | '/library/khayyam/nowruzname/$n'
     | '/library/shams/ghazal/$n'
+    | '/replay/n/$series/$n'
     | '/library/bustan/$chapter'
     | '/library/golestan/$chapter'
     | '/library/hafez/ghazals'
@@ -3763,6 +3796,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/replay/'
     | '/schools/'
     | '/seen/'
     | '/shahnameh/'
@@ -3831,6 +3865,7 @@ export interface FileRouteTypes {
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
     | '/library/shams/'
+    | '/replay/$series/'
     | '/shahnameh/character/'
     | '/card/birthday/$md/$size'
     | '/card/class/$code/$size'
@@ -3851,6 +3886,7 @@ export interface FileRouteTypes {
     | '/library/hafez/montasab/$n'
     | '/library/khayyam/nowruzname/$n'
     | '/library/shams/ghazal/$n'
+    | '/replay/n/$series/$n'
     | '/library/bustan/$chapter/'
     | '/library/golestan/$chapter/'
     | '/library/hafez/ghazals/'
@@ -4065,6 +4101,7 @@ export interface RootRouteChildren {
   PlacenamesIndexRoute: typeof PlacenamesIndexRoute
   PoetsIndexRoute: typeof PoetsIndexRoute
   PrimaryIndexRoute: typeof PrimaryIndexRoute
+  ReplayIndexRoute: typeof ReplayIndexRoute
   SchoolsIndexRoute: typeof SchoolsIndexRoute
   SeenIndexRoute: typeof SeenIndexRoute
   ShahnamehIndexRoute: typeof ShahnamehIndexRoute
@@ -4132,6 +4169,7 @@ export interface RootRouteChildren {
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   LibraryMasnaviIndexRoute: typeof LibraryMasnaviIndexRoute
   LibraryShamsIndexRoute: typeof LibraryShamsIndexRoute
+  ReplaySeriesIndexRoute: typeof ReplaySeriesIndexRoute
   ShahnamehCharacterIndexRoute: typeof ShahnamehCharacterIndexRoute
   CardBirthdayMdSizeRoute: typeof CardBirthdayMdSizeRoute
   CardClassCodeSizeRoute: typeof CardClassCodeSizeRoute
@@ -4152,6 +4190,7 @@ export interface RootRouteChildren {
   LibraryHafezMontasabNRoute: typeof LibraryHafezMontasabNRoute
   LibraryKhayyamNowruznameNRoute: typeof LibraryKhayyamNowruznameNRoute
   LibraryShamsGhazalNRoute: typeof LibraryShamsGhazalNRoute
+  ReplayNSeriesNRoute: typeof ReplayNSeriesNRoute
   LibraryBustanChapterIndexRoute: typeof LibraryBustanChapterIndexRoute
   LibraryGolestanChapterIndexRoute: typeof LibraryGolestanChapterIndexRoute
   LibraryHafezGhazalsIndexRoute: typeof LibraryHafezGhazalsIndexRoute
@@ -5575,6 +5614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RemindStopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/replay/': {
+      id: '/replay/'
+      path: '/replay'
+      fullPath: '/replay/'
+      preLoaderRoute: typeof ReplayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/schools/': {
       id: '/schools/'
       path: '/schools'
@@ -6142,6 +6188,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PassportSNRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/replay/$series/': {
+      id: '/replay/$series/'
+      path: '/replay/$series'
+      fullPath: '/replay/$series/'
+      preLoaderRoute: typeof ReplaySeriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/seen/map/$code': {
       id: '/seen/map/$code'
       path: '/seen/map/$code'
@@ -6350,6 +6403,13 @@ declare module '@tanstack/react-router' {
       path: '/library/shams/ghazal/$n'
       fullPath: '/library/shams/ghazal/$n'
       preLoaderRoute: typeof LibraryShamsGhazalNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/replay/n/$series/$n': {
+      id: '/replay/n/$series/$n'
+      path: '/replay/n/$series/$n'
+      fullPath: '/replay/n/$series/$n'
+      preLoaderRoute: typeof ReplayNSeriesNRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/card/cup/$week/$pub/$size': {
@@ -6665,6 +6725,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlacenamesIndexRoute: PlacenamesIndexRoute,
   PoetsIndexRoute: PoetsIndexRoute,
   PrimaryIndexRoute: PrimaryIndexRoute,
+  ReplayIndexRoute: ReplayIndexRoute,
   SchoolsIndexRoute: SchoolsIndexRoute,
   SeenIndexRoute: SeenIndexRoute,
   ShahnamehIndexRoute: ShahnamehIndexRoute,
@@ -6732,6 +6793,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   LibraryMasnaviIndexRoute: LibraryMasnaviIndexRoute,
   LibraryShamsIndexRoute: LibraryShamsIndexRoute,
+  ReplaySeriesIndexRoute: ReplaySeriesIndexRoute,
   ShahnamehCharacterIndexRoute: ShahnamehCharacterIndexRoute,
   CardBirthdayMdSizeRoute: CardBirthdayMdSizeRoute,
   CardClassCodeSizeRoute: CardClassCodeSizeRoute,
@@ -6752,6 +6814,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryHafezMontasabNRoute: LibraryHafezMontasabNRoute,
   LibraryKhayyamNowruznameNRoute: LibraryKhayyamNowruznameNRoute,
   LibraryShamsGhazalNRoute: LibraryShamsGhazalNRoute,
+  ReplayNSeriesNRoute: ReplayNSeriesNRoute,
   LibraryBustanChapterIndexRoute: LibraryBustanChapterIndexRoute,
   LibraryGolestanChapterIndexRoute: LibraryGolestanChapterIndexRoute,
   LibraryHafezGhazalsIndexRoute: LibraryHafezGhazalsIndexRoute,
