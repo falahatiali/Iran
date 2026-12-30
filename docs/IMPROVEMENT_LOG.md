@@ -1258,3 +1258,11 @@ These passes were committed without a log entry. Each one is listed here with it
 - Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `khat-khan` funnel, no comments thread.
 - Tests: unit for the check, the day and the archive; data test that every line has a verse in the corpus and an image under 40 KB; Playwright `e2e/khat-khan.spec.ts`.
 
+
+## 2026-12-31 — «راستش را بگو» (branch `feature/rasti`)
+
+- New `/rasti` and `/rasti/<id>`: twelve famous sentences with one of four verdicts, the earliest source located, the evidence, the sources and what was searched; a pasted sentence is matched to the nearest entry, and with no near one the page says it has not checked it and gives no verdict.
+- Checked against the site's library by a unit test and against the full Ganjoor Shahnameh by a one-off scan; Arrian (Chinnock) and Kent's Old Persian were read for the ancient entries. See `docs/rasti.md` for what was left out and the entries for a second look.
+- Correction card in four sizes, drawn on request for curated ids only.
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `rasti` funnel, sitemap paths, no comments thread.
+- Tests: unit for matching, entries and the card; Playwright `e2e/rasti.spec.ts`.

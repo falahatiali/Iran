@@ -210,6 +210,8 @@ import { Route as PoetsSlugRouteImport } from './routes/poets/$slug'
 import { Route as PrimaryIndexRouteImport } from './routes/primary/index'
 import { Route as PrimarySlugRouteImport } from './routes/primary/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
+import { Route as RastiIndexRouteImport } from './routes/rasti/index'
+import { Route as RastiIdRouteImport } from './routes/rasti/$id'
 import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
 import { Route as RemindStopRouteImport } from './routes/remind/stop'
 import { Route as ReplayIndexRouteImport } from './routes/replay/index'
@@ -308,6 +310,7 @@ import { Route as CardDuelCodeSizeRouteImport } from './routes/card/duel/$code/$
 import { Route as CardLifeYearSizeRouteImport } from './routes/card/life/$year/$size'
 import { Route as CardMoshaerehCodeSizeRouteImport } from './routes/card/moshaereh/$code/$size'
 import { Route as CardRahKhunCodeSizeRouteImport } from './routes/card/rah-khun/$code/$size'
+import { Route as CardRastiIdSizeRouteImport } from './routes/card/rasti/$id/$size'
 import { Route as CardSeenCodeSizeRouteImport } from './routes/card/seen/$code/$size'
 import { Route as CardWhoamiCodeSizeRouteImport } from './routes/card/whoami/$code/$size'
 import { Route as CardYearCodeSizeRouteImport } from './routes/card/year/$code/$size'
@@ -1340,6 +1343,16 @@ const ProvinceSlugRoute = ProvinceSlugRouteImport.update({
   path: '/province/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RastiIndexRoute = RastiIndexRouteImport.update({
+  id: '/rasti/',
+  path: '/rasti/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RastiIdRoute = RastiIdRouteImport.update({
+  id: '/rasti/$id',
+  path: '/rasti/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemindConfirmRoute = RemindConfirmRouteImport.update({
   id: '/remind/confirm',
   path: '/remind/confirm',
@@ -1832,6 +1845,11 @@ const CardRahKhunCodeSizeRoute = CardRahKhunCodeSizeRouteImport.update({
   path: '/card/rah-khun/$code/$size',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardRastiIdSizeRoute = CardRastiIdSizeRouteImport.update({
+  id: '/card/rasti/$id/$size',
+  path: '/card/rasti/$id/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardSeenCodeSizeRoute = CardSeenCodeSizeRouteImport.update({
   id: '/card/seen/$code/$size',
   path: '/card/seen/$code/$size',
@@ -2118,6 +2136,7 @@ export interface FileRoutesByFullPath {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
@@ -2191,6 +2210,7 @@ export interface FileRoutesByFullPath {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/rasti/': typeof RastiIndexRoute
   '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
   '/seen/': typeof SeenIndexRoute
@@ -2269,6 +2289,7 @@ export interface FileRoutesByFullPath {
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
+  '/card/rasti/$id/$size': typeof CardRastiIdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2442,6 +2463,7 @@ export interface FileRoutesByTo {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
@@ -2515,6 +2537,7 @@ export interface FileRoutesByTo {
   '/placenames': typeof PlacenamesIndexRoute
   '/poets': typeof PoetsIndexRoute
   '/primary': typeof PrimaryIndexRoute
+  '/rasti': typeof RastiIndexRoute
   '/replay': typeof ReplayIndexRoute
   '/schools': typeof SchoolsIndexRoute
   '/seen': typeof SeenIndexRoute
@@ -2593,6 +2616,7 @@ export interface FileRoutesByTo {
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
+  '/card/rasti/$id/$size': typeof CardRastiIdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -2769,6 +2793,7 @@ export interface FileRoutesById {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
   '/schools/$slug': typeof SchoolsSlugRoute
@@ -2842,6 +2867,7 @@ export interface FileRoutesById {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/rasti/': typeof RastiIndexRoute
   '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
   '/seen/': typeof SeenIndexRoute
@@ -2920,6 +2946,7 @@ export interface FileRoutesById {
   '/card/life/$year/$size': typeof CardLifeYearSizeRoute
   '/card/moshaereh/$code/$size': typeof CardMoshaerehCodeSizeRoute
   '/card/rah-khun/$code/$size': typeof CardRahKhunCodeSizeRoute
+  '/card/rasti/$id/$size': typeof CardRastiIdSizeRoute
   '/card/seen/$code/$size': typeof CardSeenCodeSizeRoute
   '/card/whoami/$code/$size': typeof CardWhoamiCodeSizeRoute
   '/card/year/$code/$size': typeof CardYearCodeSizeRoute
@@ -3097,6 +3124,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
     | '/schools/$slug'
@@ -3170,6 +3198,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/rasti/'
     | '/replay/'
     | '/schools/'
     | '/seen/'
@@ -3248,6 +3277,7 @@ export interface FileRouteTypes {
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
     | '/card/rah-khun/$code/$size'
+    | '/card/rasti/$id/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3421,6 +3451,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
     | '/schools/$slug'
@@ -3494,6 +3525,7 @@ export interface FileRouteTypes {
     | '/placenames'
     | '/poets'
     | '/primary'
+    | '/rasti'
     | '/replay'
     | '/schools'
     | '/seen'
@@ -3572,6 +3604,7 @@ export interface FileRouteTypes {
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
     | '/card/rah-khun/$code/$size'
+    | '/card/rasti/$id/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -3747,6 +3780,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
     | '/schools/$slug'
@@ -3820,6 +3854,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/rasti/'
     | '/replay/'
     | '/schools/'
     | '/seen/'
@@ -3898,6 +3933,7 @@ export interface FileRouteTypes {
     | '/card/life/$year/$size'
     | '/card/moshaereh/$code/$size'
     | '/card/rah-khun/$code/$size'
+    | '/card/rasti/$id/$size'
     | '/card/seen/$code/$size'
     | '/card/whoami/$code/$size'
     | '/card/year/$code/$size'
@@ -4057,6 +4093,7 @@ export interface RootRouteChildren {
   PoetsSlugRoute: typeof PoetsSlugRoute
   PrimarySlugRoute: typeof PrimarySlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
+  RastiIdRoute: typeof RastiIdRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
   RemindStopRoute: typeof RemindStopRoute
   SchoolsSlugRoute: typeof SchoolsSlugRoute
@@ -4127,6 +4164,7 @@ export interface RootRouteChildren {
   PlacenamesIndexRoute: typeof PlacenamesIndexRoute
   PoetsIndexRoute: typeof PoetsIndexRoute
   PrimaryIndexRoute: typeof PrimaryIndexRoute
+  RastiIndexRoute: typeof RastiIndexRoute
   ReplayIndexRoute: typeof ReplayIndexRoute
   SchoolsIndexRoute: typeof SchoolsIndexRoute
   SeenIndexRoute: typeof SeenIndexRoute
@@ -4204,6 +4242,7 @@ export interface RootRouteChildren {
   CardLifeYearSizeRoute: typeof CardLifeYearSizeRoute
   CardMoshaerehCodeSizeRoute: typeof CardMoshaerehCodeSizeRoute
   CardRahKhunCodeSizeRoute: typeof CardRahKhunCodeSizeRoute
+  CardRastiIdSizeRoute: typeof CardRastiIdSizeRoute
   CardSeenCodeSizeRoute: typeof CardSeenCodeSizeRoute
   CardWhoamiCodeSizeRoute: typeof CardWhoamiCodeSizeRoute
   CardYearCodeSizeRoute: typeof CardYearCodeSizeRoute
@@ -5640,6 +5679,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProvinceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rasti/': {
+      id: '/rasti/'
+      path: '/rasti'
+      fullPath: '/rasti/'
+      preLoaderRoute: typeof RastiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rasti/$id': {
+      id: '/rasti/$id'
+      path: '/rasti/$id'
+      fullPath: '/rasti/$id'
+      preLoaderRoute: typeof RastiIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/remind/confirm': {
       id: '/remind/confirm'
       path: '/remind/confirm'
@@ -6326,6 +6379,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardRahKhunCodeSizeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/card/rasti/$id/$size': {
+      id: '/card/rasti/$id/$size'
+      path: '/card/rasti/$id/$size'
+      fullPath: '/card/rasti/$id/$size'
+      preLoaderRoute: typeof CardRastiIdSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/card/seen/$code/$size': {
       id: '/card/seen/$code/$size'
       path: '/card/seen/$code/$size'
@@ -6697,6 +6757,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoetsSlugRoute: PoetsSlugRoute,
   PrimarySlugRoute: PrimarySlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
+  RastiIdRoute: RastiIdRoute,
   RemindConfirmRoute: RemindConfirmRoute,
   RemindStopRoute: RemindStopRoute,
   SchoolsSlugRoute: SchoolsSlugRoute,
@@ -6767,6 +6828,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlacenamesIndexRoute: PlacenamesIndexRoute,
   PoetsIndexRoute: PoetsIndexRoute,
   PrimaryIndexRoute: PrimaryIndexRoute,
+  RastiIndexRoute: RastiIndexRoute,
   ReplayIndexRoute: ReplayIndexRoute,
   SchoolsIndexRoute: SchoolsIndexRoute,
   SeenIndexRoute: SeenIndexRoute,
@@ -6844,6 +6906,7 @@ const rootRouteChildren: RootRouteChildren = {
   CardLifeYearSizeRoute: CardLifeYearSizeRoute,
   CardMoshaerehCodeSizeRoute: CardMoshaerehCodeSizeRoute,
   CardRahKhunCodeSizeRoute: CardRahKhunCodeSizeRoute,
+  CardRastiIdSizeRoute: CardRastiIdSizeRoute,
   CardSeenCodeSizeRoute: CardSeenCodeSizeRoute,
   CardWhoamiCodeSizeRoute: CardWhoamiCodeSizeRoute,
   CardYearCodeSizeRoute: CardYearCodeSizeRoute,

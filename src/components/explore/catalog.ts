@@ -128,6 +128,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/seen', label: 'چند درصد ایران را دیده‌ای؟', hint: 'نقشهٔ استان‌هایی که رفته‌ای' },
       { href: '/corners', label: 'چهار گوشهٔ من', hint: 'زادگاه چهار پدربزرگ و مادربزرگت روی نقشه' },
+      { href: '/rasti', label: 'راستش را بگو', hint: 'این جملهٔ مشهور واقعاً از کیست؟' },
       { href: '/khat-khan', label: 'خط‌خوان', hint: 'روزی یک خط از نسخهٔ خطی قدیمی را بخوان' },
       { href: '/ask-elders', label: 'از خودش بپرس', hint: 'برگهٔ پرسش برای گفت‌وگو با بزرگان خانواده' },
       { href: '/replay', label: 'نامه می‌رسد', hint: 'سفرنامه‌ای که به فاصله‌های خودش می‌رسد' },

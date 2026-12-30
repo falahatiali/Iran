@@ -1,0 +1,24 @@
+.rs-root { max-width: 44rem; margin-inline: auto; padding: 0 1rem 5rem; line-height: 2.05; }
+.rs-hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+.rs-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .12em; color: var(--color-turquoise-soft); }
+.rs-hero h1 { margin-top: .5rem; font-size: clamp(1.4rem, 5vw, 2.2rem); font-weight: 900; line-height: 1.7; color: var(--color-gold-bright); }
+.rs-hero > p:not(.rs-kicker) { margin: .8rem auto 0; max-width: 36rem; color: rgb(246 239 225 / .78); }
+.rs-root a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.rs-h { margin-top: 1.6rem; font-size: 1.1rem; font-weight: 800; color: var(--color-gold-bright); }
+.rs-form { display: grid; gap: .5rem; }
+.rs-form label { font-weight: 700; color: var(--color-gold-bright); }
+.rs-form textarea { inline-size: 100%; padding: .7rem .9rem; font: inherit; font-size: 1.1rem; line-height: 2; color: var(--color-ivory); background: rgb(7 13 31 / .72); border: 1px solid rgb(217 180 90 / .4); border-radius: .8rem; }
+.rs-form textarea:focus-visible, .rs-btn:focus-visible, .rs-root a:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.rs-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: .6rem; }
+.rs-btn { min-height: 3rem; padding: 0 1.4rem; font: inherit; font-weight: 800; color: var(--color-night); background: var(--color-gold-bright); border: 0; border-radius: 999px; cursor: pointer; }
+.rs-result { margin-top: 1rem; min-height: 1rem; }
+.rs-card { margin-top: .8rem; padding: 1rem 1.1rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .3); background: rgb(246 239 225 / .05); }
+.rs-sentence { font-size: 1.2rem; font-weight: 800; color: var(--color-ivory); }
+.rs-who, .rs-fine { font-size: .85rem; color: rgb(246 239 225 / .66); }
+.rs-badge { display: inline-block; padding: 0 .8rem; border-radius: 999px; font-size: .9rem; font-weight: 800; color: #0b1424; }
+.rs-documented { background: #7fe3a8; } .rs-distorted { background: #f0b35c; } .rs-misattributed { background: #f08a7c; } .rs-insufficient { background: #c9d3e8; }
+.rs-list ul, .rs-root section ul { padding-inline-start: 1.2rem; }
+.rs-list li { margin-block: .35rem; }
+.rs-img { display: block; inline-size: min(100%, 24rem); height: auto; margin-top: .6rem; border-radius: 1rem; }
+@media (prefers-reduced-motion: no-preference) { .rs-card { animation: rs-in .25s ease-out; } }
+@keyframes rs-in { from { opacity: 0; transform: translateY(4px); } }

@@ -36,6 +36,8 @@ import { WOMEN } from '../data/women'
 import { LUMINARIES } from '../data/luminaries'
 import { SERIES } from '../data/replay'
 import { replayPath } from './replay/links'
+import { ENTRIES } from '../data/rasti/entries'
+import { rastiPath } from './rasti/model'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
 export function kingPaths(): string[] {
@@ -93,6 +95,8 @@ function allIndexablePaths(): string[] {
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
     // «نامه می‌رسد»: one page per series
     ...SERIES.map((s) => replayPath(s.id)),
+    // «راستش را بگو»: one page per checked sentence
+    ...ENTRIES.map((e) => rastiPath(e.id)),
     // «زادگاه من»: one dig per city (its poster links are noindex)
     ...cities.map((c) => cityPath(c.slug)),
   ])]
