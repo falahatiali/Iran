@@ -3,6 +3,15 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-31 — «نقشه‌بازی»: the end of a round, «ایرانِ من», a line about each place, the ten of the day, a friend's round (`/mapgame`)
+
+- The end of a round lists what was missed, the record of that kind and the nearest goal, with one large button: a make-up round from the missed places and their neighbours.
+- «ایرانِ من»: provinces and counties found at the first tap are coloured in three levels; kept in the browser. «این بخش را قوی کن» starts a round from the weakest part.
+- One line about the place after an answer, generated from the site's own province notes, census figures and heritage records (`scripts/mapgame-facts.ts`), loaded as its own chunk.
+- «ده پرسش امروز» from the Tehran date, the same for everyone, shared as squares; a link that sends a friend the same ten questions and compares results.
+- No schema change. None of the new rounds sends a score. Not built: account copy of the map, daily percentile.
+- Tests: `src/lib/mapgame/base.test.ts`, `e2e/mapgame-base.spec.ts`. See `docs/mapgame.md`.
+
 ## 2026-12-31 — «نقشه‌بازی»: the feel of a tap, the teasing map, invented names and «ایرانِ بی‌پایان» (`/mapgame`)
 
 - Every mode: a ring and a rising note for a right tap, a shake and a low note for a wrong one, a hint with the distance and the direction, a faint mark on a twice-missed place until the round ends, and a sound switch kept in the browser. Sounds are WebAudio notes, no file.
