@@ -39,6 +39,7 @@ import { replayPath } from './replay/links'
 import { ENTRIES } from '../data/rasti/entries'
 import { CASE_FILES } from '../data/qabaleh/files'
 import { allSectionPaths } from './safarnameh/model'
+import { allWeddingPaths } from './weddings/model'
 import { rastiPath } from './rasti/model'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -100,6 +101,8 @@ function allIndexablePaths(): string[] {
     // «قباله‌خانه»: one page per case file
     ...CASE_FILES.map((c) => `/qabaleh/${c.slug}`),
     ...allSectionPaths(),
+    // «عروسی در هفت اقلیم»: one page per region
+    ...allWeddingPaths(),
     // «راستش را بگو»: one page per checked sentence
     ...ENTRIES.map((e) => rastiPath(e.id)),
     // «زادگاه من»: one dig per city (its poster links are noindex)

@@ -27,6 +27,7 @@ export const FUNNELS: Record<string, Funnel> = {
   'rights-ledger': { label: 'دفتر حق', path: ['open', 'filter'] },
   qabaleh: { label: 'قباله‌خانه', path: ['open', 'open-case', 'case'] },
   house: { label: 'خانه و حریم', path: ['open', 'walk'] },
+  weddings: { label: 'عروسی در هفت اقلیم', path: ['open', 'region', 'compare'] },
   'safarnameh-book': { label: 'سفرنامهٔ ناصرخسرو (کتاب)', path: ['open', 'begin', 'section', 'place'] },
   'family-scroll': { label: 'طومار خاندان', path: ['open', 'add', 'png'] },
   'ask-elders': { label: 'از خودش بپرس', path: ['open', 'start', 'answer', 'export'] },
@@ -60,7 +61,7 @@ const STEP_LABEL: Record<string, string> = {
   'event-open': 'باز کردن رویداد', 'need-sign-in': 'نیاز به ورود', 'verify-sent': 'نامهٔ تأیید فرستاده شد', failed: 'ناموفق', 'solo-start': 'بازی تک‌نفره',
   join: 'همراه شدن با کاروان', arrive: 'رسیدن به منزل', 'road-end': 'پایان راه', resume: 'ادامهٔ نیمه‌خوانده',
   shown: 'پیشنهاد دیده شد', click: 'روی ورود زد', close: 'پیشنهاد را بست',
-  house: 'باز کردن یک خاندان', 'read-end': 'خواندن تا پایان',
+  house: 'باز کردن یک خاندان', 'read-end': 'خواندن تا پایان', region: 'باز کردن یک ناحیه', compare: 'مقایسهٔ دو ناحیه',
 }
 
 export const featureLabel = (feature: string) => FUNNELS[feature]?.label ?? feature

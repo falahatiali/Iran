@@ -213,6 +213,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'پیشنهاد اصلاح خطا گزارش اشتباه تصحیح contribute correction',
   },
   {
+    key: 'weddings', searchable: true,
+    fa: { path: '/weddings', label: 'عروسی در هفت اقلیم', sub: 'رسم‌های عروسی ناحیه به ناحیه، هر رسم با منبع' },
+    keywords: 'عروسی ازدواج رسم‌های عروسی خواستگاری عقد حنابندان جهیزیه حجله پاگشا پاتختی شیربها بله‌بران رخت‌بران عروس داماد سفرهٔ عقد آینه شمعدان شیراز گیلان کردستان خراسان بلوچستان اصفهان اورازان آیین ازدواج wedding customs marriage',
+  },
+  {
     key: 'house', searchable: true,
     fa: { path: '/house', label: 'خانه و حریم', sub: 'گذر چهار نفر از خانهٔ اعیانی حیاط‌دار' },
     keywords: 'خانه حریم اندرونی بیرونی دالان حیاط بادگیر خانه سنتی معماری خانه حیاط دار زنان مردان andarun biruni badgir courtyard house',

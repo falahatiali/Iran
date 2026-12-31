@@ -1,0 +1,42 @@
+/* «عروسی در هفت اقلیم» */
+.wd-root { max-width: 62rem; margin-inline: auto; padding: 0 1rem 5rem; line-height: 2; }
+.wd-root h2 { margin-top: 2.2rem; font-size: 1.25rem; font-weight: 900; color: var(--color-gold-bright); }
+.wd-root a { color: var(--color-turquoise-soft); text-underline-offset: 3px; }
+.wd-hero { text-align: center; padding: 2rem 0 1rem; }
+.wd-art { display: block; margin-inline: auto; width: min(22rem, 80%); height: auto; }
+.wd-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--color-turquoise-soft); }
+.wd-hero h1 { margin-top: .4rem; font-size: clamp(1.4rem, 4.6vw, 2.1rem); font-weight: 900; line-height: 1.7; color: var(--color-gold-bright); }
+.wd-hero > p:not(.wd-kicker) { max-width: 40rem; margin: .8rem auto 0; color: rgb(246 239 225 / .8); }
+.wd-hero-sm { padding-top: 1rem; }
+.wd-scope { text-align: start; padding: .6rem 1rem; border-inline-start: 3px solid var(--color-gold-bright); background: rgb(246 239 225 / .06); border-radius: .4rem; font-size: .92rem; }
+.wd-frame { fill: #8d6a1f; } .wd-glass { fill: #243a57; } .wd-gleam { fill: none; stroke: #9fc3e8; stroke-width: 3; stroke-linecap: round; opacity: .7; }
+.wd-brass { fill: #d9b45a; } .wd-wax { fill: #f1e6c8; } .wd-flame { fill: #ffb84a; } .wd-shadow { fill: rgb(0 0 0 / .25); }
+.wd-legend { list-style: none; padding: 0; display: grid; gap: .5rem; font-size: .92rem; color: rgb(246 239 225 / .85); }
+.wd-label { display: inline-block; padding: 0 .6rem; border-radius: 999px; font-size: .78rem; font-weight: 800; border: 1px solid currentColor; line-height: 1.7; }
+.wd-label[data-kind="written"] { color: #7fd1b9; } .wd-label[data-kind="web"] { color: #e8c873; } .wd-label[data-kind="social"] { color: #e69a8a; }
+.wd-cards { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.wd-card { display: grid; gap: .2rem; min-height: 100%; padding: 1rem; text-decoration: none; color: var(--color-ivory) !important; background: rgb(246 239 225 / .07); border: 1px solid rgb(217 180 90 / .35); border-radius: .8rem; line-height: 1.8; }
+.wd-card:hover, .wd-card:focus-visible { border-color: var(--color-gold-bright); background: rgb(246 239 225 / .12); }
+.wd-card b { font-size: 1.1rem; color: var(--color-gold-bright); } .wd-card span { font-size: .88rem; color: rgb(246 239 225 / .8); } .wd-card small { color: var(--color-turquoise-soft); }
+.wd-tile { width: 2.4rem; height: 2.4rem; color: var(--color-gold-bright); } .wd-tile-lg { width: 4rem; height: 4rem; }
+.wd-stages { padding-inline-start: 1.4rem; display: grid; gap: .4rem; } .wd-stages li { display: grid; grid-template-columns: 11rem 1fr auto; gap: .6rem; align-items: baseline; }
+@media (max-width: 40rem) { .wd-stages li { grid-template-columns: 1fr; gap: 0; } }
+.wd-stages span { font-size: .9rem; color: rgb(246 239 225 / .75); } .wd-stages small { color: var(--color-turquoise-soft); }
+.wd-pick { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .6rem; }
+.wd-pick label { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.wd-pick select { min-height: 2.75rem; padding: 0 .8rem; font: inherit; color: var(--color-ivory); background: #1b2a3f; border: 1px solid rgb(217 180 90 / .5); border-radius: .5rem; }
+.wd-pick select:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.wd-table { margin-top: .8rem; display: grid; gap: .6rem; }
+.wd-row { display: grid; grid-template-columns: 8rem 1fr 1fr; gap: .8rem; padding: .7rem; background: rgb(246 239 225 / .05); border-radius: .6rem; }
+.wd-head { background: none; font-weight: 900; color: var(--color-gold-bright); }
+@media (max-width: 46rem) { .wd-row { grid-template-columns: 1fr; } .wd-head { display: none; } .wd-row [role="cell"]:nth-of-type(1)::before { content: 'نخست'; } }
+.wd-row ul, .wd-customs { list-style: none; padding: 0; display: grid; gap: .8rem; margin: 0; }
+.wd-custom { padding: .8rem 1rem; background: rgb(246 239 225 / .06); border-radius: .6rem; } .wd-custom p { margin: 0; }
+.wd-src { font-size: .8rem; color: rgb(246 239 225 / .7); margin-top: .3rem !important; line-height: 1.9; }
+.wd-caveat { font-size: .82rem; color: #e8c873; margin-top: .3rem !important; }
+.wd-none { color: rgb(246 239 225 / .5); font-size: .88rem; margin: 0; }
+.wd-fine { font-size: .82rem; color: rgb(246 239 225 / .66); }
+.wd-honest { padding: .8rem 1rem; border: 1px dashed rgb(217 180 90 / .5); border-radius: .6rem; font-size: .92rem; }
+.wd-sources { padding-inline-start: 1.2rem; font-size: .9rem; }
+.wd-crumb { padding-top: 1rem; font-size: .9rem; }
+.wd-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; }

@@ -110,7 +110,7 @@ const CULTURE: NavGroup = {
     ]) },
     { title: 'جشن‌ها و جاها', items: arrange([
       page('/festivals'),
-      page('/greeting'),
+      page('/weddings'),
       page('/heritage'),
       page('/geometry'),
       page('/cuisine'),
@@ -147,6 +147,7 @@ const ME: NavGroup = {
       page('/city'),
       page('/family-scroll'),
       page('/birthday/compare'),
+      page('/greeting'),
     ]) },
     { title: 'بازی و هر روز', items: arrange([
       page('/whats-new'),
