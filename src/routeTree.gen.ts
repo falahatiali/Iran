@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AbjadRouteImport } from './routes/abjad'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as AncientGamesRouteImport } from './routes/ancient-games'
@@ -350,6 +351,11 @@ import { Route as LibraryMasnaviDaftarDSectionNRouteImport } from './routes/libr
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AbjadRoute = AbjadRouteImport.update({
+  id: '/abjad',
+  path: '/abjad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -2051,6 +2057,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/tg': typeof TgRouteRouteWithChildren
+  '/abjad': typeof AbjadRoute
   '/about': typeof AboutRoute
   '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
@@ -2388,6 +2395,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/abjad': typeof AbjadRoute
   '/about': typeof AboutRoute
   '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
@@ -2728,6 +2736,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/tg': typeof TgRouteRouteWithChildren
+  '/abjad': typeof AbjadRoute
   '/about': typeof AboutRoute
   '/ancient-games': typeof AncientGamesRoute
   '/archives': typeof ArchivesRoute
@@ -3069,6 +3078,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/tg'
+    | '/abjad'
     | '/about'
     | '/ancient-games'
     | '/archives'
@@ -3406,6 +3416,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/abjad'
     | '/about'
     | '/ancient-games'
     | '/archives'
@@ -3745,6 +3756,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/tg'
+    | '/abjad'
     | '/about'
     | '/ancient-games'
     | '/archives'
@@ -4085,6 +4097,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   TgRouteRoute: typeof TgRouteRouteWithChildren
+  AbjadRoute: typeof AbjadRoute
   AboutRoute: typeof AboutRoute
   AncientGamesRoute: typeof AncientGamesRoute
   ArchivesRoute: typeof ArchivesRoute
@@ -4407,6 +4420,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/abjad': {
+      id: '/abjad'
+      path: '/abjad'
+      fullPath: '/abjad'
+      preLoaderRoute: typeof AbjadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -6829,6 +6849,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
   TgRouteRoute: TgRouteRouteWithChildren,
+  AbjadRoute: AbjadRoute,
   AboutRoute: AboutRoute,
   AncientGamesRoute: AncientGamesRoute,
   ArchivesRoute: ArchivesRoute,

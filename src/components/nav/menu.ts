@@ -159,6 +159,7 @@ const ME: NavGroup = {
       page('/ancient-games'),
       page('/calendar'),
       page('/today/daftar'),
+      page('/abjad'),
     ]) },
   ],
 }

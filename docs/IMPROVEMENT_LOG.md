@@ -20,6 +20,10 @@ A running record of substantial product and research work. Older infrastructure 
 - The public table is untouched: practice rounds and endless runs are reported without a score, which the table does not read.
 - Tests: `src/lib/mapgame/thrill.test.ts` (distance, direction, seas and desert, lines, invented names against every list of the game, all rules of the endless game), a table test in `src/server/leaderboard/service.test.ts`, `e2e/mapgame-thrill.spec.ts`. See `docs/mapgame.md`.
 
+## 2026-12-31 — «ابجدیار»
+
+- `/abjad`: letter-by-letter abjad sums and a chronogram check; table and examples from Iranica's ABJAD article, our own counting conventions labelled as such. See `docs/abjad.md`.
+
 ## 2026-12-31 — «میان من و تو»
 
 - `/between`: two towns, straight-line distance, midpoint, nearest town; the link carries the pick. See `docs/between.md`.

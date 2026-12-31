@@ -6,7 +6,7 @@
 import { track } from '../engagement'
 import { logStep } from '../featureSteps'
 
-export type Feature = 'yalda-card' | 'iran-seen' | 'whoami' | 'duel' | 'where-iran' | 'life-line' | 'friday-cup' | 'year-report' | 'my-class' | 'one-minute' | 'shahnameh-dossier' | 'rah-khun' | 'corners' | 'replay' | 'ask-elders' | 'khat-khan' | 'rasti' | 'rights-ledger' | 'qabaleh' | 'family-scroll' | 'safarnameh-book' | 'house' | 'weddings' | 'between'
+export type Feature = 'yalda-card' | 'iran-seen' | 'whoami' | 'duel' | 'where-iran' | 'life-line' | 'friday-cup' | 'year-report' | 'my-class' | 'one-minute' | 'shahnameh-dossier' | 'rah-khun' | 'corners' | 'replay' | 'ask-elders' | 'khat-khan' | 'rasti' | 'rights-ledger' | 'qabaleh' | 'family-scroll' | 'safarnameh-book' | 'house' | 'weddings' | 'between' | 'abjad'
 export type StepProps = Record<string, string | number | boolean>
 export type StepSink = (feature: Feature, step: string, props: StepProps) => void
 

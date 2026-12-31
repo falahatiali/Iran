@@ -213,6 +213,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'پیشنهاد اصلاح خطا گزارش اشتباه تصحیح contribute correction',
   },
   {
+    key: 'abjad', searchable: true,
+    fa: { path: '/abjad', label: 'ابجدیار', sub: 'ارزش عددی نام و مصراع در حساب ابجد' },
+    keywords: 'ابجد حساب ابجد حساب جمل جمّل ابجدیار ارزش حروف عدد نام مادّه تاریخ ماده تاریخ تاریخ سروده معما حروف ابجد abjad gematria chronogram',
+  },
+  {
     key: 'between', searchable: true,
     fa: { path: '/between', label: 'میان من و تو', sub: 'وسطِ راهِ دو شهر و نزدیک‌ترین شهر به آن' },
     keywords: 'میان من و تو وسط راه نقطه میانه فاصله دو شهر فاصله هوایی کیلومتر نیمه راه کجا ببینیم قرار وسط بین دو شهر midpoint distance between two cities',

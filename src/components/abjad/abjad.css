@@ -1,0 +1,22 @@
+.ab-root { max-width: 46rem; margin-inline: auto; padding: 0 1rem 5rem; line-height: 2; }
+.ab-root h2 { margin-top: 2rem; font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
+.ab-root a { color: var(--color-turquoise-soft); text-underline-offset: 3px; }
+.ab-hero { text-align: center; padding: 2.5rem 0 1rem; }
+.ab-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--color-turquoise-soft); }
+.ab-hero h1 { margin-top: .4rem; font-size: clamp(1.4rem, 4.6vw, 2.1rem); font-weight: 900; color: var(--color-gold-bright); }
+.ab-hero > p:not(.ab-kicker) { color: rgb(246 239 225 / .8); }
+.ab-form { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .ab-form { grid-template-columns: 2fr 1fr; } }
+.ab-form label { display: grid; gap: .3rem; font-weight: 700; font-size: .92rem; }
+.ab-form input { min-height: 3rem; padding: 0 .9rem; font: inherit; font-size: 1.05rem; color: var(--color-ivory); background: #1b2a3f; border: 1px solid rgb(217 180 90 / .5); border-radius: .7rem; }
+.ab-form input:focus-visible, .ab-examples button:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.ab-examples { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; font-size: .88rem; }
+.ab-examples button { min-height: 2.75rem; padding: 0 1rem; font: inherit; color: var(--color-ivory); background: rgb(246 239 225 / .08); border: 1px solid rgb(217 180 90 / .4); border-radius: 999px; cursor: pointer; }
+.ab-result { margin-top: 1.2rem; padding: 1rem 1.2rem; background: rgb(246 239 225 / .07); border: 1px solid rgb(217 180 90 / .4); border-radius: .9rem; }
+.ab-result h2 { margin-top: 0; } .ab-result h2 b { font-size: 1.6em; }
+.ab-letters, .ab-table { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ab-letters li, .ab-table li { display: grid; place-items: center; min-width: 2.8rem; padding: .2rem .4rem; background: rgb(246 239 225 / .08); border-radius: .5rem; line-height: 1.5; }
+.ab-letters span, .ab-table span { font-size: 1.3rem; font-weight: 800; } .ab-letters small, .ab-table small { color: var(--color-turquoise-soft); }
+.ab-letters li[data-kind="novalue"], .ab-letters li[data-kind="skipped"] { opacity: .55; }
+.ab-chrono { padding: .5rem .8rem; border-radius: .5rem; background: rgb(217 180 90 / .12); } .ab-chrono[data-hit="1"] { background: rgb(46 196 182 / .18); }
+.ab-fine { font-size: .84rem; color: rgb(246 239 225 / .7); } .ab-notes { padding-inline-start: 1.2rem; font-size: .92rem; }

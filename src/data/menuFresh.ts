@@ -1,6 +1,7 @@
 /* Written by scripts/menu-fresh.ts from src/data/whatsNew.ts. Do not edit by hand. */
 export const FRESH_PATHS: readonly string[] = [
   "/mapgame",
+  "/abjad",
   "/between",
   "/weddings",
   "/house",
