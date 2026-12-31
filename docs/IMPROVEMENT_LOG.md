@@ -22,7 +22,7 @@ A running record of substantial product and research work. Older infrastructure 
 
 ## 2026-12-31 — «سفرنامهٔ ناصرخسرو» as an illustrated book (`/library/safarnameh`)
 
-- All 100 sections from Ganjoor, stored once (`src/data/safarnameh/text.ts`) and shared with «نامه می‌رسد»; a map beside the text draws the route read so far and walks a small caravan (CSS only, the home scene untouched); places only where the section names them, with the source of each coordinate; doubtful places marked and left off the line; own line vignettes. See `docs/safarnameh-book.md`.
+- All 100 sections from Ganjoor, stored once (`src/data/safarnameh/sections/<n>.json`, one small file a section) and shared with «نامه می‌رسد»; a map beside the text draws the route read so far and walks a small caravan (CSS only, the home scene untouched); places only where the section names them, with the source of each coordinate; doubtful places marked and left off the line; own line vignettes. See `docs/safarnameh-book.md`.
 - Tests: gazetteer against the text and the site's city data, route-so-far, reading position, meta descriptions for all sections; `e2e/safarnameh-book.spec.ts`.
 
 ## 2026-12-31 — «طومار خاندان" (`/family-scroll`) and the shared keepsake module

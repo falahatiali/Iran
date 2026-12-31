@@ -1,9 +1,10 @@
 /* The illustrated Safarnameh: a contents page and the section pages, each with the map of the journey beside the
- * text. The text is Ganjoor's, whole, as stored once for the site (data/safarnameh/text.ts); the route, the places
+ * text. The text is Ganjoor's, whole, as stored once for the site (data/safarnameh/sections); the route, the places
  * and the little drawings are ours. Model: lib/safarnameh. Reading position stays in this browser. */
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Shamseh } from '../Ornament'
+import { loadSection } from '../../data/safarnameh/load'
 import { PLACES, STOPS, OFF_MAP, type Place } from '../../data/safarnameh/places'
 import { loadKeep, saveKeep } from '../../lib/keepsake/store'
 import { cleanPosition, faNum, hereAt, paragraphs, POS_STORE, SECTIONS, sectionPath, sentenceNaming, visitsIn, VISITS, type SectionText } from '../../lib/safarnameh/model'
@@ -13,7 +14,6 @@ import { Vignette } from './Vignette'
 import './book.css'
 
 export interface Titles { [n: number]: string }
-const loadText = () => import('../../data/safarnameh/text').then((m) => m.SAFARNAMEH_TEXT)
 const sourceOf = (p: Place) => (p.source.kind === 'site'
   ? { label: 'داده‌های شهرهای همین سایت', href: p.page }
   : { label: `ویکی‌داده، ${p.source.qid}`, href: `https://www.wikidata.org/wiki/${p.source.qid}` })
@@ -64,13 +64,13 @@ export function SafarnamehSection({ n, section, prev, next }: { n: number; secti
   const pick = (p: Place) => {
     setPicked(p); step('safarnameh-book', 'place', { section: n })
     const v = VISITS.find((x) => x.place.id === p.id && x.stop.section <= n)!
-    void loadText().then((all) => { const r = sentenceNaming(all[v.stop.section], p.name, v.stop.find); setSentence(r ? { ...r, section: v.stop.section } : null) })
+    void loadSection(v.stop.section).then((t) => { const r = sentenceNaming(t, p.name, v.stop.find); setSentence(r ? { ...r, section: v.stop.section } : null) })
   }
   useEffect(() => {
     saveKeep(POS_STORE, { section: n })
     step('safarnameh-book', 'section', { section: n })
     const first = visitsIn(n)[0]?.place
-    if (first) { setPicked(first); void loadText().then((all) => { const v = visitsIn(n)[0]; const r = sentenceNaming(all[n], first.name, v.stop.find); setSentence(r ? { ...r, section: n } : null) }) } else { setPicked(null); setSentence(null) }
+    if (first) { setPicked(first); void loadSection(n).then((t) => { const v = visitsIn(n)[0]; const r = sentenceNaming(t, first.name, v.stop.find); setSentence(r ? { ...r, section: n } : null) }) } else { setPicked(null); setSentence(null) }
   }, [n])
 
   return (

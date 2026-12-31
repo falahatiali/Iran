@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { SAFARNAMEH_TEXT } from '../../data/safarnameh/text'
+import { SAFARNAMEH_TEXT } from '../../data/safarnameh/readAll'
+import { metaDescriptionProblem } from '../persianStyle/meta'
 import { cleanPosition, hereAt, newLegs, parseSection, project, routeThrough, sentenceNaming, visitsIn, visitsThrough, VISITS } from './model'
 
 test('section parameter: whole numbers 1 to 100 only', () => {
@@ -44,5 +45,5 @@ test('the sentence for a place comes from the book itself', () => {
 
 test('every section has a meta description of 120 to 155 characters', async () => {
   const { descriptionFor } = await import('./model')
-  for (let n = 1; n <= 100; n++) { const d = descriptionFor(n, SAFARNAMEH_TEXT[n]); assert.ok(d.length >= 120 && d.length <= 155, `section ${n}: ${d.length}`) }
+  for (let n = 1; n <= 100; n++) { const d = descriptionFor(n, SAFARNAMEH_TEXT[n]); assert.equal(metaDescriptionProblem(d), null, `section ${n}: ${d}`); assert.ok(/[.؟!]$/.test(d)) }
 })

@@ -28,7 +28,7 @@ serves: a new series is one data file and one line in `src/data/replay/index.ts`
   does not name the editor or printed edition, so the page does not either. The text is old and in the public domain.
 - 17 whole sections that carry a full date (day, month and year) in their own words: 3, 5, 7, 8, 11, 14, 16, 18, 21,
   26, 36, 53, 56, 66, 80, 94, 100. `scripts/replay-safarnameh.ts` fetches them verbatim (asserting each title and
-  link) into `src/data/safarnameh/text.ts`, all 100 sections, shared with the book (excluded from the Persian style check: it is quoted text).
+  link) into `src/data/safarnameh/sections/<n>.json`, all 100 sections, shared with the book (excluded from the Persian style check: it is quoted text).
 - Each instalment names the dating words (`anchor`); a unit test checks they are in the text. The only editor's
   note (section 3) restates what the text says and is shown apart and labelled as ours.
 - Layers stay apart in the UI: the passage (source), the editor's note (ours), the citation.

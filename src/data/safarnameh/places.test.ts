@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { OFF_MAP, PLACES, STOPS } from './places'
-import { SAFARNAMEH_TEXT } from './text'
+import { SAFARNAMEH_TEXT } from './readAll'
 
 const letters = '\u0600-\u06FF'
 const has = (t: string, name: string, find?: string) => (find ? new RegExp(find) : new RegExp(`(?<![${letters}])${name}(?![${letters}])`)).test(t)

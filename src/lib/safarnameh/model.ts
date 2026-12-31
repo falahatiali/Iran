@@ -67,15 +67,20 @@ export const allSectionPaths = (): string[] => Array.from({ length: SECTIONS }, 
 
 const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d])
 export const faNum = fa
-const TAIL = ' متن کامل، با نقشهٔ راه، در کتابخانهٔ تاریخ ایران.'
-/** the page's meta description: its heading and the opening of the text, 120 to 155 characters */
+const TAILS = [
+  ' متن کامل را بخوان و جای آن را روی نقشهٔ راه ببین.',
+  ' این بخش را همراه نقشهٔ راه در کتابخانهٔ تاریخ ایران بخوان.',
+  ' متن کامل را با نقشهٔ راهِ هفت‌سالهٔ او در کتابخانهٔ تاریخ ایران بخوان.',
+  ' متن کامل این بخش از سفرنامه را با نقشهٔ راه و جای‌هایی که نامشان آمده در کتابخانهٔ تاریخ ایران بخوان.',
+]
+/** the page's meta description: a whole sentence or two, 120 to 155 characters, never cut off */
 export function descriptionFor(n: number, s: SectionText): string {
-  const head = `سفرنامهٔ ناصرخسرو، بخش ${fa(n)}: ${s.title.replace(/\s+/g, ' ').trim()}.`
-  const open = s.text.replace(/\s+/g, ' ').trim()
-  let out = `${head} ${open}`
-  if (out.length > 155) { out = out.slice(0, 154); out = `${out.slice(0, out.lastIndexOf(' '))}…`.replace(/[\s،.؛]+…$/, '…') }
-  if (out.length < 120) out += TAIL
-  return out.length > 155 ? out.slice(0, 154).replace(/\s\S*$/, '…') : out
+  const head = `بخش ${fa(n)} سفرنامهٔ ناصرخسرو، «${s.title.replace(/\s+/g, ' ').trim()}».`
+  const first = /^[^.]{20,}\./.exec(s.text.replace(/\s+/g, ' ').trim())?.[0] ?? ''
+  const ok = (d: string) => d.length >= 120 && d.length <= 155
+  for (const t of [first ? ` ${first}` : '', ...TAILS]) if (t && ok(head + t)) return head + t
+  for (const a of TAILS) for (const b of TAILS) if (a !== b && ok(head + a + b)) return head + a + b
+  return head + TAILS[3]
 }
 /** paragraphs of a section: the lines Ganjoor gives, none empty */
 export const paragraphs = (s: SectionText): string[] => s.text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
