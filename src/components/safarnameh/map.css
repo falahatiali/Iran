@@ -1,0 +1,30 @@
+.sb-map { display: block; width: 100%; height: auto; border-radius: .9rem; }
+.sb-sea { fill: #0c1a30; }
+.sb-land { fill: #1b2a3f; stroke: rgb(217 180 90 / .22); stroke-width: .5; }
+.sb-ghost { fill: rgb(246 239 225 / .2); }
+.sb-leg { fill: none; stroke: #e8c873; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 4 3; opacity: .9; }
+.sb-pin { cursor: pointer; outline: none; }
+.sb-hit { fill: transparent; }
+.sb-dot { fill: #e8c873; stroke: #0c1a30; stroke-width: .8; }
+.sb-pin[data-doubt="1"] .sb-dot { fill: #0c1a30; stroke: #f0b35c; stroke-width: 1.2; stroke-dasharray: 1.6 1.2; }
+.sb-ring { fill: none; stroke: #5fd3c6; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; }
+.sb-pin[data-picked="1"] .sb-dot { fill: #5fd3c6; }
+.sb-pin:focus-visible .sb-hit { stroke: #5fd3c6; stroke-width: 1.4; }
+.sb-label { font: 700 7px/1 Vazirmatn, Tahoma, system-ui, sans-serif; fill: #f6efe1; paint-order: stroke; stroke: #0c1a30; stroke-width: 2.4px; direction: rtl; }
+.sb-walker { transition: transform 1.6s ease-in-out; }
+.sb-camel { fill: #c9a45c; }
+.sb-camel .cv-leg, .sb-camel .cv-neck, .sb-camel .cv-tail { fill: none; stroke: #c9a45c; stroke-linecap: round; }
+.sb-camel .cv-leg { stroke-width: 2.5; transform-box: fill-box; transform-origin: 50% 0; }
+.sb-camel .cv-load { fill: #7a5a2a; }
+@media (prefers-reduced-motion: no-preference) {
+  .sb-leg-new { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sb-draw 1.6s ease-in-out forwards; }
+  @keyframes sb-draw { to { stroke-dashoffset: 0; } }
+  .sb-ring { animation: sb-ring 1.8s ease-out infinite; }
+  @keyframes sb-ring { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.8); } }
+  .sb-camel .cv-leg { animation: sb-step 1.25s ease-in-out infinite alternate; }
+  .sb-camel .cv-leg-b { animation-direction: alternate-reverse; }
+  @keyframes sb-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  .sb-camel { animation: sb-bob 1.25s ease-in-out infinite alternate; }
+  @keyframes sb-bob { to { transform: translateY(-1px); } }
+}
+@media (prefers-reduced-motion: reduce) { .sb-walker { transition: none; } .sb-leg-new { stroke-dasharray: 4 3; stroke-dashoffset: 0; } }

@@ -70,7 +70,7 @@ export function ReplayJourney({ series }: { series: Series }) {
 
       <section className="rp-source" aria-label="منبع">
         <h2>منبع</h2>
-        <p>{series.source.work}، {series.source.author}. {series.source.edition}. <a href={series.source.url} rel="noopener noreferrer" target="_blank">متن در گنجور</a>. {series.source.rights}.</p>
+        <p>{series.source.work}، {series.source.author}. {series.source.edition}. <a href={series.source.url} rel="noopener noreferrer" target="_blank">متن در گنجور</a>. {series.source.rights}.{series.id === 'safarnameh' ? <> <a href="/library/safarnameh">کتاب کامل با نقشهٔ راه</a>.</> : null}</p>
         <p className="rp-fine">روزِ هر بخش از تاریخی است که خودِ متن می‌گوید، به‌حساب تقویم هجری قمری، با یکی دو روز خطای ممکن. بخش‌های فرانرسیده در صفحه نشان داده نمی‌شوند.</p>
       </section>
     </main>

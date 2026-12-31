@@ -11,7 +11,7 @@ test.describe('letters arrive', () => {
     await page.goto('/replay')
     await hydrated(page)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('به همان فاصله‌هایی')
-    await page.getByRole('link', { name: /سفرنامهٔ ناصرخسرو/ }).click()
+    await page.getByRole('link', { name: /سفرنامهٔ ناصرخسرو، به همان/ }).click()
     await expect(page.getByText('سفر را از امروز شروع کنیم؟')).toBeVisible()
     await expect(page.getByText('هر روز تو برابر یک هفته')).toBeVisible()
     await page.getByRole('button', { name: 'شروع سفر از امروز' }).click()

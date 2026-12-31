@@ -1,0 +1,57 @@
+/* «سفرنامهٔ ناصرخسرو» as a book: a warm page, a gold rule, a map that stays beside the text. Phone first. */
+.sb-root { max-width: 72rem; margin-inline: auto; padding: 0 1rem 5rem; }
+.sb-root a { color: var(--color-turquoise-soft); text-underline-offset: 3px; }
+.sb-fine { font-size: .82rem; line-height: 1.9; color: rgb(246 239 225 / .66); }
+.sb-crumbs { padding: 1rem 0 .4rem; font-size: .85rem; color: rgb(246 239 225 / .7); }
+.sb-btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .4rem 1.3rem; font-weight: 800; line-height: 1.6; color: var(--color-night); background: var(--color-gold-bright); border-radius: 999px; text-decoration: none; }
+.sb-root .sb-btn { color: var(--color-night); }
+.sb-btn2 { color: var(--color-ivory); background: rgb(246 239 225 / .08); border: 1px solid rgb(217 180 90 / .4); }
+.sb-root .sb-btn2 { color: var(--color-ivory); }
+.sb-btn:focus-visible, .sb-grow:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.sb-cover { text-align: center; padding: 2.5rem 0 1rem; }
+.sb-seal { width: 4.2rem; height: 4.2rem; margin-inline: auto; color: var(--color-gold-bright); opacity: .85; }
+.sb-kicker { margin-top: .6rem; font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--color-turquoise-soft); }
+.sb-cover h1 { margin-top: .4rem; font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 900; color: var(--color-gold-bright); }
+.sb-sub { max-width: 38rem; margin: .8rem auto 0; line-height: 2.1; color: rgb(246 239 225 / .8); }
+.sb-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.2rem; }
+.sb-journey { max-width: 52rem; margin: 1.5rem auto 0; padding: .5rem; border: 1px solid rgb(217 180 90 / .35); border-radius: 1.1rem; background: rgb(246 239 225 / .03); }
+.sb-contents .sb-fine { max-width: 46rem; margin: .8rem auto 0; }
+.sb-toc { max-width: 46rem; margin: 2rem auto 0; }
+.sb-toc h2, .sb-places h2 { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
+.sb-toc ol { margin: .8rem 0 0; padding: 0; list-style: none; columns: 1; }
+@media (min-width: 40rem) { .sb-toc ol { columns: 2; column-gap: 2rem; } }
+.sb-toc li { break-inside: avoid; }
+.sb-toc a { display: block; padding: .45rem 0; min-height: 2.75rem; line-height: 1.8; text-decoration: none; border-bottom: 1px dotted rgb(217 180 90 / .25); }
+.sb-toc b { display: inline-block; min-width: 2rem; color: var(--color-gold-bright); }
+.sb-places { max-width: 46rem; margin: 2rem auto 0; line-height: 2; }
+.sb-places ul { padding-inline-start: 1.2rem; font-size: .92rem; }
+.sb-layout { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 62rem) { .sb-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; } .sb-side { position: sticky; top: 5rem; } }
+.sb-page { padding: 1.4rem 1.2rem 1.6rem; border-radius: 1.2rem; color: #2a1c0c; background: #f1e3c0; box-shadow: 0 0 0 1px #a8741a inset, 0 0 0 6px #f1e3c0 inset, 0 0 0 7px rgb(168 116 26 / .6) inset; }
+.sb-page a { color: #0f5e63; }
+.sb-opening { text-align: center; }
+.sb-vignette { margin-inline: auto; color: #a8741a; }
+.sb-num { margin-top: .4rem; font-size: .85rem; font-weight: 800; color: #7a5a2a; }
+.sb-opening h1 { margin: .2rem 0 0; font-size: clamp(1.4rem, 4.4vw, 1.9rem); font-weight: 900; line-height: 1.8; color: #5a3a0a; }
+.sb-rule { width: 2rem; height: 2rem; margin: .4rem auto 0; color: #a8741a; }
+.sb-text { margin-top: 1rem; font-size: 1.08rem; line-height: 2.3; max-width: 38rem; margin-inline: auto; text-align: justify; hyphens: none; }
+.sb-text p { margin: 0 0 .9rem; }
+.sb-first::first-letter { float: right; margin-inline-start: .45rem; font-size: 3.1rem; line-height: 1.05; font-weight: 900; color: #a8741a; }
+.sb-pager { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.sb-page .sb-fine { color: #5b4524; margin-top: 1rem; }
+.sb-map-wrap { position: relative; padding: .4rem; border: 1px solid rgb(217 180 90 / .4); border-radius: 1.1rem; background: rgb(246 239 225 / .04); }
+.sb-grow { position: absolute; inset-block-end: .9rem; inset-inline-start: .9rem; min-height: 2.5rem; padding: 0 .9rem; font: inherit; font-size: .8rem; font-weight: 700; color: var(--color-ivory); background: rgb(7 13 31 / .78); border: 1px solid rgb(217 180 90 / .45); border-radius: 999px; cursor: pointer; }
+.sb-card { margin-top: .7rem; padding: .9rem 1rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .3); background: rgb(246 239 225 / .05); }
+.sb-card h2 { margin: 0; font-size: 1.15rem; font-weight: 900; color: var(--color-gold-bright); }
+.sb-doubt { margin-inline-start: .6rem; padding: .1rem .55rem; font-size: .72rem; color: #f0b35c; border: 1px dashed #f0b35c; border-radius: 999px; }
+.sb-modern { margin: .1rem 0 0; font-size: .88rem; color: rgb(246 239 225 / .75); }
+.sb-quote { margin: .6rem 0 0; font-size: 1rem; line-height: 2.1; color: var(--color-ivory); }
+/* on a phone the map is a strip pinned at the top while the text scrolls under it */
+@media (max-width: 61.99rem) {
+  .sb-side { position: sticky; top: 0; z-index: 5; order: -1; margin-inline: -1rem; padding: .4rem 1rem; background: rgb(7 13 31 / .94); backdrop-filter: blur(6px); }
+  .sb-side .sb-map { max-height: 11.5rem; }
+  .sb-side[data-tall="1"] .sb-map { max-height: 60vh; }
+  .sb-side .sb-card { display: none; }
+  .sb-side[data-tall="1"] .sb-card { display: block; }
+}
+@media print { .sb-side { display: none; } .sb-page { box-shadow: none; } }

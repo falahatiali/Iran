@@ -96,6 +96,7 @@ const CULTURE: NavGroup = {
       page('/monuments'),
     ] },
     { title: 'جشن‌ها و جاها', items: [
+      page('/library/safarnameh', { isNew: true }),
       page('/festivals'),
       page('/greeting'),
       page('/heritage'),

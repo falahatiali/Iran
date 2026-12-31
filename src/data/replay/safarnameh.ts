@@ -1,12 +1,12 @@
 /* The first series of «نامه می‌رسد»: Nasir Khusraw's Safarnameh, the account of his seven years of travel (437 to 444
  * of the Hijri calendar) from Balkh by way of Syria, Jerusalem, Egypt and Mecca, and home. Only passages that carry a
  * full date in their own words are used (a day of the month, the month and the year); each is a whole section of the
- * book, quoted without a change from the text in src/data/replay/text (scripts/replay-safarnameh.ts). The days come
+ * book, quoted without a change from the text in src/data/safarnameh/text.ts (scripts/replay-safarnameh.ts). The days come
  * from the dates the text gives, on the civil Hijri calendar (lib/replay/engine.ts, hijriDay): a count that may be a
  * day or two off, divided by the scale of 7. */
 import { hijriDay, type Instalment, type Series } from '../../lib/replay/engine'
 import { DATED } from './safarnameh.sections'
-import { SAFARNAMEH_TEXT } from './text/safarnameh'
+import { SAFARNAMEH_TEXT } from '../safarnameh/text'
 
 const MONTHS = ['محرم', 'صفر', 'ربیع‌الاول', 'ربیع‌الآخر', 'جمادی‌الاول', 'جمادی‌الآخر', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذی‌القعده', 'ذی‌الحجه']
 const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d])

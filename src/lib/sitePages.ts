@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'safarnameh-book', searchable: true,
+    fa: { path: '/library/safarnameh', label: 'سفرنامهٔ ناصرخسرو', sub: 'کتاب کامل با نقشهٔ راه' },
+    keywords: 'سفرنامه ناصرخسرو ناصر خسرو قبادیانی کتاب سفر حج مصر مکه قاهره بلخ نقشه راه کاروان شتر safarnameh nasir khusraw travel book map',
+  },
+  {
     key: 'family-scroll', searchable: true,
     fa: { path: '/family-scroll', label: 'طومار خاندان', sub: 'شجره‌نامهٔ خانواده‌ات کنار خط تاریخ ایران' },
     keywords: 'طومار خاندان شجره نامه درخت خانوادگی نسب پدربزرگ مادربزرگ نیاکان نسل فرمانروا سال تولد چاپ دانلود family tree genealogy scroll ancestors',

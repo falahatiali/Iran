@@ -3,7 +3,12 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
-## 2026-12-31 — «طومار خاندان» (`/family-scroll`) and the shared keepsake module
+## 2026-12-31 — «سفرنامهٔ ناصرخسرو» as an illustrated book (`/library/safarnameh`)
+
+- All 100 sections from Ganjoor, stored once (`src/data/safarnameh/text.ts`) and shared with «نامه می‌رسد»; a map beside the text draws the route read so far and walks a small caravan (CSS only, the home scene untouched); places only where the section names them, with the source of each coordinate; doubtful places marked and left off the line; own line vignettes. See `docs/safarnameh-book.md`.
+- Tests: gazetteer against the text and the site's city data, route-so-far, reading position, meta descriptions for all sections; `e2e/safarnameh-book.spec.ts`.
+
+## 2026-12-31 — «طومار خاندان" (`/family-scroll`) and the shared keepsake module
 
 - New `/family-scroll`: a private family tree drawn as an SVG scroll, generations top to bottom, with the ruler (or the dynasty, for the Islamic Republic) of the site's own data beside each birth year, linked. Years are Solar Hijri; the history column converts by adding 621, said on the page.
 - The private-keepsake pieces of «از خودش بپرس» (localStorage read/write, a file envelope with a `kind`, the size limit, saving a file) now live once in `src/lib/keepsake/store.ts`, used by both pages; the elders page behaves as before. The town search of «چهار گوشهٔ من» (`catalogOf`) is shared too.

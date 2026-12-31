@@ -1,0 +1,11 @@
+# «سفرنامهٔ ناصرخسرو»، کتاب مصور (`/library/safarnameh`)
+
+The whole Safarnameh (100 sections) as a book, with a map beside the text that draws the route as the reader goes forward.
+
+- **Text:** `src/data/safarnameh/text.ts`, fetched verbatim from Ganjoor by `scripts/replay-safarnameh.ts` (all sections, one stored text). «نامه می‌رسد» (`/replay/safarnameh`) picks its 17 dated sections from the same file; there are no two copies (the 17 are byte-identical to what was shipped before). Ganjoor names no edition; the page says so. Hijri dates are as the text has them.
+- **Pages:** `/library/safarnameh` (contents, whole-route picture, places and sources) and `/library/safarnameh/<1..100>` (100 sitemap paths). Reading position is kept in this browser (`iiraan.safarnameh.pos.v1`, through `lib/keepsake/store`) and offered as «ادامه از بخش …».
+- **Gazetteer:** `src/data/safarnameh/places.ts`. A place is on the map only if the text of its section names it (test). Coordinates of Iranian towns are the site's own city data (test compares them to `public/data/cities-index.json`); all others are from Wikidata with the item recorded. 59 stops, 57 places (15 from the site’s city data, 42 from Wikidata): 54 sure, 3 «نامطمئن» (وان, ارجان, مروالرود: open ring, off the line, with the reason). 8 names are listed as left off with a reason (برکری، ارزن، شمیران، عیذاب، فلج، یمامه، ابله، مهروبان) because no source we can name gave a position.
+- **Route:** straight lines between consecutive sure stops, in the order of the text (`lib/safarnameh/model.ts`, `routeThrough`); it is a schematic of the journey, not the roads, and the page says so. Tinnis and Lahsa carry notes (lost city; oasis marked at Hofuf).
+- **Map:** the public-domain base map of the site (`data/basemap.ts`, lazy chunk). The home-page `Camel` component is reused unchanged; its walk is CSS only (the home scene and its files are untouched). Under reduced motion the route appears and nothing moves.
+- **Drawings:** five of our own line vignettes (caravan, gate, ship, minaret, pass) as chapter decorations, decorative only; none shows a real building.
+- **For the owner's second look:** the three uncertain identifications; the choice to mark Hofuf for «لحسا»; the straight-line route; Ganjoor's section titles used as chapter headings.

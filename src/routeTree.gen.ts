@@ -298,6 +298,8 @@ import { Route as LibraryKhayyamRubaiyatRouteImport } from './routes/library/kha
 import { Route as LibraryMantiqAlTayrIndexRouteImport } from './routes/library/mantiq-al-tayr/index'
 import { Route as LibraryMantiqAlTayrSectionRouteImport } from './routes/library/mantiq-al-tayr/$section'
 import { Route as LibraryMasnaviIndexRouteImport } from './routes/library/masnavi/index'
+import { Route as LibrarySafarnamehIndexRouteImport } from './routes/library/safarnameh/index'
+import { Route as LibrarySafarnamehNRouteImport } from './routes/library/safarnameh/$n'
 import { Route as LibraryShamsIndexRouteImport } from './routes/library/shams/index'
 import { Route as PassportSNRouteImport } from './routes/passport/s/$n'
 import { Route as ReplaySeriesIndexRouteImport } from './routes/replay/$series/index'
@@ -1789,6 +1791,16 @@ const LibraryMasnaviIndexRoute = LibraryMasnaviIndexRouteImport.update({
   path: '/library/masnavi/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibrarySafarnamehIndexRoute = LibrarySafarnamehIndexRouteImport.update({
+  id: '/library/safarnameh/',
+  path: '/library/safarnameh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibrarySafarnamehNRoute = LibrarySafarnamehNRouteImport.update({
+  id: '/library/safarnameh/$n',
+  path: '/library/safarnameh/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryShamsIndexRoute = LibraryShamsIndexRouteImport.update({
   id: '/library/shams/',
   path: '/library/shams/',
@@ -2286,6 +2298,7 @@ export interface FileRoutesByFullPath {
   '/library/khayyam/foroughi': typeof LibraryKhayyamForoughiRoute
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
+  '/library/safarnameh/$n': typeof LibrarySafarnamehNRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
@@ -2307,6 +2320,7 @@ export interface FileRoutesByFullPath {
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
+  '/library/safarnameh/': typeof LibrarySafarnamehIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
   '/replay/$series/': typeof ReplaySeriesIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
@@ -2617,6 +2631,7 @@ export interface FileRoutesByTo {
   '/library/khayyam/foroughi': typeof LibraryKhayyamForoughiRoute
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
+  '/library/safarnameh/$n': typeof LibrarySafarnamehNRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
@@ -2638,6 +2653,7 @@ export interface FileRoutesByTo {
   '/library/khayyam': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi': typeof LibraryMasnaviIndexRoute
+  '/library/safarnameh': typeof LibrarySafarnamehIndexRoute
   '/library/shams': typeof LibraryShamsIndexRoute
   '/replay/$series': typeof ReplaySeriesIndexRoute
   '/shahnameh/character': typeof ShahnamehCharacterIndexRoute
@@ -2951,6 +2967,7 @@ export interface FileRoutesById {
   '/library/khayyam/foroughi': typeof LibraryKhayyamForoughiRoute
   '/library/khayyam/rubaiyat': typeof LibraryKhayyamRubaiyatRoute
   '/library/mantiq-al-tayr/$section': typeof LibraryMantiqAlTayrSectionRoute
+  '/library/safarnameh/$n': typeof LibrarySafarnamehNRoute
   '/passport/s/$n': typeof PassportSNRoute
   '/seen/map/$code': typeof SeenMapCodeRoute
   '/shahnameh/character/$slug': typeof ShahnamehCharacterSlugRoute
@@ -2972,6 +2989,7 @@ export interface FileRoutesById {
   '/library/khayyam/': typeof LibraryKhayyamIndexRoute
   '/library/mantiq-al-tayr/': typeof LibraryMantiqAlTayrIndexRoute
   '/library/masnavi/': typeof LibraryMasnaviIndexRoute
+  '/library/safarnameh/': typeof LibrarySafarnamehIndexRoute
   '/library/shams/': typeof LibraryShamsIndexRoute
   '/replay/$series/': typeof ReplaySeriesIndexRoute
   '/shahnameh/character/': typeof ShahnamehCharacterIndexRoute
@@ -3286,6 +3304,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/foroughi'
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
+    | '/library/safarnameh/$n'
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/shahnameh/character/$slug'
@@ -3307,6 +3326,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
+    | '/library/safarnameh/'
     | '/library/shams/'
     | '/replay/$series/'
     | '/shahnameh/character/'
@@ -3617,6 +3637,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/foroughi'
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
+    | '/library/safarnameh/$n'
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/shahnameh/character/$slug'
@@ -3638,6 +3659,7 @@ export interface FileRouteTypes {
     | '/library/khayyam'
     | '/library/mantiq-al-tayr'
     | '/library/masnavi'
+    | '/library/safarnameh'
     | '/library/shams'
     | '/replay/$series'
     | '/shahnameh/character'
@@ -3950,6 +3972,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/foroughi'
     | '/library/khayyam/rubaiyat'
     | '/library/mantiq-al-tayr/$section'
+    | '/library/safarnameh/$n'
     | '/passport/s/$n'
     | '/seen/map/$code'
     | '/shahnameh/character/$slug'
@@ -3971,6 +3994,7 @@ export interface FileRouteTypes {
     | '/library/khayyam/'
     | '/library/mantiq-al-tayr/'
     | '/library/masnavi/'
+    | '/library/safarnameh/'
     | '/library/shams/'
     | '/replay/$series/'
     | '/shahnameh/character/'
@@ -4263,6 +4287,7 @@ export interface RootRouteChildren {
   LibraryKhayyamForoughiRoute: typeof LibraryKhayyamForoughiRoute
   LibraryKhayyamRubaiyatRoute: typeof LibraryKhayyamRubaiyatRoute
   LibraryMantiqAlTayrSectionRoute: typeof LibraryMantiqAlTayrSectionRoute
+  LibrarySafarnamehNRoute: typeof LibrarySafarnamehNRoute
   PassportSNRoute: typeof PassportSNRoute
   SeenMapCodeRoute: typeof SeenMapCodeRoute
   ShahnamehCharacterSlugRoute: typeof ShahnamehCharacterSlugRoute
@@ -4284,6 +4309,7 @@ export interface RootRouteChildren {
   LibraryKhayyamIndexRoute: typeof LibraryKhayyamIndexRoute
   LibraryMantiqAlTayrIndexRoute: typeof LibraryMantiqAlTayrIndexRoute
   LibraryMasnaviIndexRoute: typeof LibraryMasnaviIndexRoute
+  LibrarySafarnamehIndexRoute: typeof LibrarySafarnamehIndexRoute
   LibraryShamsIndexRoute: typeof LibraryShamsIndexRoute
   ReplaySeriesIndexRoute: typeof ReplaySeriesIndexRoute
   ShahnamehCharacterIndexRoute: typeof ShahnamehCharacterIndexRoute
@@ -6347,6 +6373,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryMasnaviIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/library/safarnameh/': {
+      id: '/library/safarnameh/'
+      path: '/library/safarnameh'
+      fullPath: '/library/safarnameh/'
+      preLoaderRoute: typeof LibrarySafarnamehIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/safarnameh/$n': {
+      id: '/library/safarnameh/$n'
+      path: '/library/safarnameh/$n'
+      fullPath: '/library/safarnameh/$n'
+      preLoaderRoute: typeof LibrarySafarnamehNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library/shams/': {
       id: '/library/shams/'
       path: '/library/shams'
@@ -6959,6 +6999,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryKhayyamForoughiRoute: LibraryKhayyamForoughiRoute,
   LibraryKhayyamRubaiyatRoute: LibraryKhayyamRubaiyatRoute,
   LibraryMantiqAlTayrSectionRoute: LibraryMantiqAlTayrSectionRoute,
+  LibrarySafarnamehNRoute: LibrarySafarnamehNRoute,
   PassportSNRoute: PassportSNRoute,
   SeenMapCodeRoute: SeenMapCodeRoute,
   ShahnamehCharacterSlugRoute: ShahnamehCharacterSlugRoute,
@@ -6980,6 +7021,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryKhayyamIndexRoute: LibraryKhayyamIndexRoute,
   LibraryMantiqAlTayrIndexRoute: LibraryMantiqAlTayrIndexRoute,
   LibraryMasnaviIndexRoute: LibraryMasnaviIndexRoute,
+  LibrarySafarnamehIndexRoute: LibrarySafarnamehIndexRoute,
   LibraryShamsIndexRoute: LibraryShamsIndexRoute,
   ReplaySeriesIndexRoute: ReplaySeriesIndexRoute,
   ShahnamehCharacterIndexRoute: ShahnamehCharacterIndexRoute,

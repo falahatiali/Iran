@@ -26,6 +26,7 @@ export const FUNNELS: Record<string, Funnel> = {
   rasti: { label: 'راستش را بگو', path: ['open', 'check', 'open-entry', 'share'] },
   'rights-ledger': { label: 'دفتر حق', path: ['open', 'filter'] },
   qabaleh: { label: 'قباله‌خانه', path: ['open', 'open-case', 'case'] },
+  'safarnameh-book': { label: 'سفرنامهٔ ناصرخسرو (کتاب)', path: ['open', 'begin', 'section', 'place'] },
   'family-scroll': { label: 'طومار خاندان', path: ['open', 'add', 'png'] },
   'ask-elders': { label: 'از خودش بپرس', path: ['open', 'start', 'answer', 'export'] },
   replay: { label: 'نامه می‌رسد', path: ['open', 'start', 'instalment-open', 'share'] },

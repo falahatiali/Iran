@@ -4,7 +4,7 @@ import { offsets, problems } from '../../lib/replay/engine'
 import { SERIES } from './index'
 import { safarnameh } from './safarnameh'
 import { DATED } from './safarnameh.sections'
-import { SAFARNAMEH_TEXT } from './text/safarnameh'
+import { SAFARNAMEH_TEXT } from '../safarnameh/text'
 
 test('every series on the shelf is sound, with a unique id', () => {
   assert.equal(new Set(SERIES.map((s) => s.id)).size, SERIES.length)
