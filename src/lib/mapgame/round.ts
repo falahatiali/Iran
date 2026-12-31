@@ -4,7 +4,12 @@ import { shuffle } from '../play/rng'
 
 export const ROUNDS = 10
 export type RoundKind = 'mix' | 'province' | 'city' | 'county' | 'town' | 'village'
-export interface Question { type: 'province' | 'city' | 'county' | 'town' | 'village'; slug: string }
+export interface Question {
+  type: 'province' | 'city' | 'county' | 'town' | 'village'
+  slug: string
+  /** «مگه داریم؟»: an invented name is asked; `slug` (a real place) only says which part of the map is shown */
+  fake?: string
+}
 
 /** `n` cities, easy first: from the 20 largest, from the next 30, then from the rest */
 function pickCities(cities: readonly string[], n: number, random: () => number): string[] {
@@ -25,4 +30,12 @@ export function makeRound(kind: RoundKind, provinces: readonly string[], cities:
   const c: Question[] = pickCities(cities, nCity, random).map((slug) => ({ type: 'city', slug }))
   if (kind !== 'mix') return kind === 'city' ? c : p
   return p.flatMap((q, i) => [q, c[i]])
+}
+
+/** «مگه داریم؟»: the same round with `n` of its questions (never the first) asking for a place that does not exist */
+export function withFakes(round: readonly Question[], fakes: readonly string[], n: number, random: () => number = Math.random): Question[] {
+  const names = shuffle(fakes, random)
+  const at = new Set(shuffle(round.map((_, i) => i).slice(1), random).slice(0, Math.min(n, names.length)))
+  let k = 0
+  return round.map((q, i) => (at.has(i) ? { ...q, fake: names[k++] } : q))
 }
