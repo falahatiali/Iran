@@ -213,6 +213,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'پیشنهاد اصلاح خطا گزارش اشتباه تصحیح contribute correction',
   },
   {
+    key: 'between', searchable: true,
+    fa: { path: '/between', label: 'میان من و تو', sub: 'وسطِ راهِ دو شهر و نزدیک‌ترین شهر به آن' },
+    keywords: 'میان من و تو وسط راه نقطه میانه فاصله دو شهر فاصله هوایی کیلومتر نیمه راه کجا ببینیم قرار وسط بین دو شهر midpoint distance between two cities',
+  },
+  {
     key: 'weddings', searchable: true,
     fa: { path: '/weddings', label: 'عروسی در هفت اقلیم', sub: 'رسم‌های عروسی ناحیه به ناحیه، هر رسم با منبع' },
     keywords: 'عروسی ازدواج رسم‌های عروسی خواستگاری عقد حنابندان جهیزیه حجله پاگشا پاتختی شیربها بله‌بران رخت‌بران عروس داماد سفرهٔ عقد آینه شمعدان شیراز گیلان کردستان خراسان بلوچستان اصفهان اورازان آیین ازدواج wedding customs marriage',

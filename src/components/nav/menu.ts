@@ -147,6 +147,7 @@ const ME: NavGroup = {
       page('/city'),
       page('/family-scroll'),
       page('/birthday/compare'),
+      page('/between'),
       page('/greeting'),
     ]) },
     { title: 'بازی و هر روز', items: arrange([

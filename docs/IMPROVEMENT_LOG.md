@@ -20,6 +20,10 @@ A running record of substantial product and research work. Older infrastructure 
 - The public table is untouched: practice rounds and endless runs are reported without a score, which the table does not read.
 - Tests: `src/lib/mapgame/thrill.test.ts` (distance, direction, seas and desert, lines, invented names against every list of the game, all rules of the endless game), a table test in `src/server/leaderboard/service.test.ts`, `e2e/mapgame-thrill.spec.ts`. See `docs/mapgame.md`.
 
+## 2026-12-31 — «میان من و تو»
+
+- `/between`: two towns, straight-line distance, midpoint, nearest town; the link carries the pick. See `docs/between.md`.
+
 ## 2026-12-31 — «عروسی در هفت اقلیم»
 
 - `/weddings` and one page per region (Shiraz, Isfahan, Kurdistan, Khorasan, Gilan, Baluchistan, Owrazan), customs by stage, a two-region comparison. Each custom carries a source label, a link and a locator; only written sources (three Iranica articles) today; gaps and the thin Baluch entry are stated. See `docs/weddings.md`.

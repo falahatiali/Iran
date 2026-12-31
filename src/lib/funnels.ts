@@ -27,6 +27,7 @@ export const FUNNELS: Record<string, Funnel> = {
   'rights-ledger': { label: 'دفتر حق', path: ['open', 'filter'] },
   qabaleh: { label: 'قباله‌خانه', path: ['open', 'open-case', 'case'] },
   house: { label: 'خانه و حریم', path: ['open', 'walk'] },
+  between: { label: 'میان من و تو', path: ['open', 'made'] },
   weddings: { label: 'عروسی در هفت اقلیم', path: ['open', 'region', 'compare'] },
   'safarnameh-book': { label: 'سفرنامهٔ ناصرخسرو (کتاب)', path: ['open', 'begin', 'section', 'place'] },
   'family-scroll': { label: 'طومار خاندان', path: ['open', 'add', 'png'] },

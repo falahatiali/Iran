@@ -1,0 +1,10 @@
+.bt-root { max-width: 46rem; margin-inline: auto; padding: 0 1rem 5rem; line-height: 2; }
+.bt-hero { text-align: center; padding: 2.5rem 0 1rem; }
+.bt-hero h1 { margin-top: .4rem; font-size: clamp(1.4rem, 4.6vw, 2.1rem); font-weight: 900; line-height: 1.7; color: var(--color-gold-bright); }
+.bt-hero > p:not(.cn-kicker) { color: rgb(246 239 225 / .8); }
+.bt-slots { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .bt-slots { grid-template-columns: 1fr 1fr; } }
+.bt-result { margin-top: 1.5rem; padding: 1rem 1.2rem; background: rgb(246 239 225 / .07); border: 1px solid rgb(217 180 90 / .4); border-radius: .9rem; }
+.bt-result h2 { font-size: 1.2rem; font-weight: 900; color: var(--color-gold-bright); }
+.bt-result a { color: var(--color-turquoise-soft); text-underline-offset: 3px; }
+.bt-fine, .bt-note { font-size: .84rem; color: rgb(246 239 225 / .68); }

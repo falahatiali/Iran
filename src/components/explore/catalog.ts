@@ -132,6 +132,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     id: 'play', title: 'بازی و ابزار', blurb: 'بازی، آزمون و راهنما، همه از داده‌های خود سایت.',
     links: [
       { href: '/seen', label: 'چند درصد ایران را دیده‌ای؟', hint: 'نقشهٔ استان‌هایی که رفته‌ای' },
+      { href: '/between', label: 'میان من و تو', hint: 'وسطِ راهِ دو شهر و نزدیک‌ترین شهر به آن' },
       { href: '/corners', label: 'چهار گوشهٔ من', hint: 'زادگاه چهار پدربزرگ و مادربزرگت روی نقشه' },
       { href: '/rasti', label: 'راستش را بگو', hint: 'این جملهٔ مشهور واقعاً از کیست؟' },
       { href: '/khat-khan', label: 'خط‌خوان', hint: 'روزی یک خط از نسخهٔ خطی قدیمی را بخوان' },

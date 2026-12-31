@@ -20,6 +20,7 @@ import { Route as AskEldersRouteImport } from './routes/ask-elders'
 import { Route as AstronomyRouteImport } from './routes/astronomy'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as BattlesRouteImport } from './routes/battles'
+import { Route as BetweenRouteImport } from './routes/between'
 import { Route as ChaparRouteImport } from './routes/chapar'
 import { Route as ChistanRouteImport } from './routes/chistan'
 import { Route as ClassroomRouteImport } from './routes/classroom'
@@ -399,6 +400,11 @@ const AtlasRoute = AtlasRouteImport.update({
 const BattlesRoute = BattlesRouteImport.update({
   id: '/battles',
   path: '/battles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BetweenRoute = BetweenRouteImport.update({
+  id: '/between',
+  path: '/between',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChaparRoute = ChaparRouteImport.update({
@@ -2054,6 +2060,7 @@ export interface FileRoutesByFullPath {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/between': typeof BetweenRoute
   '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -2390,6 +2397,7 @@ export interface FileRoutesByTo {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/between': typeof BetweenRoute
   '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -2729,6 +2737,7 @@ export interface FileRoutesById {
   '/astronomy': typeof AstronomyRoute
   '/atlas': typeof AtlasRoute
   '/battles': typeof BattlesRoute
+  '/between': typeof BetweenRoute
   '/chapar': typeof ChaparRoute
   '/chistan': typeof ChistanRoute
   '/classroom': typeof ClassroomRoute
@@ -3069,6 +3078,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/between'
     | '/chapar'
     | '/chistan'
     | '/classroom'
@@ -3405,6 +3415,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/between'
     | '/chapar'
     | '/chistan'
     | '/classroom'
@@ -3743,6 +3754,7 @@ export interface FileRouteTypes {
     | '/astronomy'
     | '/atlas'
     | '/battles'
+    | '/between'
     | '/chapar'
     | '/chistan'
     | '/classroom'
@@ -4082,6 +4094,7 @@ export interface RootRouteChildren {
   AstronomyRoute: typeof AstronomyRoute
   AtlasRoute: typeof AtlasRoute
   BattlesRoute: typeof BattlesRoute
+  BetweenRoute: typeof BetweenRoute
   ChaparRoute: typeof ChaparRoute
   ChistanRoute: typeof ChistanRoute
   ClassroomRoute: typeof ClassroomRoute
@@ -4464,6 +4477,13 @@ declare module '@tanstack/react-router' {
       path: '/battles'
       fullPath: '/battles'
       preLoaderRoute: typeof BattlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/between': {
+      id: '/between'
+      path: '/between'
+      fullPath: '/between'
+      preLoaderRoute: typeof BetweenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chapar': {
@@ -6818,6 +6838,7 @@ const rootRouteChildren: RootRouteChildren = {
   AstronomyRoute: AstronomyRoute,
   AtlasRoute: AtlasRoute,
   BattlesRoute: BattlesRoute,
+  BetweenRoute: BetweenRoute,
   ChaparRoute: ChaparRoute,
   ChistanRoute: ChistanRoute,
   ClassroomRoute: ClassroomRoute,
