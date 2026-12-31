@@ -160,6 +160,7 @@ const ME: NavGroup = {
       page('/calendar'),
       page('/today/daftar'),
       page('/abjad'),
+      page('/name-poem'),
     ]) },
   ],
 }

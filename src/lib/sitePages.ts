@@ -213,6 +213,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'پیشنهاد اصلاح خطا گزارش اشتباه تصحیح contribute correction',
   },
   {
+    key: 'name-poem', searchable: true,
+    fa: { path: '/name-poem', label: 'شعر پنهان در نام تو', sub: 'برای هر حرف نامت، آغاز غزلی از حافظ' },
+    keywords: 'شعر پنهان نام تو شعر نام اکروستیک حافظ غزل حرف اول نام من در شعر حافظ نام شعر نامم حافظ acrostic name poem hafez',
+  },
+  {
     key: 'abjad', searchable: true,
     fa: { path: '/abjad', label: 'ابجدیار', sub: 'ارزش عددی نام و مصراع در حساب ابجد' },
     keywords: 'ابجد حساب ابجد حساب جمل جمّل ابجدیار ارزش حروف عدد نام مادّه تاریخ ماده تاریخ تاریخ سروده معما حروف ابجد abjad gematria chronogram',

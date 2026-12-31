@@ -51,6 +51,7 @@ import { Route as LuminariesRouteImport } from './routes/luminaries'
 import { Route as MapgameRouteImport } from './routes/mapgame'
 import { Route as MeRouteImport } from './routes/me'
 import { Route as MusicRouteImport } from './routes/music'
+import { Route as NamePoemRouteImport } from './routes/name-poem'
 import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as PocketRouteImport } from './routes/pocket'
@@ -556,6 +557,11 @@ const MeRoute = MeRouteImport.update({
 const MusicRoute = MusicRouteImport.update({
   id: '/music',
   path: '/music',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NamePoemRoute = NamePoemRouteImport.update({
+  id: '/name-poem',
+  path: '/name-poem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotebookRoute = NotebookRouteImport.update({
@@ -2097,6 +2103,7 @@ export interface FileRoutesByFullPath {
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
+  '/name-poem': typeof NamePoemRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -2435,6 +2442,7 @@ export interface FileRoutesByTo {
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
+  '/name-poem': typeof NamePoemRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -2776,6 +2784,7 @@ export interface FileRoutesById {
   '/mapgame': typeof MapgameRoute
   '/me': typeof MeRoute
   '/music': typeof MusicRoute
+  '/name-poem': typeof NamePoemRoute
   '/notebook': typeof NotebookRoute
   '/order': typeof OrderRoute
   '/pocket': typeof PocketRoute
@@ -3118,6 +3127,7 @@ export interface FileRouteTypes {
     | '/mapgame'
     | '/me'
     | '/music'
+    | '/name-poem'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -3456,6 +3466,7 @@ export interface FileRouteTypes {
     | '/mapgame'
     | '/me'
     | '/music'
+    | '/name-poem'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -3796,6 +3807,7 @@ export interface FileRouteTypes {
     | '/mapgame'
     | '/me'
     | '/music'
+    | '/name-poem'
     | '/notebook'
     | '/order'
     | '/pocket'
@@ -4137,6 +4149,7 @@ export interface RootRouteChildren {
   MapgameRoute: typeof MapgameRoute
   MeRoute: typeof MeRoute
   MusicRoute: typeof MusicRoute
+  NamePoemRoute: typeof NamePoemRoute
   NotebookRoute: typeof NotebookRoute
   OrderRoute: typeof OrderRoute
   PocketRoute: typeof PocketRoute
@@ -4707,6 +4720,13 @@ declare module '@tanstack/react-router' {
       path: '/music'
       fullPath: '/music'
       preLoaderRoute: typeof MusicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/name-poem': {
+      id: '/name-poem'
+      path: '/name-poem'
+      fullPath: '/name-poem'
+      preLoaderRoute: typeof NamePoemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notebook': {
@@ -6889,6 +6909,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapgameRoute: MapgameRoute,
   MeRoute: MeRoute,
   MusicRoute: MusicRoute,
+  NamePoemRoute: NamePoemRoute,
   NotebookRoute: NotebookRoute,
   OrderRoute: OrderRoute,
   PocketRoute: PocketRoute,

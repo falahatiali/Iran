@@ -14,6 +14,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/chistan', label: 'چیستان تاریخ', hint: 'هر روز یک معما: «من کیستم؟»' },
       { href: '/quiz', label: 'آزمونک روز', hint: 'یک پرسش کوتاه هر روز' },
       { href: '/festivals', label: 'جشن‌های ایرانی', hint: 'از نوروز تا سده' },
+      { href: '/name-poem', label: 'شعر پنهان در نام تو', hint: 'برای هر حرف نامت، آغاز غزلی از حافظ' },
       { href: '/abjad', label: 'ابجدیار', hint: 'نامت در حساب ابجد چند می‌شود؟ مادّه‌تاریخ را بسنج' },
       { href: '/weddings', label: 'عروسی در هفت اقلیم', hint: 'از خواستگاری تا پاگشا، هر رسم با برچسب منبع' },
       { href: '/greeting', label: 'کارت تبریک یلدا و نوروز', hint: 'با بیت حافظ و نام خودت' },
