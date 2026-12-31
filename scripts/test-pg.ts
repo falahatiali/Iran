@@ -20,7 +20,7 @@ await sweep()
 const files = process.argv.slice(2)
 const run = spawnSync('npx', ['tsx', '--test', '--test-concurrency=4', ...(files.length ? files : ['src/server/**/*.test.ts'])], { stdio: 'inherit', env: { ...process.env, TEST_PG_URL: url } })
 // second pass: the suites that hold a `Store` themselves, on PostgreSQL
-const STORES = ['src/server/arena/*.test.ts', 'src/server/cup/*.test.ts', 'src/server/duel/*.test.ts', 'src/server/games/*.test.ts', 'src/server/campaigns/*.test.ts', 'src/server/memorial/*.test.ts']
+const STORES = ['src/server/arena/*.test.ts', 'src/server/cup/*.test.ts', 'src/server/duel/*.test.ts', 'src/server/games/*.test.ts', 'src/server/campaigns/*.test.ts', 'src/server/memorial/*.test.ts', 'src/server/arash/*.test.ts']
 const second = files.length ? { status: 0 } : spawnSync('npx', ['tsx', '--test', '--test-concurrency=4', ...STORES], { stdio: 'inherit', env: { ...process.env, TEST_PG_URL: url, TEST_PG_STORES: '1' } })
 console.log(`dropped ${await sweep()} test schemas`)
 process.exit(run.status || second.status || 0)

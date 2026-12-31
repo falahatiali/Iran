@@ -10,6 +10,7 @@ export const GAME_SLUGS = [
   'quiz',
   'order',
   'mapgame',
+  'arash',
 ] as const
 
 export type GameSlug = (typeof GAME_SLUGS)[number]
@@ -47,6 +48,7 @@ export const GAMES_CATALOG: readonly GameCatalogEntry[] = [
   { id: 'quiz', name: 'آزمونک روز', href: '/quiz', category: 'daily', color: '#a78bfa' },
   { id: 'order', name: 'ردیف‌کن', href: '/order', category: 'daily', color: '#f472b6' },
   { id: 'mapgame', name: 'نقشه‌بازی', href: '/mapgame', category: 'daily', color: '#94a3b8' },
+  { id: 'arash', name: 'آرش کمانگیر', href: '/games/arash', category: 'adventure', color: '#e07c5a' },
 ]
 
 export const GAME_BY_ID: Readonly<Record<GameSlug, GameCatalogEntry>> = Object.fromEntries(
@@ -98,6 +100,7 @@ export function emptyPublicGameStats(): PublicGameStats {
     quiz: 0,
     order: 0,
     mapgame: 0,
+    arash: 0,
   }
 }
 

@@ -12,6 +12,7 @@ interface Game { id: GameSlug; to: string; name: string; tag: string; text: stri
 
 /** Order matters: the newest two-player games first, then the long road and daily puzzles. */
 export const HUB_GAMES: readonly Game[] = [
+  { id: 'arash', to: '/games/arash', name: 'آرش کمانگیر', tag: 'تازه · یک نفره', text: 'بر بارو بایست، کمان بکش و از مردمِ پشت دیوار نگهبانی کن؛ جانی که نگه می‌داری، تیرِ مرز را دورتر می‌برد.', hue: 'garnet' },
   { id: 'moshaereh', to: '/games/moshaereh', name: 'مشاعرهٔ زنده', tag: 'تازه · دو نفره و با ربات', text: 'از گنجینهٔ بیش از ۱۸ هزار بیتِ حافظ، شاهنامه و خیام: با لینک دعوت با دوستت مشاعره کن یا با ربات بنشین و کارت اشتراک بگیر.', hue: 'lapis' },
   { id: 'dooz', to: '/games/dooz', name: 'دوز دوازده‌سنگه', tag: 'تازه · دو نفره و با ربات', text: 'بازی کهنِ ۲۴ گره با خط‌های مورب و پروازِ سه سنگ: فوری با ربات بازی کن یا لینک دعوت برای دوستت بفرست.', hue: 'turq' },
   { id: 'ganjnameh', to: '/ganjnameh', name: 'گنج‌نامه', tag: 'معما · هفت خان', text: 'از درِ خانه‌ات تا دل کوهِ الوند: چهل‌ونه ایستگاه و معماهایی که برای هر مسافر تازه ساخته می‌شود.', hue: 'gold' },

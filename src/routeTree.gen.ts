@@ -278,6 +278,7 @@ import { Route as EnKingSlugRouteImport } from './routes/en/king/$slug'
 import { Route as EnPlaceSlugRouteImport } from './routes/en/place/$slug'
 import { Route as EventDey1404IndexRouteImport } from './routes/event/dey-1404/index'
 import { Route as EventDey1404ProvinceRouteImport } from './routes/event/dey-1404/$province'
+import { Route as GamesArashIndexRouteImport } from './routes/games/arash/index'
 import { Route as GamesDoozIndexRouteImport } from './routes/games/dooz/index'
 import { Route as GamesDoozCodeRouteImport } from './routes/games/dooz/$code'
 import { Route as GamesMoshaerehIndexRouteImport } from './routes/games/moshaereh/index'
@@ -1695,6 +1696,11 @@ const EventDey1404ProvinceRoute = EventDey1404ProvinceRouteImport.update({
   path: '/event/dey-1404/$province',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesArashIndexRoute = GamesArashIndexRouteImport.update({
+  id: '/games/arash/',
+  path: '/games/arash/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesDoozIndexRoute = GamesDoozIndexRouteImport.update({
   id: '/games/dooz/',
   path: '/games/dooz/',
@@ -2351,6 +2357,7 @@ export interface FileRoutesByFullPath {
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/arash/': typeof GamesArashIndexRoute
   '/games/dooz/': typeof GamesDoozIndexRoute
   '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
@@ -2690,6 +2697,7 @@ export interface FileRoutesByTo {
   '/account/google': typeof AccountGoogleIndexRoute
   '/city/$slug': typeof CitySlugIndexRoute
   '/event/dey-1404': typeof EventDey1404IndexRoute
+  '/games/arash': typeof GamesArashIndexRoute
   '/games/dooz': typeof GamesDoozIndexRoute
   '/games/moshaereh': typeof GamesMoshaerehIndexRoute
   '/games/nard': typeof GamesNardIndexRoute
@@ -3032,6 +3040,7 @@ export interface FileRoutesById {
   '/account/google/': typeof AccountGoogleIndexRoute
   '/city/$slug/': typeof CitySlugIndexRoute
   '/event/dey-1404/': typeof EventDey1404IndexRoute
+  '/games/arash/': typeof GamesArashIndexRoute
   '/games/dooz/': typeof GamesDoozIndexRoute
   '/games/moshaereh/': typeof GamesMoshaerehIndexRoute
   '/games/nard/': typeof GamesNardIndexRoute
@@ -3375,6 +3384,7 @@ export interface FileRouteTypes {
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/arash/'
     | '/games/dooz/'
     | '/games/moshaereh/'
     | '/games/nard/'
@@ -3714,6 +3724,7 @@ export interface FileRouteTypes {
     | '/account/google'
     | '/city/$slug'
     | '/event/dey-1404'
+    | '/games/arash'
     | '/games/dooz'
     | '/games/moshaereh'
     | '/games/nard'
@@ -4055,6 +4066,7 @@ export interface FileRouteTypes {
     | '/account/google/'
     | '/city/$slug/'
     | '/event/dey-1404/'
+    | '/games/arash/'
     | '/games/dooz/'
     | '/games/moshaereh/'
     | '/games/nard/'
@@ -4376,6 +4388,7 @@ export interface RootRouteChildren {
   AccountGoogleIndexRoute: typeof AccountGoogleIndexRoute
   CitySlugIndexRoute: typeof CitySlugIndexRoute
   EventDey1404IndexRoute: typeof EventDey1404IndexRoute
+  GamesArashIndexRoute: typeof GamesArashIndexRoute
   GamesDoozIndexRoute: typeof GamesDoozIndexRoute
   GamesMoshaerehIndexRoute: typeof GamesMoshaerehIndexRoute
   GamesNardIndexRoute: typeof GamesNardIndexRoute
@@ -6311,6 +6324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventDey1404ProvinceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/arash/': {
+      id: '/games/arash/'
+      path: '/games/arash'
+      fullPath: '/games/arash/'
+      preLoaderRoute: typeof GamesArashIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/dooz/': {
       id: '/games/dooz/'
       path: '/games/dooz'
@@ -7136,6 +7156,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountGoogleIndexRoute: AccountGoogleIndexRoute,
   CitySlugIndexRoute: CitySlugIndexRoute,
   EventDey1404IndexRoute: EventDey1404IndexRoute,
+  GamesArashIndexRoute: GamesArashIndexRoute,
   GamesDoozIndexRoute: GamesDoozIndexRoute,
   GamesMoshaerehIndexRoute: GamesMoshaerehIndexRoute,
   GamesNardIndexRoute: GamesNardIndexRoute,

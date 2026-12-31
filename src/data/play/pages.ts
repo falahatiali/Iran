@@ -10,6 +10,8 @@ export const PLAY_PAGES: readonly PlayPage[] = [
     keywords: 'مشاعره مشاعره زنده شعر بازی شعر حافظ شاهنامه فردوسی خیام دو نفره آنلاین moshaereh poetry game' },
   { key: 'dooz', path: '/games/dooz', label: 'دوز دوازده‌سنگه', sub: 'بازی کهنِ ۲۴ گره با خط‌های مورب: آنلاین با دوست از راه لینک، حریف تصادفی یا ربات در ۳ سطح',
     keywords: 'دوز دوز دوازده سنگه دوازده سنگه بازی کهن تخت جمشید دو نفره آنلاین twelve mens morris dooz board game' },
+  { key: 'arash', path: '/games/arash', label: 'آرش کمانگیر', sub: 'بازی تیراندازی و دفاع از بارو: از مردمِ پشت دیوار نگهبانی کن و در پایان تیرِ مرز را رها کن',
+    keywords: 'آرش کمانگیر آرش بازی تیراندازی کمان تیر دفاع بارو دماوند مرز arash kamangir archer game bow defense' },
   { key: 'ganjnameh', path: '/ganjnameh', label: 'گنج‌نامه', sub: 'بازی معما: از درِ خانه تا دل کوه، هفت خان و معماهایی که برای هر مسافر جدا ساخته می‌شود',
     keywords: 'گنج نامه گنجنامه بازی معما نقشه گنج هفت خان الوند چیستان منطق رمز treasure map puzzle game ganjnameh riddle' },
   { key: 'records', path: '/records', label: 'رکوردها', sub: 'درازترین پادشاهی‌ها، بلندعمرترین دودمان‌ها و پرحادثه‌ترین سده‌ها، از داده‌های خود سایت',

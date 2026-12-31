@@ -11,6 +11,7 @@ const chrome = process.env.E2E_CHROME_PATH ? { launchOptions: { executablePath: 
 const DESKTOP_ONLY_SPECS = [
   'admin-users.spec.ts',
   'agora.spec.ts',
+  'arash.spec.ts',
   'atlas.spec.ts',
   'birthday.spec.ts',
   'caravan-account.spec.ts',

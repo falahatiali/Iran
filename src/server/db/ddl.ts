@@ -31,3 +31,29 @@ export function statementsFor(m: Migration, dialect: 'sqlite' | 'pgsql'): string
   if (m.pgOnly) return own
   return [...splitStatements(m.up).flatMap((s) => { const t = toPostgres(s); return t ? [t] : [] }), ...own]
 }
+
+/* ---- the fields every record shares (docs/database.md), for a table made after c0037 ----
+ *   id, uuid, created_at, updated_at, deleted_at
+ * `uuid` is filled by the database, `updated_at` is kept by the database, `deleted_at` is for soft deletion.
+ * `columns` is the table's own part in the plain SQL SQLite reads; `lean` leaves out uuid and deleted_at for a table
+ * that is a payload or a cache of other rows. Every statement can be run twice. */
+export const SQLITE_UUID = "lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-' || substr('89ab', 1 + (abs(random()) % 4), 1) || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6)))"
+export const SQLITE_NOW = "CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)"
+
+export interface RecordTable { name: string; columns: string; /** table constraints, such as `UNIQUE (a, b)` */ constraints?: string[]; indexes?: string[]; lean?: boolean }
+
+export function recordTables(version: string, tables: RecordTable[]): Migration {
+  const up: string[] = [], pg: string[] = []
+  for (const t of tables) {
+    const n = t.name
+    const create = `CREATE TABLE IF NOT EXISTS ${n} (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n${t.lean ? '' : '  uuid TEXT,\n'}  ${t.columns.trim()},\n  created_at INTEGER NOT NULL,\n  updated_at INTEGER NOT NULL DEFAULT 0${t.lean ? '' : ',\n  deleted_at INTEGER'}${(t.constraints ?? []).map((c) => `,\n  ${c}`).join('')}\n)`
+    const indexes = [...(t.lean ? [] : [`CREATE UNIQUE INDEX IF NOT EXISTS ${n}_uuid ON ${n} (uuid)`]), ...(t.indexes ?? [])]
+    up.push(create, ...indexes,
+      `CREATE TRIGGER IF NOT EXISTS ${n}_stamp_new AFTER INSERT ON ${n} WHEN NEW.updated_at = 0 BEGIN UPDATE ${n} SET updated_at = NEW.created_at WHERE id = NEW.id; END`,
+      `CREATE TRIGGER IF NOT EXISTS ${n}_stamp AFTER UPDATE ON ${n} WHEN NEW.updated_at = OLD.updated_at${t.lean ? '' : ' AND NEW.uuid IS OLD.uuid'} BEGIN UPDATE ${n} SET updated_at = ${SQLITE_NOW} WHERE id = NEW.id; END`)
+    if (!t.lean) up.push(`CREATE TRIGGER IF NOT EXISTS ${n}_uuid_new AFTER INSERT ON ${n} WHEN NEW.uuid IS NULL BEGIN UPDATE ${n} SET uuid = ${SQLITE_UUID} WHERE id = NEW.id; END`)
+    pg.push(toPostgres(create)!.replace('uuid TEXT,', 'uuid UUID NOT NULL DEFAULT gen_random_uuid(),'), ...indexes,
+      `CREATE OR REPLACE TRIGGER ${n}_stamp BEFORE INSERT OR UPDATE ON ${n} FOR EACH ROW EXECUTE FUNCTION stamp_row()`)
+  }
+  return { version, up: up.join(';\n'), pgOnly: true, pg }
+}

@@ -1,6 +1,7 @@
 /* Versioned schema for the comments database. Append new entries; never edit an applied one.
  * Kept in code (not .sql files) so the bundled server carries it without extra files in the image. */
-import type { Migration } from '../../../db/ddl'
+import { SQLITE_NOW, SQLITE_UUID, type Migration } from '../../../db/ddl'
+import { arashMigration } from '../../../db/arashSchema'
 
 /* The fields every record shares. `id` and `created_at` were there from the start; this adds the other two:
  *   uuid        a name for the row that no engine hands out, so it stays the same in any database it is moved to
@@ -13,8 +14,6 @@ const WITH_UPDATED: Record<string, string> = {
   users: 'created_at', comments: 'COALESCE(edited_at, created_at)',
   contributions: 'COALESCE(decided_at, created_at)', retention_subscriptions: 'created_at',
 }
-const SQLITE_UUID = "lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-' || substr('89ab', 1 + (abs(random()) % 4), 1) || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6)))"
-const SQLITE_NOW = "CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER)"
 function commonColumns(): Migration {
   const up: string[] = []
   const pg: string[] = [
@@ -1036,4 +1035,5 @@ CREATE INDEX IF NOT EXISTS idx_invites_inviter ON invites (inviter_id)`,
   PRIMARY KEY (user_id, series)
 )`,
   },
+  arashMigration(),
 ]

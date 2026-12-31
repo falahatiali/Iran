@@ -51,6 +51,7 @@ export const FUNNELS: Record<string, Funnel> = {
   caravan: { label: 'کاروان در صفحه‌ها', path: ['join', 'arrive', 'next', 'road-end'] },
   mapgame: { label: 'نقشه‌بازی', path: ['open', 'start', 'finish'] },
   houses: { label: 'هفت خاندان بزرگ', path: ['open', 'house', 'read-end'] },
+  arash: { label: 'آرش کمانگیر', path: ['open', 'start', 'finish', 'upgrade'] },
 }
 
 const STEP_LABEL: Record<string, string> = {
