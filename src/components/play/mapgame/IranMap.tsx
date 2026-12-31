@@ -45,6 +45,8 @@ interface Props {
   ghosts?: ReadonlySet<string>
   fx?: Fx
   veil?: Veil
+  /** «ایرانِ من»: provinces (by slug) and counties (by id) coloured by level */
+  tint?: Readonly<Record<string, 1 | 2 | 3>>
   /** a new number shakes the map once */
   shake?: number
   /** with the point tapped, in map units (none for an answer by keyboard) */
@@ -62,7 +64,7 @@ interface Props {
 const { width: W, height: H } = PROVINCE_MAP
 const SHAPES = provinces.filter((p) => PROVINCE_SHAPES[p.slug])
 
-export function IranMap({ places, mode, marks, chosen, focus, borders, areas, resetKey, ghosts, fx, veil, shake, onProvince, onPlace, onMiss, onCrowded, onView, children }: Props) {
+export function IranMap({ places, mode, marks, chosen, focus, borders, areas, resetKey, ghosts, fx, veil, shake, tint, onProvince, onPlace, onMiss, onCrowded, onView, children }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const [view, setView] = useState<View>(() => wholeMap(PROVINCE_MAP))
   const [px, setPx] = useState(600)
@@ -183,7 +185,7 @@ export function IranMap({ places, mode, marks, chosen, focus, borders, areas, re
         {veil?.invisible === 1 && <g className="mg-outline">{SHAPES.map((p) => <path key={p.slug} d={PROVINCE_SHAPES[p.slug].d} />)}</g>}
         {SHAPES.map((p) => (
           <path key={p.slug} className="mg-land" d={PROVINCE_SHAPES[p.slug].d} data-province={p.slug} data-focus={focus === p.slug || undefined} data-state={mode === 'province' ? marks[p.slug] : undefined}
-            data-ghost={(mode === 'province' && !marks[p.slug] && ghosts?.has(p.slug)) || undefined} data-scorched={veil?.scorched.includes(p.slug) || undefined}
+            data-ghost={(mode === 'province' && !marks[p.slug] && ghosts?.has(p.slug)) || undefined} data-scorched={veil?.scorched.includes(p.slug) || undefined} data-tint={tint?.[p.slug]}
             {...(mode === 'province' ? { role: 'button', tabIndex: 0, 'aria-label': p.name, onKeyDown: (e: React.KeyboardEvent) => key(e, () => { if (!veil?.scorched.includes(p.slug)) onProvince(p.slug) }) } : {})} />
         ))}
         {bordered.map((province) => (
@@ -195,7 +197,7 @@ export function IranMap({ places, mode, marks, chosen, focus, borders, areas, re
                 // in a town or village round, the county that holds the answer is lit with it
                 const home = !areas && mode === 'quiz' && shown.some((p) => marks[p.id] === 'right' && distanceOutside(p.x, p.y, d) === 0)
                 return (
-                  <path key={county} className="mg-county" d={d} data-state={areas ? marks[id] : undefined} data-home={home || undefined} data-ghost={(areas && !marks[id] && ghosts?.has(id)) || undefined}
+                  <path key={county} className="mg-county" d={d} data-state={areas ? marks[id] : undefined} data-home={home || undefined} data-ghost={(areas && !marks[id] && ghosts?.has(id)) || undefined} data-tint={tint?.[id]}
                     {...(areas ? { 'data-county': id, role: 'button', tabIndex: 0, 'aria-label': county, onKeyDown: (e: React.KeyboardEvent) => key(e, () => onPlace(id)) } : {})} />
                 )
               })}

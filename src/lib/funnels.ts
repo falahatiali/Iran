@@ -52,6 +52,7 @@ const STEP_LABEL: Record<string, string> = {
   explore: 'گشت روی نقشه', 'city-open': 'باز کردن صفحهٔ شهر',
   sound: 'روشن یا خاموش کردن صدا', fakes: 'گزینهٔ «مگه داریم؟»', 'endless-start': 'آغاز ایرانِ بی‌پایان', 'endless-rule': 'روشن شدن یک قانون', 'endless-boss': 'رسیدن به غول آخر',
   'endless-boss-won': 'بردن غول آخر', 'endless-end': 'پایان ایرانِ بی‌پایان', 'endless-share': 'هم‌رسانی نتیجهٔ بی‌پایان',
+  mine: 'دیدن «ایرانِ من»', strengthen: 'آغاز دور تقویتی', makeup: 'آغاز دور جبرانی', 'friend-open': 'باز کردن پیوند دوست',
   open: 'باز کردن', start: 'آغاز', submit: 'فرستادن', answer: 'پاسخ دادن', finish: 'پایان', result: 'دیدن نتیجه', share: 'هم‌رسانی', enter: 'ورود به مسابقه',
   guess: 'حدس زدن', win: 'برد', reveal: 'گشودن', posted: 'ثبت شد', 'signed-in': 'وارد شد', 'save-image': 'ذخیرهٔ تصویر', 'copy-link': 'رونوشت پیوند',
   'pick-verse': 'گزیدن بیت', 'pick-design': 'گزیدن طرح', 'name-set': 'نوشتن نام', 'first-mark': 'نخستین نشان', 'pick-year': 'گزیدن سال', next: 'برگ بعد',

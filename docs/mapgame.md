@@ -59,7 +59,47 @@ Rules in `src/lib/mapgame/endless.ts` (no screen in them), drawn by `EndlessGame
 - The end screen gives the questions survived, what took the last life, the best run (kept in `localStorage`,
   `ih_mapgame_endless_best`; not on the account) and a result card drawn on a canvas in the browser.
 
+## The end of a round
+
+`RoundEnd.tsx`: the score, the squares of the round, the record of this kind, the places not found at the first tap,
+the nearest goal of «ایرانِ من» («فقط ۳ شهرستان تا کامل شدن فارس») and links to the page of every place asked. Its
+largest button is «اشتباه‌هایم را جبران کنم» when something was missed, else «دوباره».
+
+- The make-up round (`makeupRound` in `src/lib/mapgame/practice.ts`): every missed place, then its nearest
+  neighbours (for a county, town or village: in its own province) until there are ten. It is practice.
+- Records per kind and the coloured map are kept in `localStorage` (`ih_mapgame_mine_v1`), not on the account: an
+  honest copy on the server would need each round checked there and a table on both databases.
+
+## «ایرانِ من»
+
+`src/lib/mapgame/mine.ts` and `MineMap.tsx` (its own chunk). A province or county found at the first tap, in any
+round and in the endless game, is counted: once مفرغ, three times سیم, six times زر. The tab shows x of 31 provinces
+and y of the counties, a province's counties on a tap, and «این بخش را قوی کن»: the provinces found least while one
+is still uncoloured, after that the counties found least in the weakest province. That round is practice.
+
+## One line about a place
+
+`scripts/mapgame-facts.ts` writes `src/data/mapgame/facts.ts` from data the site already holds, nothing written
+anew: for a province the first dated note of its page, else its census figure from the same file; for a big city or
+a county's centre the number of national-heritage records its city page lists, with the name of one of them. A city
+without such a record gets no line, and towns and villages get none. The file is a chunk of its own, fetched after
+the first answer. Run the script again when those data change.
+
+## «ده پرسش امروز» and a friend's round
+
+Both are `seededRound` (five provinces and five big cities drawn from a number): for the day the number is the
+Tehran date (`tehranDaySeed`), so it is the same for everyone with no call to the server. The first result of the
+day is kept in `localStorage` (`ih_mapgame_daily`); later goes say they are practice. The share text is the score and
+ten squares, never a name. There is no percentile: it would need scored rounds checked on the server.
+
+Every mixed round is drawn from a number too, so its end offers a link `/mapgame?c=<number>&r=<ten 0/1>`. Whoever
+opens it plays the same ten questions and sees both results side by side. The result in a link is the sender's word;
+nothing checks it and nothing is stored.
+
+None of these (make-up, strengthening, daily, friend) sends a score, so the public table never counts them.
+
 ## Steps for the admin
 
 Feature `mapgame`: `open`, `start`, `finish`, `explore`, `city-open`, `sound`, `fakes`, `endless-start`,
-`endless-rule`, `endless-boss`, `endless-boss-won`, `endless-end`, `endless-share`. Props are ids and numbers only.
+`endless-rule`, `endless-boss`, `endless-boss-won`, `endless-end`, `endless-share`, `mine`, `strengthen`, `makeup`,
+`friend-open`, `share`. Props are ids and numbers only.

@@ -117,6 +117,24 @@
 .mg-end .mg-share .pl-btn { font-size: .88rem; }
 .mg-again[disabled] { opacity: .5; cursor: default; }
 .mg-intro { margin: 0 0 .6rem; line-height: 2; color: rgb(246 239 225 / .85); }
+/* the end of a round, the line about a place, and «ایرانِ من» */
+.mg-end h3 { margin: .6rem 0 0; font-size: .95rem; font-weight: 800; color: var(--color-gold); }
+.mg-missed { margin: 0; padding-inline-start: 1.2rem; font-size: .95rem; }
+.mg-squares { letter-spacing: .1em; font-size: 1.1rem; }
+.mg-versus span { display: block; letter-spacing: .1em; font-size: .95rem; color: rgb(246 239 225 / .7); }
+.mg-goal { color: var(--color-turquoise-soft, #7fd6cc); font-weight: 800; }
+.mg-pages { margin-block-start: .6rem; font-size: .85rem; color: rgb(246 239 225 / .7); }
+.mg-pages a { color: var(--color-gold-bright); text-decoration: underline; text-underline-offset: .25em; }
+.mg-fact { margin: .3rem 0 0; font-size: .88rem; line-height: 1.9; color: rgb(246 239 225 / .75); }
+.mg-fact::before { content: 'می‌دانستی؟ '; font-weight: 800; color: var(--color-gold); }
+.mg-map .mg-land[data-tint='1'], .mg-map .mg-county[data-tint='1'], .mg-legend [data-tint='1'] { fill: rgb(176 125 72 / .7); background: rgb(176 125 72 / .7); }
+.mg-map .mg-land[data-tint='2'], .mg-map .mg-county[data-tint='2'], .mg-legend [data-tint='2'] { fill: rgb(200 206 216 / .72); background: rgb(200 206 216 / .72); }
+.mg-map .mg-land[data-tint='3'], .mg-map .mg-county[data-tint='3'], .mg-legend [data-tint='3'] { fill: rgb(242 214 139 / .85); background: rgb(242 214 139 / .85); }
+.mg-map .mg-land[data-focus][data-tint] { fill: rgb(31 160 149 / .28); }
+.mg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .5rem; font-size: .8rem; }
+.mg-legend span { padding: .1rem .7rem; border-radius: 999px; color: #14141c; font-weight: 800; }
+.mg-legend small { color: rgb(246 239 225 / .6); }
+.mg-card .pl-btn { margin-inline-start: auto; }
 @media (prefers-reduced-motion: reduce) {
   .mg-land, .mg-county, .mg-flood, .mg-clock i { transition: none; }
   .mg-ripple { display: none; }
