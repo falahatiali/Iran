@@ -78,6 +78,13 @@
 - [دوئل دوستان](https://iiraan.com/duel): پنج پرسش در شصت ثانیه، با دوستانت
 - [چند درصد ایران را دیده‌ای؟](https://iiraan.com/seen): نقشهٔ استان‌هایی که رفته‌ای
 - [چهار گوشهٔ من](https://iiraan.com/corners): زادگاه چهار پدربزرگ و مادربزرگت روی نقشه
+- [دفتر برگ‌های من](https://iiraan.com/today/daftar): برگ‌هایی که خوانده‌ای، روز به روز
+- [دنبال‌شده‌ها](https://iiraan.com/following): سالگردها در تقویم شما
+- [پروندهٔ هفته](https://iiraan.com/weekly): هر هفته یک پرونده؛ اعضا یک هفته زودتر
+- [از راوی بپرس](https://iiraan.com/ask): پاسخ پرسشت از متن‌های خود سایت
+- [دفتر من](https://iiraan.com/notebook): جمله‌های خط‌کشیده و مرور
+- [انجمن](https://iiraan.com/anjoman): پست بنویس، پاسخ بده، بپسند
+- [پیشنهاد اصلاح](https://iiraan.com/contribute): خطایی دیدی؟ با منبع بفرست و نشان بگیر
 - [خانه و حریم](https://iiraan.com/house): گذر چهار نفر از خانهٔ اعیانی حیاط‌دار
 - [سفرنامهٔ ناصرخسرو](https://iiraan.com/library/safarnameh): کتاب کامل با نقشهٔ راه
 - [طومار خاندان](https://iiraan.com/family-scroll): شجره‌نامهٔ خانواده‌ات کنار خط تاریخ ایران
