@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
-    "build": "npm run db:reset && tsx scripts/sitemap.ts && tsx scripts/og.ts && vite build",
+    "build": "npm run db:reset && tsx scripts/menu-fresh.ts && tsx scripts/sitemap.ts && tsx scripts/og.ts && vite build",
     "og": "tsx scripts/og.ts",
     "preview": "vite preview",
     "db:migrate": "tsx scripts/db.ts migrate",

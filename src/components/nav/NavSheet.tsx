@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Shamseh } from '../Ornament'
 import { NavIcon } from './NavIcon'
 import { NavLink } from './NavLink'
-import { isActive, type NavLinkItem, type NavSection } from './menu'
+import { isActive, splitSection, type NavLinkItem, type NavSection } from './menu'
 
 export const SHEET_ID = 'nav-sheet'
 const CLOSE_MS = 200
@@ -28,6 +28,7 @@ export function NavSheet({ title, closeLabel, doors, sections, pathname, onClose
   const box = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
   const [leaving, setLeaving] = useState(false)
+  const [more, setMore] = useState<Record<number, boolean>>({})
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // slide out first, then unmount
@@ -88,9 +89,11 @@ export function NavSheet({ title, closeLabel, doors, sections, pathname, onClose
             <section key={s.title ?? n} className="ih-sheet-sec" aria-labelledby={s.title ? `nav-sheet-s${n}` : undefined} style={{ '--i': n } as CSSProperties}>
               {s.title && <h2 id={`nav-sheet-s${n}`} className="ih-sheet-title">{s.title}</h2>}
               <ul className="ih-sheet-links">
-                {s.items.map((i) => (
-                  <li key={i.href}><NavLink href={i.href} aria-current={here(i.href)} onClick={onClose}>{i.label}</NavLink></li>
-                ))}
+                {splitSection(s).main.map((i) => <li key={i.href}><NavLink href={i.href} aria-current={here(i.href)} onClick={onClose}>{i.label}{i.isNew && <span className="ih-dd-new">تازه</span>}</NavLink></li>)}
+                {splitSection(s).more.length ? (
+                  <li className="ih-sheet-more"><button type="button" aria-expanded={!!more[n]} onClick={() => setMore({ ...more, [n]: !more[n] })}>{more[n] ? 'کمتر' : `بیشتر (${splitSection(s).more.length})`}</button></li>
+                ) : null}
+                {more[n] ? splitSection(s).more.map((i) => <li key={i.href}><NavLink href={i.href} aria-current={here(i.href)} onClick={onClose}>{i.label}{i.isNew && <span className="ih-dd-new">تازه</span>}</NavLink></li>) : null}
               </ul>
             </section>
           ))}

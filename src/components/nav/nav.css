@@ -105,3 +105,7 @@
   .ih-mega .ih-dd-item, .ih-sheet, .ih-sheet-shade, .ih-sheet-sec, .ih-sheet-wrap[data-leaving] .ih-sheet, .ih-sheet-wrap[data-leaving] .ih-sheet-shade { animation: none; }
   .ih-nav .ih-dd-trigger::after, .ih-bottom-item::before, .ih-bottom-item .ih-ico, .ih-mega-all::after { transition: none; }
 }
+
+/* «بیشتر»: what a section keeps behind its first seven choices */
+.ih-dd-more, .ih-sheet-more button { display: block; width: 100%; min-height: 2.75rem; padding: .3rem .8rem; text-align: start; font: inherit; font-size: .85rem; font-weight: 700; color: var(--color-turquoise-soft); background: none; border: 0; cursor: pointer; }
+.ih-dd-more:focus-visible, .ih-sheet-more button:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: -2px; }

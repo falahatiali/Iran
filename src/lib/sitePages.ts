@@ -178,6 +178,41 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'daftar-pages', searchable: true,
+    fa: { path: '/today/daftar', label: 'دفتر برگ‌های من', sub: 'برگ‌هایی که خوانده‌ای، روز به روز' },
+    keywords: 'دفتر برگ خوانده خواندنی‌ها تاریخچه مطالعه my pages read log',
+  },
+  {
+    key: 'following', searchable: true,
+    fa: { path: '/following', label: 'دنبال‌شده‌ها', sub: 'سالگردها در تقویم شما' },
+    keywords: 'دنبال شده سالگرد تقویم دنبال کردن follow anniversaries',
+  },
+  {
+    key: 'weekly', searchable: true,
+    fa: { path: '/weekly', label: 'پروندهٔ هفته', sub: 'هر هفته یک پرونده؛ اعضا یک هفته زودتر' },
+    keywords: 'پرونده هفته هفتگی weekly dossier',
+  },
+  {
+    key: 'ask-narrator', searchable: true,
+    fa: { path: '/ask', label: 'از راوی بپرس', sub: 'پاسخ پرسشت از متن‌های خود سایت' },
+    keywords: 'راوی پرسش بپرس سوال پاسخ ask narrator',
+  },
+  {
+    key: 'notebook', searchable: true,
+    fa: { path: '/notebook', label: 'دفتر من', sub: 'جمله‌های خط‌کشیده و مرور' },
+    keywords: 'دفتر یادداشت خط کشیده هایلایت مرور notebook highlights',
+  },
+  {
+    key: 'anjoman', searchable: true,
+    fa: { path: '/anjoman', label: 'انجمن', sub: 'پست بنویس، پاسخ بده، بپسند' },
+    keywords: 'انجمن گفتگو پست جامعه forum community',
+  },
+  {
+    key: 'contribute', searchable: true,
+    fa: { path: '/contribute', label: 'پیشنهاد اصلاح', sub: 'خطایی دیدی؟ با منبع بفرست و نشان بگیر' },
+    keywords: 'پیشنهاد اصلاح خطا گزارش اشتباه تصحیح contribute correction',
+  },
+  {
     key: 'house', searchable: true,
     fa: { path: '/house', label: 'خانه و حریم', sub: 'گذر چهار نفر از خانهٔ اعیانی حیاط‌دار' },
     keywords: 'خانه حریم اندرونی بیرونی دالان حیاط بادگیر خانه سنتی معماری خانه حیاط دار زنان مردان andarun biruni badgir courtyard house',

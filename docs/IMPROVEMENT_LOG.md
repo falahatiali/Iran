@@ -20,6 +20,13 @@ A running record of substantial product and research work. Older infrastructure 
 - The public table is untouched: practice rounds and endless runs are reported without a score, which the table does not read.
 - Tests: `src/lib/mapgame/thrill.test.ts` (distance, direction, seas and desert, lines, invented names against every list of the game, all rules of the endless game), a table test in `src/server/leaderboard/service.test.ts`, `e2e/mapgame-thrill.spec.ts`. See `docs/mapgame.md`.
 
+## 2026-12-31 — Menus tidied
+
+- A menu section shows seven choices at once; the rest wait behind «بیشتر (N)» (header panels and phone sheet; nothing removed). Fresh pages first, three at most.
+- The «تازه» mark is fed from «تازه‌ها»: `scripts/menu-fresh.ts` (run in `npm run build`) writes `src/data/menuFresh.ts`, measured from the newest entry (5 days); a menu test fails if the committed file is stale.
+- Plainer section names; site search finds every «کاوش» page by name (seven added). Caravanserai scene, admin and home weight untouched. Screenshots `menu-before-*.png`, `menu-after-*.png`.
+
+
 ## 2026-12-31 — «خانه و حریم» (`/house`)
 
 - Four walks through a simplified courtyard-house plan, each step cited to two Iranica articles (andarun, bādgīr); honest label for the plan and a closing paragraph on class and region. See `docs/house.md`.

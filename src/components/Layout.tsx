@@ -10,6 +10,7 @@ import { Shamseh } from './Ornament'
 import { AccountButton } from './account/AccountButton'
 import { NavIcon } from './nav/NavIcon'
 import { Dropdown } from './nav/Dropdown'
+import { MegaSection } from './nav/MegaSection'
 import { NavLink } from './nav/NavLink'
 import { NavSheet, SHEET_ID } from './nav/NavSheet'
 import { activeGroup, FA_BAR, footerColumns, groupItems, isActive, isCurrent, navFor, sheetSections, type NavLinkItem } from './nav/menu'
@@ -70,12 +71,7 @@ export function Header() {
                   {e.sections.map((sec, n) => (
                     <div key={sec.title ?? n} role="group" aria-label={sec.title} className="ih-mega-sec">
                       {sec.title && <p className="ih-mega-title" aria-hidden="true">{sec.title}</p>}
-                      {sec.items.map((i) => (
-                        <NavLink key={i.href} role="menuitem" tabIndex={-1} href={i.href} aria-current={here(i.href)} className="ih-dd-item" onClick={() => setDd(null)}>
-                          <span>{i.label}{i.isNew && <span className="ih-dd-new">{locale === 'en' ? 'new' : 'تازه'}</span>}</span>
-                          {i.hint && <small>{i.hint}</small>}
-                        </NavLink>
-                      ))}
+                      <MegaSection sec={sec} locale={locale} here={here} onGo={() => setDd(null)} />
                     </div>
                   ))}
                 </div>

@@ -94,3 +94,34 @@ test('where am I: a page lights its group, also for page families that are not i
   assert.equal(activeGroup(navFor('en'), '/en/king/darius-i'), 'history')
   assert.equal(activeGroup(navFor('en'), '/en/kingdom'), null)
 })
+
+test('«تازه» is fed from «تازه‌ها»: the committed list is current, and a menu page has the mark exactly when it is on it', async () => {
+  const { freshPaths } = await import('../../lib/menuFresh')
+  const { WHATS_NEW_ENTRIES } = await import('../../data/whatsNew')
+  const { FRESH_PATHS } = await import('../../data/menuFresh')
+  assert.deepEqual([...FRESH_PATHS], freshPaths(WHATS_NEW_ENTRIES), 'data/menuFresh.ts is out of date: run `npx tsx scripts/menu-fresh.ts`')
+  const fresh = new Set(FRESH_PATHS)
+  for (const g of groups('fa')) for (const s of g.sections) for (const i of s.items) assert.equal(!!i.isNew, fresh.has(i.href), i.href)
+})
+test('freshness is measured from the newest entry: five days, no clock', async () => {
+  const { freshPaths } = await import('../../lib/menuFresh')
+  const e = [{ path: '/a', isoDate: '2026-12-31' }, { path: '/b', isoDate: '2026-12-26' }, { path: '/c', isoDate: '2026-12-25' }]
+  assert.deepEqual(freshPaths(e), ['/a', '/b']); assert.deepEqual(freshPaths([]), [])
+})
+test('a section shows seven choices at once; fresh pages sit first (three at most), the rest wait behind «بیشتر», nothing is lost', async () => {
+  const { splitSection, MAIN_VISIBLE } = await import('./menu')
+  assert.equal(MAIN_VISIBLE, 7)
+  for (const g of groups('fa')) for (const s of g.sections) {
+    const { main, more } = splitSection(s)
+    assert.ok(main.length <= 7); assert.equal(main.length + more.length, s.items.length)
+    const lead = s.items.slice(0, 3).filter((i) => i.isNew).length, firstOld = s.items.findIndex((i) => !i.isNew)
+    assert.ok(firstOld === -1 || firstOld >= lead, `${s.title}: fresh pages come first`)
+  }
+})
+test('search finds every page of the explore catalog by its Persian name or an address that leads to it', async () => {
+  const { SITE_PAGES } = await import('../../lib/sitePages')
+  const searchable = new Set(SITE_PAGES.filter((p) => p.searchable).map((p) => p.fa.path))
+  // kings, eras and places are found by the entity search; every other page needs its own entry
+  const missing = exploreHrefs().filter((h) => !h.includes('#') && !/^\/(king|era|place)\//.test(h) && !searchable.has(h))
+  assert.deepEqual(missing, [], 'pages of the catalog that the site search cannot find')
+})

@@ -4,6 +4,7 @@
  * Keep the top level short; a new page goes into a section, not next to «امروز». */
 import type { Locale } from '../../lib/i18n'
 import { EXPLORE_GROUPS } from '../explore/catalog'
+import { FRESH_PATHS } from '../../data/menuFresh'
 
 export type NavIcon = 'today' | 'caravan' | 'explore' | 'me' | 'history' | 'culture' | 'menu'
 export interface NavLinkItem { href: string; label: string; isNew?: boolean; hint?: string; /** sub-pages that live under another path, as path segments, e.g. ['province'] for /province/… */ under?: string[]; /** other sections this destination stands for (marked current there too) */ also?: string[]; icon?: NavIcon }
@@ -16,11 +17,22 @@ export const MAX_TOP_LEVEL = 6
 
 const CATALOG = new Map(EXPLORE_GROUPS.flatMap((g) => g.links).map((l) => [l.href, l]))
 /** A page as the /explore catalog names it. */
+const FRESH = new Set(FRESH_PATHS)
+/** The «تازه» mark is not written by hand: a page has it while its entry in «تازه‌ها» is recent (data/menuFresh.ts). */
 function page(href: string, extra: Partial<NavLinkItem> = {}): NavLinkItem {
   const l = CATALOG.get(href)
   if (!l) throw new Error(`menu: ${href} is not in the explore catalog`)
-  return { href: l.href, label: l.label, hint: l.hint, ...extra }
+  return { href: l.href, label: l.label, hint: l.hint, ...extra, ...(FRESH.has(href) ? { isNew: true } : {}) }
 }
+/** A section shows this many choices at once; the rest wait behind «بیشتر». Fresh pages come first (three at most). */
+export const MAIN_VISIBLE = 7
+const MAX_FRESH_UP = 3
+function arrange(items: NavLinkItem[]): NavLinkItem[] {
+  const fresh = items.filter((i) => i.isNew).slice(0, MAX_FRESH_UP)
+  return [...fresh, ...items.filter((i) => !fresh.includes(i))]
+}
+/** The choices a section shows at once, and those behind «بیشتر». */
+export const splitSection = (s: NavSection) => ({ main: s.items.slice(0, MAIN_VISIBLE), more: s.items.slice(MAIN_VISIBLE) })
 
 /** The section of /explore that lists every dynasty with its rulers. */
 export const DYNASTIES_HREF = '/explore#dynasties'
@@ -29,42 +41,42 @@ const HISTORY: NavGroup = {
   kind: 'group', id: 'history', label: 'تاریخ', icon: 'history',
   covers: [['dynasty'], ['king'], ['era'], ['event'], ['battle'], ['luminary']],
   sections: [
-    { title: 'از آغاز تا امروز', items: [
+    { title: 'فرمانروایان و دودمان‌ها', items: arrange([
       { href: DYNASTIES_HREF, label: 'دودمان‌ها و فرمانروایان', hint: 'همه، به ترتیب زمان' },
       page('/timeline'),
       page('/kings'),
-      page('/luminaries', { isNew: true }),
-      page('/lineage', { isNew: true }),
+      page('/luminaries'),
+      page('/lineage'),
       page('/civilizations'),
-      page('/houses', { isNew: true }),
+      page('/houses'),
       page('/king/cyrus-ii'),
       page('/king/darius-i'),
       page('/property'),
-    ] },
-    { title: 'رویدادهای کلیدی', items: [
+    ]) },
+    { title: 'رویدادها و نبردها', items: arrange([
       page('/event/dey-1404'),
       page('/event/mashruteh'),
       page('/event/28-mordad'),
       page('/event/jashn-2500'),
       page('/battle/carrhae'),
-      page('/battles', { isNew: true }),
-      page('/decisions', { isNew: true }),
-      page('/capitals', { isNew: true }),
-      page('/qabaleh', { isNew: true }),
-      page('/house', { isNew: true }),
-    ] },
-    { title: 'دوره‌ها و سال‌ها', items: [
+      page('/battles'),
+      page('/decisions'),
+      page('/capitals'),
+      page('/qabaleh'),
+      page('/house'),
+    ]) },
+    { title: 'دوره‌ها و سال‌ها', items: arrange([
       page('/era/ancient'),
       page('/era/classical'),
       page('/era/medieval'),
       page('/era/early-modern'),
       page('/era/modern'),
       page('/contemporaries'),
-      page('/sync', { isNew: true }),
-      page('/myths', { isNew: true }),
+      page('/sync'),
+      page('/myths'),
       page('/everyday'),
-      page('/rights-ledger', { isNew: true }),
-    ] },
+      page('/rights-ledger'),
+    ]) },
   ],
 }
 
@@ -72,42 +84,42 @@ const CULTURE: NavGroup = {
   kind: 'group', id: 'culture', label: 'فرهنگ و ادب', icon: 'culture',
   covers: [['province'], ['place'], ['monuments']],
   sections: [
-    { title: 'ادبیات و اسناد', items: [
+    { title: 'ادبیات و اسناد', items: arrange([
       page('/library'),
       page('/shahnameh'),
+      page('/library/safarnameh'),
       page('/cylinder'),
       page('/archives'),
       page('/inscriptions'),
+      page('/letters'),
       page('/nuqal'),
-      page('/music', { isNew: true }),
-      page('/arts', { isNew: true }),
-      page('/letters', { isNew: true }),
-      page('/scripts', { isNew: true }),
-    ] },
-    { title: 'مردم، واژه‌ها و پول', items: [
+      page('/music'),
+      page('/arts'),
+    ]) },
+    { title: 'مردم، واژه‌ها و پول', items: arrange([
       page('/women'),
       page('/words'),
-      page('/loanwords', { isNew: true }),
-      page('/coins', { isNew: true }),
-      page('/purchasing-power', { isNew: true }),
-      page('/trade-routes', { isNew: true }),
-      page('/chapar', { isNew: true }),
-      page('/engineering', { isNew: true }),
-      page('/astronomy', { isNew: true }),
+      page('/loanwords'),
+      page('/coins'),
+      page('/purchasing-power'),
+      page('/trade-routes'),
+      page('/chapar'),
+      page('/engineering'),
+      page('/astronomy'),
       page('/monuments'),
-    ] },
-    { title: 'جشن‌ها و جاها', items: [
-      page('/library/safarnameh', { isNew: true }),
+    ]) },
+    { title: 'جشن‌ها و جاها', items: arrange([
       page('/festivals'),
       page('/greeting'),
       page('/heritage'),
-      page('/geometry', { isNew: true }),
-      page('/cuisine', { isNew: true }),
+      page('/geometry'),
+      page('/cuisine'),
       page('/roads'),
       page('/provinces'),
       page('/atlas'),
       page('/place/bisotun'),
-    ] },
+      page('/scripts'),
+    ]) },
   ],
 }
 
@@ -115,37 +127,37 @@ const ME: NavGroup = {
   kind: 'group', id: 'me', label: 'من', icon: 'me',
   covers: [['me'], ['anjoman']],
   sections: [
-    { title: 'سفر من', items: [
+    { title: 'سفر من', items: arrange([
+      page('/start'),
       page('/passport'),
-      page('/following'),
       page('/journeys'),
+      page('/following'),
       page('/weekly'),
-      page('/ask'),
       page('/notebook'),
       page('/pocket'),
+      page('/ask'),
       page('/medals'),
-      page('/start'),
-    ] },
-    { title: 'تو در تاریخ', items: [
+    ]) },
+    { title: 'تو در تاریخ', items: arrange([
       page('/compass'),
       page('/versus'),
       page('/birthday'),
       page('/birthday/year'),
-      page('/birthday/compare'),
       page('/name'),
       page('/city'),
-      page('/family-scroll', { isNew: true }),
-    ] },
-    { title: 'هر روز', items: [
-      page('/anjoman', { isNew: true }),
-      page('/ancient-games', { isNew: true }),
+      page('/family-scroll'),
+      page('/birthday/compare'),
+    ]) },
+    { title: 'بازی و هر روز', items: arrange([
+      page('/whats-new'),
+      page('/anjoman'),
       page('/chistan'),
       page('/quiz'),
       page('/dilemma'),
+      page('/ancient-games'),
       page('/calendar'),
       page('/today/daftar'),
-      page('/whats-new', { isNew: true }),
-    ] },
+    ]) },
   ],
 }
 
