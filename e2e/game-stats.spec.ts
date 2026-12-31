@@ -71,7 +71,7 @@ test.describe('game stats & admin games report', () => {
     await expect(page.locator('.adm-games-kpis .adm-stat')).toHaveCount(5)
     await expect(page.getByRole('heading', { name: 'روند روزانهٔ بازی‌ها و بازیکنان یکتا' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'جدول جزئیات هر بازی' })).toBeVisible()
-    await expect(page.locator('.adm-games-table tbody tr')).toHaveCount(8)
+    await expect(page.locator('.adm-games-table tbody tr')).toHaveCount(9)
     await expect(page.getByRole('heading', { name: 'توزیع جغرافیایی بازیکنان' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'دستگاه بازیکنان (موبایل در برابر دسکتاپ)' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'آخرین بازی‌ها' })).toBeVisible()
@@ -87,7 +87,7 @@ test.describe('game stats & admin games report', () => {
 
     // Sorting works (including average duration)
     await page.getByRole('button', { name: /میانگین مدت بازی/ }).click()
-    await expect(page.locator('.adm-games-table tbody tr')).toHaveCount(8)
+    await expect(page.locator('.adm-games-table tbody tr')).toHaveCount(9)
 
     expect(errors).toEqual([])
   })
