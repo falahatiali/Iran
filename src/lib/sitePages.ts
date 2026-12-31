@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'qabaleh', searchable: true,
+    fa: { path: '/qabaleh', label: 'قباله‌خانه', sub: 'قباله‌های واقعی: فروش، وام، ازدواج، دعوا' },
+    keywords: 'قباله خانه سند خصوصی قرارداد ازدواج وام فروش خانه هبه دعوا سوگند الفانتین پاپیروس آرامی هخامنشی مالکیت شاهد کاتب papyrus Elephantine contract marriage loan deed Cowley',
+  },
+  {
     key: 'rights-ledger', searchable: true,
     fa: { path: '/rights-ledger', label: 'دفتر حق', sub: 'کِی حق مالک و آدمی گشوده‌تر شد، کِی تنگ‌تر؟' },
     keywords: 'دفتر حق حقوق مالکیت ملک مالیات دادرسی آزادی فرد خط زمان گشوده تنگ مصادره قانون اساسی ثبت املاک وقف اقطاع امتیاز ledger property rights timeline liberty',

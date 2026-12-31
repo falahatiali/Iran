@@ -1273,3 +1273,10 @@ These passes were committed without a log entry. Each one is listed here with it
 - No new historical claim; what was left out and the tags for a second look are in `docs/rights-ledger.md`.
 - Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `rights-ledger` funnel, no comments thread.
 - Tests: unit for rows, century grouping, filters and balance; Playwright `e2e/rights-ledger.spec.ts`.
+
+## 2026-12-31 — «قباله‌خانه» (branch `feature/qabaleh`)
+
+- New `/qabaleh` and `/qabaleh/<slug>`: seven case files from Cowley's 1923 edition of the Elephantine papyri (a building right, a land dispute closed by oath, a gift of a house, a loan, a house for goods, a settlement, a marriage contract). Each item of the document layer names its lines; the editor's notes and our reading are separate boxes.
+- Says plainly that the papyri are from Egypt under the Achaemenids, and what could not be shipped (sale proper, lease, will, later eras); see `docs/qabaleh.md`.
+- Wiring: explore door, site pages and search, `llms.txt`, «تازه‌ها», `qabaleh` funnel, sitemap paths, no comments thread.
+- Tests: data test for structure, layers, citations and kinds covered; Playwright `e2e/qabaleh.spec.ts`.

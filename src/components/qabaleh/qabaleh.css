@@ -1,0 +1,24 @@
+.qb-root { max-width: 46rem; margin-inline: auto; padding: 0 1rem 5rem; line-height: 2.05; }
+.qb-hero { text-align: center; padding: 2.5rem 0 1rem; }
+.qb-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--color-turquoise-soft); }
+.qb-hero h1 { margin-top: .5rem; font-size: clamp(1.4rem, 4.6vw, 2.1rem); font-weight: 900; line-height: 1.7; color: var(--color-gold-bright); }
+.qb-hero > p:not(.qb-kicker) { margin: .8rem auto 0; max-width: 38rem; color: rgb(246 239 225 / .78); }
+.qb-root a { color: var(--color-turquoise-soft); text-decoration: underline; text-underline-offset: 3px; }
+.qb-root a:focus-visible { outline: 2px solid var(--color-turquoise-soft); outline-offset: 2px; }
+.qb-fine { font-size: .82rem; color: rgb(246 239 225 / .66); line-height: 1.9; }
+.qb-note { padding: .7rem 1rem; border-radius: .9rem; background: rgb(246 239 225 / .06); border: 1px solid rgb(217 180 90 / .25); font-size: .92rem; }
+.qb-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.qb-card { padding: .9rem 1.1rem; border-radius: 1rem; border: 1px solid rgb(217 180 90 / .28); background: rgb(246 239 225 / .04); }
+.qb-kind { font-size: .8rem; font-weight: 800; color: var(--color-gold-bright); }
+.qb-h { font-size: 1.15rem; font-weight: 800; }
+.qb-h2 { margin-top: 1.6rem; font-size: 1.1rem; font-weight: 800; color: var(--color-gold-bright); }
+.qb-more { margin-top: 2rem; }
+.qb-table { inline-size: 100%; border-collapse: collapse; font-size: .95rem; }
+.qb-table th, .qb-table td { padding: .35rem .5rem; border-bottom: 1px solid rgb(246 239 225 / .15); text-align: start; vertical-align: top; }
+.qb-says, .qb-editor, .qb-ours { margin-top: 1.4rem; padding: .8rem 1rem 1rem; border-radius: 1rem; border-inline-start: 5px solid; background: rgb(7 13 31 / .45); }
+.qb-says { border-color: var(--color-gold-bright); }
+.qb-editor { border-color: #c9d3e8; }
+.qb-ours { border-color: var(--color-turquoise-soft); }
+.qb-says ol { padding-inline-start: 1.3rem; }
+.qb-says li { margin-block: .5rem; }
+.qb-pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }

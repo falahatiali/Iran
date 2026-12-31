@@ -25,6 +25,7 @@ export const FUNNELS: Record<string, Funnel> = {
   'khat-khan': { label: 'خط‌خوان', path: ['open', 'try', 'read', 'archive'] },
   rasti: { label: 'راستش را بگو', path: ['open', 'check', 'open-entry', 'share'] },
   'rights-ledger': { label: 'دفتر حق', path: ['open', 'filter'] },
+  qabaleh: { label: 'قباله‌خانه', path: ['open', 'open-case', 'case'] },
   'ask-elders': { label: 'از خودش بپرس', path: ['open', 'start', 'answer', 'export'] },
   replay: { label: 'نامه می‌رسد', path: ['open', 'start', 'instalment-open', 'share'] },
   corners: { label: 'چهار گوشهٔ من', path: ['open', 'first-town', 'made', 'share'] },

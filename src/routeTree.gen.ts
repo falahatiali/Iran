@@ -211,6 +211,8 @@ import { Route as PoetsSlugRouteImport } from './routes/poets/$slug'
 import { Route as PrimaryIndexRouteImport } from './routes/primary/index'
 import { Route as PrimarySlugRouteImport } from './routes/primary/$slug'
 import { Route as ProvinceSlugRouteImport } from './routes/province/$slug'
+import { Route as QabalehIndexRouteImport } from './routes/qabaleh/index'
+import { Route as QabalehSlugRouteImport } from './routes/qabaleh/$slug'
 import { Route as RastiIndexRouteImport } from './routes/rasti/index'
 import { Route as RastiIdRouteImport } from './routes/rasti/$id'
 import { Route as RemindConfirmRouteImport } from './routes/remind/confirm'
@@ -1349,6 +1351,16 @@ const ProvinceSlugRoute = ProvinceSlugRouteImport.update({
   path: '/province/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QabalehIndexRoute = QabalehIndexRouteImport.update({
+  id: '/qabaleh/',
+  path: '/qabaleh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QabalehSlugRoute = QabalehSlugRouteImport.update({
+  id: '/qabaleh/$slug',
+  path: '/qabaleh/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RastiIndexRoute = RastiIndexRouteImport.update({
   id: '/rasti/',
   path: '/rasti/',
@@ -2143,6 +2155,7 @@ export interface FileRoutesByFullPath {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/qabaleh/$slug': typeof QabalehSlugRoute
   '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
@@ -2217,6 +2230,7 @@ export interface FileRoutesByFullPath {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/qabaleh/': typeof QabalehIndexRoute
   '/rasti/': typeof RastiIndexRoute
   '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
@@ -2471,6 +2485,7 @@ export interface FileRoutesByTo {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/qabaleh/$slug': typeof QabalehSlugRoute
   '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
@@ -2545,6 +2560,7 @@ export interface FileRoutesByTo {
   '/placenames': typeof PlacenamesIndexRoute
   '/poets': typeof PoetsIndexRoute
   '/primary': typeof PrimaryIndexRoute
+  '/qabaleh': typeof QabalehIndexRoute
   '/rasti': typeof RastiIndexRoute
   '/replay': typeof ReplayIndexRoute
   '/schools': typeof SchoolsIndexRoute
@@ -2802,6 +2818,7 @@ export interface FileRoutesById {
   '/poets/$slug': typeof PoetsSlugRoute
   '/primary/$slug': typeof PrimarySlugRoute
   '/province/$slug': typeof ProvinceSlugRoute
+  '/qabaleh/$slug': typeof QabalehSlugRoute
   '/rasti/$id': typeof RastiIdRoute
   '/remind/confirm': typeof RemindConfirmRoute
   '/remind/stop': typeof RemindStopRoute
@@ -2876,6 +2893,7 @@ export interface FileRoutesById {
   '/placenames/': typeof PlacenamesIndexRoute
   '/poets/': typeof PoetsIndexRoute
   '/primary/': typeof PrimaryIndexRoute
+  '/qabaleh/': typeof QabalehIndexRoute
   '/rasti/': typeof RastiIndexRoute
   '/replay/': typeof ReplayIndexRoute
   '/schools/': typeof SchoolsIndexRoute
@@ -3134,6 +3152,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/qabaleh/$slug'
     | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
@@ -3208,6 +3227,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/qabaleh/'
     | '/rasti/'
     | '/replay/'
     | '/schools/'
@@ -3462,6 +3482,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/qabaleh/$slug'
     | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
@@ -3536,6 +3557,7 @@ export interface FileRouteTypes {
     | '/placenames'
     | '/poets'
     | '/primary'
+    | '/qabaleh'
     | '/rasti'
     | '/replay'
     | '/schools'
@@ -3792,6 +3814,7 @@ export interface FileRouteTypes {
     | '/poets/$slug'
     | '/primary/$slug'
     | '/province/$slug'
+    | '/qabaleh/$slug'
     | '/rasti/$id'
     | '/remind/confirm'
     | '/remind/stop'
@@ -3866,6 +3889,7 @@ export interface FileRouteTypes {
     | '/placenames/'
     | '/poets/'
     | '/primary/'
+    | '/qabaleh/'
     | '/rasti/'
     | '/replay/'
     | '/schools/'
@@ -4106,6 +4130,7 @@ export interface RootRouteChildren {
   PoetsSlugRoute: typeof PoetsSlugRoute
   PrimarySlugRoute: typeof PrimarySlugRoute
   ProvinceSlugRoute: typeof ProvinceSlugRoute
+  QabalehSlugRoute: typeof QabalehSlugRoute
   RastiIdRoute: typeof RastiIdRoute
   RemindConfirmRoute: typeof RemindConfirmRoute
   RemindStopRoute: typeof RemindStopRoute
@@ -4177,6 +4202,7 @@ export interface RootRouteChildren {
   PlacenamesIndexRoute: typeof PlacenamesIndexRoute
   PoetsIndexRoute: typeof PoetsIndexRoute
   PrimaryIndexRoute: typeof PrimaryIndexRoute
+  QabalehIndexRoute: typeof QabalehIndexRoute
   RastiIndexRoute: typeof RastiIndexRoute
   ReplayIndexRoute: typeof ReplayIndexRoute
   SchoolsIndexRoute: typeof SchoolsIndexRoute
@@ -5699,6 +5725,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProvinceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/qabaleh/': {
+      id: '/qabaleh/'
+      path: '/qabaleh'
+      fullPath: '/qabaleh/'
+      preLoaderRoute: typeof QabalehIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qabaleh/$slug': {
+      id: '/qabaleh/$slug'
+      path: '/qabaleh/$slug'
+      fullPath: '/qabaleh/$slug'
+      preLoaderRoute: typeof QabalehSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rasti/': {
       id: '/rasti/'
       path: '/rasti'
@@ -6778,6 +6818,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoetsSlugRoute: PoetsSlugRoute,
   PrimarySlugRoute: PrimarySlugRoute,
   ProvinceSlugRoute: ProvinceSlugRoute,
+  QabalehSlugRoute: QabalehSlugRoute,
   RastiIdRoute: RastiIdRoute,
   RemindConfirmRoute: RemindConfirmRoute,
   RemindStopRoute: RemindStopRoute,
@@ -6849,6 +6890,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlacenamesIndexRoute: PlacenamesIndexRoute,
   PoetsIndexRoute: PoetsIndexRoute,
   PrimaryIndexRoute: PrimaryIndexRoute,
+  QabalehIndexRoute: QabalehIndexRoute,
   RastiIndexRoute: RastiIndexRoute,
   ReplayIndexRoute: ReplayIndexRoute,
   SchoolsIndexRoute: SchoolsIndexRoute,

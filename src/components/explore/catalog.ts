@@ -91,6 +91,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
     links: [
       { href: '/library', label: 'کتابخانهٔ ادبیات', hint: 'حافظ، سعدی، خیام، عطار' },
       { href: '/rights-ledger', label: 'دفتر حق', hint: 'کِی حق مالک و آدمی گشوده‌تر شد، کِی تنگ‌تر؟' },
+      { href: '/qabaleh', label: 'قباله‌خانه', hint: 'قباله‌های واقعی: فروش، وام، ازدواج، دعوا' },
       { href: '/words', label: 'واژه‌نامهٔ تاریخ', hint: 'ساتراپ، اتابک، تیول، وقف و دیگر واژه‌ها' },
       { href: '/loanwords', label: 'اطلس واژه‌های فارسی', hint: 'از پردیس تا شاه‌مات در زبان‌های جهان' },
       { href: '/music', label: 'موزهٔ شنیداری موسیقی ایران', hint: 'هفت دستگاه با صدای کُرن و ۹ ساز اصیل' },

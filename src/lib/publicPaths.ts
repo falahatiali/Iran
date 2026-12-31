@@ -37,6 +37,7 @@ import { LUMINARIES } from '../data/luminaries'
 import { SERIES } from '../data/replay'
 import { replayPath } from './replay/links'
 import { ENTRIES } from '../data/rasti/entries'
+import { CASE_FILES } from '../data/qabaleh/files'
 import { rastiPath } from './rasti/model'
 
 /** Ruler pages that exist and can be linked, including short pages kept out of the sitemap. */
@@ -95,6 +96,8 @@ function allIndexablePaths(): string[] {
     ...VERSUS_PAIRS.map((p) => `/versus/${p.a}/${p.b}`),
     // «نامه می‌رسد»: one page per series
     ...SERIES.map((s) => replayPath(s.id)),
+    // «قباله‌خانه»: one page per case file
+    ...CASE_FILES.map((c) => `/qabaleh/${c.slug}`),
     // «راستش را بگو»: one page per checked sentence
     ...ENTRIES.map((e) => rastiPath(e.id)),
     // «زادگاه من»: one dig per city (its poster links are noindex)
