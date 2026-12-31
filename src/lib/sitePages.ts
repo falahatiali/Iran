@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'house', searchable: true,
+    fa: { path: '/house', label: 'خانه و حریم', sub: 'گذر چهار نفر از خانهٔ اعیانی حیاط‌دار' },
+    keywords: 'خانه حریم اندرونی بیرونی دالان حیاط بادگیر خانه سنتی معماری خانه حیاط دار زنان مردان andarun biruni badgir courtyard house',
+  },
+  {
     key: 'safarnameh-book', searchable: true,
     fa: { path: '/library/safarnameh', label: 'سفرنامهٔ ناصرخسرو', sub: 'کتاب کامل با نقشهٔ راه' },
     keywords: 'سفرنامه ناصرخسرو ناصر خسرو قبادیانی کتاب سفر حج مصر مکه قاهره بلخ نقشه راه کاروان شتر safarnameh nasir khusraw travel book map',

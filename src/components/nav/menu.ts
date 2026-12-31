@@ -51,6 +51,7 @@ const HISTORY: NavGroup = {
       page('/decisions', { isNew: true }),
       page('/capitals', { isNew: true }),
       page('/qabaleh', { isNew: true }),
+      page('/house', { isNew: true }),
     ] },
     { title: 'دوره‌ها و سال‌ها', items: [
       page('/era/ancient'),

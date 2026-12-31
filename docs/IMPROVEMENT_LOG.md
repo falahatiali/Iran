@@ -20,6 +20,10 @@ A running record of substantial product and research work. Older infrastructure 
 - The public table is untouched: practice rounds and endless runs are reported without a score, which the table does not read.
 - Tests: `src/lib/mapgame/thrill.test.ts` (distance, direction, seas and desert, lines, invented names against every list of the game, all rules of the endless game), a table test in `src/server/leaderboard/service.test.ts`, `e2e/mapgame-thrill.spec.ts`. See `docs/mapgame.md`.
 
+## 2026-12-31 — «خانه و حریم» (`/house`)
+
+- Four walks through a simplified courtyard-house plan, each step cited to two Iranica articles (andarun, bādgīr); honest label for the plan and a closing paragraph on class and region. See `docs/house.md`.
+
 ## 2026-12-31 — «سفرنامهٔ ناصرخسرو» as an illustrated book (`/library/safarnameh`)
 
 - All 100 sections from Ganjoor, stored once (`src/data/safarnameh/sections/<n>.json`, one small file a section) and shared with «نامه می‌رسد»; a map beside the text draws the route read so far and walks a small caravan (CSS only, the home scene untouched); places only where the section names them, with the source of each coordinate; doubtful places marked and left off the line; own line vignettes. See `docs/safarnameh-book.md`.
