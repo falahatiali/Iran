@@ -9,6 +9,7 @@ import { fa } from '../../../lib/format'
 import { logStep } from '../../../lib/featureSteps'
 import { startGamePlay, type GamePlayHandle } from '../../../lib/games/track'
 import { BOSS_MS, BOSS_SIZE, FLOOD_MS, LIVES, advance, answer, lockedNow, newRun, stageOf, tick, type Cause, type News, type Pools, type Run } from '../../../lib/mapgame/endless'
+import { found, mineStore } from '../../../lib/mapgame/mine'
 import { askable, type Place } from '../../../lib/mapgame/places'
 import { playTone } from '../../../lib/mapgame/sound'
 import { isStreak, judgeMiss, tease, type TeaseKind } from '../../../lib/mapgame/tease'
@@ -175,6 +176,8 @@ export default function EndlessGame({ big, counties, towns, borders, loadBorders
       if (tapped) setFx({ ...tapped, key: Date.now(), kind: 'right' })
       playTone('right', next.streak)
       setSay('درست بود!'); setHint('')
+      // «ایرانِ من»: here every right answer is a first tap
+      if (!asked.fake && (asked.type === 'province' || asked.type === 'county')) mineStore.write(found(mineStore.read(), asked))
       if (asked.fake) line('fakeCaught', { name })
       else if (isStreak(next.streak)) line('streak', { n: next.streak })
       else setQuip('')
