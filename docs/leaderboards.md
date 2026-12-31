@@ -35,6 +35,9 @@ tight daily caps and a minimum round time (`MIN_ROUND_MS`); a determined cheater
 +12 (mapgame) a day. A reader who turned «ثبت مسیر من» off leaves no `game_plays` row with their account, so those two
 games do not count for them.
 
+A map game round with «مگه داریم؟» on and a run of «ایرانِ بی‌پایان» are practice: the browser reports them without a
+score, and `playLines` reads only rows that have one, so they neither earn points nor use up the day's two rounds.
+
 ## Code
 
 | Piece | Where |

@@ -3,6 +3,14 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-31 — «نقشه‌بازی»: the feel of a tap, the teasing map, invented names and «ایرانِ بی‌پایان» (`/mapgame`)
+
+- Every mode: a ring and a rising note for a right tap, a shake and a low note for a wrong one, a hint with the distance and the direction, a faint mark on a twice-missed place until the round ends, and a sound switch kept in the browser. Sounds are WebAudio notes, no file.
+- «نقشهٔ بی‌رحم»: 39 fixed lines chosen by the real mistake (far, near, in the sea, across the border, a port put in the desert) and kind ones for a near miss or answers in a row.
+- «مگه داریم؟»: 66 invented names; a switch adds three to a round, which then is practice. «ایرانِ بی‌پایان»: three lives, harder questions, a new rule every five right answers (invisible borders, flood, sand cloud, scorched provinces) and a boss at every tenth question; best run in the browser, result card drawn in the browser.
+- The public table is untouched: practice rounds and endless runs are reported without a score, which the table does not read.
+- Tests: `src/lib/mapgame/thrill.test.ts` (distance, direction, seas and desert, lines, invented names against every list of the game, all rules of the endless game), a table test in `src/server/leaderboard/service.test.ts`, `e2e/mapgame-thrill.spec.ts`. See `docs/mapgame.md`.
+
 ## 2026-12-31 — «سفرنامهٔ ناصرخسرو» as an illustrated book (`/library/safarnameh`)
 
 - All 100 sections from Ganjoor, stored once (`src/data/safarnameh/text.ts`) and shared with «نامه می‌رسد»; a map beside the text draws the route read so far and walks a small caravan (CSS only, the home scene untouched); places only where the section names them, with the source of each coordinate; doubtful places marked and left off the line; own line vignettes. See `docs/safarnameh-book.md`.

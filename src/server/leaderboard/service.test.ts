@@ -88,6 +88,22 @@ test('browser-reported rounds are limited to a few a day and very short ones do 
   assert.equal((await s.lb.board('mapgame', null)).all.length, 0)
 })
 
+test('a map game practice round or endless run, reported without a score, never reaches the table', async () => {
+  const s = await setup()
+  const u = await s.user('سارا')
+  const put = (key: string, score: number | null, at: number) =>
+    s.db.run(`INSERT INTO game_plays (play_key, game_id, player_key, user_id, mode, outcome, score, moves_count, duration_ms, created_at, finished_at) VALUES (?, 'mapgame', 'k', ?, 'solo', 'completed', ?, 10, 60000, ?, ?)`, [key, u, score, at, NOW])
+  await put('endless', null, NOW - 9000)
+  await put('practice', null, NOW - 8000)
+  assert.equal((await s.lb.board('mapgame', null)).all.length, 0)
+  // an ordinary round after them still counts, and the two above did not use up the day's two rounds
+  const t = await setup()
+  const w = await t.user('سارا')
+  for (const [key, score, at] of [['e1', null, NOW - 9000], ['e2', null, NOW - 8000], ['r1', 9, NOW - 7000], ['r2', 7, NOW - 6000]] as const)
+    await t.db.run(`INSERT INTO game_plays (play_key, game_id, player_key, user_id, mode, outcome, score, moves_count, duration_ms, created_at, finished_at) VALUES (?, 'mapgame', 'k', ?, 'solo', 'completed', ?, 10, 60000, ?, ?)`, [key, w, score, at, NOW])
+  assert.deepEqual((await t.lb.board('mapgame', null)).all.map((r) => [r.points, r.games]), [[8, 2]])
+})
+
 test('the overall table sums the games', async () => {
   const s = await setup()
   const u = await s.user('رها')
