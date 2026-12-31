@@ -132,6 +132,7 @@ const ME: NavGroup = {
       page('/birthday/compare'),
       page('/name'),
       page('/city'),
+      page('/family-scroll', { isNew: true }),
     ] },
     { title: 'هر روز', items: [
       page('/anjoman', { isNew: true }),

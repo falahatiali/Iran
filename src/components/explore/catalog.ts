@@ -132,6 +132,7 @@ export const EXPLORE_GROUPS: readonly ExploreGroup[] = [
       { href: '/corners', label: 'چهار گوشهٔ من', hint: 'زادگاه چهار پدربزرگ و مادربزرگت روی نقشه' },
       { href: '/rasti', label: 'راستش را بگو', hint: 'این جملهٔ مشهور واقعاً از کیست؟' },
       { href: '/khat-khan', label: 'خط‌خوان', hint: 'روزی یک خط از نسخهٔ خطی قدیمی را بخوان' },
+      { href: '/family-scroll', label: 'طومار خاندان', hint: 'شجره‌نامهٔ خانواده‌ات کنار خط تاریخ ایران' },
       { href: '/ask-elders', label: 'از خودش بپرس', hint: 'برگهٔ پرسش برای گفت‌وگو با بزرگان خانواده' },
       { href: '/replay', label: 'نامه می‌رسد', hint: 'سفرنامه‌ای که به فاصله‌های خودش می‌رسد' },
       { href: '/year', label: 'کارنامهٔ سال', hint: 'یک سال تو با تاریخ ایران' },

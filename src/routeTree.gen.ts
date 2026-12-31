@@ -34,6 +34,7 @@ import { Route as DariusRouteImport } from './routes/darius'
 import { Route as DecisionsRouteImport } from './routes/decisions'
 import { Route as EngineeringRouteImport } from './routes/engineering'
 import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as FamilyScrollRouteImport } from './routes/family-scroll'
 import { Route as FollowingRouteImport } from './routes/following'
 import { Route as GeometryRouteImport } from './routes/geometry'
 import { Route as HealthzRouteImport } from './routes/healthz'
@@ -463,6 +464,11 @@ const EngineeringRoute = EngineeringRouteImport.update({
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyScrollRoute = FamilyScrollRouteImport.update({
+  id: '/family-scroll',
+  path: '/family-scroll',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FollowingRoute = FollowingRouteImport.update({
@@ -2032,6 +2038,7 @@ export interface FileRoutesByFullPath {
   '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
+  '/family-scroll': typeof FamilyScrollRoute
   '/following': typeof FollowingRoute
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
@@ -2362,6 +2369,7 @@ export interface FileRoutesByTo {
   '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
+  '/family-scroll': typeof FamilyScrollRoute
   '/following': typeof FollowingRoute
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
@@ -2695,6 +2703,7 @@ export interface FileRoutesById {
   '/decisions': typeof DecisionsRoute
   '/engineering': typeof EngineeringRoute
   '/explore': typeof ExploreRoute
+  '/family-scroll': typeof FamilyScrollRoute
   '/following': typeof FollowingRoute
   '/geometry': typeof GeometryRoute
   '/healthz': typeof HealthzRoute
@@ -3029,6 +3038,7 @@ export interface FileRouteTypes {
     | '/decisions'
     | '/engineering'
     | '/explore'
+    | '/family-scroll'
     | '/following'
     | '/geometry'
     | '/healthz'
@@ -3359,6 +3369,7 @@ export interface FileRouteTypes {
     | '/decisions'
     | '/engineering'
     | '/explore'
+    | '/family-scroll'
     | '/following'
     | '/geometry'
     | '/healthz'
@@ -3691,6 +3702,7 @@ export interface FileRouteTypes {
     | '/decisions'
     | '/engineering'
     | '/explore'
+    | '/family-scroll'
     | '/following'
     | '/geometry'
     | '/healthz'
@@ -4024,6 +4036,7 @@ export interface RootRouteChildren {
   DecisionsRoute: typeof DecisionsRoute
   EngineeringRoute: typeof EngineeringRoute
   ExploreRoute: typeof ExploreRoute
+  FamilyScrollRoute: typeof FamilyScrollRoute
   FollowingRoute: typeof FollowingRoute
   GeometryRoute: typeof GeometryRoute
   HealthzRoute: typeof HealthzRoute
@@ -4484,6 +4497,13 @@ declare module '@tanstack/react-router' {
       path: '/explore'
       fullPath: '/explore'
       preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family-scroll': {
+      id: '/family-scroll'
+      path: '/family-scroll'
+      fullPath: '/family-scroll'
+      preLoaderRoute: typeof FamilyScrollRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/following': {
@@ -6712,6 +6732,7 @@ const rootRouteChildren: RootRouteChildren = {
   DecisionsRoute: DecisionsRoute,
   EngineeringRoute: EngineeringRoute,
   ExploreRoute: ExploreRoute,
+  FamilyScrollRoute: FamilyScrollRoute,
   FollowingRoute: FollowingRoute,
   GeometryRoute: GeometryRoute,
   HealthzRoute: HealthzRoute,

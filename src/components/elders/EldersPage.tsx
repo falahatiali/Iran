@@ -11,6 +11,7 @@ import { bookOf, bookSources, bookTitle, cleanElder, eventQuestions, generalQues
 import { MIN_YEAR } from '../../lib/birthday/date'
 import { step } from '../../lib/share/steps'
 import { getLifeLine } from '../../server/lifeApi'
+import { fileTooBig, saveToFile } from '../../lib/keepsake/store'
 import { readSaved, writeSaved } from './store'
 import './elders.css'
 
@@ -68,12 +69,11 @@ export function EldersPage({ thisYear: built }: { thisYear: number }) {
   }
   const exportFile = () => {
     if (!elder) return
-    const url = URL.createObjectURL(new Blob([packFile(elder, sheet)], { type: 'application/json' }))
-    const a = document.createElement('a'); a.href = url; a.download = 'ketab-zendegi.json'; a.click(); URL.revokeObjectURL(url)
+    saveToFile('ketab-zendegi.json', packFile(elder, sheet), 'application/json')
     step('ask-elders', 'export')
   }
   const importFile = async (f: File | undefined) => {
-    if (!f || f.size > 400_000) { setMsg('این پرونده خیلی بزرگ است یا انتخاب نشد.'); return }
+    if (!f || fileTooBig(f.size)) { setMsg('این پرونده خیلی بزرگ است یا انتخاب نشد.'); return }
     const got = unpackFile(await f.text(), thisYear)
     if (!got) { setMsg('این پرونده از همین صفحه نیست یا خراب است.'); return }
     setElder(got.elder); setSheet(got.sheet); writeSaved(got); setMsg('پرونده خوانده شد.'); step('ask-elders', 'import')

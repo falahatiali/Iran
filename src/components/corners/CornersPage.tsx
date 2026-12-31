@@ -4,16 +4,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { loadCityIndex } from '../../lib/city/indexClient'
-import type { CityIndexRow } from '../../lib/city/search'
-import { countWord, decodeCorners, encodeCorners, placeOf, SLOT_COUNT, SLOTS, type Picks, type Place } from '../../lib/corners/model'
+import { countWord, decodeCorners, encodeCorners, SLOT_COUNT, SLOTS, type Picks, type Place } from '../../lib/corners/model'
 import { step } from '../../lib/share/steps'
-import { CitySlot, type Catalog } from './CitySlot'
+import { catalogOf, CitySlot, type Catalog } from './CitySlot'
 import './corners.css'
-
-function catalogOf(rows: readonly CityIndexRow[]): Catalog {
-  const withCoords = rows.filter((r) => placeOf(r))
-  return { rows: withCoords, bySlug: new Map(withCoords.map((r) => [r[0], placeOf(r)!])) }
-}
 
 export function CornersPage({ edit }: { edit?: string }) {
   const [picks, setPicks] = useState<(Place | null)[]>(() => Array<Place | null>(SLOT_COUNT).fill(null))

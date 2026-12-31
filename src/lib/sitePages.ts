@@ -178,6 +178,11 @@ export const SITE_PAGES: readonly SitePage[] = [
     keywords: 'چهار گوشه من زادگاه پدربزرگ مادربزرگ ریشه شهر خانواده اجداد نقشه ایران گره قالی رشته های خانواده four corners grandparents hometowns family roots map',
   },
   {
+    key: 'family-scroll', searchable: true,
+    fa: { path: '/family-scroll', label: 'طومار خاندان', sub: 'شجره‌نامهٔ خانواده‌ات کنار خط تاریخ ایران' },
+    keywords: 'طومار خاندان شجره نامه درخت خانوادگی نسب پدربزرگ مادربزرگ نیاکان نسل فرمانروا سال تولد چاپ دانلود family tree genealogy scroll ancestors',
+  },
+  {
     key: 'qabaleh', searchable: true,
     fa: { path: '/qabaleh', label: 'قباله‌خانه', sub: 'قباله‌های واقعی: فروش، وام، ازدواج، دعوا' },
     keywords: 'قباله خانه سند خصوصی قرارداد ازدواج وام فروش خانه هبه دعوا سوگند الفانتین پاپیروس آرامی هخامنشی مالکیت شاهد کاتب papyrus Elephantine contract marriage loan deed Cowley',

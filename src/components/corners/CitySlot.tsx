@@ -4,9 +4,15 @@ import { useId, useMemo, useState } from 'react'
 import { getProvince } from '../../data/provinces'
 import { searchCities, type CityIndexRow } from '../../lib/city/search'
 import { fa } from '../../lib/format'
-import type { Place } from '../../lib/corners/model'
+import { placeOf, type Place } from '../../lib/corners/model'
 
 export interface Catalog { rows: readonly CityIndexRow[]; bySlug: ReadonlyMap<string, Place> }
+
+/** the towns that have a place on the map, searchable by slug */
+export function catalogOf(rows: readonly CityIndexRow[]): Catalog {
+  const withCoords = rows.filter((r) => placeOf(r))
+  return { rows: withCoords, bySlug: new Map(withCoords.map((r) => [r[0], placeOf(r)!])) }
+}
 
 const provinceOf = (p: Place) => (p.province ? getProvince(p.province)?.name : undefined)
 

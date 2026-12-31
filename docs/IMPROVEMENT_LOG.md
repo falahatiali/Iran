@@ -3,6 +3,13 @@
 A running record of substantial product and research work. Older infrastructure notes live in git history.
 
 
+## 2026-12-31 — «طومار خاندان» (`/family-scroll`) and the shared keepsake module
+
+- New `/family-scroll`: a private family tree drawn as an SVG scroll, generations top to bottom, with the ruler (or the dynasty, for the Islamic Republic) of the site's own data beside each birth year, linked. Years are Solar Hijri; the history column converts by adding 621, said on the page.
+- The private-keepsake pieces of «از خودش بپرس» (localStorage read/write, a file envelope with a `kind`, the size limit, saving a file) now live once in `src/lib/keepsake/store.ts`, used by both pages; the elders page behaves as before. The town search of «چهار گوشهٔ من» (`catalogOf`) is shared too.
+- Nothing is stored on a server and no name is sent anywhere; the only steps are anonymous (`family-scroll`: open, add, png, svg, print, export, import).
+- Tests: `lib/keepsake/store.test.ts`, `lib/family/model.test.ts` (cleaning, cycles, generations, problems, reigns, layout); Playwright `e2e/family-scroll.spec.ts`. See `docs/family-scroll.md`.
+
 ## 2026-12-27 — Membership, step 3: «رأی اعضا» on the next weekly piece (branch, not merged)
 
 **Done in this pass**
